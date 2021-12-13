@@ -1,0 +1,185 @@
+const minimist = require('minimist');
+const path = require('path');
+const fs = require('fs-extra');
+const TerserPlugin = require('terser-webpack-plugin');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const ReactRefreshWebpackPlugin = require('@pmmmwh/react-refresh-webpack-plugin');
+const webpack = require('webpack');
+/*获取命令行参数*/
+const argv = minimist(process.argv.slice(2), {default: {'output-path': null, env: 'development', pkg: null}});
+const isEnvProduction = argv.mode !== 'development';
+const isEnvDevelopment = argv.mode === 'development';
+const buildDocs = argv.mode === undefined;
+// 动态修改tsconfig.json输出地址
+const tsconfig = require('./tsconfig.json');
+tsconfig.compilerOptions.emitDeclarationOnly = isEnvProduction ? false : true;
+// 输出目录绝对路径
+const outPath = path.join(__dirname, tsconfig.compilerOptions.outDir);
+const plugins = [];
+let entry = {}, output = {}, rules = [], externals = {}, entryMap = {}, optimization = {};
+/**
+ * isEnvDevelopment 开发调试模式
+ * buildDocs 打包文档
+ */
+if(isEnvDevelopment || buildDocs) {
+    // 入口
+    entry = {
+        index: './docs/index.tsx'
+    };
+    // 出口
+    output = {
+        path: outPath,
+        filename: 'js/[name].bundle.[hash].js',
+        publicPath: isEnvDevelopment ? '/' : './',
+        assetModuleFilename: 'asset/[hash][ext][query]'
+    };
+    // 文档模式入口文件
+    plugins.push(new HtmlWebpackPlugin({template: path.resolve(__dirname, 'public/index.html')}));
+    if(isEnvDevelopment) { // HMR
+        plugins.push(new webpack.HotModuleReplacementPlugin());
+        plugins.push(new ReactRefreshWebpackPlugin());
+    }
+    // 文档模式 swc-loader
+    rules.push({
+                   test: /\.(ts|tsx|js|jsc)?$/,
+                   loader: "swc-loader",
+                   options: {
+                       jsc: {
+                           parser: {
+                               syntax: 'typescript',
+                               tsx: true,
+                               dynamicImport: true
+                           },
+                           target: "es5",
+                           keepClassNames: true,
+                           transform: {
+                               react: {
+                                   development: isEnvDevelopment,
+                                   refresh: isEnvDevelopment
+                               }
+                           }
+                       }
+                   }
+               });
+    if(isEnvDevelopment) {
+        optimization.splitChunks = {
+            chunks: 'all'
+        };
+    }
+    // tsconfig复写
+    tsconfig.compilerOptions.rootDirs = [
+        "./docs",
+        "./src"
+    ];
+    tsconfig.include = [
+        "docs",
+        "src"
+    ];
+} else { // 打包NPM包
+    const packagePath = path.join(__dirname, 'src');
+    const packageList = fs.readdirSync(packagePath);
+    // 生成index.ts导出
+    let indexExport = '';
+    // 遍历模块列表，添加打包入口
+    packageList.forEach(packageName => {
+        const packageIndex = path.join(packagePath, packageName, 'index.tsx');
+        const exists = fs.existsSync(packageIndex);
+        if(!exists) return true;
+        entryMap[`${packageName}/index`] = packageIndex;
+        indexExport += `export { default as ${packageName} } from './${packageName}';\n`;
+        indexExport += `export * from './${packageName}';\n\n`;
+    });
+    fs.outputFile(path.join(packagePath, 'index.ts'), indexExport);
+    // 入口
+    entry = {
+        'index': `./src/index.ts`,
+        ... entryMap
+    };
+    // 出口
+    output = {
+        filename: `[name].js`,
+        path: outPath, // 要输出多文件这里就要配置输出目录而不是当个文件
+        library: {
+            type: 'umd',
+            name: 'ParaUIEditor'
+        }
+    };
+    // 库模式ts-loader
+    rules.push({
+                   test: /\.(ts|tsx)?$/,
+                   use: 'ts-loader',
+                   exclude: /node_modules/
+               });
+    // 库模式排除依赖
+    externals = {
+        'react': 'react',
+        'react-dom': 'react-dom',
+        'para-lib': 'para-lib'
+    };
+    // tsconfig复写
+    tsconfig.compilerOptions.rootDirs = [
+        "./src"
+    ];
+    tsconfig.include = [
+        "src"
+    ];
+}
+// 默认打包规则
+rules = [... rules, ... [
+    // 样式loader
+    {
+        test: /\.(css|sass|scss)$/,
+        // 使用哪些loader进行处理
+        use: [
+            // use数组中loader执行顺序：从右到左，从下到上，依次执行(先执行css-loader)
+            // style-loader：创建style标签，将js中的样式资源插入进去，添加到head中生效
+            'style-loader',
+            // css-loader：将css文件变成commonjs模块加载到js中，里面内容是样式字符串
+            'css-loader',
+            // less-loader：将less文件编译成css文件，需要下载less-loader和less
+            'sass-loader'
+        ]
+    },
+    {
+        exclude: [/\.(js|mjs|jsx|ts|tsx|vue|sass|scss|css|vue|html|json)$/],
+        type: 'asset/resource'
+    }
+]];
+// 重写ts配置
+fs.writeFileSync('tsconfig.json', JSON.stringify(tsconfig, null, 2));
+// 清理输出目录
+fs.removeSync(outPath);
+// 组装配置
+module.exports = {
+    mode: isEnvDevelopment ? 'development' : 'production',
+    devtool: isEnvDevelopment ? 'eval-cheap-module-source-map' : false,
+    entry: entry,
+    output: output,
+    plugins: plugins,
+    // 过滤依赖包
+    externals: externals,
+    module: {
+        rules: rules
+    },
+    resolve: {
+        extensions: ['.tsx', '.ts', '.js'],
+        alias: {
+            '@': path.join(__dirname, 'src')
+        }
+    },
+    optimization: {
+        minimize: isEnvProduction,
+        minimizer: [
+            new TerserPlugin(
+                {
+                    extractComments: false//不将注释提取到单独的文件中
+                }
+            )
+        ],
+        ... optimization
+    },
+    devServer: {
+        open: true,
+        hot: true
+    }
+};
