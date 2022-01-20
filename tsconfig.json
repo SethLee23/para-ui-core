@@ -2,7 +2,7 @@
   "compilerOptions": {
     "declaration": true,
     "target": "es5",
-    "module": "es6",
+    "module": "esnext",
     "emitDeclarationOnly": true,
     "rootDirs": [
       "./docs",
@@ -26,7 +26,12 @@
       "es5",
       "dom",
       "es2015"
-    ]
+    ],
+    "paths": {
+      "src": [
+        "src/*"
+      ]
+    }
   },
   "include": [
     "docs",

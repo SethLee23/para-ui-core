@@ -15,6 +15,7 @@ const tsconfig = require('./tsconfig.json');
 tsconfig.compilerOptions.emitDeclarationOnly = isEnvProduction ? false : true;
 // 输出目录绝对路径
 const outPath = path.join(__dirname, tsconfig.compilerOptions.outDir);
+
 const plugins = [];
 let entry = {}, output = {}, rules = [], externals = {}, entryMap = {}, optimization = {};
 /**
@@ -101,7 +102,7 @@ if(isEnvDevelopment || buildDocs) {
         path: outPath, // 要输出多文件这里就要配置输出目录而不是当个文件
         library: {
             type: 'umd',
-            name: 'ParaUIEditor'
+            name: 'ParaLib'
         }
     };
     // 库模式ts-loader
@@ -164,7 +165,7 @@ module.exports = {
     resolve: {
         extensions: ['.tsx', '.ts', '.js'],
         alias: {
-            '@': path.join(__dirname, 'src')
+            'src': path.join(__dirname, 'src')
         }
     },
     optimization: {

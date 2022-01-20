@@ -5,7 +5,11 @@
  */
 import React from 'react';
 
-const Test = () => {
+interface Props {
+    props1: string
+}
+
+const Test = (props: Props) => {
     return <div>Test123</div>
 }
 

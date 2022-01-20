@@ -11,7 +11,7 @@ import {Debugger, Context} from 'para-lib';
 /* @dynamic end */
 
 /* @dynamic version */
-window.ParaWeb = {name:'@para-ui/editor',version: '0.0.1-alpha1', env: 'dev', buildTime: '12/13/2021, 10:03:26 AM'}
+window.ParaWeb = {name:'@para-ui/editor',version: '0.0.1-alpha1', env: 'dev', buildTime: '1/20/2022, 3:07:32 PM'}
 /* @dynamic end */
 
 const init = async (debug: Array<string> = []) => {
