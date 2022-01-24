@@ -14,19 +14,15 @@
     "npm:publish": "npm run build && node publish.js && cd dist && npm publish --access public"
   },
   "dependencies": {
-    "@para-snack/core": "^1.6.16",
-    "@para-ui/core": "^2.0.9",
-    "@para-ui/icons": "^2.0.1",
-    "para-lib": "^1.4.16",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "react-intl-hooks": "^1.0.11",
-    "react-router-dom": "^5.2.0",
     "@material-ui/core": "4.11.4",
     "@material-ui/icons": "4.11.2",
     "@material-ui/lab": "4.0.0-alpha.58",
+    "@para-snack/core": "^1.6.16",
+    "@para-ui/core": "^2.0.9",
+    "@para-ui/icons": "^2.0.1",
     "clsx": "1.1.1",
     "moment": "2.29.1",
+    "para-lib": "^1.4.16",
     "rc-cascader": "2.1.2",
     "rc-cropping": "1.0.1",
     "rc-drawer": "^4.4.2",
@@ -38,7 +34,11 @@
     "rc-switch": "3.2.2",
     "rc-tree": "4.2.2",
     "rc-upload": "4.3.1",
-    "react-color": "2.19.3"
+    "react": "^17.0.2",
+    "react-color": "2.19.3",
+    "react-dom": "^17.0.2",
+    "react-intl-hooks": "^1.0.11",
+    "react-router-dom": "^5.3.0"
   },
   "devDependencies": {
     "@babel/core": "^7.13.13",
