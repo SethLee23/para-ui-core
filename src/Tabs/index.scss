@@ -1,0 +1,236 @@
+/**
+* @author Hanz
+* @date 2021/10/21 下午8:49
+* @description
+*/
+@import "../Styles/theme";
+
+.paraui-tabs {
+
+  //水平
+  &-horizontal {
+    height: 40px;
+    min-height: auto;
+    border-bottom: 1px solid $B7;
+
+    .paraui-tabs-tab-editable {
+      position: relative;
+
+      &-icon {
+        position: absolute;
+        right: -18px;
+        top: 4px;
+        line-height: 0;
+        cursor: pointer;
+
+        &--interactive {
+          visibility: hidden;
+          transition: .3s;
+          opacity: 0;
+        }
+
+        svg {
+          color: inherit;
+          font-size: $smallest;
+        }
+      }
+    }
+  }
+
+  &-tab {
+    height: 40px;
+    min-width: auto;
+    min-height: auto;
+    padding: 0 20px;
+    margin: 0;
+    line-height: normal;
+    text-transform: none;
+    color: $D2;
+    background-color: $B10;
+    overflow: visible;
+    font-family: $font-family;
+    font-size: $small;
+    font-weight: $normal;
+    transition: .3s;
+
+    &:hover {
+      color: $B2;
+
+      .paraui-tabs-tab-editable-icon--interactive {
+        visibility: visible;
+        opacity: 1;
+
+        svg {
+          color: $C1;
+        }
+      }
+    }
+
+    &--selected#{&} {
+      color: $A5;
+      font-weight: $bold;
+    }
+
+    &[disabled] {
+      pointer-events: auto;
+      cursor: not-allowed;
+      color: $D3;
+      opacity: 0.6;
+
+      &:hover {
+        color: $D3;
+      }
+    }
+  }
+
+  &-indicator {
+    height: 1px;
+    background-color: transparent;
+
+    > span {
+      position: absolute;
+      height: 1px;
+      width: calc(100% - 40px);
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      background-color: $A5;
+    }
+  }
+
+  &-scrollbtn {
+    > svg {
+      color: $D2;
+    }
+  }
+
+  //垂直
+  &-vertical {
+    display: inline-flex;
+    height: 100%;
+    min-width: 100px;
+    border-right: 1px solid $B7;
+
+    .paraui-tabs-tab {
+      margin: 0;
+      padding: 0 12px 0 0;
+
+      &:hover {
+        .paraui-tabs-tab-content--interactive {
+          width: calc(100% - 18px);
+        }
+
+        .paraui-tabs-tab-editable-icon--interactive {
+          width: auto;
+          height: auto;
+        }
+      }
+
+      &-content {
+        display: inline-block;
+        width: 100%;
+        text-align: right;
+      }
+
+      &-editable {
+        width: 100%;
+        display: inline-flex;
+        align-items: center;
+
+        &-icon {
+          margin-left: 6px;
+          line-height: 0;
+
+          &--interactive {
+            width: 0;
+            height: 0;
+            visibility: hidden;
+            transition: opacity .3s;
+            opacity: 0;
+          }
+
+          svg {
+            color: inherit;
+            font-size: $smallest;
+          }
+        }
+      }
+    }
+
+    &:not(.paraui-tabs-card) {
+      .paraui-tabs-tab--selected {
+        background-color: $B5;
+      }
+    }
+
+    & .paraui-tabs-indicator {
+      width: 1px;
+      background-color: $A5;
+    }
+  }
+
+
+  //卡片
+  &-card {
+    border-bottom: none;
+
+    .paraui-tabs-tab {
+      border: 1px solid $B6;
+      margin: 0;
+      padding: 0 20px;
+
+      &:not(:last-child) {
+        border-right: none;
+      }
+
+      &--selected {
+        border-bottom-color: transparent;
+      }
+    }
+
+    .paraui-tabs-indicator {
+      display: none;
+    }
+
+    &--editable {
+      .paraui-tabs-tab-editable {
+        display: inline-flex;
+        align-items: center;
+
+        &-icon {
+          position: static;
+          margin-left: 6px;
+
+          svg {
+            color: inherit;
+            font-size: $smallest;
+          }
+        }
+      }
+    }
+
+    &.paraui-tabs-vertical {
+      border-right: none;
+
+      .paraui-tabs-tab {
+        border-right: 1px solid $B6;
+
+        &:not(:last-child) {
+          border-bottom: none;
+        }
+
+        &--selected {
+          border-right-color: transparent;
+          border-bottom-color: $B6;
+        }
+
+        &-content {
+          display: inline-block;
+          width: 100%;
+          text-align: center;
+        }
+      }
+    }
+  }
+
+}

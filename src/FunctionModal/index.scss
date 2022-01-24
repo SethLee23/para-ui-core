@@ -1,0 +1,9 @@
+.function-modal {
+    &-default {
+        [class*="makeStyles-md"] {
+            width: 440px;
+            height: auto;
+            max-height: initial;
+        }
+    }
+}

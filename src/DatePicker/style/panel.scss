@@ -1,0 +1,727 @@
+$picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
+
+.#{$picker-prefix-cls} {
+
+  &-panel {
+    display: inline-flex;
+    flex-direction: column;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    border-radius: 2px;
+    outline: none;
+
+    &-focused {
+      border-color: #1890ff;
+    }
+  }
+
+  // ========================================================
+  // =                     Shared Panel                     =
+  // ========================================================
+  &-decade-panel,
+  &-year-panel,
+  &-quarter-panel,
+  &-month-panel,
+  &-week-panel,
+  &-date-panel,
+  &-time-panel {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+  }
+
+  // ======================= Header =======================
+  &-header {
+    display: flex;
+    padding: 0 10px;
+    color: rgba(0, 0, 0, 0.85);
+    border-bottom: 1px solid $B7;
+
+    > * {
+      flex: none;
+    }
+
+    button {
+      padding: 0;
+      color: $D2;
+      line-height: 40px;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    > button {
+      min-width: 1.6em;
+      font-size: $medium;
+      color: $D2;
+
+      &:hover {
+        color: $D2;
+      }
+    }
+
+    &-view {
+      flex: auto;
+      font-weight: 500;
+      line-height: 40px;
+      font-size: $small;
+
+      button {
+        color: $D2;
+        font-weight: 400;
+
+        &:not(:first-child) {
+          margin-left: 8px;
+        }
+
+        &:hover {
+          color: $A5;
+        }
+      }
+    }
+  }
+
+  // Arrow button
+  &-prev-icon,
+  &-next-icon,
+  &-super-prev-icon,
+  &-super-next-icon {
+    position: relative;
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border: 0 solid currentColor;
+      border-width: 1.5px 0 0 1.5px;
+      content: '';
+    }
+  }
+
+  &-super-prev-icon,
+  &-super-next-icon {
+    &::after {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border: 0 solid currentColor;
+      border-width: 1.5px 0 0 1.5px;
+      content: '';
+    }
+  }
+
+  &-prev-icon,
+  &-super-prev-icon {
+    transform: rotate(-45deg);
+  }
+
+  &-next-icon,
+  &-super-next-icon {
+    transform: rotate(135deg);
+  }
+
+  // ======================== Body ========================
+  &-content {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+
+    th,
+    td {
+      position: relative;
+      min-width: 24px;
+      font-weight: 400;
+    }
+
+    th {
+      height: 30px;
+      color: rgba(0, 0, 0, 0.85);
+      line-height: 30px;
+    }
+  }
+
+  @mixin picker-cell-inner($cellClassName) {
+    $pre: &;
+    &::before {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      left: 0;
+      z-index: 1;
+      height: 24px;
+      transform: translateY(-50%);
+      content: '';
+    }
+
+    // >>> Default
+    .#{$cellClassName} {
+      position: relative;
+      z-index: 2;
+      display: inline-block;
+      min-width: 24px;
+      height: 24px;
+      line-height: 24px;
+      border-radius: 2px;
+      transition: background 0.3s, border 0.3s;
+
+      &:after {
+        display: none;
+      }
+    }
+
+    // >>> Hover
+    &:hover:not(&-in-view),
+    &:hover:not(&-selected):not(&-range-start):not(&-range-end):not(&-range-hover-start):not(&-range-hover-end) {
+      .#{$cellClassName} {
+        background: #ededed;
+        border-radius: 4px;
+      }
+    }
+
+    // >>> Today
+    &-in-view#{$pre}-today .#{$cellClassName} {
+      &::before {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1;
+        border: 1px solid $A5;
+        border-radius: 4px;
+        content: '';
+      }
+    }
+
+    // >>> In Range
+    &-in-view#{$pre}-in-range {
+      position: relative;
+      color: $A5;
+
+      &::before {
+        background: $B5;
+      }
+    }
+
+    // >>> Selected
+    &-in-view#{$pre}-selected .#{$cellClassName},
+    &-in-view#{$pre}-range-start .#{$cellClassName},
+    &-in-view#{$pre}-range-end .#{$cellClassName} {
+      color: #fff;
+      background: $A5;
+      border-radius: 4px;
+    }
+
+    &-in-view#{$pre}-range-start:not(&-range-start-single),
+    &-in-view#{$pre}-range-end:not(&-range-end-single) {
+      &::before {
+        background: $B5;
+      }
+    }
+
+    &-in-view#{$pre}-range-start::before {
+      left: 50%;
+    }
+
+    &-in-view#{$pre}-range-end::before {
+      right: 50%;
+    }
+
+    // >>> Range Hover
+    &-in-view#{$pre}-range-hover-start:not(&-in-range):not(&-range-start):not(&-range-end),
+    &-in-view#{$pre}-range-hover-end:not(&-in-range):not(&-range-start):not(&-range-end),
+    &-in-view#{$pre}-range-hover-start#{$pre}-range-start-single,
+    &-in-view#{$pre}-range-hover-start#{$pre}-range-start#{$pre}-range-end#{$pre}-range-end-near-hover,
+    &-in-view#{$pre}-range-hover-end#{$pre}-range-start#{$pre}-range-end#{$pre}-range-start-near-hover,
+    &-in-view#{$pre}-range-hover-end#{$pre}-range-end-single,
+    &-in-view#{$pre}-range-hover:not(&-in-range) {
+      &::after {
+        position: absolute;
+        top: 50%;
+        z-index: 0;
+        height: 24px;
+        border-top: 1px dashed $B2;
+        border-bottom: 1px dashed $B2;
+        transform: translateY(-50%);
+        content: '';
+      }
+    }
+
+    // Add space for stash
+    &-range-hover-start::after,
+    &-range-hover-end::after,
+    &-range-hover::after {
+      right: 0;
+      left: 2px;
+    }
+
+    // Hover with in range
+    &-in-view#{$pre}-in-range#{$pre}-range-hover::before,
+    &-in-view#{$pre}-range-start#{$pre}-range-hover::before,
+    &-in-view#{$pre}-range-end#{$pre}-range-hover::before,
+    &-in-view#{$pre}-range-start:not(&-range-start-single) &-range-hover-start::before,
+    &-in-view#{$pre}-range-end:not(&-range-end-single) &-range-hover-end::before,
+    .#{$picker-prefix-cls}-panel
+    > :not(.#{$picker-prefix-cls}-date-panel)
+    &-in-view#{$pre}-in-range#{$pre}-range-hover-start::before,
+    .#{$picker-prefix-cls}-panel
+    > :not(.#{$picker-prefix-cls}-date-panel)
+    &-in-view#{$pre}-in-range#{$pre}-range-hover-end::before {
+      //background: #f00;
+    }
+
+    // range start border-radius
+    &-in-view#{$pre}-rage-start:not(&-range-start-single):not(&-range-end) .#{$cellClassName} {
+      border-radius: 4px;
+    }
+
+    // range end border-radius
+    &-in-view#{$pre}-range-end:not(&-range-end-single):not(&-range-start) .#{$cellClassName} {
+      border-radius: 4px;
+    }
+
+    // DatePanel only
+    .#{$picker-prefix-cls}-date-panel &-in-view#{$pre}-in-range#{$pre}-range-hover-start .#{$cellClassName},
+    .#{$picker-prefix-cls}-date-panel &-in-view#{$pre}-in-range#{$pre}-range-hover-end .#{$cellClassName} {
+      &::after {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        z-index: -1;
+        background: $B5;
+        content: '';
+      }
+    }
+
+    .#{$picker-prefix-cls}-date-panel
+    &-in-view#{$pre}-in-range#{$pre}-range-hover-start
+    .#{$cellClassName}::after {
+      right: -6px;
+      left: 0;
+    }
+
+    .#{$picker-prefix-cls}-date-panel &-in-view#{$pre}-in-range#{$pre}-range-hover-end .#{$cellClassName}::after {
+      right: 0;
+      left: -6px;
+    }
+
+    // Hover with range start & end
+    &-range-hover#{#{$pre}}-range-start::after {
+      right: 50%;
+    }
+
+    &-range-hover#{#{$pre}}-range-end::after {
+      left: 50%;
+    }
+
+    // Edge start
+    tr > &-in-view#{$pre}-range-hover:first-child::after,
+    tr > &-in-view#{$pre}-range-hover-end:first-child::after,
+    &-in-view#{$pre}-start#{$pre}-range-hover-edge-start#{$pre}-range-hover-edge-start-near-range::after,
+    &-in-view#{$pre}-range-hover-edge-start:not(&-range-hover-edge-start-near-range)::after,
+    &-in-view#{$pre}-range-hover-start::after {
+      left: 6px;
+      border-left: 1px dashed $B2;
+      border-top-left-radius: 4px;
+      border-bottom-left-radius: 4px;
+    }
+
+    // Edge end
+    tr > &-in-view#{$pre}-range-hover:last-child::after,
+    tr > &-in-view#{$pre}-range-hover-start:last-child::after,
+    &-in-view#{$pre}-end#{$pre}-range-hover-edge-end#{$pre}-range-hover-edge-end-near-range::after,
+    &-in-view#{$pre}-range-hover-edge-end:not(&-range-hover-edge-end-near-range)::after,
+    &-in-view#{$pre}-range-hover-end::after {
+      right: 6px;
+      border-right: 1px dashed $B2;
+      border-top-right-radius: 4px;
+      border-bottom-right-radius: 4px;
+    }
+
+    // >>> Disabled
+    &-disabled {
+      pointer-events: none;
+
+      .#{$cellClassName} {
+        color: #bbbecb;
+        background: transparent;
+      }
+
+      &::before {
+        background: #f8f8f8;
+      }
+    }
+
+    &-disabled#{$pre}-today .#{$cellClassName}::before {
+      border-color: rgba(0, 0, 0, 0.25);
+    }
+  }
+
+  &-cell {
+    padding: 3px 0;
+    color: rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+
+    // In view
+    &-in-view {
+      color: $D1;
+    }
+
+    // Disabled
+    &-disabled {
+      cursor: not-allowed;
+    }
+
+    @include picker-cell-inner('#{$picker-cell-inner-cls}')
+  }
+
+  &-decade-panel,
+  &-year-panel,
+  &-quarter-panel,
+  &-month-panel {
+    .#{$picker-prefix-cls}-content {
+      height: 264px;
+    }
+
+    .#{$picker-cell-inner-cls} {
+      padding: 0 8px;
+    }
+
+    .#{$picker-prefix-cls}-cell {
+      &-disabled .#{$picker-cell-inner-cls} {
+        background: #f5f5f5;
+      }
+    }
+  }
+
+  &-quarter-panel {
+    .#{$picker-prefix-cls}-content {
+      height: 56px;
+    }
+  }
+
+  // ======================== Footer ========================
+  &-footer {
+    width: min-content;
+    min-width: 100%;
+    line-height: 42px;
+    text-align: center;
+
+    .#{$picker-prefix-cls}-panel & {
+      border-top: 1px solid $B7;
+    }
+
+    &-extra {
+      padding: 0 12px;
+      line-height: 38px;
+      text-align: left;
+
+      &:not(:last-child) {
+        border-bottom: 1px solid #f0f0f0;
+      }
+    }
+  }
+
+  &-now {
+    text-align: left;
+
+    &-btn {
+      color: $A5;
+      font-size: 12px;
+      cursor: pointer;
+    }
+  }
+
+  &-today-btn {
+    color: $A5;
+    cursor: pointer;
+    font-size: $small;
+
+    &:hover {
+      color: $A5;
+    }
+
+    &:active {
+      color: $A5;
+    }
+
+    &-disabled {
+      &-disabled {
+        cursor: not-allowed;
+        color: rgba(0, 0, 0, 0.25);
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  // ========================================================
+  // =                       Special                        =
+  // ========================================================
+
+  // ===================== Decade Panel =====================
+  &-decade-panel {
+    .#{$picker-cell-inner-cls} {
+      padding: 0 4px;
+    }
+
+    .#{$picker-prefix-cls}-cell::before {
+      display: none;
+    }
+  }
+
+  // ============= Year & Quarter & Month Panel =============
+  &-year-panel,
+  &-quarter-panel,
+  &-month-panel {
+    .#{$picker-prefix-cls}-body {
+      padding: 0 8px;
+    }
+
+    .#{$picker-cell-inner-cls} {
+      width: 60px;
+    }
+
+    .#{$picker-prefix-cls}-cell-range-hover-start::after {
+      left: 14px;
+      border-left: 1px dashed #7ec1ff;
+      border-radius: 2px 0 0 2px;
+
+      .#{$picker-prefix-cls}-panel-rtl & {
+        right: 14px;
+        border-right: 1px dashed #7ec1ff;
+        border-radius: 0 2px 2px 0;
+      }
+    }
+
+    .#{$picker-prefix-cls}-cell-range-hover-end::after {
+      right: 14px;
+      border-right: 1px dashed #7ec1ff;
+      border-radius: 0 2px 2px 0;
+
+      .#{$picker-prefix-cls}-panel-rtl & {
+        left: 14px;
+        border-left: 1px dashed #7ec1ff;
+        border-radius: 2px 0 0 2px;
+      }
+    }
+  }
+
+  // ====================== Week Panel ======================
+  &-week-panel {
+    .#{$picker-prefix-cls}-body {
+      padding: 8px 12px;
+    }
+
+    // Clear cell style
+    .#{$picker-prefix-cls}-cell {
+      &:hover .#{$picker-cell-inner-cls},
+      &-selected .#{$picker-cell-inner-cls},
+      .#{$picker-cell-inner-cls} {
+        background: transparent !important;
+      }
+    }
+
+    &-row {
+      td {
+        transition: background 0.3s;
+      }
+
+      &:hover td {
+        background: #ededed;
+
+        &:first-child {
+          border-radius: 4px 0 0 4px;
+        }
+
+        &:last-child {
+          border-radius: 0 4px 4px 0;
+        }
+      }
+
+      &-selected td,
+      &-selected:hover td {
+        background: $A5;
+
+        &:first-child {
+          border-radius: 4px 0 0 4px;
+        }
+
+        &:last-child {
+          border-radius: 0 4px 4px 0;
+        }
+
+        &.#{$picker-prefix-cls}-cell-week {
+          color: rgba(255, 255, 255, 0.5);
+        }
+
+        &.#{$picker-prefix-cls}-cell-today .#{$picker-cell-inner-cls}::before {
+          border-color: #fff;
+        }
+
+        .#{$picker-cell-inner-cls} {
+          color: #fff;
+        }
+      }
+    }
+  }
+
+  // ====================== Date Panel ======================
+  &-date-panel {
+    .#{$picker-prefix-cls}-body {
+      padding: 8px 12px;
+    }
+
+    .#{$picker-prefix-cls}-content {
+      width: 272px;
+
+      th {
+        width: 36px
+      }
+    }
+  }
+
+  // ==================== Datetime Panel ====================
+  &-datetime-panel {
+    display: flex;
+
+    .#{$picker-prefix-cls}-time-panel {
+      border-left: 1px solid #f0f0f0;
+    }
+
+    .#{$picker-prefix-cls}-date-panel,
+    .#{$picker-prefix-cls}-time-panel {
+      transition: opacity 0.3s;
+    }
+
+    // Keyboard
+    &-active {
+      .#{$picker-prefix-cls}-date-panel,
+      .#{$picker-prefix-cls}-time-panel {
+        opacity: 0.3;
+
+        &-active {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  // ====================== Time Panel ======================
+  &-time-panel {
+    width: auto;
+    min-width: auto;
+
+    .#{$picker-prefix-cls}-content {
+      display: flex;
+      flex: auto;
+      height: 224px;
+    }
+
+    &-column {
+      flex: 1 0 auto;
+      width: 72px;
+      margin: 0;
+      padding: 0;
+      overflow-y: hidden;
+      text-align: left;
+      list-style: none;
+      transition: background 0.3s;
+      //use12Hours
+      .#{$picker-prefix-cls}-use12Hours &:last-child {
+        width: auto;
+
+        > li {
+          .#{$picker-prefix-cls}-time-panel-cell-inner {
+            padding: 0 10px;
+          }
+        }
+      }
+
+      &::after {
+        display: block;
+        height: 196px;
+        content: '';
+
+        .#{$picker-prefix-cls}-datetime-panel & {
+          height: 198px;
+        }
+      }
+
+      &:not(:first-child) {
+        border-left: 1px solid #f0f0f0;
+      }
+
+      &-active {
+        background: rgba(230, 247, 255, 0.2);
+      }
+
+      &:hover {
+        overflow-y: auto;
+      }
+
+      > li {
+        margin: 0;
+        padding: 0;
+
+        &.#{$picker-prefix-cls}-time-panel-cell {
+          .#{$picker-prefix-cls}-time-panel-cell-inner {
+            display: block;
+            width: 100%;
+            height: 28px;
+            margin: 0;
+            padding: 0 0 0 28px;
+            color: #6E7488;
+            line-height: 28px;
+            border-radius: 0;
+            cursor: pointer;
+            transition: background 0.3s;
+
+            &:hover {
+              background: #ededed;
+            }
+          }
+
+          &-selected {
+            .#{$picker-prefix-cls}-time-panel-cell-inner {
+              background: $B5;
+              color: $A5;
+            }
+          }
+
+          &-disabled {
+            .#{$picker-prefix-cls}-time-panel-cell-inner {
+              color: #BBBECB;
+              background: transparent;
+              cursor: not-allowed;
+
+              &:hover {
+                background: transparent;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+_:-ms-fullscreen,
+:root {
+  .#{$picker-prefix-cls}-range-wrapper {
+    .#{$picker-prefix-cls}-month-panel .#{$picker-prefix-cls}-cell,
+    .#{$picker-prefix-cls}-year-panel .#{$picker-prefix-cls}-cell {
+      padding: 21px 0;
+    }
+  }
+}

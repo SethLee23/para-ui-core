@@ -1,0 +1,68 @@
+/**
+* @author Hanz
+* @date 2021/11/23 上午9:50
+* @description
+*/
+@import "../Styles/theme";
+
+.paraui-toggle-button {
+  width: 120px;
+  height: 30px;
+  border-radius: 4px;
+  color: $D1;
+
+  &-text {
+    display: inline-block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &-selected {
+    border-color: $A5;
+    color: $A5;
+
+    &:hover {
+      border-color: $A5;
+      color: $A5;
+    }
+
+    &::before {
+      content: ' ';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      border: 10px solid $A5;
+      border-top-color: transparent;
+      border-left-color: transparent;
+      border-bottom-right-radius: 4px;
+    }
+
+    &::after {
+      content: ' ';
+      position: absolute;
+      bottom: 2px;
+      right: 3px;
+      width: 4px;
+      height: 8px;
+      border: 2px solid $B10;
+      border-top: 0;
+      border-left: 0;
+      border-radius: 2px;
+      transform: rotate(45deg);
+    }
+  }
+
+  &-disabled {
+
+  }
+}
+
+.paraui-togglebutton-group {
+  display: flex;
+  flex-flow: row wrap;
+
+  .paraui-toggle-button {
+    margin: 0 10px
+  }
+}

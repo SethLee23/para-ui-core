@@ -1,0 +1,89 @@
+.transfer {
+  display: flex;
+  font-size: 14px;
+
+  .box {
+    width: 289px;
+    border-radius: 8px;
+    border: 1px solid #abb0b95e;
+    overflow: hidden;
+
+    .box-header {
+      background: #abb0b946;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-left: 10px;
+      height: 44px;
+
+      .count {
+        margin: 0 10px 0 0;
+        color: #999;
+        letter-spacing: 1px;
+      }
+    }
+
+    .context {
+      height: 400px;
+      overflow: auto;
+      scrollbar-base-color: red;
+    }
+
+    .text-field-content {
+      border: none;
+      border-radius: 0;
+      border-bottom: 1px solid #ddd;
+    }
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+    background: #3666D6;
+  }
+
+  // ::-webkit-scrollbar {
+  //   width: 4px;
+  // }
+  .moveBtn {
+    display: flex;
+    height: 414px;
+    flex-direction: column;
+    justify-content: center;
+
+    .btn {
+      cursor: not-allowed;
+      width: 36px;
+      height: 36px;
+      border: 1px solid #ABB0B9;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px 20px;
+
+      svg {
+        font-size: 18px;
+        fill: #ABB0B9
+      }
+    }
+
+    .on {
+      cursor: pointer;
+      border: 1px solid #3666D6;
+
+      svg {
+        fill: #3666D6;
+      }
+    }
+  }
+
+  .context {
+    .item {
+      margin: 0px 12px;
+      line-height: 0;
+      height: 36px;
+      display: flex;
+      align-items: center;
+    }
+  }
+}

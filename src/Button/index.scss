@@ -1,0 +1,355 @@
+/**
+* @author Hanz
+* @date 2021/10/21 下午5:16
+* @description
+*/
+@import "../Styles/theme";
+
+@mixin btn-contained {
+  color: $B10;
+  background-color: $A5;
+  box-shadow: none;
+}
+
+@mixin btn-outlined {
+  color: $D2;
+  background-color: $B10;
+  border: 1px solid $B6;
+  box-shadow: none;
+}
+
+@keyframes loadingSpin {
+  0% {
+    transform: rotate(0);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@mixin btn-icon {
+  & .btn-icon {
+    display: inline-flex;
+    color: inherit;
+
+    svg {
+      color: inherit;
+      font-size: $medium;
+    }
+
+    &.start-icon {
+      margin-right: -3px;
+    }
+
+    &.end-icon {
+      margin-left: -3px;
+    }
+
+    &.loading-icon {
+      margin-right: -3px;
+      animation: loadingSpin 1s infinite linear;
+    }
+  }
+}
+
+@mixin disableBtn {
+  &[disabled] {
+    color: $D3;
+    background-color: $B8;
+    border: 1px solid $B6;
+    box-shadow: none;
+
+    &:hover {
+      background-color: $B8;
+    }
+  }
+}
+
+.paraui-button {
+  min-width: auto;
+  padding: 0 16px;
+  line-height: normal;
+  text-transform: none;
+  border-radius: $radius;
+  font-family: $font-family;
+  font-size: $small;
+  font-weight: $normal;
+
+  &-loading {
+    pointer-events: none;
+  }
+
+  &-contained {
+    @include btn-contained;
+
+    &:hover {
+      background-color: $B2;
+      box-shadow: none;
+    }
+
+    @include disableBtn;
+    @include btn-icon;
+
+    &.paraui-button-dangerous {
+      background-color: $C1;
+    }
+  }
+
+  &-outlined {
+    @include btn-outlined;
+
+    &:hover {
+      color: $A5;
+      border-color: $B4;
+      background-color: $B10;
+      box-shadow: none;
+    }
+
+    @include disableBtn;
+    @include btn-icon;
+
+    &.paraui-button-dangerous {
+      color: $C1;
+      border-color: $C1;
+
+      &:hover {
+        border-color: $C7;
+      }
+    }
+  }
+
+  &-text {
+    @include btn-outlined;
+    color: $A5;
+    background-color: transparent;
+    border: none;
+
+    &:hover {
+      color: $A5;
+      background-color: transparent;
+      box-shadow: none;
+    }
+
+    &[disabled] {
+      color: $D3;
+      background-color: transparent;
+      border: none;
+    }
+
+    @include btn-icon;
+
+    &.paraui-button-dangerous {
+      color: $C1;
+    }
+  }
+
+  &-large {
+    height: 36px;
+  }
+
+  &-medium {
+    height: 32px;
+  }
+
+  &-small {
+    height: 28px;
+  }
+
+  &--disabled {
+    display: inline-block;
+  }
+}
+
+//图标按钮
+.paraui-icon-button {
+  padding: 0;
+  border-radius: $radius;
+
+  &-loading {
+    pointer-events: none;
+
+    & .loading-icon {
+      display: inline-flex;
+      animation: loadingSpin 1s infinite linear;
+    }
+  }
+
+  &-contained {
+    @include btn-contained;
+
+    &:hover {
+      background-color: $B2;
+      box-shadow: none;
+    }
+
+    @include disableBtn;
+
+    & svg {
+      color: inherit;
+      font-size: $medium;
+    }
+
+    &.paraui-icon-button-dangerous {
+      background-color: $C1;
+    }
+  }
+
+  &-outlined {
+    @include btn-outlined;
+
+    &:hover {
+      color: $A5;
+      border-color: $B4;
+      box-shadow: none;
+      background-color: $B10;
+    }
+
+    @include disableBtn;
+
+    & svg {
+      color: inherit;
+      font-size: $medium;
+    }
+
+    &.paraui-icon-button-dangerous {
+      color: $C1;
+      border-color: $C1;
+
+      &:hover {
+        border-color: $C7;
+      }
+    }
+  }
+
+  &-text {
+    color: $A5;
+
+    &:hover {
+      background-color: transparent;
+    }
+
+    &[disabled] {
+      color: $D3;
+
+      &:hover {
+        background-color: transparent;
+      }
+    }
+
+    & svg {
+      color: inherit;
+    }
+
+    &.paraui-icon-button-dangerous {
+      color: $C1;
+    }
+
+    &.paraui-icon-button-large {
+      width: auto;
+      height: auto;
+
+      svg {
+        font-size: 28px;
+      }
+    }
+
+    &.paraui-icon-button-medium {
+      width: auto;
+      height: auto;
+
+      svg {
+        font-size: 24px;
+      }
+    }
+
+    &.paraui-icon-button-small {
+      width: auto;
+      height: auto;
+
+      svg {
+        font-size: 20px;
+      }
+    }
+  }
+
+  &-large {
+    width: 36px;
+    height: 36px;
+  }
+
+  &-medium {
+    width: 32px;
+    height: 32px;
+  }
+
+  &-small {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+//分体式按钮
+.paraui-button-split {
+  display: inline-block;
+
+  .paraui-button {
+    height: 34px;
+
+    &:hover {
+      border-color: $B2;
+    }
+
+    &-split--active {
+      color: $A5;
+      border-color: $B2;
+      box-shadow: none;
+      background-color: $B10;
+    }
+  }
+
+  &-list {
+    padding: 8px 0;
+    margin-top: 8px;
+    border-radius: $radius;
+    box-shadow: $boxShadow;
+    background-color: $B10;
+
+    ul {
+      .split-li {
+        min-width: 140px;
+        padding: 11px 12px;
+        color: $D1;
+        font-size: $small;
+        line-height: 1;
+        cursor: pointer;
+        transition: background-color .3s, color .3s;
+
+        &:hover {
+          background-color: $B8;
+        }
+
+        &.split-li--active {
+          color: $A5;
+
+          &:hover {
+            background-color: $B8;
+          }
+        }
+      }
+
+      .split-li-group:not(:first-child) {
+        position: relative;
+        margin-top: 16px;
+
+        &:before {
+          content: '';
+          position: absolute;
+          top: -8px;
+          left: 8px;
+          right: 8px;
+          border-top: 1px solid $B7;
+        }
+      }
+    }
+  }
+}

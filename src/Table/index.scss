@@ -1,0 +1,540 @@
+@import "../Styles/theme";
+
+.paraui-table {
+  width: 100%;
+  height: 100%;
+  display: inline-block;
+  overflow: auto;
+  background-color: white;
+  font-family: $font-family;
+  font-size: $small;
+  font-weight: $normal;
+
+  & > .table-contain {
+    height: 100%;
+    position: relative;
+
+    // 复选框
+    & .table-checkbox {
+      width: 52px;
+      padding: 0px;
+
+      & > label {
+        vertical-align: middle;
+      }
+    }
+
+    // 单选框
+    & .table-radio {
+      width: 40px;
+      padding: 0;
+      vertical-align: middle;
+
+      & > label {
+        vertical-align: middle;
+      }
+    }
+
+    // 展开
+    & .table-expandable {
+      width: 40px;
+      padding: 0;
+
+      & > svg {
+        vertical-align: middle;
+      }
+    }
+
+    & > table {
+      & > .table-head {
+        width: 100%;
+        height: 50px;
+        white-space: nowrap;
+
+        &.table-head-scroll {
+          & tr {
+            & th {
+              max-width: 240px;
+            }
+          }
+        }
+
+        tr {
+          height: 100%;
+
+          th {
+            padding: 0;
+            font-weight: 700;
+            font-size: $small;
+            background-color: $Z1;
+            border-color: $B8;
+
+            &:hover {
+              background-color: $Z2;
+            }
+          }
+        }
+
+        & .table-header-box {
+          height: 49px;
+          line-height: 49px;
+          position: relative;
+          padding: 0 10px;
+
+          & > .table-header-title {
+            height: 100%;
+
+            & > span {
+              height: 100%;
+              display: inline-block;
+            }
+
+            & > .table-header-title-label {
+              width: 100%;
+              color: $D2;
+              font-weight: 700;
+              font-size: $small;
+            }
+
+            & > .table-sort-svg {
+              line-height: 0;
+              width: 12px;
+              margin-left: 5px;
+              white-space: pre-wrap;
+              vertical-align: top;
+              height: inherit;
+              padding-top: 15px;
+
+              & > svg {
+                font-size: 12px;
+                color: $D2;
+              }
+
+              & > .up-svg {
+                position: relative;
+              }
+
+              & > .down-svg {
+                position: relative;
+                top: -5px
+              }
+            }
+          }
+
+          // 筛选
+          & > .table-header-filter {
+            position: absolute;
+            right: 0;
+            top: 0;
+            cursor: pointer;
+            width: 28px;
+
+            &.table-header-filter-select {
+              & > svg {
+                color: $A5;
+              }
+            }
+
+            &.table-header-filter-show {
+              background-color: $B5;
+
+              & > svg {
+                color: $A5;
+              }
+            }
+
+            &:hover {
+              background-color: $Z3;
+
+              & > svg {
+                color: $A5;
+              }
+            }
+
+            & > svg {
+              font-size: 14px;
+              color: $D2;
+              margin-left: 7px;
+              position: relative;
+              top: 2px;
+            }
+          }
+
+          // 排序
+          &.table-header-box-sort {
+            cursor: pointer;
+
+            & > .table-header-title {
+              & > .table-header-title-label {
+                max-width: calc(100% - 18px);
+                width: auto;
+              }
+            }
+          }
+
+          // 过滤
+          &.table-header-box-filter {
+            & > .table-header-title {
+              margin-right: 18px;
+            }
+          }
+
+          // 升序
+          &.table-header-box-sort-asc {
+            & > .table-header-title {
+              & > .table-sort-svg {
+                & > .up-svg {
+                  color: $A5;
+                }
+              }
+            }
+          }
+
+          // 降序
+          &.table-header-box-sort-desc {
+            & > .table-header-title {
+              & > .table-sort-svg {
+                & > .down-svg {
+                  color: $A5;
+                }
+              }
+            }
+          }
+        }
+
+        & .show-colums {
+          width: 56px;
+          cursor: pointer;
+          border-left: 1px solid $B8;
+
+          & > svg {
+            font-size: 24px;
+            color: $D2;
+            position: relative;
+            top: 5px;
+          }
+
+          &:hover {
+            & > svg {
+              color: $A5;
+            }
+          }
+        }
+
+        &.table-head-inside {
+        }
+
+        &.table-head-outside {
+          tr {
+            th {
+              background-color: white;
+            }
+          }
+
+          & .table-header-box {
+            & > .table-header-filter {
+              background-color: white;
+            }
+          }
+        }
+      }
+
+      & > .table-body {
+        width: 100%;
+
+        &.table-body-scroll {
+          tr {
+            td {
+              max-width: 240px;
+            }
+          }
+        }
+
+        /*.table-body-row {
+          &:nth-of-type(2n) {
+            background-color: $B9;
+          }
+        }*/
+
+        tr {
+          height: 56px;
+
+          &:nth-of-type(2n) {
+            background-color: $B9;
+          }
+
+          &:hover {
+            background-color: $B5;
+          }
+
+          td {
+            padding: 0 10px;
+            fontWeight: 400;
+            font-size: $small;
+            white-space: nowrap;
+            border: 0;
+            // 内容
+            &.table-content-columms {
+              &.table-content-columms-asc {
+
+              }
+
+              &.table-content-columms-desc {
+
+              }
+            }
+          }
+
+          .table-expandable {
+            & > svg {
+              transition: all .3s;
+              cursor: pointer;
+              font-size: $small;
+              color: $D2;
+
+              &:hover {
+                color: $A5;
+              }
+            }
+
+            & > .expand {
+              transform: rotate(180deg);
+              color: $A5;
+            }
+          }
+        }
+
+        .more-table-row {
+          cursor: pointer;
+
+          .more-btn {
+            color: $A5;
+            font-size: $small;
+          }
+        }
+      }
+    }
+  }
+
+  // 分页
+  & > .paraui-table-pagination {
+    width: 100%;
+    height: 60px;
+    padding-right: 10px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end
+  }
+
+  // 有分页
+  &.table-pagination {
+    & > .table-contain {
+      height: calc(100% - 60px);
+    }
+  }
+
+  // 显示列在表头
+  &.table-columns-inside {
+  }
+
+  // 显示列在外面
+  &.table-columns-outside {
+    &.table-pagination {
+      & > .table-contain {
+        height: calc(100% - 60px - 50px);
+      }
+    }
+  }
+}
+
+// 表头显示列
+.paraui-table-show-colums-popover {
+  font-family: $font-family;
+  font-size: $small;
+  font-weight: $normal;
+
+  & > div:nth-of-type(3), & > div:nth-of-type(2) {
+    margin-top: 5px;
+    width: 200px;
+
+    & > .show-colums-select {
+      & > .show-colums-select-box {
+        & > .show-colums-select-item {
+          height: 36px;
+          line-height: 36px;
+          cursor: pointer;
+          display: flex;
+          padding: 0 4px;
+
+          & > label {
+            width: 32px;
+            display: flex;
+            justify-content: center
+          }
+
+          & > span {
+            color: $D2;
+            font-size: $small;
+            display: inline-block;
+            width: calc(100% - 32px);
+          }
+
+          &:hover {
+            & > span {
+              color: $A5;
+            }
+
+            & > label {
+              .rc-checkbox-inner {
+                border-color: $A5;
+              }
+            }
+          }
+
+          &.show-colums-select-item-select {
+            & > span {
+              color: $A5;
+            }
+
+            & > label {
+              .rc-checkbox-inner {
+                border-color: $A5;
+              }
+            }
+          }
+        }
+      }
+
+      & > .show-colums-select-footer {
+        height: 45px;
+        border-top: 1px solid $B7;
+        text-align: center;
+
+        & > button {
+          width: 100%;
+          height: 100%;
+          border: 0;
+
+          & > span {
+            font-size: $small;
+
+            & > span {
+              margin-right: 5px;
+
+              svg {
+                font-size: $small;
+                color: $D2;
+              }
+            }
+          }
+
+          &:hover {
+            & > span {
+              & > span {
+                svg {
+                  color: $A5;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// 过滤
+.paraui-filter-popover {
+  font-family: $font-family;
+  font-size: $small;
+  font-weight: $normal;
+
+  & > div:nth-of-type(3), & > div:nth-of-type(2) {
+    margin-top: 5px;
+    width: 200px;
+
+    & > .filter-select {
+      & > .filter-select-box {
+        & > .filter-select-item {
+          height: 36px;
+          line-height: 36px;
+          cursor: pointer;
+          display: flex;
+          padding: 0 4px;
+
+          & > label {
+            width: 32px;
+            display: flex;
+            justify-content: center
+          }
+
+          & > span {
+            color: $D2;
+            font-size: $small;
+            display: inline-block;
+            width: calc(100% - 32px);
+          }
+
+          &:hover {
+            & > span {
+              color: $A5;
+            }
+
+            & > label {
+              .rc-checkbox-inner {
+                border-color: $A5;
+              }
+            }
+          }
+
+          &.filter-select-item-select {
+            & > span {
+              color: $A5;
+            }
+
+            & > label {
+              .rc-checkbox-inner {
+                border-color: $A5;
+              }
+            }
+          }
+        }
+      }
+
+      & > .filter-select-footer {
+        height: 45px;
+        border-top: 1px solid $B7;
+        text-align: center;
+
+        & > button {
+          width: 50%;
+          height: 100%;
+          border: 0;
+
+          & > span {
+            font-size: $small;
+
+            & > span {
+              margin-right: 5px;
+
+              svg {
+                font-size: $small;
+                color: $D2;
+              }
+            }
+          }
+
+          &:hover {
+            & > span {
+              & > span {
+                svg {
+                  color: $A5;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

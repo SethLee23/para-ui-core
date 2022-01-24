@@ -1,0 +1,14 @@
+
+.#{$picker-prefix-cls}-wrapper {
+  position: relative;
+
+  .#{$picker-prefix-cls}-error {
+    border-color: $C1;
+  }
+
+  .#{$picker-prefix-cls}-helperText {
+    margin: 5px 0 0 12px;
+    color: $C1;
+    font-size: $small;
+  }
+}

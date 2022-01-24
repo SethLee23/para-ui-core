@@ -1,0 +1,54 @@
+/**
+* @author Hanz
+* @date 2021/11/8 下午7:33
+* @description
+*/
+@import "../Styles/theme";
+
+.paraui-timeline {
+
+  &-alternate {
+    &:before {
+      padding: 0 12px;
+    }
+  }
+
+  &-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    background-color: $A5;
+
+    &--disabled {
+      background-color: $B6;
+
+      svg {
+        color: $B6;
+      }
+    }
+  }
+
+  &-dot-custom {
+    margin: 0;
+    color: transparent;
+    border: none;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  &-content {
+    color: $D1;
+    padding: 0 12px;
+    font-size: $small;
+
+    &--disabled {
+      color: $D3;
+    }
+  }
+
+  &-connector {
+    width: 1px;
+    background-color: $B7;
+  }
+}

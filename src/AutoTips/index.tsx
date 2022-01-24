@@ -1,0 +1,67 @@
+/**
+ * @author linhd
+ * @date 2021/8/9 15:15
+ * @description 超出...
+ */
+import React, {FunctionComponent, useRef, useState, useEffect} from 'react';
+import Tooltip from '../Tooltip';
+import './index.scss';
+
+export interface AutoTipsProps {
+    /** 样式class */
+    className?: string;
+    /** 超出显示的内容 */
+    tips?: string;
+    /** 定位方向 */
+    placement?: "top-start" | "bottom-end" | "bottom-start" | "bottom" | "left-end" | "left-start" | "left" | "right-end" | "right-start" | "right" | "top-end" | "top" | undefined;
+}
+
+const AutoTips: FunctionComponent<AutoTipsProps> = (props) => {
+    const {
+        children,
+        placement = "bottom-start",
+        tips = '',
+        className = ''
+    } = props;
+    const tipsElm: any = useRef<any>();
+    const [tTips, setTTips] = useState<string>('');
+
+    useEffect(() => {
+        setTTips(tips)
+    }, [tips])
+
+    // 鼠标移入事件
+    const mouseHover = (e: any) => {
+        if (tipsElm.current && tipsElm.current.scrollWidth > tipsElm.current.offsetWidth) {
+            setTTips(tips || tipsElm.current.innerText);
+        } else {
+            setTTips('');
+        }
+    }
+
+    // 处理class
+    const handClass = (): string => {
+        let str: string = 'paraui-auto-tips';
+        if (className) str += ' ' + className;
+        return str;
+    }
+
+    return (
+        <div
+            ref={tipsElm}
+            className={handClass()}
+            onMouseOver={mouseHover}
+        >
+            <Tooltip
+                title={tTips}
+                placement={placement}
+            >
+                <div className="auto-tips-content">
+                    {children}
+                </div>
+            </Tooltip>
+        </div>
+    )
+}
+
+export default AutoTips;

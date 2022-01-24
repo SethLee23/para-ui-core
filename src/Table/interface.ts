@@ -1,0 +1,178 @@
+/**
+ * @author linhd
+ * @date 2021/8/6 11:05
+ * @description 表格
+ */
+import {ReactNode} from 'react';
+
+/** 任意类型 */
+export interface Anyjson {
+    [name: string]: any
+}
+
+/** 请求方式枚举 */
+export type MethodType = 'Post' | 'Get';
+
+/** 排序方式枚举 asc 升序 desc 降序 not 没有 */
+export type OrderType = 'asc' | 'desc' | undefined;
+
+/** 表格头部复选框选中状态 全选 / 半选 / 不选 */
+export type SelectStatus = 'all' | 'half' | 'not'; //
+
+/** 嵌套表格状态 */
+export type ExpandableStatus = 'develop' | 'retract' | undefined; // 展开 / 收起
+
+/** 对齐方式 */
+export type AlignType = 'left' | 'center' | 'right';
+
+/** 渲染数据参数 */
+export interface HeadDataProps {
+    /** 数据属性 */
+    name?: string;
+    /** 显示名 */
+    label?: string;
+    /** 是否排序 */
+    sort?: boolean;
+    /** 渲染函数 (跟表格tableCell参数互斥) */
+    render?: (item: any) => ReactNode;
+    /** 对齐方式 */
+    align?: any;
+    /** 是否过滤 */
+    filter?: boolean;
+    /** 枚举 */
+    enums?: any[];
+    /** 是否显示字段 */
+    selected?: boolean;
+
+    [name: string]: any;
+}
+
+/** 表格头部跟表格主题 文件公用参数 */
+export interface TableHeadBodyPublicProps {
+    /** 表头数据 */
+    headData?: HeadDataProps[];
+    /** 是否嵌套 */
+    expandable?: Function;
+    /** 是否开启复选宽 */
+    check?: boolean;
+    /** 是否开启单选 */
+    radio?: boolean;
+    /** 对齐方式 */
+    align?: AlignType;
+    /** 操作栏 */
+    operate?: HeadDataProps;
+    /** 是否显示列 外 里面 不显示 */
+    showColumns?: 'outside' | 'inside' | false;
+    /** 是否等分表格,出滚动条 */
+    fixedTable?: boolean;
+    /** 排序字段 */
+    orderFieldArr?: string[];
+    /** 排序方式 */
+    orderTypeArr?: OrderType[];
+    /** 是否排序 */
+    sortTable?: boolean
+}
+
+/** 表格参数 */
+export interface TableProps extends TableHeadBodyPublicProps {
+    /** 刷新表格 */
+    refresh?: any;
+    /** 指定每行key */
+    rowKey?: string;
+    /** 请求地址 */
+    url?: string;
+    /** 请求上下文 */
+    ctx?: string;
+    /** 请求方式 */
+    method?: MethodType;
+    /** 本地数据源 */
+    data?: Anyjson | [];
+    /** 页数 */
+    page?: number;
+    /** 一页条数 */
+    size?: number;
+    /** 搜索条件 */
+    search?: Anyjson | string;
+    /** 每页显示的条数选择 */
+    sizeArr?: number[];
+    /** 是否分页 */
+    pagination?: boolean;
+    /** 渲染表格一行数据 (跟表格头部head里面的render参数互斥) */
+    tableCell?: (row: any, params: any) => ReactNode;
+    /** 请求回调参数 requestCallback(data, cb) cb(data) 需要回调数据回来 */
+    requestCallback?: (data: any, cb: (data: any) => void) => void;
+    /** 默认复选框选中值 */
+    checkDefaultValue?: any[];
+    /** 设置复选框选中值 */
+    setCheck?: (arr: any, data: any) => void;
+    /** 默认单选选中值 */
+    radioDefaultValue?: string | number;
+    /** 设置单选框选中值 */
+    setRadio?: (val: any, data: any) => void;
+    /** 多选记住分页数据 */
+    checkRememberPage?: boolean;
+    /** 选择框禁用 */
+    disabledArr?: Array<string | number>;
+    /** 是否开启排序 */
+    sortTable?: boolean;
+    /** 是否过滤 */
+    filter?: boolean;
+    /** 处理请求参数 */
+    paramsCallback?: (data: any, cb: (handObj: ReqProps) => void) => void;
+    /** 操作列 */
+    operate?: HeadDataProps;
+    /** 用来格式化内容 */
+    formatter?: (row: any, item: any, val: any, index: number) => ReactNode;
+    /** 样式class */
+    className?: string;
+    /** 用来计算表格行数 */
+    lineHeight?: number;
+    /** 是否自动计算表格函数 */
+    autoSize?: boolean;
+    /** 加载更多 */
+    loadMore?: boolean;
+    /** 加载更多自定义 */
+    loadMoreRender?: ReactNode;
+    /** 点击加载更多 */
+    onClickMore?: () => void;
+    /** 默认展开项 */
+    expandValue?: string[];
+    /** 展开多个 */
+    expandMultiple?: boolean;
+    /** 禁用展开项 */
+    disabledExpand?: string[];
+    /** 展开事件 */
+    onExpand?: (row: any, status: ExpandableStatus) => void;
+    /** 是否展开所有行 */
+    defaultExpandAllRows?: boolean;
+    /** 勾选列事件 a当前显示列 b当前点击项数据 */
+    onClickColumns?: (a: any[], b?: any) => void;
+
+    [key: string]: any;
+}
+
+export interface ExpandableRowItem {
+    /** 当前嵌套行id */
+    id?: string;
+    /** develop | retract 当前嵌套行状态 (develop 展开) */
+    status?: ExpandableStatus;
+}
+
+/** 存放展开嵌套表格数据 */
+export interface ExpandableRow {
+    [name: string]: ExpandableRowItem
+}
+
+/** 请求接口 */
+export interface ReqProps {
+    /** 请求方式 */
+    method: MethodType;
+    /** 请求地址 */
+    url: string;
+    /** 请求上下文 */
+    ctx?: string;
+    /** 请求参数 */
+    data?: any;
+
+    [name: string]: any;
+}

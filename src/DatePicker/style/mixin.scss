@@ -1,0 +1,114 @@
+@mixin reset-component {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: $D1;
+  font-size: $small;
+  font-variant: tabular-nums;
+  line-height: 1.5715;
+  list-style: none;
+  font-feature-settings: 'tnum';
+}
+
+@mixin hover {
+  border-color: $B7;
+  border-right-width: 1px !important;
+}
+
+@mixin placeholder {
+  &::-moz-placeholder {
+    opacity: 1;
+  }
+
+  &::placeholder {
+    color: $D3;
+    font-size: $small;
+  }
+
+  &:placeholder-shown {
+    text-overflow: ellipsis;
+  }
+}
+
+@mixin active {
+  border-color: $A5;
+  border-right-width: 1px !important;
+  outline: 0;
+}
+
+@mixin disabled {
+  color: $D1;
+  background-color: $B8;
+  cursor: not-allowed;
+  opacity: 1;
+
+  &:hover {
+    border-color: $B6;
+    border-right-width: 1px !important;
+  }
+}
+
+@mixin input {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 11px;
+  color: $D1;
+  font-size: $small;
+  line-height: 1.5715;
+  background-color: $B10;
+  background-image: none;
+  transition: all 0.3s;
+  @include placeholder; // Reset placeholder
+
+  &:hover {
+    @include hover;
+  }
+  &:focus,
+  &-focused {
+    @include active;
+  }
+
+  &-disabled {
+    @include disabled;
+  }
+
+  &[disabled] {
+    @include disabled;
+  }
+
+  &-borderless {
+    &,
+    &:hover,
+    &:focus,
+    &-focused,
+    &-disabled,
+    &[disabled] {
+      background-color: transparent;
+      border: none;
+      box-shadow: none;
+    }
+  }
+
+  // Reset height for `textarea`s
+  &textarea {
+    max-width: 100%;
+    height: auto;
+    min-height: 32px;
+    line-height: 1.5715;
+    vertical-align: bottom;
+    transition: all 0.3s, height 0s;
+  }
+
+  // Size
+  &-lg {
+    padding: 6.5px 11px;
+    font-size: 16px;
+  }
+
+  &-sm {
+    padding: 0px 7px;
+  }
+}
+

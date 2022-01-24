@@ -1,0 +1,116 @@
+/**
+ * @author Hanz
+ * @date 2021/11/23 上午9:44
+ * @description toggleButton
+ */
+import React, {FunctionComponent, useLayoutEffect, useRef, useState} from "react";
+import Button from "../Button";
+import ToggleButtonGroup, {ToggleButtonGroupProps} from './ToggleButtonGroup';
+import Tooltip from '../Tooltip';
+import {UUID} from 'para-lib';
+import clsx from "clsx";
+import './index.scss';
+
+//切换按钮属性
+export interface ToggleButtonProps {
+    /**
+     * 类名
+     */
+    className?: string;
+    /**
+     * 样式
+     */
+    style?: React.CSSProperties;
+    /**
+     * 子节点
+     */
+    children?: string;
+    /**
+     * 禁用
+     */
+    disabled?: boolean;
+    /**
+     * 是否选中
+     */
+    selected?: boolean;
+    /**
+     * value
+     */
+    value?: any;
+    /**
+     * 点击回调
+     * @param event
+     * @param value
+     */
+    onClick?: (event: React.MouseEvent, value: any) => void;
+}
+
+//切换按钮
+export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
+    const {className, style, children, disabled = false, selected = false, value, onClick} = props;
+    const [hasTip, setHasTip] = useState<boolean>(false);
+    const id = useRef<string>(UUID()).current;
+
+    //className
+    const cls = clsx('paraui-toggle-button', className, {
+        'paraui-toggle-button-selected': selected,
+        'paraui-toggle-button-disabled': disabled
+    });
+
+    //点击事件
+    const handleClick = (evt: React.MouseEvent) => {
+        if (onClick) onClick(evt, value);
+    };
+
+    useLayoutEffect(() => {
+        let btn: HTMLButtonElement | null = document.querySelector(`[data-id="${id}"]`);
+        if (!btn) return;
+        let span: any = document.createElement('span');
+        span.textContent = children;
+        document.body.appendChild(span);
+        if (span.offsetWidth > (btn.offsetWidth - 16 * 2)) {
+            setHasTip(true);
+        }
+        span?.remove();
+
+    }, []);
+
+    //渲染
+    const renderToggleButton = () => {
+        let btn = (
+            <Button
+                data-id={id}
+                variant={'outlined'}
+                size={'medium'}
+                style={style}
+                className={cls}
+                disabled={disabled}
+                value={value}
+                onClick={handleClick}>
+                    <span className={'paraui-toggle-button-text'}>
+                        {children}
+                    </span>
+            </Button>
+        );
+        if (hasTip) {
+            return (
+                <Tooltip title={children as string}>
+                    <span>
+                        {btn}
+                    </span>
+                </Tooltip>
+            );
+        }
+        return btn;
+    };
+
+    return (
+        <>
+            {renderToggleButton()}
+        </>
+    );
+};
+
+export type {ToggleButtonGroupProps};
+export {ToggleButtonGroup};
+export default ToggleButton;

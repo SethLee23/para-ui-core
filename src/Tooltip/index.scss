@@ -1,0 +1,28 @@
+/**
+* @author Hanz
+* @date 2021/10/21 下午5:03
+* @description
+*/
+@import "../Styles/theme";
+
+.paraui-tooltip {
+
+  > div {
+    font-size: $small;
+    color: $B10;
+    background-color: $D2;
+  }
+
+  &-left-right {
+    > div {
+      margin: 0 8px;
+    }
+  }
+
+  &-top-bottom {
+    > div {
+      margin: 8px 0;
+    }
+  }
+
+}

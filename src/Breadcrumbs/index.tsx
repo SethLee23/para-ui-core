@@ -1,0 +1,204 @@
+/**
+ * @author linhd
+ * @date 2021/8/3 10:59
+ * @description 面包屑
+ */
+import React, {FunctionComponent, useState, useEffect, useRef, useMemo, ReactNode, Fragment} from 'react';
+import {
+    Popover
+} from '@material-ui/core';
+import More from '@para-ui/icons/More';
+import {UUID} from 'para-lib';
+import './index.scss';
+
+export interface listOptions {
+    /** 每一项显示名 */
+    label: ReactNode,
+
+    [name: string]: any
+}
+
+export interface BreadcrumbsProps {
+    /** 初始化数据 */
+    list: listOptions[];
+    /** 中间符号 */
+    separator?: string;
+    /** 样式class */
+    className?: string;
+    /** 弹出框样式class */
+    popoverClassName?: string;
+    /** 是否收缩 */
+    isShrink?: boolean;
+    /**
+     * 点击菜单
+     * @param ops 当前点击菜单数据
+     */
+    onClickItem?: (ops: listOptions) => void;
+}
+
+export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: BreadcrumbsProps) => {
+    const {
+        className,
+        list,
+        separator = '/',
+        popoverClassName,
+        isShrink = true,
+        onClickItem
+    } = props;
+    const [classStr] = useState<string>('breadcrumbs-' + UUID());
+    const [listCom, setListCom] = useState<any[]>([]);
+    const [oneNum, setOneNum] = useState<number>(0);
+    const [open, setOpen] = useState<boolean>(false);
+    const ref: any = useRef();
+
+    useEffect(() => {
+        setTimeout(() => {
+            const dom: any = document.querySelector('.' + classStr);
+            if (dom) setOneNum(dom.offsetWidth);
+        })
+        setListCom([...list]);
+    }, [list])
+
+    useEffect(() => {
+        if (isShrink) {
+            setTimeout(() => {
+                changeSize();
+            })
+            window.addEventListener("resize", changeSize);
+        } else window.removeEventListener("resize", changeSize);
+        return () => {
+            window.removeEventListener("resize", changeSize);
+        }
+    }, [listCom, oneNum, isShrink]);
+
+    const changeSize = () => {
+        const refDom: any = document.querySelector('.' + classStr);
+        if (refDom && oneNum) {
+            if (refDom.parentNode && refDom.parentNode.offsetWidth > oneNum) {
+                if (list.length !== listCom.length) {
+                    setListCom([...list]);
+                    setOpen(false);
+                }
+            } else {
+                // 滚动
+                const arr: any = [];
+                arr.push(list[0]);
+                arr.push({
+                    more: 'more-breadcrumbs'
+                });
+                arr.push(list[list.length - 1]);
+                if (arr.length !== listCom.length) {
+                    setListCom([...arr]);
+                }
+            }
+        }
+    }
+
+    // 点击菜单
+    const handleClick = (item: listOptions) => () => {
+        if (item.more === 'more-breadcrumbs') {
+            setOpen(true);
+        } else {
+            if (onClickItem) onClickItem(item);
+        }
+    }
+
+    // 处理弹出框className
+    const popoverHandClass = (): string => {
+        let str: string = 'paraui-breadcrumbs-popover';
+        if (popoverClassName) str += ' ' + popoverClassName;
+        return str;
+    }
+
+    // 关闭弹出菜单
+    const handleClose = () => {
+        setOpen(false);
+    }
+
+    // 处理className
+    const handClass = (): string => {
+        let str: string = 'paraui-breadcrumbs ' + classStr;
+        if (className) str += ' ' + className;
+        return str;
+    }
+
+    const popoverMemo = useMemo(() => {
+        return open && <Popover
+            open={open}
+            anchorEl={ref.current}
+            onClose={handleClose}
+            anchorOrigin={{
+                vertical: 'bottom',
+                horizontal: 'left',
+            }}
+            transformOrigin={{
+                vertical: 'top',
+                horizontal: 'left',
+            }}
+            className={popoverHandClass()}
+        >
+            <div
+                className={handClass()}
+            >
+                {
+                    list.map((item: any, index: number) => {
+                        const showSeparator: boolean = list.length - 1 !== index;
+                        return (
+                            <Fragment key={index}>
+                                <div
+                                    onClick={handleClick(item)}
+                                    className={index === (list.length - 1) ? 'current-breadcrumbs breadcrumbs-item' : 'breadcrumbs-item'}
+                                >
+                                    {item.label}
+                                </div>
+                                {showSeparator && <div className='breadcrumbs-separator'>{separator}</div>}
+                            </Fragment>
+                        )
+                    })
+                }
+            </div>
+        </Popover>
+    }, [open, ref, separator, list, popoverClassName])
+
+    return (
+        <div
+            className={handClass()}
+            ref={ref}
+        >
+            {
+                listCom.map((item: any, index: number) => {
+                    const showSeparator: boolean = listCom.length - 1 !== index;
+                    if (item.more === 'more-breadcrumbs') {
+                        // 更多
+                        return (
+                            <Fragment key={index}>
+                                <div
+                                    onClick={handleClick(item)}
+                                    className="more-breadcrumbs"
+                                >
+                                    <More/>
+                                </div>
+                                {showSeparator && <div className='breadcrumbs-separator'>{separator}</div>}
+                            </Fragment>
+                        )
+                    }
+                    return (
+                        <Fragment key={index}>
+                            <div
+                                onClick={handleClick(item)}
+                                className={index === (listCom.length - 1) ? 'current-breadcrumbs breadcrumbs-item' : 'breadcrumbs-item'}
+                            >
+                                {item.label}
+                            </div>
+                            {showSeparator && <div className='breadcrumbs-separator'>{separator}</div>}
+                        </Fragment>
+                    )
+                })
+            }
+            {/* 更多弹框 */}
+            {popoverMemo}
+        </div>
+    )
+}
+
+export default Breadcrumbs;

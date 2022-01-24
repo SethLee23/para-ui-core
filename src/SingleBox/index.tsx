@@ -1,0 +1,148 @@
+/**
+ * @author linhd
+ * @date 2021/8/23 14:20
+ * @description 单值框
+ */
+import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
+import TextField from '../TextField';
+import Plus from "@para-ui/icons/Plus";
+import Delete from "@para-ui/icons/Delete";
+import './index.scss';
+
+export interface SingleBoxProps {
+    /** 样式class */
+    className?: string;
+    /** 大小 */
+    size?: 'small' | 'medium' | 'large';
+    /** 标题 */
+    label?: ReactNode;
+    /** 标题提示 */
+    labelSign?: ReactNode;
+    /** 提示语 */
+    placeholder?: string;
+    /** 是否禁用 */
+    disabled?: boolean;
+    /** 是否必填 */
+    required?: boolean;
+    /** 是否错误模式 */
+    error?: boolean;
+    /** 错误文本 */
+    helperText?: ReactNode;
+    /** 默认值 不受控 */
+    defaultValue?: string[];
+    /** 默认值 多选时为数组 单选单值 受控 */
+    value?: string[];
+    /** 改变值 */
+    onChange?: (val: string[]) => void;
+}
+
+export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxProps) => {
+    const {
+        className,
+        size = 'large',
+        placeholder = '',
+        label = '',
+        labelSign,
+        disabled = false,
+        required = false,
+        error = false,
+        helperText = '',
+        value,
+        onChange
+    } = props;
+    const [valueCom, setValueCom] = useState<string[]>([]);
+
+    useEffect(() => {
+        if (props.defaultValue !== undefined) setValueCom([...props.defaultValue]);
+    }, [])
+
+    useEffect(() => {
+        if (value !== undefined) setValueCom([...value]);
+    }, [value])
+
+    /** 增加 */
+    const add = () => {
+        if (disabled) return;
+        valueCom.push('');
+        if (props.value === undefined) setValueCom([...valueCom]);
+        onChange && onChange(valueCom);
+    }
+
+    /** 删除 */
+    const del = (index: number) => () => {
+        if (disabled) return;
+        valueCom.splice(index, 1);
+        if (props.value === undefined) setValueCom([...valueCom]);
+        onChange && onChange(valueCom);
+    }
+
+    /**
+     * 改变输入框
+     * @param index
+     */
+    const changeInput = (index: number) => (event: React.ChangeEvent<HTMLInputElement>) => {
+        valueCom[index] = event.target.value;
+        if (props.value === undefined) setValueCom([...valueCom]);
+        onChange && onChange(valueCom);
+    }
+
+    /**
+     * 处理label
+     * */
+    const handLabel = (): ReactNode => {
+        if (!label) return null;
+        return (
+            <label className="single-box-label">
+                {label}
+                {required && <span className='single-box-label-required'>*</span>}
+                {labelSign && <span>{labelSign}</span>}
+            </label>
+        )
+    }
+
+    /** 处理class */
+    const handClass = (): string => {
+        let str: string = 'paraui-single-box single-box';
+        if (className) str += ' ' + className;
+        if (size) str += ' single-box-' + size;
+        if (error) str += ' single-box-error';
+        if (disabled) str += ' single-box-disabled';
+        return str;
+    }
+
+    return (
+        <div className={handClass()}>
+            {/* label */}
+            {handLabel()}
+            {/* 内容 */}
+            <div className="single-box-content">
+                {
+                    valueCom.map((item: string, index: number) => {
+                        return (
+                            <div className="single-box-content-item" key={index}>
+                                <TextField
+                                    disabled={disabled}
+                                    value={item}
+                                    placeholder={placeholder}
+                                    size={size}
+                                    onChange={changeInput(index)}
+                                />
+                                <span className="single-box-content-item-svg">
+                                    <Delete onClick={del(index)}/>
+                                </span>
+                            </div>
+                        )
+                    })
+                }
+            </div>
+            {/* 加 */}
+            <div className="single-box-add" onClick={add}>
+                <Plus/>
+            </div>
+            {/* error */}
+            {helperText && <p className="single-box-error">{helperText}</p>}
+        </div>
+    )
+}
+
+export default SingleBox;

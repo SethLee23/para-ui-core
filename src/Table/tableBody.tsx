@@ -1,0 +1,385 @@
+/**
+ * @author linhd
+ * @date 2021/8/6 11:06
+ * @description 表格内容
+ */
+import React, {FunctionComponent, useEffect, useState, Fragment, useMemo, useCallback} from 'react';
+import {
+    TableBody as MuiTableBody,
+    TableRow,
+    TableCell
+} from '@material-ui/core';
+import Checkbox from '../Checkbox';
+import Radio from '../Radio';
+import AutoTips from '../AutoTips';
+import Down from '@para-ui/icons/Down';
+import {Anyjson, ExpandableRow, ExpandableStatus, ExpandableRowItem} from './interface';
+import {TableBodyProps} from './tableBodyInterface';
+
+export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyProps) => {
+    const {
+        rowData = [],
+        rowKey = 'key',
+        check,
+        radio,
+        tableCell,
+        expandable,
+        headData = [],
+        disabledJson = {},
+        checkJson = {},
+        radioValue,
+        selectCheck,
+        selectRadio,
+        align,
+        operate,
+        showColumns,
+        fixedTable,
+        formatter,
+        orderFieldArr = [],
+        orderTypeArr = [],
+        sortTable,
+        loadState,
+        loadMore,
+        loadMoreRender,
+        onClickMore,
+        total,
+        page,
+        currentRowsPerPage,
+        changePage,
+        loadMoreUrl,
+        expandMultiple = false,
+        expandValue = [],
+        disabledExpand = [],
+        defaultExpandAllRows = false,
+        onExpand
+    } = props;
+    const [expandableColSpan, setExpandableColSpan] = useState<number>(0); // 嵌套表格合并列数
+    const [expandableRow, setExpandableRow] = useState<ExpandableRow>({}); // 当前哪行展开表格嵌套
+    const [showMoreBtn, setShowMoreBtn] = useState<boolean>(true); // 加载更多
+    const [disabledExpandJson, setDisabledExpand] = useState<{ [name: string]: boolean }>({}); // 禁用加减部分嵌套
+
+    // 默认是否展开所有
+    useEffect(() => {
+        if (!defaultExpandAllRows) {
+            setExpandableRow({});
+            return;
+        }
+        const json: any = {};
+        for (let i = 0, l = rowData.length; i < l; i++) {
+            const item: any = rowData[i] || {};
+            const id: string = item[rowKey];
+            json[id] = {
+                id,
+                status: 'develop'
+            }
+        }
+        setExpandableRow(json);
+    }, [defaultExpandAllRows, rowData, rowKey])
+
+    // 监听展开表格
+    // 如果直接写expandMultiple, expandValue回死循环
+    useEffect(() => {
+        const json: any = {};
+        let expandValueHand: string[] = expandValue;
+        // 只展开一个,去第一个值
+        if (!expandMultiple && expandValue.length > 0) {
+            expandValueHand = [expandValue[0]];
+        }
+        for (let i = 0, l = expandValueHand.length; i < l; i++) {
+            const id: string = expandValueHand[i];
+            json[id] = {
+                id,
+                status: 'develop'
+            }
+        }
+        setExpandableRow(json);
+    }, [props.expandMultiple, props.expandValue, rowData])
+
+    // 监听禁用嵌套 props.disabledExpand 防止死循环
+    useEffect(() => {
+        const json: { [name: string]: boolean } = {};
+        for (let i = 0, l = disabledExpand.length; i < l; i++) {
+            const id: string = disabledExpand[i];
+            json[id] = true;
+        }
+        setDisabledExpand(json);
+    }, [props.disabledExpand])
+
+    useEffect(() => {
+        if (loadMoreUrl) {
+            const bol: boolean = Number(total) > Number(page) * Number(currentRowsPerPage);
+            setShowMoreBtn(bol);
+        }
+    }, [loadMoreUrl, total, page, currentRowsPerPage])
+
+    // 处理嵌套表格合并列数
+    useEffect(() => {
+        let num: number = headData.length;
+        if (expandable) num += 1;
+        if (check) num += 1;
+        if (radio) num += 1;
+        if (operate) num += 1;
+        if (showColumns === 'inside') num += 1;
+        setExpandableColSpan(num);
+    }, [headData, expandable, check, radio])
+
+    // 展开/收起嵌套表格
+    const handClickNestTable = (row: any) => () => {
+        const id: string = row[rowKey];
+        let expandItem: ExpandableRowItem = expandableRow[id] || {};
+        let status: ExpandableStatus = 'develop';
+        if (expandItem.status === 'develop') status = 'retract';
+        expandItem = {
+            id,
+            status
+        }
+        if (expandMultiple) {
+            // 展开多个
+            expandableRow[id] = expandItem;
+            setExpandableRow({...expandableRow});
+        } else {
+            // 展开一个
+            setExpandableRow({
+                [id]: expandItem
+            })
+        }
+        onExpand && onExpand(row, status);
+    }
+
+    // 处理class
+    const handClass = (): string => {
+        let str: string = 'table-body';
+        if (!fixedTable) str += ' table-body-scroll';
+        return str;
+    }
+
+    // 处理嵌套表格class
+    const handExpandClass = (row: any): string => {
+        const id: string = row[rowKey];
+        const expandItem: ExpandableRowItem = expandableRow[id] || {};
+        let str: string = 'retract';
+        if (expandItem.status === 'develop') {
+            str = 'expand';
+        }
+        return str;
+    }
+
+    // 点击加载更多
+    const clickMore = () => {
+        if (loadMoreUrl) changePage && changePage();
+        onClickMore && onClickMore();
+    }
+
+    // 暂无数据memo
+    const NodataMemo = useMemo(() => {
+        return (
+            <TableRow>
+                {/* 暂无数据 */}
+                <TableCell align="center" colSpan={expandableColSpan}>
+                    暂无数据
+                </TableCell>
+            </TableRow>
+        )
+    }, [expandableColSpan])
+
+    // 复选框useCallback
+    const TableCheckCallback = useCallback((row: any) => {
+        if (check) {
+            return <TableCell align="center" className="table-checkbox">
+                <Checkbox
+                    disabled={Boolean(disabledJson[row[rowKey]])}
+                    checked={checkJson[row[rowKey]] || false}
+                    onChange={(event: React.ChangeEvent<HTMLInputElement>, bol: boolean) => {
+                        selectCheck && selectCheck(event, bol, row[rowKey])
+                    }}/>
+            </TableCell>
+        }
+    }, [check, disabledJson, rowKey, checkJson, selectCheck])
+
+    // 单选框useCallback
+    const TableRadioCallback = useCallback((row: any) => {
+        if (radio) {
+            return <TableCell align="center" className="table-radio">
+                <Radio
+                    disabled={Boolean(disabledJson[row[rowKey]])}
+                    checked={radioValue === row[rowKey]}
+                    onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+                        selectRadio && selectRadio(event, row[rowKey])
+                    }}
+                />
+            </TableCell>
+        }
+    }, [radio, disabledJson, radioValue, rowKey, selectRadio])
+
+    // 嵌套加减useCallback
+    const TableExpandableMemo = useCallback((row: any) => {
+        if (!expandable) return null;
+        const expandableDemo: any = expandable(row);
+        // 禁用一行表格展开 或者 展开表格返回值为false,返回空列
+        if (disabledExpandJson[row[rowKey]] || expandableDemo === false) return <TableCell></TableCell>;
+        return <TableCell align="center" className="table-expandable">
+            <Down
+                className={handExpandClass(row)}
+                onClick={handClickNestTable(row)}
+            />
+        </TableCell>
+    }, [expandable, expandableRow, rowKey, disabledExpandJson, onExpand])
+
+    // 表格一行内容useCallback
+    const TableContentUseCallback = useCallback((row: any) => {
+        const params: any = {
+            orderFieldArr,
+            orderTypeArr
+        }
+
+        const handContentClass = (item: any) => {
+            let str = 'table-content-columms';
+            // 排序
+            if (sortTable && item.name && (item.sort !== false)) {
+                const index: number = orderFieldArr.indexOf(item.name);
+                if (index !== -1) {
+                    // 升序
+                    if (orderTypeArr[index] === 'asc') {
+                        str += ' table-content-columms-asc';
+                    }
+                    // 降序
+                    if (orderTypeArr[index] === 'desc') {
+                        str += ' table-content-columms-desc';
+                    }
+                }
+            }
+            return str;
+        }
+
+        return (
+            tableCell ? tableCell(row, params) : headData.map((item: any, index: number) => {
+                let text: any = row[item.name];
+                if (item.render) text = item.render(row);
+                if (formatter) text = formatter(row, item, row[item.name], index);
+                return <TableCell
+                    align={item.align || align}
+                    key={item.name || index}
+                    className={handContentClass(item)}
+                >
+                    <AutoTips>{text}</AutoTips>
+                </TableCell>;
+            })
+        )
+    }, [tableCell, headData, align, formatter, orderFieldArr, orderTypeArr, sortTable])
+
+    // 操作栏useCallback
+    const TableOperateUseCallback = useCallback((row: any) => {
+        if (operate) {
+            return <TableCell align={operate.align || align} className="table-operate">
+                {operate.render && operate.render(row)}
+            </TableCell>
+        }
+    }, [operate, align])
+
+    // 显示列memo
+    const TableShowListMemo = useMemo(() => {
+        return (
+            showColumns === 'inside' && <TableCell align="center"></TableCell>
+        )
+    }, [showColumns])
+
+    // 嵌套表格useCallback
+    const TableExpandableContentUseCallback = useCallback((row: any) => {
+        const id: string = row[rowKey];
+        const expandItem: ExpandableRowItem = expandableRow[id] || {}
+        if (expandable && expandItem.status === 'develop') {
+            const expandableDemo: any = expandable(row);
+            if (expandableDemo === false) return null; // 展开表格返回值为false,不展示这一行
+            return <TableRow
+                key={Math.random()}
+                className='table-body-expand-row'
+            >
+                <TableCell align="center" colSpan={expandableColSpan}>
+                    {expandableDemo}
+                </TableCell>
+            </TableRow>
+        }
+    }, [expandable, expandableRow, expandableColSpan, rowKey])
+
+    // 加载更多
+    const MoreMemo = useMemo(() => {
+        if (!loadMore || !showMoreBtn) return null;
+        return (
+            <TableRow className="more-table-row" onClick={clickMore}>
+                {/* 暂无数据 */}
+                <TableCell align="center" colSpan={expandableColSpan}>
+                    {loadMoreRender ? loadMoreRender : <span className="more-btn">加载更多</span>}
+                </TableCell>
+            </TableRow>
+        )
+    }, [expandableColSpan, loadMore, loadMoreRender, onClickMore, showMoreBtn, changePage, loadMoreUrl])
+
+    const TableBodySubjectContentMemo = useMemo(() => {
+        return (
+            <>
+                {
+                    rowData.map((row: Anyjson, index: number) => (
+                        <Fragment key={index}>
+                            <TableRow
+                                hover
+                                key={row[rowKey]}
+                                className='table-body-row'
+                            >
+                                {/*复选框*/}
+                                {TableCheckCallback(row)}
+                                {/*  单选框*/}
+                                {TableRadioCallback(row)}
+                                {/*嵌套加减*/}
+                                {TableExpandableMemo(row)}
+                                {/*
+                                   表格一行内容
+                                    tableCell: 函数型
+                                    render
+                                */}
+                                {TableContentUseCallback(row)}
+                                {/* 操作栏 */}
+                                {TableOperateUseCallback(row)}
+                                {/* 显示列 */}
+                                {TableShowListMemo}
+                            </TableRow>
+                            {/*嵌套表格*/}
+                            {TableExpandableContentUseCallback(row)}
+                        </Fragment>
+                    ))
+                }
+            </>
+        )
+    }, [rowData, rowKey, disabledJson, checkJson, radio, radioValue, expandable, expandableRow, tableCell,
+        headData, align, operate, expandableColSpan, selectCheck, selectRadio, disabledExpandJson, onExpand])
+
+    // 内容memo
+    const TableBodyContentMemo = useMemo(() => {
+        return (
+            <Fragment>
+                {/* 内容 */}
+                {TableBodySubjectContentMemo}
+                {/* 加载更多 */}
+                {MoreMemo}
+            </Fragment>
+        )
+    }, [rowData, rowKey, disabledJson, checkJson, radio, radioValue, expandable, expandableRow, tableCell, headData, align,
+        operate, expandableColSpan, selectCheck, selectRadio, loadMore, loadMoreRender, onClickMore, changePage, loadMoreUrl,
+        disabledExpandJson, onExpand])
+
+    // 处理内容
+    const handContent = () => {
+        // 无数据,且不再请求,显示暂无数据
+        if (rowData.length === 0 && !loadState) return NodataMemo;
+        return TableBodyContentMemo;
+    }
+
+    return (
+        <MuiTableBody
+            className={handClass()}
+        >
+            {handContent()}
+        </MuiTableBody>
+    )
+}
+
+export default TableBody;

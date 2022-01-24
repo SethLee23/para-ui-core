@@ -1,0 +1,280 @@
+import React, {FunctionComponent, ReactNode, useEffect, useRef, useState} from 'react';
+import RcUpload from 'rc-upload';
+import UploadIcon from '@para-ui/icons/UploadFile';
+import LoadingIcon from '@para-ui/icons/Loading';
+import {UploadProps, UploadFile, RcFile, IShowUploadList, BeforeUploadFileType} from './interface';
+import ImageUpload, {ImageUploadProps} from './ImageUpload';
+import UploadList from "./UploadList";
+import Button from "../Button";
+import Dragger, {DraggerProps} from "./Dragger";
+import clsx from "clsx";
+import ErrorTip from "./ErroTip";
+import './index.scss';
+
+//upload
+const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
+    const {
+        type = 'select',
+        className,
+        onStart,
+        onSuccess,
+        onError,
+        onProgress,
+        onRemove,
+        beforeUpload,
+        onChange,
+        onDrop,
+        defaultFileList = [],
+        fileList,
+        showUploadList = true,
+        maxCount,
+        children = null,
+        itemRender,
+        showUploadError = true,
+        size = 'large',
+        stash = false,
+        uploading = true,
+        dragArea,
+        ...restProps
+    } = props;
+
+    const [uploadFileList, setUploadFileList] = useState<UploadFile[]>(defaultFileList); //文件列表
+    const [showLoading, setShowLoading] = useState<boolean>(false); //upload loading
+    const [errTip, setErrTip] = useState<boolean>(false); //upload error tip
+    const {showRemoveIcon, removeIcon} = typeof showUploadList === 'boolean' ? ({} as IShowUploadList) : showUploadList; //显示上传列表
+    const {uploadErrorMsg = '上传失败', leaveDelay = 3000} = typeof showUploadError === 'boolean' ? {} : showUploadError; //错误信息提示
+    const [dragState, setDragState] = useState<string>('drop'); //拖拽状态
+    const curFileRef = useRef<RcFile | null>(); //正上传文件
+
+    //复写属性
+    const overrideProps = {
+        ...restProps,
+        beforeUpload(file: RcFile, fileList?: RcFile[]) {
+            if (restProps.action && uploading) {
+                setShowLoading(true);
+                curFileRef.current = file;
+            }
+            let val = beforeUpload?.(file, fileList);
+            if (val === false) {
+                setShowLoading(false);
+                curFileRef.current = null;
+                return false;
+            } else if (val instanceof Promise)
+                return val;
+            else
+                return true;
+        },
+        onStart(file: RcFile) {
+            onStart?.(file);
+        },
+        onSuccess(response: any, file: RcFile, xhr?: any) {
+            setShowLoading(false);
+            curFileRef.current = null;
+            errTip && showErrTip(false);
+            const nextFileList = updateFileList(file);
+            onInternalChange(nextFileList);
+            onSuccess?.(response, file, xhr);
+        },
+        onError(error: Error, response?: any, file?: RcFile) {
+            setShowLoading(false);
+            curFileRef.current = null;
+            showErrTip(!!showUploadError);
+            onError?.(error, response, file);
+        },
+        onProgress(e: { percent: number }, file?: RcFile) {
+            onProgress?.(e, file);
+        },
+        onBatchStart(fileList: { file: RcFile; parsedFile: Exclude<BeforeUploadFileType, boolean> }[]) {
+            if (stash) {
+                const arr = fileList.map((_: any) => _.file);
+                const mList = mergedFileList(arr);
+                onInternalChange(mList);
+            }
+        }
+    };
+
+    //内部变化
+    const onInternalChange = (changedFileList: UploadFile[]) => {
+        let cloneList = [...changedFileList];
+        // Cut to match count
+        if (maxCount === 1) {
+            cloneList = cloneList.slice(-1);
+        } else if (maxCount) {
+            cloneList = cloneList.slice(0, maxCount);
+        }
+        onChange?.(cloneList);
+        setUploadFileList(cloneList);
+    };
+
+    //更新文件列表
+    const updateFileList = (file: RcFile) => {
+        const cloneList = [...uploadFileList];
+        const fileObj: UploadFile = {
+            ...file,
+            lastModified: file.lastModified,
+            lastModifiedDate: file.lastModifiedDate,
+            name: file.name,
+            size: file.size,
+            type: file.type,
+            uid: file.uid,
+            originFileObj: file
+        };
+        return cloneList.concat(fileObj);
+    };
+
+    //合并文件列表
+    const mergedFileList = (fileList: RcFile[]) => {
+        const cloneList = [...uploadFileList];
+        const newFileList = fileList.map((file: RcFile) => {
+            return {
+                ...file,
+                lastModified: file.lastModified,
+                lastModifiedDate: file.lastModifiedDate,
+                name: file.name,
+                size: file.size,
+                type: file.type,
+                uid: file.uid,
+                originFileObj: file
+            }
+        });
+        return cloneList.concat(newFileList);
+    };
+
+    //删除文件
+    const handleRemove = (file: UploadFile) => {
+        Promise.resolve(typeof onRemove === 'function' ? onRemove(file) : onRemove).then(ret => {
+            // Prevent removing file
+            if (ret === false) return;
+            const idx: number = uploadFileList.findIndex((_: UploadFile) => _.uid === file.uid);
+            if (idx > -1) uploadFileList.splice(idx, 1);
+            onInternalChange(uploadFileList);
+        });
+    };
+
+    //拖拽区域
+    const onFileDrop = (e: React.DragEvent<HTMLDivElement>) => {
+        setDragState(e.type);
+        if (e.type === 'drop') onDrop?.(e);
+    };
+
+    //显示错误提示
+    const showErrTip = (flag: boolean) => {
+        setErrTip(flag);
+        if (leaveDelay < 0) return;
+        setTimeout(() => {
+            setErrTip(false);
+        }, leaveDelay);
+    };
+
+    useEffect(() => {
+        if (fileList) {
+            setUploadFileList([...fileList]);
+        }
+    }, [fileList]);
+
+    //渲染上传列表
+    const renderUploadList = () => (
+        showUploadList && <UploadList
+            listType={'text'}
+            items={uploadFileList}
+            showRemoveIcon={showRemoveIcon}
+            removeIcon={removeIcon}
+            onRemove={handleRemove}
+            itemRender={itemRender}
+        />
+    );
+
+    //渲染上传按钮
+    const renderButton = () => {
+        let icon: ReactNode = <UploadIcon/>;
+        let text: ReactNode = children;
+        if (showLoading) {
+            icon = <LoadingIcon/>;
+            text = '正在上传';
+        }
+        return (
+            <Button variant={'outlined'} size={size} startIcon={icon}
+                    className={clsx(showLoading && 'paraui-button--loading')}>
+                {text}
+            </Button>
+        );
+    };
+
+    //渲染拖拽区域
+    const renderDragArea = () => {
+        let icon: ReactNode = <UploadIcon/>;
+        let text: ReactNode = '点击上传文件';
+        let hint: ReactNode = '下载模板并完善信息后，可直接将文件拖拽到此处进行上传，支持格式：XLS、XLSX...';
+        let {areaIcon = icon, areaText = text, areaDesc = hint} = dragArea ?? {};
+        if (showLoading) {
+            areaIcon = <LoadingIcon className={'paraui-upload-drag-loading'}/>;
+            areaText = <span className={'paraui-upload-drag-text--loading'}><span
+                className='paraui-upload-drag-text-filename'>{curFileRef.current?.name}</span>正在上传...</span>;
+        }
+
+        return (
+            <div className={'paraui-upload-drag-container'}>
+                {
+                    children ? children : <>
+                        <p className='paraui-upload-drag-icon'>
+                            {areaIcon}
+                        </p>
+                        <p className={'paraui-upload-drag-text'}>
+                            {areaText}
+                        </p>
+                        {
+                            !showLoading && <p className='paraui-upload-drag-hint'>
+                                {areaDesc}
+                            </p>
+                        }
+                    </>
+                }
+            </div>
+        );
+    };
+
+    //拖拽上传
+    if (type === 'drag') {
+        const dragCls = clsx('paraui-upload-drag',
+            className,
+            {
+                'paraui-upload-drag--loading': showLoading,
+                'paraui-upload-drag--hover': dragState === 'dragover'
+            }
+        );
+        return (
+            <div
+                className={dragCls}
+                onDrop={onFileDrop}
+                onDragOver={onFileDrop}
+                onDragLeave={onFileDrop}>
+                <RcUpload {...(overrideProps as any)}>
+                    {renderDragArea()}
+                </RcUpload>
+                {renderUploadList()}
+                {errTip && <ErrorTip message={uploadErrorMsg} className={'paraui-upload-error--drag'}/>}
+            </div>
+        );
+    }
+
+    return (
+        <div className={clsx('paraui-upload', className, showLoading && 'paraui-upload--loading')}>
+            <RcUpload {...(overrideProps as any)} >
+                {renderButton()}
+                {errTip && <ErrorTip message={uploadErrorMsg}/>}
+            </RcUpload>
+            {renderUploadList()}
+        </div>
+    );
+};
+
+type MergedUploadType = typeof InternalUpload & {
+    ImageUpload: typeof ImageUpload;
+    Dragger: typeof Dragger;
+}
+const Upload = InternalUpload as MergedUploadType;
+Upload.ImageUpload = ImageUpload;
+Upload.Dragger = Dragger;
+
+export type {UploadProps, ImageUploadProps, DraggerProps};
+export default Upload;

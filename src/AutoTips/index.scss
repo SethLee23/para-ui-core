@@ -1,0 +1,22 @@
+/**
+* @author linhd
+* @date 2021/11/1 20:28
+* @description 文字隐藏...
+*/
+@import "../Styles/theme";
+
+.paraui-auto-tips {
+  max-width: 100%;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  & > .auto-tips-content {
+    display: inline;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

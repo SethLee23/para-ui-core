@@ -1,0 +1,195 @@
+/**
+ * @author linhd
+ * @date 2021/8/23 14:20
+ * @description 多值框
+ */
+import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
+import TextField from '../TextField';
+import Plus from "@para-ui/icons/Plus";
+import Delete from "@para-ui/icons/Delete";
+import './index.scss'
+
+interface ReplaceFieldsProps {
+    /** key索引 */
+    key?: string;
+    /** value索引 */
+    value?: string;
+}
+
+export interface MultiBoxProps {
+    /** 样式class */
+    className?: string;
+    /** 大小 */
+    size?: 'small' | 'medium' | 'large';
+    /** 标题 */
+    label?: ReactNode;
+    /** 提示语key */
+    placeholderKey?: string;
+    /** 提示语value */
+    placeholderValue?: string;
+    /** 是否禁用 */
+    disabled?: boolean;
+    /** 是否必填 */
+    required?: boolean;
+    /** 是否错误模式 */
+    error?: boolean;
+    /** 错误文本 */
+    helperText?: ReactNode;
+    /** 默认值 不受控 */
+    defaultValue?: any[];
+    /** 选中值 多选时为数组 单选单值 */
+    value?: any[];
+    /** 替换字段 */
+    replaceFields?: ReplaceFieldsProps;
+    /** 改变值 */
+    onChange?: (val: any[]) => void;
+    /** 键值索引匹配 */
+    fetchSuggestionsKey?: (val: string, cb: (data: any[]) => void) => void;
+    /** 值索引匹配 */
+    fetchSuggestionsValue?: (val: string, cb: (data: any[]) => void) => void;
+}
+
+export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps) => {
+    const {
+        className,
+        size = 'large',
+        placeholderKey = '',
+        placeholderValue = '',
+        label = '',
+        disabled = false,
+        required = false,
+        error = false,
+        helperText = '',
+        value,
+        replaceFields,
+        onChange,
+        fetchSuggestionsKey,
+        fetchSuggestionsValue
+    } = props;
+    const [valueCom, setValueCom] = useState<any[]>([]);
+    const [replaceFieldsCom, setReplaceFieldsCom] = useState<ReplaceFieldsProps>({key: 'label', value: 'value'});
+
+    useEffect(() => {
+        if (props.defaultValue !== undefined) setValueCom([...props.defaultValue]);
+    }, [])
+
+    useEffect(() => {
+        if (value !== undefined) setValueCom([...value]);
+    }, [value])
+
+    useEffect(() => {
+        if (replaceFields) {
+            const json: ReplaceFieldsProps = {...replaceFieldsCom, ...replaceFields};
+            setReplaceFieldsCom(json);
+        }
+    }, [replaceFields])
+
+    /** 增加 */
+    const add = () => {
+        if (disabled) return;
+        valueCom.push({});
+        if (props.value === undefined) setValueCom([...valueCom]);
+        onChange && onChange(valueCom);
+    }
+
+    /** 删除 */
+    const del = (index: number) => () => {
+        if (disabled) return;
+        valueCom.splice(index, 1);
+        if (props.value === undefined) setValueCom([...valueCom]);
+        onChange && onChange(valueCom);
+    }
+
+    /** 改变值 */
+    const changeValue = (key: string, index: number) => (event: React.ChangeEvent<HTMLInputElement>) => {
+        valueCom[index][key] = event.target.value;
+        if (props.value === undefined) setValueCom([...valueCom]);
+        onChange && onChange(valueCom);
+    }
+
+    /**
+     * 处理label
+     * */
+    const handLabel = (): ReactNode => {
+        if (!label) return null;
+        return (
+            <label className="multi-box-label">
+                {label}
+                {required && <span className='multi-box-label-required'>*</span>}
+            </label>
+        )
+    }
+
+    /** 模糊匹配 */
+    const fetchSuggestions = (key: 'key' | 'value') => (val: string, cb: (data: any[]) => void) => {
+        if (key === 'key') fetchSuggestionsKey && fetchSuggestionsKey(val, cb);
+        else fetchSuggestionsValue && fetchSuggestionsValue(val, cb);
+    }
+
+    /** 选着值*/
+    const selectValue = (key: string, index: number) => (item: any) => {
+        valueCom[index][key] = item.value;
+        setValueCom([...valueCom]);
+        onChange && onChange(valueCom);
+    }
+
+    /** 处理class */
+    const handClass = (): string => {
+        let str: string = 'paraui-multi-box multi-box';
+        if (className) str += ' ' + className;
+        if (size) str += ' multi-box-' + size;
+        if (error) str += ' multi-box-error';
+        if (disabled) str += ' multi-box-disabled';
+        return str;
+    }
+
+    return (
+        <div className={handClass()}>
+            {/* label */}
+            {handLabel()}
+            {/* 内容 */}
+            <div className="multi-box-content">
+                {
+                    valueCom.map((item: any, index: number) => {
+                        return (
+                            <div className="multi-box-content-item" key={index}>
+                                <div className="multi-box-content-item-input">
+                                    <TextField
+                                        size={size}
+                                        disabled={disabled}
+                                        placeholder={placeholderKey}
+                                        value={item[replaceFieldsCom.key || '']}
+                                        onChange={changeValue(replaceFieldsCom.key || '', index)}
+                                        fetchSuggestions={fetchSuggestionsKey ? fetchSuggestions('key') : undefined}
+                                        onSelect={selectValue(replaceFieldsCom.key || '', index)}
+                                    />
+                                    <span>:</span>
+                                    <TextField
+                                        size={size}
+                                        disabled={disabled}
+                                        placeholder={placeholderValue}
+                                        value={item[replaceFieldsCom.value || '']}
+                                        onChange={changeValue(replaceFieldsCom.value || '', index)}
+                                        fetchSuggestions={fetchSuggestionsValue ? fetchSuggestions('value') : undefined}
+                                        onSelect={selectValue(replaceFieldsCom.value || '', index)}
+                                    />
+                                </div>
+                                <span className="single-box-content-item-svg">
+                                    <Delete onClick={del(index)}/>
+                                </span>
+                            </div>
+                        )
+                    })
+                }
+            </div>
+            {/* 加 */}
+            <div className="multi-box-add" onClick={add}>
+                <Plus/>
+            </div>
+            {/* error */}
+            {helperText && <p className="multi-box-error-text">{helperText}</p>}
+        </div>
+    )
+}
+
+export default MultiBox;

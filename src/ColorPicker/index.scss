@@ -1,0 +1,8 @@
+.sketch-picker, .chrome-picker,
+.swatches-picker, .compact-picker {
+  box-sizing: content-box !important;
+
+  & * {
+    box-sizing: content-box !important;
+  }
+}

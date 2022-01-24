@@ -1,0 +1,121 @@
+/**
+* @author Hanz
+* @date 2021/11/11 下午1:40
+* @description
+*/
+
+@import "../Styles/theme";
+
+.paraui-upload {
+  .rc-upload {
+    position: relative;
+    display: inline-block;
+  }
+
+  &--loading {
+    pointer-events: none;
+  }
+
+  .paraui-button {
+    color: $A5;
+    border-color: $A5;
+
+    &:hover {
+      border-color: $B2;
+      color: $B2;
+    }
+
+    &--loading {
+      .start-icon {
+        animation: loadingCircle 1s infinite linear;
+      }
+    }
+
+    @keyframes loadingCircle {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  }
+
+  //拖拽上传
+  &-drag {
+    position: relative;
+    width: 960px;
+    height: 280px;
+    border: 2px dashed $B6;
+    background-color: $B8;
+    border-radius: $radius;
+    cursor: pointer;
+    transition: .3s;
+
+    .rc-upload {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    &--loading {
+      pointer-events: none;
+    }
+
+    &:hover {
+      border-color: $B3;
+      background-color: $B5;
+    }
+
+    &--hover {
+      border-color: $B3;
+      background-color: $B5;
+    }
+
+    &-container {
+      display: inline-flex;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-size: $small;
+      line-height: 1;
+
+      .paraui-upload-drag-icon {
+        line-height: 0;
+
+        svg {
+          font-size: 48px;
+          color: $A5;
+        }
+
+        .paraui-upload-drag-loading {
+          animation: loadingCircle 1s infinite linear;
+        }
+      }
+
+      .paraui-upload-drag-text {
+        margin: 20px 0 12px 0;
+        color: $D1;
+
+        &--loading {
+          color: $A5;
+        }
+
+        &-filename {
+          margin-right: 5px;
+          color: $D1;
+        }
+      }
+
+      .paraui-upload-drag-hint {
+        color: $D2;
+      }
+    }
+
+    @keyframes loadingCircle {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  }
+
+}

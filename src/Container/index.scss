@@ -1,0 +1,88 @@
+.para-container {
+  width: 100%;
+  height: 100%;
+
+  .para-body {
+    overflow: auto;
+  }
+
+  // 上 左 右下
+  &.tlf {
+    .para-body {
+      display: table;
+    }
+
+    .para-body-right {
+      display: table-cell;
+      vertical-align: top;
+    }
+
+    .para-container-left {
+      display: table-cell;
+      vertical-align: top;
+    }
+
+    .para-container-right {
+
+    }
+
+    .para-container-bottom {
+
+    }
+  }
+
+  // 上 左右 下
+  &.tlrb {
+    .para-body {
+      display: table;
+    }
+
+    .para-container-left {
+      display: table-cell;
+      vertical-align: top;
+    }
+
+    .para-container-right {
+      display: table-cell;
+      vertical-align: top;
+    }
+  }
+
+  //  左 上右下
+  &.ltrb {
+    display: table;
+
+    .para-body {
+      display: table-cell;
+      vertical-align: top;
+    }
+
+    .para-container-left {
+      display: table-cell;
+      vertical-align: top;
+    }
+  }
+
+  // 上 中 下
+  &.trb {
+
+  }
+
+  // test
+  &-top {
+    //background-color: chocolate;
+  }
+
+  &-left {
+    //background-color: #5500e7;
+  }
+
+  &-right {
+    //background-color: #d21e39;
+    overflow: auto;
+  }
+
+  &-bottom {
+    //background-color: #39d21e;
+  }
+}

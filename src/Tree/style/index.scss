@@ -1,0 +1,128 @@
+/**
+* @author Hanz
+* @date 2021/11/9 下午8:39
+* @description
+*/
+@import "../../Styles/theme";
+
+$tree-prefix-cls: 'paraui-tree';
+$tree-node-prefix-cls: '#{$tree-prefix-cls}-treenode';
+$select-tree-prefix-cls: 'paraui-select-tree';
+
+@import './mixin';
+@import './rtl';
+@include paraCheckboxFn($checkbox-prefix-cls: 'paraui-tree-checkbox');
+
+.#{$tree-prefix-cls} {
+  @include paraTreeFn($tree-prefix-cls);
+
+  &-node-content-wrapper {
+
+    &:hover {
+      background-color: transparent;
+    }
+
+    .#{$tree-node-prefix-cls}-more-wrapper {
+      color: $A5;
+    }
+
+    .#{$tree-prefix-cls} &--active {
+      background-color: $B8 !important;
+      border-radius: $radius !important;
+
+      .sector-anchor {
+        opacity: 1;
+      }
+    }
+
+    .paraui-tree-iconEle-icon {
+      display: inline-block;
+      margin-right: 5px;
+      line-height: 0;
+      vertical-align: -3px;
+    }
+  }
+
+  &-title-wrapper {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 -6px;
+    padding: 0 6px;
+
+    .sector-anchor {
+      position: relative;
+      width: 14px;
+      height: 14px;
+      margin: 1px 0 0 18px;
+      line-height: 14px;
+      opacity: 0;
+      transition: opacity .3s;
+
+
+      &:before {
+        content: ' ';
+        position: absolute;
+        left: -9px;
+        top: 0;
+        width: 1px;
+        height: 14px;
+        background-color: $B7;
+        pointer-events: none;
+      }
+
+      svg {
+        font-size: $small;
+        color: $D2;
+      }
+
+      &--active.sector-anchor {
+        svg {
+          color: $A5;
+        }
+      }
+    }
+
+    //mouse enter
+    &--active {
+      .sector-anchor {
+        opacity: 1;
+      }
+    }
+  }
+
+  //radio tree
+  &-radioable {
+    .paraui-tree-iconEle {
+      position: absolute;
+      left: -25px;
+      top: -1px;
+    }
+
+    .paraui-tree-checkbox {
+      display: none !important;
+
+      &-checked + .paraui-tree-node-content-wrapper {
+        color: $A5;
+      }
+    }
+
+    .paraui-tree-node-radio {
+      width: 16px;
+      height: 16px;
+      margin-top: 4px;
+    }
+
+    &-showradio {
+      .paraui-tree-node-content-wrapper {
+        margin-left: 22px;
+      }
+    }
+  }
+}
+
+//tree collapse animation
+.paraui-motion-collapse {
+  overflow: hidden;
+  transition: height 0.2s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.2s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+}
+

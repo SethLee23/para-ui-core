@@ -1,0 +1,86 @@
+/**
+* @author Hanz
+* @date 2021/10/26 下午2:57
+* @description
+*/
+@import "../Styles/theme";
+
+.paraui-stepper {
+  &-step {
+    & + div {
+      .paraui-stepper-connector {
+        > span {
+          border: 0;
+          height: 1px;
+          background: $B1;
+        }
+      }
+    }
+  }
+
+  & &-step-label {
+    margin-top: 8px;
+    color: $D2;
+    font-size: $small;
+
+    &--active {
+      color: $A5;
+    }
+
+    &--completed {
+      color: $D1;
+    }
+  }
+
+  &-step-icon {
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    background-color: $B8;
+    border-radius: 50%;
+
+    > svg {
+      color: $D2;
+    }
+
+    &--active {
+      background-color: $A5;
+
+      > svg {
+        color: $B10;
+      }
+    }
+
+    &--completed {
+      background-color: $B2;
+
+      > svg {
+        color: $B10;
+      }
+    }
+
+    &--one {
+      > svg {
+        margin-left: -2px;
+      }
+    }
+  }
+
+  & &-connector {
+    top: 15px;
+    left: calc(-50% + 25px);
+    right: calc(50% + 25px);
+
+    > span {
+      border-top: 1px dashed $B6;
+    }
+
+    &--active, &--completed {
+      > span {
+        border-top: 1px solid $B6;
+      }
+    }
+  }
+}

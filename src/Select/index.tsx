@@ -1,0 +1,1066 @@
+/**
+ * @author linhd
+ * @date 2021/8/5 15:07
+ * @description 下拉框
+ */
+import React, {FunctionComponent, useState, useEffect, useRef, useMemo, ReactNode} from 'react';
+import {
+    Popover,
+    Tooltip,
+} from '@material-ui/core';
+import Down from '@para-ui/icons/Down';
+import Search from '@para-ui/icons/Search';
+import Check from '@para-ui/icons/Check';
+import CloseIcon from '@para-ui/icons/Close';
+import AutoTips from '../AutoTips';
+import Loading from '../Loading';
+import {DeepClone, UUID} from 'para-lib';
+import './index.scss';
+
+export interface SelectProps {
+    /** 样式class */
+    className?: string;
+    /** 是否显示下拉 */
+    showSelect?: boolean;
+    /** 可输入回车 */
+    input?: boolean;
+    /** 大小 */
+    size?: 'small' | 'medium' | 'large';
+    /** 标题模式 outside外,inside内 */
+    labelMode?: 'outside' | 'inside';
+    /** 标题 */
+    label?: ReactNode;
+    /** 标题提示 */
+    labelSign?: ReactNode;
+    /** 提示语 */
+    placeholder?: string;
+    /** 搜索提示语 */
+    searchPlaceholder?: string;
+    /** 是否禁用 */
+    disabled?: boolean | any[];
+    /** 是否多选 */
+    multiple?: boolean;
+    /** 是否必填 */
+    required?: boolean;
+    /** 是否错误模式 */
+    error?: boolean;
+    /** 错误文本 */
+    helperText?: ReactNode;
+    /** 下拉选项 {label: ReactNode, value: any}*/
+    list: any[];
+    /** 显示名字段 */
+    showName?: string;
+    /** 取值字段 */
+    showValue?: string;
+    /** 下级字段 */
+    childrenName?: string;
+    /** 默认值 不受控 */
+    defaultValue?: any;
+    /** 选中值 多选时为数组 单选单值 受控 */
+    value?: any;
+    /** 超出换行 */
+    overLine?: boolean;
+    /** 是否有搜索 */
+    search?: boolean;
+    /** 搜索模块 */
+    searchModel?: 'outside' | 'inside';
+    /** 下拉框className */
+    selectPopoverClassName?: string;
+    /** 更多className */
+    morePopoverClassName?: string;
+    /** 返回输入建议的方法，仅当你的输入建议数据 resolve 时，通过调用 callback(data:[]) 来返回它 */
+    fetchSuggestions?: (val: string, cb: (data: any[]) => void) => void;
+    /** 改变值 */
+    onChange?: (val: any, e: any) => void;
+    /** 全局回车事件 */
+    onEnter?: (val: any) => void;
+    /** 搜索框输入框回车事件 */
+    onEnterInput?: (val: string) => void;
+
+    [name: string]: any;
+}
+
+/**
+ * 计算文本长度
+ * @param fontSize 字体大小
+ * @param fontFamily 字体类型
+ * @param text 文本
+ */
+const textSize = (fontSize: string, fontFamily: string, text: string) => {
+    var span = document.createElement("span");
+    span.id = 'referenceSpan'
+    var result: any = {};
+    result.width = span.offsetWidth;
+    result.height = span.offsetHeight;
+    span.style.visibility = "hidden";
+    span.style.fontSize = fontSize;
+    span.style.fontFamily = fontFamily;
+    span.style.display = "inline-block";
+    var isExists = document.getElementById("referenceSpan");
+    if (isExists) {
+        document.body.removeChild(isExists);
+    }
+    document.body.appendChild(span);
+    if (typeof span.textContent != "undefined") {
+        span.textContent = text;
+    } else {
+        span.innerText = text;
+    }
+    result.width = parseFloat(window.getComputedStyle(span).width) - result.width;
+    result.height = parseFloat(window.getComputedStyle(span).height) - result.height;
+    document.body.removeChild(span);
+    return result;
+}
+
+export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
+    const {
+        className,
+        showSelect = true,
+        size = 'large',
+        labelMode = 'outside',
+        placeholder = '',
+        searchPlaceholder = '请输入搜索名',
+        label = '',
+        input = false,
+        disabled = false,
+        multiple = false,
+        required = false,
+        labelSign,
+        error = false,
+        helperText = '',
+        list,
+        showName = 'label',
+        showValue = 'value',
+        childrenName = 'children',
+        value,
+        onChange,
+        overLine = false,
+        search = false,
+        searchModel = 'inside',
+        selectPopoverClassName,
+        morePopoverClassName,
+        fetchSuggestions,
+        onEnter,
+        onEnterInput
+    } = props;
+    const posDom: any = useRef(null);
+    const [classOne] = useState<string>('select-' + UUID()); // 唯一class
+    const [classOneSelect] = useState<string>('select-popover-' + UUID()); // 唯一class
+    const [open, setOpen] = useState<boolean>(false); // 是否打开下拉框
+    const [showText, setShowText] = useState<boolean>(false); // 是否显示lable,placeholder, true不显示
+    const [valueCom, setValueCom] = useState<any[]>([]); // 值
+    const [listCom, setListCom] = useState<any[]>([]); // 下拉框渲染
+    const [listJson, setListJson] = useState<any>({}); // 下拉选项对象
+    const [morePos, setMorePos] = useState<number | null>(null); // 超出在原始位置
+    const [constData] = useState<any>({}); // 不变的常量 多行 不换行定时器  搜索定时器
+    const [openMore, setOpenMore] = useState<boolean>(false); // 显示更多
+    const [searchValue, setSearchValue] = useState<string>(''); // 搜索值
+    const [overLineCom, setOverLineCom] = useState<boolean>(false); // 超出是否换行
+    const [loading, setLoading] = useState<boolean>(false); // 下拉加载loading
+    const textDom: any = useRef(null);
+
+    useEffect(() => {
+        if (props.defaultValue !== undefined) {
+            if (props.multiple) { // 多选
+                setValueCom(DeepClone(props.defaultValue || []));
+            } else { // 单选
+                setValueCom(props.defaultValue === '' ? [] : [props.defaultValue]);
+            }
+        }
+    }, [])
+
+    // 赋值value
+    useEffect(() => {
+        if (value !== undefined) {
+            if (multiple) { // 多选
+                setValueCom(DeepClone(value || []));
+            } else { // 单选
+                setValueCom(value === '' ? [] : [value]);
+            }
+        }
+    }, [value, multiple])
+
+    // 判断组件超出是换行,还是不换行
+    useEffect(() => {
+        if ((search && searchModel === 'outside') || input) {
+            if (multiple) return setOverLineCom(true); // 多选,输入框在框里面,超出必须换行
+            return setOverLineCom(false); // 单选不换行
+        }
+        setOverLineCom(overLine);
+    }, [overLine, search, searchModel, multiple, input])
+
+    // 计算下拉选项,处理下拉选项json
+    useEffect(() => {
+        const json: any = {};
+        for (let i = 0, l = list.length; i < l; i++) {
+            const item: any = list[i];
+            if (item[childrenName] && item[childrenName].length > 0) {
+                const childArr: any = item[childrenName];
+                for (let j = 0, k = childArr.length; j < k; j++) {
+                    const childItem: any = childArr[j];
+                    const key: any = childItem[showValue];
+                    json[key] = childItem;
+                }
+            } else {
+                const key: any = item[showValue];
+                json[key] = item;
+            }
+        }
+        setListJson(json);
+    }, [list])
+
+    useEffect(() => {
+        if (multiple) {
+            if (!overLineCom) { // 不换行
+                setMorePos(valueCom.length);
+            }
+        }
+    }, [overLineCom, multiple, valueCom])
+
+    // 多行,不换行计算
+    useEffect(() => {
+        // 多行不换行计算
+        if (!overLineCom) {
+            setTimeout(() => {
+                handMultiline(valueCom.length);
+            })
+            window.addEventListener("resize", changeSize);
+        } else {
+            setMorePos(valueCom.length);
+        }
+        return () => {
+            window.removeEventListener("resize", changeSize);
+        }
+    }, [valueCom, overLineCom])
+
+    // 计算是否显示label,placehold
+    useEffect(() => {
+        if (valueCom && valueCom.length > 0) {
+            setShowText(true); // 有值不显示label,placehold
+        } else {
+            setShowText(false);
+            if ((search && searchModel === 'outside') || input) {
+                setShowText(searchValue !== '');
+            }
+        }
+    }, [search, searchValue, searchModel, valueCom, input])
+
+    // 筛选下拉框数据
+    useEffect(() => {
+        clearTimeout(constData.searchTimer);
+        constData.searchTimer = setTimeout(() => {
+            setLoading(true)
+            if (props.fetchSuggestions) {
+                props.fetchSuggestions && props.fetchSuggestions(searchValue, (data: any[]) => {
+                    handSelectList(data);
+                })
+            } else {
+                handSelectList(list);
+            }
+        }, 100)
+    }, [search, searchValue, list]);
+
+    useEffect(() => {
+        if (open) {
+            setTimeout(() => {
+                inputFocus();
+                window.addEventListener("click", clickCom);
+                window.addEventListener("keydown", keydownCom);
+            })
+        } else {
+            setSearchValue('');
+            window.removeEventListener("click", clickCom);
+            window.removeEventListener("keydown", keydownCom);
+        }
+        return () => {
+            window.removeEventListener("click", clickCom);
+            window.removeEventListener("keydown", keydownCom);
+        }
+    }, [open])
+
+    // 搜索框有值,显示下拉框
+    useEffect(() => {
+        if (searchValue) setOpen(true);
+    }, [searchValue])
+
+    // 是否计算搜索框长度
+    useEffect(() => {
+        if (disabled === true) return
+        // 多选,搜索框在文本框里面,可输入,不是禁用 需要计算搜索框大小
+        if (multiple && (searchModel === 'outside' || input)) handInputLength(searchValue);
+    }, [searchValue, multiple, disabled, searchModel, input])
+
+    /**
+     * 处理下拉内容
+     * */
+    const handSelectList = (listData: any[]) => {
+        const arr: any[] = [];
+        const listDeep: any = DeepClone(listData);
+        for (let i = 0, l = listDeep.length; i < l; i++) {
+            const item: any = listDeep[i];
+            if (item[childrenName] && item[childrenName].length > 0) {
+                const childArr: any = item[childrenName];
+                const handChildArr: any[] = [];
+                for (let j = 0, k = childArr.length; j < k; j++) {
+                    const childItem: any = childArr[j];
+                    const bol: boolean = handShowItem(childItem);
+                    if (bol) handChildArr.push(childItem);
+                }
+                // 存在二级
+                if (handChildArr.length > 0) {
+                    item[childrenName] = handChildArr;
+                    arr.push(item);
+                }
+            } else {
+                const bol: boolean = handShowItem(item);
+                if (bol) arr.push(item);
+            }
+        }
+        setListCom(arr);
+        setLoading(false);
+    }
+
+    // 输入框的到焦点
+    const inputFocus = () => {
+        const inputDom: any = textDom && textDom.current;
+        inputDom && inputDom.focus();
+    }
+
+    /**
+     * 查找元素
+     * @param el 当前元素
+     * @param selector 查找元素class
+     */
+    const closest = (el: any, selector: any) => {
+        const matchesSelector = el.matches || el.webkitMatchesSelector || el.mozMatchesSelector || el.msMatchesSelector;
+        while (el) {
+            if (matchesSelector.call(el, selector)) {
+                break;
+            }
+            el = el.parentElement;
+        }
+        return el;
+    }
+
+    /**
+     * 全局点击判断是否需要关闭
+     * @param e 当前点击元素
+     */
+    const clickCom = (e: any) => {
+        const bol: any = closest(e.target, '.' + classOneSelect); // 是否存在下拉当中
+        if (!bol) setOpen(false);
+    }
+
+    /**
+     * 判断是否显示
+     * @param item 详细信息
+     * @return boolean
+     */
+    const handShowItem = (item: any): boolean => {
+        let bol: boolean = true;
+        // 按显示名来
+        const name: any = item[showName];
+        if (name && typeof name === 'string' && name.indexOf(searchValue) === -1) bol = false;
+        return bol;
+    }
+
+    /**
+     * 多选 不换行 计算
+     * @param index 数组下标
+     */
+    const handMultiline = (index?: any) => {
+        if (index === null || index === 0) return;
+        if (index === undefined) index = valueCom.length;
+        const boxDom: any = document.querySelector('.' + classOne + ' > .select-content > .check-select-content');
+        if (!boxDom) return;
+        if (boxDom.scrollHeight > boxDom.clientHeight) {
+            const num: number = Number(index) - 1;
+            // 超出
+            setMorePos(num);
+            handMultiline(num);
+        } else {
+            // 一行
+            if (valueCom.length <= index) handleCloseMore();
+        }
+    }
+
+    // 多选 不换行
+    const changeSize = () => {
+        clearTimeout(constData.timer);
+        constData.timer = setTimeout(() => {
+            setMorePos(valueCom.length);
+            handMultiline();
+        }, 100)
+    }
+
+    // 显示下拉框
+    const clickSelect = () => {
+        if (disabled === true) return;
+        setOpen(true);
+    }
+
+    // 关闭下拉框
+    const handleClose = () => {
+        setOpen(false);
+    }
+
+    /**
+     * 点击显示更多
+     * @param e 点击元素
+     */
+    const clickMore = (e: any) => {
+        setOpenMore(true);
+        setOpen(false);
+        e.stopPropagation();
+    }
+
+    // 关闭显示更多
+    const handleCloseMore = () => {
+        setOpenMore(false);
+    }
+
+    /**
+     * 点击选项
+     * @param item 当前选项信息
+     * @param enter 是否回车
+     * @param e 元素
+     */
+    const clickItem = (item: any, enter?: boolean) => (e: any) => {
+        const val: any = item[showValue];
+        if (typeof disabled === 'object' && disabled.indexOf(val) !== -1) return;
+        if (multiple) {
+            // 多选
+            const index: number = valueCom.indexOf(val);
+            if (index !== -1) {
+                // 存在 去除
+                valueCom.splice(index, 1);
+            } else {
+                valueCom.push(val);
+            }
+            if (props.value === undefined) setValueCom([...valueCom]);
+            onChange && onChange([...valueCom], e);
+            if (enter) onEnter && onEnter([...valueCom]);
+            inputFocus();
+        } else {
+            // 单选
+            if (props.value === undefined) setValueCom([val]);
+            onChange && onChange(val, e);
+            if (enter) onEnter && onEnter(val);
+            handleClose();
+            setSearchValue('');
+        }
+    }
+
+    /**
+     * 多选删除index
+     * @param item 当前选项信息
+     * @param val 值
+     * @param e 元素
+     */
+    const delItem = (item: any, val: any) => (e: any) => {
+        if (!item) item = {
+            [showValue]: val
+        }
+        clickItem(item)(e);
+        e.stopPropagation();
+    }
+
+    // 处理下拉框class
+    const handClass = (): string => {
+        let str: string = 'paraui-select select';
+        if (multiple && !overLineCom) str += ' ' + classOne; // 多选 超出不换行
+        if (className) str += ' ' + className;
+        if (size) str += ' select-' + size;
+        if (error) str += ' select-error';
+        if (disabled === true) str += ' select-disabled';
+        if (open) str += ' select-open';
+        if (multiple) str += ' select-multiple';
+        if (overLineCom || input) str += ' select-over-line'; // 可输入,换行
+        if (showSelect) str += ' select-show-select';
+        return str;
+    }
+
+    // 处理下拉弹框class
+    const handleClassPopover = (): string => {
+        let str: string = 'paraui-select-popover';
+        if (size) str += ' paraui-select-popover-' + size;
+        if (multiple) {
+            str += ' paraui-select-popover-multiple';
+        } else {
+            str += ' paraui-select-popover-radio';
+        }
+        if (selectPopoverClassName) str += ' ' + selectPopoverClassName;
+        return str;
+    }
+
+    // 处理下拉框更多class
+    const handleClassMorePopover = (): string => {
+        let str: string = 'paraui-select-more-popover';
+        if (size) str += ' paraui-select-more-popover-' + size;
+        if (morePopoverClassName) str += ' ' + morePopoverClassName;
+        return str;
+    }
+
+    /**
+     * 改变搜索输入框
+     * @param e 搜索框元素
+     */
+    const changeSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setSearchValue(e.target.value);
+    }
+
+    /**
+     * 回车搜索输入框
+     * @param e 搜索框元素
+     */
+    const onKeyDownSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.keyCode === 13) {
+            onEnterInput && onEnterInput(searchValue)
+            const selectDom: any = document.querySelector('.' + classOneSelect + ' .select-popover-list');
+            if (selectDom) {
+                const hoverDom: any = selectDom.querySelector('.select-popover-list-item-hover');
+                const keydownDom: any = selectDom.querySelector('.select-popover-list-item-keydown');
+                const operateDom: any = keydownDom || hoverDom;
+                if (operateDom) return;
+            }
+            if (props.input && searchValue.trim() !== '') {
+                let arr: any = ''
+                if (multiple) {
+                    arr = [...valueCom, searchValue];
+                } else {
+                    arr = searchValue;
+                }
+                if (props.value === undefined) setValueCom(arr);
+                onChange && onChange(arr, e)
+                setSearchValue('')
+            }
+        }
+    }
+
+    /**
+     * 多选框设置input框长度
+     * @param text 文本
+     */
+    const handInputLength = (text: string) => {
+        const inputDom: any = textDom && textDom.current;
+        if (!inputDom) return null;
+        const style: any = window.getComputedStyle(inputDom);
+        const fontFamily: string = style.fontFamily;
+        const fontSize: string = style.fontSize;
+        const results: any = textSize(fontSize, fontFamily, text);
+        let width = results.width;
+        if (width < 10) width = 10;
+        inputDom.style.width = width + 'px';
+    }
+
+    /**
+     * 处理键盘事件 上/下
+     * @param config
+     * 例:
+     * {
+     *     selectDom: 外容器
+     *     keyCode: 键盘code
+     *     currentDom: 当前元素
+     * }
+     */
+    const handKeydown = (config: { selectDom: any, keyCode: number, currentKeydownDom: any }) => {
+        let {
+            selectDom,
+            keyCode,
+            currentKeydownDom
+        } = config;
+        let brotherDom: any = null;
+        let type: string = 'nextSibling';
+        let classSelectStr: string = '.select-popover-list > div';
+        let classGroupStr: string = '.select-popover-list-item';
+        if (keyCode === 38) { // 上
+            type = 'previousSibling';
+            classSelectStr = '.select-popover-list > div:last-child';
+            classGroupStr = '.select-popover-list-item:last-child';
+        }
+        if (!currentKeydownDom) {
+            brotherDom = selectDom.querySelector(classSelectStr); // 初始节点
+        } else {
+            brotherDom = currentKeydownDom[type];
+            if (brotherDom) {
+                if (brotherDom.className.indexOf('select-popover-list-group-label') !== -1) { // 存在标题元素
+                    brotherDom = currentKeydownDom.parentNode; // 组元素
+                    brotherDom = brotherDom[type]; // 组元素兄弟节点
+                    if (!brotherDom) brotherDom = selectDom.querySelector(classSelectStr);
+                }
+            } else {
+                const parentNode: any = currentKeydownDom.parentNode;
+                if (parentNode && parentNode.className && parentNode.className.indexOf('select-popover-list-group') !== -1) {
+                    // 组元素最后元素, 设置父级兄弟节点, 没有父级,设置最后或者第一节点
+                    brotherDom = currentKeydownDom.parentNode; // 组元素
+                    brotherDom = brotherDom[type]; // 组元素兄弟节点
+                    if (!brotherDom) brotherDom = selectDom.querySelector(classSelectStr);
+                } else {
+                    // 不存在兄弟节点,设置最后一个或第一个
+                    brotherDom = selectDom.querySelector(classSelectStr);
+                }
+            }
+        }
+        if (brotherDom) {
+            // 兄弟是组列表
+            if (brotherDom.className.indexOf('select-popover-list-group') !== -1) {
+                const currentDom: any = brotherDom.querySelector(classGroupStr);
+                if (currentDom) {
+                    currentDom.classList.add("select-popover-list-item-keydown");
+                    domClientTop(currentDom, selectDom);
+                }
+            } else {
+                brotherDom.classList.add("select-popover-list-item-keydown");
+                domClientTop(brotherDom, selectDom);
+            }
+        }
+    }
+
+    /**
+     * 设置当前上下选中的元素是否在当前可见页面里面
+     * @param currentDom 当前元素
+     * @param selectDom 可见页面
+     */
+    const domClientTop = (currentDom: any, selectDom: any) => {
+        clearTimeout(constData.scrollTimer)
+        const clientHeight: number = selectDom.clientHeight; // 可见区域的高度
+        const top: number = currentDom.offsetTop + currentDom.clientHeight;
+        const difference: number = top - clientHeight;
+        constData.scroll = true;
+        if (difference > 0) {
+            selectDom.scrollTop = difference;
+        } else {
+            selectDom.scrollTop = 0;
+        }
+        // 防止滚动触发hover效果
+        constData.scrollTimer = setTimeout(() => {
+            constData.scroll = false;
+        }, 100)
+    }
+
+    /**
+     * 键盘事件
+     * @param e 键盘信息
+     */
+    const keydownCom = (e: any) => {
+        const selectDom: any = document.querySelector('.' + classOneSelect + ' .select-popover-list');
+        if (!selectDom) return;
+        const selectItemDom: any = selectDom.querySelector('.select-popover-list-item-select');
+        const hoverDom: any = selectDom.querySelector('.select-popover-list-item-hover');
+        const keydownDom: any = selectDom.querySelector('.select-popover-list-item-keydown');
+        let currentKeydownDom: any = selectItemDom; // 选中,hover,keydown元素
+        if (hoverDom) currentKeydownDom = hoverDom;
+        // 回车
+        if (e.keyCode === 13) {
+            const operateDom: any = keydownDom || hoverDom;
+            if (operateDom) {
+                const val: any = operateDom.dataset.val;
+                clickItem(listJson[val], true)({target: keydownDom})
+            } else {
+                onEnter && onEnter(value);
+            }
+        }
+        if (keydownDom) {
+            currentKeydownDom = keydownDom;
+            keydownDom.classList.remove("select-popover-list-item-keydown");
+        }
+        // 下
+        if (e.keyCode === 40) {
+            handKeydown({
+                selectDom,
+                keyCode: e.keyCode,
+                currentKeydownDom
+            })
+        }
+        // 上
+        if (e.keyCode === 38) {
+            handKeydown({
+                selectDom,
+                keyCode: e.keyCode,
+                currentKeydownDom
+            })
+        }
+    }
+
+    /**
+     * 鼠标移入
+     * @param e 移入元素
+     */
+    const mouseEnter = (e: any) => {
+        if (constData.scroll) return;
+        const target: any = closest(e.target, '.select-popover-list-item');
+        if (!target) return;
+        target.classList.add("select-popover-list-item-hover");
+        // 鼠标移入清除所有keydown
+        const selectDom: any = document.querySelector('.' + classOneSelect);
+        const keydownDom: any = selectDom.querySelector('.select-popover-list-item-keydown');
+        if (keydownDom) keydownDom.classList.remove("select-popover-list-item-keydown");
+    }
+
+    /**
+     * 鼠标移出
+     * @param e 移出元素
+     */
+    const mouseLeave = (e: any) => {
+        const target: any = closest(e.target, '.select-popover-list-item');
+        if (!target) return;
+        target.classList.remove("select-popover-list-item-hover");
+    }
+
+    // 外标题memo
+    const OutLabelMemo = useMemo(() => {
+        const bol: boolean = Boolean(label || required || labelSign);
+        return (
+            <>
+                {labelMode === 'outside' && bol &&
+                    <label className="select-label">
+                        {label}
+                        {required && <span className="select-required">*</span>}
+                        {labelSign && <span>{labelSign}</span>}
+                    </label>}
+            </>
+        )
+    }, [labelMode, label, labelSign, required])
+
+    // 内标题memo
+    const InsideMemo = useMemo(() => {
+        const handInsideContent = () => {
+            if (labelMode === 'outside') return placeholder;
+            return (
+                <>
+                    {label || placeholder}
+                    {required && <span className="select-required">*</span>}
+                    {labelSign && <span>{labelSign}</span>}
+                </>
+            )
+        }
+        return (
+            <>
+                {
+                    !showText && (
+                        <span className="select-label-placeholder">{handInsideContent()}</span>
+                    )
+                }
+            </>
+        )
+    }, [showText, labelMode, placeholder, label, labelSign, required])
+
+    /**
+     * 处理搜索框
+     * */
+    const handInput = (type: 'radio' | 'check') => {
+        if (disabled === true) return null;
+        const str: string = `${type}-search-outside`;
+        if ((search && searchModel === 'outside') || input) {
+            return (
+                <input
+                    className={str}
+                    value={searchValue}
+                    onChange={changeSearch}
+                    onKeyDown={onKeyDownSearch}
+                    ref={textDom}
+                />
+            )
+        }
+        return null
+    }
+
+    // 单选内容
+    const RadioMemo = useMemo(() => {
+        const handContent = () => {
+            // 有搜索值且(输入框在内容里面或者有输入赋值)
+            if (searchValue !== '' && (searchModel === 'outside' || input)) return null;
+            const val: any = listJson[valueCom[0]] && listJson[valueCom[0]][showName] || valueCom[0];
+            if (overLineCom) return val;
+            return <AutoTips>{val}</AutoTips>;
+        }
+
+        return (
+            <>
+                {
+                    !multiple && (
+                        <>
+                            <div className="radio-select-content">
+                                {handContent()}
+                            </div>
+                            {/* 搜索框 */}
+                            {handInput('radio')}
+                        </>
+                    )
+                }
+            </>
+        )
+    }, [multiple, showText, overLineCom, listJson, valueCom, showName, search, searchModel, searchValue, disabled, input])
+
+    // 多选内容
+    const CheckMemo = useMemo(() => {
+        const handContent = (index: number) => {
+            const val: any = listJson[valueCom[index]] && listJson[valueCom[index]][showName] || valueCom[index];
+            return val;
+        }
+
+        return (
+            <>
+                {
+                    multiple && (
+                        <div className="check-select-content">
+                            {
+                                valueCom && valueCom.map((item: any, index: number) => {
+                                    if (morePos !== null && morePos <= index) return null;
+                                    let isClose: boolean = true;
+                                    if (disabled === true || (typeof disabled === 'object' && disabled.indexOf(valueCom[index]) !== -1)) {
+                                        isClose = false; // 禁用不显示×
+                                    }
+                                    return (
+                                        <div
+                                            className={isClose ? 'check-select-content-item' : 'check-select-content-item check-select-content-item-noclose'}
+                                            key={index}>
+                                            <span>{handContent(index)}</span>
+                                            {isClose &&
+                                                <CloseIcon onClick={delItem(listJson[valueCom[index]], valueCom[index])} />}
+                                        </div>
+                                    )
+                                })
+                            }
+                            {
+                                (() => {
+                                    if (morePos !== null && valueCom.length > morePos) {
+                                        return (
+                                            <div className="check-select-content-item check-select-content-item-more"
+                                                onClick={clickMore}>
+                                                <span>+{valueCom.length - morePos}</span>
+                                            </div>
+                                        )
+                                    }
+                                })()
+                            }
+                            {/* 搜索框 */}
+                            {handInput('check')}
+                        </div>
+                    )
+                }
+            </>
+        )
+    }, [multiple, showText, valueCom, morePos, listJson, disabled, onChange, searchValue, search, searchModel, input])
+
+    // 主体内容
+    const ContentMemo = useMemo(() => {
+        return (
+            <div
+                className="select-content"
+                onClick={clickSelect}
+                ref={posDom}
+            >
+                {/* 内标题 */}
+                {InsideMemo}
+                {/* 图标 */}
+                {showSelect && <span className="select-svg"><Down /></span>}
+                {/* 单选 */}
+                {RadioMemo}
+                {/* 多选 */}
+                {CheckMemo}
+            </div>
+        )
+    }, [posDom, showText, labelMode, placeholder, label, labelSign, required, overLineCom, listJson, valueCom, showName, multiple, morePos, disabled, onChange, searchValue, searchModel, input, showSelect])
+
+    // 下拉框popover 列表
+    const SelectPopoverListMemo = useMemo(() => {
+
+        const handClass = () => {
+            let str: string = 'select-popover-list';
+            if (loading) str += ' select-popover-list-loading';
+            return str;
+        }
+
+        return (
+            <div className={handClass()}>
+                {
+                    listCom && listCom.length > 0 ? <>
+                        {
+                            listCom.map((item: any, index: number) => {
+                                if (item[childrenName] && item[childrenName].length > 0) {
+                                    const childrenList: any[] = item[childrenName];
+                                    return (
+                                        <div className="select-popover-list-group" key={index}>
+                                                    <span
+                                                        className="select-popover-list-group-label">{item[showName] || item[showValue]}</span>
+                                            {
+                                                childrenList.map((childItem: any, childIndex: number) => {
+                                                    const val: any = childItem[showValue];
+                                                    let classStrItem: any = 'select-popover-list-item';
+                                                    if (valueCom.indexOf(val) !== -1) classStrItem += ' select-popover-list-item-select'; // 选中的样式
+                                                    if (typeof disabled === 'object' && disabled.indexOf(val) !== -1) { // 禁用
+                                                        classStrItem += ' select-popover-list-item-disabled';
+                                                    }
+                                                    return (
+                                                        <div
+                                                            onClick={clickItem(childItem)}
+                                                            className={classStrItem}
+                                                            onMouseEnter={mouseEnter}
+                                                            onMouseLeave={mouseLeave}
+                                                            data-val={val}
+                                                            key={childIndex}>
+                                                                    <span
+                                                                        className="select-popover-list-item-label">
+                                                                        <AutoTips>{childItem[showName] || childItem[showValue]}</AutoTips>
+                                                                    </span>
+                                                            {
+                                                                multiple &&
+                                                                <span className="select-popover-list-item-svg"><Check /></span>
+                                                            }
+                                                        </div>
+                                                    )
+                                                })
+                                            }
+                                        </div>
+                                    )
+                                }
+                                const val: any = item[showValue];
+                                let classStrItem: any = 'select-popover-list-item';
+                                if (valueCom.indexOf(val) !== -1) classStrItem += ' select-popover-list-item-select'; // 选中的样式
+                                if (typeof disabled === 'object' && disabled.indexOf(val) !== -1) { // 禁用
+                                    classStrItem += ' select-popover-list-item-disabled';
+                                }
+                                return (
+                                    <div
+                                        onClick={clickItem(item)}
+                                        className={classStrItem}
+                                        onMouseEnter={mouseEnter}
+                                        onMouseLeave={mouseLeave}
+                                        data-val={val}
+                                        key={index}>
+                                                <span className="select-popover-list-item-label">
+                                                    <AutoTips>{item[showName] || item[showValue]}</AutoTips>
+                                                </span>
+                                        {
+                                            multiple && <span className="select-popover-list-item-svg">
+                                                    <Check />
+                                                </span>
+                                        }
+                                    </div>
+                                )
+                            })
+                        }
+                    </> : (
+                        !loading && <div className="select-nodata">暂无选项</div>
+                    )
+                }
+                {loading && <Loading />}
+            </div>
+        )
+    }, [listCom, showName, showValue, valueCom, onChange, multiple, loading])
+
+    // 下拉框popover memo
+    const SelectPopoverMemo: ReactNode = useMemo(() => {
+        if (!showSelect) return '';
+
+        const handSelectPopoverMemoClass = (): string => {
+            const classStr: any = 'select-popover-content ' + classOneSelect;
+            return classStr;
+        }
+
+        return (
+            <div
+                style={{width: (posDom && posDom.current ? posDom.current.offsetWidth : 0) + 'px'}}
+                className={handSelectPopoverMemoClass()}
+            >
+                {/* 搜索 */}
+                {
+                    search && searchModel === 'inside' && (
+                        <div className="select-popover-search">
+                            <input
+                                placeholder={searchPlaceholder}
+                                value={searchValue}
+                                onChange={changeSearch}
+                                onKeyDown={onKeyDownSearch}
+                                ref={textDom}
+                            />
+                            <Search />
+                        </div>
+                    )
+                }
+                {/* 内容 */}
+                {SelectPopoverListMemo}
+            </div>
+        )
+    }, [open, posDom, listCom, childrenName, showValue, showName, valueCom, searchValue, search, classOneSelect, searchModel, multiple, searchPlaceholder, showSelect, loading])
+
+    // 更多popover memo
+    const MorePopoverMemo = useMemo(() => {
+        const handContent = (index: number) => {
+            const val: any = listJson[valueCom[index]] && listJson[valueCom[index]][showName] || valueCom[index];
+            return val;
+        }
+        return (
+            <Popover
+                open={openMore}
+                anchorEl={posDom && posDom.current}
+                onClose={handleCloseMore}
+                anchorOrigin={{
+                    vertical: 'top',
+                    horizontal: 'right',
+                }}
+                transformOrigin={{
+                    vertical: 'top',
+                    horizontal: 'left',
+                }}
+                className={handleClassMorePopover()}
+            >
+                <div className="select-more">
+                    <div className="select-more-title">
+                        <span>已选中</span>
+                        <span>({valueCom.length - Number(morePos)})</span>
+                    </div>
+                    <div className="select-more-content">
+                        {
+                            valueCom && valueCom.map((item: any, index: number) => {
+                                if (morePos !== null && morePos > index) return null;
+                                let isClose: boolean = true;
+                                if (disabled === true || (typeof disabled === 'object' && disabled.indexOf(valueCom[index]) !== -1)) {
+                                    isClose = false; // 禁用不显示×
+                                }
+                                return (
+                                    <div className="select-more-content-item" key={index}>
+                                        <span><AutoTips>{handContent(index)}</AutoTips></span>
+                                        {isClose && <CloseIcon
+                                            onClick={delItem(listJson[valueCom[index]], valueCom[index])} />}
+                                    </div>
+                                )
+                            })
+                        }
+                    </div>
+                </div>
+            </Popover>
+        )
+    }, [openMore, valueCom, morePos, listJson, disabled, showName, morePopoverClassName, size])
+
+    return (
+        <div className={handClass()}>
+            {/* 外标题 */}
+            {OutLabelMemo}
+            {/* 内容 */}
+            <Tooltip
+                open={open}
+                title={SelectPopoverMemo}
+                onClose={handleClose}
+                interactive={true}
+                disableFocusListener={true}
+                disableHoverListener={true}
+                disableTouchListener={true}
+                arrow={true}
+                classes={{
+                    popper: handleClassPopover()
+                }}
+                placement={'bottom-start'}
+            >
+                {ContentMemo}
+            </Tooltip>
+            {/* 错误提示 */}
+            {helperText && <p className="select-error-text">{helperText}</p>}
+            {/* 更多 */}
+            {MorePopoverMemo}
+        </div>
+    );
+}
+
+export default Select;

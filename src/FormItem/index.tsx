@@ -1,0 +1,222 @@
+import React, { FC, ReactElement, ReactNode } from 'react';
+import Info from '@para-ui/icons/WarningCircle';
+import { Tooltip } from '@material-ui/core';
+import ItemType, { ItemTypeProps } from './itemType';
+import ErrorTips from './errorTips';
+import clsx from 'clsx';
+import { validateFunctionType } from './validateFunction'
+import './index.scss'
+
+/**
+ * 表单操作项的其他配置
+ */
+interface inputProps {
+    [name: string]: any
+}
+
+/**
+ * 校验规则
+ * 一条校验规则对应一个错误提示
+ */
+export interface ruleType {
+    /**
+     * 校验方法
+     * @return {boolean | string}, 子定义校验方法时 返回 false 或 字符串 均为校验失败 true为校验通过
+     */
+    validate?: {
+        'required'?: boolean | validateFunctionType
+        'maxlength'?: number | validateFunctionType
+        'minLength'?: number | validateFunctionType
+        'pattern'?: RegExp | validateFunctionType
+        'disOnlySpace'?: boolean | validateFunctionType
+        [name: string]: validateFunctionType | boolean | number | RegExp | undefined
+    }
+    message?: { [name: string]: string }
+}
+
+/**
+ * form 表单组件属性
+ * @typedef {Object} FormItemProps
+ */
+export interface FormItemProps {
+    /**
+     * 表单项形态，默认 horizontal
+     */
+    type?: 'vertical' | 'horizontal' // 默认 horizontal
+    /**
+     * 输入框类型
+     */
+    InputType?: 'checkGroup' | 'select' | 'radioGroup' | 'textarea' | 'default' | 'switch' | 'number' | 'file' | FC<ItemTypeProps>
+    /**
+     * 输入框其他属性配置
+     */
+    inputProps?: inputProps
+    /**
+     * 文字宽度， 只对 type === vertical，状态下生效
+     */
+    labelWidth?: number // label宽度，只在  type === vertical 情况下生效，就是横
+    /**
+     * 是否禁用
+     */
+    disabled?: boolean
+    /**
+     * 值改变传出
+     */
+    change?: (value: any) => void
+    /**
+     * 不显示 该选项
+     */
+    hide?: boolean
+    /**
+     * 提示。会有label上出现个图标提示
+     */
+    tips?: string
+    /**
+     * 文字描述
+     */
+    label?: string | ((props: FormItemProps) => ReactNode)
+    /**
+    * 隐藏 label
+    */
+    hideLabel?: boolean
+    /**
+    * 隐藏 error
+    */
+    hideError?: boolean
+    /**
+     * name，一般对应后台属性，需要唯一性
+     */
+    name: string
+    /**
+     * 校验规则
+     */
+    rules?: ruleType
+    /**
+     * 设置值的方法
+     */
+    setValue?: Function
+    /**
+     * 报错信息
+     */
+    errorMessage?: string
+    /**
+     * 回填数据
+     */
+    backData?: { [name: string]: any }
+    /**
+    * 是否启用必填框，不允许输入纯空格
+    */
+    disOnlySpace?: boolean
+    /**
+    * 必填显示渲染方式
+    */
+    requiredElement?: ReactElement | string
+    /**
+    * 隐藏默认必填标记
+    */
+    disRequiredElement?: boolean
+    /**
+     * 其他配置
+     */
+    [name: string]: any;
+    /**
+    * 自定义class
+    */
+    className?: string
+}
+
+/**
+ * form 表单单行组件
+ * @author zhanzl
+ * @description 用于根据配置自动生成表单
+ */
+const FormItem: FC<FormItemProps> = (props) => {
+    const {
+        type = 'horizontal',
+        labelWidth = 60,
+        tips,
+        label,
+        InputType,
+        setValue,
+        errorMessage,
+        hideLabel,
+        backData = {},
+        name,
+        hideError = false,
+        className = '',
+        requiredElement = <span className="para-form-labe-required">*</span>,
+        disRequiredElement = false
+    } = props;
+    /**
+     * 接受设置报错信息方法
+     * @type {Function}
+     */
+    const setErrorTips = React.useRef<Function>();
+    /**
+     * 设置错误信息
+     */
+    const setError = (error: string) => {
+        setErrorTips.current && setErrorTips.current(error);
+    }
+    /**
+     * 用于判断是否是 vertical 模式如果是则添加相应的外层
+     */
+    const TypeLayout: FC<any> = (props) => {
+        return (type === 'vertical' ?
+            <div
+                className={`para-form-content-vertical para-form-content-vertical-${name}`}
+                style={{ width: `calc(100% - ${labelWidth}px)` }}
+            >
+                {props.children}
+            </div>
+            :
+            props.children
+        );
+    };
+    /**
+    * 展示label
+    */
+    const showLabel = React.useCallback(() => {
+        if (!label) return '';
+        return typeof label === 'string' ? label : label(props);
+    }, [label])
+    return (
+        <div className={`para-form-item paraui-form-item paraui-form-item-${name} ${className}`}>
+            {!hideLabel &&
+                <div
+                    className={clsx(`para-form-label para-form-label-${name}`, type === 'vertical' && 'para-form-label-vertical')}
+                    style={{ width: type === 'vertical' ? `${labelWidth}px` : '' }}
+                >
+                    <span className={clsx('para-form-labe-text', tips && 'para-form-labe-text-hastips')}>
+                        {showLabel()}
+                        {!disRequiredElement && props?.rules?.validate?.required && requiredElement}
+                    </span>
+                    {tips &&
+                        <Tooltip title={tips} placement="top">
+                            <span className="para-form-labe-tips">
+                                <Info />
+                            </span>
+                        </Tooltip>
+                    }
+                </div>
+            }
+            <TypeLayout>
+                <div className={`para-form-edit para-form-edit-${name}`}>
+                    {!props.children ?
+                        <ItemType setError={setError} error={!!errorMessage} ItemType={InputType}
+                            backData={backData}  {...props} setValue={setValue} />
+                        :
+                        props.children
+                    }
+                </div>
+                {!hideError &&
+                    <div className={`para-form-error para-form-error-${name}`}>
+                        <ErrorTips getSetError={(fuc: Function) => setErrorTips.current = fuc} errorMessage={errorMessage} />
+                    </div>
+                }
+            </TypeLayout>
+        </div>
+    )
+}
+
+export default FormItem

@@ -1,0 +1,46 @@
+/**
+ * @author Hanz
+ * @date 2021/8/27 下午1:29
+ * @description help
+ */
+import React, {FunctionComponent} from 'react';
+import Tooltip from '../Tooltip';
+import HelpIcon from "@para-ui/icons/Help";
+import clsx from "clsx";
+import './index.scss';
+
+//help 属性
+export interface HelpProps {
+    title: NonNullable<React.ReactNode>;
+    children?: React.ReactNode;
+    arrow?: boolean;
+    interactive?: boolean;
+    leaveDelay?: number;
+    placement?: 'bottom-end'
+        | 'bottom-start'
+        | 'bottom'
+        | 'left-end'
+        | 'left-start'
+        | 'left'
+        | 'right-end'
+        | 'right-start'
+        | 'right'
+        | 'top-end'
+        | 'top-start'
+        | 'top';
+    className?: string;
+}
+
+//help
+const Help: FunctionComponent<HelpProps> = (props: HelpProps) => {
+    const {title = '', children, arrow = true, interactive = true, className, ...restProps} = props;
+    return (
+        <Tooltip title={title} arrow={arrow} interactive={interactive} {...restProps}>
+            <span className={clsx('paraui-help', className)}>
+                {children || <HelpIcon/>}
+            </span>
+        </Tooltip>
+    );
+};
+
+export default Help;

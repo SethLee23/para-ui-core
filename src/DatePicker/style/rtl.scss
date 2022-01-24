@@ -1,0 +1,269 @@
+@mixin picker-cell-inner($cellClassName) {
+  $pre: &;
+  .#{$cellClassName} {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    min-width: 24px;
+    height: 24px;
+    line-height: 24px;
+    border-radius: 2px;
+    transition: background 0.3s, border 0.3s;
+  }
+
+  &-in-view#{$pre}-range-start::before {
+    .#{$picker-prefix-cls}-panel-rtl & {
+      right: 50%;
+      left: 0;
+    }
+  }
+
+  &-in-view#{$pre}-range-end::before {
+    .#{$picker-prefix-cls}-panel-rtl & {
+      right: 0;
+      left: 50%;
+    }
+  }
+
+  &-in-view#{$pre}-range-start#{$pre}-range-end::before {
+    .#{$picker-prefix-cls}-panel-rtl & {
+      right: 50%;
+      left: 50%;
+    }
+  }
+
+  .#{$picker-prefix-cls}-date-panel
+  &-in-view#{$pre}-in-range#{$pre}-range-hover-start
+  .#{$cellClassName}::after {
+    .#{$picker-prefix-cls}-panel-rtl & {
+      right: 0;
+      left: -6px;
+    }
+  }
+
+  .#{$picker-prefix-cls}-date-panel &-in-view#{$pre}-in-rang#{$pre}#{$pre}-range-hover-end .#{$cellClassName}::after {
+    .#{$picker-prefix-cls}-panel-rtl {
+      & {
+        right: -6px;
+        left: 0;
+      }
+    }
+  }
+
+  // Hover with range start & end
+  &-range-hover#{$pre}-range-start::after {
+    .#{$picker-prefix-cls}-panel-rtl & {
+      right: 0;
+      left: 50%;
+    }
+  }
+
+  &-range-hover#{$pre}-range-end::after {
+    .#{$picker-prefix-cls}-panel-rtl & {
+      right: 50%;
+      left: 0;
+    }
+  }
+
+  // range start border-radius
+  &-in-view#{$pre}-range-start:not(&-range-start-single):not(&-range-end) .#{$cellClassName} {
+    .#{$picker-prefix-cls}-panel-rtl {
+      & {
+        border-radius: 0 2px 2px 0;
+      }
+    }
+  }
+
+  // range end border-radius
+  &-in-view#{$pre}-range-end:not(&-range-end-single):not(&-range-start) .#{$cellClassName} {
+    .#{$picker-prefix-cls}-panel-rtl {
+      & {
+        border-radius: 2px 0 0 2px;
+      }
+    }
+  }
+
+  // Edge start
+  tr > &-in-view#{$pre}-range-hover:not(&-selected):first-child::after,
+  &-in-view#{$pre}-start#{$pre}-range-hover-edge-start#{$pre}-range-hover-edge-start-near-range::after,
+  &-in-view#{$pre}-range-hover-edge-start:not(&-range-hover-edge-start-near-range)::after,
+  &-in-view#{$pre}-range-hover-start::after {
+    .#{$picker-prefix-cls}-panel-rtl & {
+      right: 6px;
+      left: 0;
+      border-right: 1px dashed #7ec1ff;
+      border-left: none;
+      border-top-left-radius: 0;
+      border-top-right-radius: 2px;
+      border-bottom-right-radius: 2px;
+      border-bottom-left-radius: 0;
+    }
+  }
+
+  // Edge end
+  tr > &-in-view#{$pre}-range-hover:not(&-selected):last-child::after,
+  &-in-view#{$pre}-end#{$pre}-range-hover-edge-end#{$pre}-range-hover-edge-end-near-range::after,
+  &-in-view#{$pre}-range-hover-edge-end:not(&-range-hover-edge-end-near-range)::after,
+  &-in-view#{$pre}-range-hover-end::after {
+    .#{$picker-prefix-cls}-panel-rtl & {
+      right: 0;
+      left: 6px;
+      border-right: none;
+      border-left: 1px dashed #7ec1ff;
+      border-top-left-radius: 2px;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      border-bottom-left-radius: 2px;
+    }
+  }
+
+  tr > &-in-view#{$pre}-range-hover-start:last-child::after,
+  tr > &-in-view#{$pre}-range-hover-end:first-child::after,
+  &-in-view#{$pre}-start#{$pre}-range-hover-edge-start:not(&-range-hover)::after,
+  &-in-view#{$pre}-start#{$pre}-range-hover-end#{$pre}-range-hover-edge-start:not(&-range-hover)::after,
+  &-in-view#{$pre}-end#{$pre}-range-hover-start#{$pre}-range-hover-edge-end:not(&-range-hover)::after,
+  tr > &-in-view#{$pre}-start#{$pre}-range-hover#{$pre}-range-hover-edge-start:last-child::after,
+  tr > &-in-view#{$pre}-end#{$pre}-range-hover#{$pre}-range-hover-edge-end:first-child::after {
+    .#{$picker-prefix-cls}-panel-rtl & {
+      right: 6px;
+      left: 6px;
+      border-right: 1px dashed #7ec1ff;
+      border-left: 1px dashed #7ec1ff;
+      border-radius: 2px;
+    }
+  }
+}
+
+#{$picker-prefix-cls} {
+  &-rtl {
+    direction: rtl;
+  }
+
+  &-suffix {
+    .#{$picker-prefix-cls}-rtl & {
+      margin-right: 4px;
+      margin-left: 0;
+    }
+  }
+
+  &-clear {
+    .#{$picker-prefix-cls}-rtl & {
+      right: auto;
+      left: 0;
+    }
+  }
+
+  &-separator {
+    .#{$picker-prefix-cls}-rtl & {
+      transform: rotate(180deg);
+    }
+  }
+
+  &-header {
+    &-view {
+      button {
+        &:not(:first-child) {
+          .#{$picker-prefix-cls}-panel-rtl & {
+            margin-right: 8px;
+            margin-left: 0;
+          }
+        }
+      }
+    }
+  }
+
+  // ======================== Range =========================
+  &-range {
+    // Clear
+    .#{$picker-prefix-cls}-clear {
+      .#{$picker-prefix-cls}-rtl {
+        & {
+          right: auto;
+          left: 11px;
+        }
+      }
+    }
+
+    // Active bar
+    .#{$picker-prefix-cls}-active-bar {
+      .#{$picker-prefix-cls}-rtl {
+        & {
+          margin-right: 11px;
+          margin-left: 0;
+        }
+      }
+    }
+
+    &.#{$picker-prefix-cls}-small {
+      .#{$picker-prefix-cls}-active-bar {
+        .#{$picker-prefix-cls}-rtl {
+          & {
+            margin-right: 7px;
+          }
+        }
+      }
+    }
+  }
+
+  // ======================== Ranges ========================
+  &-ranges {
+    .#{$picker-prefix-cls}-dropdown-rtl {
+      & {
+        text-align: right;
+      }
+    }
+
+    .#{$picker-prefix-cls}-ok {
+      .#{$picker-prefix-cls}-dropdown-rtl & {
+        float: left;
+        margin-right: 8px;
+        margin-left: 0;
+      }
+    }
+  }
+
+  // ======================== Panel ========================
+  &-panel {
+    &-rtl {
+      direction: rtl;
+    }
+  }
+
+  &-prev-icon,
+  &-super-prev-icon {
+    .#{$picker-prefix-cls}-panel-rtl & {
+      transform: rotate(135deg);
+    }
+  }
+
+  &-next-icon,
+  &-super-next-icon {
+    .#{$picker-prefix-cls}-panel-rtl & {
+      transform: rotate(-45deg);
+    }
+  }
+
+  &-cell {
+    @include picker-cell-inner('#{$picker-cell-inner-cls}');
+  }
+
+  // ======================== Body ==========================
+
+
+  // ======================== Footer ========================
+  &-footer {
+    &-extra {
+      .#{$picker-prefix-cls}-dropdown-rtl & {
+        direction: rtl;
+        text-align: right;
+      }
+    }
+  }
+
+  // ====================== Time Panel ======================
+  &-time-panel {
+    .#{$picker-prefix-cls}-panel-rtl & {
+      direction: ltr;
+    }
+  }
+}

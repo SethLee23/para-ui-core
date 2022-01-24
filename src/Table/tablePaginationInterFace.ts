@@ -1,0 +1,20 @@
+/**
+* @author linhd
+* @date 2021/8/6 11:07
+* @description 表格分页参数
+*/
+/** 表格分页参数 */
+export interface TablePaginationProps {
+    /** 总条数 */
+    total?: number;
+    /** 当前页 */
+    page?: number;
+    /** 每页行数 */
+    rowsPerPage?: number[];
+    /** 当前选中每页行数 */
+    currentRowsPerPage?: number;
+    /** 改变页数 */
+    changePage?: (num?: number) => void;
+    /** 改变每页行数 */
+    changeRowsPerPage?: (num: number) => void;
+}

@@ -1,0 +1,47 @@
+/**
+* @author linhd
+* @date 2021/8/6 11:07
+* @description 表格分页
+*/
+import React, {FunctionComponent} from 'react';
+import Pagination from '../Pagination';
+import {TablePaginationProps} from './tablePaginationInterFace';
+
+export const TableHead: FunctionComponent<TablePaginationProps> = (props: TablePaginationProps) => {
+    const {
+        total,
+        page,
+        rowsPerPage,
+        currentRowsPerPage,
+        changePage,
+        changeRowsPerPage,
+    } = props;
+
+    // 改变页面
+    const changePageCom = (num: number | undefined) => {
+        changePage && changePage(num);
+    }
+
+    // 改变每页显示条数
+    const changeRowsPerPageCom = (num: number) => {
+        changeRowsPerPage && changeRowsPerPage(num);
+    }
+
+    return (
+        <div
+            className={'table-pagination paraui-table-pagination'}
+        >
+            <Pagination
+                type="complex"
+                total={total}
+                page={page}
+                rowsPerPage={rowsPerPage}
+                currentRowsPerPage={currentRowsPerPage}
+                changePage={changePageCom}
+                changeRowsPerPage={changeRowsPerPageCom}
+            />
+        </div>
+    )
+}
+
+export default TableHead;

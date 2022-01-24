@@ -1,0 +1,85 @@
+/**
+* @author Hanz
+* @date 2021/11/2 下午7:00
+* @description
+*/
+@import "../../Styles/theme";
+
+.paraui-confirm {
+  &-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 416px;
+    transform: translate(-50%, -50%);
+    background-color: $B10;
+    box-shadow: $boxShadow;
+    border-radius: $radius;
+    outline: none;
+  }
+
+  &-content {
+    position: relative;
+    padding: 32px 32px 24px;
+
+    & &-close {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      border: none;
+
+      .paraui-icon {
+        font-size: $large;
+      }
+    }
+
+    &-icon {
+      float: left;
+      margin-top: 2px;
+      color: $C5;
+
+      svg {
+        color: inherit;
+        font-size: $medium;
+      }
+
+      &--warn, &-warning {
+        color: $C5;
+      }
+
+      &--error {
+        color: $C1;
+      }
+
+      &--success {
+        color: $C3;
+      }
+
+      &--info {
+        color: $A5;
+      }
+    }
+
+    &-body {
+      margin: 0 16px 0 30px;
+      color: $D1;
+      font-size: $small;
+
+      .paraui-confirm-body-title {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: $bold;
+        font-size: $medium;
+      }
+    }
+
+    &-actions {
+      margin-top: 24px;
+      text-align: right;
+
+      > button + button {
+        margin-left: 16px;
+      }
+    }
+  }
+}

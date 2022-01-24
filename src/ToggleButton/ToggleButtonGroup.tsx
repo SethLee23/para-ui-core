@@ -1,0 +1,102 @@
+/**
+ * @author Hanz
+ * @date 2021/11/23 上午11:17
+ * @description toggle button group
+ */
+import React, {FunctionComponent} from "react";
+import ToggleButton from "./index";
+import clsx from "clsx";
+import './index.scss';
+
+type Item = { label: string, value: any, selected?: boolean; disabled?: boolean; className?: string };
+
+//切换按钮组属性
+export interface ToggleButtonGroupProps {
+    /**
+     * 类名
+     */
+    className?: string;
+    /**
+     * 样式
+     */
+    style?: React.CSSProperties;
+    /**
+     * 是否互斥
+     */
+    exclusive?: boolean;
+    /**
+     * 按钮组value
+     */
+    value?: any;
+    /**
+     * 按钮组数据源
+     */
+    data?: Item[];
+    /**
+     * value变化时回调
+     * @param event
+     * @param value
+     */
+    onChange?: (event: React.MouseEvent, value: any) => void;
+}
+
+//切换按钮组
+const ToggleButtonGroup: FunctionComponent<ToggleButtonGroupProps> = (props) => {
+    const {className, style, exclusive = false, data, value, onChange} = props;
+    const cls = clsx('paraui-togglebutton-group', className);
+
+    //多选
+    const handleChange = (evt: React.MouseEvent, buttonValue: any) => {
+        if (!onChange) return;
+        const index = value && value?.indexOf(buttonValue);
+        let newValue;
+        if (value && index >= 0) {
+            newValue = value.slice();
+            newValue.splice(index, 1);
+        } else {
+            newValue = value ? value.concat(buttonValue) : [buttonValue];
+        }
+        onChange(evt, newValue);
+    };
+
+    //单选
+    const handleExclusiveChange = (evt: React.MouseEvent, buttonValue: any) => {
+        if (!onChange) return;
+        onChange(evt, value === buttonValue ? null : buttonValue);
+    };
+
+    //是否选中
+    const hasValueSelected = (value: any, candidate: any) => {
+        if (candidate === undefined || value === undefined) return false;
+        if (Array.isArray(candidate)) {
+            return candidate.includes(value);
+        }
+        return value === candidate;
+    };
+
+    //渲染组
+    const renderGroup = () => {
+        if (!data || !data?.length) return null;
+        return data.map((item: Item, idx: number) => {
+            let {label, selected, ...rest} = item;
+            let hasSelected: boolean = selected === undefined ? hasValueSelected(rest.value, value) : selected;
+            return (
+                <ToggleButton key={idx}
+                              {...rest}
+                              style={style}
+                              selected={hasSelected}
+                              onClick={exclusive ? handleExclusiveChange : handleChange}>
+                    {label}
+                </ToggleButton>
+            );
+        });
+    };
+
+    return (
+        <div className={cls}>
+            {renderGroup()}
+        </div>
+    );
+};
+
+export default ToggleButtonGroup;

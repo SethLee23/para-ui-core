@@ -1,0 +1,141 @@
+import React from 'react';
+import clsx from 'clsx';
+import RCPicker from 'rc-picker';
+import {PickerMode} from 'rc-picker/lib/interface';
+import {GenerateConfig} from 'rc-picker/lib/generate/index';
+import CloseCircleFilled from '@para-ui/icons/CloseCircleF';
+import CloseCircleOutlined from '@para-ui/icons/CloseCircle';
+import DateIcon from '@para-ui/icons/Calendar';
+import TimeIcon from '@para-ui/icons/Time';
+import {getPlaceholder, getPrefixCls, getTimeProps} from '../util';
+import {
+    PickerProps,
+    PickerLocale,
+    PickerDateProps,
+    PickerTimeProps,
+    ELocale,
+    Components,
+} from '.';
+
+
+//picker 生成
+export default function generatePicker<DateType>(generateConfig: GenerateConfig<DateType>) {
+    type DatePickerProps = PickerProps<DateType>;
+
+    function getPicker<InnerPickerProps extends DatePickerProps>(picker?: PickerMode, displayName?: string) {
+        class Picker extends React.Component<InnerPickerProps> {
+            pickerRef = React.createRef<RCPicker<DateType>>();
+
+            constructor(props: InnerPickerProps) {
+                super(props);
+            }
+
+            focus = () => {
+                if (this.pickerRef.current) {
+                    this.pickerRef.current.focus();
+                }
+            };
+
+            blur = () => {
+                if (this.pickerRef.current) {
+                    this.pickerRef.current.blur();
+                }
+            };
+
+            //渲染
+            renderPicker = (locale: PickerLocale) => {
+                const {
+                    prefixCls: customizePrefixCls,
+                    className,
+                    size: customizeSize,
+                    bordered = true,
+                    placeholder,
+                    error = false,
+                    helperText,
+                    ...restProps
+                } = this.props;
+                const {format, showTime, use12Hours} = this.props as any;
+                const prefixCls = getPrefixCls('picker', customizePrefixCls);
+
+                const additionalProps = {
+                    showToday: true,
+                };
+
+                let additionalOverrideProps: any = {};
+                if (picker) {
+                    additionalOverrideProps.picker = picker;
+                }
+                const mergedPicker = picker || this.props.picker;
+
+                additionalOverrideProps = {
+                    ...additionalOverrideProps,
+                    ...(showTime ? getTimeProps({format, picker: mergedPicker, ...showTime}) : {}),
+                    ...(mergedPicker === 'time'
+                        ? getTimeProps({format, ...this.props, picker: mergedPicker})
+                        : {}),
+                };
+
+                return (
+                    <div className={clsx('paraui-picker-wrapper')}>
+                        <RCPicker<DateType>
+                            ref={this.pickerRef}
+                            placeholder={getPlaceholder(mergedPicker, locale, placeholder)}
+                            suffixIcon={mergedPicker === 'time' ? <TimeIcon/> :
+                                <DateIcon/>
+                            }
+                            clearIcon={mergedPicker === 'time' ? <CloseCircleOutlined/> :
+                                <CloseCircleFilled/>
+                            }
+                            allowClear
+                            {...additionalProps}
+                            {...restProps}
+                            {...additionalOverrideProps}
+                            locale={locale!.lang}
+                            className={clsx(
+                                {
+                                    [`${prefixCls}-borderless`]: !bordered,
+                                    'paraui-picker-error': error
+                                },
+                                className,
+                            )}
+                            prefixCls={prefixCls}
+                            generateConfig={generateConfig}
+                            prevIcon={<span className={`${prefixCls}-prev-icon`}/>}
+                            nextIcon={<span className={`${prefixCls}-next-icon`}/>}
+                            superPrevIcon={<span className={`${prefixCls}-super-prev-icon`}/>}
+                            superNextIcon={<span className={`${prefixCls}-super-next-icon`}/>}
+                            components={Components}
+                            direction={'ltr'}
+                            dropdownClassName={clsx(restProps.dropdownClassName, use12Hours && 'paraui-picker-use12Hours')}
+                        />
+                        {!!helperText ? <p className={'paraui-picker-helperText'}>{helperText}</p> : null}
+                    </div>
+                );
+            };
+
+            render() {
+                let locale = ELocale[(this.props as any).locale || 'zh'];
+                return (
+                    <>
+                        {this.renderPicker(locale)}
+                    </>
+                );
+            }
+        }
+
+        return Picker as React.ComponentClass<InnerPickerProps>;
+    }
+
+
+    const DatePicker = getPicker<DatePickerProps>();
+    const WeekPicker = getPicker<Omit<PickerDateProps<DateType>, 'picker'>>('week', 'WeekPicker');
+    const MonthPicker = getPicker<Omit<PickerDateProps<DateType>, 'picker'>>('month', 'MonthPicker');
+    const YearPicker = getPicker<Omit<PickerDateProps<DateType>, 'picker'>>('year', 'YearPicker');
+    const TimePicker = getPicker<Omit<PickerTimeProps<DateType>, 'picker'>>('time', 'TimePicker');
+    const QuarterPicker = getPicker<Omit<PickerTimeProps<DateType>, 'picker'>>(
+        'quarter',
+        'QuarterPicker',
+    );
+
+    return {DatePicker, WeekPicker, MonthPicker, YearPicker, TimePicker, QuarterPicker};
+}

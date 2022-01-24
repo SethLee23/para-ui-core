@@ -1,0 +1,140 @@
+@import "../Styles/theme";
+
+.paraui-multi-box {
+  display: inline-block;
+  width: 100%;
+  font-family: $font-family;
+  font-size: $small;
+  font-weight: $normal;
+  padding-bottom: 20px;
+
+  & > .multi-box-label {
+    color: $D2;
+    margin-bottom: 8px;
+    display: inline-block;
+
+    & > .multi-box-label-required {
+      margin-left: 2px;
+      color: $C1;
+    }
+  }
+
+  & > .multi-box-content {
+    line-height: 0;
+
+    & > .multi-box-content-item {
+      padding-bottom: 15px;
+      display: flex;
+
+      & > .multi-box-content-item-input {
+        width: calc(100% - 30px);
+        display: flex;
+
+        & > .text-field {
+          padding-bottom: 0px;
+          width: calc(50% - 10px);
+        }
+
+        & > span {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 20px;
+        }
+      }
+
+      & > .single-box-content-item-svg {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        cursor: pointer;
+      }
+    }
+  }
+
+  & > .multi-box-add {
+    text-align: center;
+    border: 1px dashed;
+    border-color: $B6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: $radius;
+    cursor: pointer;
+
+    & > svg {
+      font-size: 24px;
+    }
+
+    &:hover {
+      border-color: $A5;
+      color: $A5;
+    }
+  }
+
+  & > .multi-box-error-text {
+    margin: 8px 0 0 0;
+    padding-left: 12px;
+    line-height: 1;
+  }
+
+  // 小
+  &.multi-box-small {
+    & > .multi-box-add {
+      height: 28px;
+    }
+  }
+
+  // 中
+  &.multi-box-medium {
+    & > .multi-box-add {
+      height: 32px;
+    }
+  }
+
+  // 大
+  &.multi-box-large {
+    & > .multi-box-add {
+      height: 36px;
+    }
+  }
+
+  // 错误
+  &.multi-box-error {
+    & > .multi-box-error-text {
+      color: $C1;
+    }
+  }
+
+  // 禁用
+  &.multi-box-disabled {
+    & > .multi-box-content {
+      & > .multi-box-content-item {
+        & > .single-box-content-item-svg {
+          cursor: not-allowed;
+
+          & > svg {
+            color: $D2;
+          }
+        }
+      }
+    }
+
+    & > .multi-box-add {
+      border-color: $B6;
+      cursor: not-allowed;
+      background-color: $B8;
+      color: $D2;
+
+      & > svg {
+        color: $D2;
+      }
+
+      &:hover {
+        border-color: $B6;
+        color: $D2;
+      }
+    }
+  }
+}

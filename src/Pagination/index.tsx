@@ -1,0 +1,269 @@
+/**
+ * @author linhd
+ * @date 2021/10/26 13:57
+ * @description 分页
+ */
+import React, {FunctionComponent, useState, useEffect, useMemo} from 'react';
+import PaginationCom from 'rc-pagination';
+import FirstPage from '@para-ui/icons/DoubleLeft';
+import LastPage from '@para-ui/icons/DoubleRight';
+import NavigateBefore from '@para-ui/icons/Left';
+import NavigateNext from '@para-ui/icons/Right';
+import Select from '../Select';
+import TextField from '../TextField';
+import './index.scss';
+
+/*
+* className: class名称
+* total: 总数
+* rowsPerPage: 每页行数
+* currentRowsPerPage: 当前选中每页行数
+* page: 当前页数
+* skipFunc: 跳转页数
+* changePage: 改变页数
+* changeRowsPerPage: 改变每页行数
+* */
+export interface PaginationProps {
+    className?: string;
+    type?: 'simple' | 'complex',
+    total?: number;
+    rowsPerPage?: number[];
+    currentRowsPerPage?: number;
+    page?: number;
+    skipFunc?: (num?: number, skipValue?: number) => void;
+    changePage?: (num?: number) => void;
+    changeRowsPerPage?: (num: number) => void;
+}
+
+interface listProps {
+    label: string;
+    value: number
+}
+
+export const Pagination: FunctionComponent<PaginationProps> = (props: PaginationProps) => {
+    const {
+        className,
+        type = 'simple',
+        total = 0,
+        rowsPerPage = [10, 20, 30],
+        currentRowsPerPage = 10,
+        page = 1,
+        skipFunc,
+        changePage,
+        changeRowsPerPage
+    } = props;
+    const [currentRowsPerPageCom, setCurrentRowsPerPageCom] = useState<number>(currentRowsPerPage); // 当前选中每页行数
+    const [pageCom, setPageCom] = useState<number>(page); // 当前页数
+    const [totalPage, setTotalPage] = useState<number>(); // 总页数
+    const [skipValue, setSkipValue] = useState<number>();
+    const [rowsPerPageCom, setRowsPerPageCom] = useState<listProps[]>([]);
+
+    useEffect(() => {
+        if (currentRowsPerPage !== currentRowsPerPageCom) setCurrentRowsPerPageCom(currentRowsPerPage);
+    }, [currentRowsPerPage])
+
+    useEffect(() => {
+        if (page !== pageCom) setPageCom(page);
+    }, [page])
+
+    useEffect(() => {
+        const num: number = Number(totalPage)
+        if (pageCom > num && num !== pageCom) {
+            setPageCom(num);
+        }
+    }, [pageCom, totalPage])
+
+    useEffect(() => {
+        const num: number = Math.ceil(total / currentRowsPerPageCom);
+        setTotalPage(num || 1);
+    }, [currentRowsPerPageCom, total])
+
+    useEffect(() => {
+        const arr: listProps[] = [];
+        for (let i = 0, l = rowsPerPage.length; i < l; i++) {
+            const item: number = rowsPerPage[i];
+            const arrItem: listProps = {
+                label: item.toString(),
+                value: item
+            }
+            arr.push(arrItem)
+        }
+        setRowsPerPageCom(arr);
+    }, [props.rowsPerPage])
+
+    // 点击每页行数下拉
+    const clickRowsPerPage = (num: number) => {
+        if (num === currentRowsPerPageCom) return;
+        setCurrentRowsPerPageCom(num);
+        if (changeRowsPerPage) changeRowsPerPage(num);
+    }
+
+    // 点击分页
+    const clickPage = (type: 'first' | 'last' | 'next' | 'prev' | 'pagination') => (value?: any) => {
+        let num: number | undefined = pageCom;
+        switch (type) {
+            case "first":
+                if (pageCom === 1) return;
+                num = 1;
+                break;
+            case "prev":
+                if (pageCom === 1) return;
+                num--
+                break;
+            case "last":
+                if (pageCom === totalPage) return;
+                num = totalPage;
+                break;
+            case "next":
+                if (pageCom === totalPage) return;
+                num++
+                break;
+            case "pagination":
+                num = value;
+                break;
+            default:
+                break;
+        }
+        if (num !== undefined) setPageCom(num);
+        changePage && changePage(num);
+    }
+
+    // 鼠标按下
+    const keyPress = (event: any) => {
+        const arr: string[] = ['E', 'e', '.', '-'];
+        if (arr.indexOf(event.key) !== -1) {
+            event.preventDefault();
+        }
+    }
+
+    // 回车事件
+    const keyUp = (event: any) => {
+        if (event.keyCode === 13) {
+            let num: number = parseInt(skipValue && skipValue.toString() || '0');
+            if (num <= 0) {
+                num = 1;
+                setSkipValue(num);
+            }
+            if (num > Number(totalPage)) {
+                num = Number(totalPage);
+                setSkipValue(num);
+            }
+            // 回车事件
+            if (skipFunc) skipFunc(num, skipValue);
+            setPageCom(num);
+            changePage && changePage(num);
+        }
+    }
+
+    // 改变输入框
+    const changeSkipValue = (event: any) => {
+        setSkipValue(event.target.value);
+    }
+
+    /* 总数量 */
+    const TotalMemo = useMemo(() => {
+        return (
+            <div className="total-num">共{total}条</div>
+        )
+    }, [total]);
+
+    /* 每页行数 */
+    const PageLineMemo = useMemo(() => {
+        return (
+            <div className='page-line-memo'>
+                <span>每页行数</span>
+                <Select
+                    size={"medium"}
+                    value={currentRowsPerPageCom}
+                    list={rowsPerPageCom}
+                    onChange={clickRowsPerPage}
+                />
+            </div>
+        )
+    }, [rowsPerPageCom, currentRowsPerPageCom]);
+
+    /* 当前页面 */
+    const CurrentPageMemo = useMemo(() => {
+        return (
+            <div className="current-page">
+                当前第
+                <span className="current-page-num">{pageCom}</span>
+                <span className="current-page-sign">/</span>
+                <span className="current-page-last">{totalPage}</span>
+                页
+            </div>
+        )
+    }, [pageCom, totalPage]);
+
+    /* 页码 */
+    const PaginationMemo = useMemo(() => {
+        return (
+            <div className="pagination-content">
+                <div className='left-page'>
+                    <div onClick={clickPage('first')} className={pageCom === 1 ? 'disabled-btn' : ''}>
+                        <FirstPage/>
+                    </div>
+                    <div onClick={clickPage('prev')} className={pageCom === 1 ? 'disabled-btn' : ''}>
+                        <NavigateBefore/>
+                    </div>
+                </div>
+                {
+                    type === 'complex' && <PaginationCom
+                        current={pageCom}
+                        pageSize={currentRowsPerPageCom}
+                        total={total}
+                        jumpPrevIcon={'...'}
+                        jumpNextIcon={'...'}
+                        onChange={clickPage('pagination')}
+                        showTitle={false}
+                    />
+                }
+                <div className='right-page'>
+                    <div onClick={clickPage('next')} className={pageCom === totalPage ? 'disabled-btn' : ''}>
+                        <NavigateNext/>
+                    </div>
+                    <div onClick={clickPage('last')} className={pageCom === totalPage ? 'disabled-btn' : ''}>
+                        <LastPage/>
+                    </div>
+                </div>
+            </div>
+        )
+    }, [total, pageCom, totalPage, currentRowsPerPageCom, type])
+
+    /* 跳转页数 */
+    const SkipPageMemo = useMemo(() => {
+        return (
+            <div className="skip-page-memo">
+                <span>跳转到</span>
+                <TextField
+                    size={"medium"}
+                    type="number"
+                    value={skipValue || ''}
+                    onChange={changeSkipValue}
+                    rightIcon={'页'}
+                    onKeyDown={keyPress}
+                    onKeyUp={keyUp}
+                />
+            </div>
+        )
+    }, [skipValue, totalPage])
+
+    // 处理class
+    const handClass = (): string => {
+        let str: string = 'paraui-pagination';
+        if (className) str += ' ' + className;
+        return str;
+    }
+
+    return (
+        <div className={handClass()}>
+            {type === 'complex' && TotalMemo}
+            {CurrentPageMemo}
+            {PageLineMemo}
+            {PaginationMemo}
+            {type === 'complex' && SkipPageMemo}
+        </div>
+    )
+}
+
+export default Pagination;

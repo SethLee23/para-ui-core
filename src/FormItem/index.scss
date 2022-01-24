@@ -1,0 +1,87 @@
+@import "../Styles/theme";
+
+.paraui-form-item {
+  font-family: $font-family;
+  font-size: $small;
+  font-weight: $normal;
+
+  & .para-form-label {
+    height: 20px;
+    line-height: 20px;
+    font-size: 14px;
+    text-align: left;
+    display: inline-block;
+    margin-bottom: 8px;
+    vertical-align: top;
+    width: 100%;
+
+    &-vertical {
+      margin-top: 6px;
+      text-align: right;
+      padding-right: 3px;
+      position: relative;
+
+      & .para-form-labe-tips {
+        position: absolute;
+        left: 0;
+        top: 1px;
+      }
+    }
+
+    & .para-form-labe-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: inline-block;
+      max-width: 100%;
+      vertical-align: middle;
+
+      .para-form-labe-required {
+        margin-left: 2px;
+        color: $C1;
+      }
+
+      &-hastips {
+        max-width: calc(100% - 25px);
+      }
+    }
+
+    & .para-form-labe-tips {
+      height: 20px;
+      cursor: pointer;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 27px;
+      margin-left: 5px;
+    }
+  }
+
+  & .para-form-edit {
+    &>div {
+      padding: 0;
+      width: 100%;
+    }
+
+    .paraui-check-box-group,
+    .paraui-radio-group {
+      &>label {
+        display: none;
+      }
+
+      &>div {
+        margin-top: 4px;
+      }
+    }
+  }
+
+  & .para-form-error {
+    height: 17px;
+    line-height: 17px;
+    color: $C1;
+  }
+
+  & .para-form-content-vertical {
+    display: inline-block;
+    width: 100%;
+  }
+}

@@ -1,0 +1,69 @@
+.#{$tree-prefix-cls} {
+  &-rtl {
+    direction: rtl;
+
+    .#{$tree-prefix-cls}-node-content-wrapper[draggable='true'] {
+      .#{$tree-prefix-cls}-drop-indicator {
+        &::after {
+          right: -6px;
+          left: unset;
+        }
+      }
+    }
+  }
+
+  // ===================== TreeNode =====================
+  .#{$tree-node-prefix-cls} {
+    &-rtl {
+      direction: rtl;
+    }
+  }
+
+  // >>> Switcher
+  &-switcher {
+    &_close {
+      .#{$tree-prefix-cls}-switcher-icon {
+        svg {
+          .#{$tree-prefix-cls}-rtl & {
+            transform: rotate(90deg);
+          }
+        }
+      }
+    }
+  }
+
+  // ==================== Show Line =====================
+  &-show-line {
+    // ================ Indent lines ================
+    .#{$tree-prefix-cls}-indent {
+      &-unit {
+        &::before {
+          $self: &;
+          .#{$tree-prefix-cls}-rtl#{$self} {
+            right: auto;
+            left: -13px;
+            border-right: none;
+            border-left: 1px solid #d9d9d9;
+          }
+        }
+      }
+    }
+  }
+
+  // >>> Checkbox
+  &-checkbox {
+    $self:&;
+    .#{$tree-prefix-cls}-rtl#{$self} {
+      margin: 4px 0 0 8px;
+    }
+  }
+}
+
+.#{$select-tree-prefix-cls} {
+  // >>> Checkbox
+  &-checkbox {
+    .#{$tree-prefix-cls}-select-dropdown-rtl & {
+      margin: 4px 0 0 8px;
+    }
+  }
+}

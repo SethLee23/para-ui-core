@@ -1,0 +1,66 @@
+import React from "react";
+
+/**
+ * @author Hanz
+ * @date 2021/11/8 下午3:07
+ * @description
+ */
+type GetContainer = string | HTMLElement | (() => HTMLElement);
+type ILevelMove = number | [number, number];
+type IPlacement = 'left' | 'top' | 'right' | 'bottom';
+
+export interface DrawerProps {
+    /** 类名 */
+    className?: string;
+    /** 宽度 */
+    width?: string | number;
+    /** 高度 */
+    height?: string | number;
+    /** 打开 */
+    open?: boolean;
+    /** 默认打开 */
+    defaultOpen?: boolean;
+    /** handler elemenet */
+    handler?: React.ReactElement | null | false;
+    /** 抽屉的方向 */
+    placement?: IPlacement;
+    /** 层级元素 */
+    level?: null | string | string[];
+    /** 层级移动值 */
+    levelMove?: ILevelMove | ((e: {
+        target: HTMLElement;
+        open: boolean;
+    }) => ILevelMove);
+    /** 层级动画时间 */
+    duration?: string;
+    /** 层级动画曲线 */
+    ease?: string;
+    /** 是否显示遮罩 */
+    showMask?: boolean;
+    /** 点击遮罩是否可关闭 */
+    maskClosable?: boolean;
+    /** 遮罩样式 */
+    maskStyle?: React.CSSProperties;
+    /** 变化时回调 */
+    onChange?: (open?: boolean) => void;
+    /** transition end 回调 */
+    afterVisibleChange?: (open: boolean) => void;
+    /** handle 点击*/
+    onHandleClick?: (event: React.MouseEvent | React.KeyboardEvent) => void;
+    /** 关闭时回调 */
+    onClose?: (event: React.MouseEvent | React.KeyboardEvent) => void;
+    /** 是否支持键盘 */
+    keyboard?: boolean;
+    /** 内容包裹样式 */
+    contentWrapperStyle?: React.CSSProperties;
+    /** 是否获得焦点 */
+    autoFocus?: boolean;
+    /** 包裹类名 */
+    wrapperClassName?: string;
+    /** 预渲染 Drawer 内元素 */
+    forceRender?: boolean;
+    /** 获得挂载节点 */
+    getContainer?: GetContainer;
+    /** 关闭时销毁 */
+    destroyOnClose?: boolean;
+}

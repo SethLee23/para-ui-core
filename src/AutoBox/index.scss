@@ -1,0 +1,20 @@
+@import "../Styles/theme";
+
+.paraui-auto-box {
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+
+  & > .auto-box-more {
+    display: inline-block;
+    height: 100%;
+    cursor: pointer;
+  }
+}
+
+.paraui-auto-box-popover {
+  .auto-box-popover-content {
+    display: flex;
+    flex-direction: column;
+  }
+}

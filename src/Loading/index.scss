@@ -1,0 +1,43 @@
+@import "../Styles/theme";
+
+@keyframes rotateLoading {
+  0% {
+    transformOrigin: 50% 50%
+  }
+  100% {
+    transform: rotate(360deg)
+  }
+}
+
+
+.paraui-loading {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+
+  .paraui-loading-mask {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    z-index: 1;
+  }
+
+  .paraui-loading-box {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+
+    & > svg {
+      transition: all .3s ease-in-out;
+      animation: rotateLoading 1s infinite linear;
+      font-size: 20px;
+    }
+  }
+}

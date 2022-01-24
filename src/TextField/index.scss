@@ -1,0 +1,420 @@
+@import "../Styles/theme";
+
+.paraui-text-field {
+  font-family: $font-family;
+  font-size: $small;
+  font-weight: $normal;
+  display: inline-block;
+  width: 100%;
+  padding-bottom: 20px;
+
+  & > .text-field-label {
+    color: $D2;
+    margin-bottom: 8px;
+    display: inline-block;
+
+    & > .text-field-required {
+      margin-left: 2px;
+      color: $C1;
+    }
+  }
+
+  & > .text-field-content {
+    border: 1px solid;
+    border-radius: $radius;
+    border-color: $B6;
+    display: flex;
+    width: 100%;
+    position: relative;
+
+    &:hover {
+      border-color: $A5;
+    }
+
+    & > .text-field-content-before {
+      color: $D1;
+      padding: 0 12px;
+      border-right: 1px solid $B6;
+      background-color: $B8;
+      border-bottom-left-radius: $radius;
+      border-top-left-radius: $radius;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+
+      & svg {
+        font-size: 20px;
+      }
+    }
+
+    & > .text-field-content-within {
+      position: relative;
+      width: 100%;
+      display: flex;
+
+      & > .right-icon {
+        display: flex;
+        height: 100%;
+        align-items: center;
+        margin-right: 12px;
+        cursor: pointer;
+        color: $D2;
+        position: relative;
+        z-index: 1;
+
+        & svg {
+          color: $D2;
+          font-size: 20px;
+        }
+      }
+
+      & > .length-limit {
+        display: flex;
+        height: 100%;
+        align-items: center;
+        margin-right: 12px;
+        color: $D2;
+      }
+
+      & > .text-field-content-within-input {
+        width: 100%;
+        line-height: 0;
+
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+          -webkit-appearance: none;
+        }
+
+        input[type="number"] {
+          -moz-appearance: textfield;
+        }
+
+        & > input {
+          width: 100%;
+          height: 100%;
+        }
+
+        & > textarea {
+          width: 100% !important;
+          padding: 12px;
+        }
+
+        & > input, & > textarea {
+          font-size: $small;
+          color: $D1;
+          border: 0;
+          border-radius: $radius;
+          background: transparent;
+
+          &::-ms-clear {
+            display: none;
+          }
+
+          &::-ms-reveal {
+            display: none;
+          }
+
+          &:disabled {
+            background-color: transparent;
+          }
+        }
+
+        & > .text-field-label-placeholder {
+          width: 100%;
+          position: absolute;
+          left: 0;
+          top: 0;
+          height: 100%;
+          padding: 0 12px;
+          color: $D3;
+          cursor: text;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+
+          & > .text-field-required {
+            margin-left: 2px;
+            color: $C1;
+          }
+        }
+      }
+    }
+
+    & > .text-field-content-after {
+      color: $D1;
+      padding: 0 12px;
+      border-left: 1px solid $B6;
+      background-color: $B8;
+      border-bottom-right-radius: $radius;
+      border-top-right-radius: $radius;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+
+      & svg {
+        font-size: 20px;
+      }
+    }
+  }
+
+  & > .text-field-error-text {
+    margin: 8px 0 0 0;
+    padding-left: 12px;
+    line-height: 1;
+  }
+
+  // 多行
+  &.text-field-multiline {
+    & > .text-field-content {
+      & .text-field-content-within {
+        & > .length-limit {
+          height: 14px;
+          position: absolute;
+          right: 0;
+          bottom: 8px;
+        }
+
+        & > .text-field-content-within-input {
+          & > .text-field-label-placeholder {
+            padding-top: 12px;
+            line-height: 1;
+            height: calc(100% - 14px);
+          }
+        }
+      }
+    }
+  }
+
+  // 禁用
+  &.text-field-disabled {
+    & > .text-field-content {
+      background-color: $B8;
+
+      &:hover {
+        border-color: $B6;
+      }
+
+      & > .text-field-content-before {
+        background-color: transparent;
+      }
+
+      & > .text-field-content-within {
+        & > .text-field-content-within-input {
+          & > .text-field-label-placeholder {
+            cursor: not-allowed;
+          }
+
+          & > input, & > textarea {
+            cursor: not-allowed;
+          }
+        }
+
+      }
+
+      & > .text-field-content-after {
+        background-color: transparent;
+      }
+    }
+  }
+
+  // 错误样式
+  &.text-field-error {
+    & > .text-field-error-text {
+      color: $C1;
+    }
+
+    & > .text-field-content {
+      border-color: $C1;
+
+      &:hover {
+        border-color: $C1;
+      }
+    }
+  }
+
+  // 超出长度限制
+  &.text-field-limit {
+    & > .text-field-content {
+      border-color: $C1 !important;
+
+      &:hover {
+        border-color: $C1 !important;
+      }
+    }
+  }
+
+  // 得到焦点样式
+  &.text-field-focus {
+    & > .text-field-content {
+      border-color: $A5;
+    }
+  }
+
+  // 小
+  &.text-field-small {
+    & > .text-field-content {
+      height: 28px;
+
+      & > .text-field-content-before {
+        line-height: 26px;
+      }
+
+      & > .text-field-content-within {
+        & > .text-field-content-within-input {
+          height: 26px;
+
+          & > input {
+            padding: 6px 12px;
+          }
+
+          & > .text-field-label-placeholder {
+            line-height: 26px;
+          }
+        }
+      }
+
+      & .text-field-content-after {
+        line-height: 26px;
+      }
+    }
+  }
+
+  // 中
+  &.text-field-medium {
+    & > .text-field-content {
+      height: 32px;
+
+      & > .text-field-content-before {
+        line-height: 30px;
+      }
+
+      & > .text-field-content-within {
+        & > .text-field-content-within-input {
+          height: 30px;
+
+          & > input {
+            padding: 8px 12px;
+          }
+
+          & > .text-field-label-placeholder {
+            line-height: 30px;
+          }
+        }
+      }
+
+      & .text-field-content-after {
+        line-height: 30px;
+      }
+    }
+  }
+
+  // 大
+  &.text-field-large {
+    & > .text-field-content {
+      height: 36px;
+
+      & > .text-field-content-before {
+        line-height: 34px;
+      }
+
+      & > .text-field-content-within {
+        & > .text-field-content-within-input {
+          height: 34px;
+
+          & > input {
+            padding: 10px 12px;
+          }
+
+          & > .text-field-label-placeholder {
+            line-height: 34px;
+          }
+        }
+      }
+
+      & .text-field-content-after {
+        line-height: 34px;
+      }
+    }
+  }
+}
+
+// 下拉框搜索样式
+.paraui-text-field-select {
+  & > div {
+    max-width: none;
+    padding: 0;
+    background-color: white;
+    box-shadow: $boxShadow;
+    border-radius: $radius;
+    font-family: $font-family;
+    font-size: $small;
+    font-weight: $normal;
+
+    & > span {
+      color: white;
+    }
+
+    & .text-field-select-content {
+      max-height: 300px;
+      overflow: auto;
+
+      & > .text-field-select-content-item {
+        display: flex;
+        cursor: pointer;
+        color: $D1;
+        padding: 0 12px;
+
+        &:hover {
+          background-color: $B8;
+          color: $A5;
+        }
+
+        // keydown
+        &.text-field-select-content-item-keydown {
+          background-color: $B8;
+          color: $A5;
+        }
+      }
+
+      // loading
+      &.text-field-select-content-loading {
+        height: 100px;
+        position: relative;
+        overflow: hidden;
+      }
+    }
+  }
+
+  // 小
+  &.paraui-text-field-select-small {
+    & > div {
+      & .text-field-select-content {
+        & > .text-field-select-content-item {
+          line-height: 28px;
+        }
+      }
+    }
+  }
+
+  // 中
+  &.paraui-text-field-select-medium {
+    & > div {
+      & .text-field-select-content {
+        & > .text-field-select-content-item {
+          line-height: 32px;
+        }
+      }
+    }
+  }
+
+  // 大
+  &.paraui-text-field-select-large {
+    & > div {
+      & .text-field-select-content {
+        & > .text-field-select-content-item {
+          line-height: 36px;
+        }
+      }
+    }
+  }
+}

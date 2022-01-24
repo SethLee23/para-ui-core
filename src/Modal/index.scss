@@ -1,0 +1,61 @@
+/**
+* @author Hanz
+* @date 2021/11/2 下午3:42
+* @description
+*/
+
+@import "../Styles/theme";
+
+.paraui-modal {
+  & &-paper {
+    &-sm {
+      width: 430px;
+      max-height: 250px;
+    }
+
+    &-md {
+      width: 486px;
+      max-height: 610px;
+    }
+
+    &-lg {
+      width: 948px;
+      max-height: 610px;
+    }
+  }
+
+  & &-title {
+    position: relative;
+    height: 44px;
+    padding: 12px 24px;
+    border-bottom: 1px solid $B7;
+
+    > h3 {
+      margin-right: 30px;
+      font-size: $small;
+      color: $D1;
+      font-weight: $bold;
+      line-height: 20px;
+    }
+
+    &-close {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      border: none;
+    }
+  }
+
+  & &-content {
+    padding: 16px 24px;
+  }
+
+  & &-actions {
+    padding-right: 24px;
+    padding-bottom: 24px;
+
+    > button + button {
+      margin-left: 16px;
+    }
+  }
+}

@@ -1,0 +1,125 @@
+/**
+ * @author linhd
+ * @date 2021/8/4 16:23
+ * @description 复选框组
+ */
+import React, {FunctionComponent, ReactNode, useEffect, useState} from 'react';
+import Checkbox, {CheckboxProps} from '../Checkbox';
+import {DeepClone} from 'para-lib';
+import './index.scss'
+
+interface ListProps extends CheckboxProps {
+    [name: string]: any;
+}
+
+export interface CheckboxGroupProps {
+    /** 样式class */
+    className?: string;
+    /** 标题 */
+    label?: ReactNode;
+    /** 大小 */
+    size?: 'small' | 'medium' | 'large';
+    /** 是否必填 */
+    required?: boolean;
+    /** 布局方式 横向/竖向 */
+    row?: boolean;
+    /** 是否禁用 */
+    disabled?: boolean;
+    /** 是否显示错误 */
+    error?: boolean;
+    /** 错误提示 */
+    helperText?: ReactNode;
+    /** 默认值 不受控 */
+    defaultValue?: any;
+    /** 值 */
+    value?: any[];
+    /** 选中选值 */
+    id?: string;
+    /** 选项数据 */
+    list: ListProps[];
+    /** 改变值 */
+    onChange?: (val: any) => void;
+}
+
+export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: CheckboxGroupProps) => {
+    const {
+        label = '',
+        size = 'large',
+        row = true,
+        disabled = false,
+        required = false,
+        error = false,
+        helperText = '',
+        id = 'name',
+        list,
+        className = '',
+        onChange
+    } = props;
+    const [valueCom, setValueCom] = useState<any>([]);
+
+    useEffect(() => {
+        if (props.defaultValue !== undefined) setValueCom(props.defaultValue);
+    }, [])
+
+    useEffect(() => {
+        if (props.value !== undefined) setValueCom(props.value);
+    }, [props.value])
+
+    /**
+     *
+     * @param item 点击当前项数据
+     * @event 点击元素
+     * @checked 当前值
+     */
+    const onchangeCom = (item: ListProps) => (event: React.ChangeEvent<HTMLInputElement>, checked: boolean) => {
+        const name: any = item[id]; // 值
+        const arr: any[] = DeepClone(valueCom);
+        if (checked) {
+            arr.push(name);
+        } else {
+            const index: number = arr.indexOf(name);
+            arr.splice(index, 1)
+        }
+        if (props.value === undefined) setValueCom(arr);
+        onChange && onChange(arr);
+    }
+
+    // 处理class
+    const handClass = (): string => {
+        let str: string = 'paraui-check-box-group';
+        if (className) str += ' ' + className;
+        if (size) str += ' check-box-group-' + size;
+        if (error) str += ' check-box-group-error';
+        if (disabled) str += ' check-box-group-disabled';
+        if (row) str += ' check-box-group-row';
+        return str;
+    }
+
+    return (
+        <div className={handClass()}>
+            <label className='check-box-group-label'>
+                {label}
+                {required && <span className="required-char">*</span>}
+            </label>
+            <div className='check-box-group-content'>
+                {
+                    list.map((item: ListProps, index: number) => {
+                        return (
+                            <Checkbox
+                                {...item}
+                                checked={valueCom.indexOf(item[id]) !== -1}
+                                size={size}
+                                disabled={Boolean(disabled || item.disabled)}
+                                key={index}
+                                onChange={onchangeCom(item)}
+                            />
+                        )
+                    })
+                }
+            </div>
+            {helperText && <p className='check-box-group-error-text'>{helperText}</p>}
+        </div>
+    );
+}
+
+export default CheckboxGroup;

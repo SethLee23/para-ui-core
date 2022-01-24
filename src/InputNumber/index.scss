@@ -1,0 +1,336 @@
+@import "../Styles/theme";
+
+.paraui-input-number {
+  width: 120px;
+  font-family: $font-family;
+  font-size: $small;
+  font-weight: $normal;
+  display: inline-block;
+
+  & > .paraui-text-field {
+    & > .text-field-content {
+      & > .text-field-content-before {
+        padding: 0;
+        background-color: white;
+      }
+
+      & > .text-field-content-after {
+        padding: 0;
+        background-color: white;
+      }
+    }
+  }
+
+  // 左右
+  &.input-number-lr {
+    & > .paraui-text-field {
+      & > .text-field-content {
+        & > .text-field-content-before {
+          & > span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 100%;
+            cursor: pointer;
+            background-color: $B8;
+
+            &:hover {
+              & > svg {
+                color: $A5;
+              }
+            }
+
+            & > svg {
+              color: $D2;
+            }
+          }
+        }
+
+        & > .text-field-content-after {
+          & > span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 100%;
+            cursor: pointer;
+            background-color: $B8;
+
+            &:hover {
+              & > svg {
+                color: $A5;
+              }
+            }
+
+            & > svg {
+              color: $D2;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 上下
+  &.input-number-tb {
+    & > .paraui-text-field {
+      & > .text-field-content {
+        & > .text-field-content-after {
+          & > .tb-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 30px;
+
+            & > span {
+              line-height: 0;
+              height: 50%;
+              width: 100%;
+              cursor: pointer;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              background-color: $B8;
+
+              &:hover {
+                & > svg {
+                  color: $A5;
+                }
+              }
+
+              & > svg {
+                color: $D2;
+              }
+
+              &:last-child {
+                border-top: 1px solid;
+                border-color: $B7;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 禁用
+  &.input-number-disabled {
+    &.input-number-tb {
+      & > .paraui-text-field {
+        & > .text-field-content {
+          & > .text-field-content-after {
+            & > .tb-btn {
+              & > span {
+                cursor: not-allowed;
+
+                &:hover {
+                  & > svg {
+                    color: $D3;
+                  }
+                }
+
+                & > svg {
+                  color: $D3;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    &.input-number-lr {
+      & > .paraui-text-field {
+        & > .text-field-content {
+          & > .text-field-content-before {
+            & > span {
+              cursor: not-allowed;
+
+              &:hover {
+                & > svg {
+                  color: $D3;
+                }
+              }
+
+              & > svg {
+                color: $D3;
+              }
+            }
+          }
+
+          & > .text-field-content-after {
+            & > span {
+              cursor: not-allowed;
+
+              &:hover {
+                & > svg {
+                  color: $D3;
+                }
+              }
+
+              & > svg {
+                color: $D3;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 禁用加
+  &.input-number-disabled-add {
+    &.input-number-tb {
+      & > .paraui-text-field {
+        & > .text-field-content {
+          & > .text-field-content-after {
+            & > .tb-btn {
+              & > .tb-btn-top {
+                cursor: not-allowed;
+
+                &:hover {
+                  & > svg {
+                    color: $D3;
+                  }
+                }
+
+                & > svg {
+                  color: $D3;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    &.input-number-lr {
+      & > .paraui-text-field {
+        & > .text-field-content {
+          & > .text-field-content-before {
+            & > .add-btn {
+              cursor: not-allowed;
+
+              &:hover {
+                & > svg {
+                  color: $D3;
+                }
+              }
+
+              & > svg {
+                color: $D3;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 禁用减
+  &.input-number-disabled-reduce {
+    &.input-number-tb {
+      & > .paraui-text-field {
+        & > .text-field-content {
+          & > .text-field-content-after {
+            & > .tb-btn {
+              & > .tb-btn-bottom {
+                cursor: not-allowed;
+
+                &:hover {
+                  & > svg {
+                    color: $D3;
+                  }
+                }
+
+                & > svg {
+                  color: $D3;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    &.input-number-lr {
+      & > .paraui-text-field {
+        & > .text-field-content {
+          & > .text-field-content-after {
+            & > span {
+              cursor: not-allowed;
+
+              &:hover {
+                & > svg {
+                  color: $D3;
+                }
+              }
+
+              & > svg {
+                color: $D3;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 小
+  &.input-number-small {
+    &.input-number-tb {
+      & > .paraui-text-field {
+        & > .text-field-content {
+          & > .text-field-content-after {
+            & > .tb-btn {
+              & > span {
+                & > svg {
+                  font-size: 13px;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 中
+  &.input-number-medium {
+    &.input-number-tb {
+      & > .paraui-text-field {
+        & > .text-field-content {
+          & > .text-field-content-after {
+            & > .tb-btn {
+              & > span {
+                & > svg {
+                  font-size: 15px;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 大
+  &.input-number-large {
+    &.input-number-tb {
+      & > .paraui-text-field {
+        & > .text-field-content {
+          & > .text-field-content-after {
+            & > .tb-btn {
+              & > span {
+                & > svg {
+                  font-size: 17px;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

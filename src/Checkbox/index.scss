@@ -1,0 +1,251 @@
+@import "../Styles/theme";
+
+.paraui-check-box {
+  font-family: $font-family;
+  font-size: $small;
+  font-weight: $normal;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  line-height: $small;
+
+  &:hover {
+    & > .paraui-check-box-label {
+      color: $A5;
+    }
+
+    & > .paraui-checkbox-box {
+      & > .paraui-checkbox-box-inner {
+        border-color: $A5;
+      }
+    }
+  }
+
+  & > .paraui-checkbox-box {
+    position: relative;
+
+    & > input {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    & > .paraui-checkbox-box-inner {
+      position: relative;
+      top: 0;
+      left: 0;
+      display: block;
+      border-radius: 2px;
+      background-color: white;
+      border: 1px solid $B6;
+
+      &:after {
+        position: absolute;
+        display: table;
+        content: " ";
+      }
+    }
+  }
+
+  & > .paraui-check-box-label {
+    color: $D1;
+    padding: 0 8px;
+  }
+
+  // 选中
+  &.check-box-checked {
+    & > .paraui-checkbox-box {
+      & > .paraui-checkbox-box-inner {
+        background-color: $A5;
+
+        &:after {
+          border: 1px solid white;
+          border-top: 0;
+          border-left: 0;
+          transform: rotate(45deg) scale(1) translate(-50%, -50%);
+        }
+      }
+    }
+
+    & > .paraui-check-box-label {
+      color: $A5;
+    }
+  }
+
+  // 半选
+  &.check-box-indeterminate {
+    & > .paraui-checkbox-box {
+      & > .paraui-checkbox-box-inner {
+        background-color: $A5;
+
+        &:after {
+          background-color: white;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) scale(1);
+        }
+      }
+    }
+
+    & > .paraui-check-box-label {
+      color: $A5;
+    }
+  }
+
+  // 禁用
+  &.check-box-disabled {
+    cursor: not-allowed;
+
+    & > .paraui-check-box-label {
+      color: $D3;
+    }
+
+    & > .paraui-checkbox-box {
+      & > input {
+        cursor: not-allowed;
+      }
+
+      & > .paraui-checkbox-box-inner {
+        background-color: $B8;
+        border-color: $B6;
+      }
+    }
+
+    // 选中
+    &.check-box-checked {
+      & > .paraui-checkbox-box {
+        & > .paraui-checkbox-box-inner {
+          &:after {
+            border-color: $D3;
+          }
+        }
+      }
+    }
+
+    // 半选
+    &.check-box-indeterminate {
+      & > .paraui-checkbox-box {
+        & > .paraui-checkbox-box-inner {
+          &:after {
+            background-color: $D3;
+          }
+        }
+      }
+    }
+  }
+
+  // 小
+  &.check-box-small {
+    & > .paraui-checkbox-box {
+      & > .paraui-checkbox-box-inner {
+        width: 14px;
+        height: 14px;
+      }
+    }
+
+    // 选中
+    &.check-box-checked {
+      & > .paraui-checkbox-box {
+        & > .paraui-checkbox-box-inner {
+          &:after {
+            top: 45%;
+            left: 21%;
+            width: 4px;
+            height: 7px;
+          }
+        }
+      }
+    }
+
+    // 半选
+    &.check-box-indeterminate {
+      & > .paraui-checkbox-box {
+        & > .paraui-checkbox-box-inner {
+          &:after {
+            width: 8px;
+            height: 1px;
+          }
+        }
+      }
+    }
+  }
+
+  // 中
+  &.check-box-medium {
+    & > .paraui-checkbox-box {
+      & > .paraui-checkbox-box-inner {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    // 选中
+    &.check-box-checked {
+      & > .paraui-checkbox-box {
+        & > .paraui-checkbox-box-inner {
+          &:after {
+            top: 45%;
+            left: 21%;
+            width: 5px;
+            height: 8px;
+          }
+        }
+      }
+    }
+
+    // 半选
+    &.check-box-indeterminate {
+      & > .paraui-checkbox-box {
+        & > .paraui-checkbox-box-inner {
+          &:after {
+            width: 8px;
+            height: 1px;
+          }
+        }
+      }
+    }
+  }
+
+  // 大
+  &.check-box-large {
+    & > .paraui-checkbox-box {
+      & > .paraui-checkbox-box-inner {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    // 选中
+    &.check-box-checked {
+      & > .paraui-checkbox-box {
+        & > .paraui-checkbox-box-inner {
+          &:after {
+            top: 45%;
+            left: 21%;
+            width: 5px;
+            height: 8px;
+          }
+        }
+      }
+    }
+
+    // 半选
+    &.check-box-indeterminate {
+      & > .paraui-checkbox-box {
+        & > .paraui-checkbox-box-inner {
+          &:after {
+            width: 8px;
+            height: 1px;
+          }
+        }
+      }
+    }
+  }
+}

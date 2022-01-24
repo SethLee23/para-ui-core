@@ -1,0 +1,762 @@
+ @import "../Styles/theme";
+
+// 竖向
+.paraui-vertical-menu {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: $font-family;
+  font-size: $small;
+  font-weight: $normal;
+
+  // logo
+  & > .paraui-logo {
+    width: 100%;
+    display: inline-block;
+    padding: 24px 16px 0 16px;
+    font-family: $font-family;
+    font-size: $small;
+    font-weight: $normal;
+
+    // 收起
+    &.logo-shrink {
+      padding: 24px 0 0;
+    }
+  }
+
+  // 菜单
+  & > .vertical-menu-list {
+    overflow: hidden;
+    height: 100%;
+    padding: 40px 16px;
+    position: relative;
+
+    // 上箭头
+    & > .scroll-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      & > svg {
+        cursor: pointer;
+        transform: rotate(180deg);
+        font-size: 18px;
+
+        &:hover {
+          color: $A5;
+        }
+      }
+    }
+
+    // 菜单列表
+    & > .vertical-menu-list-box {
+      height: 100%;
+      overflow: hidden;
+
+      & > .vertical-menu-list-box-srcoll {
+        transition: all .3s;
+
+        & .vertical-menu-list-item {
+          margin-bottom: 8px;
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+
+          & > .vertical-menu-list-item-content {
+            height: 40px;
+            line-height: 40px;
+            cursor: pointer;
+            display: flex;
+            border-radius: $radius;
+
+            & > .menu-item-icon {
+              width: 20px;
+              margin-right: 16px;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+
+              & > svg {
+                font-size: 16px;
+              }
+            }
+
+            & > .menu-item-label {
+              font-size: 14px;
+              width: 100%;
+              white-space: nowrap;
+              font-width: 400;
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
+
+            & > .menu-item-arrow {
+              width: 16px;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+
+              & > svg {
+                font-size: 16px;
+                transition: all .3s;
+              }
+
+              & > .opacity-pos-svg {
+                opacity: 0;
+              }
+            }
+          }
+
+          // 折叠容器
+          & > .li-collapse {
+            & > div {
+              & > div {
+                & > .vertical-menu-list-item:first-child {
+                  margin-top: 8px;
+                }
+              }
+            }
+          }
+
+          // 展开
+          &.vertical-menu-list-item-open {
+            & > .vertical-menu-list-item-content {
+              & > .menu-item-arrow {
+                & > svg {
+                  transform: rotate(180deg);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // 下箭头
+    & > .scroll-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+
+      & > svg {
+        cursor: pointer;
+        font-size: 18px;
+
+        &:hover {
+          color: $A5;
+        }
+      }
+    }
+  }
+
+  // 尾部
+  & > .paraui-footer-expansion {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding-bottom: 20px;
+    white-space: nowrap;
+    height: 40px;
+
+    & > svg {
+      font-size: 20px;
+      cursor: pointer;
+      margin-left: 20px;
+    }
+
+    & > .version {
+      margin-left: 12px;
+      font-size: 14px;
+    }
+
+    // 收缩
+    &.footer-expansion-shrink {
+      justify-content: center;
+
+      & > svg {
+        margin: 0;
+      }
+    }
+  }
+
+  // 收缩
+  &.vertical-menu-shrink {
+    & > .vertical-menu-list {
+      padding: 44px 0px;
+      // 菜单列表
+      & > .vertical-menu-list-box {
+        height: 100%;
+        overflow: hidden;
+
+        & > .vertical-menu-list-box-srcoll {
+          // 收缩
+          & .vertical-menu-list-item-shrink {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+            margin-bottom: 20px;
+
+            &:last-child {
+              margin-bottom: 0;
+            }
+
+            &:after {
+              content: '';
+              position: absolute;
+              width: 100%;
+              height: 100%;
+              left: 0;
+              top: 0;
+              z-index: 1;
+            }
+
+            & > span {
+              width: 44px;
+              height: 44px;
+              line-height: 44px;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              border-radius: $radius;
+
+              & > svg {
+                position: relative;
+                font-size: 20px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// 竖向 弹出菜单
+.paraui-vertical-menu-item-popper {
+  & .vertical-menu-item-popper, &.vertical-menu-item-popper {
+    padding-left: 8px;
+    z-index: 10;
+
+    & > .menu-item-popper-content {
+      box-shadow: $boxShadow;
+      border-radius: $radius;
+      padding: 8px 0;
+
+      & > .menu-item-popper-content-item {
+        position: relative;
+
+        &:after {
+          position: absolute;
+          left: -5px;
+          top: 0;
+          width: 100%;
+          height: 40px;
+          z-index: -1;
+          content: '';
+        }
+
+        & > .menu-item-popper-content-item-content {
+          width: 200px;
+          height: 36px;
+          line-height: 36px;
+          padding: 0px 12px;
+          display: flex;
+          cursor: pointer;
+
+          & > .menu-item-icon {
+            width: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 12px;
+
+            & > svg {
+              font-size: 20px;
+              position: relative;
+
+              &:after {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                content: '';
+                z-index: 1;
+              }
+            }
+          }
+
+          & > .menu-item-label {
+            font-size: 14px;
+            width: 100%;
+            font-weight: 400;
+            white-space: nowrap;
+            text-align: left;
+          }
+
+          & > .menu-item-arrow {
+            width: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            & > svg {
+              font-size: 20px;
+              transition: all .3s;
+              position: relative;
+              transform: rotate(270deg);
+
+              &:after {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                content: '';
+                z-index: 1;
+              }
+            }
+
+            & > .opacity-pos-svg {
+              opacity: 0;
+            }
+          }
+        }
+
+        & .vertical-menu-item-popper {
+          position: absolute;
+          transform: none !important;
+          left: 100% !important;
+          top: -8px;
+        }
+      }
+    }
+  }
+}
+
+// 深色
+.paraui-vertical-menu-deep {
+  background-color: $A1;
+
+  // logo
+  & > .paraui-logo {
+    color: white;
+
+    svg {
+      color: white;
+    }
+  }
+
+  & > .vertical-menu-list {
+    & > .scroll-top, & > .scroll-bottom {
+      & > svg {
+        color: white;
+      }
+    }
+
+    // 菜单列表
+    & > .vertical-menu-list-box {
+      & > .vertical-menu-list-box-srcoll {
+        & .vertical-menu-list-item {
+          & > .vertical-menu-list-item-content {
+            &:hover {
+              background-color: $A2;
+            }
+
+            & > .menu-item-icon {
+              & > svg {
+                color: white;
+              }
+            }
+
+            & > .menu-item-label {
+              color: white;
+            }
+
+            & > .menu-item-arrow {
+              & > svg {
+                color: white;
+              }
+            }
+          }
+
+          // 选中
+          &.vertical-menu-list-item-select-last, &.vertical-menu-list-item-select-retract {
+            & > .vertical-menu-list-item-content {
+              background-color: $A2;
+
+              & > .menu-item-label {
+                //font-weight: 700;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 尾部
+  & > .paraui-footer-expansion {
+    & > svg {
+      color: white;
+
+      &:hover {
+        color: $A5;
+      }
+    }
+
+    & > .version {
+      color: $A4;
+    }
+  }
+
+  // 收缩
+  &.vertical-menu-shrink {
+    & > .vertical-menu-list {
+      // 菜单列表
+      & > .vertical-menu-list-box {
+        & > .vertical-menu-list-box-srcoll {
+          // 收缩
+          & .vertical-menu-list-item-shrink {
+            &:hover {
+              & > span {
+                background-color: $A2;
+              }
+            }
+
+            & > span {
+              color: white;
+
+              & > svg {
+                color: white;
+              }
+            }
+
+            // 选中
+            &.vertical-menu-list-item-shrink-select {
+              & > span {
+                background-color: $A2;
+              }
+            }
+
+            // 移上去
+            &.vertical-menu-list-item-shrink-hover {
+              & > span {
+                background-color: $A2;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// 浅色
+.paraui-vertical-menu-light {
+  background: $A3;
+
+  // logo
+  & > .paraui-logo {
+    color: $A5;
+
+    svg {
+      color: $A5;
+    }
+  }
+
+  & > .vertical-menu-list {
+    & > .scroll-top, & > .scroll-bottom {
+      & > svg {
+        color: $D2;
+      }
+    }
+
+    // 菜单列表
+    & > .vertical-menu-list-box {
+      & > .vertical-menu-list-box-srcoll {
+        & .vertical-menu-list-item {
+          & > .vertical-menu-list-item-content {
+            &:hover {
+              background-color: white;
+
+              & > .menu-item-icon {
+                & > svg {
+                  color: $A1;
+                }
+              }
+
+              & > .menu-item-label {
+                color: $A1;
+              }
+
+              & > .menu-item-arrow {
+                & > svg {
+                  color: $A1;
+                }
+              }
+            }
+
+            & > .menu-item-icon {
+              & > svg {
+                color: $D2;
+              }
+            }
+
+            & > .menu-item-label {
+              color: $D2;
+            }
+
+            & > .menu-item-arrow {
+              & > svg {
+                color: $D2;
+              }
+            }
+          }
+
+          // 选中
+          &.vertical-menu-list-item-select-last, &.vertical-menu-list-item-select-retract {
+            & > .vertical-menu-list-item-content {
+              background-color: white;
+
+              &:hover {
+                & > .menu-item-icon {
+                  & > svg {
+                    color: $B2;
+                  }
+                }
+
+                & > .menu-item-label {
+                  //font-weight: 700;
+                  color: $B2;
+                }
+
+                & > .menu-item-arrow {
+                  & > svg {
+                    color: $B2;
+                  }
+                }
+              }
+
+              & > .menu-item-icon {
+                & > svg {
+                  color: $A5;
+                }
+              }
+
+              & > .menu-item-label {
+                //font-weight: 700;
+                color: $A5;
+              }
+
+              & > .menu-item-arrow {
+                & > svg {
+                  color: $A5;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 尾部
+  & > .paraui-footer-expansion {
+    & > svg {
+      color: $D2;
+
+      &:hover {
+        color: $A5;
+      }
+    }
+
+    & > .version {
+      color: $D3;
+    }
+  }
+
+  // 收缩
+  &.vertical-menu-shrink {
+    & > .vertical-menu-list {
+      // 菜单列表
+      & > .vertical-menu-list-box {
+        & > .vertical-menu-list-box-srcoll {
+          // 收缩
+          & .vertical-menu-list-item-shrink {
+            &:hover {
+              & > span {
+                background-color: white;
+              }
+            }
+
+            & > span {
+              color: $D2;
+
+              & > svg {
+                color: $D2;
+              }
+            }
+
+            // 选中
+            &.vertical-menu-list-item-shrink-select {
+              & > span {
+                background-color: white;
+                color: $A1;
+
+                & > svg {
+                  color: $A1;
+                }
+              }
+            }
+
+            // 移上去
+            &.vertical-menu-list-item-shrink-hover {
+              & > span {
+                background-color: white;
+                color: $A1;
+
+                & > svg {
+                  color: $A1;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// 竖向 弹出菜单 深色
+.paraui-vertical-menu-item-popper-deep {
+  &.paraui-vertical-menu-item-popper {
+    & .vertical-menu-item-popper, &.vertical-menu-item-popper {
+      & > .menu-item-popper-content {
+        background-color: $A1;
+        color: white;
+
+        & > .menu-item-popper-content-item {
+          & > .menu-item-popper-content-item-content {
+            &:hover {
+              background-color: $A2;
+            }
+
+            & > .menu-item-icon {
+              & > svg {
+                color: white;
+              }
+            }
+
+            & > .menu-item-label {
+              color: white;
+            }
+
+            & > .menu-item-arrow {
+              & > svg {
+                color: white;
+              }
+            }
+          }
+
+          // 选中
+          &.menu-item-popper-content-item-select {
+            & > .menu-item-popper-content-item-content {
+              & > .menu-item-label {
+                //font-weight: 700;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// 竖向 弹出菜单 浅色
+.paraui-vertical-menu-item-popper-light {
+  &.paraui-vertical-menu-item-popper {
+    & .vertical-menu-item-popper, &.vertical-menu-item-popper {
+      & > .menu-item-popper-content {
+        background-color: white;
+        color: $D1;
+
+        & > .menu-item-popper-content-item {
+          & > .menu-item-popper-content-item-content {
+            &:hover {
+              background-color: $B8;
+
+              & > .menu-item-icon {
+                & > svg {
+                  color: $A5;
+                }
+              }
+
+              & > .menu-item-label {
+                color: $A5;
+              }
+
+              & > .menu-item-arrow {
+                & > svg {
+                  color: $A5;
+                }
+              }
+            }
+
+            & > .menu-item-icon {
+              & > svg {
+                color: $D1;
+              }
+            }
+
+            & > .menu-item-label {
+              color: $D1;
+            }
+
+            & > .menu-item-arrow {
+              & > svg {
+                color: $D1;
+              }
+            }
+          }
+
+          // 选中
+          &.menu-item-popper-content-item-select {
+            & > .menu-item-popper-content-item-content {
+              & > .menu-item-icon {
+                & > svg {
+                  color: $A5;
+                }
+              }
+
+              & > .menu-item-label {
+                color: $A5;
+              }
+
+              & > .menu-item-arrow {
+                & > svg {
+                  color: $A5;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

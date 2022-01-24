@@ -1,0 +1,119 @@
+/**
+ * @author linhd
+ * @date 2021/8/4 14:18
+ * @description 单选框组
+ */
+import React, {FunctionComponent, ReactNode, useEffect, useState} from 'react';
+import Radio, {RadioProps} from '../Radio';
+import './index.scss'
+
+interface ListProps extends RadioProps {
+    [name: string]: any;
+}
+
+export interface RadioGroupProps {
+    /** 样式class */
+    className?: string;
+    /** 标题 */
+    label?: ReactNode;
+    /** 尺寸 */
+    size?: 'small' | 'medium' | 'large';
+    /** 是否必填 */
+    required?: boolean;
+    /** 布局方式 横向/竖向 */
+    row?: boolean;
+    /** 是否禁用 */
+    disabled?: boolean;
+    /** 是否显示错误 */
+    error?: boolean;
+    /** 错误提示 */
+    helperText?: ReactNode;
+    /** 默认值 不受控 */
+    defaultValue?: any;
+    /** 默认值 */
+    value?: any;
+    /** 选中选值 */
+    id?: string;
+    /** 选项数据 */
+    list: ListProps[];
+    /** 改变值 */
+    onChange?: (val: any, item?: ListProps) => void;
+
+    [name: string]: any;
+}
+
+export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroupProps) => {
+    const {
+        className = '',
+        label = '',
+        size = 'large',
+        row = true,
+        disabled = false,
+        required = false,
+        error = false,
+        helperText = '',
+        id = 'name',
+        value,
+        list,
+        onChange
+    } = props;
+    const [valueCom, setValueCom] = useState<any>();
+
+    useEffect(() => {
+        if (props.defaultValue !== undefined) setValueCom(props.defaultValue);
+    }, [])
+
+    useEffect(() => {
+        if (value !== undefined) setValueCom(value);
+    }, [value])
+
+    /**
+     * 改变值
+     * @param item 点击当前项数据
+     */
+    const onchangeCom = (item: ListProps) => () => {
+        const name: any = item[id]; // 值
+        if (value === name) return;
+        if (props.value === undefined) setValueCom(name);
+        onChange && onChange(name, item);
+    }
+
+    // 处理class
+    const handClass = (): string => {
+        let str: string = 'paraui-radio-group';
+        if (className) str += ' ' + className;
+        if (size) str += ' radio-group-' + size;
+        if (error) str += ' radio-group-error';
+        if (disabled) str += ' radio-group-disabled';
+        if (row) str += ' radio-group-row';
+        return str;
+    }
+
+    return (
+        <div className={handClass()}>
+            <label className='radio-group-label'>
+                {label}
+                {required && <span className="required-char">*</span>}
+            </label>
+            <div className='radio-group-content'>
+                {
+                    list.map((item: ListProps, index: number) => {
+                        return (
+                            <Radio
+                                {...item}
+                                checked={valueCom === item[id]}
+                                size={size}
+                                disabled={Boolean(disabled || item.disabled)}
+                                key={index}
+                                onChange={onchangeCom(item)}
+                            />
+                        )
+                    })
+                }
+            </div>
+            {helperText && <p className='radio-group-error-text'>{helperText}</p>}
+        </div>
+    );
+}
+
+export default RadioGroup;

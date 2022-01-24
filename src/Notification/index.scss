@@ -1,0 +1,222 @@
+/**
+ * @author Hanz
+ * @date 2022/1/13 上午10:30
+ * @description 通知提醒框
+ */
+
+@import "../Styles/theme";
+
+.paraui-notification {
+  position: fixed;
+  margin: 0 24px 0 0;
+  padding: 0;
+  color: $D1;
+  font-size: $small;
+  z-index: 9999;
+
+  &-topLeft,
+  &-bottomLeft {
+    margin-right: 0;
+    margin-left: 24px;
+  }
+
+  &-topLeft &-fade-enter#{&}-fade-enter-active,
+  &-bottomLeft &-fade-enter#{&}-fade-enter-active,
+  &-topLeft &-fade-appear#{&}-fade-appear-active,
+  &-bottomLeft &-fade-appear#{&}-fade-appear-active {
+    animation-name: NotificationLeftFadeIn;
+  }
+
+  &-hook-holder,
+  &-notice {
+    position: relative;
+    width: 430px;
+    max-width: calc(100vw - 24px * 2);
+    margin-bottom: 16px;
+    margin-left: auto;
+    overflow: hidden;
+    word-wrap: break-word;
+    background: $B10;
+    border-radius: $radius;
+    box-shadow: $boxShadow;
+  }
+
+  &-topLeft &-hook-holder,
+  &-topLeft &-notice,
+  &-bottomLeft &-hook-holder,
+  &-bottomLeft &-notice {
+    margin-right: auto;
+    margin-left: 0;
+  }
+
+  &-hook-holder > &-notice {
+    margin-bottom: 0;
+    box-shadow: none;
+  }
+
+  &-notice {
+    padding: 20px;
+    line-height: 1.5715;
+
+    &-content {
+      position: relative;
+    }
+  }
+
+  &-notice-message {
+    margin-bottom: 8px;
+    color: $D1;
+    font-size: $small;
+    font-weight: $bold;
+    line-height: 24px;
+  }
+
+  &-notice-message-single-line-auto-margin {
+    display: block;
+    width: calc(384px - 24px * 2 - 24px - 48px - 100%);
+    max-width: 4px;
+    background-color: transparent;
+    pointer-events: none;
+  }
+
+  &-notice-message-single-line-auto-margin::before {
+    display: block;
+    content: '';
+  }
+
+  &-notice-description {
+    font-size: $small;
+    font-weight: $normal;
+  }
+
+  &-notice-closable &-notice-message {
+    padding-right: 24px;
+  }
+
+  &-notice-with-icon &-notice-message {
+    margin-bottom: 4px;
+    margin-left: 24px;
+  }
+
+  &-notice-with-icon &-notice-description {
+    margin-left: 24px;
+  }
+
+  & &-notice-icon {
+    position: absolute;
+    top: 3px;
+    font-size: $medium;
+    line-height: 24px;
+  }
+
+  & &-notice-icon-success {
+    color: $C3;
+  }
+
+  & &-notice-icon-info {
+    color: $A5;
+  }
+
+  & &-notice-icon-warning {
+    color: $C5;
+  }
+
+  & &-notice-icon-error {
+    color: $C1;
+  }
+
+  &-notice-close {
+    position: absolute;
+    top: 16px;
+    right: 22px;
+    color: $D2;
+    outline: none;
+  }
+
+  &-notice-close:hover {
+    color: $D2;
+  }
+
+  & &-close-icon {
+    font-size: $large;
+    cursor: pointer;
+    color: $D2;
+  }
+
+  &-notice-btn {
+    float: right;
+    margin-top: 16px;
+  }
+
+  & .notification-fade-effect {
+    animation-duration: 0.24s;
+    animation-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1);
+    animation-fill-mode: both;
+  }
+
+  &-fade-enter,
+  &-fade-appear {
+    animation-duration: 0.24s;
+    animation-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1);
+    animation-fill-mode: both;
+    opacity: 0;
+    animation-play-state: paused;
+  }
+
+  &-fade-leave {
+    animation-duration: 0.24s;
+    animation-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1);
+    animation-fill-mode: both;
+    animation-play-state: paused;
+  }
+
+  &-fade-enter#{&}-fade-enter-active,
+  &-fade-appear#{&}-fade-appear-active {
+    animation-name: NotificationFadeIn;
+    animation-play-state: running;
+  }
+
+  &-fade-leave#{&}-fade-leave-active {
+    animation-name: NotificationFadeOut;
+    animation-play-state: running;
+  }
+
+  @keyframes NotificationFadeIn {
+    0% {
+      left: 430px;
+      opacity: 0;
+    }
+    100% {
+      left: 0;
+      opacity: 1;
+    }
+  }
+
+  @keyframes NotificationLeftFadeIn {
+    0% {
+      right: 430px;
+      opacity: 0;
+    }
+    100% {
+      right: 0;
+      opacity: 1;
+    }
+  }
+
+  @keyframes NotificationFadeOut {
+    0% {
+      max-height: 150px;
+      margin-bottom: 16px;
+      opacity: 1;
+    }
+    100% {
+      max-height: 0;
+      margin-bottom: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      opacity: 0;
+    }
+  }
+
+}
+

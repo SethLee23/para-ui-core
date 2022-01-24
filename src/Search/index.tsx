@@ -1,0 +1,194 @@
+/**
+ * @author linhd
+ * @date 2021/8/11 16:10
+ * @description 搜索框
+ */
+import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
+import TextField from '../TextField';
+import Button from '../Button';
+import CloseCircle from '@para-ui/icons/CloseCircle';
+import SearchIcon from '@para-ui/icons/Search';
+
+import './index.scss';
+
+export interface SearchProps {
+    className?: string;
+    /** 尺寸 小/中/大 */
+    size?: 'small' | 'medium' | 'large';
+    /** 输入框placeholder */
+    placeholder?: ReactNode;
+    /** 默认值 不受控 */
+    defaultValue?: string;
+    /** 输入框值 */
+    value?: string;
+    /** 是否显示按钮 */
+    showBtn?: boolean,
+    /** 按钮位置 分离/内置 */
+    btnType?: 'outside' | 'inside';
+    /** 按钮文本 */
+    btnText?: ReactNode;
+    /** 按钮图标 */
+    btnIcon?: ReactNode;
+    /** 输入框右侧图标 */
+    rightIcon?: ReactNode;
+    /** 是否显示输入框右侧图标 */
+    showRightIcon?: boolean;
+    /** 改变值 */
+    onChange?: (val: string, event: React.ChangeEvent<HTMLInputElement>) => void;
+    /** 失去焦点 */
+    onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
+    /** 得到焦点 */
+    onFocus?: (event: React.FocusEvent<HTMLInputElement>) => void;
+    /** 键盘按下 */
+    onKeydown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+    /** 键盘抬起 */
+    onKeyUp?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+    /** 点击按钮 */
+    onClickBtn?: (val: string) => void;
+    /** 点击输入框右侧按钮 */
+    onClickRightIcon?: (val: string) => void;
+    /** 回车事件 */
+    onEnter?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+}
+
+export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
+    const {
+        className = '',
+        size = 'large',
+        btnType = 'outside',
+        showBtn = true,
+        btnIcon,
+        btnText = '',
+        placeholder = '',
+        defaultValue,
+        value,
+        rightIcon,
+        showRightIcon = true,
+        onChange,
+        onBlur,
+        onFocus,
+        onKeydown,
+        onKeyUp,
+        onClickBtn,
+        onClickRightIcon,
+        onEnter
+    } = props;
+    const [valueCom, setValueCom] = useState<string>('');
+
+    useEffect(() => {
+        if (props.defaultValue !== undefined) {
+            setValueCom(props.defaultValue);
+        }
+    }, [])
+    // 监听value
+    useEffect(() => {
+        if (value !== undefined) {
+            setValueCom(value);
+        }
+    }, [value])
+
+    /**
+     * 输入框右侧按钮
+     * @return {ReactNode}
+     */
+    const clearIcon = () => {
+        if (!showRightIcon) return '';
+        if (rightIcon) return rightIcon;
+        return <CloseCircle/>;
+    }
+
+    /**
+     * 搜索按钮图标
+     * @return {ReactNode}
+     */
+    const searchBtnIcon = () => {
+        if (btnIcon) return btnIcon;
+        return <SearchIcon/>
+    }
+
+    /**
+     * 点击输入框右侧按钮
+     */
+    const clickRightIcon = () => {
+        onClickRightIcon && onClickRightIcon(valueCom);
+    }
+
+    /**
+     * 改变输入框
+     * @param event {React.ChangeEvent<HTMLInputElement>} 元素
+     */
+    const changeInput = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const val: string = event.target.value;
+        if (props.value === undefined) {
+            setValueCom(val);
+        }
+        onChange && onChange(val, event);
+    }
+
+    /**
+     * 点击按钮
+     */
+    const clickBtn = () => {
+        onClickBtn && onClickBtn(valueCom);
+    }
+
+    /**
+     * 内置按钮
+     * */
+    const buttonDom = () => {
+        if (showBtn && btnType === 'inside') {
+            return (
+                <Button
+                    size={size}
+                    startIcon={searchBtnIcon()}
+                    variant={'outlined'}
+                    onClick={clickBtn}
+                >{btnText}</Button>
+            )
+        }
+        return undefined;
+    }
+
+    /**
+     * 处理class
+     * @return {string}
+     */
+    const handClass = (): string => {
+        let str: string = 'paraui-search';
+        if (className) str += ' ' + className;
+        if (size) str += ' search-' + size;
+        if (btnType) str += ' search-' + btnType;
+        if (showBtn) str += ' search-showbtn';
+        if (btnText) str += ' search-btntext';
+        return str;
+    }
+
+    return (
+        <div className={handClass()}>
+            <TextField
+                size={size}
+                placeholder={placeholder}
+                value={valueCom}
+                rightIcon={clearIcon()}
+                onClickIcon={clickRightIcon}
+                onChange={changeInput}
+                onBlur={onBlur}
+                onFocus={onFocus}
+                onKeydown={onKeydown}
+                onKeyUp={onKeyUp}
+                onEnter={onEnter}
+                addonAfter={buttonDom()}
+            />
+            {
+                showBtn && btnType === 'outside' && <Button
+                    size={size}
+                    startIcon={searchBtnIcon()}
+                    variant={'contained'}
+                    onClick={clickBtn}
+                >{btnText}</Button>
+            }
+        </div>
+    );
+}
+
+export default Search;

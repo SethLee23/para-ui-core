@@ -1,0 +1,82 @@
+/**
+* @author Hanz
+* @date 2021/10/26 下午2:39
+* @description
+*/
+
+@import "../Styles/theme";
+
+.paraui-button-group {
+  display: inline-flex;
+  align-items: center;
+
+  &-iconSplit {
+    .paraui-icon-button {
+      &:not(:last-child) {
+        margin-right: 8px;
+      }
+    }
+
+    &.paraui-button-group-tooltip {
+      > span {
+        &:not(:last-child) {
+          margin-right: 8px;
+        }
+      }
+    }
+  }
+
+  &-icon {
+    border: 1px solid $B6;
+    border-radius: $radius;
+
+    .paraui-icon-button {
+      border: none;
+      border-radius: 0;
+
+      &:not(:last-child) {
+        border-right: 1px solid $B6;
+      }
+
+      &:first-child {
+        border-radius: $radius 0 0 $radius;
+      }
+
+      &:last-child {
+        border-radius: 0 $radius $radius 0;
+      }
+    }
+
+    &.paraui-button-group-tooltip {
+      > span {
+        .paraui-icon-button {
+          border: none;
+          border-radius: 0;
+        }
+
+        &:not(:last-child) .paraui-icon-button {
+          border-right: 1px solid $B6;
+        }
+
+        &:first-child .paraui-icon-button {
+          border-radius: $radius 0 0 $radius;
+        }
+
+        &:last-child .paraui-icon-button {
+          border-radius: 0 $radius $radius 0;
+        }
+      }
+    }
+  }
+
+  &-text {
+    .paraui-button {
+      border: none;
+      border-radius: 0;
+
+      &:not(:last-child) {
+        border-right: 1px solid $B6;
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+/**
+ * @author Hanz
+ * @date 2022/1/24 下午4:10
+ * @description apiTable
+ */
+import React, {FC} from 'react';
+import Table from 'src/Table';
+import {Anyjson} from 'src/Table/interface';
+import './index.scss';
+
+//api表格属性
+interface Props {
+    /**
+     * 表格数据源
+     */
+    data: Anyjson[];
+    /**
+     * 隐藏版本列
+     */
+    hideVersion?: boolean;
+}
+
+//数据字段接口
+export type RowsData = Array<{
+    name: string;
+    desc: string;
+    type: string;
+    default?: string;
+    version?: string;
+}>;
+
+//api 表头
+const defaultHead = [
+    {
+        name: 'name',
+        label: '参数'
+    },
+    {
+        name: 'desc',
+        label: '说明'
+    },
+    {
+        name: 'type',
+        label: '类型'
+    },
+    {
+        name: 'default',
+        label: '默认值'
+    },
+    {
+        name: 'version',
+        label: '版本'
+    }
+];
+
+//api 表格
+const APITable: FC<Props> = (props) => {
+    const {data, hideVersion = true} = props;
+    if (hideVersion) {
+        defaultHead.splice(-1, 1);
+    }
+
+    return (
+        <div className={'api-table'}>
+            <h2>API</h2>
+            <Table
+                headData={defaultHead}
+                data={data}
+                rowKey={'id'}
+                showColumns={false}
+                pagination={false}
+            />
+        </div>
+    );
+};
+
+export default APITable;

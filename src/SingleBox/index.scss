@@ -1,0 +1,128 @@
+@import "../Styles/theme";
+
+.paraui-single-box {
+  display: inline-block;
+  width: 100%;
+  font-family: $font-family;
+  font-size: $small;
+  font-weight: $normal;
+  padding-bottom: 20px;
+
+  & > .single-box-label {
+    color: $D2;
+    margin-bottom: 8px;
+    display: inline-block;
+
+    & > .single-box-label-required {
+      margin-left: 2px;
+      color: $C1;
+    }
+  }
+
+  & > .single-box-content {
+    line-height: 0;
+
+    & > .single-box-content-item {
+      padding-bottom: 15px;
+      display: flex;
+
+      & > .text-field {
+        padding-bottom: 0;
+        width: calc(100% - 30px);
+      }
+
+      & > .single-box-content-item-svg {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        cursor: pointer;
+      }
+    }
+  }
+
+  & > .single-box-add {
+    text-align: center;
+    border: 1px dashed;
+    border-color: $B6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: $radius;
+    cursor: pointer;
+
+    & > svg {
+      font-size: 24px;
+    }
+
+    &:hover {
+      border-color: $A5;
+      color: $A5;
+    }
+  }
+
+  & > .single-box-error {
+    margin: 8px 0 0 0;
+    padding-left: 12px;
+    line-height: 1;
+  }
+
+  // 小
+  &.single-box-small {
+    & > .single-box-add {
+      height: 28px;
+    }
+  }
+
+  // 中
+  &.single-box-medium {
+    & > .single-box-add {
+      height: 32px;
+    }
+  }
+
+  // 大
+  &.single-box-large {
+    & > .single-box-add {
+      height: 36px;
+    }
+  }
+
+  // 错误
+  &.single-box-error {
+    & > .single-box-error {
+      color: $C1;
+    }
+  }
+
+  // 禁用
+  &.single-box-disabled {
+    & > .single-box-content {
+      & > .single-box-content-item {
+        & > .single-box-content-item-svg {
+          cursor: not-allowed;
+
+          & > svg {
+            color: $D2;
+          }
+        }
+      }
+    }
+
+    & > .single-box-add {
+      border-color: $B6;
+      cursor: not-allowed;
+      background-color: $B8;
+      color: $D2;
+
+      & > svg {
+        color: $D2;
+      }
+
+      &:hover {
+        border-color: $B6;
+        color: $D2;
+      }
+    }
+  }
+}

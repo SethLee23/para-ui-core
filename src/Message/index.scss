@@ -1,0 +1,136 @@
+/**
+* @author Hanz
+* @date 2021/11/1 下午5:48
+* @description
+*/
+@import "../Styles/theme";
+
+// 消息提示框
+.para-message-box {
+  position: fixed;
+  top: 3%;
+  left: 0;
+  z-index: 10005;
+  text-align: center;
+  width: 100%;
+  pointer-events: none;
+
+  .msg-item {
+    pointer-events: auto;
+
+    & .msg-wrapper {
+      position: relative;
+      display: inline-block;
+      margin: 10px auto;
+      padding: 15px 16px;
+      border-radius: $radius;
+      font-size: $small;
+      box-shadow: $boxShadow;
+      text-align: left;
+      line-height: 1;
+    }
+
+    & .msg-icon {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+
+      svg {
+        font-size: $small;
+        color: currentColor;
+      }
+    }
+
+    & .msg-text {
+      display: inline-block;
+      max-width: 60vw;
+      word-wrap: break-word;
+      margin-right: 32px;
+      margin-left: 22px;
+
+      &--title {
+        font-weight: $bold;
+      }
+
+      &--noicon {
+        margin-left: 0;
+      }
+
+      .msg-desc {
+        display: block;
+        margin-top: 8px;
+        font-weight: $normal;
+        word-wrap: break-word;
+      }
+    }
+
+    & .msg-close {
+      position: absolute;
+      right: 16px;
+      top: 15px;
+      cursor: pointer;
+      pointer-events: auto;
+
+      svg {
+        font-size: $small;
+        color: currentColor;
+      }
+    }
+  }
+
+  // 消息类型配色
+  .msg-info {
+    background-color: $B11;
+    color: $A5;
+
+    .msg-close {
+      color: $A5;
+    }
+  }
+
+  .msg-warn {
+    background-color: $B12;
+    color: $C5;
+
+    .msg-close {
+      color: $C5;
+    }
+  }
+
+  .msg-error {
+    background-color: $B13;
+    color: $C1;
+
+    .msg-close {
+      color: $C1;
+    }
+  }
+
+  .msg-success {
+    background-color: $B14;
+    color: $C3;
+
+    .msg-close {
+      color: $C3;
+    }
+  }
+
+
+  /*从上到下进入*/
+  .para-message-fadeInDown {
+    animation-duration: .5s;
+    animation-name: para-message-fadeInDown;
+  }
+
+  /*从上到下*/
+  @keyframes para-message-fadeInDown {
+    from {
+      opacity: 0;
+      transform: translate(0, -50px); /* 标准语法 */
+    }
+    to {
+      opacity: 1;
+      transform: translate(0, 0); /* 标准语法 */
+    }
+  }
+}

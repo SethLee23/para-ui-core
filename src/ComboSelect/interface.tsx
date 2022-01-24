@@ -1,0 +1,119 @@
+/**
+ * @author Hanz
+ * @date 2021/8/19 下午1:47
+ * @description 接口
+ */
+import React from 'react';
+import {TableProps as ITableProps} from '../Table/interface';
+import {TreeProps, TreeNodeProps} from '../Tree/interface';
+import {TooltipProps} from "../Tooltip";
+
+type TableProps = ITableProps & {
+    /** table 参数 */
+    params?: Object,
+    /** 替换显示字段 */
+    replaceFields?: {
+        key?: string;
+        title?: string;
+    };
+};
+
+export type SelectOpt = { disabled?: boolean; closable?: boolean; [key: string]: any; };
+
+//选中数据
+export type SelectedOptions = Array<SelectOpt>;
+
+export type {TreeNodeProps};
+
+//组合选择器属性
+export interface ComboSelectProps {
+    /**选择器模式*/
+    mode?: 'table' | 'tree' | 'list'; //模式
+    /**占位符*/
+    placeholder?: string; //placeholder
+    /**search 占位符*/
+    searchPlaceholder?: string;
+    /**最大显示数*/
+    maxCount?: number; //最大显示tag数量
+    /**禁用选择器*/
+    disabled?: boolean; //禁用
+    /** 支持清除 */
+    allowClear?: boolean;
+    /**cls*/
+    className?: string; //class
+    /**弹出层className*/
+    popoverClassName?: string; //popover class
+    /**容器最大高度*/
+    maxHeight?: number;
+    /**大小*/
+    size?: 'large' | 'medium' | 'small'; //大小
+    /**选择器footer actions*/
+    popoverActions?: React.ReactNode; //popover 确定和取消
+    /**是否显示footer actions*/
+    showPopoverActions?: boolean; //是否显示actions
+    /**是否默认打开*/
+    defaultOpen?: boolean; //默认打开
+    /**默认值 checkable为true SelectOpt[]，为false SelectOpt */
+    defaultValue?: SelectOpt[] | SelectOpt; //默认值
+    /**替换显示字段*/
+    replaceFields?: { //替换显示字段
+        key?: string;
+        title?: string;
+        children?: string;
+    };
+    /**出参字段*/
+    outputFields?: {
+        outputKey?: string;
+        outputTitle?: string;
+    };
+    /**当前选中值 checkable为true SelectOpt[]，为false SelectOpt*/
+    value?: SelectOpt[] | SelectOpt; //选中值
+    /**刷新标识*/
+    refresh?: number; //刷新标识
+    /**位置*/
+    placement?: TooltipProps['placement'];
+    /**搜索回调*/
+    onSearch?: (searchKey: string) => void; //搜索事件
+    /**footer actions 取消回调*/
+    onCancel?: () => void; //actions cancel
+    /**footer actions 确定回调*/
+    onOk?: (options: SelectedOptions) => void; //actions ok
+    /** 关闭选择器回调 */
+    onClose?: () => void; //关闭选择器
+    /**value发生变化时回调*/
+    onChange?: (options: SelectOpt[] | SelectOpt, prevOptions?: SelectOpt[] | SelectOpt) => void; //value onchange 事件
+    /**table组件属性*/
+    TableProps?: TableProps;
+    /**tree组件属性*/
+    TreeProps?: TreeProps;
+    /**请求url*/
+    url?: string; //请求url
+    /**请求上下文*/
+    ctx?: string;//请求上下文
+    /**请求参数*/
+    params?: Object// 请求参数
+    /**请求方法*/
+    method?: 'Get' | 'Post'; //请求方法
+    /**单选或多选*/
+    checkable?: boolean; //单选、多选
+    /**是否显示搜索*/
+    showSearch?: boolean; // 显示搜索
+    /**错误状态*/
+    error?: boolean;
+    /**辅助文本*/
+    helperText?: string;
+    /**参数处理回调*/
+    paramsCallback?: (params: any) => any;
+    /**路径字段*/
+    fullPathKey?: string;
+    /** 自定义路径节点 */
+    fullPathRender?: (node: TreeNodeProps) => React.ReactNode;
+    /** 禁用弹框模式 */
+    disablePopup?: boolean;
+    /** 自定义渲染tag */
+    tagRender?: (option: SelectOpt) => React.ReactNode;
+    /** tag 删除回调*/
+    onTagRemove?: (currentOpt?: SelectOpt) => void;
+    /** 暴露给外部的行为，可扩展*/
+    action?: React.Ref<{ closePopup(): void }>
+}

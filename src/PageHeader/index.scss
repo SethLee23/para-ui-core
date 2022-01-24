@@ -1,0 +1,576 @@
+@import "../Styles/theme";
+
+.paraui-page-header {
+  width: 100%;
+  height: 100%;
+  font-family: $font-family;
+  font-size: $small;
+  font-weight: $normal;
+  display: flex;
+  justify-content: space-between;
+  box-shadow: $boxShadow;
+  padding: 0 16px;
+  color: $D2;
+
+  // 左侧
+  & > .paraui-page-header-left {
+    white-space: nowrap;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  & > .menu-box {
+    width: 100%;
+
+    & > .horizontal-menu-list {
+      width: 100%;
+      height: 100%;
+      line-height: 0;
+      overflow: hidden;
+
+      & > .horizontal-menu-list-item {
+        padding: 0 20px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        position: relative;
+        white-space: nowrap;
+        float: left;
+        cursor: pointer;
+
+        &:after {
+          position: absolute;
+          left: 0;
+          top: 0;
+          content: '';
+          z-index: 1;
+        }
+
+        &:hover {
+          background-color: $B8;
+
+          & > .menu-item-icon {
+            & > svg {
+              color: $A5;
+            }
+          }
+
+          & > .menu-item-label {
+            color: $A5;
+          }
+
+          & > .menu-item-arrow {
+            color: $A5;
+          }
+        }
+
+        & > .menu-item-icon {
+          & > svg {
+            font-size: 18px;
+            color: $D2;
+            margin-right: 5px;
+          }
+        }
+
+        & > .menu-item-label {
+          font-size: 14px;
+          color: $D2;
+          white-space: nowrap;
+        }
+
+        & > .menu-item-arrow {
+          & > svg {
+            font-size: 18px;
+            transition: all .3s;
+            color: $D2;
+            margin-left: 2px;
+          }
+        }
+
+        // 选中
+        &.horizontal-menu-list-item-select {
+          & > .menu-item-icon {
+            & > svg {
+              color: $A5;
+            }
+          }
+
+          & > .menu-item-label {
+            color: $A5;
+          }
+
+          & > .menu-item-arrow {
+            color: $A5;
+          }
+        }
+
+        // 鼠标hover
+        &.horizontal-menu-list-item-hover {
+          background-color: $B8;
+
+          & > .menu-item-icon {
+            & > svg {
+              color: $A5;
+            }
+          }
+
+          & > .menu-item-label {
+            color: $A5;
+          }
+
+          & > .menu-item-arrow {
+            color: $A5;
+          }
+        }
+      }
+    }
+  }
+
+  // 右侧
+  .paraui-horizontal-meun-right {
+    height: 100%;
+    display: flex;
+
+    // 返回自助服务
+    & > .back-btn {
+      padding: 0 12px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+
+      & > button {
+        width: 100%;
+        white-space: nowrap;
+        padding: 0 10px 0 14px;
+        line-height: 14px;
+        font-size: 14px;
+
+        svg {
+          color: white;
+        }
+      }
+    }
+
+    // 国际化
+    & > .language {
+      height: 100%;
+
+      .language-item {
+        display: flex;
+        padding: 0 12px;
+        cursor: pointer;
+        align-items: center;
+        height: 100%;
+        position: relative;
+
+        &:hover {
+          background-color: $B8;
+
+          & > .language-item-icon {
+            & > svg {
+              color: $A5;
+            }
+          }
+
+          & > .language-item-label {
+            color: $A5;
+          }
+
+          & > .language-item-arrow {
+            & > svg {
+              color: $A5;
+            }
+          }
+        }
+
+        & > .language-item-icon {
+          display: flex;
+          align-items: center;
+
+          & > svg {
+            font-size: 18px;
+            color: $D2;
+          }
+        }
+
+        & > .language-item-label {
+          font-size: 14px;
+          line-height: 14px;
+          color: $D2;
+          white-space: nowrap;
+          margin-left: 5px;
+          display: inline-block;
+        }
+      }
+
+      // 选中
+      &.language-select {
+        & .language-item {
+          & > .language-item-icon {
+            & > svg {
+              color: $A5;
+            }
+          }
+
+          & > .language-item-label {
+            color: $A5;
+          }
+        }
+      }
+    }
+
+    // 按钮组
+    & > .btn-list {
+      display: flex;
+      height: 100%;
+
+      & > .btn-list-item {
+        display: flex;
+        padding: 0 12px;
+        cursor: pointer;
+        align-items: center;
+
+        &.btn-list-item-sign {
+          & > .btn-list-item-icon {
+            position: relative;
+
+            &:after {
+              content: '';
+              position: absolute;
+              top: 0;
+              right: 0;
+              width: 4px;
+              height: 4px;
+              border-radius: 50%;
+              background-color: $C1;
+            }
+          }
+        }
+
+        &:hover {
+          background-color: $B8;
+
+          & > .btn-list-item-icon {
+            & > svg {
+              color: $A5;
+            }
+          }
+
+          & > .btn-list-item-label {
+            color: $A5;
+          }
+        }
+
+        & > .btn-list-item-icon {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+          & > svg {
+            font-size: 18px;
+            color: $D2;
+            position: relative;
+
+            &:after {
+              position: absolute;
+              left: 0;
+              top: 0;
+              width: 100%;
+              height: 100%;
+              content: '';
+              z-index: 1;
+            }
+          }
+        }
+
+        & > .btn-list-item-label {
+          font-size: 14px;
+          line-height: 14px;
+          color: $D2;
+          width: 100%;
+          white-space: nowrap;
+          margin-left: 5px;
+        }
+      }
+    }
+
+    // 头像
+    & > .logo {
+      display: flex;
+      padding: 0 12px;
+      align-items: center;
+      height: 100%;
+      cursor: pointer;
+
+      &.logo-show-dialog {
+        background-color: $B8;
+      }
+
+      &:hover {
+        background-color: $B8;
+      }
+
+      & > img {
+        height: 36px;
+        width: auto;
+      }
+
+      & > .label {
+        font-size: 14px;
+        line-height: 14px;
+        color: $D2;
+        width: 100%;
+        font-weight: 700;
+        white-space: nowrap;
+        margin-left: 12px;
+      }
+
+      & > .arrow {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-left: 5px;
+        color: $D2;
+        font-size: 18px;
+
+        & > svg {
+          color: $D2;
+          font-size: 18px;
+        }
+      }
+    }
+  }
+}
+
+// 弹出菜单
+.paraui-horizontal-menu-popper {
+  padding-top: 5px;
+  // 第一层
+  & > .menu-item-popper-content {
+    & > .menu-item-popper-content-item {
+      &:first-child:after {
+        width: 100%;
+        height: 100%;
+        content: '';
+        position: absolute;
+        left: 0;
+        top: -5px;
+        z-index: -1;
+      }
+    }
+  }
+
+  & .menu-item-popper, &.menu-item-popper {
+    z-index: 10;
+
+    & > .menu-item-popper-content {
+      box-shadow: $boxShadow;
+      border-radius: $radius;
+      background-color: white;
+      color: $D2;
+
+      & > .menu-item-popper-content-item {
+        position: relative;
+
+        & > .menu-item-popper-content-item-content {
+          width: 140px;
+          height: 40px;
+          line-height: 40px;
+          padding: 0 10px;
+          display: flex;
+          cursor: pointer;
+          align-items: center;
+
+          &:hover {
+            background-color: $B8;
+
+            & > .menu-item-icon {
+              & > svg {
+                color: $A5;
+              }
+            }
+
+            & > .menu-item-label {
+              color: $A5;
+            }
+
+            & > .menu-item-arrow {
+              & > svg {
+                color: $A5;
+              }
+            }
+          }
+
+          & > .menu-item-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 5px;
+
+            & > svg {
+              font-size: 20px;
+              color: $D2;
+
+              &:after {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                content: '';
+                z-index: 1;
+              }
+            }
+          }
+
+          & > .menu-item-label {
+            font-size: 14px;
+            color: $D2;
+            width: 100%;
+            white-space: nowrap;
+            text-align: left;
+          }
+
+          & > .menu-item-arrow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            & > svg {
+              font-size: 20px;
+              transition: all .3s;
+              color: $D2;
+              transform: rotate(270deg);
+              position: relative;
+
+              &:after {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                content: '';
+                z-index: 1;
+              }
+            }
+
+            & > .opacity-pos-svg {
+              opacity: 0;
+            }
+          }
+
+          & > .menu-item-popper {
+            padding-left: 5px;
+          }
+        }
+
+        // 选中
+        &.menu-item-popper-content-item-select {
+          & > .menu-item-popper-content-item-content {
+            & > .menu-item-icon {
+              & > svg {
+                color: $A5;
+              }
+            }
+
+            & > .menu-item-label {
+              color: $A5;
+            }
+
+            & > .menu-item-arrow {
+              & > svg {
+                color: $A5;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  & .menu-item-popper {
+    position: absolute;
+    transform: none !important;
+    left: 100% !important;
+    top: 0;
+  }
+}
+
+// 右边弹出菜单
+.paraui-horizontal-meun-right-popover {
+  padding-top: 5px;
+  z-index: 10;
+
+  & > .menu-popover-box {
+    box-shadow: $boxShadow;
+    border-radius: $radius;
+    background-color: white;
+    color: $D2;
+
+    & > .menu-popover-item {
+      max-width: 140px;
+      height: 36px;
+      line-height: 36px;
+      padding: 0 10px;
+      display: flex;
+      cursor: pointer;
+      align-items: center;
+
+      &:hover {
+        background-color: $B8;
+
+        & > .icon {
+          & > svg {
+            color: $A5;
+          }
+        }
+
+        & > .label {
+          color: $A5;
+        }
+      }
+
+      & > .icon {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        & > svg {
+          font-size: 18px;
+          color: $D2;
+
+          &:after {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            content: '';
+            z-index: 1;
+          }
+        }
+      }
+
+      & > .label {
+        font-size: 14px;
+        color: $D2;
+        width: 100%;
+        white-space: nowrap;
+        text-align: left;
+      }
+
+      &.menu-popover-item-select {
+        & > .icon {
+          & > svg {
+            color: $A5;
+          }
+        }
+
+        & > .label {
+          color: $A5;
+        }
+      }
+    }
+  }
+}

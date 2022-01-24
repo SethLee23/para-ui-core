@@ -1,0 +1,193 @@
+/**
+* @author linhd
+* @date 2021/10/26 13:57
+* @description 分页样式
+*/
+@import "../Styles/theme";
+
+.paraui-pagination {
+  font-family: $font-family;
+  font-size: $small;
+  color: $D2;
+
+  & > div {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  // 总数
+  & > .total-num {
+    margin-right: 24px;
+  }
+
+  // 当前页
+  & > .current-page {
+    margin-right: 24px;
+
+    & > .current-page-num {
+      color: $D1;
+      margin-right: 4px;
+      margin-left: 4px;
+    }
+
+    & > .current-page-sign {
+      margin-right: 3px;
+    }
+  }
+
+  // 每页行数
+  & > .page-line-memo {
+    margin-right: 24px;
+
+    & > span {
+      display: inline-block;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .paraui-select {
+      padding-bottom: 0;
+      min-width: 80px;
+      width: inherit;
+      vertical-align: middle;
+    }
+  }
+
+  // 分页
+  & > .pagination-content {
+    border: 1px solid $B6;
+    border-radius: $radius;
+    height: 32px;
+    line-height: 30px;
+    padding: 0 12px;
+
+    & > .left-page, & > .right-page {
+      display: inline-block;
+
+      & > div {
+        display: inline-block;
+        line-height: 0;
+        vertical-align: middle;
+        cursor: pointer;
+        width: 20px;
+        height: 20px;
+        border-radius: 2px;
+        margin-right: 8px;
+
+        &.disabled-btn {
+          cursor: not-allowed;
+
+          & > svg {
+            color: $D3;
+          }
+
+          &:hover {
+            background-color: white;
+
+            & > svg {
+              color: $D2;
+            }
+          }
+        }
+
+        &:last-child {
+          margin-right: 0;
+        }
+
+        &:hover {
+          background-color: $B8;
+
+          & > svg {
+            color: $A5;
+          }
+        }
+
+        & > svg {
+          font-size: 16px;
+          position: relative;
+          top: 2px;
+          left: 2px;
+          color: $D2;
+        }
+      }
+    }
+
+    & > .left-page {
+      margin-right: 8px;
+    }
+
+    & > .rc-pagination {
+      height: 100%;
+      display: inline-block;
+      box-shadow: none;
+
+      & > li {
+        min-width: 20px;
+        height: 20px;
+        line-height: 20px;
+        display: inline-block;
+        text-align: center;
+        vertical-align: middle;
+        cursor: pointer;
+        border-radius: 2px;
+        padding: 0 5px;
+        margin: 0 3px;
+
+        &:first-child, &:last-child {
+          display: none;
+        }
+
+        &.rc-pagination-next {
+          display: none;
+        }
+
+        &:hover {
+          background-color: $B8;
+          color: $A5;
+        }
+
+        &.rc-pagination-item-active {
+          background-color: $B8;
+          color: $A5;
+        }
+      }
+    }
+
+    & > .right-page {
+      margin-left: 8px;
+    }
+  }
+
+  // 跳转
+  & > .skip-page-memo {
+    margin-left: 24px;
+
+    & > span {
+      margin-right: 8px;
+    }
+
+    & > .paraui-text-field {
+      width: 58px;
+      padding-bottom: 0;
+
+      .right-icon {
+        margin-right: 8px;
+      }
+
+      .text-field-content {
+        .text-field-content-within {
+          .text-field-content-within-input {
+            input {
+              padding-left: 8px;
+              padding-right: 4px;
+            }
+
+            .text-field-label-placeholder {
+              padding: 0 8px;
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+/**
+* @author Hanz
+* @date 2021/11/2 下午1:44
+* @description
+*/
+
+@import "../Styles/theme";
+
+.paraui-popconfirm {
+  & &-tooltip {
+    max-width: 600px;
+    padding: 0;
+    font-size: $small;
+    color: initial;
+    background-color: $B10;
+    box-shadow: $boxShadow;
+    border-radius: $radius;
+
+    .popconfirm-wrapper {
+      min-width: 300px;
+      padding: 24px;
+
+      .popconfirm-message {
+        position: relative;
+
+        &-icon {
+          position: absolute;
+          top: 3px;
+          color: $C5;
+          font-size: $medium;
+
+          svg {
+            color: inherit;
+            font-size: inherit;
+          }
+        }
+
+        &-body {
+          padding-left: 24px;
+          line-height: 20px;
+          font-size: $small;
+          color: $D1;
+        }
+
+        &-title {
+          font-weight: $bold;
+        }
+
+        &-content {
+          font-weight: $normal;
+          margin-top: 11px;
+        }
+      }
+
+      .popconfirm-btns {
+        margin-top: 32px;
+        text-align: right;
+
+        > button + button {
+          margin-left: 16px;
+        }
+      }
+    }
+  }
+
+  &-arrow {
+    color: $B10;
+  }
+
+  &-anchor {
+    display: inline-block;
+
+    &-wrapper {
+      display: inline-block;
+    }
+  }
+}

@@ -1,0 +1,204 @@
+/**
+* @author Hanz
+* @date 2021/11/3 下午5:58
+* @description
+*/
+@import "../Styles/theme";
+
+.paraui-switch {
+  position: relative;
+  display: inline-block;
+  min-width: 32px;
+  height: 14px;
+  line-height: 14px;
+  vertical-align: middle;
+  background-color: $B6;
+  border: 0;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all .2s;
+  user-select: none;
+
+  &:focus {
+    outline: 0;
+    box-shadow: none;
+  }
+
+  &-checked:focus {
+    box-shadow: none;
+  }
+
+  &:focus:hover {
+    box-shadow: none;
+  }
+
+  &-checked {
+    background-color: $B4;
+  }
+
+  &-loading,
+  &-disabled {
+    cursor: not-allowed;
+    opacity: .4;
+
+    * {
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+  }
+
+  &-inner {
+    display: block;
+    margin: 0 7px 0 25px;
+    color: #fff;
+    font-size: $small;
+    transition: margin .2s;
+  }
+
+  &-checked &-inner {
+    margin: 0 25px 0 7px;
+  }
+
+  &-handle {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    width: 18px;
+    height: 18px;
+    transition: all .2s ease-in-out;
+
+    &::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-color: #8996AA;
+      border-radius: 9px;
+      box-shadow: none;
+      transition: all .2s ease-in-out;
+      content: "";
+    }
+  }
+
+  &-checked &-handle {
+    left: calc(100% - 18px + 2px);
+
+    &::before {
+      background-color: $A5;
+    }
+  }
+
+  &:not(&-disabled):active {
+    .paraui-switch-handle::before {
+      right: -30%;
+      left: 0;
+    }
+
+    &.paraui-switch-checked {
+      .paraui-switch-handle::before {
+        right: 0;
+        left: -30%;
+      }
+    }
+  }
+
+  &-loading-icon {
+    position: relative;
+    top: 2px;
+    color: $A5;
+    vertical-align: top;
+    animation: loadingCircle 1s infinite linear;
+  }
+
+  &-checked &-loading-icon {
+    color: $B10;
+  }
+
+  &-small {
+    min-width: 28px;
+    height: 14px;
+    line-height: 14px;
+
+    .paraui-switch-inner {
+      margin: 0 5px 0 18px;
+      font-size: $small;
+    }
+
+    .paraui-switch-handle {
+      width: 12px;
+      height: 12px;
+    }
+
+    .paraui-switch-loading-icon {
+      top: 1.5px;
+      font-size: 9px;
+    }
+
+    &.paraui-switch-checked {
+      .paraui-switch-inner {
+        margin: 0 18px 0 5px;
+      }
+
+      .paraui-switch-handle {
+        left: calc(100% - 12px - 2px);
+      }
+    }
+  }
+
+  @keyframes loadingCircle {
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  &-compact {
+
+  }
+
+}
+
+.paraui-switch-label {
+  display: inline-flex;
+
+  .paraui-switch-text {
+    color: $D2;
+    font-size: $small;
+  }
+
+  &-top {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+
+    .paraui-switch-text {
+      margin-bottom: 8px;
+    }
+  }
+
+  &-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+
+    .paraui-switch-text {
+      margin-top: 8px;
+    }
+  }
+
+  &-start {
+    flex-direction: row-reverse;
+    align-items: center;
+
+    .paraui-switch-text {
+      margin-right: 8px;
+    }
+  }
+
+  &-end {
+    flex-direction: row;
+    align-items: center;
+
+    .paraui-switch-text {
+      margin-left: 8px;
+    }
+  }
+}
