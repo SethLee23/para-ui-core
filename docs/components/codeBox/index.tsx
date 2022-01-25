@@ -1,7 +1,7 @@
 import React, {FC, useState, useContext} from 'react';
 import {Prism as SyntaxHighlighter} from 'react-syntax-highlighter';
 import {CopyToClipboard} from 'react-copy-to-clipboard';
-import {materialDark,materialLight} from 'react-syntax-highlighter/dist/esm/styles/prism';
+import {materialDark, materialLight} from 'react-syntax-highlighter/dist/esm/styles/prism';
 import Collapse from '@material-ui/core/Collapse';
 import CodeExpand from "@para-ui/icons/Code";
 import CodeCollapse from "@para-ui/icons/CodeSlash";
@@ -67,7 +67,8 @@ const CodeBox: FC<CodeBoxProps> = (props) => {
                             <Copy/>
                         </IconButton>
                     </CopyToClipboard>
-                    <IconButton variant={'text'} TooltipProps={{placement: 'top'}} toolTipTitle={expandCode ? '收起代码' : '显示代码'} onClick={handleCodeExpand}>
+                    <IconButton variant={'text'} TooltipProps={{placement: 'top'}}
+                                toolTipTitle={expandCode ? '收起代码' : '显示代码'} onClick={handleCodeExpand}>
                         {expandCode ? <CodeExpand/> : <CodeExpand/>}
                     </IconButton>
                 </div>

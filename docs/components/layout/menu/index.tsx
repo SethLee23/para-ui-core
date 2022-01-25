@@ -66,7 +66,7 @@ const Menu: FunctionComponent<Props> = (props: Props) => {
                 logoProps={{
                     render: <div className="logo-render">
                         <img src={Logo} alt=""/>
-                        <span>Paraview FED Docs</span>
+                        <span>Para UI</span>
                     </div>
                 }}
                 menuListProps={{
