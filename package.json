@@ -11,7 +11,7 @@
     "start": "node run dev && webpack serve --mode=development --config=webpack.config.js",
     "build": "webpack --mode=production --config=webpack.config.js",
     "build:docs": "node run && webpack --config=webpack.config.js",
-    "npm:publish": "npm run build && node publish.js && cd dist && npm publish --access public"
+    "npm:publish": "npm run build && cd dist && npm publish --access public"
   },
   "dependencies": {
     "@material-ui/core": "4.11.4",
@@ -48,6 +48,7 @@
     "@pmmmwh/react-refresh-webpack-plugin": "^0.5.3",
     "@swc/core": "^1.2.118",
     "@types/react": "^17.0.2",
+    "@types/react-color": "^3.0.6",
     "@types/react-copy-to-clipboard": "^5.0.2",
     "@types/react-dom": "^17.0.2",
     "@types/react-router-dom": "^5.1.7",

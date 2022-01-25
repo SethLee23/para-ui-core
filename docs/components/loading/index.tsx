@@ -16,7 +16,7 @@ const Loading: FunctionComponent = () => {
                 <div className={'para-loading-item'}></div>
                 <div className={'para-loading-item'}></div>
                 <div className={'para-loading-item'}></div>
-                <div className="para-loading-msg">{intl({id: 'loading'})}...</div>
+                {/*<div className="para-loading-msg">{intl({id: 'loading'})}...</div>*/}
             </div>
         </div>
     )

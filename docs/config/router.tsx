@@ -1,13 +1,13 @@
 // 异步路由数据
 
-import {lazy} from "react";
+import {FunctionComponent, lazy} from "react";
 
 export interface RouterConfig {
     label: string,
     type: 'router' | 'iframe' | 'snack' | 'snackPage' | 'redirect'
     path: string // 通用 路由Hash
     url?: string // iframe | iframe | snackPage 模式
-    component?: Function // router | redirect 模式 两种模式实现方式相同，为了渲染菜单过滤重定向
+    component?: FunctionComponent // router | redirect 模式 两种模式实现方式相同，为了渲染菜单过滤重定向
     snackType?: string // snack分类
 }
 
