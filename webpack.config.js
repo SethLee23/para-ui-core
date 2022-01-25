@@ -4,6 +4,7 @@ const fs = require('fs-extra');
 const TerserPlugin = require('terser-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const ReactRefreshWebpackPlugin = require('@pmmmwh/react-refresh-webpack-plugin');
+const CopyWebpackPlugin = require('copy-webpack-plugin');
 const webpack = require('webpack');
 /*获取命令行参数*/
 const argv = minimist(process.argv.slice(2), {default: {'output-path': null, env: 'development', pkg: null}});
@@ -22,7 +23,7 @@ let entry = {}, output = {}, rules = [], externals = {}, entryMap = {}, optimiza
  * isEnvDevelopment 开发调试模式
  * buildDocs 打包文档
  */
-if(isEnvDevelopment || buildDocs) {
+if (isEnvDevelopment || buildDocs) {
     // 入口
     entry = {
         index: './docs/index.tsx'
@@ -36,38 +37,39 @@ if(isEnvDevelopment || buildDocs) {
     };
     // 文档模式入口文件
     plugins.push(new HtmlWebpackPlugin({template: path.resolve(__dirname, 'public/index.html')}));
-    if(isEnvDevelopment) { // HMR
+    if (isEnvDevelopment) { // HMR
         plugins.push(new webpack.HotModuleReplacementPlugin());
         plugins.push(new ReactRefreshWebpackPlugin());
     }
     // 文档模式 swc-loader
     rules.push({
-                   test: /\.(ts|tsx|js|jsc)?$/,
-                   loader: "swc-loader",
-                   options: {
-                       jsc: {
-                           parser: {
-                               syntax: 'typescript',
-                               tsx: true,
-                               dynamicImport: true
-                           },
-                           target: "es5",
-                           keepClassNames: true,
-                           transform: {
-                               react: {
-                                   development: isEnvDevelopment,
-                                   refresh: isEnvDevelopment
-                               }
-                           }
-                       }
-                   }
-               });
-    if(isEnvDevelopment) {
+        test: /\.(ts|tsx|js|jsc)?$/,
+        loader: "swc-loader",
+        options: {
+            jsc: {
+                parser: {
+                    syntax: 'typescript',
+                    tsx: true,
+                    dynamicImport: true
+                },
+                target: "es5",
+                keepClassNames: true,
+                transform: {
+                    react: {
+                        development: isEnvDevelopment,
+                        refresh: isEnvDevelopment
+                    }
+                }
+            }
+        }
+    });
+    if (isEnvDevelopment) {
         optimization.splitChunks = {
             chunks: 'all'
         };
     }
     // tsconfig复写
+    delete tsconfig.compilerOptions.rootDir;
     tsconfig.compilerOptions.rootDirs = [
         "./docs",
         "./src"
@@ -85,7 +87,7 @@ if(isEnvDevelopment || buildDocs) {
     packageList.forEach(packageName => {
         const packageIndex = path.join(packagePath, packageName, 'index.tsx');
         const exists = fs.existsSync(packageIndex);
-        if(!exists) return true;
+        if (!exists) return true;
         entryMap[`${packageName}/index`] = packageIndex;
         indexExport += `export { default as ${packageName} } from './${packageName}';\n`;
         indexExport += `export * from './${packageName}';\n\n`;
@@ -94,7 +96,7 @@ if(isEnvDevelopment || buildDocs) {
     // 入口
     entry = {
         'index': `./src/index.ts`,
-        ... entryMap
+        ...entryMap
     };
     // 出口
     output = {
@@ -107,10 +109,10 @@ if(isEnvDevelopment || buildDocs) {
     };
     // 库模式ts-loader
     rules.push({
-                   test: /\.(ts|tsx)?$/,
-                   use: 'ts-loader',
-                   exclude: /node_modules/
-               });
+        test: /\.(ts|tsx)?$/,
+        use: 'ts-loader',
+        exclude: /node_modules/
+    });
     // 库模式排除依赖
     externals = {
         'react': 'react',
@@ -118,15 +120,30 @@ if(isEnvDevelopment || buildDocs) {
         'para-lib': 'para-lib'
     };
     // tsconfig复写
-    tsconfig.compilerOptions.rootDirs = [
-        "./src"
-    ];
+    delete tsconfig.compilerOptions.rootDirs;
+    tsconfig.compilerOptions.rootDir = 'src';
     tsconfig.include = [
         "src"
     ];
+    // 复制所要一起发布的文件
+    [
+        'package.json',
+        'README.md'
+    ].forEach(file => {
+        plugins.push(new CopyWebpackPlugin(
+            {
+                patterns: [
+                    {
+                        from: path.join(__dirname, file),
+                        to: outPath
+                    }
+                ]
+            })
+        );
+    });
 }
 // 默认打包规则
-rules = [... rules, ... [
+rules = [...rules, ...[
     // 样式loader
     {
         test: /\.(css|sass|scss)$/,
@@ -177,7 +194,7 @@ module.exports = {
                 }
             )
         ],
-        ... optimization
+        ...optimization
     },
     devServer: {
         open: true,
