@@ -11,7 +11,7 @@
     "start": "node run dev && webpack serve --mode=development --config=webpack.config.js",
     "build": "webpack --mode=production --config=webpack.config.js",
     "build:docs": "node run && webpack --config=webpack.config.js",
-    "npm:publish": "npm run build && node publish.js && cd dist && npm publish --access public"
+    "npm:publish": "npm run build && cd dist && npm publish --access public"
   },
   "dependencies": {
     "@material-ui/core": "4.11.4",
