@@ -1,0 +1,39 @@
+.module-title {
+
+  margin-bottom: 20px;
+
+  &-name {
+    font-size: 25px;
+    font-weight: bold;
+  }
+
+  &-sub {
+    position: relative;
+    padding-left: 15px;
+    font-size: 15px;
+    margin-top: 3px;
+    color: #a3a3a3;
+    font-weight: normal;
+
+    &:after {
+      position: absolute;
+      left: 3px;
+      top: 1px;
+      height: 19px;
+      content: '';
+      padding-left: 20px;
+      border-left: 3px solid #1f8ddc;
+    }
+  }
+
+  a {
+    color: #1f8ddc;
+    text-decoration: none;
+    margin: 0 3px;
+    border-bottom: 1px dashed;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}

@@ -2,6 +2,7 @@ import React, {FunctionComponent} from "react";
 import Global from "../../../context/global";
 import ParaMenu from "@para-ui/core/Menu";
 import Logo from '../../../assets/icon.png';
+import Version from "../../version";
 
 import "./index.scss";
 
@@ -49,19 +50,29 @@ const Menu: FunctionComponent<Props> = (props: Props) => {
         setExpansion(bol);
     }
 
+    //版本
+    const version = () => {
+        return (
+            <>
+                <span style={{verticalAlign: 'middle', marginRight: '15px'}}>{window.ParaWeb.version}</span>
+                <Version/>
+            </>
+        );
+    }
+
     return (
         <div className={expansion ? 'para-menu para-menu-expansion' : 'para-menu'}>
             <ParaMenu
                 logoProps={{
                     render: <div className="logo-render">
-                        <img src={Logo} alt="" />
+                        <img src={Logo} alt=""/>
                         <span>Paraview FED Docs</span>
                     </div>
                 }}
                 menuListProps={{
                     list: menuList
                 }}
-                footerExpansionProps={{version: window.ParaWeb.version}}
+                footerExpansionProps={{version: version()}}
                 expansion={expansion}
                 onClickExpansion={clickExpansion}
                 selectMenu={router}
