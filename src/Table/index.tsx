@@ -104,7 +104,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         check = false,
         radio = false,
         checkRememberPage = false,
-        align = 'center',
+        align = 'left',
         paramsCallback,
         operate,
         showColumns = 'inside',
