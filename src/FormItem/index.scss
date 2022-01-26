@@ -62,6 +62,12 @@
       width: 100%;
     }
 
+    .paraui-input-number {
+      .paraui-text-field {
+        padding: 0px;
+      }
+    }
+
     .paraui-check-box-group,
     .paraui-radio-group {
       &>label {

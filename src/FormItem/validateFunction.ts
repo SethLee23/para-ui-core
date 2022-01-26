@@ -7,7 +7,7 @@ import { FormItemProps } from './index';
 * @param {any} val 校验项的值
 * @return {boolean | string} 返回校验结果或报错信息
 */
-export type validateFunctionType = (item: FormItemProps, val: any) => (Promise<boolean | string>) | (boolean | string);
+export type validateFunctionType = (item: FormItemProps, val: any) => boolean | string;
 
 /**
 * 表单默认的校验方法
@@ -80,7 +80,7 @@ const fixedValidateFunction: { [name: string]: validateFunctionType } = {
         const error = item.rules?.message?.min || `最小值为${item.rules?.validate?.min}`;
         let jude = !val
         if (vtype === 'string' || vtype === 'number') {
-            jude = val > (item.rules?.validate?.min || -Infinity)
+            jude = val >= (item.rules?.validate?.min === undefined ? -Infinity : item.rules?.validate?.min)
         }
         return jude || error
 
@@ -90,7 +90,7 @@ const fixedValidateFunction: { [name: string]: validateFunctionType } = {
         const error = item.rules?.message?.max || `最大值为${item.rules?.validate?.max}`;
         let jude = !val
         if (vtype === 'string' || vtype === 'number') {
-            jude = val < (item.rules?.validate?.max || Infinity)
+            jude = val <= (item.rules?.validate?.max === undefined ? Infinity : item.rules?.validate?.max)
         }
         return jude || error
     }
@@ -99,7 +99,7 @@ const fixedValidateFunction: { [name: string]: validateFunctionType } = {
 * 表单rules校验方法
 * @type {validateFunctionType}
 */
-const validate: validateFunctionType = async(item: FormItemProps, val: any) => {
+const validate: validateFunctionType = (item: FormItemProps, val: any) => {
     const validateObj = item.rules?.validate;
     if (validateObj) {
         const messageObj = item.rules?.message;
@@ -108,10 +108,10 @@ const validate: validateFunctionType = async(item: FormItemProps, val: any) => {
             const tempFuc = validateObj[key];
             let tmsg: string | boolean = ''
             if (typeof tempFuc === 'function') {
-                tmsg = await tempFuc(item, val);
+                tmsg = tempFuc(item, val);
                 if (tmsg === false && messageObj) tmsg = messageObj[key]
             } else if (!!tempFuc && fixedValidateFunction[key]) {
-                tmsg = await fixedValidateFunction[key](item, val);
+                tmsg = fixedValidateFunction[key](item, val);
             } else if (!!!tempFuc) {
                 tmsg = true;
             } else {
