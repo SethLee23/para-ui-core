@@ -139,11 +139,15 @@ interface RefDataProps {
 * @description 用于根据配置自动生成表单
 */
 const Form: FC<FormProps> = (props) => {
-    const { className = '', FormProps, requiredElement, disRequiredElement, configList = [], type, getCheckForm, backData = {}, disabled, onChange, getForcedRefresh, form, disOnlySpace } = props;
+    const { className = '', FormProps, requiredElement, disRequiredElement, configList, type, getCheckForm, backData, disabled, onChange, getForcedRefresh, form, disOnlySpace } = props;
     /**
     * item配置项目
     */
     const [itemsConfig, setItemsConfig] = React.useState(configList);
+    /**
+    * 更新表单项
+    */
+    const [refresh, setRefresh] = React.useState<number>(Math.random());
     /**
     * 用于存储所有常用数据
     */
@@ -152,8 +156,8 @@ const Form: FC<FormProps> = (props) => {
             allItems: {},
             itemsCheckStatus: {},
             itemsCheckMessage: {},
-            configList: configList,
-            allValues: backData
+            configList: configList || [],
+            allValues: backData || {}
         }
     )
     /**
@@ -202,7 +206,7 @@ const Form: FC<FormProps> = (props) => {
     * 校验表单校验状态
     * @return {boolean | { [name: string]: any }} 返回 校验错误false，如果校验通过则返回表单所有值
     */
-    const checkFrom: Function = async () => {
+    const checkFrom: Function = () => {
         let errorCount = 0;
         for (let i = 0; i < refData.current.configList.length; i++) {
             const key = refData.current.configList[i].name;
@@ -213,14 +217,13 @@ const Form: FC<FormProps> = (props) => {
                 errorCount++;
                 continue;
             }
-            const msg = await validate(tItem, refData.current.allValues[key]);
+            const msg = validate(tItem, refData.current.allValues[key]);
             if (msg) {
                 errorCount++;
                 if (typeof msg === 'string') refData.current.itemsCheckMessage[key] = msg;
                 tItem.setErrorMsg && tItem.setErrorMsg(msg);
             }
         }
-        console.log('checkFrom', errorCount);
         return !errorCount && refData.current.allValues;
     }
     /**
@@ -235,9 +238,10 @@ const Form: FC<FormProps> = (props) => {
     * 更新值
     */
     React.useEffect(() => {
-        for (const key in backData) {
+        if (backData) for (const key in backData) {
             refData.current.allValues[key] = backData[key];
         };
+        setRefresh(Math.random());
     }, [backData]);
     /**
     * 更新配置
@@ -249,7 +253,7 @@ const Form: FC<FormProps> = (props) => {
     * 更新表单最新配置
     */
     React.useEffect(() => {
-        refData.current.configList = itemsConfig;
+        refData.current.configList = itemsConfig || [];
     }, [itemsConfig]);
     /**
     * 表单对象赋值
@@ -283,7 +287,7 @@ const Form: FC<FormProps> = (props) => {
                     item.hide && setValue(item.name, 'item', item);
                     return (!item.hide &&
                         <FormItem
-                            key={`para-form-item-${idx}`}
+                            key={`para-form-item-${idx}-${refresh}`}
                             type={type}
                             disabled={disabled}
                             disOnlySpace={disOnlySpace}

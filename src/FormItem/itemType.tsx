@@ -56,13 +56,13 @@ const ItemType: FC<ItemTypeProps> = (props) => {
     /**
     * 校验方法
     */
-    const validateFunction = async (val: any) => {
+    const validateFunction = (val: any) => {
         setValue && setValue(name, 'value', val);
         change && change(val);
         // 没有校验规则直接退出
         if (!rules) return;
         const item = { ...props, setErrorMsg, setAndValidateValue}
-        const errorMessage = await validate(item, val) || '';
+        const errorMessage = validate(item, val) || '';
         setErrorMsg(errorMessage);
     }
     /**

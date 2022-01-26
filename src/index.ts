@@ -1,165 +1,110 @@
-export { default as Accordion } from './Accordion';
 export * from './Accordion';
 
-export { default as AutoBox } from './AutoBox';
 export * from './AutoBox';
 
-export { default as AutoTips } from './AutoTips';
 export * from './AutoTips';
 
-export { default as Breadcrumbs } from './Breadcrumbs';
 export * from './Breadcrumbs';
 
-export { default as Button } from './Button';
 export * from './Button';
 
-export { default as ButtonGroup } from './ButtonGroup';
 export * from './ButtonGroup';
 
-export { default as Cascader } from './Cascader';
 export * from './Cascader';
 
-export { default as Checkbox } from './Checkbox';
 export * from './Checkbox';
 
-export { default as CheckboxGroup } from './CheckboxGroup';
 export * from './CheckboxGroup';
 
-export { default as ColorPicker } from './ColorPicker';
 export * from './ColorPicker';
 
-export { default as ComboSelect } from './ComboSelect';
 export * from './ComboSelect';
 
-export { default as Container } from './Container';
 export * from './Container';
 
-export { default as DatePicker } from './DatePicker';
 export * from './DatePicker';
 
-export { default as Desktop } from './Desktop';
 export * from './Desktop';
 
-export { default as Drawer } from './Drawer';
 export * from './Drawer';
 
-export { default as Form } from './Form';
 export * from './Form';
 
-export { default as FormItem } from './FormItem';
 export * from './FormItem';
 
-export { default as FunctionModal } from './FunctionModal';
 export * from './FunctionModal';
 
-export { default as GlobalContext } from './GlobalContext';
 export * from './GlobalContext';
 
-export { default as Help } from './Help';
 export * from './Help';
 
-export { default as IconList } from './IconList';
 export * from './IconList';
 
-export { default as InputLang } from './InputLang';
 export * from './InputLang';
 
-export { default as InputNumber } from './InputNumber';
 export * from './InputNumber';
 
-export { default as Loading } from './Loading';
 export * from './Loading';
 
-export { default as Menu } from './Menu';
 export * from './Menu';
 
-export { default as Message } from './Message';
 export * from './Message';
 
-export { default as Modal } from './Modal';
 export * from './Modal';
 
-export { default as MultiBox } from './MultiBox';
 export * from './MultiBox';
 
-export { default as Notification } from './Notification';
 export * from './Notification';
 
-export { default as PageHeader } from './PageHeader';
 export * from './PageHeader';
 
-export { default as Pagination } from './Pagination';
 export * from './Pagination';
 
-export { default as ParauiProvider } from './ParauiProvider';
 export * from './ParauiProvider';
 
-export { default as PopConfirm } from './PopConfirm';
 export * from './PopConfirm';
 
-export { default as Popover } from './Popover';
 export * from './Popover';
 
-export { default as Popper } from './Popper';
 export * from './Popper';
 
-export { default as Radio } from './Radio';
 export * from './Radio';
 
-export { default as RadioGroup } from './RadioGroup';
 export * from './RadioGroup';
 
-export { default as Search } from './Search';
 export * from './Search';
 
-export { default as Select } from './Select';
 export * from './Select';
 
-export { default as SingleBox } from './SingleBox';
 export * from './SingleBox';
 
-export { default as Slider } from './Slider';
 export * from './Slider';
 
-export { default as Split } from './Split';
 export * from './Split';
 
-export { default as Stepper } from './Stepper';
 export * from './Stepper';
 
-export { default as Switch } from './Switch';
 export * from './Switch';
 
-export { default as Table } from './Table';
 export * from './Table';
 
-export { default as Tabs } from './Tabs';
 export * from './Tabs';
 
-export { default as Tag } from './Tag';
 export * from './Tag';
 
-export { default as TextField } from './TextField';
 export * from './TextField';
 
-export { default as TimePicker } from './TimePicker';
 export * from './TimePicker';
 
-export { default as Timeline } from './Timeline';
 export * from './Timeline';
 
-export { default as ToggleButton } from './ToggleButton';
 export * from './ToggleButton';
 
-export { default as Tooltip } from './Tooltip';
 export * from './Tooltip';
 
-export { default as Transfer } from './Transfer';
 export * from './Transfer';
 
-export { default as Tree } from './Tree';
 export * from './Tree';
 
-export { default as Upload } from './Upload';
 export * from './Upload';
 

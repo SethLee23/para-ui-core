@@ -321,7 +321,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     //暴露给外部的行为
     useImperativeHandle(action, () => ({
         closePopup: () => handlePopoverClose(null)
-    }), []);
+    }));
 
     useEffect(() => {
         if (!disablePopup && defaultOpen) { //默认打开
