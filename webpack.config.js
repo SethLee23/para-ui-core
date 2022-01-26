@@ -104,7 +104,7 @@ if (isEnvDevelopment || buildDocs) {
         path: outPath, // 要输出多文件这里就要配置输出目录而不是当个文件
         library: {
             type: 'umd',
-            name: 'ParaLib'
+            name: 'ParaUI'
         }
     };
     // 库模式ts-loader
@@ -117,7 +117,25 @@ if (isEnvDevelopment || buildDocs) {
     externals = {
         'react': 'react',
         'react-dom': 'react-dom',
-        'para-lib': 'para-lib'
+        'para-lib': 'para-lib',
+        'moment': 'moment',
+        '@para-ui/icons': '@para-ui/icons',
+        '@para-ui/core/GlobalContext': '@para-ui/core/GlobalContext',
+        '@material-ui/core/styles': '@material-ui/core/styles',
+        '@material-ui/core': '@material-ui/core',
+        '@material-ui/icons': '@material-ui/icons',
+        '@material-ui/lab': '@material-ui/lab',
+        'rc-cropping': 'rc-cropping',
+        'rc-picker': 'rc-picker',
+        'rc-upload': 'rc-upload',
+        'rc-tree': 'rc-tree',
+        'rc-slider': 'rc-slider',
+        'rc-switch': 'rc-switch',
+        'react-color': 'react-color',
+        'rc-pagination': 'rc-pagination',
+        'rc-cascader': 'rc-cascader',
+        'rc-drawer': 'rc-drawer',
+        'rc-notification': 'rc-notification'
     };
     // tsconfig复写
     delete tsconfig.compilerOptions.rootDirs;
@@ -151,7 +169,12 @@ rules = [...rules, ...[
         use: [
             // use数组中loader执行顺序：从右到左，从下到上，依次执行(先执行css-loader)
             // style-loader：创建style标签，将js中的样式资源插入进去，添加到head中生效
-            'style-loader',
+            {
+                loader: "style-loader",
+                options: {
+                    insert: "body"
+                }
+            },
             // css-loader：将css文件变成commonjs模块加载到js中，里面内容是样式字符串
             'css-loader',
             // less-loader：将less文件编译成css文件，需要下载less-loader和less
@@ -159,7 +182,7 @@ rules = [...rules, ...[
         ]
     },
     {
-        exclude: [/\.(js|mjs|jsx|ts|tsx|vue|sass|scss|css|vue|html|json)$/],
+        exclude: [/\.(js|mjs|jsx|ts|tsx|vue|sass|scss|css|html|json)$/],
         type: 'asset/resource'
     }
 ]];
