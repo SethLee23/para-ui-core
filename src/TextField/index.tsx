@@ -444,7 +444,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 rightIcon ? rightIcon : (
                     // 只有密码模式有默认图标
                     type === 'password' ? (typeCom === 'password'
-                        ? <VisibilityOff/> : <Visibility/>) : null
+                        ? <VisibilityOff /> : <Visibility />) : null
                 )
             )
         }
@@ -497,7 +497,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
             return (
                 <>
                     {label || placeholder}
-                    {required && <span className='text-field-required'>*</span>}
+                    {required && <span className="text-field-required">*</span>}
                     {labelSign && <span>{labelSign}</span>}
                 </>
             )
@@ -532,7 +532,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         }
         return (
             <div className={handSelectContentClass()}
-                 style={{width: (selectPosDom && selectPosDom.current ? selectPosDom.current.offsetWidth : 0) + 'px'}}
+                style={{width: (selectPosDom && selectPosDom.current ? selectPosDom.current.offsetWidth : 0) + 'px'}}
             >
                 {
                     selectData && selectData.map((item: any, index: number) => {
@@ -549,7 +549,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                         )
                     })
                 }
-                {selectLoading && <Loading/>}
+                {selectLoading && <Loading />}
             </div>
         )
     }, [selectPosDom, open, selectData, renderSelectItem, showSelectName, onSelect, selectLoading, classSearchOne])
@@ -578,19 +578,16 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
     // 外标题
     const outSideMemo = useMemo(() => {
         const showTag: boolean = Boolean(required || labelSign || label);
-        return (
-            <>
-                {
-                    labelMode === 'outside' && showTag && (
-                        <label className="text-field-label">
-                            {label}
-                            {required && <span className='text-field-required'>*</span>}
-                            {labelSign && <span>{labelSign}</span>}
-                        </label>
-                    )
-                }
-            </>
-        )
+        if (labelMode === 'outside' && showTag) {
+            return (
+                <label className="text-field-label">
+                    <>{label}</>
+                    {required && <span className="text-field-required">*</span>}
+                    {labelSign && <span>{labelSign}</span>}
+                </label>
+            )
+        }
+        return null;
     }, [labelMode, label, labelSign, required])
 
     // 处理class
