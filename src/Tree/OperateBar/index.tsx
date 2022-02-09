@@ -6,7 +6,7 @@ import DeleteIcon from '@para-ui/icons/Delete';
 import DisabledIcon from '@para-ui/icons/Forbid';
 import {DataNode} from 'rc-tree/lib/interface';
 import Tooltip from '../../Tooltip';
-import {UUID} from 'para-lib';
+import {UUID} from '@paraview/lib';
 import {IActions, CustomActionItem, ActionType} from "../interface";
 import clsx from "clsx";
 import './index.scss';

@@ -15,7 +15,7 @@ import Button from '../Button';
 import Loading from '../Loading';
 import SolidArrowDown from '@para-ui/icons/DownTriangleF';
 import {TableProps, OrderType, SelectStatus, Anyjson, HeadDataProps, ReqProps} from './interface';
-import {ArrayToObject, Get, Post, DeepClone, Cancel} from 'para-lib';
+import {ArrayToObject, Get, Post, DeepClone, Cancel} from '@paraview/lib';
 import './index.scss';
 
 /**

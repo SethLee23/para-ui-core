@@ -31,7 +31,7 @@ module.exports = {
         '@para-ui/core/GlobalContext': '@para-ui/core/GlobalContext',
         '@para-ui/icons': '@para-ui/icons',
         'moment': 'moment',
-        'para-lib': 'para-lib'
+        '@paraview/lib': '@paraview/lib'
     },
     module: {
         rules: [

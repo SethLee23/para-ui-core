@@ -14,7 +14,7 @@ import {
 } from './utils/tools';
 import renderSwitcherIcon, {collapseMotion, renderTreeNodeIcon} from './utils/treeUtil';
 import OperateBar from "./OperateBar";
-import {Request, ParaRequestConfig as RequestConfig} from 'para-lib';
+import {Request, ParaRequestConfig as RequestConfig} from '@paraview/lib';
 import MoreOutlinedIcon from "@para-ui/icons/MoreCircle";
 import {TreeProps, TreeNodeProps, PageInfo, ICheckedKeys} from './interface';
 

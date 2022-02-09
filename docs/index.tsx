@@ -7,11 +7,11 @@ import '@para-ui/core/style.css';
 import './styles/index.scss';
 
 /* @dynamic debug */
-import {Debugger, Context} from 'para-lib';
+import Debugger from '@paraview/lib/debugger';import {Context} from '@paraview/lib';
 /* @dynamic end */
 
 /* @dynamic version */
-window.ParaWeb = {name:'@para-ui/core',version: '2.1.0-alpha2', env: 'dev', buildTime: '1/27/2022, 2:18:05 PM'}
+window.ParaWeb = {name:'@para-ui/core',version: '2.1.0-alpha3', env: 'dev', buildTime: '2/9/2022, 4:58:51 PM'}
 /* @dynamic end */
 
 const init = async (debug: Array<string> = []) => {
@@ -29,7 +29,7 @@ const init = async (debug: Array<string> = []) => {
     });
 
     ReactDOM.render(
-        <App sdk={sdk} />,
+        <App sdk={sdk}/>,
         document.getElementById('root')
     );
 };

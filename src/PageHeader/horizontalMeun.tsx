@@ -12,7 +12,7 @@ import Down from '@para-ui/icons/Down';
 import * as iconList from "@para-ui/icons";
 import More from "@para-ui/icons/More";
 import {MenuListProps, MenuChildrenProps} from './interface';
-import {DeepClone, UUID} from 'para-lib';
+import {DeepClone, UUID} from '@paraview/lib';
 
 // 弹出菜单
 const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildrenProps) => {

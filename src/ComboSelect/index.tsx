@@ -11,7 +11,7 @@ import {ComboSelectProps, SelectedOptions, TreeNodeProps, SelectOpt} from './int
 import clsx from "clsx";
 import TabsComboSelect, {TabsComboSelectProps} from "./WithTabsCombo";
 import {getReplaceField, toArray} from './utils';
-import {DeepClone} from 'para-lib';
+import {DeepClone} from '@paraview/lib';
 import './index.scss';
 
 //组合选择器
