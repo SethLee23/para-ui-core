@@ -1,3 +1,7 @@
+## 版本: 2.1.1
+
+    para-ui/core@2.1.1 发布
+    
 ## 版本: 2.1.0-alpha3
 
     para-ui/core alpha3测试版

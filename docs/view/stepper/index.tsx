@@ -1,0 +1,57 @@
+import React, {FunctionComponent} from 'react';
+import CodeBox from '../../components/codeBox';
+import Stepper from 'src/Stepper';
+import Button from 'src/Button';
+import APITable from '../../components/apiTable';
+import Title from '../../components/title';
+import {basicStepper, stepperWithIcon, changeStepper} from './codeString';
+import apiData from './api';
+import Accelerate from "@para-ui/icons/Accelerate";
+import Unlock from "@para-ui/icons/Unlock";
+import StopCircle from "@para-ui/icons/StopCircle";
+import './index.scss';
+
+//stepper
+const ParaStepper: FunctionComponent = () => {
+    const [activeStep, setActiveStep] = React.useState(0);
+    const steps = ['邮件验证', '密码重置', '完成重置'];
+    const stepsWithIcon = [
+        {label: '邮件验证', icon: <Accelerate/>},
+        {label: '密码重置', icon: <Unlock/>},
+        {label: '完成重置', icon: <StopCircle/>}
+    ];
+    const handleNext = () => {
+        setActiveStep((prevActiveStep) => prevActiveStep + 1);
+    };
+
+    const handleBack = () => {
+        setActiveStep((prevActiveStep) => prevActiveStep - 1);
+    };
+
+    return (
+        <div className={'paraui-stepper-demo'}>
+            <Title name={'步骤条'}>代码演示</Title>
+            <CodeBox code={basicStepper} title={'基本'} description={'数字步骤条'}>
+                <Stepper steps={steps}/>
+            </CodeBox>
+            <CodeBox code={stepperWithIcon} title={'带图标的步骤条'} description={'图标步骤条'}>
+                <Stepper mode={'icon'} steps={stepsWithIcon} activeStep={1}/>
+            </CodeBox>
+            <CodeBox code={changeStepper} title={'步骤切换'} description={'通常配合内容及按钮使用，表示一个流程的处理进度。'}>
+                <Stepper steps={steps} activeStep={activeStep}/>
+                <Stepper mode={'icon'} steps={stepsWithIcon} activeStep={activeStep}/>
+                <div style={{textAlign: 'center'}}>
+                    <Button disabled={activeStep === 0} onClick={handleBack} variant="outlined">
+                        Back
+                    </Button>
+                    <Button onClick={handleNext} style={{marginLeft: '15px'}}>
+                        {activeStep === steps.length - 1 ? 'Finish' : 'Next'}
+                    </Button>
+                </div>
+            </CodeBox>
+            <APITable data={apiData}/>
+        </div>
+    );
+};
+
+export default ParaStepper;

@@ -7,7 +7,7 @@ import React, {FunctionComponent, useLayoutEffect, useRef, useState} from "react
 import Button from "../Button";
 import ToggleButtonGroup, {ToggleButtonGroupProps} from './ToggleButtonGroup';
 import Tooltip from '../Tooltip';
-import {UUID} from 'para-lib';
+import {UUID} from '@paraview/lib';
 import clsx from "clsx";
 import './index.scss';
 

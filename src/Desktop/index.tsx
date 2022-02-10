@@ -5,7 +5,7 @@
  */
 import React, {FunctionComponent, useState, useRef, useMemo} from 'react';
 import {TextField, Button} from '@material-ui/core';
-import {DeepClone} from 'para-lib';
+import {DeepClone} from '@paraview/lib';
 
 import './index.scss';
 

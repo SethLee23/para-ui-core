@@ -56,15 +56,27 @@ const defaultHead = [
 //api 表格
 const APITable: FC<Props> = (props) => {
     const {data, hideVersion = true} = props;
-    if (hideVersion) {
-        defaultHead.splice(-1, 1);
+    const [head, setH] = React.useState(defaultHead);
+
+    if (data) {
+        data.forEach((_: Anyjson) => {
+            if (_.default === undefined)
+                _.default = '-';
+        });
     }
+
+    React.useEffect(() => {
+        if (hideVersion) {
+            head.splice(-1, 1);
+        }
+        setH([...head]);
+    }, []);
 
     return (
         <div className={'api-table'}>
             <h2>API</h2>
             <Table
-                headData={defaultHead}
+                headData={head}
                 data={data}
                 rowKey={'id'}
                 showColumns={false}

@@ -7,7 +7,7 @@ import React, {FunctionComponent} from 'react';
 import RcDrawer from 'rc-drawer';
 import {DrawerProps} from './interface';
 import clsx from "clsx";
-import {UUID} from "para-lib";
+import {UUID} from "@paraview/lib";
 import './index.scss';
 
 //drawer 抽屉
