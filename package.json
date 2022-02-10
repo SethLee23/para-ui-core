@@ -20,7 +20,7 @@
     "@material-ui/core": "4.11.4",
     "@material-ui/icons": "4.11.2",
     "@material-ui/lab": "4.0.0-alpha.58",
-    "@para-snack/core": "^1.6.16",
+    "@para-snack/core": "^2.1.0",
     "@para-ui/core": "^2.0.9",
     "@para-ui/icons": "^2.0.1",
     "@paraview/lib": "^2.0.3",

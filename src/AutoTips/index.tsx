@@ -11,7 +11,7 @@ export interface AutoTipsProps {
     /** 样式class */
     className?: string;
     /** 超出显示的内容 */
-    tips?: string;
+    tips?: React.ReactNode;
     /** 定位方向 */
     placement?: "top-start" | "bottom-end" | "bottom-start" | "bottom" | "left-end" | "left-start" | "left" | "right-end" | "right-start" | "right" | "top-end" | "top" | undefined;
 }
@@ -24,7 +24,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props) => {
         className = ''
     } = props;
     const tipsElm: any = useRef<any>();
-    const [tTips, setTTips] = useState<string>('');
+    const [tTips, setTTips] = useState<React.ReactNode>('');
 
     useEffect(() => {
         setTTips(tips)
@@ -53,7 +53,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props) => {
             onMouseOver={mouseHover}
         >
             <Tooltip
-                title={tTips}
+                title={tTips!}
                 placement={placement}
             >
                 <div className="auto-tips-content">

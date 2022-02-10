@@ -1,7 +1,7 @@
 /**
  * @author Hanz
  * @date 2022/1/24 下午4:32
- * @description api 数据
+ * @description button api
  */
 import {RowsData} from '../../components/apiTable';
 
@@ -21,7 +21,7 @@ const apiData: RowsData = [
     {
         name: 'startIcon',
         desc: '按钮文字前图标',
-        type: 'React.ReactNode'
+        type: 'ReactNode'
     },
     {
         name: 'loading',
@@ -44,7 +44,7 @@ const apiData: RowsData = [
     {
         name: 'toolTipTitle',
         desc: `Button 禁用时提示文字 disabled 为true有效; Button.IconButton提示文字`,
-        type: 'React.ReactNode',
+        type: 'ReactNode',
     },
     {
         name: 'TooltipProps',
