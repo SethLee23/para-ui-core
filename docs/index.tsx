@@ -9,10 +9,11 @@ import './styles/index.scss';
 
 /* @dynamic debug */
 import Debugger from '@paraview/lib/debugger';
+
 /* @dynamic end */
 
 /* @dynamic version */
-window.ParaWeb = {name:'@para-ui/core',version: '2.1.0-alpha3', env: 'dev', buildTime: '2022/2/10 下午3:18:33'}
+window.ParaWeb = {name:'@para-ui/core',version: '2.1.0-alpha3', env: 'dev', buildTime: '2/10/2022, 6:04:21 PM'}
 /* @dynamic end */
 
 const init = async (debug: Array<string> = []) => {
