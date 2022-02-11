@@ -5,7 +5,7 @@ import {intl} from "../locale";
 
 const axiosFunc = (Message: MessageObject) => {
     // 请求拦截器
-    axios.interceptors.request.use(function (config) {
+    axios.interceptors.request.use(function (config: any) {
         //国际化请求头
         //国际化请求头
         if (config && config.url && config.url.indexOf('web-debug/host/list') === -1) {

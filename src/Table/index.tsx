@@ -15,7 +15,7 @@ import Button from '../Button';
 import Loading from '../Loading';
 import SolidArrowDown from '@para-ui/icons/DownTriangleF';
 import {TableProps, OrderType, SelectStatus, Anyjson, HeadDataProps, ReqProps} from './interface';
-import {ArrayToObject, Get, Post, DeepClone, Cancel} from 'para-lib';
+import {ArrayToObject, Get, Post, DeepClone, Cancel} from '@paraview/lib';
 import './index.scss';
 
 /**
@@ -713,7 +713,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                     <Button
                         variant="contained"
                         color="primary"
-                        endIcon={<SolidArrowDown />}
+                        endIcon={<SolidArrowDown/>}
                         onClick={clickShowColumns}
                     >显示列</Button>
                 </div>
@@ -747,7 +747,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                     {TableBodyMemo}
                 </MuiTable>
                 {/* loading */}
-                {loadState && <Loading />}
+                {loadState && <Loading/>}
             </TableContainer>
             {/* 表格分页 */}
             {TablePaginationMemo}
