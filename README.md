@@ -1,6 +1,7 @@
 ## 版本: 2.1.1
 
     para-ui/core@2.1.1 发布
+        1. 修改para-lib 为 @paraview/lib
     【table】
         1. 表格加载更多不显示
         2. 没有保留上次加载更多数据
