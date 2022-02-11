@@ -117,7 +117,11 @@ if (isEnvDevelopment || buildDocs) {
     externals = {
         'react': 'react',
         'react-dom': 'react-dom',
-        'para-lib': 'para-lib',
+        '@paraview/lib': '@paraview/lib',
+        '@paraview/lib/http': '@paraview/lib',
+        '@paraview/lib/esso': '@paraview/lib',
+        '@paraview/lib/ui': '@paraview/lib',
+        '@paraview/lib/utils': '@paraview/lib',
         'moment': 'moment',
         '@para-ui/icons': '@para-ui/icons',
         '@para-ui/core/GlobalContext': '@para-ui/core/GlobalContext',

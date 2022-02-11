@@ -8,7 +8,7 @@ import {
     Popover
 } from '@material-ui/core';
 import More from "@para-ui/icons/More";
-import {UUID} from 'para-lib';
+import {UUID} from '@paraview/lib';
 import './index.scss';
 
 export interface AutoBoxProps {

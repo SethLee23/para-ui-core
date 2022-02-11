@@ -9,7 +9,7 @@ import WarningCircleF from "@para-ui/icons/WarningCircleF";
 import clsx from "clsx";
 import Button, {ButtonProps} from "../../Button";
 import ParauiProvider from "../../ParauiProvider";
-import {UUID} from 'para-lib'
+import {UUID} from '@paraview/lib'
 import './index.scss';
 
 //confirm type

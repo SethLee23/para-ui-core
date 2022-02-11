@@ -29,42 +29,54 @@ export type RowsData = Array<{
     version?: string;
 }>;
 
-//api 表头
-const defaultHead = [
-    {
-        name: 'name',
-        label: '参数'
-    },
-    {
-        name: 'desc',
-        label: '说明'
-    },
-    {
-        name: 'type',
-        label: '类型'
-    },
-    {
-        name: 'default',
-        label: '默认值'
-    },
-    {
-        name: 'version',
-        label: '版本'
-    }
-];
 
 //api 表格
 const APITable: FC<Props> = (props) => {
     const {data, hideVersion = true} = props;
-    if (hideVersion) {
-        defaultHead.splice(-1, 1);
+    //api 表头
+    const defaultHead = [
+        {
+            name: 'name',
+            label: '参数'
+        },
+        {
+            name: 'desc',
+            label: '说明'
+        },
+        {
+            name: 'type',
+            label: '类型'
+        },
+        {
+            name: 'default',
+            label: '默认值'
+        },
+        {
+            name: 'version',
+            label: '版本'
+        }
+    ];
+    const [head, setH] = React.useState(defaultHead);
+
+    if (data) {
+        data.forEach((_: Anyjson) => {
+            if (_.default === undefined)
+                _.default = '-';
+        });
     }
+
+    React.useEffect(() => {
+        if (hideVersion) {
+            head.splice(-1, 1);
+        }
+        setH([...head]);
+    }, []);
 
     return (
         <div className={'api-table'}>
             <h2>API</h2>
             <Table
-                headData={defaultHead}
+                headData={head}
                 data={data}
                 rowKey={'id'}
                 showColumns={false}

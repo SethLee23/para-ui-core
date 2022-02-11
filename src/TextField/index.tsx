@@ -11,7 +11,7 @@ import AutoTips from '../AutoTips';
 import Loading from '../Loading';
 import Visibility from '@para-ui/icons/PreviewOpen';
 import VisibilityOff from '@para-ui/icons/PreviewClose';
-import {UUID} from 'para-lib';
+import {UUID} from '@paraview/lib';
 import './index.scss'
 
 export interface TextFieldProps {

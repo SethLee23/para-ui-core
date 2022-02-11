@@ -1,15 +1,111 @@
 /**
-* @author Hanz
-* @date 2022/1/24 下午3:12
-* @description
-*/
+ * @author Hanz
+ * @date 2022/1/24 下午3:12
+ * @description
+ */
 export const btnType = `
-const [value, setValue] = useState('');
-  const [options, setOptions] = useState<{ value: string }[]>([]);
-  const onSearch = (searchText: string) => {
-    setOptions(
-      !searchText ? [] : [mockVal(searchText), mockVal(searchText, 2), mockVal(searchText, 3)],
-    );
-  };
-<Button variant="contained">新增名单</Button>`
+import Button from '@para-ui/core/Button';
+
+<Button>
+    contained
+</Button>
+<Button variant="outlined">
+    outlined
+</Button>
+<Button variant="text">
+    text
+</Button>
+`;
+
+export const btnWithIcon = `
+import Button from '@para-ui/core/Button';
+
+<Button variant="contained" startIcon={<Search/>}>
+    contained
+</Button>
+<Button variant="outlined" startIcon={<Search/>}>
+    outlined
+</Button>
+<Button.IconButton toolTipTitle={'search'}>
+    <Search/>
+</Button.IconButton>
+<Button.IconButton variant={'outlined'} toolTipTitle={'search'}>
+    <Search/>
+</Button.IconButton>
+<Button.IconButton variant={'text'} size={'small'} toolTipTitle={'search'}>
+    <Search/>
+</Button.IconButton>
+`;
+
+export const btnSize = `
+import Button from '@para-ui/core/Button';
+
+<Button variant="contained" size={'large'}>
+    large
+</Button>
+<Button variant="contained" size={'medium'}>
+    medium
+</Button>
+<Button variant="outlined" size={'small'}>
+    small
+</Button>
+<Button.IconButton toolTipTitle={'search'} size={'large'}>
+    <Search/>
+</Button.IconButton>
+<Button.IconButton variant={'outlined'} toolTipTitle={'search'} size={'medium'}>
+    <Search/>
+</Button.IconButton>
+<Button.IconButton variant={'text'} toolTipTitle={'search'} size={'small'}>
+    <Search/>
+</Button.IconButton>
+`;
+
+export const btnWithLoading = `
+import Button from '@para-ui/core/Button';
+
+<Button loading>
+    loading
+</Button>
+<Button variant={'outlined'} loading>
+    loading
+</Button>
+<Button.IconButton loading>
+    <Off/>
+</Button.IconButton>
+<Button.IconButton variant={'outlined'} loading>
+    <Off/>
+</Button.IconButton>
+`;
+
+export const btnDisabled = `
+import Button from '@para-ui/core/Button';
+
+<Button disabled>
+    disabled
+</Button>
+<Button disabled toolTipTitle={'disabled'}>
+    disabled tip
+</Button>
+<Button.IconButton disabled toolTipTitle={'disabled'}>
+    <Off/>
+</Button.IconButton>
+`;
+
+export const btnDanger = `
+import Button from '@para-ui/core/Button';
+
+<Button danger>
+    contained danger
+</Button>
+<Button variant={'outlined'} danger>
+    outlined danger
+</Button>
+<Button.IconButton danger>
+    <Off/>
+</Button.IconButton>
+<Button.IconButton variant={'outlined'} danger>
+    <Off/>
+</Button.IconButton>
+`;
+
 

@@ -1,5 +1,5 @@
 // 全局统一拦截器
-import {axios} from "para-lib";
+import {axios} from "@paraview/lib";
 import {MessageObject} from '@para-ui/core/Message'
 import {intl} from "../locale";
 

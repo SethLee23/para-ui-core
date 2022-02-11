@@ -3,23 +3,106 @@ import CodeBox from '../../components/codeBox';
 import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {btnType} from './codeString';
+import {btnType, btnWithIcon, btnSize, btnWithLoading, btnDisabled, btnDanger} from './codeString';
 import apiData from './api';
+import Search from "@para-ui/icons/Search";
+import Off from "@para-ui/icons/Off";
 import './index.scss';
 
+//按钮
 const ParaButton: FunctionComponent = () => {
 
     return (
         <div className={'paraui-button-demo'}>
             <Title name={'按钮'}>代码演示</Title>
-            <CodeBox code={btnType} title={'按钮'} description={'普通按钮'}>
-                <Button variant="contained">
-                    新增名单
+            <CodeBox code={btnType} title={'按钮类型'} description={'主按钮、次按钮、文本按钮'}>
+                <Button>
+                    contained
+                </Button>
+                <Button variant="outlined">
+                    outlined
+                </Button>
+                <Button variant="text">
+                    text
                 </Button>
             </CodeBox>
-            <APITable
-                data={apiData}
-            />
+            <CodeBox code={btnWithIcon} title={'图标按钮'} description={'Button可嵌入图标组件，Button.IconButton为纯图标按钮'}>
+                <Button variant="contained" startIcon={<Search/>}>
+                    contained
+                </Button>
+                <Button variant="outlined" startIcon={<Search/>}>
+                    outlined
+                </Button>
+                <Button.IconButton toolTipTitle={'search'}>
+                    <Search/>
+                </Button.IconButton>
+                <Button.IconButton variant={'outlined'} toolTipTitle={'search'}>
+                    <Search/>
+                </Button.IconButton>
+                <Button.IconButton variant={'text'} size={'small'} toolTipTitle={'search'}>
+                    <Search/>
+                </Button.IconButton>
+            </CodeBox>
+            <CodeBox code={btnSize} title={'按钮尺寸'} description={'按钮有大、中、小三种尺寸'}>
+                <Button variant="contained" size={'large'}>
+                    large
+                </Button>
+                <Button variant="contained" size={'medium'}>
+                    medium
+                </Button>
+                <Button variant="outlined" size={'small'}>
+                    small
+                </Button>
+                <Button.IconButton toolTipTitle={'search'} size={'large'}>
+                    <Search/>
+                </Button.IconButton>
+                <Button.IconButton variant={'outlined'} toolTipTitle={'search'} size={'medium'}>
+                    <Search/>
+                </Button.IconButton>
+                <Button.IconButton variant={'text'} toolTipTitle={'search'} size={'small'}>
+                    <Search/>
+                </Button.IconButton>
+            </CodeBox>
+            <CodeBox code={btnWithLoading} title={'加载中状态'} description={'添加 loading 属性即可让按钮处于加载状态'}>
+                <Button loading>
+                    loading
+                </Button>
+                <Button variant={'outlined'} loading>
+                    loading
+                </Button>
+                <Button.IconButton loading>
+                    <Off/>
+                </Button.IconButton>
+                <Button.IconButton variant={'outlined'} loading>
+                    <Off/>
+                </Button.IconButton>
+            </CodeBox>
+            <CodeBox code={btnDisabled} title={'不可用状态'} description={'添加 disabled 属性即可让按钮处于不可用状态'}>
+                <Button disabled>
+                    disabled
+                </Button>
+                <Button disabled toolTipTitle={'disabled'}>
+                    disabled tip
+                </Button>
+                <Button.IconButton disabled toolTipTitle={'disabled'}>
+                    <Off/>
+                </Button.IconButton>
+            </CodeBox>
+            <CodeBox code={btnDanger} title={'危险按钮'} description={'添加 danger 属性即可让按钮处于危险状态'}>
+                <Button danger>
+                    contained danger
+                </Button>
+                <Button variant={'outlined'} danger>
+                    outlined danger
+                </Button>
+                <Button.IconButton danger>
+                    <Off/>
+                </Button.IconButton>
+                <Button.IconButton variant={'outlined'} danger>
+                    <Off/>
+                </Button.IconButton>
+            </CodeBox>
+            <APITable data={apiData}/>
         </div>
     );
 };

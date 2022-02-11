@@ -8,7 +8,7 @@ import TextField from '../TextField';
 import MultiBox from '../MultiBox';
 import Application from "@para-ui/icons/Application";
 import {Popover} from '@material-ui/core';
-import {UUID, ArrayToObject, GetLanguage} from 'para-lib';
+import {UUID, ArrayToObject, GetLanguage} from '@paraview/lib';
 import './index.scss';
 
 interface valueProps {
