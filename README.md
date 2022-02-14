@@ -1,6 +1,6 @@
-## 版本: 2.2.0
+## 版本: 2.1.2
 
-    para-ui/core@2.2.0 发布
+    para-ui/core@2.1.2 发布
         1. 修改 table 引用para-lib 为 @paraview/lib
         
 ## 版本: 2.1.1
