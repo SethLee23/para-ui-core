@@ -3,7 +3,7 @@ import CodeBox from '../../components/codeBox';
 import Slider from 'src/Slider';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicSlider, tipFormatter, sliderEvt, sliderWithMarks, sliderVertical,draggableTrack} from './codeString';
+import {basicSlider, tipFormatter, sliderEvt, sliderWithMarks, sliderVertical, draggableTrack} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -18,8 +18,8 @@ const ParaSlider: FunctionComponent = () => {
             style: {
                 color: '#f50',
             },
-            label: <strong>100°C</strong>,
-        },
+            label: <strong>100°C</strong>
+        }
     };
 
     const style = {
@@ -30,10 +30,12 @@ const ParaSlider: FunctionComponent = () => {
 
     const onChange = (value: number | number[]) => {
         console.log('onChange: ', value);
-    }
+    };
+
     const onAfterChange = (value: number | number[]) => {
         console.log('onAfterChange: ', value);
-    }
+    };
+
     return (
         <div className={'paraui-slider-demo'}>
             <Title name={'滑动输入条'}>代码演示</Title>

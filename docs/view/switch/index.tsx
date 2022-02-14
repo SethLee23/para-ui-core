@@ -11,7 +11,7 @@ import './index.scss';
 const ParaSwitch: FunctionComponent = () => {
     const onChange = (checked: boolean) => {
         console.log(`switch to ${checked}`);
-    }
+    };
     return (
         <div className={'paraui-switch-demo'}>
             <Title name={'开关'}>代码演示</Title>

@@ -19,6 +19,7 @@ import Button from '@para-ui/core/Button';
 
 export const btnWithIcon = `
 import Button from '@para-ui/core/Button';
+import Search from "@para-ui/icons/Search";
 
 <Button variant="contained" startIcon={<Search/>}>
     contained
@@ -39,6 +40,7 @@ import Button from '@para-ui/core/Button';
 
 export const btnSize = `
 import Button from '@para-ui/core/Button';
+import Search from "@para-ui/icons/Search";
 
 <Button variant="contained" size={'large'}>
     large
@@ -62,6 +64,7 @@ import Button from '@para-ui/core/Button';
 
 export const btnWithLoading = `
 import Button from '@para-ui/core/Button';
+import Off from "@para-ui/icons/Off";
 
 <Button loading>
     loading
@@ -79,6 +82,7 @@ import Button from '@para-ui/core/Button';
 
 export const btnDisabled = `
 import Button from '@para-ui/core/Button';
+import Off from "@para-ui/icons/Off";
 
 <Button disabled>
     disabled
@@ -93,6 +97,7 @@ import Button from '@para-ui/core/Button';
 
 export const btnDanger = `
 import Button from '@para-ui/core/Button';
+import Off from "@para-ui/icons/Off";
 
 <Button danger>
     contained danger

@@ -23,10 +23,12 @@ import Slider from '@para-ui/core/Slider';
 
 const onChange = (value: number | number[]) => {
     console.log('onChange: ', value);
-}
+};
+
 const onAfterChange = (value: number | number[]) => {
     console.log('onAfterChange: ', value);
-}
+};
+
 <Slider defaultValue={30} onChange={onChange} onAfterChange={onAfterChange}/>
 <Slider
     range
@@ -48,9 +50,10 @@ const marks = {
         style: {
             color: '#f50',
         },
-        label: <strong>100°C</strong>,
-    },
+        label: <strong>100°C</strong>
+    }
 };
+
 <h4>included=true</h4>
 <Slider marks={marks} defaultValue={37} />
 <h4>included=false</h4>
@@ -72,9 +75,10 @@ const marks = {
         style: {
             color: '#f50',
         },
-        label: <strong>100°C</strong>,
-    },
+        label: <strong>100°C</strong>
+    }
 };
+
 <div style={style}>
     <Slider vertical defaultValue={30} />
 </div>

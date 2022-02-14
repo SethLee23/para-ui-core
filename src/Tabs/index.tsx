@@ -36,9 +36,9 @@ export interface TabsProps extends Omit<MuiTabsProps, 'onChange'> {
     data?: Array<TabProps>;
     /** 显示tooltip*/
     showToolTip?: boolean;
-    /** 切换tab 回调*/
+    /** 切换标签页的回调 */
     onChange?: (value: any, tabData?: TabProps, event?: React.ChangeEvent) => void;
-    /** 编辑时回调*/
+    /** 关闭标签页的回调*/
     onEdit?: (tabData: TabProps, event?: React.MouseEvent) => void;
 }
 
