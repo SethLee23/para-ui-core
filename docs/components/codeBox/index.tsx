@@ -69,7 +69,7 @@ const CodeBox: FC<CodeBoxProps> = (props) => {
                     </CopyToClipboard>
                     <IconButton variant={'text'} TooltipProps={{placement: 'top'}}
                                 toolTipTitle={expandCode ? '收起代码' : '显示代码'} onClick={handleCodeExpand}>
-                        {expandCode ? <CodeExpand/> : <CodeExpand/>}
+                        {expandCode ? <CodeCollapse/> : <CodeExpand/>}
                     </IconButton>
                 </div>
             </section>

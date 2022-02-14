@@ -5,7 +5,7 @@
  */
 import React, {FunctionComponent, ReactNode, useEffect, useState} from 'react';
 import Checkbox, {CheckboxProps} from '../Checkbox';
-import {DeepClone} from 'para-lib';
+import {DeepClone} from '@paraview/lib';
 import './index.scss'
 
 interface ListProps extends CheckboxProps {

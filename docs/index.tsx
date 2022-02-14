@@ -1,17 +1,21 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import {SnackSDK} from '@para-snack/core';
+import {Context} from '@paraview/lib';
 import App from "./App";
 
-import '@para-ui/core/style.css';
+// import '@para-ui/core/style.css';
 import './styles/index.scss';
 
 /* @dynamic debug */
-import {Debugger, Context} from 'para-lib';
+import Debugger from '@paraview/lib/debugger';
+
+
+
 /* @dynamic end */
 
 /* @dynamic version */
-window.ParaWeb = {name:'@para-ui/core',version: '2.1.0-alpha3', env: 'dev', buildTime: '2/9/2022, 2:39:14 PM'}
+window.ParaWeb = {name:'@para-ui/core',version: '2.2.0', env: 'dev', buildTime: '2/14/2022, 9:39:49 AM'}
 /* @dynamic end */
 
 const init = async (debug: Array<string> = []) => {
@@ -29,7 +33,7 @@ const init = async (debug: Array<string> = []) => {
     });
 
     ReactDOM.render(
-        <App sdk={sdk} />,
+        <App sdk={sdk}/>,
         document.getElementById('root')
     );
 };

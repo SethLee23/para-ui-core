@@ -107,6 +107,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
 
     useEffect(() => {
         if (loadMoreUrl) {
+            console.log(total, page, currentRowsPerPage)
             const bol: boolean = Number(total) > Number(page) * Number(currentRowsPerPage);
             setShowMoreBtn(bol);
         }
@@ -191,7 +192,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                     checked={checkJson[row[rowKey]] || false}
                     onChange={(event: React.ChangeEvent<HTMLInputElement>, bol: boolean) => {
                         selectCheck && selectCheck(event, bol, row[rowKey])
-                    }}/>
+                    }} />
             </TableCell>
         }
     }, [check, disabledJson, rowKey, checkJson, selectCheck])
@@ -292,7 +293,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
             if (expandableDemo === false) return null; // 展开表格返回值为false,不展示这一行
             return <TableRow
                 key={Math.random()}
-                className='table-body-expand-row'
+                className="table-body-expand-row"
             >
                 <TableCell align="center" colSpan={expandableColSpan}>
                     {expandableDemo}
@@ -306,7 +307,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         if (!loadMore || !showMoreBtn) return null;
         return (
             <TableRow className="more-table-row" onClick={clickMore}>
-                {/* 暂无数据 */}
+                {/* 加载更多 */}
                 <TableCell align="center" colSpan={expandableColSpan}>
                     {loadMoreRender ? loadMoreRender : <span className="more-btn">加载更多</span>}
                 </TableCell>
@@ -323,7 +324,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                             <TableRow
                                 hover
                                 key={row[rowKey]}
-                                className='table-body-row'
+                                className="table-body-row"
                             >
                                 {/*复选框*/}
                                 {TableCheckCallback(row)}
@@ -364,7 +365,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         )
     }, [rowData, rowKey, disabledJson, checkJson, radio, radioValue, expandable, expandableRow, tableCell, headData, align,
         operate, expandableColSpan, selectCheck, selectRadio, loadMore, loadMoreRender, onClickMore, changePage, loadMoreUrl,
-        disabledExpandJson, onExpand])
+        disabledExpandJson, onExpand, showMoreBtn])
 
     // 处理内容
     const handContent = () => {

@@ -14,7 +14,7 @@ import Check from '@para-ui/icons/Check';
 import CloseIcon from '@para-ui/icons/Close';
 import AutoTips from '../AutoTips';
 import Loading from '../Loading';
-import {DeepClone, UUID} from 'para-lib';
+import {DeepClone, UUID} from '@paraview/lib';
 import './index.scss';
 
 export interface SelectProps {

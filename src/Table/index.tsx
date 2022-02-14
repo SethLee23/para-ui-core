@@ -15,7 +15,7 @@ import Button from '../Button';
 import Loading from '../Loading';
 import SolidArrowDown from '@para-ui/icons/DownTriangleF';
 import {TableProps, OrderType, SelectStatus, Anyjson, HeadDataProps, ReqProps} from './interface';
-import {ArrayToObject, Get, Post, DeepClone, Cancel} from 'para-lib';
+import {ArrayToObject, Get, Post, DeepClone, Cancel} from '@paraview/lib';
 import './index.scss';
 
 /**
@@ -208,6 +208,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         // 第一次初始化不设置
         if (!constData.initReq) return;
         setPageCom(1);
+        constData.historyData = [];
     }, [search])
 
     // 表格数据获取赋值
@@ -437,6 +438,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
             }
         }
         const handDataJson = ArrayToObject(rowKey, nowPageData);
+        constData.historyData = nowPageData;
         setRowDataJson(handDataJson);
         setRowData(nowPageData);
         // 设置总数对象

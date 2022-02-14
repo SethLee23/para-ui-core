@@ -21,7 +21,7 @@ import Reset from '@para-ui/icons/RefreshLeftF';
 import AutoTips from '../AutoTips';
 import {TableHeadProps} from './tableHeadInterface';
 import {HeadDataProps} from './interface';
-import {DeepClone} from 'para-lib';
+import {DeepClone} from '@paraview/lib';
 
 export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadProps) => {
     const {

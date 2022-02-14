@@ -130,18 +130,17 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
         return (
             <DialogActions className={'paraui-modal-actions'}>
                 {
-                    showCancel && <Button onClick={handleCancel}
-                                          variant="outlined"
+                    showCancel && <Button variant="outlined"
                                           size="small"
+                                          onClick={handleCancel}
                                           {...cancelButtonProps}>
                         {cancelText || '取消'}
                     </Button>
                 }
                 <Button variant="contained"
-                        onClick={handleOk}
-                        {...okButtonProps}
                         size="small"
-                >
+                        onClick={handleOk}
+                        {...okButtonProps}>
                     {okText || '确定'}
                 </Button>
             </DialogActions>
