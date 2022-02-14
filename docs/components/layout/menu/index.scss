@@ -10,16 +10,19 @@
     justify-content: center;
 
     & > img {
-      width: 40px;
-      height: 40px;
+      width: 60px;
+      height: 60px;
+      background-color: #fff;
+      border-radius: 15px;
+      margin-left: 5px;
     }
 
     & > span {
       display: none;
-      margin-left: 12px;
+      margin-left: 15px;
       white-space: nowrap;
       width: calc(100% - 52px);
-      font-size: 22px;
+      font-size: 31px;
     }
   }
 

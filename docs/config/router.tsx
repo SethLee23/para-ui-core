@@ -18,6 +18,12 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         {label: '滑动输入条', type: 'router', path: '/slider', component: lazy(() => import('../view/slider'))},
         {label: '步骤条', type: 'router', path: '/stepper', component: lazy(() => import('../view/stepper'))},
         {label: '开关', type: 'router', path: '/switch', component: lazy(() => import('../view/switch'))},
+        {label: '标签页', type: 'router', path: '/tabs', component: lazy(() => import('../view/tabs'))},
+        {label: '标签', type: 'router', path: '/tag', component: lazy(() => import('../view/tag'))},
+        {label: '切换按钮', type: 'router', path: '/toggleButton', component: lazy(() => import('../view/toggleButton'))},
+        {label: '文字提示', type: 'router', path: '/toolTip', component: lazy(() => import('../view/toolTip'))},
+        {label: '时间轴', type: 'router', path: '/timeLine', component: lazy(() => import('../view/timeLine'))},
+        {label: '全局提示', type: 'router', path: '/message', component: lazy(() => import('../view/message'))},
     ];
 }
 

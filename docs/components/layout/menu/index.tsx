@@ -1,7 +1,7 @@
 import React, {FunctionComponent} from "react";
 import Global from "../../../context/global";
 import ParaMenu from "@para-ui/core/Menu";
-import Logo from '../../../assets/icon.png';
+import Logo from '../../../assets/P.svg';
 import Version from "../../version";
 
 import "./index.scss";
@@ -65,8 +65,8 @@ const Menu: FunctionComponent<Props> = (props: Props) => {
             <ParaMenu
                 logoProps={{
                     render: <div className="logo-render">
-                        <img src={Logo} alt=""/>
-                        <span>Para UI</span>
+                        <img src={Logo} alt="P"/>
+                        <span>ParaUI Docs</span>
                     </div>
                 }}
                 menuListProps={{
