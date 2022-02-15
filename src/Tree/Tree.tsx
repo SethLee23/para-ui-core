@@ -227,7 +227,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         let halfChecked: any = [];
         if (radioable) { //单选
             const node: any = e.node;
-            const key: any = replaceFields.key;
+            const key: any = replaceFields.key ?? 'key';
             if (e.checked) temp = [node[key]];
         } else if (checkStrictly) { //严格模式
             temp = checkedKeys.checked;
@@ -328,7 +328,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
             //当前节点key
             let tKey = key;
             //参数动态字段
-            let loadKey: string = replaceFields.loadKey as string;
+            let loadKey: string = replaceFields.loadKey ?? 'key';
             //加载节点时参数
             const loadParams: any = {[loadKey]: tKey, ...params};
             //是否分页

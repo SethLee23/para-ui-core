@@ -3,13 +3,35 @@ import CodeBox from '../../components/codeBox';
 import Tabs from 'src/Tabs';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicSwitch, disabledSwitch, switchWithLoading} from './codeString';
+import {
+    basicTabs,
+    disabledTabsItem,
+    tabsWithTip,
+    centerTabs,
+    tabsWithEdit,
+    tabsScrollable,
+    cardTabs
+} from './codeString';
 import apiData from './api';
 import './index.scss';
 
 //tabs
 const ParaTabs: FunctionComponent = () => {
     const [value, setValue] = React.useState<any>(0);
+    const [data, setData] = React.useState<any>([
+        {
+            label: 'Tab1',
+            value: 0
+        },
+        {
+            label: 'Tab2',
+            value: 1
+        },
+        {
+            label: 'Tab3',
+            value: 2
+        }
+    ]);
 
     const tabsData = [
         {
@@ -26,20 +48,61 @@ const ParaTabs: FunctionComponent = () => {
         }
     ];
 
+    const tabsDataWithDisabled = [
+        {
+            label: 'Tab1',
+            value: 0
+        },
+        {
+            label: 'Tab2',
+            value: 1,
+            disabled: true
+        },
+        {
+            label: 'Tab3',
+            value: 2
+        }
+    ];
+    const dataScroll = Array(10).fill(undefined).map((_: undefined, i) => ({label: `Tabs${i + 1}`, value: i}));
+
     //change
     const handleChange = (value: any, selectItem: any): void => {
         setValue(value);
         console.log('::::onchange', value, selectItem);
     };
 
+    const handleEdit = (tab: any) => {
+        let idx = data.findIndex((_: any) => _.key === tab.key);
+        data.splice(idx, 1);
+        setData([...data]);
+        setValue(0);
+    };
+
     return (
         <div className={'paraui-tabs-demo'}>
             <Title name={'标签页'}>代码演示</Title>
-            <CodeBox code={basicSwitch} title={'基本'} description={'默认选中第一项。'}>
+            <CodeBox code={basicTabs} title={'基本'} description={'默认选中第一项。'}>
                 <Tabs data={tabsData} value={value} onChange={handleChange}/>
             </CodeBox>
-            <CodeBox code={basicSwitch} title={'禁用'} description={'禁用某一项。'}>
-                <Tabs data={tabsData} value={value} onChange={handleChange}/>
+            <CodeBox code={disabledTabsItem} title={'禁用'} description={'禁用某一项。'}>
+                <Tabs data={tabsDataWithDisabled} value={value} onChange={handleChange}/>
+            </CodeBox>
+            <CodeBox code={tabsWithTip} title={'文字提示'} description={'标签文字提示。'}>
+                <Tabs data={tabsData} value={value} onChange={handleChange} showToolTip/>
+            </CodeBox>
+            <CodeBox code={centerTabs} title={'居中'} description={'标签居中展示。'}>
+                <Tabs data={tabsData} value={value} onChange={handleChange} centered/>
+            </CodeBox>
+            <CodeBox code={tabsWithEdit} title={'带有关闭'} description={'标签页支持关闭选项。'}>
+                <Tabs data={data} value={value} onChange={handleChange} editable onEdit={handleEdit}/>
+            </CodeBox>
+            <CodeBox code={tabsScrollable} title={'滚动'} description={'可滚动容纳更多标签。'}>
+                <section style={{width: '500px'}}>
+                    <Tabs data={dataScroll} value={value} onChange={handleChange} variant={'scrollable'}/>
+                </section>
+            </CodeBox>
+            <CodeBox code={cardTabs} title={'卡片式页签'} description={'提供卡片式页签样式。'}>
+                <Tabs mode={'card'} data={tabsData} value={value} onChange={handleChange}/>
             </CodeBox>
             <APITable data={apiData}/>
         </div>

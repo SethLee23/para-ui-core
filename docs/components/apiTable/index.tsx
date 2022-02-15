@@ -17,7 +17,11 @@ interface Props {
     /**
      * 隐藏版本列
      */
-    hideVersion?: boolean;
+    hideVersion?: boolean
+    /**
+     * 参考链接
+     */
+    link?: string;
 }
 
 //数据字段接口
@@ -32,7 +36,7 @@ export type RowsData = Array<{
 
 //api 表格
 const APITable: FC<Props> = (props) => {
-    const {data, hideVersion = true} = props;
+    const {data, hideVersion = true, link} = props;
     //api 表头
     const defaultHead = [
         {
@@ -74,7 +78,10 @@ const APITable: FC<Props> = (props) => {
 
     return (
         <div className={'api-table'}>
-            <h2>API</h2>
+            <h2>
+                API
+                {link && <a href={link} target='_blank'>参考链接</a>}
+            </h2>
             <Table
                 headData={head}
                 data={data}

@@ -7,54 +7,27 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
-        name: 'checked',
-        desc: '当前是否选中',
-        type: 'boolean',
-        default: 'false'
+        name: 'data',
+        desc: '时间轴数据源',
+        type: `DataItem[]，interface DataItem {
+            /** 时间轴点图标 */
+            dotIcon?: ReactNode;
+            /** 时间轴内容 */
+            content: ReactNode;
+            /** 是否禁用 */
+            disabled?: boolean;
+        }`,
     },
     {
-        name: 'checkedChildren',
-        desc: '选中时的内容，【ui 赞不支持】',
-        type: 'ReactNode'
+        name: 'align',
+        desc: '内容排列方向',
+        type: 'alternate | left | right',
+        default: 'left'
     },
     {
-        name: 'defaultChecked',
-        desc: '初始是否选中',
-        type: 'boolean',
-        default: 'false'
-    },
-    {
-        name: 'disabled',
-        desc: '是否禁用',
-        type: 'boolean',
-        default: 'false'
-    },
-    {
-        name: 'loading',
-        desc: '加载中的开关',
-        type: 'boolean',
-        default: 'false'
-    },
-    {
-        name: 'size',
-        desc: '开关大小，',
-        type: 'default | small，【small暂不支持】',
-        default: 'default'
-    },
-    {
-        name: 'unCheckedChildren',
-        desc: '非选中时的内容，【ui 赞不支持】',
-        type: 'ReactNode'
-    },
-    {
-        name: 'onChange',
-        desc: `变化时回调函数`,
-        type: '(checked: boolean, event: Event)=>void'
-    },
-    {
-        name: 'onClick',
-        desc: '点击时回调函数',
-        type: `(checked: boolean, event: Event)=>void`
+        name: 'className',
+        desc: 'class',
+        type: 'string'
     }
 ];
 export default apiData;

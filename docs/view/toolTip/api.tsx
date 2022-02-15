@@ -7,54 +7,79 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
-        name: 'checked',
-        desc: '当前是否选中',
+        name: 'title',
+        desc: 'tooltip title,长度为0的字符串不显示',
+        type: `ReactNode`
+    },
+    {
+        name: 'arrow',
+        desc: '是否显示箭头',
         type: 'boolean',
         default: 'false'
     },
     {
-        name: 'checkedChildren',
-        desc: '选中时的内容，【ui 赞不支持】',
+        name: 'disableFocusListener',
+        desc: '不响应focus事件',
         type: 'ReactNode'
     },
     {
-        name: 'defaultChecked',
-        desc: '初始是否选中',
+        name: 'disableHoverListener',
+        desc: '不响应hover事件',
         type: 'boolean',
         default: 'false'
     },
     {
-        name: 'disabled',
-        desc: '是否禁用',
+        name: 'enterDelay',
+        desc: '在显示工具提示之前等待的毫秒数',
+        type: 'number',
+        default: '100'
+    },
+    {
+        name: 'interactive',
+        desc: '使工具提示具有交互性，即当用户在 leaveDelay 过期之前将鼠标悬停在工具提示上时不会关闭',
         type: 'boolean',
         default: 'false'
     },
     {
-        name: 'loading',
-        desc: '加载中的开关',
-        type: 'boolean',
-        default: 'false'
-    },
-    {
-        name: 'size',
-        desc: '开关大小，',
-        type: 'default | small，【small暂不支持】',
-        default: 'default'
-    },
-    {
-        name: 'unCheckedChildren',
-        desc: '非选中时的内容，【ui 赞不支持】',
+        name: 'leaveDelay',
+        desc: '在隐藏工具提示之前等待的毫秒数',
         type: 'ReactNode'
     },
     {
-        name: 'onChange',
-        desc: `变化时回调函数`,
-        type: '(checked: boolean, event: Event)=>void'
+        name: 'onClose',
+        desc: `关闭时回调函数`,
+        type: '(event: ChangeEvent)=>void'
     },
     {
-        name: 'onClick',
+        name: 'onOpen',
         desc: '点击时回调函数',
-        type: `(checked: boolean, event: Event)=>void`
+        type: `(event: ChangeEvent)=>void`
+    },
+    {
+        name: 'onOpen',
+        desc: '点击时回调函数',
+        type: `(event: ChangeEvent)=>void`
+    },
+    {
+        name: 'open',
+        desc: '显示tooltip',
+        type: `(event: ChangeEvent)=>void`
+    },
+    {
+        name: 'placement',
+        desc: 'tooltip位置',
+        type: `'bottom-end'
+                    | 'bottom-start'
+                    | 'bottom'
+                    | 'left-end'
+                    | 'left-start'
+                    | 'left'
+                    | 'right-end'
+                    | 'right-start'
+                    | 'right'
+                    | 'top-end'
+                    | 'top-start'
+                    | 'top'`
     }
 ];
 export default apiData;

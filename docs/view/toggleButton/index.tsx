@@ -1,19 +1,93 @@
 import React, {FunctionComponent} from 'react';
 import CodeBox from '../../components/codeBox';
-import ToggleButton from 'src/ToggleButton';
+import ToggleButton, {ToggleButtonGroup} from 'src/ToggleButton';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicSwitch, disabledSwitch, switchWithLoading} from './codeString';
+import {
+    basicToggleBtn,
+    disabledToggleBtn,
+    selectedToggleBtn,
+    toggleBtnGroup,
+    exclusiveToggleBtnGroup
+} from './codeString';
 import apiData from './api';
 import './index.scss';
 
 //toggleButton
 const ParaToggleButton: FunctionComponent = () => {
+    const [selected, setSelected] = React.useState(false);
+    const [value, setValue] = React.useState([]);
+    const [valueE, setValueE] = React.useState([]);
+
+    const data = [
+        {
+            value: '1',
+            label: 'toggle1'
+        },
+        {
+            value: '2',
+            label: 'toggle2',
+            disabled: true
+        },
+        {
+            value: '3',
+            label: 'toggle3'
+        },
+        {
+            value: '4',
+            label: 'toggle4'
+        }
+    ];
+
+    const handleClick = (evt: React.MouseEvent, value: any) => {
+        setSelected(!selected)
+        console.log(':::', evt, value);
+    };
+
+    const handleChange = (evt: React.MouseEvent, value: any) => {
+        setValue(value);
+        console.log(':::handleChange', value);
+    };
+
+    const handleExclusiveChange = (evt: React.MouseEvent, value: any) => {
+        setValueE(value);
+        console.log(':::handleExclusiveChange', value);
+    };
 
     return (
         <div className={'paraui-toggleButton-demo'}>
             <Title name={'切换按钮'}>代码演示</Title>
-            <CodeBox code={basicSwitch} title={'基本'} description={'最简单的用法。'}>
+            <CodeBox code={basicToggleBtn} title={'基本'} description={'最简单的切换按钮。'}>
+                <ToggleButton selected={selected}
+                              value={'toggle button'}
+                              onClick={handleClick}>
+                    点击切换
+                </ToggleButton>
+            </CodeBox>
+            <CodeBox code={selectedToggleBtn} title={'默认选中'} description={'添加 selected 属性即可选中。'}>
+                <ToggleButton selected>
+                    selected
+                </ToggleButton>
+            </CodeBox>
+            <CodeBox code={disabledToggleBtn} title={'不可用'} description={'添加 disabled 属性即可处于不可用状态。'}>
+                <ToggleButton disabled>
+                    disabled
+                </ToggleButton>
+            </CodeBox>
+            <CodeBox code={toggleBtnGroup} title={'切换按钮组'} description={'提供方便使用的切换按钮组'}>
+                <ToggleButtonGroup
+                    data={data}
+                    value={value}
+                    onChange={handleChange}
+                />
+            </CodeBox>
+            <CodeBox code={exclusiveToggleBtnGroup} title={'切换按钮组（互斥）'} description={'互斥的切换按钮组'}>
+                <ToggleButtonGroup
+                    data={data}
+                    value={valueE}
+                    exclusive
+                    onChange={handleExclusiveChange}
+                />
             </CodeBox>
             <APITable data={apiData}/>
         </div>
