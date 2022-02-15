@@ -36,7 +36,7 @@ const apiData: RowsData = [
     },
     {
         name: 'interactive',
-        desc: '使工具提示具有交互性，即当用户在 leaveDelay 过期之前将鼠标悬停在工具提示上时不会关闭，',
+        desc: '使工具提示具有交互性，即当用户在 leaveDelay 过期之前将鼠标悬停在工具提示上时不会关闭',
         type: 'boolean',
         default: 'false'
     },
