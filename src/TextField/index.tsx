@@ -90,7 +90,7 @@ export interface TextFieldProps {
 }
 
 interface ConstDataProps {
-    isCompositions: boolean
+
 }
 
 export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldProps) => {
@@ -140,7 +140,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
     const [open, setOpen] = useState<boolean>(false); // 是否打开下拉框
     const [selectLoading, setSelectLoading] = useState<boolean>(false); // 下拉loading
     const [selectData, setSelectData] = useState<any[]>([]);
-    const [constData] = useState<ConstDataProps>({isCompositions: true});
+    //const [constData] = useState<ConstDataProps>({});
     const inputDom: any = useRef(null);
     const selectPosDom: any = useRef(null); // 下拉框定位元素
 
@@ -218,7 +218,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
      */
     const handInputDomAttr = (val: any) => {
         if (inputDom && inputDom.current) {
-            inputDom.current.value = val;
+            //inputDom.current.value = val;
             inputDom.current.setAttribute('value', val);
         }
     }
@@ -370,7 +370,6 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
             setValueCom(val);
             handInputDomAttr(val);
         }
-
         onChange && onChange(event as React.FocusEvent<HTMLInputElement>);
         fetchSuggestionsCom(event.target.value);
     }
