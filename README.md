@@ -1,3 +1,8 @@
+## 版本: 2.1.3
+
+    para-ui/core@2.1.3 发布
+        1. 修改 TextField 在safari上面输入中文,出现重复问题
+
 ## 版本: 2.1.2
 
     para-ui/core@2.1.2 发布

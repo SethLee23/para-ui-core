@@ -25,6 +25,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         {label: '时间轴', type: 'router', path: '/timeLine', component: lazy(() => import('../view/timeLine'))},
         {label: '全局提示', type: 'router', path: '/message', component: lazy(() => import('../view/message'))},
         {label: '超出...', type: 'router', path: '/autoTips', component: lazy(() => import('../view/autoTips'))},
+        {label: '输入框', type: 'router', path: '/textField', component: lazy(() => import('../view/textField'))},
     ];
 }
 
