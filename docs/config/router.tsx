@@ -15,6 +15,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
     return [
         {label: '主页', type: 'router', path: '/home', component: lazy(() => import('../view/home'))},
         {label: '按钮', type: 'router', path: '/button', component: lazy(() => import('../view/button'))},
+        {label: '按钮组', type: 'router', path: '/buttonGroup', component: lazy(() => import('../view/buttonGroup'))},
         {label: '滑动输入条', type: 'router', path: '/slider', component: lazy(() => import('../view/slider'))},
         {label: '步骤条', type: 'router', path: '/stepper', component: lazy(() => import('../view/stepper'))},
         {label: '开关', type: 'router', path: '/switch', component: lazy(() => import('../view/switch'))},
@@ -26,6 +27,8 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         {label: '全局提示', type: 'router', path: '/message', component: lazy(() => import('../view/message'))},
         {label: '超出...', type: 'router', path: '/autoTips', component: lazy(() => import('../view/autoTips'))},
         {label: '输入框', type: 'router', path: '/textField', component: lazy(() => import('../view/textField'))},
+        {label: '帮助提示', type: 'router', path: '/help', component: lazy(() => import('../view/help'))},
+        {label: '弹出框', type: 'router', path: '/popover', component: lazy(() => import('../view/popover'))},
     ];
 }
 

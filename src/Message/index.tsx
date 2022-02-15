@@ -216,7 +216,7 @@ export type MsgTypeProps = {
 
 //message 函数接口
 interface MsgPorps {
-    (config: string | MsgTypeProps, removeTime?: number): void
+    (config: string | MsgTypeProps, duration?: number): void
 }
 
 //message 支持的方式
@@ -231,6 +231,8 @@ export interface MessageObject {
     success: MsgPorps;
     /** 清除所有 */
     clear?: () => void;
+    /** 销毁所有，兼容写法 */
+    destroyAll?: () => void;
     /** 全局配置 */
     config?: (config: MsgGlobalConfig) => void;
 
@@ -238,10 +240,11 @@ export interface MessageObject {
 
 //message
 export const Message: MessageObject = {
-    info: (config: string | MsgTypeProps, removeTime: number = 2000) => Msg(config, removeTime, 'info', parentId),
-    warn: (config: string | MsgTypeProps, removeTime: number = 2000) => Msg(config, removeTime, 'warn', parentId),
-    error: (config: string | MsgTypeProps, removeTime: number = 2000) => Msg(config, removeTime, 'error', parentId),
-    success: (config: string | MsgTypeProps, removeTime: number = 2000) => Msg(config, removeTime, 'success', parentId),
+    info: (config: string | MsgTypeProps, duration: number = 2000) => Msg(config, duration, 'info', parentId),
+    warn: (config: string | MsgTypeProps, duration: number = 2000) => Msg(config, duration, 'warn', parentId),
+    error: (config: string | MsgTypeProps, duration: number = 2000) => Msg(config, duration, 'error', parentId),
+    success: (config: string | MsgTypeProps, duration: number = 2000) => Msg(config, duration, 'success', parentId),
     clear: () => clearFunc(parentId),
+    destroyAll: () => clearFunc(parentId),
     config: (config: MsgGlobalConfig) => msgConfig(config)
 };

@@ -7,54 +7,52 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
-        name: 'checked',
-        desc: '当前是否选中',
+        name: 'color',
+        desc: '字体颜色',
+        type: 'string'
+    },
+    {
+        name: 'closable',
+        desc: '可关闭',
         type: 'boolean',
         default: 'false'
     },
     {
-        name: 'checkedChildren',
-        desc: '选中时的内容，【ui 赞不支持】',
+        name: 'closeIcon',
+        desc: '自定义关闭按钮',
         type: 'ReactNode'
     },
     {
-        name: 'defaultChecked',
-        desc: '初始是否选中',
-        type: 'boolean',
-        default: 'false'
+        name: 'visible',
+        desc: '是否显示标签',
+        type: 'boolean'
     },
     {
-        name: 'disabled',
-        desc: '是否禁用',
-        type: 'boolean',
-        default: 'false'
+        name: 'icon',
+        desc: '设置图标',
+        type: 'ReactNode'
     },
     {
-        name: 'loading',
-        desc: '加载中的开关',
+        name: 'bordered',
+        desc: '是否显示边框，',
         type: 'boolean',
         default: 'false'
     },
     {
         name: 'size',
-        desc: '开关大小，',
-        type: 'default | small，【small暂不支持】',
-        default: 'default'
+        desc: '大小',
+        type: 'small | large',
+        default: 'small'
     },
     {
-        name: 'unCheckedChildren',
-        desc: '非选中时的内容，【ui 赞不支持】',
-        type: 'ReactNode'
+        name: 'onClose',
+        desc: `关闭时回调函数`,
+        type: '(event: React.MouseEvent) => void'
     },
     {
-        name: 'onChange',
-        desc: `变化时回调函数`,
-        type: '(checked: boolean, event: Event)=>void'
-    },
-    {
-        name: 'onClick',
-        desc: '点击时回调函数',
-        type: `(checked: boolean, event: Event)=>void`
+        name: 'TagGroup',
+        desc: `标签组，用法见上述demo`,
+        type: 'FunctionComponent'
     }
 ];
 export default apiData;

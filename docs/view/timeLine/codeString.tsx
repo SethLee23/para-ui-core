@@ -3,32 +3,83 @@
  * @date 2022/2/9 下午5:54
  * @description
  */
-export const basicSwitch = `
-import Switch from '@para-ui/core/Switch';
+export const iconTimeLine = `
+import Timeline from '@para-ui/core/Timeline';
+import Complete from '@para-ui/icons/CheckCircleF';
 
-const onChange = (checked: boolean) => {
-        console.log(\`switch to \${checked}\`);
-}
+const iconData = [
+    {
+        dotIcon: <Complete/>,
+        content: Date(),
+    },
+    {
+        dotIcon: <Complete/>,
+        content: Date(),
+    },
+    {
+        dotIcon: <Complete/>,
+        content: Date()
+    }
+];
 
-<Switch defaultChecked onChange={onChange}/>
+<Timeline data={iconData}/>
 `;
 
-export const disabledSwitch = `
-import Switch from '@para-ui/core/Switch';
+export const numTimeLine = `
+import Timeline from '@para-ui/core/Timeline';
 
-<Switch disabled/>
-<br/>
-<br/>
-<Switch disabled defaultChecked/>
+const numData = [
+    {
+        content: 'one',
+    },
+    {
+        content: 'two'
+    },
+    {
+        content: 'three',
+        disabled: true
+    }
+];
+
+<Timeline data={numData}/>
 `;
 
-export const switchWithLoading = `
-import Switch from '@para-ui/core/Switch';
+export const alternateTimeline = `
+import Timeline from '@para-ui/core/Timeline';
 
-<Switch loading/>
-<br/>
-<br/>
-<Switch loading defaultChecked/>
+const data = [
+    {
+        content: 'one',
+    },
+    {
+        content: 'two'
+    },
+    {
+        content: 'three',
+        disabled: true
+    }
+];
+
+<Timeline data={data} align={'alternate'}/>
+`;
+
+export const alignTimeline = `
+import Timeline from '@para-ui/core/Timeline';
+
+const data = [
+    {
+        content: 'one',
+    },
+    {
+        content: 'two'
+    },
+    {
+        content: 'three',
+        disabled: true
+    }
+];
+
+<Timeline data={data} align={'right'}/>
 `;
 
 

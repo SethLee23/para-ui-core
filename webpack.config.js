@@ -41,6 +41,19 @@ if (isEnvDevelopment || buildDocs) {
         plugins.push(new webpack.HotModuleReplacementPlugin());
         plugins.push(new ReactRefreshWebpackPlugin());
     }
+    plugins.push(new CopyWebpackPlugin(
+        {
+            patterns: [
+                {
+                    from: path.resolve(__dirname, 'public'),
+                    to: outPath,
+                    globOptions: {
+                        ignore: [path.resolve(__dirname, 'public/index.html')]
+                    }
+                }
+            ]
+        })
+    );
     // 文档模式 swc-loader
     rules.push({
         test: /\.(ts|tsx|js|jsc)?$/,

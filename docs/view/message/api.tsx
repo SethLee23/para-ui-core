@@ -7,54 +7,29 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
-        name: 'checked',
-        desc: '当前是否选中',
-        type: 'boolean',
-        default: 'false'
+        name: 'info',
+        desc: 'info 消息框',
+        type: '(config: string | MsgTypeProps, duration?: number): void'
     },
     {
-        name: 'checkedChildren',
-        desc: '选中时的内容，【ui 赞不支持】',
-        type: 'ReactNode'
+        name: 'warn',
+        desc: 'warn 消息框',
+        type: '(config: string | MsgTypeProps, duration?: number): void'
     },
     {
-        name: 'defaultChecked',
-        desc: '初始是否选中',
-        type: 'boolean',
-        default: 'false'
+        name: 'error',
+        desc: 'error 消息框',
+        type: '(config: string | MsgTypeProps, duration?: number): void'
     },
     {
-        name: 'disabled',
-        desc: '是否禁用',
-        type: 'boolean',
-        default: 'false'
+        name: 'success',
+        desc: 'success 消息框',
+        type: '(config: string | MsgTypeProps, duration?: number): void'
     },
     {
-        name: 'loading',
-        desc: '加载中的开关',
-        type: 'boolean',
-        default: 'false'
-    },
-    {
-        name: 'size',
-        desc: '开关大小，',
-        type: 'default | small，【small暂不支持】',
-        default: 'default'
-    },
-    {
-        name: 'unCheckedChildren',
-        desc: '非选中时的内容，【ui 赞不支持】',
-        type: 'ReactNode'
-    },
-    {
-        name: 'onChange',
-        desc: `变化时回调函数`,
-        type: '(checked: boolean, event: Event)=>void'
-    },
-    {
-        name: 'onClick',
-        desc: '点击时回调函数',
-        type: `(checked: boolean, event: Event)=>void`
+        name: 'destroy',
+        desc: '销毁方法，Message.clear, Message.destroyAll为兼容写法',
+        type: '() => void'
     }
 ];
 export default apiData;

@@ -12,17 +12,24 @@ const steps = ['邮件验证', '密码重置', '完成重置'];
 
 export const stepperWithIcon = `
 import Stepper from '@para-ui/core/Stepper';
+import Accelerate from "@para-ui/icons/Accelerate";
+import Unlock from "@para-ui/icons/Unlock";
+import StopCircle from "@para-ui/icons/StopCircle";
 
 const stepsWithIcon = [
     {label: '邮件验证', icon: <Accelerate/>},
     {label: '密码重置', icon: <Unlock/>},
     {label: '完成重置', icon: <StopCircle/>}
 ];
- <Stepper mode={'icon'} steps={stepsWithIcon} activeStep={1}/>
+<Stepper mode={'icon'} steps={stepsWithIcon} activeStep={1}/>
 `;
 
 export const changeStepper = `
 import Stepper from '@para-ui/core/Stepper';
+import Accelerate from "@para-ui/icons/Accelerate";
+import Unlock from "@para-ui/icons/Unlock";
+import StopCircle from "@para-ui/icons/StopCircle";
+import Button from "@para-ui/core/Button";
 
 const [activeStep, setActiveStep] = React.useState(0);
 

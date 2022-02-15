@@ -3,32 +3,196 @@
  * @date 2022/2/9 下午5:54
  * @description
  */
-export const basicSwitch = `
-import Switch from '@para-ui/core/Switch';
+export const basicTabs = `
+import Tabs from '@para-ui/core/Tabs';
 
-const onChange = (checked: boolean) => {
-        console.log(\`switch to \${checked}\`);
-}
+const [value, setValue] = React.useState<any>(0);
 
-<Switch defaultChecked onChange={onChange}/>
+const tabsData = [
+    {
+        label: 'Tab1',
+        value: 0
+    },
+    {
+        label: 'Tab2',
+        value: 1
+    },
+    {
+        label: 'Tab3',
+        value: 2
+    }
+];
+
+const handleChange = (value: any, selectItem: any): void => {
+    setValue(value);
+    console.log('::::onchange', value, selectItem);
+};
+
+<Tabs data={tabsData} value={value} onChange={handleChange}/>
 `;
 
-export const disabledSwitch = `
-import Switch from '@para-ui/core/Switch';
+export const disabledTabsItem = `
+import Tabs from '@para-ui/core/Tabs';
 
-<Switch disabled/>
-<br/>
-<br/>
-<Switch disabled defaultChecked/>
+const [value, setValue] = React.useState<any>(0);
+
+const tabsDataWithDisabled = [
+    {
+        label: 'Tab1',
+        value: 0
+    },
+    {
+        label: 'Tab2',
+        value: 1,
+        disabled: true
+    },
+    {
+        label: 'Tab3',
+        value: 2
+    }
+];
+
+const handleChange = (value: any, selectItem: any): void => {
+    setValue(value);
+    console.log('::::onchange', value, selectItem);
+};
+
+<Tabs data={tabsDataWithDisabled} value={value} onChange={handleChange}/>
 `;
 
-export const switchWithLoading = `
-import Switch from '@para-ui/core/Switch';
+export const tabsWithTip = `
+import Tabs from '@para-ui/core/Tabs';
 
-<Switch loading/>
-<br/>
-<br/>
-<Switch loading defaultChecked/>
+const [value, setValue] = React.useState<any>(0);
+
+const tabsData = [
+    {
+        label: 'Tab1',
+        value: 0
+    },
+    {
+        label: 'Tab2',
+        value: 1
+    },
+    {
+        label: 'Tab3',
+        value: 2
+    }
+];
+
+const handleChange = (value: any, selectItem: any): void => {
+    setValue(value);
+    console.log('::::onchange', value, selectItem);
+};
+
+<Tabs data={tabsData} value={value} onChange={handleChange} showToolTip/>
+`;
+
+export const centerTabs = `
+import Tabs from '@para-ui/core/Tabs';
+
+const [value, setValue] = React.useState<any>(0);
+
+const tabsData = [
+    {
+        label: 'Tab1',
+        value: 0
+    },
+    {
+        label: 'Tab2',
+        value: 1
+    },
+    {
+        label: 'Tab3',
+        value: 2
+    }
+];
+
+const handleChange = (value: any, selectItem: any): void => {
+    setValue(value);
+    console.log('::::onchange', value, selectItem);
+};
+
+<Tabs data={tabsData} value={value} onChange={handleChange} centered/>
+`;
+
+export const tabsWithEdit = `
+import Tabs from '@para-ui/core/Tabs';
+
+const [data, setData] = React.useState<any>([
+    {
+        label: 'Tab1',
+        value: 0
+    },
+    {
+        label: 'Tab2',
+        value: 1
+    },
+    {
+        label: 'Tab3',
+        value: 2
+    }
+]);
+const [value, setValue] = React.useState<any>(0);
+
+const handleChange = (value: any, selectItem: any): void => {
+    setValue(value);
+    console.log('::::onchange', value, selectItem);
+};
+
+const handleEdit = (tab: any) => {
+    let idx = data.findIndex((_: any) => _.key === tab.key);
+    data.splice(idx, 1);
+    setData([...data]);
+    setValue(0);
+};
+
+<Tabs data={data} value={value} onChange={handleChange} editable onEdit={handleEdit}/>
+`;
+
+export const tabsScrollable = `
+import Tabs from '@para-ui/core/Tabs';
+
+const [value, setValue] = React.useState<any>(0);
+
+const dataScroll = Array(10).fill(undefined).map((_: undefined, i) => ({label: \`Tabs\${i + 1}\`, value: i}));
+
+const handleChange = (value: any, selectItem: any): void => {
+    setValue(value);
+    console.log('::::onchange', value, selectItem);
+};
+
+<section style={{width: '500px'}}>
+    <Tabs data={dataScroll} value={value} onChange={handleChange} variant={'scrollable'}/>
+</section>
+`;
+
+export const cardTabs = `
+import Tabs from '@para-ui/core/Tabs';
+
+const [value, setValue] = React.useState<any>(0);
+
+const tabsData = [
+    {
+        label: 'Tab1',
+        value: 0
+    },
+    {
+        label: 'Tab2',
+        value: 1
+    },
+    {
+        label: 'Tab3',
+        value: 2
+    }
+];
+
+const handleChange = (value: any, selectItem: any): void => {
+    setValue(value);
+    console.log('::::onchange', value, selectItem);
+};
+
+<Tabs mode={'card'} data={tabsData} value={value} onChange={handleChange}/>
 `;
 
 

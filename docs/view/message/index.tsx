@@ -1,19 +1,54 @@
 import React, {FunctionComponent} from 'react';
 import CodeBox from '../../components/codeBox';
-import Message from 'src/Message';
+import {Message} from 'src/Message';
+import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicSwitch, disabledSwitch, switchWithLoading} from './codeString';
+import {basicMsg, configMsg, destroyMsg} from './codeString';
 import apiData from './api';
 import './index.scss';
 
 //message
 const ParaMessage: FunctionComponent = () => {
 
+    /**
+     * 消息提示
+     * @param type 消息类型
+     * @param duration 自动关闭的延时，默认2s
+     */
+    const showMsg = (type: 'success' | 'warn' | 'error' | 'info', duration?: number) => () => {
+        Message[type]('this is a message', duration ?? 2000);
+    };
+
+    //消息提示，通过config配置
+    const showMsgByConfig = () => {
+        //config更多属性详见api
+        Message.success({
+            text: 'this is a message',
+            desc: 'this is a description',
+            close: true,
+            maxCount: 3
+        });
+    };
+
+    const destroy = () => {
+        Message.clear?.()
+    };
+
     return (
         <div className={'paraui-message-demo'}>
             <Title name={'全局提示'}>代码演示</Title>
-            <CodeBox code={basicSwitch} title={'基本'} description={'最简单的用法。'}>
+            <CodeBox code={basicMsg} title={'基本用法'} description={'信息提醒反馈，包括成功、警告、失败、信息。'}>
+                <Button variant={'outlined'} onClick={showMsg('success', 5000)}>success</Button>
+                <Button variant={'outlined'} onClick={showMsg('warn', 3000)}>warn</Button>
+                <Button variant={'outlined'} onClick={showMsg('error')}>error</Button>
+                <Button variant={'outlined'} onClick={showMsg('info')}>info</Button>
+            </CodeBox>
+            <CodeBox code={configMsg} title={'config用法'} description={'通过对象的形式传递参数'}>
+                <Button variant={'outlined'} onClick={showMsgByConfig}>config用法</Button>
+            </CodeBox>
+            <CodeBox code={destroyMsg} title={'全局销毁方法'} description={'提供全局销毁方法，销毁之前所有消息'}>
+                <Button variant={'outlined'} onClick={destroy}>销毁</Button>
             </CodeBox>
             <APITable data={apiData}/>
         </div>
