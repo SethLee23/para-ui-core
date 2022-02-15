@@ -19,9 +19,7 @@ export const tooltipPlacement = `
 import Tooltip from '@para-ui/core/Tooltip';
 
 <Tooltip title="top-start" placement="top-start">
-    <span>
-        <Button>top-start</Button>
-    </span>
+    <span>top-start</span>
 </Tooltip>
 `;
 
@@ -29,9 +27,7 @@ export const tooltipArrow = `
 import Tooltip from '@para-ui/core/Tooltip';
 
 <Tooltip title="Add" arrow>
-    <span>
-        <Button>Arrow</Button>
-    </span>
+    <span>Arrow</span>
 </Tooltip>
 `;
 
@@ -39,9 +35,7 @@ export const tooltipInteractive = `
 import Tooltip from '@para-ui/core/Tooltip';
 
 <Tooltip title="Add" interactive>
-    <span>
-        <Button>Interactive</Button>
-    </span>
+    <span>Interactive</span>
 </Tooltip>
 `;
 
