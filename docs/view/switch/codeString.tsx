@@ -7,8 +7,8 @@ export const basicSwitch = `
 import Switch from '@para-ui/core/Switch';
 
 const onChange = (checked: boolean) => {
-        console.log(\`switch to \${checked}\`);
-}
+    console.log(\`switch to \${checked}\`);
+};
 
 <Switch defaultChecked onChange={onChange}/>
 `;

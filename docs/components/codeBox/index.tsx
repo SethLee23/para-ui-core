@@ -76,7 +76,7 @@ const CodeBox: FC<CodeBoxProps> = (props) => {
             {/*代码高亮*/}
             <section className='highlight-wrapper'>
                 <Collapse in={expandCode}>
-                    <SyntaxHighlighter language="tsx" style={materialDark} showLineNumbers wrapLines wrapLongLines>
+                    <SyntaxHighlighter language="tsx" style={materialDark} wrapLines wrapLongLines>
                         {code.replace(/^\s+|\s+$/g, '')}
                     </SyntaxHighlighter>
                 </Collapse>

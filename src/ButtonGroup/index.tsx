@@ -68,9 +68,9 @@ export const ButtonGroup: FunctionComponent<ButtonGroupProps> = (props: ButtonGr
             if (showToolTip && ['icon', 'iconSplit'].includes(mode))
                 return (
                     <Tooltip title={generateTooltipTitle(_disabled, text)!} key={index}>
-                    <span>
-                        {generateButton(item)}
-                    </span>
+                        <span>
+                            {generateButton(item)}
+                        </span>
                     </Tooltip>
                 );
             return <React.Fragment key={index}>{generateButton(item)}</React.Fragment>;

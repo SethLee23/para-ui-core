@@ -1,0 +1,25 @@
+/**
+ * @author Hanz
+ * @date 2022/2/10 下午4:38
+ * @description drawer api
+ */
+import {RowsData} from '../../components/apiTable';
+
+const apiData: RowsData = [
+    {
+        name: 'color',
+        desc: '控制颜色选择器上的活动颜色',
+        type: `string | HSLColor | RGBColor`
+    },
+    {
+        name: 'onChange',
+        desc: '颜色变化时回调',
+        type: '(color: ColorResult, event: React.ChangeEvent<HTMLInputElement>) => void'
+    },
+    {
+        name: 'onChangeComplete',
+        desc: '颜色变化完成时回调',
+        type: '(color: ColorResult, event: React.ChangeEvent<HTMLInputElement>) => void'
+    }
+];
+export default apiData;

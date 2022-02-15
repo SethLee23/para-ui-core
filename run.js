@@ -18,7 +18,7 @@ function run(path) {
         let code = "";
         switch (s2) {
             case "debug":
-                code = env === "dev" ? `import Debugger from '@paraview/lib/debugger';\n` : '';
+                code = env === "dev" ? `import Debugger from '@paraview/lib/debugger';` : '';
                 break;
             case "Debugger":
                 code = env === "dev" ? `await Debugger.init(debug);` : `await Context.load(${env === "dev-cbu" ? "\"" + dev.context + "\"" : ""});`;

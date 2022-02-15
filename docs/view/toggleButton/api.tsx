@@ -7,54 +7,36 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
-        name: 'checked',
-        desc: '当前是否选中',
-        type: 'boolean',
-        default: 'false'
+        name: 'value',
+        desc: '按钮选中的值',
+        type: 'any'
     },
     {
-        name: 'checkedChildren',
-        desc: '选中时的内容，【ui 赞不支持】',
-        type: 'ReactNode'
-    },
-    {
-        name: 'defaultChecked',
-        desc: '初始是否选中',
+        name: 'selected',
+        desc: '按钮是否选中',
         type: 'boolean',
         default: 'false'
     },
     {
         name: 'disabled',
-        desc: '是否禁用',
+        desc: '不可用状态',
         type: 'boolean',
         default: 'false'
     },
     {
-        name: 'loading',
-        desc: '加载中的开关',
-        type: 'boolean',
-        default: 'false'
-    },
-    {
-        name: 'size',
-        desc: '开关大小，',
-        type: 'default | small，【small暂不支持】',
-        default: 'default'
-    },
-    {
-        name: 'unCheckedChildren',
-        desc: '非选中时的内容，【ui 赞不支持】',
-        type: 'ReactNode'
-    },
-    {
-        name: 'onChange',
-        desc: `变化时回调函数`,
-        type: '(checked: boolean, event: Event)=>void'
+        name: 'style',
+        desc: 'css样式',
+        type: 'CSSProperties'
     },
     {
         name: 'onClick',
-        desc: '点击时回调函数',
-        type: `(checked: boolean, event: Event)=>void`
+        desc: '点击时回调，',
+        type: '(event: React.MouseEvent, value: any) => void'
+    },
+    {
+        name: 'ToggleButtonGroup',
+        desc: '切换按钮组，用法见上述demo',
+        type: 'FunctionComponent'
     }
 ];
 export default apiData;

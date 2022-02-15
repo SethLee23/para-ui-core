@@ -5,11 +5,12 @@ import {intl} from "../locale";
 
 const axiosFunc = (Message: MessageObject) => {
     // 请求拦截器
-    axios.interceptors.request.use(function (config: any) {
+    axios.interceptors.request.use(function (config) {
         //国际化请求头
         //国际化请求头
         if (config && config.url && config.url.indexOf('web-debug/host/list') === -1) {
-            config.headers.language = window.localStorage.getItem('language') || config.headers['Accept-Language'] || 'zh';
+            if (config.headers)
+                config.headers.language = window.localStorage.getItem('language') || config.headers['Accept-Language'] || 'zh';
         }
         return config;
     }, function (error) {
