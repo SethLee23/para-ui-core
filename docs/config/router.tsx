@@ -14,6 +14,7 @@ export interface RouterConfig {
 export const router = async (): Promise<Array<RouterConfig>> => {
     return [
         {label: '主页', type: 'router', path: '/home', component: lazy(() => import('../view/home'))},
+        // {label: '图标', type: 'iframe', path: '/icons', url: 'http://fed.paraview.cn/para-ui-icons'},
         {label: '按钮', type: 'router', path: '/button', component: lazy(() => import('../view/button'))},
         {label: '按钮组', type: 'router', path: '/buttonGroup', component: lazy(() => import('../view/buttonGroup'))},
         {label: '滑动输入条', type: 'router', path: '/slider', component: lazy(() => import('../view/slider'))},
@@ -29,6 +30,9 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         {label: '输入框', type: 'router', path: '/textField', component: lazy(() => import('../view/textField'))},
         {label: '帮助提示', type: 'router', path: '/help', component: lazy(() => import('../view/help'))},
         {label: '弹出框', type: 'router', path: '/popover', component: lazy(() => import('../view/popover'))},
+        {label: '颜色选择器', type: 'router', path: '/colorPicker', component: lazy(() => import('../view/colorPicker'))},
+        {label: '抽屉', type: 'router', path: '/drawer', component: lazy(() => import('../view/drawer'))},
+        {label: '对话框', type: 'router', path: '/modal', component: lazy(() => import('../view/modal'))},
     ];
 }
 
