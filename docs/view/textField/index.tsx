@@ -21,12 +21,11 @@ const ParaAutoTips: FunctionComponent = () => {
             <CodeBox
                 code={basicAutoTips}
                 title={'基本'}
-                description={'输入框'}
+                description={'基本用法'}
             >
                 <TextField
-                    value={val}
-                    limitLength={16}
-                    onChange={changeValue}
+                    label={'输入框'}
+                    placeholder={'请输入'}
                 />
             </CodeBox>
             <APITable data={apiData} />
