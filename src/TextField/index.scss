@@ -220,6 +220,17 @@
         background-color: transparent;
       }
     }
+
+    // 多行
+    &.text-field-multiline {
+      & > .text-field-content {
+        & .text-field-content-within {
+          & > .length-limit {
+            background-color: transparent;
+          }
+        }
+      }
+    }
   }
 
   // 错误样式
