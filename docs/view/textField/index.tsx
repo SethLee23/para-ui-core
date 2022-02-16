@@ -37,7 +37,7 @@ const arr: any = [
     }
 ]
 
-const ParaAutoTips: FunctionComponent = () => {
+const ParaTextField: FunctionComponent = () => {
     const [val, setValue] = useState<string>('')
     const [valLocal, setValueLocal] = useState<string>('')
 
@@ -203,4 +203,4 @@ const ParaAutoTips: FunctionComponent = () => {
     );
 };
 
-export default ParaAutoTips;
+export default ParaTextField;

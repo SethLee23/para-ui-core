@@ -7,7 +7,6 @@ import {basicAutoTips, posAutoTips, contentAutoTips} from './codeString';
 import apiData from './api';
 import './index.scss';
 
-//message
 const ParaAutoTips: FunctionComponent = () => {
 
     return (

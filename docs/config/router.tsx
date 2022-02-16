@@ -33,6 +33,10 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         {label: '颜色选择器', type: 'router', path: '/colorPicker', component: lazy(() => import('../view/colorPicker'))},
         {label: '抽屉', type: 'router', path: '/drawer', component: lazy(() => import('../view/drawer'))},
         {label: '对话框', type: 'router', path: '/modal', component: lazy(() => import('../view/modal'))},
+        {label: '面包屑', type: 'router', path: '/breadcrumbs', component: lazy(() => import('../view/breadcrumbs'))},
+        {label: '下拉框', type: 'router', path: '/select', component: lazy(() => import('../view/select'))},
+        {label: '单选框', type: 'router', path: '/radio', component: lazy(() => import('../view/radio'))},
+        {label: '多选框', type: 'router', path: '/checkbox', component: lazy(() => import('../view/checkbox'))},
     ];
 }
 
