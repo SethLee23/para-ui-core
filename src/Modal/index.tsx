@@ -22,6 +22,10 @@ export interface ModalProps {
     title?: ReactNode; //modal标题
     /**子节点*/
     children?: ReactNode; //modal内容
+    /**对话框头部*/
+    header?: ReactNode;
+    /**隐藏对话框头部*/
+    hideHeader?: boolean;
     /**底部操作栏*/
     actions?: ReactNode; //modal actions 底部操作
     /**是否显示actions*/
@@ -64,6 +68,8 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
         children = null,
         actions = null,
         showActions = true,
+        header = null,
+        hideHeader = false,
         onOk,
         onCancel,
         okText,
@@ -104,10 +110,12 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
             md: 'paraui-modal-paper-md',
             lg: 'paraui-modal-paper-lg',
             auto: 'paraui-modal-paper-auto',
-            fullScreen: 'paraui-modal-paper-fullscreen',
+            fullScreen: 'paraui-modal-paper-fullscreen'
         };
         if (customizeSize)
             return {paper: 'paraui-modal-paper-customizesize'};
+        if (isFullScreen)
+            return {paper: sizeMap['fullScreen']};
         return {paper: sizeMap[size]};
     };
     //自定义大小 React.CSSProperties
@@ -119,7 +127,28 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
         setOpenIn(open);
     }, [open]);
 
-    //render dialog action
+    //dialog header
+    const renderHeader = () => {
+        if (hideHeader) return null;
+        if (header) return (
+            <DialogTitle classes={{root: 'paraui-modal-title'}} disableTypography>
+                {header}
+            </DialogTitle>
+        );
+        return (
+            <DialogTitle classes={{root: 'paraui-modal-title'}} disableTypography>
+                <h3>{title}</h3>
+                <Button.IconButton onClick={handleCancel}
+                                   className={'paraui-modal-title-close'}
+                                   variant={'outlined'}
+                                   size={'small'}>
+                    <CloseIcon/>
+                </Button.IconButton>
+            </DialogTitle>
+        );
+    };
+
+    //dialog action
     const renderActions = () => {
         if (!showActions) return null;
         if (actions) return (
@@ -160,15 +189,7 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
                 PaperProps={{style: getCStyle()}}
                 classes={getPaperCls()}
         >
-            <DialogTitle classes={{root: 'paraui-modal-title'}} disableTypography>
-                <h3>{title}</h3>
-                <Button.IconButton onClick={handleCancel}
-                                   className={'paraui-modal-title-close'}
-                                   variant={'outlined'}
-                                   size={'small'}>
-                    <CloseIcon/>
-                </Button.IconButton>
-            </DialogTitle>
+            {renderHeader()}
             <DialogContent className={'paraui-modal-content'}>
                 {children}
             </DialogContent>
