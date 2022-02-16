@@ -37,6 +37,9 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         {label: '下拉框', type: 'router', path: '/select', component: lazy(() => import('../view/select'))},
         {label: '单选框', type: 'router', path: '/radio', component: lazy(() => import('../view/radio'))},
         {label: '多选框', type: 'router', path: '/checkbox', component: lazy(() => import('../view/checkbox'))},
+        {label: '气泡确认框', type: 'router', path: '/popConfirm', component: lazy(() => import('../view/popConfirm'))},
+        {label: '日期选择框', type: 'router', path: '/datePicker', component: lazy(() => import('../view/datePicker'))},
+        {label: '时间选择框', type: 'router', path: '/timePicker', component: lazy(() => import('../view/timePicker'))},
     ];
 }
 
