@@ -134,7 +134,8 @@ const apiData: RowsData = [
     {
         name: 'showSelectName',
         desc: '下拉框显示字段',
-        type: 'string'
+        type: 'string',
+        default: 'value'
     },
     {
         name: 'fetchSuggestions',
