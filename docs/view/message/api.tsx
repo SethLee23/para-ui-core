@@ -1,7 +1,7 @@
 /**
  * @author Hanz
  * @date 2022/2/10 下午4:38
- * @description toolTip api
+ * @description message api
  */
 import {RowsData} from '../../components/apiTable';
 

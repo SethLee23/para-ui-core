@@ -1,3 +1,9 @@
+## 版本: 2.1.4
+
+    para-ui/core@2.1.4 发布
+        1. 修改 TextField 一个字符时候,删除不会触发onchange事件
+        2. 修改 TextField 多行文本下标数字与文字重叠
+
 ## 版本: 2.1.3
 
     para-ui/core@2.1.3 发布
