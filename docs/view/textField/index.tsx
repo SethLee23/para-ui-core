@@ -79,24 +79,37 @@ const ParaTextField: FunctionComponent = () => {
             <CodeBox
                 code={basicTextField}
                 title={'基本'}
-                description={'基本用法,分为可控,不可控两种模式。'}
+                description={'基本用法。'}
             >
                 <TextField
-                    label={'输入框(不可控)(外标题)'}
-                    placeholder={'请输入'}
-                    labelMode={'outside'}
+                    label="输入框"
+                    placeholder="请输入用户名"
                 />
                 <TextField
-                    labelMode={'inside'}
-                    label={'输入框(可控)(内标题)'}
+                    label="输入框"
+                    value="禁止修改的文案内容"
+                    disabled={true}
+                />
+                <TextField
+                    label={'输入框'}
                     value={val}
                     onChange={changeValue}
                 />
                 <TextField
                     label={'输入框'}
                     placeholder={'请输入'}
+                    required={true}
+                />
+                <TextField
+                    label={'输入框'}
+                    placeholder={'请输入'}
+                    rightIcon={<Users />}
+                />
+                <TextField
+                    label="输入框"
+                    placeholder="请输入"
                     error={true}
-                    helperText={'请输入'}
+                    helperText="请输入"
                 />
             </CodeBox>
             <CodeBox
@@ -105,17 +118,17 @@ const ParaTextField: FunctionComponent = () => {
                 description={'我们为 <TextField /> 输入框定义了三种尺寸（大、中(默认)、小），高度分别为 36px、32px 和 28px。'}
             >
                 <TextField
-                    label={'输入框'}
+                    label={'输入框(大)'}
                     placeholder={'请输入'}
                     size={"large"}
                 />
                 <TextField
-                    label={'输入框'}
+                    label={'输入框(中)'}
                     placeholder={'请输入'}
                     size={"medium"}
                 />
                 <TextField
-                    label={'输入框'}
+                    label={'输入框(小)'}
                     placeholder={'请输入'}
                     size={"small"}
                 />
@@ -126,17 +139,37 @@ const ParaTextField: FunctionComponent = () => {
                 description={'用于配置一些固定组合。'}
             >
                 <TextField
+                    label="请输入"
                     placeholder={'请输入'}
                     addonBefore={'http://'}
                     addonAfter={'.com'}
                 />
                 <TextField
+                    label="请输入"
                     placeholder={'请输入'}
                     addonBefore={<Users />}
                 />
                 <TextField
-                    placeholder={'请输入'}
-                    rightIcon={<Users />}
+                    label="请输入"
+                    placeholder="请输入"
+                    disabled={true}
+                    addonBefore={'addonBefore'}
+                    addonAfter={'addonAfter'}
+                />
+                <TextField
+                    label="请输入"
+                    placeholder="请输入"
+                    required={true}
+                    addonBefore={'addonBefore'}
+                    addonAfter={'addonAfter'}
+                />
+                <TextField
+                    label="请输入"
+                    placeholder="请输入"
+                    error={true}
+                    helperText="请输入"
+                    addonBefore={'addonBefore'}
+                    addonAfter={'addonAfter'}
                 />
             </CodeBox>
             <CodeBox
@@ -162,8 +195,23 @@ const ParaTextField: FunctionComponent = () => {
                 description={'输入框失去焦点,会触发长度限制规则。'}
             >
                 <TextField
+                    label={'输入框'}
                     placeholder={'请输入'}
                     limitLength={10}
+                />
+                <TextField
+                    label="请输入"
+                    placeholder="请输入"
+                    limitLength={20}
+                    addonBefore={'addonBefore'}
+                    addonAfter={'addonAfter'}
+                />
+                <TextField
+                    label={'多行文本'}
+                    placeholder="请输入"
+                    multiline={true}
+                    rows={5}
+                    limitLength={256}
                 />
             </CodeBox>
             <CodeBox
@@ -194,14 +242,28 @@ const ParaTextField: FunctionComponent = () => {
                 description={'多行文本。'}
             >
                 <TextField
+                    label={'多行文本'}
                     placeholder="请输入"
                     multiline={true}
                 />
                 <TextField
+                    label={'多行文本'}
                     placeholder="请输入"
                     multiline={true}
-                    rows={5}
-                    limitLength={256}
+                    disabled={true}
+                />
+                <TextField
+                    label={'多行文本'}
+                    placeholder="请输入"
+                    multiline={true}
+                    required={true}
+                />
+                <TextField
+                    label={'多行文本'}
+                    placeholder="请输入"
+                    multiline={true}
+                    error={true}
+                    helperText={'请输入'}
                 />
             </CodeBox>
             <APITable data={apiData} />
