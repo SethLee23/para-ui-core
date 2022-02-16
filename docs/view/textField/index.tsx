@@ -92,6 +92,12 @@ const ParaTextField: FunctionComponent = () => {
                     value={val}
                     onChange={changeValue}
                 />
+                <TextField
+                    label={'输入框'}
+                    placeholder={'请输入'}
+                    error={true}
+                    helperText={'请输入'}
+                />
             </CodeBox>
             <CodeBox
                 code={sizeTextField}
