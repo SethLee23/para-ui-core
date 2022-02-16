@@ -95,7 +95,7 @@ const apiData: RowsData = [
     },
     {
         name: 'autoComplete',
-        desc: '自动完成',
+        desc: '浏览器自动填充',
         type: 'new-password | off | on'
     },
     {
