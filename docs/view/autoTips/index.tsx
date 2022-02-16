@@ -16,7 +16,7 @@ const ParaAutoTips: FunctionComponent = () => {
             <CodeBox
                 code={basicAutoTips}
                 title={'基本'}
-                description={'当文本超出外容器,自动...,鼠标移入显示'}
+                description={'当文本超出外容器,自动...,鼠标移入显示。'}
             >
                 <div style={{width: '100px'}}>
                     <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
@@ -25,7 +25,7 @@ const ParaAutoTips: FunctionComponent = () => {
             <CodeBox
                 code={posAutoTips}
                 title={'文字提示位置'}
-                description={'修改placement的值,改变文本提示的位置'}
+                description={'修改placement的值,改变文本提示的位置。'}
             >
                 <div style={{width: '100px'}}>
                     <AutoTips
@@ -36,7 +36,7 @@ const ParaAutoTips: FunctionComponent = () => {
             <CodeBox
                 code={contentAutoTips}
                 title={'自定义超出内容'}
-                description={'传入tips属性,值为超出后鼠标移上去显示的内容'}
+                description={'传入tips属性,值为超出后鼠标移上去显示的内容。'}
             >
                 <div style={{width: '100px'}}>
                     <AutoTips

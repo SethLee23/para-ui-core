@@ -3,29 +3,199 @@ import CodeBox from '../../components/codeBox';
 import TextField from 'src/TextField';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicAutoTips} from './codeString';
+import Users from "@para-ui/icons/Users";
+import {
+    basicTextField,
+    sizeTextField,
+    addonTextField,
+    passwordTextField,
+    lengthTextField,
+    searchTextField,
+    multilineTextField
+} from './codeString';
 import apiData from './api';
 import './index.scss';
 
-//message
+const arr: any = [
+    {
+        value: '嘻嘻'
+    },
+    {
+        value: '1123'
+    },
+    {
+        value: '哈哈'
+    },
+    {
+        value: '派拉软件'
+    },
+    {
+        value: '456'
+    },
+    {
+        value: '789'
+    }
+]
+
 const ParaAutoTips: FunctionComponent = () => {
     const [val, setValue] = useState<string>('')
+    const [valLocal, setValueLocal] = useState<string>('')
 
     const changeValue = (event: React.ChangeEvent<HTMLInputElement>) => {
         setValue(event.target.value)
+    }
+
+    const changeValueLocal = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setValueLocal(event.target.value)
+    }
+
+    const onSelectLocal = (item: any) => {
+        setValueLocal(item.value);
+    }
+
+    const fetchSuggestionsLocal = (str: string, cb: Function) => {
+        const data: any[] = [];
+        for (let i = 0, l = arr.length; i < l; i++) {
+            const item = arr[i];
+            if (item.value.indexOf(str) !== -1) data.push(item);
+        }
+        cb(data);
+    }
+
+    const fetchSuggestions = (str: string, cb: Function) => {
+        const data: any[] = [];
+        for (let i = 0, l = arr.length; i < l; i++) {
+            const item = arr[i];
+            if (item.value.indexOf(str) !== -1) data.push(item);
+        }
+        setTimeout(() => {
+            cb(data);
+        }, 1000)
     }
 
     return (
         <div className={'paraui-text-field-demo'}>
             <Title name={'输入框'}>代码演示</Title>
             <CodeBox
-                code={basicAutoTips}
+                code={basicTextField}
                 title={'基本'}
-                description={'基本用法'}
+                description={'基本用法,分为可控,不可控两种模式。'}
+            >
+                <TextField
+                    label={'输入框(不可控)(外标题)'}
+                    placeholder={'请输入'}
+                    labelMode={'outside'}
+                />
+                <TextField
+                    labelMode={'inside'}
+                    label={'输入框(可控)(内标题)'}
+                    value={val}
+                    onChange={changeValue}
+                />
+            </CodeBox>
+            <CodeBox
+                code={sizeTextField}
+                title={'三种大小'}
+                description={'我们为 <TextField /> 输入框定义了三种尺寸（大、中(默认)、小），高度分别为 36px、32px 和 28px。'}
             >
                 <TextField
                     label={'输入框'}
                     placeholder={'请输入'}
+                    size={"large"}
+                />
+                <TextField
+                    label={'输入框'}
+                    placeholder={'请输入'}
+                    size={"medium"}
+                />
+                <TextField
+                    label={'输入框'}
+                    placeholder={'请输入'}
+                    size={"small"}
+                />
+            </CodeBox>
+            <CodeBox
+                code={addonTextField}
+                title={'前置/后置标签'}
+                description={'用于配置一些固定组合。'}
+            >
+                <TextField
+                    placeholder={'请输入'}
+                    addonBefore={'http://'}
+                    addonAfter={'.com'}
+                />
+                <TextField
+                    placeholder={'请输入'}
+                    addonBefore={<Users />}
+                />
+                <TextField
+                    placeholder={'请输入'}
+                    rightIcon={<Users />}
+                />
+            </CodeBox>
+            <CodeBox
+                code={passwordTextField}
+                title={'密码框'}
+                description={'密码框禁止填充增加autoComplete=new-password,普通文本框添加autocomplete=off。'}
+            >
+                <TextField
+                    label={'密码框'}
+                    placeholder={'请输入'}
+                    type={"password"}
+                />
+                <TextField
+                    label={'密码框(禁止填充)'}
+                    placeholder={'请输入'}
+                    type={"password"}
+                    autoComplete={'new-password'}
+                />
+            </CodeBox>
+            <CodeBox
+                code={lengthTextField}
+                title={'长度限制'}
+                description={'输入框失去焦点,会触发长度限制规则。'}
+            >
+                <TextField
+                    placeholder={'请输入'}
+                    limitLength={10}
+                />
+            </CodeBox>
+            <CodeBox
+                code={searchTextField}
+                title={'模糊匹配'}
+                description={'分为本地搜索,远程搜索。'}
+            >
+                <TextField
+                    label={'输入框(本地搜索)'}
+                    placeholder={'请输入'}
+                    value={valLocal}
+                    fetchSuggestions={fetchSuggestionsLocal}
+                    onSelect={onSelectLocal}
+                    onChange={changeValueLocal}
+                />
+                <TextField
+                    label={'输入框(远程搜索)'}
+                    placeholder={'请输入'}
+                    value={valLocal}
+                    fetchSuggestions={fetchSuggestions}
+                    onSelect={onSelectLocal}
+                    onChange={changeValueLocal}
+                />
+            </CodeBox>
+            <CodeBox
+                code={multilineTextField}
+                title={'多行文本'}
+                description={'多行文本。'}
+            >
+                <TextField
+                    placeholder="请输入"
+                    multiline={true}
+                />
+                <TextField
+                    placeholder="请输入"
+                    multiline={true}
+                    rows={5}
+                    limitLength={256}
                 />
             </CodeBox>
             <APITable data={apiData} />

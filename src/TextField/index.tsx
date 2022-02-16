@@ -218,7 +218,8 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
      */
     const handInputDomAttr = (val: any) => {
         if (inputDom && inputDom.current) {
-            //inputDom.current.value = val;
+            if (inputDom.current.value === val) return;
+            inputDom.current.value = val;
             inputDom.current.setAttribute('value', val);
         }
     }
