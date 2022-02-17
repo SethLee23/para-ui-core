@@ -83,6 +83,10 @@ const handleCancel = () => {
 <Modal open={open}
        title={'自定义页脚'}
        actions={<div><Button size={'medium'} onClick={handleOk}>自定义页脚</Button></div>}
+       // actions={(btns: React.ReactNode[]) => {
+       //     btns.unshift(<Button size={'small'}>自定义</Button>);
+       //     return btns;
+       // }}
        onCancel={handleCancel}
        onOk={handleOk}>
     <p>Some contents...</p>
