@@ -7,6 +7,8 @@
         4. [Breadcrumbs] 面包屑增加最大宽度
         5. [Breadcrumbs] 面包屑增加不可点击属性disabled
         6.【Modal】增强actions功能，支持函数
+        7. [RadioGroup] 增加竖向模式
+        8. [CheckboxGroup] 增加竖向模式
 
 ## 版本: 2.1.3
 
@@ -17,7 +19,7 @@
 
     para-ui/core@2.1.2 发布
         1. 修改 table 引用para-lib 为 @paraview/lib
-        
+
 ## 版本: 2.1.1
 
     para-ui/core@2.1.1 发布
@@ -25,7 +27,7 @@
         2.【table】
             1. 表格加载更多不显示
             2. 没有保留上次加载更多数据
-    
+
 ## 版本: 2.1.0-alpha3
 
     para-ui/core alpha3测试版
