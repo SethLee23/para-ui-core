@@ -4,39 +4,136 @@ import PopConfirm from 'src/PopConfirm';
 import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {SketchCode,} from './codeString';
+import {popConfirmCode} from './codeString';
 import apiData from './api';
 import './index.scss';
 
 //popConfirm
 const ParaPopConfirm: FunctionComponent = () => {
-    const [open, setOpen] = React.useState<boolean>(false);
-    const showModal = () => {
-        setOpen(true);
-    };
 
     const handleOk = () => {
-        setOpen(false);
+        console.log(':::ok');
     };
 
     const handleCancel = () => {
-        setOpen(false);
+        console.log(':::cancel');
     };
 
     return (
         <div className={'paraui-popConfirm-demo'}>
             <Title name={'气泡确认框'}>代码演示</Title>
-            <CodeBox code={SketchCode} title={'基本'} description={'最简单的用法。'}>
-                <Button onClick={showModal}>
-                    Open Modal
-                </Button>
-
-            </CodeBox>
-            <CodeBox code={SketchCode} title={'基本'} description={'最简单的用法。'}>
-                <Button onClick={showModal}>
-                    Open Modal
-                </Button>
-
+            <CodeBox code={popConfirmCode} title={'气泡确认框'} description={'气泡确认框所有用法。'}>
+                <section className={'popConfirm-code'}>
+                    <div>
+                        <PopConfirm title={'are you sure to delete this task？'}
+                                    content={'Are you sure to delete this task?'}
+                                    onOk={handleOk}
+                                    onCancel={handleCancel}
+                                    placement={'top-start'}
+                                    type={'warning'}
+                                    okText={'confirm'}
+                                    cancelText={'cancel'}
+                                    trigger={'hover'}
+                        >
+                            <Button variant="outlined">top-start</Button>
+                        </PopConfirm>
+                        <PopConfirm title={'are you sure to delete this task？'}
+                                    onOk={handleOk}
+                                    onCancel={handleCancel}
+                                    placement={'top'}
+                                    type={'success'}
+                        >
+                            <Button variant="outlined">top</Button>
+                        </PopConfirm>
+                        <PopConfirm content={'Are you sure to delete this task?'}
+                                    onOk={handleOk}
+                                    onCancel={handleCancel}
+                                    placement={'top-end'}
+                                    type={'info'}
+                        >
+                            <Button variant="outlined">top-end</Button>
+                        </PopConfirm>
+                    </div>
+                    <div>
+                        <PopConfirm title={'are you sure to delete this task？'}
+                                    content={'Are you sure to delete this task?'}
+                                    onOk={handleOk}
+                                    onCancel={handleCancel}
+                                    placement={'left-start'}
+                                    type={'error'}
+                        >
+                            <Button variant="outlined">left-start</Button>
+                        </PopConfirm>
+                        <PopConfirm title={'are you sure to delete this task？'}
+                                    content={'Are you sure to delete this task?'}
+                                    onOk={handleOk}
+                                    onCancel={handleCancel}
+                                    placement={'left'}
+                        >
+                            <Button variant="outlined">left</Button>
+                        </PopConfirm>
+                        <PopConfirm title={'are you sure to delete this task？'}
+                                    content={'Are you sure to delete this task?'}
+                                    onOk={handleOk}
+                                    onCancel={handleCancel}
+                                    placement={'left-end'}
+                        >
+                            <Button variant="outlined">left-end</Button>
+                        </PopConfirm>
+                    </div>
+                    <div>
+                        <PopConfirm title={'are you sure to delete this task？'}
+                                    content={'Are you sure to delete this task?'}
+                                    onOk={handleOk}
+                                    onCancel={handleCancel}
+                                    placement={'right-start'}
+                        >
+                            <Button variant="outlined">right-start</Button>
+                        </PopConfirm>
+                        <PopConfirm title={'are you sure to delete this task？'}
+                                    content={'Are you sure to delete this task?'}
+                                    onOk={handleOk}
+                                    onCancel={handleCancel}
+                                    placement={'right'}
+                        >
+                            <Button variant="outlined">right</Button>
+                        </PopConfirm>
+                        <PopConfirm title={'are you sure to delete this task？'}
+                                    content={'Are you sure to delete this task?'}
+                                    onOk={handleOk}
+                                    onCancel={handleCancel}
+                                    placement={'right-end'}
+                        >
+                            <Button variant="outlined">right-end</Button>
+                        </PopConfirm>
+                    </div>
+                    <div>
+                        <PopConfirm title={'are you sure to delete this task？'}
+                                    content={'Are you sure to delete this task?'}
+                                    onOk={handleOk}
+                                    onCancel={handleCancel}
+                                    placement={'bottom-start'}
+                        >
+                            <Button variant="outlined">bottom-start</Button>
+                        </PopConfirm>
+                        <PopConfirm title={'are you sure to delete this task？'}
+                                    content={'Are you sure to delete this task?'}
+                                    onOk={handleOk}
+                                    onCancel={handleCancel}
+                                    placement={'bottom'}
+                        >
+                            <Button variant="outlined">bottom</Button>
+                        </PopConfirm>
+                        <PopConfirm title={'are you sure to delete this task？'}
+                                    content={'Are you sure to delete this task?'}
+                                    onOk={handleOk}
+                                    onCancel={handleCancel}
+                                    placement={'bottom-end'}
+                        >
+                            <Button variant="outlined">bottom-end</Button>
+                        </PopConfirm>
+                    </div>
+                </section>
             </CodeBox>
             <APITable data={apiData}/>
         </div>
