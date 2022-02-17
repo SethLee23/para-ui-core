@@ -7,19 +7,110 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
-        name: 'color',
-        desc: '控制颜色选择器上的活动颜色',
-        type: `string | HSLColor | RGBColor`
+        name: 'open',
+        desc: '对话框是否可见',
+        type: 'boolean',
+        default: 'false'
     },
     {
-        name: 'onChange',
-        desc: '颜色变化时回调',
-        type: '(color: ColorResult, event: React.ChangeEvent<HTMLInputElement>) => void'
+        name: 'title',
+        desc: '标题',
+        type: 'ReactNode'
     },
     {
-        name: 'onChangeComplete',
-        desc: '颜色变化完成时回调',
-        type: '(color: ColorResult, event: React.ChangeEvent<HTMLInputElement>) => void'
+        name: 'header',
+        desc: '自定义标题包括关闭按钮，header 使用时，title 失效',
+        type: 'ReactNode'
+    },
+    {
+        name: 'hideHeader',
+        desc: '隐藏标题',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'actions',
+        desc: '自定义底部内容',
+        type: 'ReactNode'
+    },
+    {
+        name: 'showActions',
+        desc: '是否显示底部内容',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'onOk',
+        desc: '点击确定回调',
+        type: '() => void'
+    },
+    {
+        name: 'onCancel',
+        desc: '点击遮罩层或右上角叉或取消按钮的回调',
+        type: '() => void'
+    },
+    {
+        name: 'okText',
+        desc: '确定按钮文字',
+        type: 'string',
+        default: '确定'
+    },
+    {
+        name: 'cancelText',
+        desc: '取消按钮文字',
+        type: 'string',
+        default: '取消'
+    },
+    {
+        name: 'okButtonProps',
+        desc: 'ok 按钮 props',
+        type: 'ButtonProps'
+    },
+    {
+        name: 'cancelButtonProps',
+        desc: 'cancel 按钮 props',
+        type: 'ButtonProps'
+    },
+    {
+        name: 'showCancel',
+        desc: '是否显示取消按钮',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'size',
+        desc: '对话框尺寸',
+        type: `'sm' | 'md' | 'lg' | 'auto' | 'fullScreen'`,
+        default: 'md'
+    },
+    {
+        name: 'disableBackdropClick',
+        desc: '是否禁用遮罩层点击',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'disableEscapeKeyDown',
+        desc: '是否禁用 esc 键',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'disableEnforceFocus',
+        desc: '是否禁用强制获取焦点',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'fullScreen',
+        desc: '是否全屏',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'customizeSize',
+        desc: '自定义对话框尺寸',
+        type: 'CSSProperties'
     }
 ];
 export default apiData;
