@@ -1,6 +1,6 @@
 import React, {FunctionComponent} from "react";
 import Global from "../../../context/global";
-import ParaMenu from "@para-ui/core/Menu";
+import ParaMenu from "src/Menu";
 import Logo from '../../../assets/P.svg';
 import Version from "../../version";
 
