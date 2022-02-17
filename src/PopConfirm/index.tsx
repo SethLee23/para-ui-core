@@ -138,17 +138,17 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
             </div>
             <div className={'popconfirm-btns'}>
                 <Button onClick={handleCancel}
-                        {...cancelButtonProps}
                         variant={'outlined'}
                         size={'small'}
+                        {...cancelButtonProps}
                 >
                     {cancelText || '取消'}
                 </Button>
                 <Button
                     onClick={handleOk}
-                    {...okButtonProps}
                     variant={'contained'}
                     size={'small'}
+                    {...okButtonProps}
                 >
                     {okText || '确定'}
                 </Button>

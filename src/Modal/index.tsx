@@ -27,7 +27,7 @@ export interface ModalProps {
     /**隐藏对话框头部*/
     hideHeader?: boolean;
     /**底部操作栏*/
-    actions?: ReactNode; //modal actions 底部操作
+    actions?: ((buttons: ReactNode[]) => ReactNode[]) | ReactNode; //modal actions 底部操作
     /**是否显示actions*/
     showActions?: boolean; //显示actions
     /**确定回调*/
@@ -151,27 +151,41 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
     //dialog action
     const renderActions = () => {
         if (!showActions) return null;
-        if (actions) return (
-            <DialogActions className={'paraui-modal-actions'}>
-                {actions}
-            </DialogActions>
+        const okBtn = (
+            <Button variant="contained"
+                    size="small"
+                    onClick={handleOk}
+                    {...okButtonProps}
+            >
+                {okText || '确定'}
+            </Button>
         );
+        const cancelBtn = (
+            showCancel && <Button variant="outlined"
+                                  size="small"
+                                  onClick={handleCancel}
+                                  {...cancelButtonProps}>
+                {cancelText || '取消'}
+            </Button>
+        );
+
+        const buttons: ReactNode[] = [cancelBtn, okBtn];
+        if (typeof actions === 'function') {
+            return (
+                <DialogActions className={'paraui-modal-actions'}>
+                    {actions(buttons)}
+                </DialogActions>
+            );
+        } else if (actions) {
+            return (
+                <DialogActions className={'paraui-modal-actions'}>
+                    {actions}
+                </DialogActions>
+            );
+        }
         return (
             <DialogActions className={'paraui-modal-actions'}>
-                {
-                    showCancel && <Button variant="outlined"
-                                          size="small"
-                                          onClick={handleCancel}
-                                          {...cancelButtonProps}>
-                        {cancelText || '取消'}
-                    </Button>
-                }
-                <Button variant="contained"
-                        size="small"
-                        onClick={handleOk}
-                        {...okButtonProps}>
-                    {okText || '确定'}
-                </Button>
+                {buttons}
             </DialogActions>
         );
     };

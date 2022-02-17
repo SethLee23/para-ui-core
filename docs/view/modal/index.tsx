@@ -129,13 +129,18 @@ const ParaModal: FunctionComponent = () => {
                     <p>Some contents...</p>
                 </Modal>
             </CodeBox>
-            <CodeBox code={customFooter} title={'自定义页脚'} description={'actions 属性可以自定义页脚。showActions=false 属性可以隐藏页脚。'}>
+            <CodeBox code={customFooter} title={'自定义页脚'} description={`actions 属性可以自定义页脚。showActions=false 属性可以隐藏页脚。
+                actions 函数用法 (buttons: ReactNode[]) => ReactNode[]`}>
                 <Button onClick={showModalF}>
                     Custom Footer
                 </Button>
                 <Modal open={openF}
                        title={'自定义页脚'}
                        actions={<div><Button size={'medium'} onClick={handleActionsF}>自定义页脚</Button></div>}
+                       // actions={(btns: React.ReactNode[]) => {
+                       //     btns.unshift(<Button size={'small'}>自定义</Button>);
+                       //     return btns;
+                       // }}
                        onCancel={handleActionsF}
                        onOk={handleActionsF}>
                     <p>Some contents...</p>

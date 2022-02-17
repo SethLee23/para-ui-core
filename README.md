@@ -3,9 +3,10 @@
     para-ui/core@2.1.4 发布
         1. 修改 TextField 一个字符时候,删除不会触发onchange事件
         2. 修改 TextField 多行文本下标数字与文字重叠
-        3.【modal】增加隐藏和自定义标题
+        3.【Modal】增加隐藏和自定义标题
         4. [Breadcrumbs] 面包屑增加最大宽度
         5. [Breadcrumbs] 面包屑增加不可点击属性disabled
+        6.【Modal】增强actions功能，支持函数
 
 ## 版本: 2.1.3
 

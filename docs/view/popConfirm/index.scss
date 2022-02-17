@@ -1,5 +1,33 @@
 .paraui-popConfirm-demo {
   .code-box-demo {
+    .popConfirm-code {
+      > div {
+        > span {
+          margin: 0 10px 10px 0;
+        }
 
+        button {
+          min-width: 110px;
+        }
+
+        &:nth-child(1) {
+          margin-left: 140px;
+        }
+
+        &:nth-child(2) {
+          float: left;
+          width: 110px;
+        }
+
+        &:nth-child(3) {
+          width: 110px;
+          margin-left: 520px;
+        }
+
+        &:nth-child(4) {
+          margin-left: 140px;
+        }
+      }
+    }
   }
 }
