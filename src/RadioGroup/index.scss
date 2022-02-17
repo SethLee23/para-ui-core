@@ -20,6 +20,16 @@
 
   & > .radio-group-content {
     line-height: 0;
+    display: flex;
+    flex-direction: column;
+
+    & > .paraui-radio {
+      margin-bottom: 8px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
   }
 
   & > .radio-group-error-text {
@@ -28,9 +38,19 @@
     line-height: 1;
   }
 
+  &.radio-group-row {
+    & > .radio-group-content {
+      flex-direction: row;
+
+      & > .paraui-radio {
+        margin-bottom: 0;
+      }
+    }
+  }
+
   // 错误
   &.radio-group-error {
-    & > .check-box-group-error-text {
+    & > .radio-group-error-text {
       color: $C1;
     }
   }

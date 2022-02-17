@@ -20,12 +20,32 @@
 
   & > .check-box-group-content {
     line-height: 0;
+    display: flex;
+    flex-direction: column;
+
+    & > .paraui-check-box {
+      margin-bottom: 8px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
   }
 
   & > .check-box-group-error-text {
     margin: 8px 0 0 0;
     padding-left: 12px;
     line-height: 1;
+  }
+
+  &.check-box-group-row {
+    & > .check-box-group-content {
+      flex-direction: row;
+
+      & > .paraui-check-box {
+        margin-bottom: 0;
+      }
+    }
   }
 
   // 错误

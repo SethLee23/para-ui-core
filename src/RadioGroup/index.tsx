@@ -7,7 +7,7 @@ import React, {FunctionComponent, ReactNode, useEffect, useState} from 'react';
 import Radio, {RadioProps} from '../Radio';
 import './index.scss'
 
-interface ListProps extends RadioProps {
+export interface ListProps extends RadioProps {
     [name: string]: any;
 }
 
