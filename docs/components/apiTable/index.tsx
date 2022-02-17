@@ -90,7 +90,7 @@ const APITable: FC<Props> = (props) => {
                 {showApi && <span>API</span>}
                 {link && <a href={link} target="_blank">参考链接</a>}
             </h2>
-            {subTitle && <p>{subTitle}</p>}
+            {subTitle && <h4>{subTitle}</h4>}
             <Table
                 headData={head}
                 data={data}

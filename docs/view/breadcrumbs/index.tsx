@@ -13,7 +13,7 @@ import {
     moreBreadcrumbs,
     disabledBreadcrumbs
 } from './codeString';
-import apiData from './api';
+import apiData, {apiDataList} from './api';
 import './index.scss';
 
 const list: listOptions[] = [
@@ -157,6 +157,7 @@ const ParaBreadcrumbs: FunctionComponent = () => {
                 <Breadcrumbs list={list4} />
             </CodeBox>
             <APITable data={apiData} />
+            <APITable data={apiDataList} showApi={false} subTitle={'listOptions'} />
         </div>
     );
 };
