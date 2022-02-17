@@ -3,16 +3,38 @@
  * @date 2022/2/9 下午5:54
  * @description
  */
-export const basicHelp = `
-import Help from '@para-ui/core/Help';
+export const basicPopover = `
+import Popover from '@para-ui/core/Popover';
+import Button from '@para-ui/core/Button';
 
-<Help title={'帮助提示'}/>
-`;
+const [anchorEl, setAnchorEl] = React.useState(null);
 
-export const helpNotArrow = `
-import Help from '@para-ui/core/Help';
+const handleClick = (e: React.MouseEvent<any>) => {
+    setAnchorEl(e.currentTarget);
+};
 
-<Help title={'帮助提示'} arrow={false} placement={'top'}/>
+const handleClose = () => {
+    setAnchorEl(null);
+};
+
+<Button onClick={handleClick}>
+    Open Popover
+</Button>
+<Popover
+    open={open}
+    anchorEl={anchorEl}
+    onClose={handleClose}
+    anchorOrigin={{
+        vertical: 'bottom',
+        horizontal: 'center'
+    }}
+    transformOrigin={{
+        vertical: 'top',
+        horizontal: 'center'
+    }}
+>
+    <p style={{padding: '15px'}}>The content of the Popover.</p>
+</Popover>
 `;
 
 

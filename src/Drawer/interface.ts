@@ -24,6 +24,8 @@ export interface DrawerProps {
     handler?: React.ReactElement | null | false;
     /** 抽屉的方向 */
     placement?: IPlacement;
+    /** 预设抽屉宽度（或高度），default 378px 和 large 736px */
+    size?: 'default' | 'large';
     /** 层级元素 */
     level?: null | string | string[];
     /** 层级移动值 */
@@ -42,14 +44,14 @@ export interface DrawerProps {
     /** 遮罩样式 */
     maskStyle?: React.CSSProperties;
     /** 变化时回调 */
-    onChange?: (open?: boolean) => void;
+    onChange?: (open: boolean) => void;
     /** transition end 回调 */
     afterVisibleChange?: (open: boolean) => void;
     /** handle 点击*/
     onHandleClick?: (event: React.MouseEvent | React.KeyboardEvent) => void;
     /** 关闭时回调 */
     onClose?: (event: React.MouseEvent | React.KeyboardEvent) => void;
-    /** 是否支持键盘 */
+    /** 是否支持键盘 esc 关闭 */
     keyboard?: boolean;
     /** 内容包裹样式 */
     contentWrapperStyle?: React.CSSProperties;

@@ -168,17 +168,22 @@
     & > .text-field-content {
       & .text-field-content-within {
         & > .length-limit {
-          height: 14px;
           position: absolute;
-          right: 0;
-          bottom: 8px;
+          height: 22px;
+          bottom: 0;
+          border-radius: $radius;
+          width: calc(100% - 12px);
+          background: white;
+          justify-content: flex-end;
+          padding-bottom: 8px;
+          margin-right: 0;
         }
 
         & > .text-field-content-within-input {
           & > .text-field-label-placeholder {
             padding-top: 12px;
             line-height: 1;
-            height: calc(100% - 14px);
+            height: calc(100% - 24px);
           }
         }
       }
@@ -213,6 +218,17 @@
 
       & > .text-field-content-after {
         background-color: transparent;
+      }
+    }
+
+    // 多行
+    &.text-field-multiline {
+      & > .text-field-content {
+        & .text-field-content-within {
+          & > .length-limit {
+            background-color: transparent;
+          }
+        }
       }
     }
   }

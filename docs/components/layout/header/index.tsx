@@ -4,8 +4,8 @@
  * @description 头部导航
  */
 import React, {FunctionComponent, useState, useContext} from 'react';
-import PageHeader from '@para-ui/core/PageHeader';
-import ParaBreadcrumbs from "@para-ui/core/Breadcrumbs";
+import PageHeader from 'src/PageHeader';
+import ParaBreadcrumbs from "src/Breadcrumbs";
 import LanguageChinese from "@para-ui/icons/Chinese";
 import LanguageEnglish from "@para-ui/icons/English";
 import Global from "../../../context/global";
@@ -45,7 +45,7 @@ const Header: FunctionComponent<Props> = (props: Props) => {
                     <ParaBreadcrumbs
                         list={[]}
                         separator=">"
-                        onClickItem={clickBreadcrumbs} />
+                        onClickItem={clickBreadcrumbs}/>
                 }
                 footerProps={
                     {
@@ -54,12 +54,12 @@ const Header: FunctionComponent<Props> = (props: Props) => {
                             language: [
                                 {
                                     label: '中文',
-                                    icon: <LanguageChinese />,
+                                    icon: <LanguageChinese/>,
                                     value: 'zh'
                                 },
                                 {
                                     label: '英文',
-                                    icon: <LanguageEnglish />,
+                                    icon: <LanguageEnglish/>,
                                     value: 'en'
                                 }
                             ],

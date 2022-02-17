@@ -14,6 +14,7 @@ export interface RouterConfig {
 export const router = async (): Promise<Array<RouterConfig>> => {
     return [
         {label: '主页', type: 'router', path: '/home', component: lazy(() => import('../view/home'))},
+        // {label: '图标', type: 'iframe', path: '/icons', url: 'http://fed.paraview.cn/para-ui-icons'},
         {label: '按钮', type: 'router', path: '/button', component: lazy(() => import('../view/button'))},
         {label: '按钮组', type: 'router', path: '/buttonGroup', component: lazy(() => import('../view/buttonGroup'))},
         {label: '滑动输入条', type: 'router', path: '/slider', component: lazy(() => import('../view/slider'))},
@@ -29,6 +30,16 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         {label: '输入框', type: 'router', path: '/textField', component: lazy(() => import('../view/textField'))},
         {label: '帮助提示', type: 'router', path: '/help', component: lazy(() => import('../view/help'))},
         {label: '弹出框', type: 'router', path: '/popover', component: lazy(() => import('../view/popover'))},
+        {label: '颜色选择器', type: 'router', path: '/colorPicker', component: lazy(() => import('../view/colorPicker'))},
+        {label: '抽屉', type: 'router', path: '/drawer', component: lazy(() => import('../view/drawer'))},
+        {label: '对话框', type: 'router', path: '/modal', component: lazy(() => import('../view/modal'))},
+        {label: '面包屑', type: 'router', path: '/breadcrumbs', component: lazy(() => import('../view/breadcrumbs'))},
+        {label: '下拉框', type: 'router', path: '/select', component: lazy(() => import('../view/select'))},
+        {label: '单选框', type: 'router', path: '/radio', component: lazy(() => import('../view/radio'))},
+        {label: '多选框', type: 'router', path: '/checkbox', component: lazy(() => import('../view/checkbox'))},
+        {label: '气泡确认框', type: 'router', path: '/popConfirm', component: lazy(() => import('../view/popConfirm'))},
+        {label: '日期选择框', type: 'router', path: '/datePicker', component: lazy(() => import('../view/datePicker'))},
+        {label: '时间选择框', type: 'router', path: '/timePicker', component: lazy(() => import('../view/timePicker'))},
     ];
 }
 

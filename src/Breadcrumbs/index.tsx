@@ -4,21 +4,26 @@
  * @description 面包屑
  */
 import React, {FunctionComponent, useState, useEffect, useRef, useMemo, ReactNode, Fragment} from 'react';
-import {
-    Popover
-} from '@material-ui/core';
+import Popover from '../Popover';
+import AutoTips from '../AutoTips';
 import More from '@para-ui/icons/More';
 import {UUID} from '@paraview/lib';
 import './index.scss';
 
 export interface listOptions {
     /** 每一项显示名 */
-    label: ReactNode,
+    label: ReactNode;
+    /** 每一项最大宽度 */
+    maxWidth?: string;
+    /** 是否可点击 */
+    disabled?: boolean;
 
     [name: string]: any
 }
 
 export interface BreadcrumbsProps {
+    /** 每一项最大宽度 */
+    maxWidth?: string;
     /** 初始化数据 */
     list: listOptions[];
     /** 中间符号 */
@@ -38,6 +43,7 @@ export interface BreadcrumbsProps {
 
 export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: BreadcrumbsProps) => {
     const {
+        maxWidth = '',
         className,
         list,
         separator = '/',
@@ -96,6 +102,7 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
 
     // 点击菜单
     const handleClick = (item: listOptions) => () => {
+        if (item.disabled) return;
         if (item.more === 'more-breadcrumbs') {
             setOpen(true);
         } else {
@@ -119,6 +126,13 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
     const handClass = (): string => {
         let str: string = 'paraui-breadcrumbs ' + classStr;
         if (className) str += ' ' + className;
+        return str;
+    }
+
+    const handClassItem = (item: listOptions, index: number, arr: listOptions[]) => {
+        let str = ' breadcrumbs-item';
+        if (index === (arr.length - 1)) str += ' current-breadcrumbs';
+        if (!item.disabled) str += ' breadcrumbs-item-click';
         return str;
     }
 
@@ -147,11 +161,11 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
                             <Fragment key={index}>
                                 <div
                                     onClick={handleClick(item)}
-                                    className={index === (list.length - 1) ? 'current-breadcrumbs breadcrumbs-item' : 'breadcrumbs-item'}
+                                    className={handClassItem(item, index, list)}
                                 >
                                     {item.label}
                                 </div>
-                                {showSeparator && <div className='breadcrumbs-separator'>{separator}</div>}
+                                {showSeparator && <div className="breadcrumbs-separator">{separator}</div>}
                             </Fragment>
                         )
                     })
@@ -159,6 +173,13 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
             </div>
         </Popover>
     }, [open, ref, separator, list, popoverClassName])
+
+    const handStyle = (item: listOptions) => {
+        const obj: any = {};
+        if (maxWidth) obj.maxWidth = maxWidth;
+        if (item.maxWidth) obj.maxWidth = item.maxWidth;
+        return obj;
+    }
 
     return (
         <div
@@ -176,21 +197,22 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
                                     onClick={handleClick(item)}
                                     className="more-breadcrumbs"
                                 >
-                                    <More/>
+                                    <More />
                                 </div>
-                                {showSeparator && <div className='breadcrumbs-separator'>{separator}</div>}
+                                {showSeparator && <div className="breadcrumbs-separator">{separator}</div>}
                             </Fragment>
                         )
                     }
                     return (
                         <Fragment key={index}>
                             <div
+                                style={handStyle(item)}
                                 onClick={handleClick(item)}
-                                className={index === (listCom.length - 1) ? 'current-breadcrumbs breadcrumbs-item' : 'breadcrumbs-item'}
+                                className={handClassItem(item, index, listCom)}
                             >
-                                {item.label}
+                                <AutoTips>{item.label}</AutoTips>
                             </div>
-                            {showSeparator && <div className='breadcrumbs-separator'>{separator}</div>}
+                            {showSeparator && <div className="breadcrumbs-separator">{separator}</div>}
                         </Fragment>
                     )
                 })

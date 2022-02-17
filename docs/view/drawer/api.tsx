@@ -1,0 +1,113 @@
+/**
+ * @author Hanz
+ * @date 2022/2/10 下午4:38
+ * @description drawer api
+ */
+import {RowsData} from '../../components/apiTable';
+
+const apiData: RowsData = [
+    {
+        name: 'open',
+        desc: 'Drawer是否可见',
+        type: `boolean`,
+        default: 'false'
+    },
+    {
+        name: 'defaultOpen',
+        desc: '默认显示Drawer',
+        type: `boolean`,
+        default: 'false'
+    },
+    {
+        name: 'placement',
+        desc: '抽屉的方向',
+        type: `'left' | 'top' | 'right' | 'bottom'`,
+        default: 'right'
+    },
+    {
+        name: 'size',
+        desc: '预设抽屉宽度（或高度），default 378px 和 large 736px',
+        type: 'default | large',
+        default: 'default'
+    },
+    {
+        name: 'autoFocus',
+        desc: '抽屉展开后是否将焦点切换至其 Dom 节点',
+        type: `boolean`,
+        default: 'true'
+    },
+    {
+        name: 'contentWrapperStyle',
+        desc: '可用于设置 Drawer 包裹内容部分的样式',
+        type: 'CSSProperties'
+    },
+    {
+        name: 'destroyOnClose',
+        desc: '关闭时销毁 Drawer 里的子元素',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'forceRender',
+        desc: '预渲染 Drawer 内元素',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'height',
+        desc: '高度, 在 placement 为 top 或 bottom 时使用',
+        type: 'string | number',
+        default: '378'
+    },
+    {
+        name: 'width',
+        desc: '宽度, 在 placement 为 left 或 right 时使用',
+        type: 'string | number',
+        default: '378'
+    },
+    {
+        name: 'keyboard',
+        desc: '是否支持键盘 esc 关闭',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'showMask',
+        desc: '是否展示遮罩',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'maskClosable',
+        desc: '点击蒙层是否允许关闭',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'maskStyle',
+        desc: '遮罩样式',
+        type: 'CSSProperties'
+    },
+    {
+        name: 'wrapperClassName',
+        desc: '最外层容器class',
+        type: 'string'
+    },
+    {
+        name: 'getContainer',
+        desc: '指定 Drawer 挂载的 HTML 节点',
+        type: 'string | HTMLElement | (() => HTMLElement)',
+        default: 'body'
+    },
+    {
+        name: 'afterVisibleChange',
+        desc: '切换抽屉时动画结束后的回调',
+        type: '(open: boolean) => void'
+    },
+    {
+        name: 'onClose',
+        desc: '关闭时回调',
+        type: '(event: React.MouseEvent | React.KeyboardEvent) => void'
+    }
+];
+export default apiData;

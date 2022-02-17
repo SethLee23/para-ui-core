@@ -7,42 +7,64 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
-        name: 'title',
-        desc: 'help title,长度为0的字符串不显示',
-        type: `ReactNode`
-    },
-    {
-        name: 'arrow',
-        desc: '是否显示箭头',
-        type: 'boolean',
+        name: 'open',
+        desc: '显示弹出框',
+        type: `boolean`,
         default: 'false'
     },
     {
-        name: 'interactive',
-        desc: '使工具提示具有交互性，即当用户在 leaveDelay 过期之前将鼠标悬停在工具提示上时不会关闭，',
-        type: 'boolean',
-        default: 'false'
+        name: 'anchorEl',
+        desc: 'HTML元素或返回它的函数。用于设置popover的位置',
+        type: `HTML element | func`
     },
     {
-        name: 'leaveDelay',
-        desc: '在隐藏工具提示之前等待的毫秒数',
-        type: 'ReactNode'
+        name: 'action',
+        desc: '命令式操作的参考。 目前仅支持 updatePosition() 动作',
+        type: `ref`
     },
     {
-        name: 'placement',
-        desc: 'tooltip位置',
-        type: `'bottom-end'
-                    | 'bottom-start'
-                    | 'bottom'
-                    | 'left-end'
-                    | 'left-start'
-                    | 'left'
-                    | 'right-end'
-                    | 'right-start'
-                    | 'right'
-                    | 'top-end'
-                    | 'top-start'
-                    | 'top'`
+        name: 'anchorOrigin',
+        desc: `这是 popover 的 anchorEl 将附加到的锚点上的点。 当anchorReference 为“anchorPosition”时不使用。
+            选项：垂直：[顶部、中心、底部]； 水平：[左，中，右]`,
+        type: `
+                { horizontal: 'center'
+        | 'left'
+        | 'right'
+        | number, vertical: 'bottom'
+        | 'center'
+        | 'top'
+        | number }`,
+        default: `{ vertical: 'top', horizontal: 'left'}`
+    },
+    {
+        name: 'anchorPosition',
+        desc: '这是可用于设置弹出框位置的位置。 坐标相对于应用程序的客户区',
+        type: '{ left: number, top: number }'
+    },
+    {
+        name: 'onClose',
+        desc: '关闭时回调',
+        type: 'function'
+    },
+    {
+        name: 'onEnter',
+        desc: '在组件进入之前触发的回调',
+        type: 'function'
+    },
+    {
+        name: 'onEntered',
+        desc: '在组件进入之后触发的回调',
+        type: 'function'
+    },
+    {
+        name: 'onExit',
+        desc: '在组件退出之前触发回调',
+        type: 'function'
+    },
+    {
+        name: 'onExited',
+        desc: '在组件退出之后触发的回调',
+        type: 'function'
     }
 ];
 export default apiData;
