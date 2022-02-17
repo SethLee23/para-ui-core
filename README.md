@@ -3,6 +3,10 @@
     para-ui/core@2.1.4 发布
         1. 修改 TextField 一个字符时候,删除不会触发onchange事件
         2. 修改 TextField 多行文本下标数字与文字重叠
+        3.【Modal】增加隐藏和自定义标题
+        4. [Breadcrumbs] 面包屑增加最大宽度
+        5. [Breadcrumbs] 面包屑增加不可点击属性disabled
+        6.【Modal】增强actions功能，支持函数
 
 ## 版本: 2.1.3
 
@@ -18,9 +22,9 @@
 
     para-ui/core@2.1.1 发布
         1. 修改para-lib 为 @paraview/lib
-    【table】
-        1. 表格加载更多不显示
-        2. 没有保留上次加载更多数据
+        2.【table】
+            1. 表格加载更多不显示
+            2. 没有保留上次加载更多数据
     
 ## 版本: 2.1.0-alpha3
 

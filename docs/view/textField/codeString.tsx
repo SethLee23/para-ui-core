@@ -13,15 +13,34 @@ const changeValue = (event: React.ChangeEvent<HTMLInputElement>) => {
 }
 
 <TextField
-    label={'输入框(不可控)(外标题)'}
-    placeholder={'请输入'}
-    labelMode={'outside'}
+    label="输入框"
+    placeholder="请输入用户名"
 />
 <TextField
-    labelMode={'inside'}
-    label={'输入框(可控)(内标题)'}
+    label="输入框"
+    value="禁止修改的文案内容"
+    disabled={true}
+/>
+<TextField
+    label={'输入框'}
     value={val}
     onChange={changeValue}
+/>
+<TextField
+    label={'输入框'}
+    placeholder={'请输入'}
+    required={true}
+/>
+<TextField
+    label={'输入框'}
+    placeholder={'请输入'}
+    rightIcon={<Users />}
+/>
+<TextField
+    label="输入框"
+    placeholder="请输入"
+    error={true}
+    helperText="请输入"
 />
 `;
 
@@ -79,8 +98,23 @@ export const lengthTextField = `
 import TextField from '@para-ui/core/TextField';
 
 <TextField
+    label={'输入框'}
     placeholder={'请输入'}
     limitLength={10}
+/>
+<TextField
+    label="请输入"
+    placeholder="请输入"
+    limitLength={20}
+    addonBefore={'addonBefore'}
+    addonAfter={'addonAfter'}
+/>
+<TextField
+    label={'多行文本'}
+    placeholder="请输入"
+    multiline={true}
+    rows={5}
+    limitLength={256}
 />
 `;
 
@@ -160,13 +194,27 @@ export const multilineTextField = `
 import TextField from '@para-ui/core/TextField';
 
 <TextField
+    label={'多行文本'}
     placeholder="请输入"
     multiline={true}
 />
 <TextField
+    label={'多行文本'}
     placeholder="请输入"
     multiline={true}
-    rows={5}
-    limitLength={256}
+    disabled={true}
+/>
+<TextField
+    label={'多行文本'}
+    placeholder="请输入"
+    multiline={true}
+    required={true}
+/>
+<TextField
+    label={'多行文本'}
+    placeholder="请输入"
+    multiline={true}
+    error={true}
+    helperText={'请输入'}
 />
 `;

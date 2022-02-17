@@ -6,9 +6,9 @@ import Menu from './components/layout/menu';
 import Header from './components/layout/header';
 import locales, {languages, defaultLocale, saveDefaultLocale} from './locale/index'
 import ParaUIProvider from "@para-ui/core/ParauiProvider";
-import Container from "@para-ui/core/Container";
-import {Message} from '@para-ui/core/Message';
-import {Confirm} from '@para-ui/core/Modal';
+import Container from "src/Container";
+import {Message} from 'src/Message';
+import {Confirm} from 'src/Modal';
 import {SnackSDK} from "@para-snack/core";
 import Interceptors from './config/interceptors';
 

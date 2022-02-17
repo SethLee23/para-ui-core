@@ -3,16 +3,220 @@
  * @date 2022/2/9 下午5:54
  * @description
  */
-export const SketchCode = `
-import SketchPicker from '@para-ui/core/ColorPicker';
+export const basicModal = `
+import Modal from '@para-ui/core/Modal';
+import Button from '@para-ui/core/Button';
 
-const [color, setColor] = React.useState<any>({});
+const [open, setOpen] = React.useState<boolean>(false);
 
-const handleChange = (color: any) => {
-    console.log(':::::color picker::::', color);
-    setColor({color: color.rgb});
+const showModal = () => {
+    setOpen(true);
 };
 
-<SketchPicker color={color.color} onChange={handleChange}/>
+const handleOk = () => {
+    setOpen(false);
+};
+
+const handleCancel = () => {
+    setOpen(false);
+};
+
+<Button onClick={showModal}>
+    Open Modal
+</Button>
+<Modal open={open} title={'Basic Modal'} onCancel={handleCancel} onOk={handleOk}>
+    <p>Some contents...</p>
+    <p>Some contents...</p>
+    <p>Some contents...</p>
+</Modal>
 `;
+
+export const customHeader = `
+import Modal from '@para-ui/core/Modal';
+import Button from '@para-ui/core/Button';
+
+const [open, setOpen] = React.useState<boolean>(false);
+
+const showModal = () => {
+    setOpen(true);
+};
+
+const handleOk = () => {
+    setOpen(false);
+};
+
+const handleCancel = () => {
+    setOpen(false);
+};
+
+<Button onClick={showModal}>
+    Custom Header
+</Button>
+<Modal open={open} header={<h3>自定义页头</h3>} onCancel={handleCancel} onOk={handleOk}>
+    <p>Some contents...</p>
+    <p>Some contents...</p>
+    <p>Some contents...</p>
+</Modal>
+`;
+
+export const customFooter = `
+import Modal from '@para-ui/core/Modal';
+import Button from '@para-ui/core/Button';
+
+const [open, setOpen] = React.useState<boolean>(false);
+
+const showModal = () => {
+    setOpen(true);
+};
+
+const handleOk = () => {
+    setOpen(false);
+};
+
+const handleCancel = () => {
+    setOpen(false);
+};
+
+<Button onClick={showModal}>
+    Custom Footer
+</Button>
+<Modal open={open}
+       title={'自定义页脚'}
+       actions={<div><Button size={'medium'} onClick={handleOk}>自定义页脚</Button></div>}
+       // actions={(btns: React.ReactNode[]) => {
+       //     btns.unshift(<Button size={'small'}>自定义</Button>);
+       //     return btns;
+       // }}
+       onCancel={handleCancel}
+       onOk={handleOk}>
+    <p>Some contents...</p>
+    <p>Some contents...</p>
+    <p>Some contents...</p>
+</Modal>
+`;
+
+export const actionBtnText = `
+import Modal from '@para-ui/core/Modal';
+import Button from '@para-ui/core/Button';
+
+const [open, setOpen] = React.useState<boolean>(false);
+
+const showModal = () => {
+    setOpen(true);
+};
+
+const handleOk = () => {
+    setOpen(false);
+};
+
+const handleCancel = () => {
+    setOpen(false);
+};
+
+<Button onClick={showModal}>
+    Custom Button Text
+</Button>
+<Modal open={open}
+       title={'自定义按钮文字'}
+       okText={'confirm'}
+       cancelText={'cancel'}
+       onCancel={handleCancel}
+       onOk={handleOk}>
+    <p>Some contents...</p>
+    <p>Some contents...</p>
+    <p>Some contents...</p>
+</Modal>
+`;
+
+export const confirmCode = `
+import {Confirm} from '@para-ui/core/Modal';
+import Button from '@para-ui/core/Button';
+
+const info = () => {
+    Confirm.info({
+        title: 'This is a info message',
+        content: (
+            <div>
+                <p>some messages...some messages...</p>
+                <p>some messages...some messages...</p>
+            </div>
+        ),
+        onOk() {
+        },
+        onCancel() {
+        }
+    });
+};
+
+const success = () => {
+    Confirm.success('some messages...some messages...', () => {
+        console.log(':::success ok');
+    });
+};
+
+const warn = () => {
+    Confirm.warn({
+        title: 'This is a warn message',
+        content: 'some messages...some messages...',
+        showCancel: false,
+        okText: '我知道了'
+    });
+};
+
+const error = () => {
+    Confirm.error({
+        title: 'This is an error message',
+        content: 'some messages...some messages...',
+        closable: true
+    });
+};
+
+const warnWithPromise = async () => {
+    const result = await Confirm.warn({
+        title: 'This is a warn with promise message',
+        content: 'some messages...some messages...',
+    });
+    console.log('warnWithPromise:::', result);
+};
+
+<Button onClick={info}>Info</Button>
+<Button onClick={success}>Success</Button>
+<Button onClick={warn}>Warn</Button>
+<Button onClick={error}>Error</Button>
+<Button onClick={warnWithPromise}>Warn with Promise</Button>
+`;
+
+export const confirmDestroyCode = `
+import {Confirm} from '@para-ui/core/Modal';
+import Button from '@para-ui/core/Button';
+
+const showConfirm = () => {
+    for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+            Confirm.warn({
+                title: '全部销毁',
+                content: <Button variant={'outlined'} onClick={() => destroyAll()}>Click to destroy all</Button>
+            });
+        }, i * 500)
+    }
+};
+
+const showConfirmWithUUID = () => {
+    let uuid: string = '123456';
+    Confirm.warn({
+        title: '销毁实例',
+        uuid: uuid,
+        content: <Button variant={'outlined'} onClick={() => destroyAll(uuid)}>Destroy self</Button>
+    });
+};
+
+const destroyAll = (uuid?: string) => {
+    Confirm.destroyAll?.(uuid);
+};
+
+<Button onClick={showConfirm}>Destroy All</Button>
+<Button onClick={showConfirmWithUUID}>Destroy Self</Button>
+`;
+
+
 

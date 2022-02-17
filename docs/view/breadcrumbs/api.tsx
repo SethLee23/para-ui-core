@@ -12,15 +12,56 @@ const apiData: RowsData = [
         type: 'string'
     },
     {
-        name: 'tips',
-        desc: '超出显示的内容',
+        name: 'popoverClassName',
+        desc: '弹出框样式class样式名',
+        type: 'string'
+    },
+    {
+        name: 'list',
+        desc: '初始化数据',
+        type: 'listOptions[]'
+    },
+    {
+        name: 'separator',
+        desc: '中间符号',
+        type: 'string',
+        default: '/'
+    },
+    {
+        name: 'maxWidth',
+        desc: '每一项最大宽度',
+        type: 'string',
+    },
+    {
+        name: 'isShrink',
+        desc: '是否收缩',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'onClickItem',
+        desc: '点击菜单',
+        type: '(ops: listOptions) => void'
+    }
+];
+
+export const apiDataList: RowsData = [
+    {
+        name: 'label',
+        desc: '每一项显示名',
         type: 'ReactNode'
     },
     {
-        name: 'placement',
-        desc: '定位方向',
-        type: 'top-start | bottom-end | bottom-start | bottom | left-end | left-start | left | right-end | right-start | right | top-end | top',
-        default: 'bottom-start'
+        name: 'maxWidth',
+        desc: '每一项最大宽度',
+        type: 'string'
+    },
+    {
+        name: 'disabled',
+        desc: '是否可点击',
+        type: 'boolean',
+        default: 'false'
     }
-];
+]
+
 export default apiData;

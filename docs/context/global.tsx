@@ -2,8 +2,8 @@
 
 import React from 'react';
 import {LocaleConfig} from '../locale/index'
-import {MessageObject} from '@para-ui/core/Message';
-import {ConfirmObject} from '@para-ui/core/Modal';
+import {MessageObject} from 'src/Message';
+import {ConfirmObject} from 'src/Modal';
 import {SnackSDK} from "@para-snack/core";
 
 interface GlbalProps {
