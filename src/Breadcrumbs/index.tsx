@@ -102,6 +102,7 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
 
     // 点击菜单
     const handleClick = (item: listOptions) => () => {
+        if (item.disabled) return;
         if (item.more === 'more-breadcrumbs') {
             setOpen(true);
         } else {
@@ -125,6 +126,13 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
     const handClass = (): string => {
         let str: string = 'paraui-breadcrumbs ' + classStr;
         if (className) str += ' ' + className;
+        return str;
+    }
+
+    const handClassItem = (item: listOptions, index: number, arr: listOptions[]) => {
+        let str = ' breadcrumbs-item';
+        if (index === (arr.length - 1)) str += ' current-breadcrumbs';
+        if (!item.disabled) str += ' breadcrumbs-item-click';
         return str;
     }
 
@@ -153,7 +161,7 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
                             <Fragment key={index}>
                                 <div
                                     onClick={handleClick(item)}
-                                    className={index === (list.length - 1) ? 'current-breadcrumbs breadcrumbs-item' : 'breadcrumbs-item'}
+                                    className={handClassItem(item, index, list)}
                                 >
                                     {item.label}
                                 </div>
@@ -171,13 +179,6 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
         if (maxWidth) obj.maxWidth = maxWidth;
         if (item.maxWidth) obj.maxWidth = item.maxWidth;
         return obj;
-    }
-
-    const handClassItem = (item: listOptions, index: number) => {
-        let str = ' breadcrumbs-item';
-        if (index === (listCom.length - 1)) str += ' current-breadcrumbs';
-        if (!item.disabled) str += ' breadcrumbs-item-click';
-        return str;
     }
 
     return (
@@ -207,7 +208,7 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
                             <div
                                 style={handStyle(item)}
                                 onClick={handleClick(item)}
-                                className={handClassItem(item, index)}
+                                className={handClassItem(item, index, listCom)}
                             >
                                 <AutoTips>{item.label}</AutoTips>
                             </div>

@@ -3,13 +3,17 @@
  * @date 2022/1/24 下午4:10
  * @description apiTable
  */
-import React, {FC} from 'react';
+import React, {FC, ReactNode} from 'react';
 import Table from 'src/Table';
 import {Anyjson} from 'src/Table/interface';
 import './index.scss';
 
 //api表格属性
 interface Props {
+    /**
+     * 显示标题
+     * */
+    showApi?: boolean;
     /**
      * 表格数据源
      */
@@ -22,6 +26,10 @@ interface Props {
      * 参考链接
      */
     link?: string;
+    /**
+     * 子标题
+     */
+    subTitle?: ReactNode
 }
 
 //数据字段接口
@@ -36,7 +44,7 @@ export type RowsData = Array<{
 
 //api 表格
 const APITable: FC<Props> = (props) => {
-    const {data, hideVersion = true, link} = props;
+    const {data, hideVersion = true, link, subTitle, showApi = true} = props;
     //api 表头
     const defaultHead = [
         {
@@ -79,9 +87,10 @@ const APITable: FC<Props> = (props) => {
     return (
         <div className={'api-table'}>
             <h2>
-                API
-                {link && <a href={link} target='_blank'>参考链接</a>}
+                {showApi && <span>API</span>}
+                {link && <a href={link} target="_blank">参考链接</a>}
             </h2>
+            {subTitle && <p>{subTitle}</p>}
             <Table
                 headData={head}
                 data={data}
