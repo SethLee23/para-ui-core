@@ -28,11 +28,13 @@ export interface TimelineProps {
     data: DataItem[];
     /** 类名 */
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
 }
 
 //时间线
 export const Timeline: FunctionComponent<TimelineProps> = (props: TimelineProps) => {
-    const {align = 'left', data, className} = props;
+    const {align = 'left', data, className, style} = props;
 
     //dot cls
     const makeDotCls = ({dotIcon, disabled}: DataItem) => {
@@ -69,7 +71,7 @@ export const Timeline: FunctionComponent<TimelineProps> = (props: TimelineProps)
     };
 
     return (
-        <MuiTimeline align={align} className={clsx('paraui-timeline', className)}>
+        <MuiTimeline align={align} className={clsx('paraui-timeline', className)} style={style}>
             {renderItems()}
         </MuiTimeline>
     );

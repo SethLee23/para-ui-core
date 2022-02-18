@@ -1,43 +1,60 @@
 import React, {FunctionComponent} from 'react';
 import CodeBox from '../../components/codeBox';
-import DatePicker from 'src/DatePicker';
-import Button from 'src/Button';
+import TimePicker from 'src/TimePicker';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {SketchCode,} from './codeString';
-import apiData from './api';
+import {
+    basicTimePicker,
+    stepTimePicker,
+    use12HoursTimePicker,
+    formatTimePicker,
+    extraTimePicker,
+    rangeTimePicker
+} from './codeString';
+import apiData, {rangePickerExtraApi} from './api';
+import moment, {Moment} from 'moment';
 import './index.scss';
 
 //timePicker
 const ParaTimePicker: FunctionComponent = () => {
-    const [open, setOpen] = React.useState<boolean>(false);
-    const showModal = () => {
-        setOpen(true);
-    };
 
-    const handleOk = () => {
-        setOpen(false);
+    const onChange = (time: Moment | null, timeString: string) => {
+        console.log(time, timeString);
     };
-
-    const handleCancel = () => {
-        setOpen(false);
-    };
+    const format = 'HH:mm';
 
     return (
         <div className={'paraui-timePicker-demo'}>
             <Title name={'时间选择框'}>代码演示</Title>
-            <CodeBox code={SketchCode} title={'基本'} description={'最简单的用法。'}>
-                <Button onClick={showModal}>
-                    Open Modal
-                </Button>
+            <CodeBox code={basicTimePicker} title={'基本'} description={'点击 TimePicker，然后可以在浮层中选择或者输入某一时间。'}>
+                <TimePicker onChange={onChange} defaultOpenValue={moment('00:00:00', 'HH:mm:ss')}/>
+            </CodeBox>
+            <CodeBox code={stepTimePicker} title={'步长选项'}
+                     description={'可以使用 hourStep minuteStep secondStep 按步长展示可选的时分秒。'}>
+                <TimePicker minuteStep={15} secondStep={10}/>
+            </CodeBox>
+            <CodeBox code={use12HoursTimePicker} title={'12 小时制'} description={'12 小时制的时间选择器，默认的 format 为 h:mm:ss a。'}>
+                <section className={'timePicker-code'}>
+                    <TimePicker use12Hours onChange={onChange}/>
+                    <TimePicker use12Hours format="h:mm:ss A" onChange={onChange}/>
+                    <TimePicker use12Hours format="h:mm a" onChange={onChange}/>
+                </section>
+            </CodeBox>
+            <CodeBox code={formatTimePicker} title={'选择时分'}
+                     description={'TimePicker 浮层中的列会随着 format 变化，当略去 format 中的某部分时，浮层中对应的列也会消失。'}>
+                <TimePicker defaultValue={moment('12:08', format)} format={format} showNow={false}/>
+            </CodeBox>
+            <CodeBox code={extraTimePicker} title={'附加内容'} description={'在 TimePicker 选择框底部显示自定义的内容。'}>
+                <TimePicker renderExtraFooter={() => 'extra footer'}/>
+            </CodeBox>
+            <CodeBox code={rangeTimePicker} title={'范围选择器'} description={'通过 TimePicker.RangePicker 使用时间范围选择器。'}>
+                <TimePicker.RangePicker/>
+            </CodeBox>
 
-            </CodeBox>
-            <CodeBox code={SketchCode} title={'基本'} description={'最简单的用法。'}>
-                <Button onClick={showModal}>
-                    Open Modal
-                </Button>
-            </CodeBox>
             <APITable data={apiData}/>
+            <APITable data={rangePickerExtraApi}
+                      showApi={false}
+                      subTitle={'RangePicker 属性与 DatePicker 的 RangePicker 相同。还包含以下属性'}/>
         </div>
     );
 };

@@ -29,6 +29,7 @@ export interface HelpProps {
         | 'top-start'
         | 'top';
     className?: string;
+    style?: React.CSSProperties;
 }
 
 //help

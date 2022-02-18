@@ -3,32 +3,96 @@
  * @date 2022/2/14 2:04 PM
  * @description 源码字符串
  */
-export const basicAutoTips = `
-import AutoTips from '@para-ui/core/AutoTips';
+export const basicRadio = `
+import Radio from '@para-ui/core/Radio';
 
-<div style={{width: '100px'}}>
-   <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
-</div>
+<Radio label={'默认'} />
+<Radio label={'选中'} checked={true} />
+<Radio label={'禁用'} disabled={true} />
+<Radio label={'选中禁用'} disabled={true} checked={true} />
 `;
 
-export const posAutoTips = `
-import AutoTips from '@para-ui/core/AutoTips';
+export const basicRadioGroup = `
+import RadioGroup, {ListProps} from '@para-ui/core/RadioGroup';
+import ButtonGroup from '@para-ui/core/ButtonGroup';
 
-<div style={{width: '100px'}}>
-    <AutoTips
-        placement={"top-start"}
-    >超出超出超出超出超出超出超出超出超出超出</AutoTips>
+const [value, setValue] = useState<any>('1');
+const [size, setSize] = useState<any>('large');
+
+const list: ListProps[] = [
+    {
+        label: '选项1',
+        name: '1'
+    },
+    {
+        label: '选项2',
+        name: '2'
+    },
+    {
+        label: '选项3',
+        name: '3'
+    }
+];
+
+const clickBtnSize = (item: any) => {
+    setSize(item.value)
+}
+
+const onChange = (val: any) => {
+    setValue(val);
+}
+
+<div style={{marginBottom: '20px'}}>
+    <ButtonGroup
+        mode={'text'}
+        onClick={clickBtnSize}
+        data={[
+            {
+                text: '小(small)',
+                value: 'small'
+            },
+            {
+                text: '中(medium)',
+                value: 'medium'
+            },
+            {
+                text: '大(large)',
+                value: 'large'
+            },
+        ]}
+    />
 </div>
-`;
 
-export const contentAutoTips = `
-import AutoTips from '@para-ui/core/AutoTips';
-
-<div style={{width: '100px'}}>
-   <AutoTips
-       tips={
-          <div>自定义超出内容</div>
-       }                 
-   >超出超出超出超出超出超出超出超出超出超出</AutoTips>
-</div>
+<RadioGroup
+    size={size}
+    label={'单选框组'}
+    list={list}
+    onChange={onChange}
+    value={value}
+/>
+<RadioGroup
+    size={size}
+    required={true}
+    label={'单选框组(必填)'}
+    list={list}
+    onChange={onChange}
+    value={value}
+/>
+<RadioGroup
+    size={size}
+    label={'单选框组(错误)'}
+    error={true}
+    helperText={'请选择'}
+    list={list}
+    onChange={onChange}
+    value={value}
+/>
+<RadioGroup
+    row={false}
+    size={size}
+    label={'单选框组(竖向)'}
+    list={list}
+    onChange={onChange}
+    value={value}
+/>
 `;

@@ -28,9 +28,24 @@
     line-height: 1;
   }
 
+  &.radio-group-column {
+    & > .radio-group-content {
+      display: flex;
+      flex-direction: column;
+
+      & > .paraui-radio {
+        margin-bottom: 8px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+
   // 错误
   &.radio-group-error {
-    & > .check-box-group-error-text {
+    & > .radio-group-error-text {
       color: $C1;
     }
   }
