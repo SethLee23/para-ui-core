@@ -7,7 +7,7 @@ import React, {FunctionComponent, ReactNode, useEffect, useState} from 'react';
 import Radio, {RadioProps} from '../Radio';
 import './index.scss'
 
-interface ListProps extends RadioProps {
+export interface ListProps extends RadioProps {
     [name: string]: any;
 }
 
@@ -78,6 +78,18 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
         onChange && onChange(name, item);
     }
 
+    const handLabel = () => {
+        if (label || required) {
+            return (
+                <label className="radio-group-label">
+                    {label}
+                    {required && <span className="required-char">*</span>}
+                </label>
+            )
+        }
+        return null;
+    }
+
     // 处理class
     const handClass = (): string => {
         let str: string = 'paraui-radio-group';
@@ -86,16 +98,14 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
         if (error) str += ' radio-group-error';
         if (disabled) str += ' radio-group-disabled';
         if (row) str += ' radio-group-row';
+        else str += ' radio-group-column';
         return str;
     }
 
     return (
         <div className={handClass()}>
-            <label className='radio-group-label'>
-                {label}
-                {required && <span className="required-char">*</span>}
-            </label>
-            <div className='radio-group-content'>
+            {handLabel()}
+            <div className="radio-group-content">
                 {
                     list.map((item: ListProps, index: number) => {
                         return (
@@ -111,7 +121,7 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
                     })
                 }
             </div>
-            {helperText && <p className='radio-group-error-text'>{helperText}</p>}
+            {helperText && <p className="radio-group-error-text">{helperText}</p>}
         </div>
     );
 }

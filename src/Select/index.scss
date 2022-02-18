@@ -535,16 +535,18 @@
     & > div {
       & .select-popover-content {
         & > .select-popover-search {
-          height: 28px
+          height: 28px;
         }
 
         & > .select-popover-list {
           & .select-popover-list-item {
+            height: 28px;
             line-height: 28px;
           }
 
           & > .select-popover-list-group {
             & .select-popover-list-group-label {
+              height: 28px;
               line-height: 28px;
             }
           }
@@ -558,17 +560,19 @@
     & > div {
       & .select-popover-content {
         & > .select-popover-search {
-          height: 32px
+          height: 32px;
         }
 
         & > .select-popover-list {
           & .select-popover-list-item {
+            height: 32px;
             line-height: 32px;
           }
 
           & > .select-popover-list-group {
             & .select-popover-list-group-label {
               line-height: 32px;
+              height: 32px;
             }
           }
         }
@@ -581,16 +585,18 @@
     & > div {
       & .select-popover-content {
         & > .select-popover-search {
-          height: 36px
+          height: 36px;
         }
 
         & > .select-popover-list {
           & .select-popover-list-item {
+            height: 36px;
             line-height: 36px;
           }
 
           & > .select-popover-list-group {
             & .select-popover-list-group-label {
+              height: 36px;
               line-height: 36px;
             }
           }

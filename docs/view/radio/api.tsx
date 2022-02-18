@@ -12,15 +12,116 @@ const apiData: RowsData = [
         type: 'string'
     },
     {
-        name: 'tips',
-        desc: '超出显示的内容',
+        name: 'label',
+        desc: '标题',
         type: 'ReactNode'
     },
     {
-        name: 'placement',
-        desc: '定位方向',
-        type: 'top-start | bottom-end | bottom-start | bottom | left-end | left-start | left | right-end | right-start | right | top-end | top',
-        default: 'bottom-start'
+        name: 'size',
+        desc: '尺寸',
+        type: 'small | medium | large',
+        default: 'large'
+    },
+    {
+        name: 'defaultChecked',
+        desc: '默认值  有值不受控组件 初始化第一次',
+        type: 'boolean'
+    },
+    {
+        name: 'checked',
+        desc: '默认值 有值受控组件',
+        type: 'boolean'
+    },
+    {
+        name: 'disabled',
+        desc: '禁用',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'inputProps',
+        desc: 'input身上的所有属性',
+        type: 'object'
+    },
+    {
+        name: 'onChange',
+        desc: '改变事件',
+        type: '(e: any, checked: boolean) => void'
     }
 ];
+
+export const apiDataGroup: RowsData = [
+    {
+        name: 'className',
+        desc: 'class样式名',
+        type: 'string'
+    },
+    {
+        name: 'label',
+        desc: '标题',
+        type: 'ReactNode'
+    },
+    {
+        name: 'size',
+        desc: '尺寸',
+        type: 'small | medium | large',
+        default: 'large'
+    },
+    {
+        name: 'disabled',
+        desc: '禁用',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'required',
+        desc: '是否必填',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'row',
+        desc: '布局方式 横向/竖向',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'error',
+        desc: '是否显示错误',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'helperText',
+        desc: '错误提示',
+        type: 'ReactNode',
+    },
+    {
+        name: 'defaultValue',
+        desc: '默认值 不受控',
+        type: 'any',
+    },
+    {
+        name: 'value',
+        desc: '默认值 受控',
+        type: 'any',
+    },
+    {
+        name: 'id',
+        desc: '选中选值的key,默认name',
+        type: 'string',
+        default: 'name'
+    },
+    {
+        name: 'list',
+        desc: '选项数据',
+        type: 'RadioProps[]',
+    },
+    {
+        name: 'onChange',
+        desc: '改变值',
+        type: '(val: any, item?: ListProps) => void',
+    }
+]
+
 export default apiData;

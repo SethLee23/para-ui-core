@@ -26,7 +26,7 @@ export interface RadioProps {
         checked?: any;
         [name: string]: any;
     };
-    /** 改变时间 */
+    /** 改变事件 */
     onChange?: (e: any, checked: boolean) => void;
 
     [name: string]: any;

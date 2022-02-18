@@ -28,6 +28,21 @@
     line-height: 1;
   }
 
+  &.check-box-group-column {
+    & > .check-box-group-content {
+      display: flex;
+      flex-direction: column;
+
+      & > .paraui-check-box {
+        margin-bottom: 8px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+
   // 错误
   &.check-box-group-error {
     & > .check-box-group-error-text {

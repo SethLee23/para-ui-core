@@ -1,27 +1,135 @@
-import React, {FunctionComponent} from 'react';
+import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
-import AutoTips from 'src/AutoTips';
+import Checkbox from 'src/Checkbox';
+import CheckboxGroup, {ListProps} from 'src/CheckboxGroup';
+import ButtonGroup from 'src/ButtonGroup';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicAutoTips} from './codeString';
-import apiData from './api';
+import {basicCheckbox, basicCheckboxGroup} from './codeString';
+import apiData, {apiDataGroup} from './api';
 import './index.scss';
 
+const list: ListProps[] = [
+    {
+        label: '选项1',
+        name: '1'
+    },
+    {
+        label: '选项2',
+        name: '2'
+    },
+    {
+        label: '选项3',
+        name: '3'
+    }
+];
+
 const ParaCheckbox: FunctionComponent = () => {
+    const [value, setValue] = useState<any[]>(['1']);
+    const [size, setSize] = useState<any>('large');
+
+    const clickBtnSize = (item: any) => {
+        setSize(item.value)
+    }
+    const onChange = (val: any) => {
+        setValue(val);
+    }
+
     return (
         <div className={'paraui-checkbox-demo'}>
-            <Title name={'面包屑'}>代码演示</Title>
+            <Title name={'复选框'}>代码演示</Title>
             <CodeBox
-                code={basicAutoTips}
+                code={basicCheckbox}
                 title={'基本'}
-                description={'当文本超出外容器,自动...,鼠标移入显示。'}
+                description={'最简单的用法。'}
             >
-                <div style={{width: '100px'}}>
-                    <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
-                </div>
+                <Checkbox
+                    label="默认"
+                />
+                <Checkbox
+                    label="选中"
+                    checked={true}
+                />
+                <Checkbox
+                    label="半选"
+                    indeterminate={true}
+                />
+                <br />
+                <Checkbox
+                    label="默认"
+                    disabled={true}
+                />
+                <Checkbox
+                    label="选中"
+                    checked={true}
+                    disabled={true}
+                />
+                <Checkbox
+                    label="半选"
+                    indeterminate={true}
+                    disabled={true}
+                />
             </CodeBox>
-
-            <APITable data={apiData}/>
+            <CodeBox
+                code={basicCheckboxGroup}
+                title={'复选框组'}
+                description={'复选框组。'}
+            >
+                <div style={{marginBottom: '20px'}}>
+                    <ButtonGroup
+                        mode={'text'}
+                        onClick={clickBtnSize}
+                        data={[
+                            {
+                                text: '小(small)',
+                                value: 'small'
+                            },
+                            {
+                                text: '中(medium)',
+                                value: 'medium'
+                            },
+                            {
+                                text: '大(large)',
+                                value: 'large'
+                            },
+                        ]}
+                    />
+                </div>
+                <CheckboxGroup
+                    label={'复选框组'}
+                    list={list}
+                    onChange={onChange}
+                    value={value}
+                    size={size}
+                />
+                <CheckboxGroup
+                    required={true}
+                    label={'复选框组'}
+                    list={list}
+                    onChange={onChange}
+                    value={value}
+                    size={size}
+                />
+                <CheckboxGroup
+                    label={'复选框组'}
+                    error={true}
+                    helperText={'请选择'}
+                    list={list}
+                    onChange={onChange}
+                    value={value}
+                    size={size}
+                />
+                <CheckboxGroup
+                    label={'复选框组'}
+                    row={false}
+                    list={list}
+                    onChange={onChange}
+                    value={value}
+                    size={size}
+                />
+            </CodeBox>
+            <APITable data={apiData} subTitle={'CheckboxProps'} />
+            <APITable data={apiDataGroup} subTitle={'CheckboxGroup'} showApi={false} />
         </div>
     );
 };
