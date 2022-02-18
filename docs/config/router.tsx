@@ -40,6 +40,10 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         {label: '气泡确认框', type: 'router', path: '/popConfirm', component: lazy(() => import('../view/popConfirm'))},
         {label: '日期选择框', type: 'router', path: '/datePicker', component: lazy(() => import('../view/datePicker'))},
         {label: '时间选择框', type: 'router', path: '/timePicker', component: lazy(() => import('../view/timePicker'))},
+        {label: '通知提醒框', type: 'router', path: '/notification', component: lazy(() => import('../view/notification'))},
+        {label: '上传', type: 'router', path: '/upload', component: lazy(() => import('../view/upload'))},
+        {label: '树形控件', type: 'router', path: '/tree', component: lazy(() => import('../view/tree'))},
+        {label: '组合选择器', type: 'router', path: '/comboSelect', component: lazy(() => import('../view/comboSelect'))},
     ];
 }
 
