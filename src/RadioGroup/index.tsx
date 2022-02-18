@@ -86,6 +86,7 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
         if (error) str += ' radio-group-error';
         if (disabled) str += ' radio-group-disabled';
         if (row) str += ' radio-group-row';
+        else str += ' radio-group-column';
         return str;
     }
 

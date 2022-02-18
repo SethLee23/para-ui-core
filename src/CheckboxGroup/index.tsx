@@ -92,16 +92,17 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
         if (error) str += ' check-box-group-error';
         if (disabled) str += ' check-box-group-disabled';
         if (row) str += ' check-box-group-row';
+        else str += ' check-box-group-column';
         return str;
     }
 
     return (
         <div className={handClass()}>
-            <label className='check-box-group-label'>
+            <label className="check-box-group-label">
                 {label}
                 {required && <span className="required-char">*</span>}
             </label>
-            <div className='check-box-group-content'>
+            <div className="check-box-group-content">
                 {
                     list.map((item: ListProps, index: number) => {
                         return (
@@ -117,7 +118,7 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
                     })
                 }
             </div>
-            {helperText && <p className='check-box-group-error-text'>{helperText}</p>}
+            {helperText && <p className="check-box-group-error-text">{helperText}</p>}
         </div>
     );
 }

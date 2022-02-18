@@ -20,16 +20,6 @@
 
   & > .radio-group-content {
     line-height: 0;
-    display: flex;
-    flex-direction: column;
-
-    & > .paraui-radio {
-      margin-bottom: 8px;
-
-      &:last-child {
-        margin-bottom: 0;
-      }
-    }
   }
 
   & > .radio-group-error-text {
@@ -38,12 +28,17 @@
     line-height: 1;
   }
 
-  &.radio-group-row {
+  &.radio-group-column {
     & > .radio-group-content {
-      flex-direction: row;
+      display: flex;
+      flex-direction: column;
 
       & > .paraui-radio {
-        margin-bottom: 0;
+        margin-bottom: 8px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
       }
     }
   }

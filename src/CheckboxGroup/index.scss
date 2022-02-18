@@ -20,16 +20,6 @@
 
   & > .check-box-group-content {
     line-height: 0;
-    display: flex;
-    flex-direction: column;
-
-    & > .paraui-check-box {
-      margin-bottom: 8px;
-
-      &:last-child {
-        margin-bottom: 0;
-      }
-    }
   }
 
   & > .check-box-group-error-text {
@@ -40,10 +30,15 @@
 
   &.check-box-group-row {
     & > .check-box-group-content {
-      flex-direction: row;
+      display: flex;
+      flex-direction: column;
 
       & > .paraui-check-box {
-        margin-bottom: 0;
+        margin-bottom: 8px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
       }
     }
   }
