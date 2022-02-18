@@ -67,6 +67,8 @@ export interface SliderBaseProps {
     tipFormatter?: null | ((value?: number) => React.ReactNode);
     /** 类名 */
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
     /** tooltip 是否始终显示 */
     tooltipVisible?: boolean;
     /** tooltip 显示位置 */
