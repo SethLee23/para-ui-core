@@ -530,6 +530,12 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
             if (classSearchOne) str += ' ' + classSearchOne;
             return str;
         }
+        const handText = (item: any) => {
+            if (typeof item === 'object' && item !== null) {
+                return item[showSelectName]
+            }
+            return item;
+        }
         return (
             <div className={handSelectContentClass()}
                 style={{width: (selectPosDom && selectPosDom.current ? selectPosDom.current.offsetWidth : 0) + 'px'}}
@@ -544,7 +550,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                                 data-val={JSON.stringify(item)}
                             >
                                 {renderSelectItem ? renderSelectItem(item) :
-                                    <AutoTips>{item[showSelectName]}</AutoTips>}
+                                    <AutoTips>{handText(item)}</AutoTips>}
                             </div>
                         )
                     })

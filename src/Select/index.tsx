@@ -46,7 +46,7 @@ export interface SelectProps {
     error?: boolean;
     /** 错误文本 */
     helperText?: ReactNode;
-    /** 下拉选项 {label: ReactNode, value: any}*/
+    /** 下拉选项 {label: ReactNode, value: any, children: any[]}*/
     list: any[];
     /** 显示名字段 */
     showName?: string;
@@ -191,9 +191,10 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
 
     // 计算下拉选项,处理下拉选项json
     useEffect(() => {
+        const listHand: any[] = handList(list);
         const json: any = {};
-        for (let i = 0, l = list.length; i < l; i++) {
-            const item: any = list[i];
+        for (let i = 0, l = listHand.length; i < l; i++) {
+            const item: any = listHand[i];
             if (item[childrenName] && item[childrenName].length > 0) {
                 const childArr: any = item[childrenName];
                 for (let j = 0, k = childArr.length; j < k; j++) {
@@ -252,10 +253,12 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             setLoading(true)
             if (props.fetchSuggestions) {
                 props.fetchSuggestions && props.fetchSuggestions(searchValue, (data: any[]) => {
-                    handSelectList(data);
+                    const listHand: any[] = handList(data);
+                    handSelectList(listHand);
                 })
             } else {
-                handSelectList(list);
+                const listHand: any[] = handList(list);
+                handSelectList(listHand);
             }
         }, 100)
     }, [search, searchValue, list]);
@@ -286,9 +289,28 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     // 是否计算搜索框长度
     useEffect(() => {
         if (disabled === true) return
-        // 多选,搜索框在文本框里面,可输入,不是禁用 需要计算搜索框大小
-        if (multiple && (searchModel === 'outside' || input)) handInputLength(searchValue);
+        if (multiple && searchModel === 'outside') handInputLength(searchValue);
     }, [searchValue, multiple, disabled, searchModel, input])
+
+    /**
+     * 处理初始化数据,让list支持传入字符串
+     * 把数组转换成,组件能接收的格式
+     * */
+    const handList = (arr: any[]) => {
+        const handArr: any[] = [];
+        for (let i = 0, l = arr.length; i < l; i++) {
+            const item: any = arr[i];
+            if (typeof item === 'object' && item !== null) {
+                handArr.push(item)
+            } else {
+                const obj: any = {}
+                obj[showName] = item;
+                obj[showValue] = item;
+                handArr.push(obj)
+            }
+        }
+        return handArr;
+    }
 
     /**
      * 处理下拉内容
@@ -751,7 +773,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const handInput = (type: 'radio' | 'check') => {
         if (disabled === true) return null;
         const str: string = `${type}-search-outside`;
-        if ((search && searchModel === 'outside') || input) {
+        if (((search || input) && searchModel === 'outside')) {
             return (
                 <input
                     className={str}

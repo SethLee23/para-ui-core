@@ -77,6 +77,8 @@ const list1: any[] = [
 const ParaSelect: FunctionComponent = () => {
     const [valueCheck, setValueCheck] = useState<any>([]);
     const [valueRadio, setValueRadio] = useState<any>('');
+    const [valueCheck1, setValueCheck1] = useState<any>([]);
+    const [valueRadio1, setValueRadio1] = useState<any>('');
     const [size, setSize] = useState<any>('large');
 
     const clickBtnSize = (item: any) => {
@@ -89,6 +91,14 @@ const ParaSelect: FunctionComponent = () => {
 
     const changeCheck = (val: any, e: any) => {
         setValueCheck(val);
+    }
+
+    const changeRadio1 = (val: any, e: any) => {
+        setValueRadio1(val);
+    }
+
+    const changeCheck1 = (val: any, e: any) => {
+        setValueCheck1(val);
     }
 
     const fetchSuggestions = (val: string, cb: Function) => {
@@ -215,7 +225,7 @@ const ParaSelect: FunctionComponent = () => {
             <CodeBox
                 code={searchSelect}
                 title={'搜索'}
-                description={'下拉框带搜索,默认搜索,通过label筛选。也可以通过fetchSuggestions参数自定义筛选,立即返回没有loading,延迟返回则会有loading状态'}
+                description={'下拉框带搜索,默认搜索,通过label筛选。也可以通过fetchSuggestions参数自定义筛选,立即返回没有loading,延迟返回则会有loading状态。'}
             >
                 <div className="paraui-select-demo-item">
                     <h3>单选</h3>
@@ -276,6 +286,39 @@ const ParaSelect: FunctionComponent = () => {
                         search={true}
                         multiple={true}
                         fetchSuggestions={fetchSuggestions}
+                    />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={searchSelect}
+                title={'回车输入'}
+                description={'下拉框回车输入'}
+            >
+                <div className="paraui-select-demo-item">
+                    <h3>单选</h3>
+                    <Select
+                        label="下拉框(回车输入)"
+                        placeholder="请选择"
+                        list={list1}
+                        value={valueRadio1}
+                        onChange={changeRadio1}
+                        search={true}
+                        input={true}
+                        searchModel={"outside"}
+                    />
+                </div>
+                <div className="paraui-select-demo-item">
+                    <h3>多选</h3>
+                    <Select
+                        label="下拉框(回车输入)"
+                        placeholder="请选择"
+                        list={list1}
+                        value={valueCheck1}
+                        onChange={changeCheck1}
+                        search={true}
+                        multiple={true}
+                        input={true}
+                        searchModel={"outside"}
                     />
                 </div>
             </CodeBox>
