@@ -3,7 +3,7 @@
  * @date 2021/8/10 14:24
  * @description 菜单参数
  */
-import {ReactNode} from 'react';
+import React, {ReactNode} from 'react';
 
 /** 菜单类型 */
 export type MenuListTypeType = 'redirect' | 'router' | "iframe" | "snack" | "snackPage";
@@ -118,6 +118,8 @@ export interface FooterExpansionProps {
 export interface MenuProps {
     /** 样式class */
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
     /** 颜色 */
     color?: ColorType;
     /** 展开 / 收起 */

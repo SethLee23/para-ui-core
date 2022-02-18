@@ -58,6 +58,8 @@ export interface ModalProps {
     fullScreen?: boolean; //全屏
     /**自定义大小*/
     customizeSize?: React.CSSProperties; //自定义大小
+    /**自定义大小 兼容customizeSize*/
+    style?: React.CSSProperties;
 }
 
 //Modal 对话框
@@ -84,6 +86,7 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
         disableEnforceFocus = true,
         fullScreen = false,
         customizeSize,
+        style,
         ...restProps
     } = props;
 
@@ -118,9 +121,9 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
             return {paper: sizeMap['fullScreen']};
         return {paper: sizeMap[size]};
     };
-    //自定义大小 React.CSSProperties
+    //自定义样式
     const getCStyle = () => {
-        if (customizeSize) return customizeSize;
+        return {...customizeSize, ...style};
     };
 
     useEffect(() => {

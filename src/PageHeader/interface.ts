@@ -3,7 +3,7 @@
  * @date 2021/8/10 14:24
  * @description 菜单参数
  */
-import {ReactNode} from 'react';
+import React, {ReactNode} from 'react';
 
 /** 菜单类型 */
 export type MenuListTypeType = 'redirect' | 'router' | "iframe" | "snack" | "snackPage";
@@ -170,6 +170,8 @@ export interface FooterProps {
 export interface PageHeaderProps {
     /** 样式class */
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
     /** 当前选中菜单 */
     selectMenu?: string;
     /** 左侧自定义内容 */

@@ -1,27 +1,114 @@
-import React, {FunctionComponent} from 'react';
+import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
-import AutoTips from 'src/AutoTips';
+import Radio from 'src/Radio';
+import RadioGroup, {ListProps} from 'src/RadioGroup';
+import ButtonGroup from 'src/ButtonGroup';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicAutoTips} from './codeString';
-import apiData from './api';
+import {basicRadio, basicRadioGroup} from './codeString';
+import apiData, {apiDataGroup} from './api';
 import './index.scss';
 
+const list: ListProps[] = [
+    {
+        label: '选项1',
+        name: '1'
+    },
+    {
+        label: '选项2',
+        name: '2'
+    },
+    {
+        label: '选项3',
+        name: '3'
+    }
+];
+
 const ParaRadio: FunctionComponent = () => {
+    const [value, setValue] = useState<any>('1');
+    const [size, setSize] = useState<any>('large');
+
+    const clickBtnSize = (item: any) => {
+        setSize(item.value)
+    }
+
+    const onChange = (val: any) => {
+        setValue(val);
+    }
+
     return (
         <div className={'paraui-radio-demo'}>
-            <Title name={'面包屑'}>代码演示</Title>
+            <Title name={'单选框'}>代码演示</Title>
             <CodeBox
-                code={basicAutoTips}
+                code={basicRadio}
                 title={'基本'}
-                description={'当文本超出外容器,自动...,鼠标移入显示。'}
+                description={'最简单的用法。'}
             >
-                <div style={{width: '100px'}}>
-                    <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
-                </div>
+                <Radio label={'默认'} />
+                <Radio label={'选中'} checked={true} />
+                <Radio label={'禁用'} disabled={true} />
+                <Radio label={'选中禁用'} disabled={true} checked={true} />
             </CodeBox>
-
-            <APITable data={apiData}/>
+            <CodeBox
+                code={basicRadioGroup}
+                title={'单选框组'}
+                description={'单选框组。'}
+            >
+                <div style={{marginBottom: '20px'}}>
+                    <ButtonGroup
+                        mode={'text'}
+                        onClick={clickBtnSize}
+                        data={[
+                            {
+                                text: '小(small)',
+                                value: 'small'
+                            },
+                            {
+                                text: '中(medium)',
+                                value: 'medium'
+                            },
+                            {
+                                text: '大(large)',
+                                value: 'large'
+                            },
+                        ]}
+                    />
+                </div>
+                <RadioGroup
+                    size={size}
+                    label={'单选框组'}
+                    list={list}
+                    onChange={onChange}
+                    value={value}
+                />
+                <RadioGroup
+                    size={size}
+                    required={true}
+                    label={'单选框组(必填)'}
+                    list={list}
+                    onChange={onChange}
+                    value={value}
+                />
+                <RadioGroup
+                    size={size}
+                    label={'单选框组(错误)'}
+                    error={true}
+                    helperText={'请选择'}
+                    list={list}
+                    onChange={onChange}
+                    value={value}
+                />
+                <RadioGroup
+                    row={false}
+                    size={size}
+                    label={'单选框组(竖向)'}
+                    list={list}
+                    onChange={onChange}
+                    value={value}
+                />
+            </CodeBox>
+            <APITable data={apiData} subTitle={'RadioProps'} />
+            <APITable data={apiDataGroup} subTitle={'RadioGroup'} showApi={false} />
         </div>
     );
 };

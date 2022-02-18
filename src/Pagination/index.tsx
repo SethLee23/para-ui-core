@@ -25,6 +25,8 @@ import './index.scss';
 * */
 export interface PaginationProps {
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
     type?: 'simple' | 'complex',
     total?: number;
     rowsPerPage?: number[];
@@ -43,6 +45,7 @@ interface listProps {
 export const Pagination: FunctionComponent<PaginationProps> = (props: PaginationProps) => {
     const {
         className,
+        style,
         type = 'simple',
         total = 0,
         rowsPerPage = [10, 20, 30],
@@ -256,7 +259,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
     }
 
     return (
-        <div className={handClass()}>
+        <div className={handClass()} style={style}>
             {type === 'complex' && TotalMemo}
             {CurrentPageMemo}
             {PageLineMemo}

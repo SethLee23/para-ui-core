@@ -52,9 +52,7 @@ function App(props: IProps) {
                 <ParaUIProvider>
                     <Container
                         className="para-react"
-                        leftStyle={{width: '64px'}}
                         topStyle={{height: '60px'}}
-                        rightStyle={{height: 'calc(100% - 60px)'}}
                         type={"ltrb"}
                         left={<Menu/>}
                         right={<Router/>}

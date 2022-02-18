@@ -16,7 +16,8 @@ export const PageHeader: FunctionComponent<PageHeaderProps> = (props: PageHeader
         footerProps,
         selectMenu,
         onClickMenu,
-        className
+        className,
+        style
     } = props;
 
     const LeftMemo = useMemo(() => {
@@ -43,7 +44,7 @@ export const PageHeader: FunctionComponent<PageHeaderProps> = (props: PageHeader
     }
 
     return (
-        <div className={handClass()}>
+        <div className={handClass()} style={style}>
             {/* 左侧内容 */}
             {LeftMemo}
             {/* 菜单 */}

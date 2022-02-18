@@ -12,7 +12,7 @@ import './index.scss';
 
 //drawer 抽屉
 export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
-    const {className, onClose, destroyOnClose = false, ...restProps} = props;
+    const {className, onClose, destroyOnClose = false, style, ...restProps} = props;
     const [DKey, setDKey] = React.useState(UUID());
 
     //设置drawer width、height
@@ -46,6 +46,7 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
             key={DKey}
             {...restProps}
             {...getOffsetStyle()}
+            style={style}
             prefixCls={'paraui-drawer'}
             className={clsx('paraui-drawer', props.className)}
             onClose={handleClose}

@@ -49,6 +49,8 @@ export interface PopConfirmProps {
     placement?: TooltipProps['placement'];
     /** cls*/
     className?: string;
+    /** 自定义样式*/
+    style?: React.CSSProperties;
     /** 子节点*/
     children?: ReactNode;
 }
@@ -77,6 +79,7 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
         cancelButtonProps,
         placement = 'bottom',
         className,
+        style,
         children,
         open = false,
         controllable = false
@@ -126,7 +129,8 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
 
     //渲染内容
     const renderOverlay = (
-        <div className={clsx('popconfirm-wrapper')} onClick={(evt: React.MouseEvent) => evt.stopPropagation()}>
+        <div className={clsx('popconfirm-wrapper')} onClick={(evt: React.MouseEvent) => evt.stopPropagation()}
+             style={style}>
             <div className={'popconfirm-message'}>
                 <span className={'popconfirm-message-icon'}>
                     {icon || iconMapping[type]}

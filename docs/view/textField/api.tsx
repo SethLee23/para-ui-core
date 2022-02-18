@@ -139,7 +139,7 @@ const apiData: RowsData = [
     },
     {
         name: 'fetchSuggestions',
-        desc: '返回输入建议的方法，仅当你的输入建议数据 resolve 时，通过调用 callback(data:[]) 来返回它',
+        desc: '返回输入建议的方法，仅当你的输入建议数据 resolve 时，通过调用 callback(data:[]) 来返回它, 返回的数据可以是对象数组,也可以是单值数组',
         type: '(val: string, cb: (data: any[]) => void) => void'
     },
     {

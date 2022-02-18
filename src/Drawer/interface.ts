@@ -43,6 +43,7 @@ export interface DrawerProps {
     maskClosable?: boolean;
     /** 遮罩样式 */
     maskStyle?: React.CSSProperties;
+    style?: React.CSSProperties;
     /** 变化时回调 */
     onChange?: (open: boolean) => void;
     /** transition end 回调 */

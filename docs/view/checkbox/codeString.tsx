@@ -3,32 +3,117 @@
  * @date 2022/2/14 2:04 PM
  * @description 源码字符串
  */
-export const basicAutoTips = `
-import AutoTips from '@para-ui/core/AutoTips';
+export const basicCheckbox = `
+import Checkbox from '@para-ui/core/Checkbox';
 
-<div style={{width: '100px'}}>
-   <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
-</div>
+<Checkbox
+    label="默认"
+/>
+<Checkbox
+    label="选中"
+    checked={true}
+/>
+<Checkbox
+    label="半选"
+    indeterminate={true}
+/>
+<br />
+<Checkbox
+    label="默认"
+    disabled={true}
+/>
+<Checkbox
+    label="选中"
+    checked={true}
+    disabled={true}
+/>
+<Checkbox
+    label="半选"
+    indeterminate={true}
+    disabled={true}
+/>
 `;
 
-export const posAutoTips = `
-import AutoTips from '@para-ui/core/AutoTips';
+export const basicCheckboxGroup = `
+import CheckboxGroup, {ListProps} from '@para-ui/core/CheckboxGroup';
+import ButtonGroup from '@para-ui/core/ButtonGroup';
 
-<div style={{width: '100px'}}>
-    <AutoTips
-        placement={"top-start"}
-    >超出超出超出超出超出超出超出超出超出超出</AutoTips>
+const [value, setValue] = useState<any>('1');
+const [size, setSize] = useState<any>('large');
+
+const list: ListProps[] = [
+    {
+        label: '选项1',
+        name: '1'
+    },
+    {
+        label: '选项2',
+        name: '2'
+    },
+    {
+        label: '选项3',
+        name: '3'
+    }
+];
+
+const clickBtnSize = (item: any) => {
+    setSize(item.value)
+}
+
+const onChange = (val: any) => {
+    setValue(val);
+}
+
+<div style={{marginBottom: '20px'}}>
+    <ButtonGroup
+        mode={'text'}
+        onClick={clickBtnSize}
+        data={[
+            {
+                text: '小(small)',
+                value: 'small'
+            },
+            {
+                text: '中(medium)',
+                value: 'medium'
+            },
+            {
+                text: '大(large)',
+                value: 'large'
+            },
+        ]}
+    />
 </div>
-`;
-
-export const contentAutoTips = `
-import AutoTips from '@para-ui/core/AutoTips';
-
-<div style={{width: '100px'}}>
-   <AutoTips
-       tips={
-          <div>自定义超出内容</div>
-       }                 
-   >超出超出超出超出超出超出超出超出超出超出</AutoTips>
-</div>
+<CheckboxGroup
+    label={'复选框组'}
+    list={list}
+    onChange={onChange}
+    value={value}
+    size={size}
+/>
+<CheckboxGroup
+    required={true}
+    label={'复选框组'}
+    list={list}
+    onChange={onChange}
+    value={value}
+    size={size}
+/>
+<CheckboxGroup
+    label={'复选框组'}
+    error={true}
+    helperText={'请选择'}
+    list={list}
+    onChange={onChange}
+    value={value}
+    size={size}
+/>
+<CheckboxGroup
+    label={'复选框组'}
+    row={false}
+    list={list}
+    onChange={onChange}
+    value={value}
+    size={size}
+/>
 `;

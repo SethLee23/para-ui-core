@@ -8,13 +8,15 @@ import Checkbox, {CheckboxProps} from '../Checkbox';
 import {DeepClone} from '@paraview/lib';
 import './index.scss'
 
-interface ListProps extends CheckboxProps {
+export interface ListProps extends CheckboxProps {
     [name: string]: any;
 }
 
 export interface CheckboxGroupProps {
     /** 样式class */
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
     /** 标题 */
     label?: ReactNode;
     /** 大小 */
@@ -53,7 +55,8 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
         id = 'name',
         list,
         className = '',
-        onChange
+        onChange,
+        style
     } = props;
     const [valueCom, setValueCom] = useState<any>([]);
 
@@ -84,6 +87,18 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
         onChange && onChange(arr);
     }
 
+    const handLabel = () => {
+        if (label || required) {
+            return (
+                <label className="check-box-group-label">
+                    {label}
+                    {required && <span className="required-char">*</span>}
+                </label>
+            )
+        }
+        return null;
+    }
+
     // 处理class
     const handClass = (): string => {
         let str: string = 'paraui-check-box-group';
@@ -92,16 +107,14 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
         if (error) str += ' check-box-group-error';
         if (disabled) str += ' check-box-group-disabled';
         if (row) str += ' check-box-group-row';
+        else str += ' check-box-group-column';
         return str;
     }
 
     return (
-        <div className={handClass()}>
-            <label className='check-box-group-label'>
-                {label}
-                {required && <span className="required-char">*</span>}
-            </label>
-            <div className='check-box-group-content'>
+        <div className={handClass()} style={style}>
+            {handLabel()}
+            <div className="check-box-group-content">
                 {
                     list.map((item: ListProps, index: number) => {
                         return (
@@ -117,7 +130,7 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
                     })
                 }
             </div>
-            {helperText && <p className='check-box-group-error-text'>{helperText}</p>}
+            {helperText && <p className="check-box-group-error-text">{helperText}</p>}
         </div>
     );
 }

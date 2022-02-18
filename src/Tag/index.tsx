@@ -52,6 +52,7 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
         closable = false,
         bordered = false,
         size = 'small',
+        style,
         visible: visibleTag,
         ...restProps
     } = props;
@@ -72,7 +73,8 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
 
     //tag style
     const tagStyle = {
-        color: color && !isPresetColor() ? color : undefined
+        color: color && !isPresetColor() ? color : undefined,
+        ...style
     };
 
     //tag cls
