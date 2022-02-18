@@ -1,7 +1,7 @@
 import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import Radio from 'src/Radio';
-import RadioGroup, {ListProps} from 'src/RadioGroup';
+import RadioGroup, {RadioListProps} from 'src/RadioGroup';
 import ButtonGroup from 'src/ButtonGroup';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
@@ -9,7 +9,7 @@ import {basicRadio, basicRadioGroup} from './codeString';
 import apiData, {apiDataGroup} from './api';
 import './index.scss';
 
-const list: ListProps[] = [
+const list: RadioListProps[] = [
     {
         label: '选项1',
         name: '1'
