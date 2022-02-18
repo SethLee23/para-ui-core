@@ -8,7 +8,7 @@ import Checkbox, {CheckboxProps} from '../Checkbox';
 import {DeepClone} from '@paraview/lib';
 import './index.scss'
 
-interface ListProps extends CheckboxProps {
+export interface ListProps extends CheckboxProps {
     [name: string]: any;
 }
 
