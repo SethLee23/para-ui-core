@@ -3,12 +3,15 @@
     para-ui/core@2.1.4 发布
         1. 修改 TextField 一个字符时候,删除不会触发onchange事件
         2. 修改 TextField 多行文本下标数字与文字重叠
-        3.【Modal】增加隐藏和自定义标题
-        4. [Breadcrumbs] 面包屑增加最大宽度
-        5. [Breadcrumbs] 面包屑增加不可点击属性disabled
-        6.【Modal】增强actions功能，支持函数
-        7. [RadioGroup] 增加竖向模式
-        8. [CheckboxGroup] 增加竖向模式
+        3. 修改 TextField 筛选支传入字符串(单值类型),可以不会传对象
+        4.【Modal】增加隐藏和自定义标题
+        5. [Breadcrumbs] 面包屑增加最大宽度
+        6. [Breadcrumbs] 面包屑增加不可点击属性disabled
+        7.【Modal】增强actions功能，支持函数
+        8. [RadioGroup] 增加竖向模式
+        9. [CheckboxGroup] 增加竖向模式
+        10. [select] 支持传入的list,可以不是对象数组,可以为单值的数组
+        11. [select] 筛选cb回来可以不是对象数组,可以为单值的数组
 
 ## 版本: 2.1.3
 
