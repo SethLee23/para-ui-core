@@ -20,6 +20,7 @@ export const Menu: FunctionComponent<MenuProps> = (props: MenuProps) => {
         selectMenu,
         onClickMenu,
         className,
+        style,
         shrinkOthers = true,
         footerExpansionProps,
         showExpansion = true
@@ -77,6 +78,7 @@ export const Menu: FunctionComponent<MenuProps> = (props: MenuProps) => {
     return (
         <div
             className={handClass()}
+            style={style}
         >
             {/* 头像 */}
             {LogoMemo}

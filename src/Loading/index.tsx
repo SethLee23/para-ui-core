@@ -11,7 +11,7 @@ export interface LoadingProps {
     /** 样式class */
     className?: string;
     /** style */
-    style?: any;
+    style?: React.CSSProperties;
     /** 背景透明度 */
     opacity?: number;
 }

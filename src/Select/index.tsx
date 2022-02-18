@@ -20,6 +20,8 @@ import './index.scss';
 export interface SelectProps {
     /** 样式class */
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
     /** 是否显示下拉 */
     showSelect?: boolean;
     /** 可输入回车 */
@@ -115,6 +117,7 @@ const textSize = (fontSize: string, fontFamily: string, text: string) => {
 export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const {
         className,
+        style,
         showSelect = true,
         size = 'large',
         labelMode = 'outside',
@@ -1057,7 +1060,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     }, [openMore, valueCom, morePos, listJson, disabled, showName, morePopoverClassName, size])
 
     return (
-        <div className={handClass()}>
+        <div className={handClass()} style={style}>
             {/* 外标题 */}
             {OutLabelMemo}
             {/* 内容 */}

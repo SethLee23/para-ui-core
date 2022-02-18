@@ -10,6 +10,8 @@ import './index.scss';
 export interface AutoTipsProps {
     /** 样式class */
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
     /** 超出显示的内容 */
     tips?: React.ReactNode;
     /** 定位方向 */
@@ -21,7 +23,8 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props) => {
         children,
         placement = "bottom-start",
         tips = '',
-        className = ''
+        className = '',
+        style
     } = props;
     const tipsElm: any = useRef<any>();
     const [tTips, setTTips] = useState<React.ReactNode>('');
@@ -51,6 +54,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props) => {
             ref={tipsElm}
             className={handClass()}
             onMouseOver={mouseHover}
+            style={style}
         >
             <Tooltip
                 title={tTips!}
