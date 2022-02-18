@@ -1,4 +1,4 @@
-import React, {FunctionComponent} from 'react';
+import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import Select from 'src/Select';
 import APITable from '../../components/apiTable';
@@ -58,7 +58,44 @@ const list: any[] = [
     }
 ];
 
+const list1: any[] = [
+    {
+        label: '选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1',
+        value: 1
+    },
+    {
+        label: 'casd234',
+        value: 'casd234'
+    },
+    {
+        label: 'casd434',
+        value: 'casd434'
+    },
+];
+
 const ParaSelect: FunctionComponent = () => {
+    const [valueCheck, setValueCheck] = useState<any>([]);
+    const [valueRadio, setValueRadio] = useState<any>('');
+
+    const changeRadio = (val: any, e: any) => {
+        setValueRadio(val);
+    }
+
+    const changeCheck = (val: any, e: any) => {
+        setValueCheck(val);
+    }
+
+    const fetchSuggestions = (val: string, cb: Function) => {
+        const data: any[] = [];
+        for (let i = 0, l = list1.length; i < l; i++) {
+            const item = list1[i];
+            if ((item.value.toString()).indexOf(val) !== -1) data.push(item);
+        }
+        setTimeout(() => {
+            cb(data);
+        }, 1000)
+    }
+
     return (
         <div className={'paraui-select-demo'}>
             <Title name={'下拉框'}>代码演示</Title>
@@ -67,13 +104,145 @@ const ParaSelect: FunctionComponent = () => {
                 title={'基本'}
                 description={'最简单的用法。'}
             >
-                <Select
-                    label={'下拉框'}
-                    placeholder={'请选择'}
-                    list={list}
-                />
+                <div className="paraui-select-demo-item">
+                    <h3>单选</h3>
+                    <Select
+                        label={'下拉框'}
+                        placeholder={'请选择'}
+                        list={list}
+                    />
+                    <Select
+                        label={'下拉框(超出换行)'}
+                        placeholder={'请选择'}
+                        list={list}
+                        overLine={true}
+                    />
+                    <Select
+                        label={'下拉框(必填)'}
+                        placeholder={'请选择'}
+                        list={list}
+                        required={true}
+                    />
+                    <Select
+                        label={'下拉框(禁用)'}
+                        placeholder={'请选择'}
+                        list={list}
+                        disabled={true}
+                    />
+                    <Select
+                        label={'下拉框(错误)'}
+                        placeholder={'请选择'}
+                        list={list}
+                        error={true}
+                        helperText={'请选择'}
+                    />
+                </div>
+                <div className="paraui-select-demo-item">
+                    <h3>多选</h3>
+                    <Select
+                        label={'下拉框'}
+                        placeholder={'请选择'}
+                        list={list}
+                        multiple={true}
+                    />
+                    <Select
+                        label={'下拉框(超出换行)'}
+                        placeholder={'请选择'}
+                        list={list}
+                        overLine={true}
+                        multiple={true}
+                    />
+                    <Select
+                        label={'下拉框(必填)'}
+                        placeholder={'请选择'}
+                        list={list}
+                        required={true}
+                        multiple={true}
+                    />
+                    <Select
+                        label={'下拉框(禁用)'}
+                        placeholder={'请选择'}
+                        list={list}
+                        disabled={true}
+                        multiple={true}
+                    />
+                    <Select
+                        label={'下拉框(错误)'}
+                        placeholder={'请选择'}
+                        list={list}
+                        error={true}
+                        helperText={'请选择'}
+                        multiple={true}
+                    />
+                </div>
             </CodeBox>
-
+            <CodeBox
+                code={basicSelect}
+                title={'搜索'}
+                description={'下拉框带搜索,默认搜索,通过label筛选。也可以通过fetchSuggestions参数自定义筛选,立即返回没有loading,延迟返回则会有loading状态'}
+            >
+                <div className="paraui-select-demo-item">
+                    <h3>单选</h3>
+                    <Select
+                        label="下拉框(搜索框在下拉里面)"
+                        placeholder="请选择"
+                        list={list}
+                        value={valueRadio}
+                        onChange={changeRadio}
+                        search={true}
+                    />
+                    <Select
+                        label="下拉框(搜索框在文本框里面)"
+                        placeholder="请选择"
+                        list={list}
+                        value={valueRadio}
+                        onChange={changeRadio}
+                        search={true}
+                        searchModel={"outside"}
+                    />
+                    <Select
+                        label="下拉框(搜索框在下拉里面)(自定义)"
+                        placeholder="请选择"
+                        list={list1}
+                        value={valueRadio}
+                        onChange={changeRadio}
+                        search={true}
+                        fetchSuggestions={fetchSuggestions}
+                    />
+                </div>
+                <div className="paraui-select-demo-item">
+                    <h3>多选</h3>
+                    <Select
+                        label="下拉框(搜索框在下拉里面)"
+                        placeholder="请选择"
+                        list={list}
+                        value={valueCheck}
+                        onChange={changeCheck}
+                        search={true}
+                        multiple={true}
+                    />
+                    <Select
+                        label="下拉框(搜索框在文本框里面,默认超出换行)"
+                        placeholder="请选择"
+                        list={list}
+                        value={valueCheck}
+                        onChange={changeCheck}
+                        search={true}
+                        searchModel={"outside"}
+                        multiple={true}
+                    />
+                    <Select
+                        label="下拉框(搜索框在下拉里面)(自定义)"
+                        placeholder="请选择"
+                        list={list}
+                        value={valueCheck}
+                        onChange={changeCheck}
+                        search={true}
+                        multiple={true}
+                        fetchSuggestions={fetchSuggestions}
+                    />
+                </div>
+            </CodeBox>
             <APITable data={apiData} />
         </div>
     );

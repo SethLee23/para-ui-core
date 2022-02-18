@@ -84,6 +84,18 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
         onChange && onChange(arr);
     }
 
+    const handLabel = () => {
+        if (label || required) {
+            return (
+                <label className="check-box-group-label">
+                    {label}
+                    {required && <span className="required-char">*</span>}
+                </label>
+            )
+        }
+        return null;
+    }
+
     // 处理class
     const handClass = (): string => {
         let str: string = 'paraui-check-box-group';
@@ -98,10 +110,7 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
 
     return (
         <div className={handClass()}>
-            <label className="check-box-group-label">
-                {label}
-                {required && <span className="required-char">*</span>}
-            </label>
+            {handLabel()}
             <div className="check-box-group-content">
                 {
                     list.map((item: ListProps, index: number) => {
