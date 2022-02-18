@@ -22,14 +22,16 @@ export interface listOptions {
 }
 
 export interface BreadcrumbsProps {
+    /** 样式class */
+    className?: string;
+    /** style */
+    style?: React.CSSProperties;
     /** 每一项最大宽度 */
     maxWidth?: string;
     /** 初始化数据 */
     list: listOptions[];
     /** 中间符号 */
     separator?: string;
-    /** 样式class */
-    className?: string;
     /** 弹出框样式class */
     popoverClassName?: string;
     /** 是否收缩 */
@@ -49,7 +51,8 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
         separator = '/',
         popoverClassName,
         isShrink = true,
-        onClickItem
+        onClickItem,
+        style
     } = props;
     const [classStr] = useState<string>('breadcrumbs-' + UUID());
     const [listCom, setListCom] = useState<any[]>([]);
@@ -184,6 +187,7 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
     return (
         <div
             className={handClass()}
+            style={style}
             ref={ref}
         >
             {

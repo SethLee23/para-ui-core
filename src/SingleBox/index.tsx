@@ -12,6 +12,8 @@ import './index.scss';
 export interface SingleBoxProps {
     /** 样式class */
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
     /** 大小 */
     size?: 'small' | 'medium' | 'large';
     /** 标题 */
@@ -39,6 +41,7 @@ export interface SingleBoxProps {
 export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxProps) => {
     const {
         className,
+        style,
         size = 'large',
         placeholder = '',
         label = '',
@@ -111,7 +114,7 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
     }
 
     return (
-        <div className={handClass()}>
+        <div className={handClass()} style={style}>
             {/* label */}
             {handLabel()}
             {/* 内容 */}

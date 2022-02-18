@@ -3,7 +3,7 @@
  * @date 2021/8/6 11:05
  * @description 表格
  */
-import {ReactNode} from 'react';
+import React, {ReactNode} from 'react';
 
 /** 任意类型 */
 export interface Anyjson {
@@ -75,6 +75,10 @@ export interface TableHeadBodyPublicProps {
 
 /** 表格参数 */
 export interface TableProps extends TableHeadBodyPublicProps {
+    /** 样式class */
+    className?: string;
+    /** style */
+    style?: React.CSSProperties;
     /** 刷新表格 */
     refresh?: any;
     /** 指定每行key */
@@ -123,8 +127,6 @@ export interface TableProps extends TableHeadBodyPublicProps {
     operate?: HeadDataProps;
     /** 用来格式化内容 */
     formatter?: (row: any, item: any, val: any, index: number) => ReactNode;
-    /** 样式class */
-    className?: string;
     /** 用来计算表格行数 */
     lineHeight?: number;
     /** 是否自动计算表格函数 */

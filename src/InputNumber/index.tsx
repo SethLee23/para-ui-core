@@ -103,6 +103,7 @@ function accSub(arg1: number, arg2: number) {
 export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNumberProps) => {
     const {
         className,
+        style,
         defaultValue,
         value,
         size = 'large',
@@ -233,7 +234,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
     }
 
     return (
-        <div className={handClass()}>
+        <div className={handClass()} style={style}>
             <TextField
                 {...otherProps}
                 step={step}

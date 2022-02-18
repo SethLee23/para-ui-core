@@ -14,6 +14,8 @@ export interface ListProps extends RadioProps {
 export interface RadioGroupProps {
     /** 样式class */
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
     /** 标题 */
     label?: ReactNode;
     /** 尺寸 */
@@ -45,6 +47,7 @@ export interface RadioGroupProps {
 export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroupProps) => {
     const {
         className = '',
+        style,
         label = '',
         size = 'large',
         row = true,
@@ -103,7 +106,7 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
     }
 
     return (
-        <div className={handClass()}>
+        <div className={handClass()} style={style}>
             {handLabel()}
             <div className="radio-group-content">
                 {

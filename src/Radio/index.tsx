@@ -9,6 +9,8 @@ import './index.scss';
 export interface RadioProps {
     /** 样式class */
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
     /** 标题 */
     label?: ReactNode;
     /** 大小 */
@@ -38,7 +40,8 @@ export const Radio: FunctionComponent<RadioProps> = (props: RadioProps) => {
         label = '',
         size = 'large',
         disabled = false,
-        onChange
+        onChange,
+        style
     } = props;
     const [checkedCom, setCheckedCom] = useState<boolean>(false); // 复选框状态
 
@@ -74,6 +77,7 @@ export const Radio: FunctionComponent<RadioProps> = (props: RadioProps) => {
         <label
             className={handClass()}
             onClick={clickCheck}
+            style={style}
         >
             <span className='paraui-radio-box'>
                 <input type="radio" value={checkedCom} {...props.inputProps} />

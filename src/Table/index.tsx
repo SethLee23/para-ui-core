@@ -121,7 +121,8 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         onExpand,
         defaultExpandAllRows = false,
         onClickColumns,
-        className
+        className,
+        style
     } = props;
     const [pageCom, setPageCom] = useState<number | null>(null); // 页数
     const [sizeCom, setSizeCom] = useState<number | null>(null); // 每页条数
@@ -735,6 +736,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
     return (
         <div
             className={handClass()}
+            style={style}
         >
             {/* 显示列外部 */}
             {TableShowColumns}

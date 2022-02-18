@@ -13,6 +13,8 @@ import './index.scss';
 
 export interface SearchProps {
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
     /** 尺寸 小/中/大 */
     size?: 'small' | 'medium' | 'large';
     /** 输入框placeholder */
@@ -54,6 +56,7 @@ export interface SearchProps {
 export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
     const {
         className = '',
+        style,
         size = 'large',
         btnType = 'outside',
         showBtn = true,
@@ -164,7 +167,7 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
     }
 
     return (
-        <div className={handClass()}>
+        <div className={handClass()} style={style}>
             <TextField
                 size={size}
                 placeholder={placeholder}

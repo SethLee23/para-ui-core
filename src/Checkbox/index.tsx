@@ -9,6 +9,8 @@ import './index.scss'
 export interface CheckboxProps {
     /** 样式class */
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
     /** 标题 */
     label?: ReactNode;
     /** 大小 */
@@ -41,7 +43,8 @@ export const Checkbox: FunctionComponent<CheckboxProps> = (props: CheckboxProps)
         size = 'large',
         disabled = false,
         indeterminate = false,
-        onChange
+        onChange,
+        style
     } = props;
     const [checkedCom, setCheckedCom] = useState<boolean>(false); // 复选框状态
 
@@ -85,6 +88,7 @@ export const Checkbox: FunctionComponent<CheckboxProps> = (props: CheckboxProps)
         <label
             className={handClass()}
             onClick={clickCheck}
+            style={style}
         >
             <span className='paraui-checkbox-box'>
                 <input type="checkbox" value={checkedCom} {...props.inputProps} />

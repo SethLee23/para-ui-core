@@ -18,6 +18,8 @@ interface valueProps {
 export interface InputLangProps {
     /** 样式class */
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
     /** 大小 */
     size?: 'small' | 'medium' | 'large';
     /** 标题 */
@@ -51,6 +53,7 @@ export interface InputLangProps {
 export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangProps) => {
     const {
         className = '',
+        style,
         label = '',
         size = 'large',
         placeholder = '',
@@ -225,7 +228,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
     }
 
     return (
-        <div className={handClass()}>
+        <div className={handClass()} style={style}>
             <TextField
                 size={size}
                 error={error}

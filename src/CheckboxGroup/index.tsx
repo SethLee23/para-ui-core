@@ -15,6 +15,8 @@ export interface ListProps extends CheckboxProps {
 export interface CheckboxGroupProps {
     /** 样式class */
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
     /** 标题 */
     label?: ReactNode;
     /** 大小 */
@@ -53,7 +55,8 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
         id = 'name',
         list,
         className = '',
-        onChange
+        onChange,
+        style
     } = props;
     const [valueCom, setValueCom] = useState<any>([]);
 
@@ -109,7 +112,7 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
     }
 
     return (
-        <div className={handClass()}>
+        <div className={handClass()} style={style}>
             {handLabel()}
             <div className="check-box-group-content">
                 {

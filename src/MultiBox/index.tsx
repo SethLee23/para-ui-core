@@ -19,6 +19,8 @@ interface ReplaceFieldsProps {
 export interface MultiBoxProps {
     /** 样式class */
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
     /** 大小 */
     size?: 'small' | 'medium' | 'large';
     /** 标题 */
@@ -52,6 +54,7 @@ export interface MultiBoxProps {
 export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps) => {
     const {
         className,
+        style,
         size = 'large',
         placeholderKey = '',
         placeholderValue = '',
@@ -144,7 +147,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
     }
 
     return (
-        <div className={handClass()}>
+        <div className={handClass()} style={style}>
             {/* label */}
             {handLabel()}
             {/* 内容 */}

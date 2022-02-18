@@ -17,6 +17,8 @@ import './index.scss'
 export interface TextFieldProps {
     /** 样式class */
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
     /** 大小 */
     size?: 'small' | 'medium' | 'large';
     /** 标题在外,还是在内 */
@@ -96,6 +98,7 @@ interface ConstDataProps {
 export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldProps) => {
     const {
         className,
+        style,
         size = 'large',
         labelMode = 'outside',
         placeholder = '',
@@ -621,7 +624,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
     }
 
     return (
-        <div className={handClass()}>
+        <div className={handClass()} style={style}>
             {outSideMemo}
             <div className="text-field-content">
                 {/* 头 */}

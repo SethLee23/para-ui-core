@@ -14,6 +14,8 @@ import './index.scss';
 export interface AutoBoxProps {
     /** 样式class */
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
     /** list选项 */
     list?: any[];
     /** 下拉框样式 */
@@ -38,7 +40,8 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
         moreCustomize,
         anchorEl,
         hideMore = false,
-        onCloseMore
+        onCloseMore,
+        style
     } = props;
     const [classOne] = useState<string>('auto-box-' + UUID()); // 唯一class
     const [morePos, setMorePos] = useState<number | null>(null); // 超出在原始位置
@@ -158,7 +161,7 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
     }, [openMoreCom, anchorElCom, list, morePos, popoverClassName])
 
     return (
-        <div className={handClass()}>
+        <div className={handClass()} style={style}>
             {
                 list.map((item: any, index: number) => {
                     if (morePos !== null && morePos <= index) return null;
