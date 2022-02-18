@@ -8,7 +8,7 @@ import Checkbox, {CheckboxProps} from '../Checkbox';
 import {DeepClone} from '@paraview/lib';
 import './index.scss'
 
-export interface ListProps extends CheckboxProps {
+export interface CheckboxListProps extends CheckboxProps {
     [name: string]: any;
 }
 
@@ -38,7 +38,7 @@ export interface CheckboxGroupProps {
     /** 选中选值 */
     id?: string;
     /** 选项数据 */
-    list: ListProps[];
+    list: CheckboxListProps[];
     /** 改变值 */
     onChange?: (val: any) => void;
 }
@@ -74,7 +74,7 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
      * @event 点击元素
      * @checked 当前值
      */
-    const onchangeCom = (item: ListProps) => (event: React.ChangeEvent<HTMLInputElement>, checked: boolean) => {
+    const onchangeCom = (item: CheckboxListProps) => (event: React.ChangeEvent<HTMLInputElement>, checked: boolean) => {
         const name: any = item[id]; // 值
         const arr: any[] = DeepClone(valueCom);
         if (checked) {
@@ -116,7 +116,7 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
             {handLabel()}
             <div className="check-box-group-content">
                 {
-                    list.map((item: ListProps, index: number) => {
+                    list.map((item: CheckboxListProps, index: number) => {
                         return (
                             <Checkbox
                                 {...item}

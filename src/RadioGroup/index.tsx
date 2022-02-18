@@ -7,7 +7,7 @@ import React, {FunctionComponent, ReactNode, useEffect, useState} from 'react';
 import Radio, {RadioProps} from '../Radio';
 import './index.scss'
 
-export interface ListProps extends RadioProps {
+export interface RadioListProps extends RadioProps {
     [name: string]: any;
 }
 
@@ -37,9 +37,9 @@ export interface RadioGroupProps {
     /** 选中选值 */
     id?: string;
     /** 选项数据 */
-    list: ListProps[];
+    list: RadioListProps[];
     /** 改变值 */
-    onChange?: (val: any, item?: ListProps) => void;
+    onChange?: (val: any, item?: RadioListProps) => void;
 
     [name: string]: any;
 }
@@ -74,7 +74,7 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
      * 改变值
      * @param item 点击当前项数据
      */
-    const onchangeCom = (item: ListProps) => () => {
+    const onchangeCom = (item: RadioListProps) => () => {
         const name: any = item[id]; // 值
         if (value === name) return;
         if (props.value === undefined) setValueCom(name);
@@ -110,7 +110,7 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
             {handLabel()}
             <div className="radio-group-content">
                 {
-                    list.map((item: ListProps, index: number) => {
+                    list.map((item: RadioListProps, index: number) => {
                         return (
                             <Radio
                                 {...item}
