@@ -1,6 +1,6 @@
 import * as React from 'react';
-import {Chip, ChipProps} from '@material-ui/core';
+import {Tag, TagProps} from '../Tag';
 
-export default function PickerTag(props: ChipProps) {
-    return <Chip  {...props} />;
+export default function PickerTag(props: TagProps) {
+    return <Tag  {...props} style={{cursor: 'pointer'}}/>;
 }

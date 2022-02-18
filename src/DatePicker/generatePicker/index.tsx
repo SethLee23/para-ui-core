@@ -18,7 +18,7 @@ import generateRangePicker from './generateRangePicker';
 import zh_CN from "../locale/zh_CN";
 import en_US from "../locale/en_US";
 
-type SizeType = 'small' | 'middle' | 'large' | undefined;
+type SizeType = 'small' | 'medium' | 'large' | undefined;
 
 export interface TimePickerLocale {
     placeholder?: string;

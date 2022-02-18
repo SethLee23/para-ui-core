@@ -32,6 +32,8 @@ export interface ButtonGroupProps {
     showToolTip?: boolean;
     /** 禁用按钮组 */
     disabled?: boolean;
+    /**自定义样式*/
+    style?: React.CSSProperties;
     /** onClick */
     onClick?: (item: ButtonItem, event?: React.MouseEvent) => void;
 }
@@ -44,7 +46,8 @@ export const ButtonGroup: FunctionComponent<ButtonGroupProps> = (props: ButtonGr
         className,
         showToolTip = false,
         onClick,
-        disabled = false
+        disabled = false,
+        style
     } = props;
 
     //tooltip title
@@ -104,7 +107,7 @@ export const ButtonGroup: FunctionComponent<ButtonGroupProps> = (props: ButtonGr
             `paraui-button-group-${mode}`,
             className,
             showToolTip && 'paraui-button-group-tooltip'
-        )}>
+        )} style={style}>
             {renderButtonGroup()}
         </div>
     );

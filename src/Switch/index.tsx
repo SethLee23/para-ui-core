@@ -23,6 +23,10 @@ export interface SwitchProps {
      */
     className?: string;
     /**
+     * style
+     */
+    style?: React.CSSProperties;
+    /**
      * 是否选中
      */
     checked?: boolean;
