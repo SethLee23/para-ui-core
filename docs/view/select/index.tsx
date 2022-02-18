@@ -3,7 +3,7 @@ import CodeBox from '../../components/codeBox';
 import Select from 'src/Select';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicSelect} from './codeString';
+import {basicSelect, searchSelect} from './codeString';
 import apiData from './api';
 import './index.scss';
 import ButtonGroup from "../../../src/ButtonGroup";
@@ -213,7 +213,7 @@ const ParaSelect: FunctionComponent = () => {
                 </div>
             </CodeBox>
             <CodeBox
-                code={basicSelect}
+                code={searchSelect}
                 title={'搜索'}
                 description={'下拉框带搜索,默认搜索,通过label筛选。也可以通过fetchSuggestions参数自定义筛选,立即返回没有loading,延迟返回则会有loading状态'}
             >
