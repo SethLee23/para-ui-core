@@ -7,42 +7,264 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
-        name: 'title',
-        desc: 'help title,长度为0的字符串不显示',
-        type: `ReactNode`
+        name: 'allowDrop',
+        desc: '是否允许拖拽时放置在该节点',
+        type: '({ dropNode, dropPosition }) => boolean'
     },
     {
-        name: 'arrow',
-        desc: '是否显示箭头',
+        name: 'autoExpandParent',
+        desc: '是否自动展开父节点',
         type: 'boolean',
         default: 'false'
     },
     {
-        name: 'interactive',
-        desc: '使工具提示具有交互性，即当用户在 leaveDelay 过期之前将鼠标悬停在工具提示上时不会关闭，',
+        name: 'blockNode',
+        desc: '是否节点占据一行',
         type: 'boolean',
         default: 'false'
     },
     {
-        name: 'leaveDelay',
-        desc: '在隐藏工具提示之前等待的毫秒数',
+        name: 'checkable',
+        desc: '节点前添加 Checkbox 复选框',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'checkedKeys',
+        desc: `受控）选中复选框的树节点（注意：父子节点有关联，如果传入父节点 key，则子节点自动选中；相应当子节点 key 都传入，父节点也自动选中。
+        当设置 checkable 和 checkStrictly，它是一个有checked和halfChecked属性的对象，并且父子节点的选中与否不再关联`,
+        type: 'string[] | {checked: string[], halfChecked: string[]}'
+    },
+    {
+        name: 'checkStrictly',
+        desc: 'checkable 状态下节点选择完全受控（父子节点选中状态不再关联）',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'defaultCheckedKeys',
+        desc: '默认选中复选框的树节点',
+        type: 'string[]',
+    },
+    {
+        name: 'defaultExpandAll',
+        desc: '默认展开所有树节点',
+        type: 'string[]',
+    },
+    {
+        name: 'defaultExpandedKeys',
+        desc: '默认展开指定的树节点',
+        type: 'string[]',
+    },
+    {
+        name: 'defaultExpandParent',
+        desc: '默认展开父节点',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'defaultSelectedKeys',
+        desc: '默认选中的树节点',
+        type: 'string[]',
+    },
+    {
+        name: 'disabled',
+        desc: '禁用树',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'draggable',
+        desc: '置节点可拖拽，(暂未实现)',
+        type: `boolean | ((node: DataNode) => boolean) | { icon?: React.ReactNode | false, nodeDraggable?: (node: DataNode) => boolean }`,
+    },
+    {
+        name: 'expandedKeys',
+        desc: '受控）展开指定的树节点',
+        type: 'string[]',
+    },
+    {
+        name: 'filterTreeNode',
+        desc: '按需筛选树节点（高亮），返回 true',
+        type: 'number',
+    },
+    {
+        name: 'height',
+        desc: '设置虚拟滚动容器高度，设置后内部节点不再支持横向滚动',
+        type: 'function(node)',
+    },
+    {
+        name: 'icon',
+        desc: '自定义树节点图标',
+        type: 'ReactNode | (props) => ReactNode',
+    },
+    {
+        name: 'loadData',
+        desc: '异步加载数据',
+        type: 'function(node)',
+    },
+    {
+        name: 'loadedKeys',
+        desc: '（受控）已经加载的节点，需要配合 loadData 使用',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'multiple',
+        desc: '支持点选多个节点',
+        type: 'function(node)',
+    },
+    {
+        name: 'selectable',
+        desc: '是否可选中',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'selectedKeys',
+        desc: '（受控）设置选中的树节点',
+        type: 'string[]',
+    },
+    {
+        name: 'showIcon',
+        desc: '是否展示 TreeNode title 前的图标，没有默认样式，如设置为 true，需要自行定义图标相关样式',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'showLine',
+        desc: '是否显示连接线',
+        type: 'boolean | {showLeafIcon: boolean}',
+        default: 'false'
+    },
+    {
+        name: 'switcherIcon',
+        desc: '自定义树节点的展开/折叠图标',
         type: 'ReactNode'
     },
     {
-        name: 'placement',
-        desc: 'tooltip位置',
-        type: `'bottom-end'
-                    | 'bottom-start'
-                    | 'bottom'
-                    | 'left-end'
-                    | 'left-start'
-                    | 'left'
-                    | 'right-end'
-                    | 'right-start'
-                    | 'right'
-                    | 'top-end'
-                    | 'top-start'
-                    | 'top'`
+        name: 'titleRender',
+        desc: '自定义渲染节点',
+        type: '(nodeData) => ReactNode'
+    },
+    {
+        name: 'treeData',
+        desc: 'treeNodes 数据，如果设置则不需要手动构造 TreeNode 节点（key 在整个树范围内唯一）',
+        type: 'array<{key, title, children, [disabled, selectable]}>'
+    },
+    // {
+    //     name: 'treeLoadedKeys',
+    //     desc: '（受控）已经加载的节点，需要配合 loadData 使用',
+    //     type: 'string[]'
+    // },
+    {
+        name: 'virtual',
+        desc: '设置 false 时关闭虚拟滚动',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'onCheck',
+        desc: '点击复选框触发',
+        type: 'boolean',
+        default: 'function(checkedKeys, e:{checked: bool, checkedNodes, node, event, halfCheckedKeys})'
+    },
+    {
+        name: 'onDragEnd',
+        desc: 'dragend 触发时调用',
+        type: 'function({event, node})'
+    },
+    {
+        name: 'onDragEnter',
+        desc: 'dragenter 触发时调用',
+        type: 'function({event, node, expandedKeys})'
+    },
+    {
+        name: 'onDragLeave',
+        desc: 'dragleave 触发时调用',
+        type: 'function({event, node, expandedKeys})'
+    },
+    {
+        name: 'onDragOver',
+        desc: 'dragover 触发时调用',
+        type: 'function({event, node})'
+    },
+    {
+        name: 'onDragStart',
+        desc: '开始拖拽时调用',
+        type: 'function({event, node})'
+    },
+    {
+        name: 'onDrop',
+        desc: 'drop 触发时调用',
+        type: 'function({event, node, dragNode, dragNodesKeys})'
+    },
+    {
+        name: 'onExpand',
+        desc: '展开/收起节点时触发',
+        type: 'function(expandedKeys, {expanded: bool, node})'
+    },
+    {
+        name: 'onLoad',
+        desc: '节点加载完毕时触发',
+        type: 'function(loadedKeys, {event, node})'
+    },
+    {
+        name: 'onRightClick',
+        desc: '响应右键点击',
+        type: 'function({event, node})'
+    },
+    {
+        name: 'onSelect',
+        desc: '点击树节点触发',
+        type: 'function(selectedKeys, e:{selected: bool, selectedNodes, node, event})'
     }
+];
+
+export const treeNodeApi: RowsData = [
+    {
+        name: 'checkable',
+        desc: '当树为 checkable 时，设置独立节点是否展示 Checkbox',
+        type: 'boolean'
+    },
+    {
+        name: 'disableCheckbox',
+        desc: '禁掉 checkbox',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'disabled',
+        desc: '禁掉响应',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'icon',
+        desc: '自定义图标。可接收组件，props 为当前节点 props',
+        type: 'ReactNode | (props) => ReactNode'
+    },
+    {
+        name: 'isLeaf',
+        desc: '设置为叶子节点 (设置了 loadData 时有效)。为 false 时会强制将其作为父节点',
+        type: 'boolean'
+    },
+    {
+        name: 'key',
+        desc: '被树的 (default)ExpandedKeys / (default)CheckedKeys / (default)SelectedKeys 属性所用。注意：整个树范围内的所有节点的 key 值不能重复',
+        type: 'string'
+    },
+    {
+        name: 'selectable',
+        desc: '设置节点是否可被选中',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'title',
+        desc: '标题',
+        type: 'ReactNode'
+    }
+
 ];
 export default apiData;

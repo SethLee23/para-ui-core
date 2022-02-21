@@ -6,10 +6,15 @@ import TextField from 'src/TextField';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {
-    basicTree, controlTree, asyncLoadTree, showLineTree, radioTree,
-    remoteLoadTree, localSearchTree
+    basicTree,
+    controlTree,
+    asyncLoadTree,
+    showLineTree,
+    radioTree,
+    remoteLoadTree,
+    localSearchTree
 } from './codeString';
-import apiData from './api';
+import apiData, {treeNodeApi} from './api';
 import ProjectIcon from "@para-ui/icons/Project";
 import './index.scss';
 
@@ -281,7 +286,8 @@ const ParaTree: FunctionComponent = () => {
                 />
             </CodeBox>
 
-            <APITable data={apiData}/>
+            <APITable data={apiData} subTitle={'Tree props'}/>
+            <APITable data={treeNodeApi} showApi={false} subTitle={'TreeNode props'}/>
         </div>
     );
 };
