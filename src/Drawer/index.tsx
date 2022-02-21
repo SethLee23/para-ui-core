@@ -23,10 +23,14 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
         const offsetStyle: any = {};
         if (props.placement === 'left' || props.placement === 'right') {
             const defaultWidth = props.size === 'large' ? 736 : 378;
-            offsetStyle.width = props.width === undefined ? defaultWidth : props.width;
+            if (props.size !== 'auto') {
+                offsetStyle.width = props.width === undefined ? defaultWidth : props.width;
+            }
         } else {
             const defaultHeight = props.size === 'large' ? 736 : 378;
-            offsetStyle.height = props.height === undefined ? defaultHeight : props.height;
+            if (props.size !== 'auto') {
+                offsetStyle.height = props.height === undefined ? defaultHeight : props.height;
+            }
         }
         return offsetStyle;
     };

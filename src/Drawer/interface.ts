@@ -24,8 +24,8 @@ export interface DrawerProps {
     handler?: React.ReactElement | null | false;
     /** 抽屉的方向 */
     placement?: IPlacement;
-    /** 预设抽屉宽度（或高度），default 378px 和 large 736px */
-    size?: 'default' | 'large';
+    /** 预设抽屉宽度（或高度），default 378px 和 large 736px  auto 自适应*/
+    size?: 'default' | 'large' | 'auto';
     /** 层级元素 */
     level?: null | string | string[];
     /** 层级移动值 */
