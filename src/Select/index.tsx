@@ -35,7 +35,7 @@ export interface SelectProps {
     /** 标题提示 */
     labelSign?: ReactNode;
     /** 提示语 */
-    placeholder?: string;
+    placeholder?: ReactNode;
     /** 搜索提示语 */
     searchPlaceholder?: string;
     /** 是否禁用 */

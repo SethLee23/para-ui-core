@@ -3,7 +3,7 @@ import CodeBox from '../../components/codeBox';
 import Select from 'src/Select';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicSelect, searchSelect} from './codeString';
+import {basicSelect, searchSelect, inputSelect} from './codeString';
 import apiData from './api';
 import './index.scss';
 import ButtonGroup from "../../../src/ButtonGroup";
@@ -290,7 +290,7 @@ const ParaSelect: FunctionComponent = () => {
                 </div>
             </CodeBox>
             <CodeBox
-                code={searchSelect}
+                code={inputSelect}
                 title={'回车输入'}
                 description={'下拉框回车输入'}
             >

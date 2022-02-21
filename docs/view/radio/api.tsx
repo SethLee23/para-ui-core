@@ -57,6 +57,11 @@ export const apiDataGroup: RowsData = [
         type: 'string'
     },
     {
+        name: 'style',
+        desc: 'style',
+        type: 'CSSProperties'
+    },
+    {
         name: 'label',
         desc: '标题',
         type: 'ReactNode'
