@@ -521,14 +521,14 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
                 acc.concat(curr.key, _handleExpendKey(curr.children || [])), []);
         }
 
-        if (localFilter) { //本地过滤
+        if (localFilter) { //开启本地过滤
             if (onFilter) {
                 const fData = onFilter(treeOriDataRef.current);
                 if (!fData) return;
                 setTreeData(fData);
                 return;
             }
-            _filterData(localParams);
+            if (localParams) _filterData(localParams);
         }
     }, [localFilter, localParams]);
 
@@ -560,9 +560,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
                 onExpand={internalExpand}
                 icon={(nodeProps: TreeNodeProps) => {
                     if (icon) {
-                        return <span className={'paraui-tree-iconEle-icon'}>
-                            {typeof icon === 'function' ? icon(nodeProps) : icon}
-                        </span>;
+                        return typeof icon === 'function' ? icon(nodeProps) : icon;
                     }
                     if (nodeProps.checkable === false) return null;
                     if (!radioable)

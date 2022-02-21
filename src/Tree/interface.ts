@@ -11,7 +11,7 @@ type HasAction = (nodeData: DataNode) => boolean;
 type ActionItem = boolean | { text: string; icon?: ReactNode; show?: HasAction } | HasAction;
 export type CustomActionItem = { action: string; text: string; icon: ReactNode; show?: HasAction; };
 export type ActionType = 'add' | 'edit' | 'enable' | 'del' | string;
-
+export type {DataNode};
 //操作栏按钮
 export type IActions = boolean | {
     add?: ActionItem; //新增
