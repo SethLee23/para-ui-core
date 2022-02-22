@@ -3,6 +3,9 @@
     para-ui/core@2.1.5 发布
         1.【Drawer】size 属性增加 auto 属性值
         2.【Tree】增加 titleRender 和 icon 属性
+        3.【TextField】输入赋值问题,不能强制设值
+        4.【Select】下拉框可回车输入样式问题
+        5.【Search】点击右侧按钮,返回值丢失
     
 ## 版本: 2.1.4
 
