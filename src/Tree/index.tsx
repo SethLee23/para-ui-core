@@ -4,7 +4,8 @@ import './style/index.scss';
 
 export type {
     TreeProps,
-    TreeNodeProps
+    TreeNodeProps,
+    DataNode
 } from './interface';
 
 export default Tree;

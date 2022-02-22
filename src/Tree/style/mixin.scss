@@ -442,9 +442,15 @@
       display: inline-block;
       width: 24px;
       height: 24px;
+      margin-left: -6px;
       line-height: 24px;
       text-align: center;
       vertical-align: top;
+
+      > svg {
+        vertical-align: -0.125em;
+        color: inherit;
+      }
 
       &:empty {
         display: none;

@@ -12,6 +12,11 @@ const apiData: RowsData = [
         type: 'string'
     },
     {
+        name: 'style',
+        desc: 'style',
+        type: 'CSSProperties'
+    },
+    {
         name: 'size',
         desc: '控件大小',
         type: 'small | medium | large',

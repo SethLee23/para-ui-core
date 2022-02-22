@@ -12,6 +12,11 @@ const apiData: RowsData = [
         type: 'string'
     },
     {
+        name: 'style',
+        desc: 'style',
+        type: 'CSSProperties'
+    },
+    {
         name: 'popoverClassName',
         desc: '弹出框样式class样式名',
         type: 'string'
