@@ -34,13 +34,6 @@ $select-tree-prefix-cls: 'paraui-select-tree';
         opacity: 1;
       }
     }
-
-    .paraui-tree-iconEle-icon {
-      display: inline-block;
-      margin-right: 5px;
-      line-height: 0;
-      vertical-align: -3px;
-    }
   }
 
   &-title-wrapper {
@@ -94,8 +87,8 @@ $select-tree-prefix-cls: 'paraui-select-tree';
   &-radioable {
     .paraui-tree-iconEle {
       position: absolute;
-      left: -25px;
-      top: -1px;
+      left: -18px;
+      top: 0;
     }
 
     .paraui-tree-checkbox {

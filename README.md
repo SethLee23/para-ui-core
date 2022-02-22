@@ -1,3 +1,9 @@
+## 版本: 2.1.5
+    
+    para-ui/core@2.1.5 发布
+        1.【Drawer】size 属性增加 auto 属性值
+        2.【Tree】增加 titleRender 和 icon 属性
+    
 ## 版本: 2.1.4
 
     para-ui/core@2.1.4 发布
@@ -17,6 +23,7 @@
 
     para-ui/core@2.1.3 发布
         1. 修改 TextField 在safari上面输入中文,出现重复问题
+        2.【Drawer】增加 size 属性
 
 ## 版本: 2.1.2
 
