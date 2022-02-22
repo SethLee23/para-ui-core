@@ -3,36 +3,108 @@
  * @date 2022/2/9 下午5:54
  * @description
  */
-export const basicHelp = `
-import Help from '@para-ui/core/Help';
+export const basicNotifi = `
+import Notification from '@para-ui/core/Notification';
+import Button from '@para-ui/core/Button';
 
-<Help title={'帮助提示'}/>
+const openNotification = () => {
+    Notification.open({
+        message: 'Notification Title',
+        description: 'This is the content of the notification.',
+        onClick: () => {
+            console.log('Notification Clicked!');
+        }
+    });
+};
+
+<Button onClick={openNotification}>
+    Open the notification
+</Button>
 `;
 
-export const helpNotArrow = `
-import Help from '@para-ui/core/Help';
+export const notificationWithIcon = `
+import Notification from '@para-ui/core/Notification';
+import Button from '@para-ui/core/Button';
 
-<Help title={'帮助提示'} arrow={false} placement={'top'}/>
+const openNotificationWithIcon = (type: 'success' | 'warning' | 'error' | 'info') => {
+    Notification[type]({
+        message: 'Notification Title',
+        description: 'This is the content of the notification.'
+    });
+};
+
+<Button onClick={() => openNotificationWithIcon('success')}>Success</Button>
+<Button onClick={() => openNotificationWithIcon('info')}>Info</Button>
+<Button onClick={() => openNotificationWithIcon('warning')}>Warning</Button>
+<Button onClick={() => openNotificationWithIcon('error')}>Error</Button>
 `;
 
-export const helpPlacement = `
-import Help from '@para-ui/core/Help';
+export const customBtnNotifi = `
+import Notification from '@para-ui/core/Notification';
+import Button from '@para-ui/core/Button';
 
-<Help title={'帮助提示'} placement={'right'}/>
+const openCustomNotification = () => {
+    const key = \`open\${Date.now()}\`;
+    const btn = (
+        <Button size="small" onClick={() => Notification.close(key)}>
+            Confirm
+        </Button>
+    );
+    Notification.open({
+        message: 'Notification Title',
+        description: 'This is the content of the notification.',
+        btn,
+        key
+    });
+};
+
+<Button onClick={openCustomNotification}>
+    Open the notification
+</Button>
 `;
 
-export const anchorHelp = `
-import Help from '@para-ui/core/Help';
+export const placementNotifi = `
+import Notification from '@para-ui/core/Notification';
+import Button from '@para-ui/core/Button';
 
-<Help title={'帮助提示'} placement={'right'}>
-    <span>锚点</span>
-</Help>
+const openPlacement = (placement: any) => () => {
+    Notification.info?.({
+        message: \`Notification \${placement}\`,
+        description:
+            'This is the content of the notification. This is the content of the notification. This is the content of the notification.',
+        placement,
+    });
+};
+
+<Button onClick={openPlacement('topLeft')}>topLeft</Button>
+<Button onClick={openPlacement('topRight')}>topRight</Button>
+<Button onClick={openPlacement('bottomLeft')}>bottomLeft</Button>
+<Button onClick={openPlacement('bottomRight')}>bottomRight</Button>
 `;
 
-export const interactiveHelp = `
-import Help from '@para-ui/core/Help';
+export const updatableNotifi = `
+import Notification from '@para-ui/core/Notification';
+import Button from '@para-ui/core/Button';
 
-<Help title={'帮助提示'} interactive leaveDelay={3000}/>
+const openNotificationByKey = () => {
+    const key = 'updatable';
+    Notification.open({
+        key,
+        message: 'Notification Title',
+        description: 'description.',
+    });
+    setTimeout(() => {
+        Notification.open({
+            key,
+            message: 'New Title',
+            description: 'New description.',
+        });
+    }, 1000);
+};
+
+<Button onClick={openNotificationByKey}>
+    Open the notification
+</Button>
 `;
 
 
