@@ -1,6 +1,6 @@
 import React, {FunctionComponent} from 'react';
 import CodeBox from '../../components/codeBox';
-import AutoTips from 'src/AutoTips';
+import Search from 'src/Search';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicSearch} from './codeString';
@@ -17,9 +17,13 @@ const ParaSearch: FunctionComponent = () => {
                 title={'基本'}
                 description={'当文本超出外容器,自动...,鼠标移入显示。'}
             >
-                <div style={{width: '100px'}}>
-                    <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
-                </div>
+                <Search
+                    btnType="inside"
+                    showBtn={false}
+                    rightIcon={<div>林浩东</div>}
+                    onClickRightIcon={(val: any) => {
+                        console.log(val)
+                    }} />
             </CodeBox>
             <APITable data={apiData} />
         </div>
