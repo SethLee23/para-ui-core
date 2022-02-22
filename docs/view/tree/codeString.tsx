@@ -359,4 +359,79 @@ const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 />
 `;
 
+export const showActionsTree = `
+import Tree, {DataNode} from '@para-ui/core/Tree';
+
+const treeData = [
+    {
+        title: '0-0',
+        key: '0-0',
+        children: [
+            {
+                title: '0-0-0',
+                key: '0-0-0',
+                children: [
+                    {title: '0-0-0-0', key: '0-0-0-0'},
+                    {title: '0-0-0-1', key: '0-0-0-1'},
+                    {title: '0-0-0-2', key: '0-0-0-2'},
+                ],
+            }
+        ]
+    },
+    {
+        title: '0-1',
+        key: '0-1',
+        children: [
+            {title: '0-1-0-0', key: '0-1-0-0'},
+            {title: '0-1-0-1', key: '0-1-0-1'},
+            {title: '0-1-0-2', key: '0-1-0-2'},
+        ],
+    },
+    {
+        title: '0-2',
+        key: '0-2',
+    }
+];
+
+const handleActionsCallback = (nodeData: DataNode, type: 'add' | 'edit' | 'enable' | 'del' | string) => {
+    console.log('actionsCallback:::', type, nodeData);
+};
+
+//传入false或不传，则不显示对应按钮
+//   showActions={{
+//       add: true,
+//       edit: true,
+//       // enable: true,
+//       del: false
+//   }}
+
+//自定义按钮
+//   showActions={{
+//       add: true,
+//       del: true,
+//       customizeActions: [
+//           {text: '自定义', icon: <ProjectIcon/>, action: 'test'},
+//       ]
+//   }}
+
+//自定义按钮text和icon
+//   showActions={{
+//       add: {text: 'new', icon: <BlacklistAdd/>},
+//       del: true
+//   }}
+
+//根据节点数据，判断是否显示按钮
+//   showActions={{
+//       add: (node: DataNode) => node.key !== '0-0',
+//       edit: true,
+//       del: true
+//   }}
+
+<Tree treeData={treeData}
+      actionsCallback={handleActionsCallback}
+      //启用全部内置按钮
+      showActions={true}
+/>
+`;
+
 

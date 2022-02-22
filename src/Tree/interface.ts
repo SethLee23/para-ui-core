@@ -14,10 +14,15 @@ export type ActionType = 'add' | 'edit' | 'enable' | 'del' | string;
 export type {DataNode};
 //操作栏按钮
 export type IActions = boolean | {
-    add?: ActionItem; //新增
-    edit?: ActionItem; //编辑
-    enable?: ActionItem; //启用
-    del?: ActionItem; //删除
+    /** 新增 */
+    add?: ActionItem;
+    /** 编辑 */
+    edit?: ActionItem;
+    /** 启用 */
+    enable?: ActionItem;
+    /** 删除 */
+    del?: ActionItem;
+    /** 自定义actions */
     customizeActions?: CustomActionItem[];
 };
 
@@ -78,9 +83,9 @@ export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 
     children?: ReactNode;
     /** 是否节点占据一行 */
     blockNode?: boolean;
-    /** 显示树节点actions按钮 */
+    /** 是否显示节点内置的操作按钮 */
     showActions?: IActions;
-    /** 树节点actions回调 */
+    /** 节点内置操作按钮的回调，showActions 开启时有效 */
     actionsCallback?: (nodeData: DataNode, type: ActionType, evt?: React.MouseEvent) => void;
     /** 请求url */
     url?: string;
@@ -90,11 +95,11 @@ export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 
     params?: Object | null;
     /** 请求方法*/
     method?: 'GET' | 'POST' | 'Get' | 'Post' | 'get' | 'post';
-    /** 请求response钩子 */
+    /** 请求成功后的回调 */
     requestCallback?: (treeData: any) => any;
-    /** 刷新标识 */
+    /** 刷新组件 */
     refresh?: number;
-    /** 替换树节点显示字段 */
+    /** 自定义节点 title、key、children、parentId、loadKey 的字段 */
     replaceFields?: {
         /** 标题 */
         title?: string;
@@ -107,9 +112,9 @@ export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 
         /** 懒加载时key */
         loadKey?: string;
     };
-    /** 节点前添加 radios 单选框 */
+    /** 节点前添加 Radio 单选框 */
     radioable?: boolean;
-    /**  radioable为true时是否显示radio*/
+    /** 是否显示 radio 单选框，radioable 为 true 时有效 */
     showRadio?: boolean;
     /** 点击复选框触发 */
     onCheck?: (checkedKeys: Key[], info: any, halfCheckedKeys?: Key[]) => void;
@@ -119,27 +124,29 @@ export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 
         expanded: boolean;
         nativeEvent: MouseEvent;
     }) => void;
-    /** 是否异步加载数据，开启之后不要传递【loadData】属性，需把http请求放在内部执行 */
+    /** 是否异步加载数据，开启后不要传递 loadData 属性，需把数据请求放在组件内部执行 */
     asyncLoad?: boolean;
-    /** 是否开启树数据分页，需结合【asyncLoad】使用 数据格式{list,page,size,total} */
+    /** 是否开启数据分页，asyncLoad 为 true 时，pagination 属性控制是否分页 */
     pagination?: boolean;
     /** 异步加载数据 */
     loadData?: (node: DataNode) => Promise<any>;
-    /** 分页参数,结合【pagination】使用 */
+    /** 分页参数， pagination 为 true 时有效 */
     pageSize?: { page?: number, size?: number };
     /** 是否开启本地数据过滤 */
     localFilter?: boolean;
-    /** 本地数据过滤参数,结合【localFilter】使用 */
+    /** 本地数据过滤参数，localFilter 为 true 时有效 */
     localParams?: {
+        /** 过滤字段名 */
         searchKey: string;
+        /** 过滤字段值 */
         searchValue: string;
     };
-    /** 本地数据过滤回调,结合【localFilter】使用 */
+    /** 本地数据过滤回调，localFilter 为 true 时有效 */
     onFilter?: (data: DataNode[]) => DataNode[];
-    /** 自定义加载更多节点,异步分页加载时有效 */
+    /** 自定义加载更多节点，asyncLoad 为 true 且 pagination 为 true 时有效 */
     loadMoreNode?: ReactNode;
-    /** 参数处理回调 */
-    paramsCallback?: (params: any) => any;
+    /** 请求之前参数的回调 */
+    paramsCallback?: (params: { [name: string]: any }) => any;
 
     [key: string]: any;
 }

@@ -12,10 +12,12 @@ import {
     showLineTree,
     radioTree,
     remoteLoadTree,
-    localSearchTree
+    localSearchTree,
+    showActionsTree
 } from './codeString';
 import apiData, {treeNodeApi} from './api';
 import ProjectIcon from "@para-ui/icons/Project";
+// import BlacklistAdd from "@para-ui/icons/BlacklistAdd";
 import './index.scss';
 
 //tree
@@ -215,6 +217,10 @@ const ParaTree: FunctionComponent = () => {
         setValue(e.target.value);
     };
 
+    const handleActionsCallback = (nodeData: DataNode, type: 'add' | 'edit' | 'enable' | 'del' | string) => {
+        console.log('actionsCallback:::', type, nodeData);
+    };
+
     return (
         <div className={'paraui-tree-demo'}>
             <Title name={'树形控件'}>代码演示</Title>
@@ -227,7 +233,6 @@ const ParaTree: FunctionComponent = () => {
                     onSelect={onSelect}
                     onCheck={onCheck}
                     treeData={treeData}
-                    draggable
                 />
             </CodeBox>
             <CodeBox code={controlTree} title={'受控操作示例'} description={'受控操作示例。'}>
@@ -283,6 +288,43 @@ const ParaTree: FunctionComponent = () => {
                 <Tree treeData={treeDataSearch}
                       localFilter={true}
                       localParams={{searchKey: 'title', searchValue: value}}
+                />
+            </CodeBox>
+            <CodeBox code={showActionsTree} title={'节点内置操作'} description={`showActions 可开启树节点内置操作按钮。`}>
+                <Tree treeData={treeDataControl}
+                      actionsCallback={handleActionsCallback}
+                    //启用全部内置按钮
+                      showActions={true}
+
+                    //传入false或不传，则不显示对应按钮
+                    //   showActions={{
+                    //       add: true,
+                    //       edit: true,
+                    //       // enable: true,
+                    //       del: false
+                    //   }}
+
+                    //自定义按钮
+                    //   showActions={{
+                    //       add: true,
+                    //       del: true,
+                    //       customizeActions: [
+                    //           {text: '自定义', icon: <ProjectIcon/>, action: 'test'},
+                    //       ]
+                    //   }}
+
+                    //自定义按钮text和icon
+                    //   showActions={{
+                    //       add: {text: 'new', icon: <BlacklistAdd/>},
+                    //       del: true
+                    //   }}
+
+                    //根据节点数据，判断是否显示按钮
+                    //   showActions={{
+                    //       add: (node: DataNode) => node.key !== '0-0',
+                    //       edit: true,
+                    //       del: true
+                    //   }}
                 />
             </CodeBox>
 

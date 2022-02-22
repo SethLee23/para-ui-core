@@ -158,6 +158,121 @@ const apiData: RowsData = [
     //     type: 'string[]'
     // },
     {
+        name: 'showActions',
+        desc: '是否显示节点内置的操作按钮',
+        type: ` boolean | {
+            add?: ActionItem; //新增
+            edit?: ActionItem; //编辑
+            enable?: ActionItem; //启用
+            del?: ActionItem; //删除
+            customizeActions?: { action: string; text: string; icon: ReactNode; show?: HasAction; }[];
+        };`,
+    },
+    {
+        name: 'actionsCallback',
+        desc: '节点内置操作按钮的回调，showActions 开启时有效',
+        type: '(nodeData: DataNode, type: ActionType, evt?: React.MouseEvent) => void'
+    },
+    {
+        name: 'url',
+        desc: '请求url',
+        type: 'string'
+    },
+    {
+        name: 'method',
+        desc: '请求方法',
+        type: 'GET | POST | Get | Post | get | post',
+        default: 'GET'
+    },
+    {
+        name: 'params',
+        desc: '请求参数',
+        type: 'Object | null'
+    },
+    {
+        name: 'requestCallback',
+        desc: '请求成功后的回调',
+        type: '(treeData: any) => any'
+    },
+    {
+        name: 'paramsCallback',
+        desc: '请求之前参数的回调',
+        type: '(params: { [name: string]: any }) => any'
+    },
+    {
+        name: 'refresh',
+        desc: '刷新组件',
+        type: 'number'
+    },
+    {
+        name: 'replaceFields',
+        desc: '自定义节点 title、key、children parentId loadKey 的字段',
+        type: `{
+            /** 标题 */
+            title?: string;
+            /**子节点 */
+            children?: string;
+            /** 节点key */
+            key?: string;
+            /** 父节点id */
+            parentId?: string;
+            /** 懒加载时key */
+            loadKey?: string;
+        }`,
+        default: `{key: 'key', parentId: 'parentId', children: 'children', title: 'title', loadKey: 'key'}`
+    },
+    {
+        name: 'radioable',
+        desc: '节点前添加 Radio 单选框',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'showRadio',
+        desc: '是否显示 radio 单选框，radioable 为 true 时有效',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'asyncLoad',
+        desc: '是否异步加载数据，开启后不要传递 loadData 属性，需把数据请求放在组件内部执行',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'pagination',
+        desc: '是否开启数据分页，asyncLoad 为 true 时，pagination 属性控制是否分页',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'pageSize',
+        desc: '分页参数， pagination 为 true 时有效',
+        type: '{ page?: number, size?: number }',
+        default: '{page: 1, size: 10}'
+    },
+    {
+        name: 'localFilter',
+        desc: '是否开启本地数据过滤',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'localParams',
+        desc: '本地数据过滤参数，localFilter 为 true 时有效',
+        type:  `{searchKey: string; searchValue: string;}`
+    },
+    {
+        name: 'onFilter',
+        desc: '本地数据过滤回调，localFilter 为 true 时有效',
+        type:  '(data: DataNode[]) => DataNode[]'
+    },
+    {
+        name: 'loadMoreNode',
+        desc: '自定义加载更多节点，asyncLoad 为 true 且 pagination 为 true 时有效',
+        type:  'ReactNode'
+    },
+    {
         name: 'virtual',
         desc: '设置 false 时关闭虚拟滚动',
         type: 'boolean',
