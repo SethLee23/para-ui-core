@@ -3,7 +3,7 @@ import CodeBox from '../../components/codeBox';
 import Select from 'src/Select';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicSelect, searchSelect} from './codeString';
+import {basicSelect, searchSelect, inputSelect} from './codeString';
 import apiData from './api';
 import './index.scss';
 import ButtonGroup from "../../../src/ButtonGroup";
@@ -290,14 +290,14 @@ const ParaSelect: FunctionComponent = () => {
                 </div>
             </CodeBox>
             <CodeBox
-                code={searchSelect}
+                code={inputSelect}
                 title={'回车输入'}
                 description={'下拉框回车输入'}
             >
                 <div className="paraui-select-demo-item">
                     <h3>单选</h3>
                     <Select
-                        label="下拉框(回车输入)"
+                        label="下拉框(回车输入)(超出不换行)"
                         placeholder="请选择"
                         list={list1}
                         value={valueRadio1}
@@ -306,11 +306,33 @@ const ParaSelect: FunctionComponent = () => {
                         input={true}
                         searchModel={"outside"}
                     />
+                    <Select
+                        label="下拉框(回车输入)(超出换行)"
+                        placeholder="请选择"
+                        list={list1}
+                        value={valueRadio1}
+                        onChange={changeRadio1}
+                        search={true}
+                        input={true}
+                        overLine={true}
+                        searchModel={"inside"}
+                    />
                 </div>
                 <div className="paraui-select-demo-item">
                     <h3>多选</h3>
                     <Select
-                        label="下拉框(回车输入)"
+                        label="下拉框(回车输入)(超出不换行)"
+                        placeholder="请选择"
+                        list={list1}
+                        value={valueCheck1}
+                        onChange={changeCheck1}
+                        search={true}
+                        multiple={true}
+                        input={true}
+                        searchModel={"inside"}
+                    />
+                    <Select
+                        label="下拉框(回车输入)(超出换行)"
                         placeholder="请选择"
                         list={list1}
                         value={valueCheck1}

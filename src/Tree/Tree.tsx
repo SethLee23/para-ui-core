@@ -60,7 +60,8 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         localParams,
         onFilter,
         loadMoreNode = null,
-        paramsCallback
+        paramsCallback,
+        titleRender
     } = props;
 
     const [treeData, setTreeData] = useState<DataNode[]>([]); //树数据
@@ -117,18 +118,22 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         return treeData;
     };
 
-    //tree title render
-    const titleRender = (nodeData: DataNode) => {
+    //内部 tree title render
+    const internalTitleRender = (nodeData: DataNode) => {
         return (
             <span className={'paraui-tree-title-wrapper'}
                   onMouseEnter={handleTreeNodeMEnter}
                   onMouseLeave={handleTreeNodeMLeave}>
-                {nodeData.title}
-                <div className="sector-anchor"
-                     onMouseEnter={(evt: React.MouseEvent) => handleSectorMEnter(nodeData, evt)}
-                     onMouseLeave={handleSectorMLeave}>
-                        <MoreOutlinedIcon/>
-                    </div>
+                {typeof titleRender === 'function' ? titleRender(nodeData) : nodeData.title}
+                {
+                    !!showActions && (
+                        <div className="sector-anchor"
+                             onMouseEnter={(evt: React.MouseEvent) => handleSectorMEnter(nodeData, evt)}
+                             onMouseLeave={handleSectorMLeave}>
+                            <MoreOutlinedIcon/>
+                        </div>
+                    )
+                }
                 </span>
         );
     };
@@ -429,8 +434,8 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
             additionProps.loadData = onLoadData;
         if (loadData)
             additionProps.loadData = loadData;
-        if (!!showActions)
-            additionProps.titleRender = titleRender;
+        additionProps.titleRender = internalTitleRender;
+
         return additionProps;
     };
     useEffect(() => {
@@ -516,14 +521,14 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
                 acc.concat(curr.key, _handleExpendKey(curr.children || [])), []);
         }
 
-        if (localFilter) { //本地过滤
+        if (localFilter) { //开启本地过滤
             if (onFilter) {
                 const fData = onFilter(treeOriDataRef.current);
                 if (!fData) return;
                 setTreeData(fData);
                 return;
             }
-            _filterData(localParams);
+            if (localParams) _filterData(localParams);
         }
     }, [localFilter, localParams]);
 
@@ -555,9 +560,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
                 onExpand={internalExpand}
                 icon={(nodeProps: TreeNodeProps) => {
                     if (icon) {
-                        return <span className={'paraui-tree-iconEle-icon'}>
-                            {typeof icon === 'function' ? icon(nodeProps) : icon}
-                        </span>;
+                        return typeof icon === 'function' ? icon(nodeProps) : icon;
                     }
                     if (nodeProps.checkable === false) return null;
                     if (!radioable)

@@ -12,6 +12,11 @@ const apiData: RowsData = [
         type: 'string'
     },
     {
+        name: 'style',
+        desc: 'style',
+        type: 'CSSProperties'
+    },
+    {
         name: 'tips',
         desc: '超出显示的内容',
         type: 'ReactNode'
