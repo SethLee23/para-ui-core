@@ -44,6 +44,17 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         {label: '上传', type: 'router', path: '/upload', component: lazy(() => import('../view/upload'))},
         {label: '树形控件', type: 'router', path: '/tree', component: lazy(() => import('../view/tree'))},
         {label: '组合选择器', type: 'router', path: '/comboSelect', component: lazy(() => import('../view/comboSelect'))},
+        {label: '超出自适应盒子', type: 'router', path: '/autoBox', component: lazy(() => import('../view/autoBox'))},
+        {label: '国际化输入框', type: 'router', path: '/inputLang', component: lazy(() => import('../view/inputLang'))},
+        {label: '数字输入框', type: 'router', path: '/inputNumber', component: lazy(() => import('../view/inputNumber'))},
+        {label: 'loading', type: 'router', path: '/loading', component: lazy(() => import('../view/loading'))},
+        {label: '菜单', type: 'router', path: '/menu', component: lazy(() => import('../view/menu'))},
+        {label: '多值框', type: 'router', path: '/multiBox', component: lazy(() => import('../view/multiBox'))},
+        {label: '单值框', type: 'router', path: '/singleBox', component: lazy(() => import('../view/singleBox'))},
+        {label: '页头', type: 'router', path: '/pageHeader', component: lazy(() => import('../view/pageHeader'))},
+        {label: '分页', type: 'router', path: '/pagination', component: lazy(() => import('../view/pagination'))},
+        {label: '搜索', type: 'router', path: '/search', component: lazy(() => import('../view/search'))},
+        {label: '表格', type: 'router', path: '/table', component: lazy(() => import('../view/table'))},
     ];
 }
 

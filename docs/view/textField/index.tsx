@@ -1,4 +1,4 @@
-import React, {FunctionComponent, useState} from 'react';
+import React, {FunctionComponent, useState, useEffect} from 'react';
 import CodeBox from '../../components/codeBox';
 import TextField from 'src/TextField';
 import APITable from '../../components/apiTable';

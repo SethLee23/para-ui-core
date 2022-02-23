@@ -150,7 +150,6 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
     useEffect(() => {
         if (props.defaultValue !== undefined) {
             setValueCom(props.defaultValue);
-            handInputDomAttr(props.defaultValue);
         }
     }, [])
 
@@ -163,7 +162,6 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
     useEffect(() => {
         if (value !== undefined) {
             setValueCom(value);
-            handInputDomAttr(value);
         }
     }, [value])
 
@@ -213,18 +211,6 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
             valHand = valHand.toString().substr(0, props.limitLength)
         }
         return valHand;
-    }
-
-    /**
-     * 设置输入框属性与值
-     * @param val
-     */
-    const handInputDomAttr = (val: any) => {
-        if (inputDom && inputDom.current) {
-            if (inputDom.current.value === val) return;
-            inputDom.current.value = val;
-            inputDom.current.setAttribute('value', val);
-        }
     }
 
     // 点击内标题 / placeholder
@@ -372,7 +358,6 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         }*/
         if (props.value === undefined) {
             setValueCom(val);
-            handInputDomAttr(val);
         }
         onChange && onChange(event as React.FocusEvent<HTMLInputElement>);
         fetchSuggestionsCom(event.target.value);
@@ -409,6 +394,11 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
             }
         }
         onClickIcon && onClickIcon(event);
+    }
+
+    const handValue = () => {
+        if (props.value === undefined) return valueCom;
+        return value;
     }
 
     // 关闭下拉
@@ -461,15 +451,16 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 )
             }
         </>
-    }, [showRightIcon, rightIcon, type, typeCom])
+    }, [showRightIcon, rightIcon, type, typeCom, onClickIcon])
 
     // 输入框
     const renderInputDom = () => {
+
         if (multiline) {
             return <textarea
                 ref={inputDom}
                 rows={rows}
-                //value={valueCom}
+                value={handValue()}
                 onBlur={onBlurCom}
                 onFocus={onFocusCom}
                 onChange={onChangeCom}
@@ -482,7 +473,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         return <input
             ref={inputDom}
             type={typeCom}
-            //value={valueCom} 中文输入问题
+            value={handValue()} //中文输入问题
             onBlur={onBlurCom}
             onFocus={onFocusCom}
             onChange={onChangeCom}
@@ -523,7 +514,8 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 {rightIconMemo}
             </div>
         )
-    }, [showText, isFocus, autoFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder, label, disabled, multiline, rows, otherProps, onChange, fetchSuggestions])
+    }, [showText, isFocus, autoFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder,
+        label, disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onClickIcon])
 
     // 搜索下拉内容
     const selectContentMemo = useMemo(() => {
@@ -561,7 +553,8 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 {selectLoading && <Loading />}
             </div>
         )
-    }, [selectPosDom, open, selectData, renderSelectItem, showSelectName, onSelect, selectLoading, classSearchOne])
+    }, [selectPosDom, open, selectData, renderSelectItem,
+        showSelectName, onSelect, selectLoading, classSearchOne])
 
     // 带有搜索的中间主体
     const searchContentMemo = useMemo(() => {
@@ -582,7 +575,9 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 {contentMemo}
             </Tooltip>
         )
-    }, [showText, isFocus, autoFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder, label, disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onSelect, selectPosDom, open, selectPopoverClass, size])
+    }, [showText, isFocus, autoFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder, label,
+        disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onSelect, selectPosDom, open,
+        selectPopoverClass, size, onClickIcon])
 
     // 外标题
     const outSideMemo = useMemo(() => {

@@ -35,7 +35,7 @@ export interface SelectProps {
     /** 标题提示 */
     labelSign?: ReactNode;
     /** 提示语 */
-    placeholder?: string;
+    placeholder?: ReactNode;
     /** 搜索提示语 */
     searchPlaceholder?: string;
     /** 是否禁用 */
@@ -185,12 +185,12 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
 
     // 判断组件超出是换行,还是不换行
     useEffect(() => {
-        if ((search && searchModel === 'outside') || input) {
+        if (searchModel === 'outside' && input) {
             if (multiple) return setOverLineCom(true); // 多选,输入框在框里面,超出必须换行
-            return setOverLineCom(false); // 单选不换行
+            // return setOverLineCom(false); // 单选不换行
         }
         setOverLineCom(overLine);
-    }, [overLine, search, searchModel, multiple, input])
+    }, [overLine, searchModel, multiple, input])
 
     // 计算下拉选项,处理下拉选项json
     useEffect(() => {
@@ -243,7 +243,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             setShowText(true); // 有值不显示label,placehold
         } else {
             setShowText(false);
-            if ((search && searchModel === 'outside') || input) {
+            if (searchModel === 'outside') {
                 setShowText(searchValue !== '');
             }
         }
@@ -500,7 +500,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         if (disabled === true) str += ' select-disabled';
         if (open) str += ' select-open';
         if (multiple) str += ' select-multiple';
-        if (overLineCom || input) str += ' select-over-line'; // 可输入,换行
+        if (overLineCom) str += ' select-over-line'; // 可输入,换行
         if (showSelect) str += ' select-show-select';
         return str;
     }
@@ -776,7 +776,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const handInput = (type: 'radio' | 'check') => {
         if (disabled === true) return null;
         const str: string = `${type}-search-outside`;
-        if (((search || input) && searchModel === 'outside')) {
+        if (searchModel === 'outside') {
             return (
                 <input
                     className={str}

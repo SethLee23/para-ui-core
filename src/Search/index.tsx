@@ -97,7 +97,7 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
     const clearIcon = () => {
         if (!showRightIcon) return '';
         if (rightIcon) return rightIcon;
-        return <CloseCircle/>;
+        return <CloseCircle />;
     }
 
     /**
@@ -106,7 +106,7 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
      */
     const searchBtnIcon = () => {
         if (btnIcon) return btnIcon;
-        return <SearchIcon/>
+        return <SearchIcon />
     }
 
     /**
@@ -166,12 +166,19 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
         return str;
     }
 
+    const handValue = () => {
+        if (props.value === undefined) {
+            return valueCom;
+        }
+        return value;
+    }
+
     return (
         <div className={handClass()} style={style}>
             <TextField
                 size={size}
                 placeholder={placeholder}
-                value={valueCom}
+                value={handValue()}
                 rightIcon={clearIcon()}
                 onClickIcon={clickRightIcon}
                 onChange={changeInput}
