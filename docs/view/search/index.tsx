@@ -1,4 +1,4 @@
-import React, {FunctionComponent} from 'react';
+import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import Search from 'src/Search';
 import APITable from '../../components/apiTable';
@@ -9,6 +9,12 @@ import './index.scss';
 
 const ParaSearch: FunctionComponent = () => {
 
+    const [val, setVal] = useState<string>('')
+    const change = (str: any) => {
+        console.log(str)
+        setVal(str)
+    }
+
     return (
         <div className={'paraui-search-demo'}>
             <Title name={'超出...'}>代码演示</Title>
@@ -18,12 +24,9 @@ const ParaSearch: FunctionComponent = () => {
                 description={'当文本超出外容器,自动...,鼠标移入显示。'}
             >
                 <Search
-                    btnType="inside"
-                    showBtn={false}
-                    rightIcon={<div>林浩东</div>}
-                    onClickRightIcon={(val: any) => {
-                        console.log(val)
-                    }} />
+                    value={val}
+                    onChange={change}
+                />
             </CodeBox>
             <APITable data={apiData} />
         </div>
