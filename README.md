@@ -1,6 +1,6 @@
 ## 版本: 2.1.6
 
-    para-ui/core@2.1.5 发布
+    para-ui/core@2.1.6 发布
         1.【Search】中文输入问题
 
 
