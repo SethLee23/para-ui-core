@@ -30,6 +30,7 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         showUploadError = true,
         stash = false,
         uploading = true,
+        showLoading: loading = true,
         ...restProps
     } = props;
 
@@ -44,7 +45,7 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         accept: 'image/*',
         ...restProps,
         beforeUpload(file: RcFile, fileList: RcFile[]) {
-            if (restProps.action && uploading) setShowLoading(true);
+            if (restProps.action && (loading && uploading)) setShowLoading(true);
             let val = beforeUpload?.(file, fileList);
             if (val === false) {
                 setShowLoading(false);

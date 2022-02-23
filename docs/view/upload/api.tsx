@@ -7,42 +7,173 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
-        name: 'title',
-        desc: 'help title,长度为0的字符串不显示',
-        type: `ReactNode`
+        name: 'accept',
+        desc: '接受上传的文件类型',
+        type: 'string'
     },
     {
-        name: 'arrow',
-        desc: '是否显示箭头',
+        name: 'action',
+        desc: '上传的地址',
+        type: 'string | (file) => Promise<string>'
+    },
+    {
+        name: 'beforeUpload',
+        desc: `上传文件之前的钩子，参数为上传的文件，若返回 false 则停止上传。
+        支持返回一个 Promise 对象，Promise 对象 reject 时则停止上传，resolve 时开始上传（ resolve 传入 File 或 Blob 对象则上传 resolve 传入对象）`,
+        type: '(file, fileList) => boolean | Promise<File>'
+    },
+    {
+        name: 'customRequest',
+        desc: '通过覆盖默认的上传行为，可以自定义自己的上传实现',
+        type: 'function'
+    },
+    {
+        name: 'data',
+        desc: '上传所需额外参数或返回上传额外参数的方法',
+        type: 'object|(file) => object | Promise<object>'
+    },
+    {
+        name: 'defaultFileList',
+        desc: '默认已经上传的文件列表',
+        type: 'UploadFile[]'
+    },
+    {
+        name: 'directory',
+        desc: '支持上传文件夹',
         type: 'boolean',
         default: 'false'
     },
     {
-        name: 'interactive',
-        desc: '使工具提示具有交互性，即当用户在 leaveDelay 过期之前将鼠标悬停在工具提示上时不会关闭，',
+        name: 'disabled',
+        desc: '是否禁用',
         type: 'boolean',
         default: 'false'
     },
     {
-        name: 'leaveDelay',
-        desc: '在隐藏工具提示之前等待的毫秒数',
-        type: 'ReactNode'
+        name: 'dragArea',
+        desc: '拖拽上传时，自定义拖拽区域元素',
+        type: `{
+            /** 图标 */
+            areaIcon?: ReactNode;
+            /** 文本 */
+            areaText?: ReactNode;
+            /** 描述 */
+            areaDesc?: ReactNode;
+        }`
     },
     {
-        name: 'placement',
-        desc: 'tooltip位置',
-        type: `'bottom-end'
-                    | 'bottom-start'
-                    | 'bottom'
-                    | 'left-end'
-                    | 'left-start'
-                    | 'left'
-                    | 'right-end'
-                    | 'right-start'
-                    | 'right'
-                    | 'top-end'
-                    | 'top-start'
-                    | 'top'`
+        name: 'fileList',
+        desc: '（受控）已经上传的文件列表',
+        type: 'UploadFile[]'
+    },
+    {
+        name: 'headers',
+        desc: '设置上传的请求头部',
+        type: 'object'
+    },
+    {
+        name: 'itemRender',
+        desc: '自定义上传列表项',
+        type: '(file: UploadFile, fileList?: Array<UploadFile>) => React.ReactNode'
+    },
+    {
+        name: 'maxCount',
+        desc: '限制上传数量。当为 1 时，始终用最新上传的文件代替当前文件',
+        type: 'number'
+    },
+    {
+        name: 'method',
+        desc: '上传请求的 http method',
+        type: 'string',
+        default: 'post'
+    },
+    {
+        name: 'multiple',
+        desc: '是否支持多选文件',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'name',
+        desc: '发到后台的文件参数名',
+        type: 'string',
+        default: 'file'
+    },
+    {
+        name: 'openFileDialogOnClick',
+        desc: '点击打开文件对话框',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'showUploadList',
+        desc: '是否展示文件列表',
+        type: `boolean | {
+            /** 是否显示删除图标 */
+            showRemoveIcon?: boolean;
+            /** 删除图标 */
+            removeIcon?: React.ReactNode;
+        }`,
+        default: 'true'
+    },
+    {
+        name: 'showUploadError',
+        desc: '是否显示上传错误提示',
+        type: 'boolean | { uploadErrorMsg?: string; leaveDelay?: number }',
+        default: 'true'
+    },
+    {
+        name: 'stash',
+        desc: '开启暂存文件，beforeUpload 需返回 false 停止上传',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'showLoading',
+        desc: '是否显示上传loading，uploading 是遗留写法',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'withCredentials',
+        desc: '上传请求时是否携带 cookie',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'onRemove',
+        desc: '点击移除文件时的回调',
+        type: 'function(file): boolean | Promise'
+    },
+    {
+        name: 'onStart',
+        desc: '上传开始时回调',
+        type: 'function(file)'
+    },
+    {
+        name: 'onSuccess',
+        desc: '上传成功时回调',
+        type: 'function(response, file)'
+    },
+    {
+        name: 'onError',
+        desc: '上传失败时回调',
+        type: 'function(error)'
+    },
+    {
+        name: 'onProgress',
+        desc: '上传进度回调',
+        type: 'function(event)'
+    },
+    {
+        name: 'onChange',
+        desc: '上传文件改变时回调',
+        type: 'function(files: UploadFile[])'
+    },
+    {
+        name: 'onDrop',
+        desc: '当文件被拖入上传区域时回调',
+        type: 'function(event: React.DragEvent)'
     }
 ];
 export default apiData;

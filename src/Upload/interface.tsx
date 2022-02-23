@@ -118,9 +118,11 @@ export interface UploadProps<T = any> {
     showUploadError?: boolean | { uploadErrorMsg?: string; leaveDelay?: number };
     /**大小*/
     size?: 'small' | 'medium' | 'large';
-    /**暂存上传文件 结合beforeUpload return false*/
+    /** 开启暂存文件，beforeUpload 需返回 false 停止上传 */
     stash?: boolean;
-    /** 正在上传 */
+    /** 是否显示上传loading*/
+    showLoading?: boolean;
+    /** 是否显示上传loading，后期删除*/
     uploading?: boolean;
     /** 当文件被拖入上传区域时执行的回调功能 */
     onDrop?: (event: React.DragEvent) => void;

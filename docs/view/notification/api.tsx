@@ -76,17 +76,17 @@ const apiData: RowsData = [
         type: 'function'
     },
     {
-        name: 'notification.config',
-        desc: '全局配置方法',
+        name: 'Notification.config',
+        desc: '全局配置方法，options 详见全局配置参数',
         type: 'function(options)'
     },
     {
-        name: 'notification.close',
+        name: 'Notification.close',
         desc: '关闭通知框',
         type: 'function(key)'
     },
     {
-        name: 'notification.destroy',
+        name: 'Notification.destroy',
         desc: '全部销毁通知框',
         type: 'function()'
     }
