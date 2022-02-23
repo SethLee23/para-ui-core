@@ -35,7 +35,7 @@ const apiData: RowsData = [
     {
         name: 'getContainer',
         desc: '配置渲染节点的输出位置',
-        type: '() => HTMLNode',
+        type: '() => HTMLElement',
         default: '() => document.body'
     },
     {
@@ -89,6 +89,49 @@ const apiData: RowsData = [
         name: 'notification.destroy',
         desc: '全部销毁通知框',
         type: 'function()'
+    }
+];
+
+export const configApiData: RowsData = [
+    {
+        name: 'bottom',
+        desc: '消息从底部弹出时，距离底部的位置，单位像素',
+        type: 'number',
+        default: '24'
+    },
+    {
+        name: 'closeIcon',
+        desc: '自定义关闭图标',
+        type: 'ReactNode'
+    },
+    {
+        name: 'duration',
+        desc: '默认自动关闭延时，单位秒',
+        type: 'number',
+        default: '4.5'
+    },
+    {
+        name: 'getContainer',
+        desc: '配置渲染节点的输出位置',
+        type: '() => HTMLElement',
+        default: '() => document.body'
+    },
+    {
+        name: 'placement',
+        desc: '弹出位置，可选 topLeft topRight bottomLeft bottomRight',
+        type: 'string',
+        default: 'topRight'
+    },
+    {
+        name: 'top',
+        desc: '消息从顶部弹出时，距离顶部的位置，单位像素',
+        type: 'number',
+        default: '24'
+    },
+    {
+        name: 'maxCount',
+        desc: '最大显示数, 超过限制时，最早的消息会被自动关闭',
+        type: 'number'
     }
 ];
 

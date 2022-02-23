@@ -11,7 +11,7 @@ import {
     placementNotifi,
     updatableNotifi
 } from './codeString';
-import apiData from './api';
+import apiData, {configApiData} from './api';
 import './index.scss';
 
 //notification
@@ -54,7 +54,7 @@ const ParaNotification: FunctionComponent = () => {
             message: `Notification ${placement}`,
             description:
                 'This is the content of the notification. This is the content of the notification. This is the content of the notification.',
-            placement,
+            placement
         });
     };
 
@@ -110,7 +110,7 @@ const ParaNotification: FunctionComponent = () => {
             </CodeBox>
 
             <APITable data={apiData}/>
-            <APITable data={apiData}/>
+            <APITable data={configApiData} showApi={false} subTitle={'全局配置参数'}/>
         </div>
     );
 };
