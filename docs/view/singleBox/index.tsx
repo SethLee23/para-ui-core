@@ -1,6 +1,6 @@
-import React, {FunctionComponent} from 'react';
+import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
-import AutoTips from 'src/AutoTips';
+import SingleBox from 'src/SingleBox';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicSingleBox} from './codeString';
@@ -8,7 +8,11 @@ import apiData from './api';
 import './index.scss';
 
 const ParaSingleBox: FunctionComponent = () => {
-
+    const [val, setVal] = useState<any>([])
+    const change = (str: any) => {
+        console.log(str)
+        setVal(str)
+    }
     return (
         <div className={'paraui-single-box-demo'}>
             <Title name={'超出...'}>代码演示</Title>
@@ -17,8 +21,11 @@ const ParaSingleBox: FunctionComponent = () => {
                 title={'基本'}
                 description={'当文本超出外容器,自动...,鼠标移入显示。'}
             >
-                <div style={{width: '100px'}}>
-                    <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
+                <div>
+                    <SingleBox
+                        value={val}
+                        onChange={change}
+                    />
                 </div>
             </CodeBox>
             <APITable data={apiData} />
