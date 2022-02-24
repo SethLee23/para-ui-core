@@ -142,6 +142,14 @@ const ParaTree: FunctionComponent = () => {
                 return;
             }
             setTimeout(() => {
+                // if (key === '0-0-0') {
+                //     setLoadTreeData((origin: DataNode[]) =>
+                //         updateTreeData(origin, key, []),
+                //     );
+                //     resolve();
+                //     return;
+                // }
+
                 setLoadTreeData((origin: DataNode[]) =>
                     updateTreeData(origin, key, [
                         {title: 'Child Node', key: `${key}-0`},
@@ -247,9 +255,9 @@ const ParaTree: FunctionComponent = () => {
                     treeData={treeDataControl}
                 />
             </CodeBox>
-            <CodeBox code={asyncLoadTree} title={'异步数据加载'} description={`点击展开节点，动态加载数据。
+            <CodeBox code={asyncLoadTree} title={'异步数据加载（支持分页）'} description={`点击展开节点，动态加载数据。
             添加 asyncLoad 属性可开启同样的逻辑，
-            开启后不要传递 loadData 属性，需把数据请求放在组件内部执行。异步加载时，pagination 属性控制是否分页。`}>
+            开启后不要传递 loadData 属性，需把数据请求放在组件内部执行。异步加载时，pagination 属性控制是否分页，分页数据格式 {list,page,size,total}`}>
                 <Tree loadData={onLoadData} treeData={loadTreeData}/>
             </CodeBox>
             <CodeBox code={showLineTree} title={'连接线'}
@@ -272,9 +280,6 @@ const ParaTree: FunctionComponent = () => {
             </CodeBox>
             <CodeBox code={radioTree} title={'单选'} description={'单选树。'}>
                 <Tree radioable treeData={treeDataControl}/>
-            </CodeBox>
-            <CodeBox code={remoteLoadTree} title={'远程加载数据'} description={'提供快捷简单的远程加载数据。'}>
-                <Tree loadData={onLoadData} treeData={loadTreeData}/>
             </CodeBox>
             <CodeBox code={remoteLoadTree} title={'远程加载数据'} description={'提供快捷简单的远程加载数据。'}>
                 <Tree loadData={onLoadData} treeData={loadTreeData}/>

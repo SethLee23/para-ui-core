@@ -126,7 +126,7 @@ export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 
     }) => void;
     /** 是否异步加载数据，开启后不要传递 loadData 属性，需把数据请求放在组件内部执行 */
     asyncLoad?: boolean;
-    /** 是否开启数据分页，asyncLoad 为 true 时，pagination 属性控制是否分页 */
+    /** 是否开启数据分页，asyncLoad 为 true 时，pagination 属性控制是否分页，分页数据格式 {list,page,size,total} */
     pagination?: boolean;
     /** 异步加载数据 */
     loadData?: (node: DataNode) => Promise<any>;
