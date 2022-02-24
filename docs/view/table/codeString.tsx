@@ -4,9 +4,427 @@
  * @description 源码字符串
  */
 export const basicTable = `
-import AutoTips from '@para-ui/core/AutoTips';
+import Table from '@para-ui/core/Table';
+import {HeadDataProps} from '@para-ui/core/Table/interface';
+const [dataSource, setDataSource] = useState<any[]>([]);
 
-<div style={{width: '100px'}}>
-   <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
+useEffect(() => {
+    const arr: any[] = [];
+    for (let i = 0; i < 500; i += 1) {
+        const obj: any = {
+            key: i + 'key',
+            name: '张三',
+            age: '18',
+            sex: '男',
+            address: '上海市浦东新区川沙新镇666号'
+        }
+        arr.push(obj);
+    }
+    setDataSource(arr);
+}, [])
+
+const operate: HeadDataProps = {
+    label: '操作栏',
+    render: (row: any) => {
+        return '操作栏内容'
+    }
+}
+
+const headData: HeadDataProps[] = [
+    {
+        name: 'key',
+        label: 'key',
+        align: 'left',
+        //selected: true,
+    },
+    {
+        name: 'name',
+        label: '姓名',
+        selected: true,
+    },
+    {
+        name: 'age',
+        label: '年龄',
+        selected: true,
+    },
+    {
+        name: 'sex',
+        label: '性别',
+        selected: true
+    },
+    {
+        name: 'address',
+        label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+        selected: true
+    }
+];
+
+<div style={{width: '100%', height: '600px'}}>
+    <Table
+        data={dataSource}
+        headData={headData}
+        operate={operate}
+    />
+</div>
+`;
+
+export const customTable = `
+import Table from '@para-ui/core/Table';
+import Tag from '@para-ui/core/Tag';
+import {HeadDataProps} from '@para-ui/core/Table/interface';
+const [dataSource, setDataSource] = useState<any[]>([]);
+
+useEffect(() => {
+    const arr: any[] = [];
+    for (let i = 0; i < 500; i += 1) {
+        const obj: any = {
+            key: i + 'key',
+            name: '张三',
+            age: '18',
+            sex: '男',
+            address: '上海市浦东新区川沙新镇666号'
+        }
+        arr.push(obj);
+    }
+    setDataSource(arr);
+}, [])
+
+const headData: HeadDataProps[] = [
+    {
+        name: 'key',
+        label: 'key',
+        align: 'left',
+        selected: true,
+    },
+    {
+        name: 'name',
+        label: '姓名',
+        selected: true,
+        render: (item: any) => {
+            return (
+                <Tag>{item.name}</Tag>
+            )
+        }
+    },
+    {
+        name: 'age',
+        label: '年龄',
+        selected: true,
+    },
+    {
+        name: 'sex',
+        label: '性别',
+        selected: true
+    },
+    {
+        name: 'address',
+        label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+        selected: true
+    }
+];
+
+// 格式化内容
+const formatter = (row: any, item: any, value: any, index: any) => {
+    if (item.name === 'age') {
+        return <Tag>{value}</Tag>
+    }
+    return value;
+}
+
+<div style={{width: '100%', height: '600px'}}>
+    <Table
+        data={dataSource}
+        headData={headData}
+        //formatter={formatter}
+    />
+</div>
+`;
+
+export const selectTable = `
+import Table from '@para-ui/core/Table';
+import {HeadDataProps} from '@para-ui/core/Table/interface';
+const [dataSource, setDataSource] = useState<any[]>([]);
+const [radioValue, setRadioValue] = useState<any>();
+const [checkValue, setCheckValue] = useState<any>([]);
+
+useEffect(() => {
+    const arr: any[] = [];
+    for (let i = 0; i < 500; i += 1) {
+        const obj: any = {
+            key: i + 'key',
+            name: '张三',
+            age: '18',
+            sex: '男',
+            address: '上海市浦东新区川沙新镇666号'
+        }
+        arr.push(obj);
+    }
+    setDataSource(arr);
+}, [])
+
+const headData: HeadDataProps[] = [
+    {
+        name: 'key',
+        label: 'key',
+        align: 'left',
+        //selected: true,
+    },
+    {
+        name: 'name',
+        label: '姓名',
+        selected: true,
+    },
+    {
+        name: 'age',
+        label: '年龄',
+        selected: true,
+    },
+    {
+        name: 'sex',
+        label: '性别',
+        selected: true
+    },
+    {
+        name: 'address',
+        label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+        selected: true
+    }
+];
+
+const changeCheck = (a: any, b: any) => {
+    console.log('多选', a, b);
+    setCheckValue(a);
+}
+
+const changeRadio = (a: any, b: any) => {
+    console.log('单选', a, b);
+    setRadioValue(a);
+}
+
+<div style={{width: '100%', height: '600px'}}>
+    <Table
+        data={dataSource}
+        headData={headData}
+        check={true}
+        checkDefaultValue={checkValue}
+        setCheck={changeCheck}
+        radio={true}
+        radioDefaultValue={radioValue}
+        setRadio={changeRadio}
+        disabledArr={['1key']}
+        checkRememberPage={true}
+    />
+</div>
+`;
+
+export const expandableTable = `
+import Table from '@para-ui/core/Table';
+import {HeadDataProps} from '@para-ui/core/Table/interface';
+const [dataSource, setDataSource] = useState<any[]>([]);
+
+useEffect(() => {
+    const arr: any[] = [];
+    for (let i = 0; i < 500; i += 1) {
+        const obj: any = {
+            key: i + 'key',
+            name: '张三',
+            age: '18',
+            sex: '男',
+            address: '上海市浦东新区川沙新镇666号'
+        }
+        arr.push(obj);
+    }
+    setDataSource(arr);
+}, [])
+
+const headData: HeadDataProps[] = [
+    {
+        name: 'key',
+        label: 'key',
+        align: 'left',
+        //selected: true,
+    },
+    {
+        name: 'name',
+        label: '姓名',
+        selected: true,
+    },
+    {
+        name: 'age',
+        label: '年龄',
+        selected: true,
+    },
+    {
+        name: 'sex',
+        label: '性别',
+        selected: true
+    },
+    {
+        name: 'address',
+        label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+        selected: true
+    }
+];
+
+<div style={{width: '100%', height: '600px'}}>
+    <Table
+        data={dataSource}
+        headData={headData}
+        expandable={expandable}
+    />
+</div>
+`;
+
+export const reqTable = `
+import Table from '@para-ui/core/Table';
+import {HeadDataProps} from '@para-ui/core/Table/interface';
+
+const headData: HeadDataProps[] = [
+    {
+        name: 'key',
+        label: 'key',
+        align: 'left',
+        selected: true,
+    },
+    {
+        name: 'name',
+        label: '姓名',
+        selected: true,
+    },
+    {
+        name: 'age',
+        label: '年龄',
+        selected: true,
+    },
+    {
+        name: 'sex',
+        label: '性别',
+        selected: true
+    },
+    {
+        name: 'address',
+        label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+        selected: true
+    }
+];
+
+<div style={{width: '100%', height: '600px'}}>
+    <Table
+        ctx={'demo'}
+        url={'/list'}
+        headData={headData}
+    />
+</div>
+`;
+
+export const filterSortTable = `
+import Table from '@para-ui/core/Table';
+import {HeadDataProps} from '@para-ui/core/Table/interface';
+
+const headData: HeadDataProps[] = [
+    {
+        name: 'key',
+        label: 'key',
+        align: 'left',
+        selected: true,
+        sort: false
+    },
+    {
+        name: 'name',
+        label: '姓名',
+        selected: true,
+    },
+    {
+        name: 'age',
+        label: '年龄',
+        selected: true,
+    },
+    {
+        name: 'sex',
+        label: '性别',
+        selected: true,
+        filter: true,
+        enums: [
+            {
+                displayName: '男',
+                value: 1
+            },
+            {
+                displayName: '女',
+                value: 0
+            }
+        ]
+    },
+    {
+        name: 'address',
+        label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+        selected: true
+    }
+];
+
+<div style={{width: '100%', height: '600px'}}>
+    <Table
+        ctx={'demo'}
+        url={'/list'}
+        headData={headData}
+        sortTable={true}
+        filter={true}
+    />
+</div>
+`;
+
+export const loadMoreTable = `
+import Table from '@para-ui/core/Table';
+import {HeadDataProps} from '@para-ui/core/Table/interface';
+
+const headData: HeadDataProps[] = [
+    {
+        name: 'key',
+        label: 'key',
+        align: 'left',
+        selected: true,
+    },
+    {
+        name: 'name',
+        label: '姓名',
+        selected: true,
+    },
+    {
+        name: 'age',
+        label: '年龄',
+        selected: true,
+    },
+    {
+        name: 'sex',
+        label: '性别',
+        selected: true
+    },
+    {
+        name: 'address',
+        label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+        selected: true
+    }
+];
+
+<div style={{width: '100%', height: '600px'}}>
+    <Table
+        ctx={'demo'}
+        url={'/list'}
+        headData={headData}
+        loadMore={true}
+    />
+</div>
+`;
+
+export const reqAllTable = `
+import Table from '@para-ui/core/Table';
+
+<div style={{width: '100%', height: '600px'}}>
+    <Table
+        ctx={'demo'}
+        url={'/list/all'}
+        sortTable={true}
+        filter={true}
+    />
 </div>
 `;

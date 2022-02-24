@@ -117,14 +117,10 @@ export interface TableProps extends TableHeadBodyPublicProps {
     checkRememberPage?: boolean;
     /** 选择框禁用 */
     disabledArr?: Array<string | number>;
-    /** 是否开启排序 */
-    sortTable?: boolean;
     /** 是否过滤 */
     filter?: boolean;
     /** 处理请求参数 */
     paramsCallback?: (data: any, cb: (handObj: ReqProps) => void) => void;
-    /** 操作列 */
-    operate?: HeadDataProps;
     /** 用来格式化内容 */
     formatter?: (row: any, item: any, val: any, index: number) => ReactNode;
     /** 用来计算表格行数 */

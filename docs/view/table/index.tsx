@@ -1,27 +1,390 @@
-import React, {FunctionComponent} from 'react';
+import React, {FunctionComponent, useEffect, useState} from 'react';
 import CodeBox from '../../components/codeBox';
-import AutoTips from 'src/AutoTips';
+import Table from 'src/Table';
+import Tag from 'src/Tag';
+import {HeadDataProps} from 'src/Table/interface';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicTable} from './codeString';
-import apiData from './api';
+import {
+    basicTable,
+    customTable,
+    selectTable,
+    expandableTable,
+    reqTable,
+    filterSortTable,
+    loadMoreTable,
+    reqAllTable
+} from './codeString';
+import apiData, {apiHeadData} from './api';
 import './index.scss';
 
 const ParaTable: FunctionComponent = () => {
+    const [dataSource, setDataSource] = useState<any[]>([]);
+    const [radioValue, setRadioValue] = useState<any>();
+    const [checkValue, setCheckValue] = useState<any>([]);
+
+    useEffect(() => {
+        const arr: any[] = [];
+        for (let i = 0; i < 500; i += 1) {
+            const obj: any = {
+                key: i + 'key',
+                name: '张三',
+                age: '18',
+                sex: '男',
+                address: '上海市浦东新区川沙新镇666号'
+            }
+            arr.push(obj);
+        }
+        setDataSource(arr);
+    }, [])
+
+    const operate: HeadDataProps = {
+        label: '操作栏',
+        render: (row: any) => {
+            return '操作栏内容'
+        }
+    }
+
+    const headData: HeadDataProps[] = [
+        {
+            name: 'key',
+            label: 'key',
+            align: 'left',
+            //selected: true,
+        },
+        {
+            name: 'name',
+            label: '姓名',
+            selected: true,
+        },
+        {
+            name: 'age',
+            label: '年龄',
+            selected: true,
+        },
+        {
+            name: 'sex',
+            label: '性别',
+            selected: true
+        },
+        {
+            name: 'address',
+            label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+            selected: true
+        }
+    ];
+
+    const headData1: HeadDataProps[] = [
+        {
+            name: 'key',
+            label: 'key',
+            align: 'left',
+            selected: true,
+        },
+        {
+            name: 'name',
+            label: '姓名',
+            selected: true,
+            render: (item: any) => {
+                return (
+                    <Tag>{item.name}</Tag>
+                )
+            }
+        },
+        {
+            name: 'age',
+            label: '年龄',
+            selected: true,
+        },
+        {
+            name: 'sex',
+            label: '性别',
+            selected: true
+        },
+        {
+            name: 'address',
+            label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+            selected: true
+        }
+    ];
+
+    const headData2: HeadDataProps[] = [
+        {
+            name: 'key',
+            label: 'key',
+            align: 'left',
+            selected: true,
+        },
+        {
+            name: 'name',
+            label: '姓名',
+            selected: true,
+            render: (item: any) => {
+                return (
+                    <Tag>{item.name}</Tag>
+                )
+            }
+        },
+        {
+            name: 'age',
+            label: '年龄',
+            selected: true,
+        },
+        {
+            name: 'sex',
+            label: '性别',
+            selected: true
+        },
+        {
+            name: 'address',
+            label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+            selected: true
+        }
+    ];
+
+    const headData3: HeadDataProps[] = [
+        {
+            name: 'key',
+            label: 'key',
+            align: 'left',
+            selected: true,
+        },
+        {
+            name: 'name',
+            label: '姓名',
+            selected: true,
+        },
+        {
+            name: 'age',
+            label: '年龄',
+            selected: true,
+        },
+        {
+            name: 'sex',
+            label: '性别',
+            selected: true
+        },
+        {
+            name: 'address',
+            label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+            selected: true
+        }
+    ];
+
+    const headData4: HeadDataProps[] = [
+        {
+            name: 'key',
+            label: 'key',
+            align: 'left',
+            selected: true,
+            sort: false
+        },
+        {
+            name: 'name',
+            label: '姓名',
+            selected: true,
+        },
+        {
+            name: 'age',
+            label: '年龄',
+            selected: true,
+        },
+        {
+            name: 'sex',
+            label: '性别',
+            selected: true,
+            filter: true,
+            enums: [
+                {
+                    displayName: '男',
+                    value: 1
+                },
+                {
+                    displayName: '女',
+                    value: 0
+                }
+            ]
+        },
+        {
+            name: 'address',
+            label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+            selected: true
+        }
+    ];
+
+    // 格式化内容
+    const formatter = (row: any, item: any, value: any, index: any) => {
+        if (item.name === 'age') {
+            return <Tag>{value}</Tag>
+        }
+        return value;
+    }
+
+    const changeCheck = (a: any, b: any) => {
+        console.log('多选', a, b);
+        setCheckValue(a);
+    }
+
+    const changeRadio = (a: any, b: any) => {
+        console.log('单选', a, b);
+        setRadioValue(a);
+    }
+
+    const expandable = (row: any) => {
+        return (
+            <div>{row.key}---嵌套内容</div>
+        )
+    }
 
     return (
         <div className={'paraui-table-demo'}>
-            <Title name={'超出...'}>代码演示</Title>
+            <Title name={'表格'}>代码演示</Title>
             <CodeBox
                 code={basicTable}
                 title={'基本'}
-                description={'当文本超出外容器,自动...,鼠标移入显示。'}
+                description={<div>
+                    <p>1. 会根据俄外容器的高,自动算出最合适的条数。autoSize=false 可关闭自动算出最适合条数功能,默认是true。</p>
+                    <p>2. 要想显示出那列,必须在这个 headData 每一项中增加 selected: true, 否则当前列不会显示。或者增加 showColumns=false ,则会全部显示所有的列。 </p>
+                </div>}
             >
-                <div style={{width: '100px'}}>
-                    <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
+                <div style={{width: '100%', height: '600px'}}>
+                    <Table
+                        data={dataSource}
+                        headData={headData}
+                        operate={operate}
+                    />
                 </div>
             </CodeBox>
-            <APITable data={apiData} />
+            <CodeBox
+                code={customTable}
+                title={'自定义内容'}
+                description={'可以通过formatter属性,或者headData里面的render来自定义。formatter的优先级大于headData里面的render方法。'}
+            >
+                <div style={{width: '100%', height: '600px'}}>
+                    <Table
+                        data={dataSource}
+                        headData={headData1}
+                        //formatter={formatter}
+                    />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={selectTable}
+                title={'可选择'}
+                description={<div>
+                    <p>1. disabledArr=[] 来设置禁用选择项。</p>
+                    <p>2. 多选可以通过 checkRememberPage=true 记住前面选中的数据,默认是不记录的。</p>
+                </div>}
+            >
+                <div style={{width: '100%', height: '600px'}}>
+                    <Table
+                        data={dataSource}
+                        headData={headData}
+                        check={true}
+                        checkDefaultValue={checkValue}
+                        setCheck={changeCheck}
+                        radio={true}
+                        radioDefaultValue={radioValue}
+                        setRadio={changeRadio}
+                        disabledArr={['1key']}
+                        checkRememberPage={true}
+                    />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={expandableTable}
+                title={'嵌套'}
+                description={<div>
+                    <p>1. expandValue=[] 来设置默认展开项。</p>
+                    <p>2. expandMultiple=true 展开多个。</p>
+                    <p>3. disabledExpand=[] 禁用展开项。</p>
+                    <p>4. defaultExpandAllRows=true 默认展开所有行。</p>
+                    <p>5. onExpand 展开事件。</p>
+                </div>}
+            >
+                <div style={{width: '100%', height: '600px'}}>
+                    <Table
+                        data={dataSource}
+                        headData={headData}
+                        expandable={expandable}
+                    />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={reqTable}
+                title={'远程数据'}
+                description={<div>
+                    <p>1. pagination 控制表格的分页, 分页数据 {JSON.stringify({
+                        data: {
+                            list: [],
+                            page: 1,
+                            size: 10,
+                            total: 500
+                        }
+                    })}。</p>
+                    <p>2. requestCallback 请求回调参数 requestCallback(data, cb) cb(data) 需要回调数据回来。</p>
+                </div>}
+            >
+                <div style={{width: '100%', height: '600px'}}>
+                    <Table
+                        ctx={'demo'}
+                        url={'/list'}
+                        headData={headData3}
+                    />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={filterSortTable}
+                title={'过滤与筛选'}
+                description={<div>
+                    <p>1. paramsCallback 处理请求参数。</p>
+                </div>}
+            >
+                <div style={{width: '100%', height: '600px'}}>
+                    <Table
+                        ctx={'demo'}
+                        url={'/list'}
+                        headData={headData4}
+                        sortTable={true}
+                        filter={true}
+                    />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={loadMoreTable}
+                title={'加载更多'}
+                description={<div>
+                    <p>1. loadMoreRender 加载更多自定义。</p>
+                    <p>2. onClickMore 点击加载更多, 可以配合本地数据自己来做加载更多效果。</p>
+                </div>}
+            >
+                <div style={{width: '100%', height: '600px'}}>
+                    <Table
+                        ctx={'demo'}
+                        url={'/list'}
+                        headData={headData3}
+                        loadMore={true}
+                    />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={reqAllTable}
+                title={'远程集合(所有配置走接口)'}
+                description={<div>
+                    <p>1. 通过接口 columns 字段来渲染。</p>
+                </div>}
+            >
+                <div style={{width: '100%', height: '600px'}}>
+                    <Table
+                        ctx={'demo'}
+                        url={'/list/all'}
+                        sortTable={true}
+                        filter={true}
+                    />
+                </div>
+            </CodeBox>
+            <APITable data={apiHeadData} subTitle={'HeadDataProps'}/>
+            <APITable data={apiData} subTitle={'TableProps'} showApi={false}/>
         </div>
     );
 };
