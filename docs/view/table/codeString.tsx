@@ -338,12 +338,24 @@ const headData: HeadDataProps[] = [
         name: 'age',
         label: '年龄',
         selected: true,
+        filter: true,
+        enums: [
+            {
+                displayName: '18',
+                value: 18
+            },
+            {
+                displayName: '20',
+                value: 20
+            }
+        ]
     },
     {
         name: 'sex',
         label: '性别',
         selected: true,
         filter: true,
+        filterRadioL: true,
         enums: [
             {
                 displayName: '男',

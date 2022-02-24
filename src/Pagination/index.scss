@@ -9,10 +9,12 @@
   font-family: $font-family;
   font-size: $small;
   color: $D2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
 
   & > div {
-    display: inline-block;
-    vertical-align: middle;
+
   }
 
   // 总数
@@ -161,6 +163,8 @@
   // 跳转
   & > .skip-page-memo {
     margin-left: 24px;
+    display: flex;
+    align-items: center;
 
     & > span {
       margin-right: 8px;

@@ -77,6 +77,20 @@ const handGetReqParams = (obj: ReqProps): string => {
     return str;
 }
 
+// 常量配置
+interface TableConstDataProps {
+    /** 用来判断加载更多请求是否放在表格里面 */
+    loadMoreUrl?: any;
+    /** 第一次初始化 */
+    initReq?: boolean;
+    /** 表格数据 */
+    historyData?: any[];
+    /** 请求定时器 */
+    reqTimer?: any;
+    /** 所有标头对象 */
+    headDataJson?: any
+}
+
 export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
     const {
         url,
@@ -97,6 +111,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         refresh,
         disabledArr,
         headData = [],
+        sortTableRadio,
         sortTable = false,
         filter = false,
         expandable,
@@ -137,17 +152,16 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
     const [checkJson, setCheckJson] = useState<Anyjson>({}); // 多选 选中的数据
     const [radioValue, setRadioValue] = useState<any>(); // 单选 选中的数据
     const [disabledJson, setDisabledJson] = useState<Anyjson>({}); // 禁用对象
-    const [originalHead, setOriginalHead] = useState<any>({}); // 原数据表头json
-    const [showHeadList, setShowHeadList] = useState<any[]>([]); // 显示列下拉值
+    const [originalHead, setOriginalHead] = useState<any>({}); // 接口原数据表头json
+    const [showHeadList, setShowHeadList] = useState<any[]>([]); // 显示列下拉值 所有头部的配置
     const [headDataCom, setHeadDataCom] = useState<HeadDataProps[]>([]); // 表格当前显示列
     const [selectFilterCom, setSelectFilterCom] = useState<any>({}); // 过滤值
     const [outsideColumnsDom, setOutsideColumnsDom] = useState<HTMLButtonElement | null>(null); // 外部显示列定位元素
-    const [refreshCom, setRefreshCom] = useState<any>(); // 刷新表格
     const [loadState, setLoadState] = useState<boolean>(true); // 加载进度条状态
     const [loadMoreUrl, setLoadMoreUrl] = useState<boolean>(false);
     const [reqId] = useState<string>(Math.random().toString());
     const containerRef: any = useRef(); // 表格内容高度
-    const [constData] = useState<any>({}); // 存储常量
+    const [constData] = useState<TableConstDataProps>({}); // 存储常量
 
     constData.loadMoreUrl = loadMore && url; // 用来判断加载更多请求是否放在表格里面
 
@@ -183,6 +197,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         if (props.headData !== undefined) {
             const headShowArr: any[] = []; // 表格显示列
             const headArr: any[] = []; // 显示列列表
+            const json: any = {};
             for (let i = 0, l = headData.length; i < l; i++) {
                 const item: any = headData[i];
                 item.orderNum = i;
@@ -191,9 +206,11 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                     headShowArr.push(item);
                 }
                 headArr.push(item);
+                json[item.name] = item;
             }
             setHeadDataCom(headShowArr);
             setShowHeadList(headArr);
+            constData.headDataJson = json;
         }
     }, [headData])
 
@@ -228,9 +245,14 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 if (orderFieldArr.length > 0) {
                     postBody.orderField = orderFieldArr;
                     postBody.orderType = orderTypeArr;
+                    // 单个排序
+                    if (props.sortTableRadio) {
+                        postBody.orderField = orderFieldArr[0]
+                        postBody.orderType = orderTypeArr[0]
+                    }
                 }
                 if (selectFilterCom && Object.keys(selectFilterCom).length > 0) {
-                    postBody.filter = selectFilterCom;
+                    postBody.filter = handFilterReq();
                 }
                 if (search) {
                     if (typeof search === 'object') {
@@ -280,7 +302,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 setLoadState(false);
             }
         }, 50)
-    }, [pageCom, sizeCom, orderTypeArr, orderFieldArr, refresh, data, selectFilterCom, refreshCom, search, url])
+    }, [pageCom, sizeCom, orderTypeArr, orderFieldArr, refresh, data, selectFilterCom, search, url])
 
     // 单选赋值默认值
     useEffect(() => {
@@ -348,6 +370,26 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
     }, [checkJson, rowData, disabledJson])
 
     /**
+     * 处理过滤请求数据
+     * */
+    const handFilterReq = () => {
+        const json: any = {};
+        const arr = Object.keys(selectFilterCom);
+        const headDataJson = constData.headDataJson || {};
+        for (let i = 0, l = arr.length; i < l; i++) {
+            const name: string = arr[i];
+            const itemValue: any[] = selectFilterCom[name];
+            const item = headDataJson[name];
+            if (item && item.filterRadio) {
+                json[name] = itemValue[0]
+            } else {
+                json[name] = itemValue;
+            }
+        }
+        return json;
+    }
+
+    /**
      * 发送请求
      * @param obj {ReqProps} 请求信息
      */
@@ -388,6 +430,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 const arr: any = Object.keys(data.columns);
                 const headShowArr: any[] = []; // 表格显示列
                 const headArr: any[] = []; // 显示列列表
+                const json: any = {};
                 for (let i = 0, l = arr.length; i < l; i++) {
                     const key: string = arr[i];
                     const item: any = data.columns[key];
@@ -400,6 +443,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                         headShowArr.push(item);
                     }
                     headArr.push(item);
+                    json[item.name] = item;
                 }
                 headShowArr.sort((a: any, b: any) => {
                     return a.orderNum - b.orderNum;
@@ -409,6 +453,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 })
                 setHeadDataCom(headShowArr);
                 setShowHeadList(headArr);
+                constData.headDataJson = json;
             }
         }
         if (pagination) {
@@ -493,8 +538,18 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
             orderFieldArr.push(name);
             orderTypeArr.push('asc');
         }
-        setOrderFieldArr([...orderFieldArr]);
-        setOrderTypeArr([...orderTypeArr]);
+        let orderFieldArrHand = [...orderFieldArr];
+        let orderTypeArrHand = [...orderTypeArr];
+        // 单个排序
+        if (sortTableRadio) {
+            const num: number = orderFieldArrHand.indexOf(name);
+            if (num !== -1) {
+                orderFieldArrHand = [orderFieldArrHand[num]];
+                orderTypeArrHand = [orderTypeArrHand[num]];
+            }
+        }
+        setOrderFieldArr(orderFieldArrHand);
+        setOrderTypeArr(orderTypeArrHand);
     };
 
     /**
@@ -643,8 +698,9 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 rowKey={rowKey}
             />
         )
-    }, [totalDataJson, outsideColumnsDom, showColumns, rowKey, rowData, checkJson, disabledJson, orderTypeArr, orderFieldArr, sortTable, filter, expandable,
-        check, headSelectStatus, radio, align, showHeadList, headDataCom, selectFilterCom, operate, onClickColumns])
+    }, [totalDataJson, outsideColumnsDom, showColumns, rowKey, rowData, checkJson, disabledJson, orderTypeArr,
+        orderFieldArr, sortTable, filter, expandable, check, headSelectStatus, radio, align, showHeadList,
+        headDataCom, selectFilterCom, operate, onClickColumns, sortTableRadio])
 
     // 表格内容memo
     const TableBodyMemo = useMemo(() => {
@@ -714,7 +770,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                     <Button
                         variant="contained"
                         color="primary"
-                        endIcon={<SolidArrowDown/>}
+                        endIcon={<SolidArrowDown />}
                         onClick={clickShowColumns}
                     >显示列</Button>
                 </div>
@@ -749,7 +805,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                     {TableBodyMemo}
                 </MuiTable>
                 {/* loading */}
-                {loadState && <Loading/>}
+                {loadState && <Loading />}
             </TableContainer>
             {/* 表格分页 */}
             {TablePaginationMemo}

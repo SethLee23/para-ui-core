@@ -108,40 +108,6 @@ const ParaTable: FunctionComponent = () => {
         }
     ];
 
-    const headData2: HeadDataProps[] = [
-        {
-            name: 'key',
-            label: 'key',
-            align: 'left',
-            selected: true,
-        },
-        {
-            name: 'name',
-            label: '姓名',
-            selected: true,
-            render: (item: any) => {
-                return (
-                    <Tag>{item.name}</Tag>
-                )
-            }
-        },
-        {
-            name: 'age',
-            label: '年龄',
-            selected: true,
-        },
-        {
-            name: 'sex',
-            label: '性别',
-            selected: true
-        },
-        {
-            name: 'address',
-            label: '地址地址地址地址地址地址地址地址地址地址地址地址',
-            selected: true
-        }
-    ];
-
     const headData3: HeadDataProps[] = [
         {
             name: 'key',
@@ -188,12 +154,24 @@ const ParaTable: FunctionComponent = () => {
             name: 'age',
             label: '年龄',
             selected: true,
+            filter: true,
+            enums: [
+                {
+                    displayName: '18',
+                    value: 18
+                },
+                {
+                    displayName: '20',
+                    value: 20
+                }
+            ]
         },
         {
             name: 'sex',
             label: '性别',
             selected: true,
             filter: true,
+            filterRadioL: true,
             enums: [
                 {
                     displayName: '男',
@@ -338,6 +316,8 @@ const ParaTable: FunctionComponent = () => {
                 title={'过滤与筛选'}
                 description={<div>
                     <p>1. paramsCallback 处理请求参数。</p>
+                    <p>2. sortTableRadio=true 单个排序。</p>
+                    <p>3. headData里面可以设置filterRadio=true 过滤单选。</p>
                 </div>}
             >
                 <div style={{width: '100%', height: '600px'}}>
