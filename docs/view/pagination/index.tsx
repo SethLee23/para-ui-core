@@ -3,7 +3,7 @@ import CodeBox from '../../components/codeBox';
 import Pagination from 'src/Pagination';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicPagination} from './codeString';
+import {basicPagination, complexPagination} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -23,20 +23,19 @@ const ParaPagination: FunctionComponent = () => {
             <CodeBox
                 code={basicPagination}
                 title={'极简'}
-                description={'当文本超出外容器,自动...,鼠标移入显示。'}
+                description={'简单模式的分页。'}
             >
                 <Pagination
                     total={100000}
                     page={2}
                     changePage={changePage}
-                    skipFunc={skipFunc}
                     changeRowsPerPage={changeRowsPerPage}
                 />
             </CodeBox>
             <CodeBox
-                code={basicPagination}
+                code={complexPagination}
                 title={'多功能'}
-                description={'当文本超出外容器,自动...,鼠标移入显示。'}
+                description={'多功能分页,可通过设置autoType属性来控制是否自动切换模式。'}
             >
                 <Pagination
                     type="complex"

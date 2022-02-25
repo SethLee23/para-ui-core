@@ -18,6 +18,9 @@ type TableProps = ITableProps & {
     };
 };
 
+export type {TableProps, TreeProps};
+
+//默认格式 {key:string, label:string}
 export type SelectOpt = { disabled?: boolean; closable?: boolean; [key: string]: any; };
 
 //选中数据
@@ -55,13 +58,13 @@ export interface ComboSelectProps {
     defaultOpen?: boolean; //默认打开
     /**默认值 checkable为true SelectOpt[]，为false SelectOpt */
     defaultValue?: SelectOpt[] | SelectOpt; //默认值
-    /**替换显示字段*/
-    replaceFields?: { //替换显示字段
+    /**替换显示字段 {key: 'key', title: 'title', children: 'children'} */
+    replaceFields?: {
         key?: string;
         title?: string;
         children?: string;
     };
-    /**出参字段*/
+    /**出参字段 {outputKey: 'key', outputTitle: 'label'} */
     outputFields?: {
         outputKey?: string;
         outputTitle?: string;
@@ -103,7 +106,7 @@ export interface ComboSelectProps {
     /**辅助文本*/
     helperText?: string;
     /**参数处理回调*/
-    paramsCallback?: (params: any) => any;
+    paramsCallback?: (params: { [name: string]: any }) => any;
     /**路径字段*/
     fullPathKey?: string;
     /** 自定义路径节点 */

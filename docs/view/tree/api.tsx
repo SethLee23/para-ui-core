@@ -33,7 +33,8 @@ const apiData: RowsData = [
         name: 'checkedKeys',
         desc: `受控）选中复选框的树节点（注意：父子节点有关联，如果传入父节点 key，则子节点自动选中；相应当子节点 key 都传入，父节点也自动选中。
         当设置 checkable 和 checkStrictly，它是一个有checked和halfChecked属性的对象，并且父子节点的选中与否不再关联`,
-        type: 'string[] | {checked: string[], halfChecked: string[]}'
+        type: 'string[] | {checked: string[], halfChecked: string[]}',
+        default: '[]'
     },
     {
         name: 'checkStrictly',
@@ -45,16 +46,19 @@ const apiData: RowsData = [
         name: 'defaultCheckedKeys',
         desc: '默认选中复选框的树节点',
         type: 'string[]',
+        default: '[]'
     },
     {
         name: 'defaultExpandAll',
         desc: '默认展开所有树节点',
-        type: 'string[]',
+        type: 'boolean',
+        default: 'false'
     },
     {
         name: 'defaultExpandedKeys',
         desc: '默认展开指定的树节点',
         type: 'string[]',
+        default: '[]'
     },
     {
         name: 'defaultExpandParent',
@@ -66,6 +70,7 @@ const apiData: RowsData = [
         name: 'defaultSelectedKeys',
         desc: '默认选中的树节点',
         type: 'string[]',
+        default: '[]'
     },
     {
         name: 'disabled',
@@ -77,42 +82,44 @@ const apiData: RowsData = [
         name: 'draggable',
         desc: '置节点可拖拽，(暂未实现)',
         type: `boolean | ((node: DataNode) => boolean) | { icon?: React.ReactNode | false, nodeDraggable?: (node: DataNode) => boolean }`,
+        default: 'false'
     },
     {
         name: 'expandedKeys',
-        desc: '受控）展开指定的树节点',
+        desc: '（受控）展开指定的树节点',
         type: 'string[]',
+        default: '[]'
     },
     {
         name: 'filterTreeNode',
         desc: '按需筛选树节点（高亮），返回 true',
-        type: 'number',
+        type: 'function(node)'
     },
     {
         name: 'height',
         desc: '设置虚拟滚动容器高度，设置后内部节点不再支持横向滚动',
-        type: 'function(node)',
+        type: 'number'
     },
     {
         name: 'icon',
         desc: '自定义树节点图标',
-        type: 'ReactNode | (props) => ReactNode',
+        type: 'ReactNode | (props) => ReactNode'
     },
     {
         name: 'loadData',
         desc: '异步加载数据',
-        type: 'function(node)',
+        type: 'function(node)'
     },
     {
         name: 'loadedKeys',
         desc: '（受控）已经加载的节点，需要配合 loadData 使用',
-        type: 'boolean',
-        default: 'false'
+        type: 'string[]'
     },
     {
         name: 'multiple',
         desc: '支持点选多个节点',
-        type: 'function(node)',
+        type: 'boolean',
+        default: 'false'
     },
     {
         name: 'selectable',
@@ -123,7 +130,7 @@ const apiData: RowsData = [
     {
         name: 'selectedKeys',
         desc: '（受控）设置选中的树节点',
-        type: 'string[]',
+        type: 'string[]'
     },
     {
         name: 'showIcon',
@@ -158,6 +165,12 @@ const apiData: RowsData = [
     //     type: 'string[]'
     // },
     {
+        name: 'virtual',
+        desc: '设置 false 时关闭虚拟滚动',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
         name: 'showActions',
         desc: '是否显示节点内置的操作按钮',
         type: ` boolean | {
@@ -167,6 +180,7 @@ const apiData: RowsData = [
             del?: ActionItem; //删除
             customizeActions?: { action: string; text: string; icon: ReactNode; show?: HasAction; }[];
         };`,
+        default: 'false'
     },
     {
         name: 'actionsCallback',
@@ -176,6 +190,11 @@ const apiData: RowsData = [
     {
         name: 'url',
         desc: '请求url',
+        type: 'string'
+    },
+    {
+        name: 'ctx',
+        desc: '请求上下文',
         type: 'string'
     },
     {
@@ -273,12 +292,6 @@ const apiData: RowsData = [
         type: 'ReactNode'
     },
     {
-        name: 'virtual',
-        desc: '设置 false 时关闭虚拟滚动',
-        type: 'boolean',
-        default: 'true'
-    },
-    {
         name: 'onCheck',
         desc: '点击复选框触发',
         type: 'boolean',
@@ -297,7 +310,7 @@ const apiData: RowsData = [
     {
         name: 'onDragLeave',
         desc: 'dragleave 触发时调用',
-        type: 'function({event, node, expandedKeys})'
+        type: 'function({event, node})'
     },
     {
         name: 'onDragOver',

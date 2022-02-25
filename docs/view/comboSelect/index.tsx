@@ -1,20 +1,248 @@
 import React, {FunctionComponent} from 'react';
 import CodeBox from '../../components/codeBox';
 import ComboSelect from 'src/ComboSelect';
+import {TableProps, TreeProps, SelectedOptions} from 'src/ComboSelect/interface';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicHelp} from './codeString';
+import {
+    tableCombo,
+    treeCombo,
+    listCombo,
+    defaultValueCombo,
+    maxCountCombo,
+    comboWithSearch,
+    comboWithError,
+    disablePopupCombo,
+    remoteLoadCombo
+} from './codeString';
 import apiData from './api';
 import './index.scss';
 
 //comboSelect
 const ParaComboSelect: FunctionComponent = () => {
+    const [value, setValue] = React.useState<SelectedOptions>([]);
+    const [treeValue, setTreeValue] = React.useState<SelectedOptions>([]);
+    const [listValue, setListValue] = React.useState<SelectedOptions>([]);
+
+    const onChange = (opts: any) => {
+        console.log('onChange:::', opts);
+        setValue(opts);
+    };
+
+    const onTreeChange = (opts: any) => {
+        console.log('onTreeChange:::', opts);
+        setTreeValue(opts);
+    };
+
+    const onListChange = (opts: any) => {
+        console.log('onListChange:::', opts);
+        setListValue(opts);
+    };
+
+    const getTableData = () => {
+        const data = [];
+        for (let i = 0; i < 10; i++) {
+            data.push({title: `para-ui-${i}`, address: '上海', key: i + ''});
+        }
+        return data;
+    };
+
+    const treeData = [
+        {
+            title: '0-0',
+            key: '0-0',
+            children: [
+                {
+                    title: '0-0-0',
+                    key: '0-0-0',
+                    children: [
+                        {title: '0-0-0-0', key: '0-0-0-0'},
+                        {title: '0-0-0-1', key: '0-0-0-1'},
+                        {title: '0-0-0-2', key: '0-0-0-2'},
+                    ],
+                }
+            ]
+        },
+        {
+            title: '0-1',
+            key: '0-1',
+            children: [
+                {title: '0-1-0-0', key: '0-1-0-0'},
+                {title: '0-1-0-1', key: '0-1-0-1'},
+                {title: '0-1-0-2', key: '0-1-0-2'},
+            ],
+        },
+        {
+            title: '0-2',
+            key: '0-2',
+        }
+    ];
+
+    const listData = [
+        {
+            title: '0-0',
+            key: '0-0',
+        },
+        {
+            title: '0-1',
+            key: '0-1'
+        },
+        {
+            title: '0-2',
+            key: '0-2',
+        },
+        {
+            title: '0-3',
+            key: '0-3',
+        },
+        {
+            title: '0-4',
+            key: '0-4',
+        },
+        {
+            title: '0-5',
+            key: '0-5',
+        },
+        {
+            title: '0-6',
+            key: '0-6',
+        }
+    ];
+
+    const defaultValue: SelectedOptions = [
+        {
+            key: '0-0',
+            label: '0-0'
+        },
+        {
+            key: '0-1',
+            label: '0-1'
+        },
+        {
+            key: '0-2',
+            label: '0-2'
+        }
+    ];
+
+    const tableProps: TableProps = {
+        headData: [
+            {
+                name: 'title',
+                label: '名称',
+                selected: true,
+                width: '200px'
+            },
+            {
+                name: 'address',
+                label: '地址',
+                selected: true,
+                width: '200px'
+            }
+        ],
+        data: getTableData()
+    };
+
+    const treeProps: TreeProps = {
+        treeData,
+        checkStrictly: true
+    };
+
+    const onSearch = (searchKey: string) => {
+        console.log('onSearch:::', searchKey);
+    };
 
     return (
         <div className={'paraui-comboSelect-demo'}>
             <Title name={'组合选择器'}>代码演示</Title>
-            <CodeBox code={basicHelp} title={'基本'} description={'基本用法。'}>
+            <CodeBox code={tableCombo} title={'表格用法'} description={'数据以表格形式展示。'}>
+                <ComboSelect
+                    mode={'table'}
+                    allowClear={true}
+                    TableProps={tableProps}
+                    value={value}
+                    onChange={onChange}
+                />
             </CodeBox>
+            <CodeBox code={treeCombo} title={'树用法'} description={'数据以树形式展示。（严格模式）checkStrictly 设置为 true'}>
+                <ComboSelect
+                    mode={'tree'}
+                    allowClear={true}
+                    TreeProps={treeProps}
+                    value={treeValue}
+                    onChange={onTreeChange}
+                />
+            </CodeBox>
+            <CodeBox code={listCombo} title={'列表用法'} description={'数据以列表形式展示。'}>
+                <ComboSelect
+                    mode={'list'}
+                    TreeProps={{
+                        treeData: listData
+                    }}
+                    value={listValue}
+                    onChange={onListChange}
+                />
+            </CodeBox>
+            <CodeBox code={defaultValueCombo} title={'默认选中项'} description={'使用 defaultValue 设置默认选中项。'}>
+                <ComboSelect
+                    mode={'tree'}
+                    TreeProps={{
+                        treeData,
+                        checkStrictly: true
+                    }}
+                    value={defaultValue}
+                />
+            </CodeBox>
+
+            <CodeBox code={maxCountCombo} title={'最大显示数'} description={'使用 maxCount 限制最大显示数。'}>
+                <ComboSelect
+                    mode={'list'}
+                    TreeProps={{
+                        treeData: listData
+                    }}
+                    maxCount={3}
+                />
+            </CodeBox>
+
+            <CodeBox code={comboWithSearch} title={'搜索'} description={'带有搜索的选择器。'}>
+                <ComboSelect
+                    mode={'table'}
+                    TableProps={tableProps}
+                    allowClear={true}
+                    showSearch={true}
+                    onSearch={onSearch}
+                />
+            </CodeBox>
+
+            <CodeBox code={comboWithError} title={'错误提示'} description={'带有错误提示。'}>
+                <ComboSelect
+                    mode={'tree'}
+                    TreeProps={{
+                        treeData,
+                        checkStrictly: true
+                    }}
+                    error={true}
+                    helperText={'请选择'}
+                />
+            </CodeBox>
+            <CodeBox code={disablePopupCombo} title={'非弹框模式'} description={'非弹框模式，添加 disablePopup 即内容直接平铺展示。'}>
+                <ComboSelect
+                    mode={'table'}
+                    TableProps={tableProps}
+                    allowClear={true}
+                    disablePopup={true}
+                />
+            </CodeBox>
+            <CodeBox code={remoteLoadCombo} title={'远程加载数据'} description={'提供快捷简单的远程加载数据。'}>
+                <ComboSelect
+                    mode={'tree'}
+                    TreeProps={{
+                        treeData,
+                        checkStrictly: true,
+                        defaultExpandAll: true
+                    }}
+                />
+            </CodeBox>
+
             <APITable data={apiData}/>
         </div>
     );

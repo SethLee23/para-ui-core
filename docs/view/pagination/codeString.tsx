@@ -4,9 +4,42 @@
  * @description 源码字符串
  */
 export const basicPagination = `
-import AutoTips from '@para-ui/core/AutoTips';
+import Pagination from '@para-ui/core/Pagination';
 
-<div style={{width: '100px'}}>
-   <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
-</div>
+const changePage = (num: number | undefined) => {
+    console.log(num);
+}
+const changeRowsPerPage = (num: number | undefined) => {
+    console.log(num)
+}
+
+<Pagination
+    total={100000}
+    page={2}
+    changePage={changePage}
+    changeRowsPerPage={changeRowsPerPage}
+/>
+`;
+
+export const complexPagination = `
+import Pagination from '@para-ui/core/Pagination';
+
+const changePage = (num: number | undefined) => {
+    console.log(num);
+}
+const skipFunc = (num: number | undefined) => {
+    console.log(num)
+}
+const changeRowsPerPage = (num: number | undefined) => {
+    console.log(num)
+}
+
+<Pagination
+    type="complex"
+    total={100000}
+    page={3}
+    changePage={changePage}
+    skipFunc={skipFunc}
+    changeRowsPerPage={changeRowsPerPage}
+/>
 `;
