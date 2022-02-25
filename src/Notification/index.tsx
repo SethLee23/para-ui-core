@@ -25,29 +25,26 @@ const notificationInstance: { [key: string]: Promise<RCNotificationInstance>; } 
 let defaultDuration: number = 4.5; //默认 4.5 秒后自动关闭，配置为 null 则不自动关闭
 let defaultTop: number = 24;
 let defaultBottom: number = 24;
-let defaultPrefixCls = '';
 let defaultPlacement: NotificationPlacement = 'topRight';
 let defaultGetContainer: () => HTMLElement;
 let defaultCloseIcon: React.ReactNode;
-let rtl = false;
+let rtl: boolean = false;
+let maxCount: number;
 
 //全局配置选项
 export interface ConfigProps {
     top?: number;
     bottom?: number;
     duration?: number;
-    prefixCls?: string;
     placement?: NotificationPlacement;
     getContainer?: () => HTMLElement;
     closeIcon?: React.ReactNode;
+    maxCount?: number;
 }
 
 //设置全局配置
 function setNotificationConfig(options: ConfigProps) {
-    const {duration, placement, bottom, top, getContainer, closeIcon, prefixCls} = options;
-    if (prefixCls !== undefined) {
-        defaultPrefixCls = prefixCls;
-    }
+    const {duration, placement, bottom, top, getContainer, closeIcon} = options;
     if (duration !== undefined) {
         defaultDuration = duration;
     }
@@ -65,6 +62,9 @@ function setNotificationConfig(options: ConfigProps) {
     }
     if (closeIcon !== undefined) {
         defaultCloseIcon = closeIcon;
+    }
+    if (options.maxCount !== undefined) {
+        maxCount = options.maxCount;
     }
 }
 
@@ -142,6 +142,7 @@ function getNotificationInstance(args: ArgsProps, callback: (info: { prefixCls: 
                 style: getPlacementStyle(placement, top, bottom),
                 getContainer,
                 closeIcon: closeIconToRender,
+                maxCount
             },
             notification => {
                 resolve(notification);

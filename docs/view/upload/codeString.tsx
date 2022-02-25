@@ -3,36 +3,199 @@
  * @date 2022/2/9 下午5:54
  * @description
  */
-export const basicHelp = `
-import Help from '@para-ui/core/Help';
+export const basicUpload = `
+import Upload from '@para-ui/core/Upload';
+import {UploadFile} from '@para-ui/core/Upload/interface';
 
-<Help title={'帮助提示'}/>
+const onChange = (files: UploadFile[]) => {
+    console.log('onChange:::', files);
+};
+
+<Upload
+    name={'file'}
+    action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+    onChange={onChange}
+>
+    点击上传
+</Upload>
 `;
 
-export const helpNotArrow = `
-import Help from '@para-ui/core/Help';
+export const imageUpload = `
+import Upload from '@para-ui/core/Upload';
+import {UploadFile} from '@para-ui/core/Upload/interface';
 
-<Help title={'帮助提示'} arrow={false} placement={'top'}/>
+const {ImageUpload} = Upload;
+
+const defaultImageList: UploadFile[] = [{
+    uid: '1',
+    name: '1号.png',
+    url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+}, {
+    uid: '2',
+    name: '这是2号选手.png',
+    url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+}];
+
+const onChange = (files: UploadFile[]) => {
+    console.log('onChange:::', files);
+};
+
+<ImageUpload
+    action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+    defaultFileList={defaultImageList}
+    onChange={onChange}
+>
+    上传图片
+</ImageUpload>
 `;
 
-export const helpPlacement = `
-import Help from '@para-ui/core/Help';
+export const alreadyUploadList = `
+import Upload from '@para-ui/core/Upload';
+import {UploadFile} from '@para-ui/core/Upload/interface';
 
-<Help title={'帮助提示'} placement={'right'}/>
+const defaultFileList: UploadFile[] = [
+    {
+        uid: '1',
+        name: 'xxx.png',
+        type: 'image/png'
+    },
+    {
+        uid: '2',
+        name: 'yyy.png'
+    },
+    {
+        uid: '3',
+        name: 'zzz.png'
+    }
+];
+
+const onChange = (files: UploadFile[]) => {
+    console.log('onChange:::', files);
+};
+
+<Upload
+    action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+    defaultFileList={defaultFileList}
+    onChange={onChange}
+>
+    上传文件
+</Upload>
 `;
 
-export const anchorHelp = `
-import Help from '@para-ui/core/Help';
+export const controlUpload = `
+import Upload from '@para-ui/core/Upload';
+import {UploadFile} from '@para-ui/core/Upload/interface';
 
-<Help title={'帮助提示'} placement={'right'}>
-    <span>锚点</span>
-</Help>
+const [fileList, setFileList] = React.useState<UploadFile[]>([{
+    uid: '-1',
+    name: 'xxx.png'
+}]);
+
+const onChange = (files: UploadFile[]) => {
+   setFileList(files);
+};
+
+<Upload
+    action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+    fileList={fileList}
+    maxCount={3}
+    onChange={onChange}
+>
+    上传文件
+</Upload>
 `;
 
-export const interactiveHelp = `
-import Help from '@para-ui/core/Help';
+export const directoryUpload = `
+import Upload from '@para-ui/core/Upload';
 
-<Help title={'帮助提示'} interactive leaveDelay={3000}/>
+<Upload action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'} directory>
+    上传文件夹
+</Upload>
+`;
+
+export const manualUpload = `
+import Upload from '@para-ui/core/Upload';
+import Button from '@para-ui/core/Button';
+import {UploadFile} from '@para-ui/core/Upload/interface';
+import {Post} from '@paraview/lib';
+
+const [uploading, setUploading] = React.useState<boolean>(false);
+const [manualFileList, setManualFileList] = React.useState<UploadFile[]>([]);
+
+const onChange = (files: UploadFile[]) => {
+    setManualFileList(files);
+};
+
+const handleUpload = async () => {
+    const formData = new FormData();
+    manualFileList.forEach((file: UploadFile) => {
+        formData.append('files[]', file.originFileObj ?? '');
+    });
+    setUploading(true);
+    const {err} = await Post({
+        url: 'https://www.mocky.io/v2/5cc8019d300000980a055e76',
+        data: formData,
+        global: true
+    });
+    setUploading(false);
+    if (err) {
+        return Message.error('upload failed');
+    }
+    setManualFileList([]);
+    Message.success('upload successfully');
+};
+
+<Upload
+    stash={true}
+    fileList={manualFileList}
+    beforeUpload={(file: any) => false}
+    onChange={onChange}
+>
+    手动上传
+</Upload>
+<Button
+    onClick={handleUpload}
+    disabled={manualFileList.length === 0}
+    loading={uploading}
+    style={{marginTop: 16}}
+>
+    {uploading ? 'Uploading' : 'Start Upload'}
+</Button>
+`;
+
+export const dragUpload = `
+import Upload from '@para-ui/core/Upload';
+import {UploadFile} from '@para-ui/core/Upload/interface';
+
+const {Dragger} = Upload;
+
+const defaultFileList: UploadFile[] = [
+    {
+        uid: '1',
+        name: 'xxx.png',
+        type: 'image/png'
+    },
+    {
+        uid: '2',
+        name: 'yyy.png'
+    },
+    {
+        uid: '3',
+        name: 'zzz.png'
+    }
+];
+
+const onChange = (files: UploadFile[]) => {
+   console.log('onChange:::', files);
+};
+
+<Dragger
+    action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+    multiple={true}
+    name={'file'}
+    defaultFileList={defaultFileList}
+    onChange={onChange}
+/>
 `;
 
 
