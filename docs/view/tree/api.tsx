@@ -193,6 +193,11 @@ const apiData: RowsData = [
         type: 'string'
     },
     {
+        name: 'ctx',
+        desc: '请求上下文',
+        type: 'string'
+    },
+    {
         name: 'method',
         desc: '请求方法',
         type: 'GET | POST | Get | Post | get | post',

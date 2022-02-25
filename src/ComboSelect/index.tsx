@@ -184,7 +184,12 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         let w = 'auto', h = 400;
         if (selectRef.current) w = selectRef.current.offsetWidth + 'px';
         if (maxHeight) h = maxHeight;
-        return {width: w, maxHeight: `${h}px`, overflow: 'auto'};
+        let helpTextNode: any = selectRef.current?.nextSibling;
+        let helpTextStyle: React.CSSProperties = {};
+        if (helpTextNode) {
+            helpTextStyle.marginTop = -helpTextNode.offsetHeight + 'px';
+        }
+        return {width: w, maxHeight: `${h}px`, overflow: 'auto', ...helpTextStyle};
     };
 
     //select className
