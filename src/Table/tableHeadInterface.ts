@@ -28,6 +28,4 @@ export interface TableHeadProps extends TableHeadBodyPublicProps {
     hideShowColumns?: () => void;
     /** 外部显示列,定位元素 */
     outsideShowColumns?: HTMLButtonElement | null;
-    /** 指定每行key */
-    rowKey?: string;
 }

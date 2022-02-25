@@ -1,20 +1,168 @@
 import React, {FunctionComponent} from 'react';
 import CodeBox from '../../components/codeBox';
 import Upload from 'src/Upload';
+import Button from 'src/Button';
+import {Message} from 'src/Message';
+import {UploadFile} from 'src/Upload/interface';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicHelp} from './codeString';
+import {
+    basicUpload,
+    imageUpload,
+    alreadyUploadList,
+    controlUpload,
+    directoryUpload,
+    manualUpload,
+    dragUpload
+} from './codeString';
 import apiData from './api';
+import {Post} from '@paraview/lib';
 import './index.scss';
+
+const {ImageUpload, Dragger} = Upload;
 
 //upload
 const ParaUpload: FunctionComponent = () => {
 
+    const [uploading, setUploading] = React.useState<boolean>(false);
+    const [manualFileList, setManualFileList] = React.useState<UploadFile[]>([]);
+
+    const onChange = (files: UploadFile[]) => {
+        console.log('onChange:::', files);
+        setManualFileList(files);
+    };
+
+    const defaultImageList: UploadFile[] = [{
+        uid: '1',
+        name: '1号.png',
+        url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+    }, {
+        uid: '2',
+        name: '这是2号选手.png',
+        url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+    }];
+
+    const defaultFileList: UploadFile[] = [
+        {
+            uid: '1',
+            name: 'xxx.png',
+            type: 'image/png'
+        },
+        {
+            uid: '2',
+            name: 'yyy.png'
+        },
+        {
+            uid: '3',
+            name: 'zzz.png'
+        }
+    ];
+
+    const [fileList, setFileList] = React.useState<UploadFile[]>([{
+        uid: '-1',
+        name: 'xxx.png'
+    }]);
+
+    const handleControlChange = (files: UploadFile[]) => {
+        setFileList(files);
+    };
+
+    const handleUpload = async () => {
+        const formData = new FormData();
+        manualFileList.forEach((file: UploadFile) => {
+            formData.append('files[]', file.originFileObj ?? '');
+        });
+        setUploading(true);
+        const {err} = await Post({
+            url: 'https://www.mocky.io/v2/5cc8019d300000980a055e76',
+            data: formData,
+            global: true
+        });
+        setUploading(false);
+        if (err) {
+            return Message.error('upload failed');
+        }
+        setManualFileList([]);
+        Message.success('upload successfully');
+    };
+
     return (
         <div className={'paraui-upload-demo'}>
             <Title name={'上传'}>代码演示</Title>
-            <CodeBox code={basicHelp} title={'基本'} description={'经典款式，用户点击按钮弹出文件选择框。'}>
+            <CodeBox code={basicUpload} title={'基本'} description={'经典款式，用户点击按钮弹出文件选择框。'}>
+                <Upload
+                    name={'file'}
+                    action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                    onChange={onChange}
+                >
+                    点击上传
+                </Upload>
             </CodeBox>
+            <CodeBox code={imageUpload} title={'照片墙'} description={'用户可以上传图片并在列表中显示缩略图。'}>
+                <ImageUpload
+                    action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                    defaultFileList={defaultImageList}
+                    onChange={onChange}
+                >
+                    上传图片
+                </ImageUpload>
+            </CodeBox>
+            <CodeBox code={alreadyUploadList} title={'已上传的文件列表'} description={'使用 defaultFileList 设置已上传的内容。'}>
+                <Upload
+                    action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                    defaultFileList={defaultFileList}
+                    onChange={onChange}
+                >
+                    上传文件
+                </Upload>
+            </CodeBox>
+            <CodeBox code={controlUpload} title={'完全控制的上传列表'}
+                     description={'使用 fileList 对列表进行完全控制，可以实现各种自定义功能。maxCount 限制上传数量'}>
+                <Upload
+                    action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                    fileList={fileList}
+                    maxCount={3}
+                    onChange={handleControlChange}
+                >
+                    上传文件
+                </Upload>
+            </CodeBox>
+            <CodeBox code={directoryUpload} title={'文件夹上传'}
+                     description={'支持上传一个文件夹里的所有文件'}>
+                <Upload action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'} directory>
+                    上传文件夹
+                </Upload>
+            </CodeBox>
+            <CodeBox code={manualUpload} title={'手动上传'}
+                     description={'beforeUpload 返回 false 后，手动上传文件。'}>
+                <Upload
+                    stash={true}
+                    fileList={manualFileList}
+                    beforeUpload={(file: any) => false}
+                    onChange={onChange}
+                >
+                    手动上传
+                </Upload>
+                <Button
+                    onClick={handleUpload}
+                    disabled={manualFileList.length === 0}
+                    loading={uploading}
+                    style={{marginTop: 16}}
+                >
+                    {uploading ? 'Uploading' : 'Start Upload'}
+                </Button>
+            </CodeBox>
+            <CodeBox code={dragUpload} title={'拖拽上传'}
+                     description={'把文件拖入指定区域，完成上传，同样支持点击上传。设置 multiple 后，可以一次上传多个文件'}>
+                <Dragger
+                    action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                    multiple={true}
+                    name={'file'}
+                    defaultFileList={defaultFileList}
+                    onChange={onChange}
+                />
+            </CodeBox>
+
             <APITable data={apiData}/>
         </div>
     );

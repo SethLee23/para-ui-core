@@ -1,5 +1,9 @@
 .paraui-notification-demo {
   .code-box-demo {
-
+    .notification-code {
+      > button {
+        margin-right: 15px;
+      }
+    }
   }
 }

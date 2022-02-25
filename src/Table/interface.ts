@@ -39,6 +39,8 @@ export interface HeadDataProps {
     align?: any;
     /** 是否过滤 */
     filter?: boolean;
+    /** 过滤单选,还是多选 */
+    filterRadio?: boolean;
     /** 枚举 */
     enums?: any[];
     /** 是否显示字段 */
@@ -49,6 +51,8 @@ export interface HeadDataProps {
 
 /** 表格头部跟表格主题 文件公用参数 */
 export interface TableHeadBodyPublicProps {
+    /** 指定每行key */
+    rowKey?: string;
     /** 表头数据 */
     headData?: HeadDataProps[];
     /** 是否嵌套 */
@@ -70,7 +74,7 @@ export interface TableHeadBodyPublicProps {
     /** 排序方式 */
     orderTypeArr?: OrderType[];
     /** 是否排序 */
-    sortTable?: boolean
+    sortTable?: boolean;
 }
 
 /** 表格参数 */
@@ -81,8 +85,6 @@ export interface TableProps extends TableHeadBodyPublicProps {
     style?: React.CSSProperties;
     /** 刷新表格 */
     refresh?: any;
-    /** 指定每行key */
-    rowKey?: string;
     /** 请求地址 */
     url?: string;
     /** 请求上下文 */
@@ -101,6 +103,8 @@ export interface TableProps extends TableHeadBodyPublicProps {
     sizeArr?: number[];
     /** 是否分页 */
     pagination?: boolean;
+    /** 自适应分页,根据外容器大小,改变分页模式 */
+    autoPagination?: boolean;
     /** 渲染表格一行数据 (跟表格头部head里面的render参数互斥) */
     tableCell?: (row: any, params: any) => ReactNode;
     /** 请求回调参数 requestCallback(data, cb) cb(data) 需要回调数据回来 */
@@ -117,14 +121,12 @@ export interface TableProps extends TableHeadBodyPublicProps {
     checkRememberPage?: boolean;
     /** 选择框禁用 */
     disabledArr?: Array<string | number>;
-    /** 是否开启排序 */
-    sortTable?: boolean;
     /** 是否过滤 */
     filter?: boolean;
+    /** 排序 多个/单个 */
+    sortTableRadio?: boolean;
     /** 处理请求参数 */
     paramsCallback?: (data: any, cb: (handObj: ReqProps) => void) => void;
-    /** 操作列 */
-    operate?: HeadDataProps;
     /** 用来格式化内容 */
     formatter?: (row: any, item: any, val: any, index: number) => ReactNode;
     /** 用来计算表格行数 */

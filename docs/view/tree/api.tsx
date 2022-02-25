@@ -241,7 +241,7 @@ const apiData: RowsData = [
     },
     {
         name: 'pagination',
-        desc: '是否开启数据分页，asyncLoad 为 true 时，pagination 属性控制是否分页',
+        desc: '是否开启数据分页，asyncLoad 为 true 时，pagination 属性控制是否分页，分页数据格式 {list,page,size,total}',
         type: 'boolean',
         default: 'false'
     },
@@ -260,17 +260,17 @@ const apiData: RowsData = [
     {
         name: 'localParams',
         desc: '本地数据过滤参数，localFilter 为 true 时有效',
-        type:  `{searchKey: string; searchValue: string;}`
+        type: `{searchKey: string; searchValue: string;}`
     },
     {
         name: 'onFilter',
         desc: '本地数据过滤回调，localFilter 为 true 时有效',
-        type:  '(data: DataNode[]) => DataNode[]'
+        type: '(data: DataNode[]) => DataNode[]'
     },
     {
         name: 'loadMoreNode',
         desc: '自定义加载更多节点，asyncLoad 为 true 且 pagination 为 true 时有效',
-        type:  'ReactNode'
+        type: 'ReactNode'
     },
     {
         name: 'virtual',

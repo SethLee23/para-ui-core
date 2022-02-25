@@ -5,6 +5,8 @@
 */
 /** 表格分页参数 */
 export interface TablePaginationProps {
+    /** 自适应分页,根据外容器大小,改变分页模式 */
+    autoPagination?: boolean;
     /** 总条数 */
     total?: number;
     /** 当前页 */
