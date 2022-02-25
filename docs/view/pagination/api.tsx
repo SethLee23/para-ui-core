@@ -17,15 +17,55 @@ const apiData: RowsData = [
         type: 'CSSProperties'
     },
     {
-        name: 'tips',
-        desc: '超出显示的内容',
-        type: 'ReactNode'
+        name: 'type',
+        desc: '模式',
+        type: 'simple | complex',
+        default: 'simple'
     },
     {
-        name: 'placement',
-        desc: '定位方向',
-        type: 'top-start | bottom-end | bottom-start | bottom | left-end | left-start | left | right-end | right-start | right | top-end | top',
-        default: 'bottom-start'
+        name: 'autoType',
+        desc: '自适应模式 只有type=complex生效',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'total',
+        desc: '总数',
+        type: 'number',
+        default: '0'
+    },
+    {
+        name: 'rowsPerPage',
+        desc: '每页行数',
+        type: 'number[]',
+        default: '[10, 20, 30]'
+    },
+    {
+        name: 'currentRowsPerPage',
+        desc: '当前选中每页行数',
+        type: 'number',
+        default: '10'
+    },
+    {
+        name: 'page',
+        desc: '当前页数',
+        type: 'number',
+        default: '1'
+    },
+    {
+        name: 'skipFunc',
+        desc: '跳转页数',
+        type: '(num?: number, skipValue?: number) => void',
+    },
+    {
+        name: 'changePage',
+        desc: '改变页数',
+        type: '(num?: number) => void'
+    },
+    {
+        name: '改变每页行数',
+        desc: 'changeRowsPerPage',
+        type: '(num: number) => void'
     }
 ];
 export default apiData;
