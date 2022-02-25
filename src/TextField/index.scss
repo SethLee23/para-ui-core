@@ -79,6 +79,7 @@
       & > .text-field-content-within-input {
         width: 100%;
         line-height: 0;
+        position: relative;
 
         input::-webkit-outer-spin-button,
         input::-webkit-inner-spin-button {

@@ -7,42 +7,217 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
-        name: 'title',
-        desc: 'help title,长度为0的字符串不显示',
-        type: `ReactNode`
+        name: 'mode',
+        desc: '选择器模式',
+        type: 'table | tree | list',
+        default: 'table'
     },
     {
-        name: 'arrow',
-        desc: '是否显示箭头',
+        name: 'placeholder',
+        desc: '选择器占位符',
+        type: 'string',
+        default: '请选择'
+    },
+    {
+        name: 'searchPlaceholder',
+        desc: '搜索框占位符，showSearch 为 true 时有效',
+        type: 'string',
+        default: '请输入'
+    },
+    {
+        name: 'maxCount',
+        desc: '最大显示数',
+        type: 'number'
+    },
+    {
+        name: 'disabled',
+        desc: '是否禁用选择器',
         type: 'boolean',
         default: 'false'
     },
     {
-        name: 'interactive',
-        desc: '使工具提示具有交互性，即当用户在 leaveDelay 过期之前将鼠标悬停在工具提示上时不会关闭，',
+        name: 'allowClear',
+        desc: '是否支持清空',
         type: 'boolean',
         default: 'false'
     },
     {
-        name: 'leaveDelay',
-        desc: '在隐藏工具提示之前等待的毫秒数',
-        type: 'ReactNode'
+        name: 'showSearch',
+        desc: '是否显示搜索框',
+        type: 'boolean',
+        default: 'false'
     },
     {
-        name: 'placement',
-        desc: 'tooltip位置',
-        type: `'bottom-end'
-                    | 'bottom-start'
-                    | 'bottom'
-                    | 'left-end'
-                    | 'left-start'
-                    | 'left'
-                    | 'right-end'
-                    | 'right-start'
-                    | 'right'
-                    | 'top-end'
-                    | 'top-start'
-                    | 'top'`
+        name: 'checkable',
+        desc: '选择器支持单选或多选',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'value',
+        desc: '当前选中值',
+        type: `{ disabled?: boolean; closable?: boolean; [key: string]: any; }[]
+        | { disabled?: boolean; closable?: boolean; [key: string]: any; }`
+    },
+    {
+        name: 'defaultValue',
+        desc: '默认选中值',
+        type: `{ disabled?: boolean; closable?: boolean; [key: string]: any; }[]
+        | { disabled?: boolean; closable?: boolean; [key: string]: any; }`
+    },
+    {
+        name: 'popoverClassName',
+        desc: '弹出框类名',
+        type: 'string'
+    },
+    {
+        name: 'maxHeight',
+        desc: '内容容器最大高度',
+        type: 'number'
+    },
+    {
+        name: 'popoverActions',
+        desc: '自定义选择器页脚，showPopoverActions 为 true 有效',
+        type: 'React.ReactNode'
+    },
+    {
+        name: 'showPopoverActions',
+        desc: '是否显示选择器页脚',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'defaultOpen',
+        desc: '默认打开弹出框',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'replaceFields',
+        desc: '自定义节点 title、key、children 的字段',
+        type: `{
+            key?: string;
+            title?: string;
+            children?: string;
+        }`,
+        default: `{key: 'key', title: 'title', children: 'children'}`
+    },
+    {
+        name: 'outputFields',
+        desc: '自定义出参字段 outputKey、outputTitle',
+        type: `{
+            outputKey?: string;
+            outputTitle?: string;
+        }`,
+        default: `{outputKey: 'key', outputTitle: 'label'}`
+    },
+    {
+        name: 'refresh',
+        desc: '刷新组件',
+        type: 'number',
+    },
+    {
+        name: 'error',
+        desc: '错误状态',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'helperText',
+        desc: '辅助文本',
+        type: 'string',
+    },
+    {
+        name: 'fullPathKey',
+        desc: '节点路径字段，mode 为 tree 时有效',
+        type: 'string'
+    },
+    {
+        name: 'fullPathRender',
+        desc: '自定义节点路径，mode 为 tree 时有效',
+        type: '(node: TreeNodeProps) => React.ReactNode',
+    },
+    {
+        name: 'disablePopup',
+        desc: '非弹框模式',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'action',
+        desc: '暴露给外部的行为，closePopup() 可关闭弹出框',
+        type: 'React.Ref<{ closePopup(): void }>'
+    },
+    {
+        name: 'TableProps',
+        desc: 'table 组件属性',
+        type: 'TableProps'
+    },
+    {
+        name: 'TreeProps',
+        desc: 'tree 组件属性',
+        type: 'TreeProps'
+    },
+    {
+        name: 'url',
+        desc: '请求url',
+        type: 'string'
+    },
+    {
+        name: 'ctx',
+        desc: '请求上下文',
+        type: 'string'
+    },
+    {
+        name: 'method',
+        desc: '请求方法',
+        type: 'Get | Post',
+        default: 'GET'
+    },
+    {
+        name: 'params',
+        desc: '请求参数',
+        type: 'Object'
+    },
+    {
+        name: 'paramsCallback',
+        desc: '请求之前参数的回调',
+        type: '(params: { [name: string]: any }) => any'
+    },
+    {
+        name: 'tagRender',
+        desc: '自定义渲染 tag',
+        type: '(option) => React.ReactNode'
+    },
+    {
+        name: 'onTagRemove',
+        desc: 'tag 删除时回调',
+        type: '(option) => void'
+    },
+    {
+        name: 'onClose',
+        desc: '选择器关闭时回调',
+        type: '() => void'
+    },
+    {
+        name: 'onOk',
+        desc: '点击确定回调',
+        type: '() => void'
+    },
+    {
+        name: 'onCancel',
+        desc: '点击取消回调',
+        type: '() => void'
+    },
+    {
+        name: 'onSearch',
+        desc: '搜索时回调',
+        type: '(searchKey: string) => void'
+    },
+    {
+        name: 'onChange',
+        desc: 'value 变化时回调',
+        type: '(options) => void'
     }
 ];
 export default apiData;

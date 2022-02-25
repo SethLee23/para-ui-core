@@ -103,7 +103,7 @@ const apiData: RowsData = [
         name: 'openFileDialogOnClick',
         desc: '点击打开文件对话框',
         type: 'boolean',
-        default: 'false'
+        default: 'true'
     },
     {
         name: 'showUploadList',

@@ -3,36 +3,412 @@
  * @date 2022/2/9 下午5:54
  * @description
  */
-export const basicHelp = `
-import Help from '@para-ui/core/Help';
+export const tableCombo = `
+import ComboSelect from '@para-ui/core/ComboSelect';
+import {TableProps, SelectedOptions} from '@para-ui/core/ComboSelect/interface';
 
-<Help title={'帮助提示'}/>
+const [value, setValue] = React.useState<SelectedOptions>([]);
+
+const onChange = (opts: any) => {
+    console.log('onChange:::', opts);
+    setValue(opts);
+};
+
+const getTableData = () => {
+    const data = [];
+    for (let i = 0; i < 10; i++) {
+        data.push({title: \`para-ui-\${i}\`, address: '上海', key: i + ''});
+    }
+    return data;
+};
+
+const tableProps: TableProps = {
+    headData: [
+        {
+            name: 'title',
+            label: '名称',
+            selected: true,
+            width: '200px'
+        },
+        {
+            name: 'address',
+            label: '地址',
+            selected: true,
+            width: '200px'
+        }
+    ],
+    data: getTableData()
+};
+
+<ComboSelect
+    mode={'table'}
+    allowClear={true}
+    TableProps={tableProps}
+    value={value}
+    onChange={onChange}
+/>
 `;
 
-export const helpNotArrow = `
-import Help from '@para-ui/core/Help';
+export const treeCombo = `
+import ComboSelect from '@para-ui/core/ComboSelect';
+import {TreeProps, SelectedOptions} from '@para-ui/core/ComboSelect/interface';
 
-<Help title={'帮助提示'} arrow={false} placement={'top'}/>
+const [value, setValue] = React.useState<SelectedOptions>([]);
+
+const onChange = (opts: any) => {
+    console.log('onChange:::', opts);
+    setValue(opts);
+};
+
+const treeData = [
+    {
+        title: '0-0',
+        key: '0-0',
+        children: [
+            {
+                title: '0-0-0',
+                key: '0-0-0',
+                children: [
+                    {title: '0-0-0-0', key: '0-0-0-0'},
+                    {title: '0-0-0-1', key: '0-0-0-1'},
+                    {title: '0-0-0-2', key: '0-0-0-2'},
+                ],
+            }
+        ]
+    },
+    {
+        title: '0-1',
+        key: '0-1',
+        children: [
+            {title: '0-1-0-0', key: '0-1-0-0'},
+            {title: '0-1-0-1', key: '0-1-0-1'},
+            {title: '0-1-0-2', key: '0-1-0-2'},
+        ],
+    },
+    {
+        title: '0-2',
+        key: '0-2',
+    }
+];
+
+const treeProps: TreeProps = {
+    treeData,
+    checkStrictly: true
+};
+
+<ComboSelect
+    mode={'tree'}
+    allowClear={true}
+    TreeProps={treeProps}
+    value={value}
+    onChange={onChange}
+/>
 `;
 
-export const helpPlacement = `
-import Help from '@para-ui/core/Help';
+export const listCombo = `
+import ComboSelect from '@para-ui/core/ComboSelect';
+import {SelectedOptions} from '@para-ui/core/ComboSelect/interface';
 
-<Help title={'帮助提示'} placement={'right'}/>
+const [value, setValue] = React.useState<SelectedOptions>([]);
+
+const onChange = (opts: any) => {
+    console.log('onChange:::', opts);
+    setValue(opts);
+};
+
+const listData = [
+    {
+        title: '0-0',
+        key: '0-0',
+    },
+    {
+        title: '0-1',
+        key: '0-1'
+    },
+    {
+        title: '0-2',
+        key: '0-2',
+    },
+    {
+        title: '0-3',
+        key: '0-3',
+    },
+    {
+        title: '0-4',
+        key: '0-4',
+    },
+    {
+        title: '0-5',
+        key: '0-5',
+    },
+    {
+        title: '0-6',
+        key: '0-6',
+    }
+];
+
+<ComboSelect
+    mode={'list'}
+    TreeProps={{
+        treeData: listData
+    }}
+    value={value}
+    onChange={onChange}
+/>
 `;
 
-export const anchorHelp = `
-import Help from '@para-ui/core/Help';
+export const defaultValueCombo = `
+import ComboSelect from '@para-ui/core/ComboSelect';
+import {SelectedOptions} from '@para-ui/core/ComboSelect/interface';
 
-<Help title={'帮助提示'} placement={'right'}>
-    <span>锚点</span>
-</Help>
+const treeData = [
+    {
+        title: '0-0',
+        key: '0-0',
+        children: [
+            {
+                title: '0-0-0',
+                key: '0-0-0',
+                children: [
+                    {title: '0-0-0-0', key: '0-0-0-0'},
+                    {title: '0-0-0-1', key: '0-0-0-1'},
+                    {title: '0-0-0-2', key: '0-0-0-2'},
+                ],
+            }
+        ]
+    },
+    {
+        title: '0-1',
+        key: '0-1',
+        children: [
+            {title: '0-1-0-0', key: '0-1-0-0'},
+            {title: '0-1-0-1', key: '0-1-0-1'},
+            {title: '0-1-0-2', key: '0-1-0-2'},
+        ],
+    },
+    {
+        title: '0-2',
+        key: '0-2',
+    }
+];
+
+const defaultValue: SelectedOptions = [
+    {
+        key: '0-0',
+        label: '0-0'
+    },
+    {
+        key: '0-1',
+        label: '0-1'
+    },
+    {
+        key: '0-2',
+        label: '0-2'
+    }
+];
+
+<ComboSelect
+    mode={'tree'}
+    TreeProps={{
+        treeData,
+        checkStrictly: true
+    }}
+    value={defaultValue}
+/>
 `;
 
-export const interactiveHelp = `
-import Help from '@para-ui/core/Help';
+export const maxCountCombo = `
+import ComboSelect from '@para-ui/core/ComboSelect';
 
-<Help title={'帮助提示'} interactive leaveDelay={3000}/>
+const listData = [
+    {
+        title: '0-0',
+        key: '0-0',
+    },
+    {
+        title: '0-1',
+        key: '0-1'
+    },
+    {
+        title: '0-2',
+        key: '0-2',
+    },
+    {
+        title: '0-3',
+        key: '0-3',
+    },
+    {
+        title: '0-4',
+        key: '0-4',
+    },
+    {
+        title: '0-5',
+        key: '0-5',
+    },
+    {
+        title: '0-6',
+        key: '0-6',
+    }
+];
+
+<ComboSelect
+    mode={'list'}
+    TreeProps={{
+        treeData: listData
+    }}
+    maxCount={3}
+/>
 `;
+
+export const comboWithSearch = `
+import ComboSelect from '@para-ui/core/ComboSelect';
+import {TableProps} from '@para-ui/core/ComboSelect/interface';
+
+const getTableData = () => {
+    const data = [];
+    for (let i = 0; i < 10; i++) {
+        data.push({title: \`para-ui-\${i}\`, address: '上海', key: i + ''});
+    }
+    return data;
+};
+
+const onSearch = (searchKey: string) => {
+    console.log('onSearch:::', searchKey);
+};
+
+const tableProps: TableProps = {
+    headData: [
+        {
+            name: 'title',
+            label: '名称',
+            selected: true,
+            width: '200px'
+        },
+        {
+            name: 'address',
+            label: '地址',
+            selected: true,
+            width: '200px'
+        }
+    ],
+    data: getTableData()
+};
+
+<ComboSelect
+    mode={'table'}
+    TableProps={tableProps}
+    allowClear={true}
+    showSearch={true}
+    onSearch={onSearch}
+/>
+`;
+
+
+export const comboWithError = `
+import ComboSelect from '@para-ui/core/ComboSelect';
+
+const treeData = [
+    {
+        title: '0-0',
+        key: '0-0',
+        children: [
+            {
+                title: '0-0-0',
+                key: '0-0-0',
+                children: [
+                    {title: '0-0-0-0', key: '0-0-0-0'},
+                    {title: '0-0-0-1', key: '0-0-0-1'},
+                    {title: '0-0-0-2', key: '0-0-0-2'},
+                ],
+            }
+        ]
+    },
+    {
+        title: '0-1',
+        key: '0-1',
+        children: [
+            {title: '0-1-0-0', key: '0-1-0-0'},
+            {title: '0-1-0-1', key: '0-1-0-1'},
+            {title: '0-1-0-2', key: '0-1-0-2'},
+        ],
+    },
+    {
+        title: '0-2',
+        key: '0-2',
+    }
+];
+
+<ComboSelect
+    mode={'tree'}
+    TreeProps={{
+        treeData,
+        checkStrictly: true
+    }}
+    error={true}
+    helperText={'请选择'}
+/>
+`;
+
+export const disablePopupCombo = `
+import ComboSelect from '@para-ui/core/ComboSelect';
+import {TableProps} from '@para-ui/core/ComboSelect/interface';
+
+const getTableData = () => {
+    const data = [];
+    for (let i = 0; i < 10; i++) {
+        data.push({title: \`para-ui-\${i}\`, address: '上海', key: i + ''});
+    }
+    return data;
+};
+
+const tableProps: TableProps = {
+    headData: [
+        {
+            name: 'title',
+            label: '名称',
+            selected: true,
+            width: '200px'
+        },
+        {
+            name: 'address',
+            label: '地址',
+            selected: true,
+            width: '200px'
+        }
+    ],
+    data: getTableData()
+};
+
+<ComboSelect
+    mode={'table'}
+    TableProps={tableProps}
+    allowClear={true}
+    disablePopup={true}
+/>
+`;
+
+export const remoteLoadCombo = `
+import ComboSelect from '@para-ui/core/ComboSelect';
+
+<ComboSelect
+    //mode: table、tree、list
+    mode={"tree"}
+    url={'请求url'}
+    ctx={'请求上下文'}
+    method={"Get"}
+    params={'请求参数'}
+    paramsCallback={(params: { [name: string]: any }) => {
+        //接口请求之前，处理参数
+        return params;
+    }}
+    // TableProps={{
+    //     //表格可用属性
+    // }}
+    // TreeProps={{
+    //     //树可用属性
+    // }}
+/>
+`;
+
 
 
