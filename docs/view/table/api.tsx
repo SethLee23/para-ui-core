@@ -87,7 +87,13 @@ const apiData: RowsData = [
         name: 'pagination',
         desc: '是否分页',
         type: 'boolean',
-        default: 'false'
+        default: 'true'
+    },
+    {
+        name: 'autoPagination',
+        desc: '自适应分页,根据外容器大小,改变分页模式',
+        type: 'boolean',
+        default: 'true'
     },
     {
         name: 'tableCell',

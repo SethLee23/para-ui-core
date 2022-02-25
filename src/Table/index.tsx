@@ -102,6 +102,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         sizeArr = [10, 20, 30],
         search,
         pagination = true,
+        autoPagination = true,
         tableCell,
         requestCallback,
         checkDefaultValue,
@@ -752,6 +753,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         return (
             pagination && (
                 <TablePagination
+                    autoPagination={autoPagination}
                     total={total}
                     page={pageCom}
                     currentRowsPerPage={sizeCom}
@@ -761,7 +763,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 />
             )
         )
-    }, [total, pageCom, sizeCom, sizeArrCom, pagination, loadMore])
+    }, [total, pageCom, sizeCom, sizeArrCom, pagination, loadMore, autoPagination])
 
     const TableShowColumns = useMemo(() => {
         return (

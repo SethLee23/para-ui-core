@@ -103,6 +103,8 @@ export interface TableProps extends TableHeadBodyPublicProps {
     sizeArr?: number[];
     /** 是否分页 */
     pagination?: boolean;
+    /** 自适应分页,根据外容器大小,改变分页模式 */
+    autoPagination?: boolean;
     /** 渲染表格一行数据 (跟表格头部head里面的render参数互斥) */
     tableCell?: (row: any, params: any) => ReactNode;
     /** 请求回调参数 requestCallback(data, cb) cb(data) 需要回调数据回来 */
