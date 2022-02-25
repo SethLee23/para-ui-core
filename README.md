@@ -5,7 +5,7 @@
         3.【Table】表格分页ie上面样式错乱
         4.【Table】表格支持过滤单选
         5.【Table】表格支持单个排序
-        6.【InputNumber】数字输入框返回了string
+        6.【InputNumber】修改数字输入框返回了string
         
 ## 版本: 2.1.6
 
