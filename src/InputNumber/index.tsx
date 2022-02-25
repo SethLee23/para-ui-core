@@ -157,14 +157,14 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         if (btnMode === 'tb') {
             return (
                 <div className="tb-btn">
-                    <span className="tb-btn-top" onClick={add}><ExpandLess/></span>
-                    <span className="tb-btn-bottom" onClick={reduce}><Down/></span>
+                    <span className="tb-btn-top" onClick={add}><ExpandLess /></span>
+                    <span className="tb-btn-bottom" onClick={reduce}><Down /></span>
                 </div>
             )
         }
         // 左右
         if (btnMode === 'lr') {
-            return <span className="reduce-btn" onClick={reduce}><Minus/></span>;
+            return <span className="reduce-btn" onClick={reduce}><Minus /></span>;
         }
         return undefined;
     }
@@ -178,7 +178,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         }
         // 左右
         if (btnMode === 'lr') {
-            return <span className="add-btn" onClick={add}><Plus/></span>;
+            return <span className="add-btn" onClick={add}><Plus /></span>;
         }
         return undefined;
     }
@@ -206,6 +206,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
      */
     const onChangeCom = (event: React.ChangeEvent<HTMLInputElement>) => {
         let val: any = event.target.value;
+        if (val) val = Number(val);
         if (props.value === undefined) setValueCom(val);
         onChange && onChange(val, event);
     }

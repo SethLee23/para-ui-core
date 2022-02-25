@@ -1,7 +1,7 @@
 import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import Checkbox from 'src/Checkbox';
-import CheckboxGroup, {RadioListProps} from 'src/CheckboxGroup';
+import CheckboxGroup, {CheckboxListProps} from 'src/CheckboxGroup';
 import ButtonGroup from 'src/ButtonGroup';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
@@ -9,7 +9,7 @@ import {basicCheckbox, basicCheckboxGroup} from './codeString';
 import apiData, {apiDataGroup} from './api';
 import './index.scss';
 
-const list: RadioListProps[] = [
+const list: CheckboxListProps[] = [
     {
         label: '选项1',
         name: '1'
