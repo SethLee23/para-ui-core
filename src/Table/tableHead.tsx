@@ -179,7 +179,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     // 点击过滤
     const clickFilter = (item: any) => () => {
         const name: string = filterHead.name;
-        const filterValue: any[] = DeepClone(selectFilterCom[name] || []);
+        let filterValue: any[] = DeepClone(selectFilterCom[name] || []);
         const index: number = filterValue.indexOf(item.value);
         if (index !== -1) {
             // 勾选 -> 不勾选
@@ -187,6 +187,14 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         } else {
             // 不勾选 -> 勾选
             filterValue.push(item.value);
+        }
+        const filterRadio = filterHead.filterRadio;
+        if (filterRadio) {
+            // 过滤单个
+            const num: number = filterValue.indexOf(item.value);
+            if (num !== -1) {
+                filterValue = [filterValue[num]]
+            }
         }
         selectFilterCom[name] = filterValue;
         setSelectFilterCom({...selectFilterCom});
@@ -246,7 +254,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     <Checkbox
                         indeterminate={indeterminate}
                         checked={checked}
-                        onChange={onSelectAll}/>
+                        onChange={onSelectAll} />
                 </TableCell>
             )
         }
@@ -293,8 +301,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                             {
                                 sortTable && headCell.name && (headCell.sort !== false) && (
                                     <span className="table-sort-svg">
-                                            <SolidArrowUp className="up-svg"/>
-                                            <SolidArrowDown className="down-svg"/>
+                                            <SolidArrowUp className="up-svg" />
+                                            <SolidArrowDown className="down-svg" />
                                         </span>
                                 )
                             }
@@ -306,7 +314,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                                     className={handFilterClass(headCell)}
                                     onClick={clickShowFilter(headCell)}
                                 >
-                                    <Screen/>
+                                    <Screen />
                                 </span>
                             )
                         }
@@ -345,7 +353,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 className="show-colums"
                 onClick={clickShowColums}
             >
-                <Panel/>
+                <Panel />
             </TableCell>
         )
     }, [showColumns])
@@ -392,7 +400,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     <div className="show-colums-select-footer">
                         <Button
                             variant="outlined"
-                            startIcon={<Reset/>}
+                            startIcon={<Reset />}
                             onClick={resetShowList}
                         >重置</Button>
                     </div>
@@ -446,8 +454,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         }
                     </div>
                     <div className="filter-select-footer">
-                        <Button startIcon={<Reset/>} onClick={filterFunc('reset')} variant="outlined">重置</Button>
-                        <Button startIcon={<Complete/>} onClick={filterFunc('confirm')} variant="outlined">确定</Button>
+                        <Button startIcon={<Reset />} onClick={filterFunc('reset')} variant="outlined">重置</Button>
+                        <Button startIcon={<Complete />} onClick={filterFunc('confirm')} variant="outlined">确定</Button>
                     </div>
                 </div>
             </Popover>

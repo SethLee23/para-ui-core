@@ -34,6 +34,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         size = 'large',
         stash = false,
         uploading = true,
+        showLoading: loading = true,
         dragArea,
         ...restProps
     } = props;
@@ -50,7 +51,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
     const overrideProps = {
         ...restProps,
         beforeUpload(file: RcFile, fileList?: RcFile[]) {
-            if (restProps.action && uploading) {
+            if (restProps.action && (loading && uploading)) {
                 setShowLoading(true);
                 curFileRef.current = file;
             }
@@ -259,7 +260,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
 
     return (
         <div className={clsx('paraui-upload', className, showLoading && 'paraui-upload--loading')}>
-            <RcUpload {...(overrideProps as any)} >
+            <RcUpload {...(overrideProps as any)}>
                 {renderButton()}
                 {errTip && <ErrorTip message={uploadErrorMsg}/>}
             </RcUpload>

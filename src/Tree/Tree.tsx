@@ -261,10 +261,11 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
             method: m,
             [m === 'GET' ? 'params' : 'data']: tParams || {}
         };
-        const {data, err} = await Request(opts);
-        if (err) return [];
-        return data.data || [];
+        const {data, err} = await Request(opts); //分页数据格式 {list,page,size,total}，否则 []
+        if (err) return pagination ? {} : [];
+        return pagination ? (data.data || {}) : (data.data || []);
     };
+
     //加载更多节点数据
     const getLoadMoreData = () => {
         return {
@@ -278,6 +279,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
             moreFlag: true
         };
     };
+
     //渲染加载更多节点
     const renderLoadMoreNode = (dataNode: any): ReactNode => {
         return (
@@ -355,7 +357,11 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
             const handledData = await requestCallback?.(treeData);
             if (handledData) treeData = handledData;
             let pageInfo: any = {}; //分页信息
-            if (pagination) { //分页，返回 {list,page,size,total}
+            if (pagination) { //分页数据格式 {list,page,size,total}
+                if (!Object.keys(treeData).length) {
+                    resolve();
+                    return;
+                }
                 const {list = [], page, size, total} = treeData;
                 treeData = list;
                 pageInfo = {page, size, total};
@@ -365,9 +371,9 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
                 if (pagination) { //是否分页
                     treeData = transformTreeData(treeData, pageInfo, tKey);
                 }
+            }
+            if (Array.isArray(treeData))
                 setTreeData(origin => updateTreeData(origin, tKey, treeData, moreFlag));
-            } else
-                setTreeData([]);
 
             resolve();
         });
@@ -412,7 +418,8 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         //透传数据
         const handledData = await requestCallback?.(treeData);
         if (handledData) treeData = handledData;
-        if (pagination) { //分页，返回 {list,page,size,total}
+        if (pagination) { //分页数据格式 {list,page,size,total}
+            if (!Object.keys(treeData).length) return setTreeData([]);
             const {list = [], page, size, total} = treeData;
             treeData = list;
             pageInfo = {page, size, total};

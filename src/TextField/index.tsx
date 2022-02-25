@@ -91,10 +91,6 @@ export interface TextFieldProps {
     [name: string]: any;
 }
 
-interface ConstDataProps {
-
-}
-
 export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldProps) => {
     const {
         className,

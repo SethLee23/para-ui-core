@@ -3,7 +3,7 @@
  * @date 2021/10/26 13:57
  * @description 分页
  */
-import React, {FunctionComponent, useState, useEffect, useMemo} from 'react';
+import React, {FunctionComponent, useState, useEffect, useMemo, useRef} from 'react';
 import PaginationCom from 'rc-pagination';
 import FirstPage from '@para-ui/icons/DoubleLeft';
 import LastPage from '@para-ui/icons/DoubleRight';
@@ -13,32 +13,35 @@ import Select from '../Select';
 import TextField from '../TextField';
 import './index.scss';
 
-/*
-* className: class名称
-* total: 总数
-* rowsPerPage: 每页行数
-* currentRowsPerPage: 当前选中每页行数
-* page: 当前页数
-* skipFunc: 跳转页数
-* changePage: 改变页数
-* changeRowsPerPage: 改变每页行数
-* */
 export interface PaginationProps {
+    /** class名称 */
     className?: string;
     /** style */
     style?: React.CSSProperties;
-    type?: 'simple' | 'complex',
+    /** 模式 */
+    type?: 'simple' | 'complex';
+    /** 自适应模式 只有type=complex生效 */
+    autoType?: boolean;
+    /** 总数 */
     total?: number;
+    /** 每页行数 */
     rowsPerPage?: number[];
+    /** 当前选中每页行数 */
     currentRowsPerPage?: number;
+    /** 当前页数 */
     page?: number;
+    /** 跳转页数 */
     skipFunc?: (num?: number, skipValue?: number) => void;
+    /** 改变页数 */
     changePage?: (num?: number) => void;
+    /** 改变每页行数 */
     changeRowsPerPage?: (num: number) => void;
 }
 
 interface listProps {
+    /** 显示名 */
     label: string;
+    /** 值 */
     value: number
 }
 
@@ -60,6 +63,9 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
     const [totalPage, setTotalPage] = useState<number>(); // 总页数
     const [skipValue, setSkipValue] = useState<number>();
     const [rowsPerPageCom, setRowsPerPageCom] = useState<listProps[]>([]);
+    const [typeCom, setTypeCom] = useState<any>();
+    const refDom: any = useRef<any>();
+    const [constData] = useState<any>({})
 
     useEffect(() => {
         if (currentRowsPerPage !== currentRowsPerPageCom) setCurrentRowsPerPageCom(currentRowsPerPage);
@@ -93,6 +99,41 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
         }
         setRowsPerPageCom(arr);
     }, [props.rowsPerPage])
+
+    useEffect(() => {
+        setTypeCom(type)
+        if (type === 'complex') {
+            changeSize();
+            window.addEventListener("resize", changeSize);
+        } else {
+            window.removeEventListener("resize", changeSize);
+        }
+        return () => {
+            window.removeEventListener("resize", changeSize);
+        }
+    }, [type])
+
+    const changeSize = () => {
+        clearTimeout(constData.timer);
+        clearTimeout(constData.timerClass);
+        const current: any = refDom.current;
+        current.classList.add('paraui-pagination-over');
+        constData.timer = setTimeout(() => {
+            if (!current) return;
+            const skipDom = current.querySelector('.skip-page-memo');
+            if (skipDom) {
+                if (current.offsetTop !== skipDom.offsetTop) {
+                    setTypeCom('simple')
+                }
+            } else {
+                setTypeCom('complex');
+                changeSize();
+            }
+            constData.timerClass = setTimeout(() => {
+                current.classList.remove('paraui-pagination-over');
+            }, 200)
+        }, 200)
+    }
 
     // 点击每页行数下拉
     const clickRowsPerPage = (num: number) => {
@@ -173,7 +214,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
     /* 每页行数 */
     const PageLineMemo = useMemo(() => {
         return (
-            <div className='page-line-memo'>
+            <div className="page-line-memo">
                 <span>每页行数</span>
                 <Select
                     size={"medium"}
@@ -202,16 +243,16 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
     const PaginationMemo = useMemo(() => {
         return (
             <div className="pagination-content">
-                <div className='left-page'>
+                <div className="left-page">
                     <div onClick={clickPage('first')} className={pageCom === 1 ? 'disabled-btn' : ''}>
-                        <FirstPage/>
+                        <FirstPage />
                     </div>
                     <div onClick={clickPage('prev')} className={pageCom === 1 ? 'disabled-btn' : ''}>
-                        <NavigateBefore/>
+                        <NavigateBefore />
                     </div>
                 </div>
                 {
-                    type === 'complex' && <PaginationCom
+                    typeCom === 'complex' && <PaginationCom
                         current={pageCom}
                         pageSize={currentRowsPerPageCom}
                         total={total}
@@ -221,17 +262,17 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
                         showTitle={false}
                     />
                 }
-                <div className='right-page'>
+                <div className="right-page">
                     <div onClick={clickPage('next')} className={pageCom === totalPage ? 'disabled-btn' : ''}>
-                        <NavigateNext/>
+                        <NavigateNext />
                     </div>
                     <div onClick={clickPage('last')} className={pageCom === totalPage ? 'disabled-btn' : ''}>
-                        <LastPage/>
+                        <LastPage />
                     </div>
                 </div>
             </div>
         )
-    }, [total, pageCom, totalPage, currentRowsPerPageCom, type])
+    }, [total, pageCom, totalPage, currentRowsPerPageCom, typeCom])
 
     /* 跳转页数 */
     const SkipPageMemo = useMemo(() => {
@@ -259,12 +300,12 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
     }
 
     return (
-        <div className={handClass()} style={style}>
-            {type === 'complex' && TotalMemo}
+        <div className={handClass()} style={style} ref={refDom}>
+            {typeCom === 'complex' && TotalMemo}
             {CurrentPageMemo}
             {PageLineMemo}
             {PaginationMemo}
-            {type === 'complex' && SkipPageMemo}
+            {typeCom === 'complex' && SkipPageMemo}
         </div>
     )
 }

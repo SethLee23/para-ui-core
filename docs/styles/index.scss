@@ -10,6 +10,11 @@
       height: 100% !important;
       display: inline-block !important;
 
+      .para-container-top {
+        z-index: 1;
+        position: relative;
+      }
+
       .para-container-right {
         padding: 32px 64px;
         height: calc(100% - 60px);

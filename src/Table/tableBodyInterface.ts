@@ -10,8 +10,6 @@ import {TableHeadBodyPublicProps, Anyjson, ExpandableStatus} from './interface';
 export interface TableBodyProps extends TableHeadBodyPublicProps {
     /** 当前表格页数据 */
     rowData?: any[];
-    /** 指定每行key */
-    rowKey?: string;
     /** 渲染表格一行数据 (跟表格头部head里面的render参数互斥) */
     tableCell?: (row: any, params: any) => ReactNode;
     /** 禁用key的map */
