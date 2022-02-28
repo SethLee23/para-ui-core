@@ -59,15 +59,26 @@ export const selectMultiBox = `
 import MultiBox from '@para-ui/core/MultiBox';
 const [val, setVal] = useState<any>([])
 
+const arr: any = ['嘻嘻', '2', '哈哈', '派拉软件', '123', '1123123'];
+
 const fetchSuggestionsKey = (val:string, cb:any) => {
     console.log(val, 'fetchSuggestionsKey')
-    cb(['1', '2', '3'])
+    const data: any[] = [];
+    for (let i = 0, l = arr.length; i < l; i++) {
+        const item = arr[i];
+        if (item.indexOf(val) !== -1) data.push(item);
+    }
+    cb(data);
 }
-
 
 const fetchSuggestionsValue = (val:string, cb:any) => {
     console.log(val, 'fetchSuggestionsValue')
-    cb(['4', '5', '6'])
+    const data: any[] = [];
+    for (let i = 0, l = arr.length; i < l; i++) {
+        const item = arr[i];
+        if (item.indexOf(val) !== -1) data.push(item);
+    }
+    cb(data);
 }
 
 const change = (str: any) => {

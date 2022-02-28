@@ -54,3 +54,33 @@ import SingleBox from '@para-ui/core/SingleBox';
     size={"small"}
 />
 `;
+
+export const selectSingleBox = `
+import SingleBox from '@para-ui/core/SingleBox';
+
+const [val, setVal] = useState<any>([])
+
+const arr: any = ['嘻嘻', '2', '哈哈', '派拉软件', '123', '1123123'];
+
+const change = (str: any) => {
+    console.log(str)
+    setVal(str)
+}
+
+const fetchSuggestions = (val: string, cb: any) => {
+    console.log(val, 'fetchSuggestions')
+    const data: any[] = [];
+    for (let i = 0, l = arr.length; i < l; i++) {
+        const item = arr[i];
+        if (item.indexOf(val) !== -1) data.push(item);
+    }
+    cb(data);
+}
+
+<SingleBox
+    label={'单值框'}
+    value={val}
+    onChange={change}
+    fetchSuggestions={fetchSuggestions}
+/>
+`;

@@ -7,6 +7,8 @@ import {basicMultiBox, sizeMultiBox, selectMultiBox} from './codeString';
 import apiData from './api';
 import './index.scss';
 
+const arr: any = ['嘻嘻', '2', '哈哈', '派拉软件', '123', '1123123'];
+
 const ParaMultiBox: FunctionComponent = () => {
     const [val, setVal] = useState<any>([])
     const [val1, setVal1] = useState<any>([])
@@ -21,15 +23,25 @@ const ParaMultiBox: FunctionComponent = () => {
         setVal1(str)
     }
 
-    const fetchSuggestionsKey = (val:string, cb:any) => {
+    const fetchSuggestionsKey = (val: string, cb: any) => {
         console.log(val, 'fetchSuggestionsKey')
-        cb(['1', '2', '3'])
+        const data: any[] = [];
+        for (let i = 0, l = arr.length; i < l; i++) {
+            const item = arr[i];
+            if (item.indexOf(val) !== -1) data.push(item);
+        }
+        cb(data);
     }
 
 
-    const fetchSuggestionsValue = (val:string, cb:any) => {
+    const fetchSuggestionsValue = (val: string, cb: any) => {
         console.log(val, 'fetchSuggestionsValue')
-        cb(['4', '5', '6'])
+        const data: any[] = [];
+        for (let i = 0, l = arr.length; i < l; i++) {
+            const item = arr[i];
+            if (item.indexOf(val) !== -1) data.push(item);
+        }
+        cb(data);
     }
 
     return (

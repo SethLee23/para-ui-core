@@ -3,10 +3,11 @@ import CodeBox from '../../components/codeBox';
 import SingleBox from 'src/SingleBox';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicSingleBox, sizeSingleBox} from './codeString';
+import {basicSingleBox, sizeSingleBox, selectSingleBox} from './codeString';
 import apiData from './api';
 import './index.scss';
-import {selectMultiBox} from "../multiBox/codeString";
+
+const arr: any = ['嘻嘻', '2', '哈哈', '派拉软件', '123', '1123123'];
 
 const ParaSingleBox: FunctionComponent = () => {
     const [val, setVal] = useState<any>([])
@@ -24,7 +25,12 @@ const ParaSingleBox: FunctionComponent = () => {
 
     const fetchSuggestions = (val: string, cb: any) => {
         console.log(val, 'fetchSuggestions')
-        cb(['1', '2', '3'])
+        const data: any[] = [];
+        for (let i = 0, l = arr.length; i < l; i++) {
+            const item = arr[i];
+            if (item.indexOf(val) !== -1) data.push(item);
+        }
+        cb(data);
     }
 
     return (
@@ -78,7 +84,7 @@ const ParaSingleBox: FunctionComponent = () => {
                 />
             </CodeBox>
             <CodeBox
-                code={selectMultiBox}
+                code={selectSingleBox}
                 title={'输入框模糊匹配'}
                 description={'输入框带下拉搜索。'}
             >
