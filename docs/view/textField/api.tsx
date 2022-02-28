@@ -203,4 +203,5 @@ const apiData: RowsData = [
         type: '(event: React.MouseEvent<HTMLDivElement>) => void'
     }
 ];
+
 export default apiData;
