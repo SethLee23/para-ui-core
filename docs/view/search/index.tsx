@@ -4,7 +4,7 @@ import CodeBox from '../../components/codeBox';
 import Search from 'src/Search';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicSearch} from './codeString';
+import {basicSearch, insideSearch, noBtnTextSearch, noBtnSearch, customSearch} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -34,6 +34,7 @@ const ParaSearch: FunctionComponent = () => {
                 description={'分离按钮。'}
             >
                 <Search
+                    value={value}
                     onChange={change}
                     placeholder="请输入搜索内容"
                     onClickRightIcon={onClickRightIcon}
@@ -41,7 +42,7 @@ const ParaSearch: FunctionComponent = () => {
                 />
             </CodeBox>
             <CodeBox
-                code={basicSearch}
+                code={insideSearch}
                 title={'内置按钮'}
                 description={'内置按钮。'}
             >
@@ -55,7 +56,7 @@ const ParaSearch: FunctionComponent = () => {
                 />
             </CodeBox>
             <CodeBox
-                code={basicSearch}
+                code={noBtnTextSearch}
                 title={'无按钮文字'}
                 description={'无按钮文字。'}
             >
@@ -68,7 +69,7 @@ const ParaSearch: FunctionComponent = () => {
                 />
             </CodeBox>
             <CodeBox
-                code={basicSearch}
+                code={noBtnSearch}
                 title={'不带按钮'}
                 description={'不带按钮。'}
             >
@@ -82,13 +83,13 @@ const ParaSearch: FunctionComponent = () => {
                 />
             </CodeBox>
             <CodeBox
-                code={basicSearch}
+                code={customSearch}
                 title={'自定义输入框图标'}
                 description={'自定义输入框图标。'}
             >
                 <Search
                     showBtn={false}
-                    rightIcon={<SearchIcon/>}
+                    rightIcon={<SearchIcon />}
                     btnType="inside"
                     onChange={change}
                     placeholder="请输入搜索内容"
