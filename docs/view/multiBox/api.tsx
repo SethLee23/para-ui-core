@@ -28,6 +28,11 @@ const apiData: RowsData = [
         type: 'ReactNode'
     },
     {
+        name: 'labelSign',
+        desc: '标题提示',
+        type: 'ReactNode'
+    },
+    {
         name: 'placeholderKey',
         desc: '提示语key',
         type: 'ReactNode'

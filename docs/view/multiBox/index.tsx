@@ -3,16 +3,33 @@ import CodeBox from '../../components/codeBox';
 import MultiBox from 'src/MultiBox';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicMultiBox, sizeMultiBox} from './codeString';
+import {basicMultiBox, sizeMultiBox, selectMultiBox} from './codeString';
 import apiData from './api';
 import './index.scss';
 
 const ParaMultiBox: FunctionComponent = () => {
     const [val, setVal] = useState<any>([])
+    const [val1, setVal1] = useState<any>([])
 
     const change = (str: any) => {
         console.log(str)
         setVal(str)
+    }
+
+    const change1 = (str: any) => {
+        console.log(str)
+        setVal1(str)
+    }
+
+    const fetchSuggestionsKey = (val:string, cb:any) => {
+        console.log(val, 'fetchSuggestionsKey')
+        cb(['1', '2', '3'])
+    }
+
+
+    const fetchSuggestionsValue = (val:string, cb:any) => {
+        console.log(val, 'fetchSuggestionsValue')
+        cb(['4', '5', '6'])
     }
 
     return (
@@ -63,6 +80,19 @@ const ParaMultiBox: FunctionComponent = () => {
                 <MultiBox
                     label={'多值框'}
                     size={"small"}
+                />
+            </CodeBox>
+            <CodeBox
+                code={selectMultiBox}
+                title={'输入框模糊匹配'}
+                description={'输入框带下拉搜索。'}
+            >
+                <MultiBox
+                    label={'多值框'}
+                    value={val1}
+                    onChange={change1}
+                    fetchSuggestionsKey={fetchSuggestionsKey}
+                    fetchSuggestionsValue={fetchSuggestionsValue}
                 />
             </CodeBox>
             <APITable data={apiData} />

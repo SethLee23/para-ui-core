@@ -74,6 +74,11 @@ const apiData: RowsData = [
         name: 'onChange',
         desc: '改变值',
         type: '(val: string[]) => void'
+    },
+    {
+        name: 'fetchSuggestions',
+        desc: '匹配',
+        type: '(val: string, cb: (data: any[]) => void) => void'
     }
 ];
 export default apiData;

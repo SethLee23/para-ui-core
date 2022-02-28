@@ -6,13 +6,26 @@ import Title from '../../components/title';
 import {basicSingleBox, sizeSingleBox} from './codeString';
 import apiData from './api';
 import './index.scss';
+import {selectMultiBox} from "../multiBox/codeString";
+import MultiBox from "../../../src/MultiBox";
 
 const ParaSingleBox: FunctionComponent = () => {
     const [val, setVal] = useState<any>([])
+    const [val1, setVal1] = useState<any>([])
 
     const change = (str: any) => {
         console.log(str)
         setVal(str)
+    }
+
+    const change1 = (str: any) => {
+        console.log(str)
+        setVal1(str)
+    }
+
+    const fetchSuggestions = (val: string, cb: any) => {
+        console.log(val, 'fetchSuggestions')
+        cb(['1', '2', '3'])
     }
 
     return (
@@ -63,6 +76,18 @@ const ParaSingleBox: FunctionComponent = () => {
                 <SingleBox
                     label={'单值框'}
                     size={"small"}
+                />
+            </CodeBox>
+            <CodeBox
+                code={selectMultiBox}
+                title={'输入框模糊匹配'}
+                description={'输入框带下拉搜索。'}
+            >
+                <SingleBox
+                    label={'单值框'}
+                    value={val1}
+                    onChange={change1}
+                    fetchSuggestions={fetchSuggestions}
                 />
             </CodeBox>
             <APITable data={apiData} />

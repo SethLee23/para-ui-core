@@ -54,3 +54,32 @@ import MultiBox from '@para-ui/core/MultiBox';
     size={"small"}
 />
 `;
+
+export const selectMultiBox = `
+import MultiBox from '@para-ui/core/MultiBox';
+const [val, setVal] = useState<any>([])
+
+const fetchSuggestionsKey = (val:string, cb:any) => {
+    console.log(val, 'fetchSuggestionsKey')
+    cb(['1', '2', '3'])
+}
+
+
+const fetchSuggestionsValue = (val:string, cb:any) => {
+    console.log(val, 'fetchSuggestionsValue')
+    cb(['4', '5', '6'])
+}
+
+const change = (str: any) => {
+    console.log(str)
+    setVal(str)
+}
+
+<MultiBox
+    label={'多值框'}
+    value={val}
+    onChange={change}
+    fetchSuggestionsKey={fetchSuggestionsKey}
+    fetchSuggestionsValue={fetchSuggestionsValue}
+/>
+`;
