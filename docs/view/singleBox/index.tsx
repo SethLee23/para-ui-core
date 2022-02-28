@@ -7,7 +7,6 @@ import {basicSingleBox, sizeSingleBox} from './codeString';
 import apiData from './api';
 import './index.scss';
 import {selectMultiBox} from "../multiBox/codeString";
-import MultiBox from "../../../src/MultiBox";
 
 const ParaSingleBox: FunctionComponent = () => {
     const [val, setVal] = useState<any>([])
