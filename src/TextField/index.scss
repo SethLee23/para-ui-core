@@ -260,6 +260,19 @@
     }
   }
 
+  // 存在长度限制
+  &.text-field-limit-length {
+    & > .text-field-content {
+      & > .text-field-content-within {
+        & > .text-field-content-within-input {
+          & > textarea {
+            padding-bottom: 25px;
+          }
+        }
+      }
+    }
+  }
+
   // 得到焦点样式
   &.text-field-focus {
     & > .text-field-content {

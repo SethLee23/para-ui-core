@@ -34,7 +34,6 @@ const ParaSearch: FunctionComponent = () => {
                 description={'分离按钮。'}
             >
                 <Search
-                    value={value}
                     onChange={change}
                     placeholder="请输入搜索内容"
                     onClickRightIcon={onClickRightIcon}
@@ -48,7 +47,6 @@ const ParaSearch: FunctionComponent = () => {
             >
                 <Search
                     btnType="inside"
-                    value={value}
                     onChange={change}
                     placeholder="请输入搜索内容"
                     btnText="搜索"
@@ -63,7 +61,6 @@ const ParaSearch: FunctionComponent = () => {
             >
                 <Search
                     btnType="inside"
-                    value={value}
                     onChange={change}
                     placeholder="请输入搜索内容"
                     onClickRightIcon={onClickRightIcon}
@@ -78,7 +75,6 @@ const ParaSearch: FunctionComponent = () => {
                 <Search
                     showBtn={false}
                     btnType="inside"
-                    value={value}
                     onChange={change}
                     placeholder="请输入搜索内容"
                     onClickRightIcon={onClickRightIcon}
@@ -94,7 +90,6 @@ const ParaSearch: FunctionComponent = () => {
                     showBtn={false}
                     rightIcon={<SearchIcon/>}
                     btnType="inside"
-                    value={value}
                     onChange={change}
                     placeholder="请输入搜索内容"
                     onClickRightIcon={onClickRightIcon}
