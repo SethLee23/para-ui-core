@@ -26,9 +26,9 @@ export interface MultiBoxProps {
     /** 标题 */
     label?: ReactNode;
     /** 提示语key */
-    placeholderKey?: string;
+    placeholderKey?: ReactNode;
     /** 提示语value */
-    placeholderValue?: string;
+    placeholderValue?: ReactNode;
     /** 是否禁用 */
     disabled?: boolean;
     /** 是否必填 */

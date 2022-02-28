@@ -21,7 +21,7 @@ export interface SingleBoxProps {
     /** 标题提示 */
     labelSign?: ReactNode;
     /** 提示语 */
-    placeholder?: string;
+    placeholder?: ReactNode;
     /** 是否禁用 */
     disabled?: boolean;
     /** 是否必填 */

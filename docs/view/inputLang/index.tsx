@@ -16,7 +16,7 @@ const ParaInputLang: FunctionComponent = () => {
 
     return (
         <div className={'paraui-input-lang-demo'}>
-            <Title name={'超出...'}>代码演示</Title>
+            <Title name={'国际化输入框'}>代码演示</Title>
             <CodeBox
                 code={basicInputLang}
                 title={'基本'}

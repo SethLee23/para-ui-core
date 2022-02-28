@@ -4,9 +4,53 @@
  * @description 源码字符串
  */
 export const basicMultiBox = `
-import AutoTips from '@para-ui/core/AutoTips';
+import MultiBox from '@para-ui/core/MultiBox';
 
-<div style={{width: '100px'}}>
-   <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
-</div>
+const [val, setVal] = useState<any>([])
+
+const change = (str: any) => {
+    console.log(str)
+    setVal(str)
+}
+
+<MultiBox
+    label={'多值框'}
+    value={val}
+    onChange={change}
+/>
+<MultiBox
+    label={'多值框'}
+    disabled={true}
+/>
+<MultiBox
+    label={'多值框'}
+    disabled={true}
+    value={[{label: '姓名', value: 'lin'}]}
+/>
+<MultiBox
+    label={'多值框'}
+    required={true}
+/>
+<MultiBox
+    label={'多值框'}
+    error={true}
+    helperText={'请输入'}
+/>
+`;
+
+export const sizeMultiBox = `
+import MultiBox from '@para-ui/core/MultiBox';
+
+<MultiBox
+    label={'多值框'}
+    size={"large"}
+/>
+<MultiBox
+    label={'多值框'}
+    size={"medium"}
+/>
+<MultiBox
+    label={'多值框'}
+    size={"small"}
+/>
 `;
