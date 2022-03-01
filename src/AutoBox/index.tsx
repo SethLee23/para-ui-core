@@ -30,6 +30,8 @@ export interface AutoBoxProps {
     anchorEl?: any;
     /** 关闭弹窗 */
     onCloseMore?: () => void;
+    /** 显示更多 */
+    onShowMore?: (bol: boolean) => void;
 }
 
 export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) => {
@@ -41,6 +43,7 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
         anchorEl,
         hideMore = false,
         onCloseMore,
+        onShowMore,
         style
     } = props;
     const [classOne] = useState<string>('auto-box-' + UUID()); // 唯一class
@@ -70,6 +73,14 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
             window.removeEventListener("resize", changeSize);
         }
     }, [list])
+
+    useEffect(() => {
+        if (morePos !== null && list.length > morePos) {
+            onShowMore && onShowMore(true);
+        } else {
+            onShowMore && onShowMore(false);
+        }
+    }, [list, morePos, onShowMore])
 
     // 关闭显示更多
     const closeMore = () => {

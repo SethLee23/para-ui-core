@@ -7,5 +7,9 @@
 
   .custom-parui-auto-box {
     display: flex;
+
+    .paraui-auto-box {
+      width: calc(100% - 70px);
+    }
   }
 }

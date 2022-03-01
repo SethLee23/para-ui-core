@@ -10,7 +10,8 @@ import './index.scss';
 
 const ParaAutoBox: FunctionComponent = () => {
     const [open, setOpen] = useState<boolean>(false)
-    const [list1] = useState<any>( [
+    const [moreBol, setMoreBol] = useState<boolean>(false)
+    const [list1] = useState<any>([
         <Button variant={"outlined"}>按钮1</Button>,
         <Button variant={"outlined"}>按钮2</Button>,
         <Button variant={"outlined"}>按钮3</Button>,
@@ -28,6 +29,7 @@ const ParaAutoBox: FunctionComponent = () => {
     ]
 
     const clickbtn = () => {
+        if (!moreBol) return;
         console.log('打开')
         setOpen(true);
     }
@@ -35,6 +37,10 @@ const ParaAutoBox: FunctionComponent = () => {
     const closeFunc = () => {
         console.log('关闭')
         setOpen(false);
+    }
+
+    const showMore = (bol: boolean) => {
+        setMoreBol(bol);
     }
 
     return (
@@ -69,6 +75,7 @@ const ParaAutoBox: FunctionComponent = () => {
                         hideMore={true}
                         openMore={open}
                         onCloseMore={closeFunc}
+                        onShowMore={showMore}
                     />
                     <div ref={posDom} onClick={clickbtn}>
                         <Button variant={"outlined"}>更多</Button>
