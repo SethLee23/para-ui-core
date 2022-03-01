@@ -1,6 +1,7 @@
-import React, {FunctionComponent} from 'react';
+import React, {FunctionComponent, useRef, useState} from 'react';
 import CodeBox from '../../components/codeBox';
-import AutoTips from 'src/AutoTips';
+import AutoBox from 'src/AutoBox';
+import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicAutoBox} from './codeString';
@@ -8,17 +9,70 @@ import apiData from './api';
 import './index.scss';
 
 const ParaAutoBox: FunctionComponent = () => {
+    const [open, setOpen] = useState<boolean>(false)
+    const [list1] = useState<any>( [
+        <Button variant={"outlined"}>按钮1</Button>,
+        <Button variant={"outlined"}>按钮2</Button>,
+        <Button variant={"outlined"}>按钮3</Button>,
+        <Button variant={"outlined"}>按钮4</Button>,
+        <Button variant={"outlined"}>按钮5</Button>,
+    ])
+    const posDom = useRef<any>();
+
+    const list = [
+        <Button variant={"outlined"}>按钮1</Button>,
+        <Button variant={"outlined"}>按钮2</Button>,
+        <Button variant={"outlined"}>按钮3</Button>,
+        <Button variant={"outlined"}>按钮4</Button>,
+        <Button variant={"outlined"}>按钮5</Button>,
+    ]
+
+    const clickbtn = () => {
+        console.log('打开')
+        setOpen(true);
+    }
+
+    const closeFunc = () => {
+        console.log('关闭')
+        setOpen(false);
+    }
 
     return (
         <div className={'paraui-auto-box-demo'}>
-            <Title name={'超出...'}>代码演示</Title>
+            <Title name={'超出自适应盒子'}>代码演示</Title>
             <CodeBox
                 code={basicAutoBox}
                 title={'基本'}
-                description={'当文本超出外容器,自动...,鼠标移入显示。'}
+                description={'基本。'}
             >
-                <div style={{width: '100px'}}>
-                    <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
+                <AutoBox list={list} />
+            </CodeBox>
+            <CodeBox
+                code={basicAutoBox}
+                title={'自定义更多'}
+                description={'自定义更多。'}
+            >
+                <AutoBox
+                    list={list}
+                    moreCustomize={<Button variant={"outlined"}>更多</Button>}
+                />
+            </CodeBox>
+            <CodeBox
+                code={basicAutoBox}
+                title={'自定义定位元素'}
+                description={'自定义定位元素。'}
+            >
+                <div className={'custom-parui-auto-box'}>
+                    <AutoBox
+                        list={list1}
+                        anchorEl={posDom.current}
+                        hideMore={true}
+                        openMore={open}
+                        onCloseMore={closeFunc}
+                    />
+                    <div ref={posDom} onClick={clickbtn}>
+                        <Button variant={"outlined"}>更多</Button>
+                    </div>
                 </div>
             </CodeBox>
             <APITable data={apiData} />
