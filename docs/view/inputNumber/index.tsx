@@ -1,4 +1,4 @@
-import React, {FunctionComponent} from 'react';
+import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import InputNumber from 'src/InputNumber';
 import APITable from '../../components/apiTable';
@@ -8,8 +8,10 @@ import apiData from './api';
 import './index.scss';
 
 const ParaInputNumber: FunctionComponent = () => {
+    const [val, setVal] = useState<number>(-2)
     const change = (val: any) => {
         console.log(val)
+        setVal(val)
     }
 
     return (
@@ -21,9 +23,9 @@ const ParaInputNumber: FunctionComponent = () => {
                 description={'当文本超出外容器,自动...,鼠标移入显示。'}
             >
                 <InputNumber
-                    max={1}
-                    min={-2}
-                    value={8}
+                    max={5}
+                    min={0}
+                    value={val}
                     onChange={change}
                 />
             </CodeBox>

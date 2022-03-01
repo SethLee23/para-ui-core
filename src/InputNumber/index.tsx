@@ -3,7 +3,7 @@
  * @date 2021/8/11 13:53
  * @description 数字输入框
  */
-import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
+import React, {FunctionComponent, useState, useEffect, useRef} from 'react';
 import ExpandLess from "@para-ui/icons/Up";
 import Down from "@para-ui/icons/Down";
 import Minus from "@para-ui/icons/Minus";
@@ -118,7 +118,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         step = 1,
         onKeydown,
         onEnter,
-        onBlur,
+        onFocus,
         ...otherProps
     } = props;
     const [valueCom, setValueCom] = useState<number | null>();
@@ -135,14 +135,28 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         }
     }, [value])
 
+    const limitHand = (val: number) => {
+        // 存在最小值,切当前值小于最小值,那么最小值赋值给val
+        if (min !== undefined && val < min) {
+            val = min;
+        }
+        // 存在最大值,切当前值大于最大值,那么最大值赋值给val
+        if (max !== undefined && val > max) {
+            val = max;
+        }
+        return val;
+    }
+
     /**
      * 加
      * @param event 元素
      */
     const add = (event: any) => {
-        if (disabled || disabledAdd) return;
-        const val = accAdd(Number(valueCom || ''), step);
-        if (max !== undefined && val > max) {
+        if (disabled || disabledAdd || (valueCom && max !== undefined && valueCom >= max)) return;
+        let val = accAdd(Number(valueCom || ''), step);
+        val = limitHand(val);
+        // 处理后的值跟上一次的值一样,不返回
+        if (val === valueCom) {
             return;
         }
         if (props.value === undefined) setValueCom(val);
@@ -154,9 +168,11 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
      * @param event 元素
      */
     const reduce = (event: any) => {
-        if (disabled || disabledReduce) return;
-        const val = Number(accSub(Number(valueCom || ''), step));
-        if (min !== undefined && val < min) {
+        if (disabled || disabledReduce || (valueCom && min !== undefined && valueCom <= min)) return;
+        let val = Number(accSub(Number(valueCom || ''), step));
+        val = limitHand(val);
+        // 处理后的值跟上一次的值一样,不返回
+        if (val === valueCom) {
             return;
         }
         if (props.value === undefined) setValueCom(val);
@@ -221,7 +237,8 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         let val: any = event.target.value;
         if (val === '') val = null;
         if (val) val = Number(val);
-        if ((max !== undefined && val > max) || (min !== undefined && val < min)) {
+        val = limitHand(val);
+        if (val === valueCom) {
             return;
         }
         if (props.value === undefined) setValueCom(val);
@@ -232,8 +249,13 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
      * 失去焦点
      * @param e
      */
-    const onBlurCom = (e: React.FocusEvent<HTMLInputElement>) => {
-        onBlur && onBlur(e);
+    const onFocusCom = (e: React.FocusEvent<HTMLInputElement>) => {
+        const val = limitHand(Number(valueCom));
+        if (valueCom !== val) {
+            if (props.value === undefined) setValueCom(val);
+            onChange && onChange(val, e);
+        }
+        onFocus && onFocus(e);
     }
 
     /**
@@ -245,9 +267,14 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         if (className) str += ' ' + className;
         if (size) str += ' input-number-' + size;
         if (disabled) str += ' input-number-disabled';
-        if (disabledAdd) str += ' input-number-disabled-add';
-        if (disabledReduce) str += ' input-number-disabled-reduce';
+        if (disabledAdd || ((valueCom !== undefined && valueCom !== null) && max !== undefined && valueCom >= max))
+            str += ' input-number-disabled-add';
+        if (disabledReduce || ((valueCom !== undefined && valueCom !== null) && min !== undefined && valueCom <= min))
+            str += ' input-number-disabled-reduce';
         if (btnMode) str += ' input-number-' + btnMode;
+        if ((valueCom !== undefined && valueCom !== null) && ((max !== undefined && valueCom > max) || (min !== undefined && valueCom < min))) {
+            str += ' input-number-limit';
+        }
         return str;
     }
 
@@ -264,7 +291,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                 addonBefore={addonBeforeDom()}
                 onChange={onChangeCom}
                 onKeyDown={onKeyDownCom}
-                onBlur={onBlurCom}
+                onFocus={onFocusCom}
                 min={min}
                 max={max}
             />
