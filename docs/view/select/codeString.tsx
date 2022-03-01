@@ -354,9 +354,9 @@ const changeCheck = (val: any, e: any) => {
     <Select
         label="下拉框(回车输入)(超出不换行)"
         placeholder="请选择"
-        list={list1}
-        value={valueRadio1}
-        onChange={changeRadio1}
+        list={list}
+        value={valueRadio}
+        onChange={changeRadio}
         search={true}
         input={true}
         searchModel={"outside"}
@@ -364,9 +364,9 @@ const changeCheck = (val: any, e: any) => {
     <Select
         label="下拉框(回车输入)(超出换行)"
         placeholder="请选择"
-        list={list1}
-        value={valueRadio1}
-        onChange={changeRadio1}
+        list={list}
+        value={valueRadio}
+        onChange={changeRadio}
         search={true}
         input={true}
         overLine={true}
@@ -378,9 +378,9 @@ const changeCheck = (val: any, e: any) => {
     <Select
         label="下拉框(回车输入)(超出不换行)"
         placeholder="请选择"
-        list={list1}
-        value={valueCheck1}
-        onChange={changeCheck1}
+        list={list}
+        value={valueCheck}
+        onChange={changeCheck}
         search={true}
         multiple={true}
         input={true}
@@ -389,9 +389,9 @@ const changeCheck = (val: any, e: any) => {
     <Select
         label="下拉框(回车输入)(超出换行)"
         placeholder="请选择"
-        list={list1}
-        value={valueCheck1}
-        onChange={changeCheck1}
+        list={list}
+        value={valueCheck}
+        onChange={changeCheck}
         search={true}
         multiple={true}
         input={true}

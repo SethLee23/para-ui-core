@@ -8,8 +8,8 @@ import apiData from './api';
 import './index.scss';
 
 const ParaInputNumber: FunctionComponent = () => {
-    const change = (val:any) => {
-        console.log(val, typeof val)
+    const change = (val: any) => {
+        console.log(val)
     }
 
     return (
@@ -20,7 +20,12 @@ const ParaInputNumber: FunctionComponent = () => {
                 title={'基本'}
                 description={'当文本超出外容器,自动...,鼠标移入显示。'}
             >
-                <InputNumber onChange={change} />
+                <InputNumber
+                    max={1}
+                    min={-2}
+                    value={8}
+                    onChange={change}
+                />
             </CodeBox>
             <APITable data={apiData} />
         </div>
