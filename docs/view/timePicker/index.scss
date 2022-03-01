@@ -1,6 +1,9 @@
 .paraui-timePicker-demo {
   .code-box-demo {
     .timePicker-code {
+      display: flex;
+      flex-direction: column;
+
       > div {
         margin-bottom: 10px;
       }

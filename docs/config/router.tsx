@@ -55,6 +55,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         {label: '分页', type: 'router', path: '/pagination', component: lazy(() => import('../view/pagination'))},
         {label: '搜索', type: 'router', path: '/search', component: lazy(() => import('../view/search'))},
         {label: '表格', type: 'router', path: '/table', component: lazy(() => import('../view/table'))},
+        {label: '走马灯', type: 'router', path: '/carousel', component: lazy(() => import('../view/carousel'))},
     ];
 }
 
