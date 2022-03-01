@@ -4,7 +4,7 @@ import AutoBox from 'src/AutoBox';
 import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicAutoBox} from './codeString';
+import {basicAutoBox, customContentAutoBox, customMoreAutoBox} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -54,7 +54,7 @@ const ParaAutoBox: FunctionComponent = () => {
                 <AutoBox list={list} />
             </CodeBox>
             <CodeBox
-                code={basicAutoBox}
+                code={customContentAutoBox}
                 title={'自定义更多'}
                 description={'自定义更多。'}
             >
@@ -64,9 +64,9 @@ const ParaAutoBox: FunctionComponent = () => {
                 />
             </CodeBox>
             <CodeBox
-                code={basicAutoBox}
+                code={customMoreAutoBox}
                 title={'自定义定位元素'}
-                description={'自定义定位元素。'}
+                description={'注意, 这个list必须用useState控制一下,要不然无法显示更多下拉。'}
             >
                 <div className={'custom-parui-auto-box'}>
                     <AutoBox

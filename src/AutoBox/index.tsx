@@ -4,9 +4,7 @@
  * @description 超出自适应盒子
  */
 import React, {FunctionComponent, useEffect, useState, useMemo, Fragment, ReactNode, useRef} from 'react';
-import {
-    Popover
-} from '@material-ui/core';
+import Popover from '../Popover';
 import More from "@para-ui/icons/More";
 import {UUID} from '@paraview/lib';
 import './index.scss';
@@ -56,7 +54,6 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
     // 监听打开更多
     useEffect(() => {
         if (props.openMore !== undefined) {
-            console.log(props.openMore)
             setOpenMoreCom(props.openMore);
         }
     }, [props.openMore])
