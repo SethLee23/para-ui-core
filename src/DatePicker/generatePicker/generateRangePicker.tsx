@@ -37,6 +37,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                 placeholder,
                 error = false,
                 helperText,
+                style,
                 ...restProps
             } = this.props;
             const {format, showTime, picker, use12Hours} = this.props as any;
@@ -49,9 +50,10 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                 ...(showTime ? getTimeProps({format, picker, ...showTime}) : {}),
                 ...(picker === 'time' ? getTimeProps({format, ...this.props, picker}) : {}),
             };
+            if (additionalOverrideProps.style) delete additionalOverrideProps.style;
 
             return (
-                <div className={clsx('paraui-picker-wrapper')}>
+                <div className={clsx('paraui-picker-wrapper', className)} style={style}>
                     <RCRangePicker<DateType>
                         separator={
                             <span aria-label="to" className={`${prefixCls}-separator`}>
@@ -72,8 +74,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                             {
                                 [`${prefixCls}-borderless`]: !bordered,
                                 'paraui-picker-error': error
-                            },
-                            className,
+                            }
                         )}
                         locale={locale!.lang}
                         prefixCls={prefixCls}

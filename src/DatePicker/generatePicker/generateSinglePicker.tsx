@@ -52,6 +52,7 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     placeholder,
                     error = false,
                     helperText,
+                    style,
                     ...restProps
                 } = this.props;
                 const {format, showTime, use12Hours} = this.props as any;
@@ -66,7 +67,6 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     additionalOverrideProps.picker = picker;
                 }
                 const mergedPicker = picker || this.props.picker;
-
                 additionalOverrideProps = {
                     ...additionalOverrideProps,
                     ...(showTime ? getTimeProps({format, picker: mergedPicker, ...showTime}) : {}),
@@ -74,9 +74,10 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                         ? getTimeProps({format, ...this.props, picker: mergedPicker})
                         : {}),
                 };
+                if (additionalOverrideProps.style) delete additionalOverrideProps.style;
 
                 return (
-                    <div className={clsx('paraui-picker-wrapper')}>
+                    <div className={clsx('paraui-picker-wrapper', className)} style={style}>
                         <RCPicker<DateType>
                             ref={this.pickerRef}
                             placeholder={getPlaceholder(mergedPicker, locale, placeholder)}
@@ -95,8 +96,7 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                                 {
                                     [`${prefixCls}-borderless`]: !bordered,
                                     'paraui-picker-error': error
-                                },
-                                className,
+                                }
                             )}
                             prefixCls={prefixCls}
                             generateConfig={generateConfig}
