@@ -25,10 +25,12 @@ export interface MultiBoxProps {
     size?: 'small' | 'medium' | 'large';
     /** 标题 */
     label?: ReactNode;
+    /** 标题提示 */
+    labelSign?: ReactNode;
     /** 提示语key */
-    placeholderKey?: string;
+    placeholderKey?: ReactNode;
     /** 提示语value */
-    placeholderValue?: string;
+    placeholderValue?: ReactNode;
     /** 是否禁用 */
     disabled?: boolean;
     /** 是否必填 */
@@ -59,6 +61,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
         placeholderKey = '',
         placeholderValue = '',
         label = '',
+        labelSign,
         disabled = false,
         required = false,
         error = false,
@@ -114,11 +117,12 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
      * 处理label
      * */
     const handLabel = (): ReactNode => {
-        if (!label) return null;
+        if (!label && !labelSign) return null;
         return (
             <label className="multi-box-label">
                 {label}
-                {required && <span className='multi-box-label-required'>*</span>}
+                {required && <span className="multi-box-label-required">*</span>}
+                {labelSign && <span>{labelSign}</span>}
             </label>
         )
     }
@@ -129,10 +133,13 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
         else fetchSuggestionsValue && fetchSuggestionsValue(val, cb);
     }
 
-    /** 选着值*/
+    /** 选择值 */
     const selectValue = (key: string, index: number) => (item: any) => {
-        valueCom[index][key] = item.value;
-        setValueCom([...valueCom]);
+        valueCom[index][key] = item;
+        if (typeof item === 'object' && item !== null) {
+            valueCom[index][key] = item.value;
+        }
+        if (props.value === undefined) setValueCom([...valueCom]);
         onChange && onChange(valueCom);
     }
 
@@ -178,7 +185,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
                                     />
                                 </div>
                                 <span className="single-box-content-item-svg">
-                                    <Delete onClick={del(index)}/>
+                                    <Delete onClick={del(index)} />
                                 </span>
                             </div>
                         )
@@ -187,7 +194,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
             </div>
             {/* 加 */}
             <div className="multi-box-add" onClick={add}>
-                <Plus/>
+                <Plus />
             </div>
             {/* error */}
             {helperText && <p className="multi-box-error-text">{helperText}</p>}

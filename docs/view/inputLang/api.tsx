@@ -17,15 +17,78 @@ const apiData: RowsData = [
         type: 'CSSProperties'
     },
     {
-        name: 'tips',
-        desc: '超出显示的内容',
+        name: 'size',
+        desc: '大小',
+        type: 'small | medium | large',
+        default: 'large'
+    },
+    {
+        name: 'langList',
+        desc: '搜索提示语',
+        type: 'string[]'
+    },
+    {
+        name: 'label',
+        desc: '标题',
         type: 'ReactNode'
     },
     {
-        name: 'placement',
-        desc: '定位方向',
-        type: 'top-start | bottom-end | bottom-start | bottom | left-end | left-start | left | right-end | right-start | right | top-end | top',
-        default: 'bottom-start'
+        name: 'placeholder',
+        desc: '提示语',
+        type: 'string'
+    },
+    {
+        name: 'placeholderKey',
+        desc: '提示语key',
+        type: 'string'
+    },
+    {
+        name: 'placeholderValue',
+        desc: '提示语value',
+        type: 'string'
+    },
+    {
+        name: 'disabled',
+        desc: '是否禁用',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'error',
+        desc: '是否错误模式',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'helperText',
+        desc: '错误文本',
+        type: 'ReactNode'
+    },
+    {
+        name: 'required',
+        desc: '是否必填',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'popoverClassName',
+        desc: '弹出框样式class',
+        type: 'string'
+    },
+    {
+        name: 'defaultValue',
+        desc: '默认值 不受控',
+        type: '{[name: string]: string}'
+    },
+    {
+        name: 'value',
+        desc: '值 受控',
+        type: '{[name: string]: string}'
+    },
+    {
+        name: 'onChange',
+        desc: '改变值',
+        type: '(val: any) => void'
     }
 ];
 export default apiData;

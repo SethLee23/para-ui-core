@@ -17,15 +17,78 @@ const apiData: RowsData = [
         type: 'CSSProperties'
     },
     {
-        name: 'tips',
-        desc: '超出显示的内容',
+        name: 'size',
+        desc: '控件大小',
+        type: 'small | medium | large',
+        default: 'large'
+    },
+    {
+        name: 'label',
+        desc: '标题',
         type: 'ReactNode'
     },
     {
-        name: 'placement',
-        desc: '定位方向',
-        type: 'top-start | bottom-end | bottom-start | bottom | left-end | left-start | left | right-end | right-start | right | top-end | top',
-        default: 'bottom-start'
+        name: 'labelSign',
+        desc: '标题提示',
+        type: 'ReactNode'
+    },
+    {
+        name: 'placeholderKey',
+        desc: '提示语key',
+        type: 'ReactNode'
+    },
+    {
+        name: 'placeholderValue',
+        desc: '提示语value',
+        type: 'ReactNode'
+    },
+    {
+        name: 'defaultValue',
+        desc: '默认值 不受控',
+        type: 'any[]'
+    },
+    {
+        name: 'value',
+        desc: '默认值 受控',
+        type: 'any[]'
+    },
+    {
+        name: 'disabled',
+        desc: '是否禁用',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'error',
+        desc: '是否错误模式',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'helperText',
+        desc: '错误文本',
+        type: 'ReactNode'
+    },
+    {
+        name: 'required',
+        desc: '是否必填',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'onChange',
+        desc: '改变值',
+        type: '(val: string[]) => void'
+    },
+    {
+        name: 'fetchSuggestionsKey',
+        desc: '键值索引匹配',
+        type: '(val: string, cb: (data: any[]) => void) => void'
+    },
+    {
+        name: 'fetchSuggestionsValue',
+        desc: '值索引匹配',
+        type: '(val: string, cb: (data: any[]) => void) => void'
     }
 ];
 export default apiData;

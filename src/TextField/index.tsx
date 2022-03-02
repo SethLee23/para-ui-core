@@ -192,6 +192,9 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 const e: any = {}
                 e.target = inputDom.current;
                 e.target.value = val;
+                if (props.value === undefined) {
+                    setValueCom(val);
+                }
                 props.onChange && props.onChange(e)
             }
         }
@@ -600,6 +603,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         if (isFocus) str += ' text-field-focus';
         if (disabled) str += ' text-field-disabled';
         if (multiline) str += ' text-field-multiline';
+        if (props.limitLength) str += ' text-field-limit-length';
         if (props.limitLength && valueCom && ((valueCom.toString()).length > props.limitLength)) str += ' text-field-limit';
         return str;
     }

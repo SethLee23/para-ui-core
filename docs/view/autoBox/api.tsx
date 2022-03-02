@@ -17,15 +17,46 @@ const apiData: RowsData = [
         type: 'CSSProperties'
     },
     {
-        name: 'tips',
-        desc: '超出显示的内容',
+        name: 'list',
+        desc: '选项',
+        type: 'any[]'
+    },
+    {
+        name: 'popoverClassName',
+        desc: '下拉框样式',
+        type: 'string'
+    },
+    {
+        name: 'moreCustomize',
+        desc: '自定义更多内容',
         type: 'ReactNode'
     },
     {
-        name: 'placement',
-        desc: '定位方向',
-        type: 'top-start | bottom-end | bottom-start | bottom | left-end | left-start | left | right-end | right-start | right | top-end | top',
-        default: 'bottom-start'
+        name: 'hideMore',
+        desc: '隐藏更多按钮',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'openMore',
+        desc: '打开下拉框',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'anchorEl',
+        desc: '定位元素',
+        type: 'any'
+    },
+    {
+        name: 'onCloseMore',
+        desc: '关闭弹窗',
+        type: '() => void'
+    },
+    {
+        name: 'onShowMore',
+        desc: '显示更多',
+        type: '(bol: boolean) => void'
     }
 ];
 export default apiData;
