@@ -17,6 +17,14 @@ const list = [
 return (
     <AutoBox list={list} />
 )
+
+<style>
+    .paraui-auto-box {
+        & > button {
+          margin-right: 10px;
+        }
+    }
+</style>
 `;
 
 export const customContentAutoBox = `
@@ -36,6 +44,14 @@ return (
         moreCustomize={<Button variant={"outlined"}>更多</Button>}
     />
 )
+
+<style>
+    .paraui-auto-box {
+        & > button {
+          margin-right: 10px;
+        }
+    }
+</style>
 `;
 
 export const customMoreAutoBox = `
@@ -81,4 +97,17 @@ return (
         </div>
     </div>
 )
+
+<style>
+    .custom-parui-auto-box {
+        display: flex;
+        
+        .paraui-auto-box {
+            & > button {
+                margin-right: 10px;
+            }
+            width: calc(100% - 70px);
+        }
+    }
+</style>
 `;
