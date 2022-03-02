@@ -1,5 +1,5 @@
 ## 版本: 2.1.8
-    para-ui/core@2.1.7 发布
+    para-ui/core@2.1.8 发布
         1.【TextField】修改多行文本文字被遮挡
         2.【Table】表格分页增加模式选择,可简单可复杂
         3.【InputNumber】数字输入框增加最大值,最小值设置

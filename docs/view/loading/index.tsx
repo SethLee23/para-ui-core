@@ -1,6 +1,6 @@
 import React, {FunctionComponent} from 'react';
 import CodeBox from '../../components/codeBox';
-import AutoTips from 'src/AutoTips';
+import Loading from 'src/Loading';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicLoading} from './codeString';
@@ -8,17 +8,26 @@ import apiData from './api';
 import './index.scss';
 
 const ParaLoading: FunctionComponent = () => {
-
     return (
         <div className={'paraui-loading-demo'}>
-            <Title name={'超出...'}>代码演示</Title>
+            <Title name={'Loading'}>代码演示</Title>
             <CodeBox
                 code={basicLoading}
                 title={'基本'}
-                description={'当文本超出外容器,自动...,鼠标移入显示。'}
+                description={'基本。'}
             >
-                <div style={{width: '100px'}}>
-                    <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
+                <div>
+                    <p>
+                        加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加
+                        加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件
+                        加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件
+                        载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件
+                        加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加
+                        加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件
+                        加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件
+                        载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件
+                    </p>
+                    <Loading />
                 </div>
             </CodeBox>
             <APITable data={apiData} />
