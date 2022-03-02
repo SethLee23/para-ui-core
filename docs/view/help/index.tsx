@@ -14,7 +14,7 @@ const ParaHelp: FunctionComponent = () => {
         <div className={'paraui-help-demo'}>
             <Title name={'帮助提示'}>代码演示</Title>
             <CodeBox code={basicHelp} title={'基本'} description={'最简单的用法。'}>
-                <Help title={'帮助提示'} style={{width: '300px'}}/>
+                <Help title={'帮助提示'}/>
             </CodeBox>
             <CodeBox code={helpNotArrow} title={'不显示箭头'} description={'不显示提示箭头。'}>
                 <Help title={'帮助提示'} arrow={false} placement={'top'}/>
