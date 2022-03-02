@@ -50,6 +50,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
         className,
         style,
         type = 'simple',
+        autoType = true,
         total = 0,
         rowsPerPage = [10, 20, 30],
         currentRowsPerPage = 10,
@@ -112,6 +113,12 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
             window.removeEventListener("resize", changeSize);
         }
     }, [type])
+
+    useEffect(() => {
+        if (!autoType) {
+            window.removeEventListener("resize", changeSize);
+        }
+    }, [autoType])
 
     const changeSize = () => {
         clearTimeout(constData.timer);

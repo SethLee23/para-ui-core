@@ -137,11 +137,11 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
 
     const limitHand = (val: number) => {
         // 存在最小值,切当前值小于最小值,那么最小值赋值给val
-        if (min !== undefined && val < min) {
+        if (min !== undefined && Number(val) < min) {
             val = min;
         }
         // 存在最大值,切当前值大于最大值,那么最大值赋值给val
-        if (max !== undefined && val > max) {
+        if (max !== undefined && Number(val) > max) {
             val = max;
         }
         return val;
@@ -246,14 +246,16 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
     }
 
     /**
-     * 失去焦点
+     * 得到焦点
      * @param e
      */
     const onFocusCom = (e: React.FocusEvent<HTMLInputElement>) => {
-        const val = limitHand(Number(valueCom));
-        if (valueCom !== val) {
-            if (props.value === undefined) setValueCom(val);
-            onChange && onChange(val, e);
+        if (valueCom !== undefined) {
+            const val = limitHand(Number(valueCom));
+            if (valueCom !== val) {
+                if (props.value === undefined) setValueCom(val);
+                onChange && onChange(val, e);
+            }
         }
         onFocus && onFocus(e);
     }
