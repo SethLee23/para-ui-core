@@ -1,3 +1,17 @@
+## 版本: 2.1.8
+    para-ui/core@2.1.8 发布
+        1.【TextField】修改多行文本文字被遮挡
+        2.【Table】表格分页增加模式选择,可简单可复杂
+        3.【InputNumber】数字输入框增加最大值,最小值设置
+        4.【InputNumber】清空返回null
+        5.【Pagination】补全autoType功能
+        6.【Carousel】增加 Carousel 走马灯组件
+        7.【DatePicker】value,defaultValue 支持string类型
+        8.【TimePicker】value,defaultValue 支持string类型
+        9.【RangePicker】value,defaultValue 支持string类型
+        10.【Button】修改文本强制不换行
+        11.【ComboSelect】调整搜索图标的位置至左侧
+
 ## 版本: 2.1.7
     para-ui/core@2.1.7 发布
         1.【Tree】修复懒加载数据为空时数据丢失问题

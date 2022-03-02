@@ -3,10 +3,8 @@
  * @date 2021/8/9 16:16
  * @description 超出自适应盒子
  */
-import React, {FunctionComponent, useEffect, useState, useMemo, Fragment, ReactNode} from 'react';
-import {
-    Popover
-} from '@material-ui/core';
+import React, {FunctionComponent, useEffect, useState, useMemo, Fragment, ReactNode, useRef} from 'react';
+import Popover from '../Popover';
 import More from "@para-ui/icons/More";
 import {UUID} from '@paraview/lib';
 import './index.scss';
@@ -30,6 +28,8 @@ export interface AutoBoxProps {
     anchorEl?: any;
     /** 关闭弹窗 */
     onCloseMore?: () => void;
+    /** 显示更多 */
+    onShowMore?: (bol: boolean) => void;
 }
 
 export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) => {
@@ -41,6 +41,7 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
         anchorEl,
         hideMore = false,
         onCloseMore,
+        onShowMore,
         style
     } = props;
     const [classOne] = useState<string>('auto-box-' + UUID()); // 唯一class
@@ -48,10 +49,13 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
     const [openMoreCom, setOpenMoreCom] = useState<boolean>(false); // 显示更多
     const [anchorElCom, setAnchorElCom] = useState<any>(null); // 更多定位元素
     const [timer] = useState<any>({});
+    const posDom = useRef<any>();
 
     // 监听打开更多
     useEffect(() => {
-        if (props.openMore !== undefined) setOpenMoreCom(props.openMore);
+        if (props.openMore !== undefined) {
+            setOpenMoreCom(props.openMore);
+        }
     }, [props.openMore])
 
     // 监听更多定位元素
@@ -67,6 +71,14 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
         }
     }, [list])
 
+    useEffect(() => {
+        if (morePos !== null && list.length > morePos) {
+            onShowMore && onShowMore(true);
+        } else {
+            onShowMore && onShowMore(false);
+        }
+    }, [list, morePos, onShowMore])
+
     // 关闭显示更多
     const closeMore = () => {
         setOpenMoreCom(false);
@@ -76,13 +88,12 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
     // 点击显示更多
     const clickMore = (e: any) => {
         setOpenMoreCom(true);
-        setAnchorElCom(e.target);
+        setAnchorElCom(posDom.current);
     }
 
     // 关闭显示更多
     const handleCloseMore = () => {
-        setOpenMoreCom(false);
-        onCloseMore && onCloseMore();
+        closeMore()
     }
 
     // 不换行 计算
@@ -105,7 +116,7 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
     // 多选 不换行
     const changeSize = () => {
         clearTimeout(timer.timer);
-        setOpenMoreCom(false);
+        closeMore();
         timer.timer = setTimeout(() => {
             setMorePos(list.length);
             handMultiline();
@@ -176,9 +187,10 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
                     if (morePos !== null && list.length > morePos && !hideMore) {
                         return (
                             <div className="auto-box-more"
-                                 onClick={clickMore}>
+                                ref={posDom}
+                                onClick={clickMore}>
                                 {
-                                    moreCustomize ? moreCustomize : <More/>
+                                    moreCustomize ? moreCustomize : <More />
                                 }
                             </div>
                         )

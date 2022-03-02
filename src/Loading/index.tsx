@@ -26,8 +26,7 @@ export const Loading: FunctionComponent<LoadingProps> = (props: LoadingProps) =>
 
     useEffect(() => {
         if (dom && dom.current && dom.current.parentNode) {
-            const style = getComputedStyle(dom.current.parentNode) || {};
-            if (!style.position) {
+            if (!dom.current.parentNode.style.position) {
                 dom.current.parentNode.style.position = 'relative';
             }
         }
@@ -42,10 +41,10 @@ export const Loading: FunctionComponent<LoadingProps> = (props: LoadingProps) =>
 
     return (
         <div className={handClass()} style={style} ref={dom}>
-            <div className='paraui-loading-box'>
-                <LoadingF/>
+            <div className="paraui-loading-box">
+                <LoadingF />
             </div>
-            <div className='paraui-loading-mask' style={{opacity: opacity}}></div>
+            <div className="paraui-loading-mask" style={{opacity: opacity}}></div>
         </div>
     )
 }

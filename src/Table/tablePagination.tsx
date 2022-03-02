@@ -9,6 +9,7 @@ import {TablePaginationProps} from './tablePaginationInterFace';
 
 export const TableHead: FunctionComponent<TablePaginationProps> = (props: TablePaginationProps) => {
     const {
+        paginationType,
         autoPagination,
         total,
         page,
@@ -33,7 +34,7 @@ export const TableHead: FunctionComponent<TablePaginationProps> = (props: TableP
             className={'table-pagination paraui-table-pagination'}
         >
             <Pagination
-                type="complex"
+                type={paginationType}
                 autoType={autoPagination}
                 total={total}
                 page={page}

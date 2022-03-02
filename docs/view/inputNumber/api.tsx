@@ -17,15 +17,128 @@ const apiData: RowsData = [
         type: 'CSSProperties'
     },
     {
-        name: 'tips',
-        desc: '超出显示的内容',
+        name: 'size',
+        desc: '控件大小',
+        type: 'small | medium | large',
+        default: 'large'
+    },
+    {
+        name: 'labelMode',
+        desc: '标题在外,还是在内',
+        type: 'outside | inside',
+        default: 'outside'
+    },
+    {
+        name: 'label',
+        desc: '标题',
         type: 'ReactNode'
     },
     {
-        name: 'placement',
-        desc: '定位方向',
-        type: 'top-start | bottom-end | bottom-start | bottom | left-end | left-start | left | right-end | right-start | right | top-end | top',
-        default: 'bottom-start'
-    }
+        name: 'labelSign',
+        desc: '标题提示',
+        type: 'ReactNode'
+    },
+    {
+        name: 'placeholder',
+        desc: '提示语',
+        type: 'ReactNode'
+    },
+    {
+        name: 'btnMode',
+        desc: '按钮模式 左右/上下/无',
+        type: 'lr | tb | none'
+    },
+    {
+        name: 'disabled',
+        desc: '是否禁用',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'disabledAdd',
+        desc: '禁用加',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'disabledReduce',
+        desc: '禁用减',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'disabledStr',
+        desc: '禁止输入字符',
+        type: '(string | number)[]',
+    },
+    {
+        name: 'required',
+        desc: '是否必填',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'error',
+        desc: '是否显示错误',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'helperText',
+        desc: '错误提示',
+        type: 'ReactNode'
+    },
+    {
+        name: 'defaultValue',
+        desc: '默认值 不受控',
+        type: 'number | null'
+    },
+    {
+        name: 'value',
+        desc: '默认值 受控',
+        type: 'number | null'
+    },
+    {
+        name: 'step',
+        desc: '间隔',
+        type: 'number'
+    },
+    {
+        name: 'max',
+        desc: '最大值',
+        type: 'number'
+    },
+    {
+        name: 'min',
+        desc: '最小值',
+        type: 'number'
+    },
+    {
+        name: 'autoFocus',
+        desc: '是否得到焦点',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'onChange',
+        desc: '改变输入框',
+        type: '(val: any, event: any) => void'
+    },
+    {
+        name: 'onKeydown',
+        desc: '键盘按下',
+        type: '(event: React.KeyboardEvent<HTMLInputElement>) => void'
+    },
+    {
+        name: 'onKeyUp',
+        desc: '键盘抬起',
+        type: '(event: React.KeyboardEvent<HTMLInputElement>) => void'
+    },
+    {
+        name: 'onEnter',
+        desc: '回车事件',
+        type: '(event: React.KeyboardEvent<HTMLInputElement>) => void'
+    },
 ];
+
 export default apiData;

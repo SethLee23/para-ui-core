@@ -1,7 +1,7 @@
 @import "../Styles/theme";
 
 .paraui-input-number {
-  width: 120px;
+  width: 100%;
   font-family: $font-family;
   font-size: $small;
   font-weight: $normal;
@@ -17,6 +17,21 @@
       & > .text-field-content-after {
         padding: 0;
         background-color: white;
+      }
+    }
+  }
+
+  // 超出限制
+  &.input-number-limit {
+    & > .paraui-text-field {
+      & > .text-field-content {
+        & > .text-field-content-within {
+          & > .text-field-content-within-input {
+            & > input {
+              color: $C1;
+            }
+          }
+        }
       }
     }
   }

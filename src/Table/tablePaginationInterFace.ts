@@ -7,6 +7,8 @@
 export interface TablePaginationProps {
     /** 自适应分页,根据外容器大小,改变分页模式 */
     autoPagination?: boolean;
+    /** 分页模式 */
+    paginationType?: 'simple' | 'complex';
     /** 总条数 */
     total?: number;
     /** 当前页 */
