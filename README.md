@@ -11,6 +11,7 @@
         9.【RangePicker】value,defaultValue 支持string类型
         10.【Button】修改文本强制不换行
         11.【ComboSelect】调整搜索图标的位置至左侧
+        12.【Modal】修复底部自定义按钮key 缺少警告
 
 ## 版本: 2.1.7
     para-ui/core@2.1.7 发布
