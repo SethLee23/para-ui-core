@@ -174,9 +174,15 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
 
         const buttons: ReactNode[] = [cancelBtn, okBtn];
         if (typeof actions === 'function') {
+            let btns = actions(buttons);
             return (
                 <DialogActions className={'paraui-modal-actions'}>
-                    {actions(buttons)}
+                    {
+                        Array.isArray(btns) ?
+                            btns.map((btn: ReactNode, idx: number) =>
+                                <React.Fragment key={idx}>{btn}</React.Fragment>)
+                            : btns
+                    }
                 </DialogActions>
             );
         } else if (actions) {
@@ -188,7 +194,7 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
         }
         return (
             <DialogActions className={'paraui-modal-actions'}>
-                {buttons}
+                {buttons.map((btn: ReactNode, idx: number) => <React.Fragment key={idx}>{btn}</React.Fragment>)}
             </DialogActions>
         );
     };
