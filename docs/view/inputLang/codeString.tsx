@@ -4,9 +4,55 @@
  * @description 源码字符串
  */
 export const basicInputLang = `
-import AutoTips from '@para-ui/core/AutoTips';
+import InputLang from '@para-ui/core/InputLang';
 
-<div style={{width: '100px'}}>
-   <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
-</div>
+<InputLang
+    label={'国际化'}
+/>
+<InputLang
+    label={'国际化'}
+    required={true}
+/>
+<InputLang
+    label={'国际化'}
+    disabled={true}
+/>
+<InputLang
+    label={'国际化'}
+    error={true}
+    helperText={'请输入'}
+/>
+`;
+
+export const sizeInputLang = `
+import InputLang from '@para-ui/core/InputLang';
+
+<InputLang
+    label={'国际化(大)'}
+    size={"large"}
+/>
+<InputLang
+    label={'国际化(中)'}
+    size={"medium"}
+/>
+<InputLang
+    label={'国际化(小)'}
+    size={"small"}
+/>
+`;
+
+export const customInputLang = `
+import InputLang from '@para-ui/core/InputLang';
+const [val, setValue] = useState<any>({zh: '输入框'})
+
+const change = (val: any) => {
+    setValue(val)
+}
+
+<InputLang
+    value={val}
+    label={'国际化'}
+    langList={['zh', 'en', 'fr']}
+    onChange={change}
+/>
 `;

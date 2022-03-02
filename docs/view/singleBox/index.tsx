@@ -3,30 +3,97 @@ import CodeBox from '../../components/codeBox';
 import SingleBox from 'src/SingleBox';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicSingleBox} from './codeString';
+import {basicSingleBox, sizeSingleBox, selectSingleBox} from './codeString';
 import apiData from './api';
 import './index.scss';
 
+const arr: any = ['嘻嘻', '2', '哈哈', '派拉软件', '123', '1123123'];
+
 const ParaSingleBox: FunctionComponent = () => {
     const [val, setVal] = useState<any>([])
+    const [val1, setVal1] = useState<any>([])
+
     const change = (str: any) => {
         console.log(str)
         setVal(str)
     }
+
+    const change1 = (str: any) => {
+        console.log(str)
+        setVal1(str)
+    }
+
+    const fetchSuggestions = (val: string, cb: any) => {
+        console.log(val, 'fetchSuggestions')
+        const data: any[] = [];
+        for (let i = 0, l = arr.length; i < l; i++) {
+            const item = arr[i];
+            if (item.indexOf(val) !== -1) data.push(item);
+        }
+        cb(data);
+    }
+
     return (
         <div className={'paraui-single-box-demo'}>
-            <Title name={'超出...'}>代码演示</Title>
+            <Title name={'单值框'}>代码演示</Title>
             <CodeBox
                 code={basicSingleBox}
                 title={'基本'}
-                description={'当文本超出外容器,自动...,鼠标移入显示。'}
+                description={'基本。'}
             >
-                <div>
-                    <SingleBox
-                        value={val}
-                        onChange={change}
-                    />
-                </div>
+                <SingleBox
+                    label={'单值框'}
+                    value={val}
+                    onChange={change}
+                />
+                <SingleBox
+                    label={'单值框'}
+                    disabled={true}
+                />
+                <SingleBox
+                    label={'单值框'}
+                    disabled={true}
+                    value={['para']}
+                />
+                <SingleBox
+                    label={'单值框'}
+                    required={true}
+                />
+                <SingleBox
+                    label={'单值框'}
+                    error={true}
+                    helperText={'请输入'}
+                />
+            </CodeBox>
+            <CodeBox
+                code={sizeSingleBox}
+                title={'大小'}
+                description={'36px, 32px, 28px。'}
+            >
+                <SingleBox
+                    label={'单值框'}
+                    size={"large"}
+                />
+                <SingleBox
+                    label={'单值框'}
+                    size={"medium"}
+                />
+                <SingleBox
+                    label={'单值框'}
+                    size={"small"}
+                />
+            </CodeBox>
+            <CodeBox
+                code={selectSingleBox}
+                title={'输入框模糊匹配'}
+                description={'输入框带下拉搜索。'}
+            >
+                <SingleBox
+                    label={'单值框'}
+                    value={val1}
+                    onChange={change1}
+                    fetchSuggestions={fetchSuggestions}
+                />
             </CodeBox>
             <APITable data={apiData} />
         </div>

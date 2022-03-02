@@ -4,9 +4,116 @@
  * @description 源码字符串
  */
 export const basicInputNumber = `
-import AutoTips from '@para-ui/core/AutoTips';
+import InputNumber from '@para-ui/core/InputNumber';
 
-<div style={{width: '100px'}}>
-   <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
-</div>
+const change = (val: any) => {
+    console.log(val);
+    setVal(val);
+}
+
+<InputNumber
+    label={'数字输入框(上下加减)'}
+    onChange={change}
+/>
+<InputNumber
+    label={'数字输入框(左右加减)'}
+    btnMode={"lr"}
+    onChange={change}
+/>
+<InputNumber
+    label={'数字输入框(无按钮)'}
+    btnMode={"none"}
+    onChange={change}
+/>
+<InputNumber
+    label={'数字输入框(必填)'}
+    required={true}
+    onChange={change}
+/>
+<InputNumber
+    label={'数字输入框(禁用)'}
+    disabled={true}
+    onChange={change}
+/>
+<InputNumber
+    label={'数字输入框(禁用加)'}
+    disabledAdd={true}
+    onChange={change}
+/>
+<InputNumber
+    label={'数字输入框(禁用减)'}
+    disabledReduce={true}
+    onChange={change}
+/>
+<InputNumber
+    label={'数字输入框(必填)'}
+    required={true}
+    onChange={change}
+    error={true}
+    helperText={'请输入'}
+/>
+`;
+
+export const sizeInputNumber = `
+import InputNumber from '@para-ui/core/InputNumber';
+
+const change = (val: any) => {
+    console.log(val);
+    setVal(val);
+}
+
+<InputNumber
+    label={'数字输入框(大)'}
+    size={"large"}
+    onChange={change}
+/>
+<InputNumber
+    label={'数字输入框(中)'}
+    size={"medium"}
+    onChange={change}
+/>
+<InputNumber
+    label={'数字输入框(小)'}
+    size={"small"}
+    onChange={change}
+/>
+`;
+
+export const limitInputNumber = `
+import InputNumber from '@para-ui/core/InputNumber';
+
+const change = (val: any) => {
+    console.log(val);
+    setVal(val);
+}
+
+const change1 = (val: any) => {
+    console.log(val);
+    setVal1(val);
+}
+
+const change2 = (val: any) => {
+    console.log(val);
+    setVal2(val);
+}
+
+<InputNumber
+    label={'数字输入框(最大)'}
+    value={val}
+    max={10}
+    onChange={change}
+/>
+<InputNumber
+    label={'数字输入框(最小)'}
+    value={val1}
+    min={1}
+    onChange={change1}
+/>
+<InputNumber
+    label={'数字输入框(最大最小)'}
+    value={val2}
+    min={1}
+    max={10}
+    onChange={change2}
+/>
 `;

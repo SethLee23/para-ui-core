@@ -3,7 +3,7 @@
  * @date 2021/8/11 13:53
  * @description 数字输入框
  */
-import React, {FunctionComponent, useState, useEffect, ReactNode, useMemo, useRef} from 'react';
+import React, {FunctionComponent, useState, useEffect, useRef} from 'react';
 import ExpandLess from "@para-ui/icons/Up";
 import Down from "@para-ui/icons/Down";
 import Minus from "@para-ui/icons/Minus";
@@ -11,21 +11,21 @@ import Plus from "@para-ui/icons/Plus";
 import TextField, {TextFieldProps} from "../TextField";
 import './index.scss'
 
-export interface InputNumberProps extends Omit<TextFieldProps, 'onChange'> {
+export interface InputNumberProps extends Omit<TextFieldProps, 'onChange' | 'defaultValue' | 'value'> {
     /** 间隔 */
     step?: number;
+    /** 最大值 */
+    max?: number;
+    /** 最小值 */
+    min?: number;
     /** 按钮模式 左右/上下/无 */
     btnMode?: 'lr' | 'tb' | 'none',
-    /** 输入框placeholder */
-    placeholder?: ReactNode;
     /** 输入框值 不受控 */
-    defaultValue?: number;
+    defaultValue?: number | null;
     /** 输入框值 受控 */
-    value?: number;
+    value?: number | null;
     /** 禁止输入字符 */
     disabledStr?: (string | number)[];
-    /** 禁用 */
-    disabled?: boolean;
     /** 禁用加 */
     disabledAdd?: boolean;
     /** 禁用减 */
@@ -104,6 +104,8 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
     const {
         className,
         style,
+        max,
+        min,
         defaultValue,
         value,
         size = 'large',
@@ -116,25 +118,47 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         step = 1,
         onKeydown,
         onEnter,
+        onFocus,
         ...otherProps
     } = props;
-    const [valueCom, setValueCom] = useState<number>();
+    const [valueCom, setValueCom] = useState<number | null>();
 
     useEffect(() => {
-        if (props.defaultValue !== undefined) setValueCom(props.defaultValue);
+        if (props.defaultValue !== undefined) {
+            setValueCom(props.defaultValue);
+        }
     }, [])
 
     useEffect(() => {
-        if (value !== undefined) setValueCom(value);
+        if (value !== undefined) {
+            setValueCom(value);
+        }
     }, [value])
+
+    const limitHand = (val: number) => {
+        // 存在最小值,切当前值小于最小值,那么最小值赋值给val
+        if (min !== undefined && Number(val) < min) {
+            val = min;
+        }
+        // 存在最大值,切当前值大于最大值,那么最大值赋值给val
+        if (max !== undefined && Number(val) > max) {
+            val = max;
+        }
+        return val;
+    }
 
     /**
      * 加
      * @param event 元素
      */
     const add = (event: any) => {
-        if (disabled || disabledAdd) return;
-        const val = accAdd(Number(valueCom || ''), step);
+        if (disabled || disabledAdd || (valueCom && max !== undefined && valueCom >= max)) return;
+        let val = accAdd(Number(valueCom || ''), step);
+        val = limitHand(val);
+        // 处理后的值跟上一次的值一样,不返回
+        if (val === valueCom) {
+            return;
+        }
         if (props.value === undefined) setValueCom(val);
         onChange && onChange(val, event);
     }
@@ -144,8 +168,13 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
      * @param event 元素
      */
     const reduce = (event: any) => {
-        if (disabled || disabledReduce) return;
-        const val = Number(accSub(Number(valueCom || ''), step));
+        if (disabled || disabledReduce || (valueCom && min !== undefined && valueCom <= min)) return;
+        let val = Number(accSub(Number(valueCom || ''), step));
+        val = limitHand(val);
+        // 处理后的值跟上一次的值一样,不返回
+        if (val === valueCom) {
+            return;
+        }
         if (props.value === undefined) setValueCom(val);
         onChange && onChange(val, event);
     }
@@ -206,17 +235,29 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
      */
     const onChangeCom = (event: React.ChangeEvent<HTMLInputElement>) => {
         let val: any = event.target.value;
+        if (val === '') val = null;
         if (val) val = Number(val);
+        val = limitHand(val);
+        if (val === valueCom) {
+            return;
+        }
         if (props.value === undefined) setValueCom(val);
         onChange && onChange(val, event);
     }
 
     /**
-     * 失去焦点
+     * 得到焦点
      * @param e
      */
-    const onBlurCom = (e: any) => {
-        e.target.value = valueCom;
+    const onFocusCom = (e: React.FocusEvent<HTMLInputElement>) => {
+        if (valueCom !== undefined) {
+            const val = limitHand(Number(valueCom));
+            if (valueCom !== val) {
+                if (props.value === undefined) setValueCom(val);
+                onChange && onChange(val, e);
+            }
+        }
+        onFocus && onFocus(e);
     }
 
     /**
@@ -228,9 +269,14 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         if (className) str += ' ' + className;
         if (size) str += ' input-number-' + size;
         if (disabled) str += ' input-number-disabled';
-        if (disabledAdd) str += ' input-number-disabled-add';
-        if (disabledReduce) str += ' input-number-disabled-reduce';
+        if (disabledAdd || ((valueCom !== undefined && valueCom !== null) && max !== undefined && valueCom >= max))
+            str += ' input-number-disabled-add';
+        if (disabledReduce || ((valueCom !== undefined && valueCom !== null) && min !== undefined && valueCom <= min))
+            str += ' input-number-disabled-reduce';
         if (btnMode) str += ' input-number-' + btnMode;
+        if ((valueCom !== undefined && valueCom !== null) && ((max !== undefined && valueCom > max) || (min !== undefined && valueCom < min))) {
+            str += ' input-number-limit';
+        }
         return str;
     }
 
@@ -239,7 +285,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
             <TextField
                 {...otherProps}
                 step={step}
-                value={valueCom === undefined ? '' : valueCom}
+                value={(valueCom === undefined || valueCom === null) ? '' : valueCom}
                 type={"number"}
                 size={size}
                 disabled={disabled}
@@ -247,7 +293,9 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                 addonBefore={addonBeforeDom()}
                 onChange={onChangeCom}
                 onKeyDown={onKeyDownCom}
-                onBlur={onBlurCom}
+                onFocus={onFocusCom}
+                min={min}
+                max={max}
             />
         </div>
     );

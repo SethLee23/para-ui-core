@@ -7,7 +7,7 @@ import CloseCircleFilled from '@para-ui/icons/CloseCircleF';
 import CloseCircleOutlined from '@para-ui/icons/CloseCircle';
 import DateIcon from '@para-ui/icons/Calendar';
 import TimeIcon from '@para-ui/icons/Time';
-import {getPlaceholder, getPrefixCls, getTimeProps} from '../util';
+import {getPlaceholder, getPrefixCls, getTimeProps, formatPickerValue} from '../util';
 import {
     PickerProps,
     PickerLocale,
@@ -15,10 +15,10 @@ import {
     PickerTimeProps,
     ELocale,
     Components,
+    pickerFormatMap
 } from '.';
 
-
-//picker 生成
+//picker
 export default function generatePicker<DateType>(generateConfig: GenerateConfig<DateType>) {
     type DatePickerProps = PickerProps<DateType>;
 
@@ -52,6 +52,9 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     placeholder,
                     error = false,
                     helperText,
+                    style,
+                    value,
+                    defaultValue,
                     ...restProps
                 } = this.props;
                 const {format, showTime, use12Hours} = this.props as any;
@@ -66,7 +69,6 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     additionalOverrideProps.picker = picker;
                 }
                 const mergedPicker = picker || this.props.picker;
-
                 additionalOverrideProps = {
                     ...additionalOverrideProps,
                     ...(showTime ? getTimeProps({format, picker: mergedPicker, ...showTime}) : {}),
@@ -74,9 +76,15 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                         ? getTimeProps({format, ...this.props, picker: mergedPicker})
                         : {}),
                 };
+                if (additionalOverrideProps.style) delete additionalOverrideProps.style;
+
+                const getValue = (value: unknown) => {
+                    let innerFormat = format ?? pickerFormatMap[mergedPicker as string];
+                    return formatPickerValue(value, innerFormat);
+                };
 
                 return (
-                    <div className={clsx('paraui-picker-wrapper')}>
+                    <div className={clsx('paraui-picker-wrapper', className)} style={style}>
                         <RCPicker<DateType>
                             ref={this.pickerRef}
                             placeholder={getPlaceholder(mergedPicker, locale, placeholder)}
@@ -90,13 +98,14 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                             {...additionalProps}
                             {...restProps}
                             {...additionalOverrideProps}
+                            defaultValue={getValue(defaultValue)}
+                            value={getValue(value)}
                             locale={locale!.lang}
                             className={clsx(
                                 {
                                     [`${prefixCls}-borderless`]: !bordered,
                                     'paraui-picker-error': error
-                                },
-                                className,
+                                }
                             )}
                             prefixCls={prefixCls}
                             generateConfig={generateConfig}
@@ -126,16 +135,12 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
         return Picker as React.ComponentClass<InnerPickerProps>;
     }
 
-
     const DatePicker = getPicker<DatePickerProps>();
     const WeekPicker = getPicker<Omit<PickerDateProps<DateType>, 'picker'>>('week', 'WeekPicker');
     const MonthPicker = getPicker<Omit<PickerDateProps<DateType>, 'picker'>>('month', 'MonthPicker');
     const YearPicker = getPicker<Omit<PickerDateProps<DateType>, 'picker'>>('year', 'YearPicker');
     const TimePicker = getPicker<Omit<PickerTimeProps<DateType>, 'picker'>>('time', 'TimePicker');
-    const QuarterPicker = getPicker<Omit<PickerTimeProps<DateType>, 'picker'>>(
-        'quarter',
-        'QuarterPicker',
-    );
+    const QuarterPicker = getPicker<Omit<PickerTimeProps<DateType>, 'picker'>>('quarter', 'QuarterPicker');
 
     return {DatePicker, WeekPicker, MonthPicker, YearPicker, TimePicker, QuarterPicker};
 }

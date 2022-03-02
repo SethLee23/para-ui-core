@@ -1,6 +1,9 @@
 .paraui-datePicker-demo {
   .code-box-demo {
     .datePicker-code {
+      display: flex;
+      flex-direction: column;
+
       > div {
         margin-bottom: 10px;
       }

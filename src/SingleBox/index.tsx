@@ -21,7 +21,7 @@ export interface SingleBoxProps {
     /** 标题提示 */
     labelSign?: ReactNode;
     /** 提示语 */
-    placeholder?: string;
+    placeholder?: ReactNode;
     /** 是否禁用 */
     disabled?: boolean;
     /** 是否必填 */
@@ -36,6 +36,8 @@ export interface SingleBoxProps {
     value?: string[];
     /** 改变值 */
     onChange?: (val: string[]) => void;
+    /** 匹配 */
+    fetchSuggestions?: (val: string, cb: (data: any[]) => void) => void;
 }
 
 export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxProps) => {
@@ -51,7 +53,8 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
         error = false,
         helperText = '',
         value,
-        onChange
+        onChange,
+        fetchSuggestions
     } = props;
     const [valueCom, setValueCom] = useState<string[]>([]);
 
@@ -89,15 +92,25 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
         onChange && onChange(valueCom);
     }
 
+    /** 选择值*/
+    const selectValue = (index: number) => (item: any) => {
+        valueCom[index] = item;
+        if (typeof item === 'object' && item !== null) {
+            valueCom[index] = item.value;
+        }
+        if (props.value === undefined) setValueCom([...valueCom]);
+        onChange && onChange(valueCom);
+    }
+
     /**
      * 处理label
      * */
     const handLabel = (): ReactNode => {
-        if (!label) return null;
+        if (!label && !labelSign) return null;
         return (
             <label className="single-box-label">
                 {label}
-                {required && <span className='single-box-label-required'>*</span>}
+                {required && <span className="single-box-label-required">*</span>}
                 {labelSign && <span>{labelSign}</span>}
             </label>
         )
@@ -129,9 +142,11 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
                                     placeholder={placeholder}
                                     size={size}
                                     onChange={changeInput(index)}
+                                    fetchSuggestions={fetchSuggestions}
+                                    onSelect={selectValue(index)}
                                 />
                                 <span className="single-box-content-item-svg">
-                                    <Delete onClick={del(index)}/>
+                                    <Delete onClick={del(index)} />
                                 </span>
                             </div>
                         )
@@ -140,7 +155,7 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
             </div>
             {/* 加 */}
             <div className="single-box-add" onClick={add}>
-                <Plus/>
+                <Plus />
             </div>
             {/* error */}
             {helperText && <p className="single-box-error">{helperText}</p>}

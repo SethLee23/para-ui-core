@@ -253,20 +253,21 @@
       display: flex;
       align-items: center;
       height: 40px;
-      padding: 0 12px;
+      padding: 0 18px;
       border-bottom: 1px solid $B7;
 
       &-icon {
         line-height: 0;
+        cursor: pointer;
 
         svg {
-          color: $D3;
+          color: $A5;
         }
       }
 
       &-input {
         flex: auto;
-        margin-right: 10px;
+        margin-left: 10px;
         border: none;
         color: $D1;
         font-size: $small;

@@ -152,7 +152,8 @@ if (isEnvDevelopment || buildDocs) {
         'rc-pagination': 'rc-pagination',
         'rc-cascader': 'rc-cascader',
         'rc-drawer': 'rc-drawer',
-        'rc-notification': 'rc-notification'
+        'rc-notification': 'rc-notification',
+        'react-slick': 'react-slick'
     };
     // tsconfig复写
     delete tsconfig.compilerOptions.rootDirs;

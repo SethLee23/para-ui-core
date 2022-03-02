@@ -11,11 +11,11 @@ const ParaAutoTips: FunctionComponent = () => {
 
     return (
         <div className={'paraui-autotips-demo'}>
-            <Title name={'超出...'}>代码演示</Title>
+            <Title name={'超出省略'}>代码演示</Title>
             <CodeBox
                 code={basicAutoTips}
                 title={'基本'}
-                description={'当文本超出外容器,自动...,鼠标移入显示。'}
+                description={'当文本超出外容器,自动省略,鼠标移入显示。'}
             >
                 <div style={{width: '100px'}}>
                     <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>

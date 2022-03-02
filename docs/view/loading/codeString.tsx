@@ -4,9 +4,10 @@
  * @description 源码字符串
  */
 export const basicLoading = `
-import AutoTips from '@para-ui/core/AutoTips';
+import Loading from '@para-ui/core/Loading';
 
-<div style={{width: '100px'}}>
-   <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
+<div>
+    <p>加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件加载组件</p>
+    <Loading />
 </div>
 `;

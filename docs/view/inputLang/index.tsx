@@ -1,25 +1,73 @@
-import React, {FunctionComponent} from 'react';
+import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
-import AutoTips from 'src/AutoTips';
+import InputLang from 'src/InputLang';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicInputLang} from './codeString';
+import {basicInputLang, customInputLang, sizeInputLang} from './codeString';
 import apiData from './api';
 import './index.scss';
 
 const ParaInputLang: FunctionComponent = () => {
+    const [val, setValue] = useState<any>({zh: '输入框'})
+
+    const change = (val: any) => {
+        setValue(val)
+    }
 
     return (
         <div className={'paraui-input-lang-demo'}>
-            <Title name={'超出...'}>代码演示</Title>
+            <Title name={'国际化输入框'}>代码演示</Title>
             <CodeBox
                 code={basicInputLang}
                 title={'基本'}
-                description={'当文本超出外容器,自动...,鼠标移入显示。'}
+                description={'默认语言列表有中文跟英文。'}
             >
-                <div style={{width: '100px'}}>
-                    <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
-                </div>
+                <InputLang
+                    label={'国际化'}
+                />
+                <InputLang
+                    label={'国际化'}
+                    required={true}
+                />
+                <InputLang
+                    label={'国际化'}
+                    disabled={true}
+                />
+                <InputLang
+                    label={'国际化'}
+                    error={true}
+                    helperText={'请输入'}
+                />
+            </CodeBox>
+            <CodeBox
+                code={sizeInputLang}
+                title={'大小'}
+                description={'大小。'}
+            >
+                <InputLang
+                    label={'国际化(大)'}
+                    size={"large"}
+                />
+                <InputLang
+                    label={'国际化(中)'}
+                    size={"medium"}
+                />
+                <InputLang
+                    label={'国际化(小)'}
+                    size={"small"}
+                />
+            </CodeBox>
+            <CodeBox
+                code={customInputLang}
+                title={'自定义语言列表'}
+                description={'自定义语言列表, langList 下拉选项。'}
+            >
+                <InputLang
+                    value={val}
+                    label={'国际化'}
+                    langList={['zh', 'en', 'fr']}
+                    onChange={change}
+                />
             </CodeBox>
             <APITable data={apiData} />
         </div>

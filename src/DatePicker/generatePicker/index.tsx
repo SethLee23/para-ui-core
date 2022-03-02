@@ -17,6 +17,7 @@ import generateSinglePicker from './generateSinglePicker';
 import generateRangePicker from './generateRangePicker';
 import zh_CN from "../locale/zh_CN";
 import en_US from "../locale/en_US";
+import {Moment} from "moment";
 
 type SizeType = 'small' | 'medium' | 'large' | undefined;
 
@@ -25,24 +26,36 @@ export interface TimePickerLocale {
     rangePlaceholder?: [string, string];
 }
 
+export type NullableDateType<DateType> = DateType | null | undefined | string;
+export type RangeValue<DateType> = [NullableDateType<DateType>, NullableDateType<DateType>] | null;
+
 export const Components = {button: PickerButton, rangeItem: PickerTag};
 //默认属性
-type InjectDefaultProps<Props> =
-    Omit<Props, | 'locale' | 'generateConfig' | 'prevIcon' | 'nextIcon' | 'superPrevIcon' | 'superNextIcon' | 'hideHeader' | 'components'>
-    & {
+type InjectDefaultProps<Props, Type> = Omit<Props, | 'locale' | 'generateConfig' | 'prevIcon' |
+    'nextIcon' | 'superPrevIcon' | 'superNextIcon'
+    | 'hideHeader' | 'components' | 'value' | 'defaultValue'> & {
     locale?: 'zh' | 'en';
     // locale?: PickerLocale;
     size?: SizeType;
     bordered?: boolean;
     error?: boolean;
     helperText?: React.ReactNode;
-
+    value?: Type extends 'range' ? RangeValue<Moment> : NullableDateType<Moment>;
+    defaultValue?: Type extends 'range' ? RangeValue<Moment> : NullableDateType<Moment>;
+};
+//format map
+export const pickerFormatMap: { [index: string]: string } = {
+    'year': 'YYYY',
+    'quarter': 'YYYY-QQ',
+    'month': 'YYYY-MM',
+    'week': 'YYYY-WW',
+    'time': 'HH:mm:ss'
 };
 //国际化
 export const ELocale: { [index: string]: PickerLocale } = {
     'zh': zh_CN,
     'en': en_US
-}
+};
 //国际化接口
 export type PickerLocale = {
     lang: RcPickerLocale & AdditionalPickerLocaleLangProps;
@@ -69,9 +82,9 @@ export type AdditionalPickerLocaleLangProps = {
 };
 
 // Picker Props
-export type PickerBaseProps<DateType> = InjectDefaultProps<RCPickerBaseProps<DateType>>;
-export type PickerDateProps<DateType> = InjectDefaultProps<RCPickerDateProps<DateType>>;
-export type PickerTimeProps<DateType> = InjectDefaultProps<RCPickerTimeProps<DateType>>;
+export type PickerBaseProps<DateType> = InjectDefaultProps<RCPickerBaseProps<DateType>, ''>;
+export type PickerDateProps<DateType> = InjectDefaultProps<RCPickerDateProps<DateType>, ''>;
+export type PickerTimeProps<DateType> = InjectDefaultProps<RCPickerTimeProps<DateType>, ''>;
 
 export type PickerProps<DateType> =
     | PickerBaseProps<DateType>
@@ -79,9 +92,9 @@ export type PickerProps<DateType> =
     | PickerTimeProps<DateType>;
 
 // Range Picker Props
-export type RangePickerBaseProps<DateType> = InjectDefaultProps<RCRangePickerBaseProps<DateType>>;
-export type RangePickerDateProps<DateType> = InjectDefaultProps<RCRangePickerDateProps<DateType>>;
-export type RangePickerTimeProps<DateType> = InjectDefaultProps<RCRangePickerTimeProps<DateType>>;
+export type RangePickerBaseProps<DateType> = InjectDefaultProps<RCRangePickerBaseProps<DateType>, 'range'>;
+export type RangePickerDateProps<DateType> = InjectDefaultProps<RCRangePickerDateProps<DateType>, 'range'>;
+export type RangePickerTimeProps<DateType> = InjectDefaultProps<RCRangePickerTimeProps<DateType>, 'range'>;
 
 export type RangePickerProps<DateType> =
     | RangePickerBaseProps<DateType>
