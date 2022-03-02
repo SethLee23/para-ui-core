@@ -31,7 +31,7 @@
 
   &-content-wrapper {
     position: absolute;
-    background: #fff;
+    background: $B10;
   }
 
   &-content {
@@ -49,11 +49,11 @@
     z-index: 0;
     text-align: center;
     line-height: 40px;
-    font-size: 16px;
+    font-size: $medium;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #fff;
+    background: $B10;
   }
 
   &-handle-icon {

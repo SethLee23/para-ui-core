@@ -264,13 +264,13 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     const renderSearch = () => {
         return (
             <div className={'paraui-comboselect-search'}>
+                <span className={'paraui-comboselect-search-icon'} onClick={() => handleEnterSearch(null, 'click')}>
+                    <SearchIcon/>
+                </span>
                 <input placeholder={searchPlaceholder || '请输入'} className={'paraui-comboselect-search-input'}
                        onChange={handleInputChange}
                        value={inputValue}
                        onKeyUp={(evt: React.KeyboardEvent<HTMLInputElement>) => handleEnterSearch(evt, 'enter')}/>
-                <span className={'paraui-comboselect-search-icon'} onClick={() => handleEnterSearch(null, 'click')}>
-                        <SearchIcon/>
-                </span>
             </div>
         );
     };

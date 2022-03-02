@@ -5,6 +5,12 @@
         3.【InputNumber】数字输入框增加最大值,最小值设置
         4.【InputNumber】清空返回null
         5.【Pagination】补全autoType功能
+        6.【Carousel】增加 Carousel 走马灯组件
+        7.【DatePicker】value,defaultValue 支持string类型
+        8.【TimePicker】value,defaultValue 支持string类型
+        9.【RangePicker】value,defaultValue 支持string类型
+        10.【Button】修改文本强制不换行
+        11.【ComboSelect】调整搜索图标的位置至左侧
 
 ## 版本: 2.1.7
     para-ui/core@2.1.7 发布
