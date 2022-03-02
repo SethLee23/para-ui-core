@@ -7,10 +7,10 @@ import DateIcon from '@para-ui/icons/Calendar';
 import TimeIcon from '@para-ui/icons/Time';
 import {RangePicker as RCRangePicker} from 'rc-picker';
 import {GenerateConfig} from 'rc-picker/lib/generate/index';
-import {getPrefixCls, getRangePlaceholder, getTimeProps} from '../util';
-import {RangePickerProps, PickerLocale, Components, ELocale} from '.';
+import {getPrefixCls, getRangePlaceholder, getTimeProps, formatPickerValue} from '../util';
+import {RangePickerProps, PickerLocale, Components, ELocale, pickerFormatMap} from '.';
 
-//生范围选择器
+//范围选择器
 export default function generateRangePicker<DateType>(generateConfig: GenerateConfig<DateType>): React.ComponentClass<RangePickerProps<DateType>> {
     class RangePicker extends React.Component<RangePickerProps<DateType>> {
 
@@ -38,6 +38,8 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                 error = false,
                 helperText,
                 style,
+                value,
+                defaultValue,
                 ...restProps
             } = this.props;
             const {format, showTime, picker, use12Hours} = this.props as any;
@@ -51,6 +53,12 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                 ...(picker === 'time' ? getTimeProps({format, ...this.props, picker}) : {}),
             };
             if (additionalOverrideProps.style) delete additionalOverrideProps.style;
+
+            const getValue = (value: unknown) => {
+                if (!Array.isArray(value)) return value;
+                let innerFormat = format ?? pickerFormatMap[picker as string];
+                return value.map((v: unknown) => formatPickerValue(v, innerFormat));
+            };
 
             return (
                 <div className={clsx('paraui-picker-wrapper', className)} style={style}>
@@ -70,6 +78,8 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                         allowClear
                         {...restProps}
                         {...additionalOverrideProps}
+                        defaultValue={getValue(defaultValue)}
+                        value={getValue(value)}
                         className={clsx(
                             {
                                 [`${prefixCls}-borderless`]: !bordered,

@@ -1,6 +1,7 @@
 import {PickerMode} from 'rc-picker/lib/interface';
 import {PickerLocale} from './generatePicker';
 import {SharedTimeProps} from "rc-picker/lib/panels/TimePanel";
+import moment from "moment";
 
 export function getPlaceholder(
     picker: PickerMode | undefined,
@@ -96,4 +97,19 @@ export function getTimeProps<DateType>(props: { format?: string; picker?: Picker
     return {
         showTime: showTimeObj,
     };
+}
+
+export function formatPickerValue(value: unknown, format?: string) {
+    if (typeof value === 'string') {
+        if (value === '') return null;
+        if (format) {
+            if (moment(value, format).isValid())
+                return moment(value, format);
+        } else {
+            if (moment(value).isValid())
+                return moment(value);
+        }
+        return null;
+    }
+    return value;
 }
