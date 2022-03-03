@@ -119,6 +119,7 @@ const ParaMenu: FunctionComponent = () => {
     }
 
     const clickMenu = (item: any) => {
+        console.log(item);
         setMenuId(item.path);
     }
 
