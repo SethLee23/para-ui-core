@@ -1,4 +1,11 @@
+## 版本: 2.1.9
+
+    para-ui/core@2.1.9 发布
+        【Menu】修改火狐浏览器,菜单收缩状态,不可点击
+        【色卡】转换rgba
+
 ## 版本: 2.1.8
+
     para-ui/core@2.1.8 发布
         1.【TextField】修改多行文本文字被遮挡
         2.【Table】表格分页增加模式选择,可简单可复杂
@@ -14,6 +21,7 @@
         12.【Modal】修复底部自定义按钮key 缺少警告
 
 ## 版本: 2.1.7
+
     para-ui/core@2.1.7 发布
         1.【Tree】修复懒加载数据为空时数据丢失问题
         2.【Table】表格增加分页自适应外容器宽度
@@ -21,22 +29,21 @@
         4.【Table】表格支持过滤单选
         5.【Table】表格支持单个排序
         6.【InputNumber】修改数字输入框返回了string
-        
+
 ## 版本: 2.1.6
 
     para-ui/core@2.1.6 发布
         1.【Search】中文输入问题
 
-
 ## 版本: 2.1.5
-    
+
     para-ui/core@2.1.5 发布
         1.【Drawer】size 属性增加 auto 属性值
         2.【Tree】增加 titleRender 和 icon 属性
         3.【TextField】输入赋值问题,不能强制设值
         4.【Select】下拉框可回车输入样式问题
         5.【Search】点击右侧按钮,返回值丢失
-    
+
 ## 版本: 2.1.4
 
     para-ui/core@2.1.4 发布
