@@ -5,38 +5,38 @@
 */
 
 //导航&主题色
-$A1: #1C293CFF;
-$A2: #223E67FF;
-$A3: linear-gradient(180deg, #F1F1F4FF, #F3F3F3FF);
-$A4: #FFFFFF99;
-$A5: #3666D6FF;
+$A1: rgba(28, 41, 60, 1);
+$A2: rgba(34, 62, 103, 1);
+$A3: linear-gradient(180deg, rgba(241, 241, 244, 1), rgba(243, 243, 243, 1));
+$A4: rgba(255, 255, 255, 0.6);
+$A5: rgba(54, 102, 214, 1);
 //辅助色
-$B1: linear-gradient(90deg, #3D66F8FF, #7793F9FF 74%, #D8DFFAFF);
-$B2: #3666D6CC;
-$B3: #3666D666;
-$B4: #3666D633;
-$B5: #3666D60D;
-$B6: #ABB0B966;
-$B7: #ABB0B933;
-$B8: #ABB0B91F;
-$B9: #F8F9FBCC;
-$B10: #FFFFFFFF;
-$B11: #F3F6FC;
-$B12: #FEF9F5;
-$B13: #FDF6F5;
-$B14: #F5FBF2;
+$B1: linear-gradient(90deg, rgba(61, 102, 248, 1), rgba(119, 147, 249, 1) 74%, rgba(216, 223, 250, 1));
+$B2: rgba(54, 102, 214, 0.8);
+$B3: rgba(54, 102, 214, 0.4);
+$B4: rgba(54, 102, 214, 0.2);
+$B5: rgba(54, 102, 214, 0.05);
+$B6: rgba(171, 176, 185, 0.4);
+$B7: rgba(171, 176, 185, 0.2);
+$B8: rgba(171, 176, 185, 0.12);
+$B9: rgba(248, 249, 251, 0.8);
+$B10: rgba(255, 255, 255, 1);
+$B11: rgba(243, 246, 252, 1);
+$B12: rgba(254, 249, 245, 1);
+$B13: rgba(253, 246, 245, 1);
+$B14: rgba(245, 251, 242, 1);
 //状态色
-$C1: #EB6054FF;
-$C2: #EB60540D;
-$C3: #53C31BFF;
-$C4: #53C31B0D;
-$C5: #FFA150FF;
-$C6: #FFA1500D;
-$C7: #EB6054CC;
+$C1: rgba(235, 96, 84, 1);
+$C2: rgba(235, 96, 84, 0.05);
+$C3: rgba(83, 195, 27, 1);
+$C4: rgba(83, 195, 27, 0.05);
+$C5: rgba(255, 161, 80, 1);
+$C6: rgba(255, 161, 80, 0.05);
+$C7: rgba(235, 96, 84, 0.8);
 //文字色
-$D1: #2E3743FF;
-$D2: #2E3743B3;
-$D3: #2E374366;
+$D1: rgba(46, 55, 67, 1);
+$D2: rgba(46, 55, 67, 0.7);
+$D3: rgba(46, 55, 67, 0.4);
 //字体
 $font-family: -apple-system, BlinkMacSystemFont, Helvetica Neue, PingFang SC, Microsoft YaHei, Source Han Sans SC, Noto Sans CJK SC, WenQuanYi Micro Hei, sans-serif;
 $large: 18px;
@@ -47,9 +47,9 @@ $normal: 400;
 $bold: 700;
 $light: 300;
 // 实色
-$Z1: #F8F9FB;
-$Z2: #EDF1F9;
-$Z3: #E3EAF7;
+$Z1: rgba(248, 249, 251, 1);
+$Z2: rgba(237, 241, 249, 1);
+$Z3: rgba(227, 234, 247, 1);
 
 //阴影
 $boxShadow: 0px 2px 8px 0px rgba(171, 176, 185, 0.40);
