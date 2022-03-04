@@ -68,6 +68,7 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
         window.addEventListener("resize", changeSize);
         return () => {
             window.removeEventListener("resize", changeSize);
+            clearTimeout(timer.timer);
         }
     }, [list])
 
