@@ -4,6 +4,7 @@
         【Menu】修改火狐浏览器,菜单收缩状态,不可点击
         【色卡】转换rgba
         【Pagination】修改分页自适应autoType不生效
+        【Switch】修复溢出隐藏问题
 
 ## 版本: 2.1.8
 

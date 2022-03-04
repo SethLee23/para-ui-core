@@ -13,7 +13,9 @@ import {
     comboWithSearch,
     comboWithError,
     disablePopupCombo,
-    remoteLoadCombo
+    remoteLoadCombo,
+    radioTableCombo,
+    radioTreeCombo
 } from './codeString';
 import apiData from './api';
 import './index.scss';
@@ -180,6 +182,26 @@ const ParaComboSelect: FunctionComponent = () => {
                     }}
                     value={listValue}
                     onChange={onListChange}
+                />
+            </CodeBox>
+            <CodeBox code={radioTableCombo} title={'单选表格用法'} description={'单选表格用法。添加 checkable 属性可设置单选'}>
+                <ComboSelect
+                    mode={'table'}
+                    checkable={false}
+                    allowClear={true}
+                    TableProps={tableProps}
+                    value={value}
+                    onChange={onChange}
+                />
+            </CodeBox>
+            <CodeBox code={radioTreeCombo} title={'单选树用法'} description={'单选树用法。添加 checkable 属性可设置单选'}>
+                <ComboSelect
+                    mode={'tree'}
+                    checkable={false}
+                    allowClear={true}
+                    TreeProps={treeProps}
+                    value={treeValue}
+                    onChange={onTreeChange}
                 />
             </CodeBox>
             <CodeBox code={defaultValueCombo} title={'默认选中项'} description={'使用 defaultValue 设置默认选中项。'}>
