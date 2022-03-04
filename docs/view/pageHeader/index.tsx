@@ -1,7 +1,7 @@
 import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import PageHeader from 'src/PageHeader';
-import {MenuListProps} from 'src/PageHeader/interface';
+import {MenuListProps, PageHeaderProps} from 'src/PageHeader/interface';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import ArrowRightFull from '@para-ui/icons/RightCircleF';
@@ -10,7 +10,15 @@ import LanguageEnglish from "@para-ui/icons/English";
 import Voice from "@para-ui/icons/Remind";
 import Quit from "@para-ui/icons/Off";
 import {basicPageHeader} from './codeString';
-import apiData from './api';
+import apiData, {
+    apiDataFooterProps,
+    apiDataBackSelfcareProps,
+    apiDataLanguageProps,
+    apiDataBtnListProps,
+    apiDataUserProps,
+    apiDataMenuListProps,
+    apiDataMenuChildrenProps
+} from './api';
 import './index.scss';
 
 const ParaPageHeader: FunctionComponent = () => {
@@ -243,7 +251,7 @@ const ParaPageHeader: FunctionComponent = () => {
                                 },
                                 userProps: {
                                     img: './logo.png',
-                                    label: '林海东sssssssssssssss',
+                                    label: '林海东',
                                     list: [
                                         {
                                             label: '个人信息',
@@ -265,7 +273,14 @@ const ParaPageHeader: FunctionComponent = () => {
                     />
                 </div>
             </CodeBox>
-            <APITable data={apiData} />
+            <APITable data={apiData} subTitle={'PageHeaderProps'} />
+            <APITable data={apiDataMenuListProps} subTitle={'MenuListProps'} showApi={false} />
+            <APITable data={apiDataMenuChildrenProps} subTitle={'MenuChildrenProps'} showApi={false} />
+            <APITable data={apiDataFooterProps} subTitle={'FooterProps'} showApi={false} />
+            <APITable data={apiDataBackSelfcareProps} subTitle={'BackSelfcareProps'} showApi={false} />
+            <APITable data={apiDataLanguageProps} subTitle={'LanguageProps'} showApi={false} />
+            <APITable data={apiDataBtnListProps} subTitle={'BtnListProps'} showApi={false} />
+            <APITable data={apiDataUserProps} subTitle={'UserProps'} showApi={false} />
         </div>
     );
 };

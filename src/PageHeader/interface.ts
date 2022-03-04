@@ -13,7 +13,7 @@ export interface MenuChildrenProps {
     /** 样式class */
     className?: string;
     /** 菜单名 */
-    label?: string;
+    label?: ReactNode;
     /** 菜单类型 */
     type?: MenuListTypeType;
     /** 菜单路径 */
@@ -156,7 +156,7 @@ export interface FooterProps {
     className?: string;
     /** 返回自助参数 */
     backSelfcareProps?: BackSelfcareProps;
-    /** 语言采纳数 */
+    /** 语言参数 */
     languageProps?: LanguageProps;
     /** 按钮list */
     btnListProps?: BtnListProps;
@@ -178,7 +178,7 @@ export interface PageHeaderProps {
     leftRender?: ReactNode;
     /** 菜单配置 */
     menuListProps?: MenuListProps;
-    /** 尾部参数 */
+    /** 右侧参数 */
     footerProps?: FooterProps;
     /** 点击菜单 */
     onClickMenu?: (item: MenuChildrenProps | false) => void;

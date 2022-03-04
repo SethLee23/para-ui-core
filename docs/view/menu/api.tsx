@@ -72,7 +72,7 @@ const apiData: RowsData = [
     }
 ];
 
-export const apiDataLogoProps = [
+export const apiDataLogoProps: RowsData = [
     {
         name: 'className',
         desc: '样式class',
@@ -90,7 +90,7 @@ export const apiDataLogoProps = [
     }
 ];
 
-export const apiDataMenuProps = [
+export const apiDataMenuProps: RowsData = [
     {
         name: 'className',
         desc: 'class样式名',
@@ -128,7 +128,7 @@ export const apiDataMenuProps = [
     }
 ];
 
-export const apiDataMenuChildrenProps = [
+export const apiDataMenuChildrenProps: RowsData = [
     {
         name: 'className',
         desc: 'class样式名',
@@ -186,7 +186,7 @@ export const apiDataMenuChildrenProps = [
     }
 ];
 
-export const apiDataFooterExpansionProps = [
+export const apiDataFooterExpansionProps: RowsData = [
     {
         name: 'className',
         desc: 'class样式名',

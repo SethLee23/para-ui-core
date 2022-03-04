@@ -179,11 +179,11 @@ const ParaMenu: FunctionComponent = () => {
                     />
                 </div>
             </CodeBox>
-            <APITable data={apiDataLogoProps} subTitle={'LogoProps'} />
-            <APITable data={apiDataFooterExpansionProps} subTitle={'FooterExpansionProps'} showApi={false} />
-            <APITable data={apiDataMenuChildrenProps} subTitle={'MenuChildrenProps'} showApi={false} />
+            <APITable data={apiData} subTitle={'MenuProps'}  />
             <APITable data={apiDataMenuProps} subTitle={'MenuListProps'} showApi={false} />
-            <APITable data={apiData} subTitle={'MenuProps'} showApi={false} />
+            <APITable data={apiDataMenuChildrenProps} subTitle={'MenuChildrenProps'} showApi={false} />
+            <APITable data={apiDataLogoProps} subTitle={'LogoProps'} showApi={false}/>
+            <APITable data={apiDataFooterExpansionProps} subTitle={'FooterExpansionProps'} showApi={false} />
         </div>
     );
 };
