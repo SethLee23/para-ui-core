@@ -177,6 +177,12 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
     const [childList, setChildList] = useState<MenuListProps[]>([]);
     const [timerJson] = useState<any>({});
 
+    useEffect(() => {
+        return () => {
+            clearTimeout(timerJson.leaveTimer);
+        }
+    }, [])
+
     // 向上查找父节点
     /*const findParentNode = (target: any) => {
         const findFunc = (targetNode: any): any => {
@@ -428,6 +434,11 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
     useEffect(() => {
         handList(list);
         isShowArrow();
+        return () => {
+            // 防止组件销毁设置元素报错
+            clearTimeout(timerJson.arrowTimer);
+            clearTimeout(timerJson.leaveTimer);
+        }
     }, [list])
 
     /** 初始化判断是否显示箭头 */
