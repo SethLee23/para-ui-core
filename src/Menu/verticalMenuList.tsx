@@ -198,6 +198,11 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
      * @param e 当前元素
      */
     const mouseEnterItem = (item: MenuChildrenProps, index: number) => (e: any) => {
+        // 防止火狐浏览器一直重绘,死循环,不触发点击事件了
+        if (timerJson.lastItem && timerJson.lastItem.path === item.path) {
+            return;
+        }
+        timerJson.lastItem = item;
         e.stopPropagation();
         e.cancelBubble = true;
         ((event: any) => {
@@ -332,8 +337,10 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
                             onMouseEnter={mouseEnterItem(item, index)}
                             key={index}
                         >
-                            <div className="menu-item-popper-content-item-content"
-                                onClick={clickMenu(item)}>
+                            <div
+                                className="menu-item-popper-content-item-content"
+                                onClick={clickMenu(item)}
+                            >
                                 {handIcon(item.icon)}
                                 <span className="menu-item-label">{item.label}</span>
                                 <span className="menu-item-arrow">{handArrow(item.children)}</span>
@@ -528,7 +535,7 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
      * @param index {number} 移入当前项下标
      * @param e 当前元素
      */
-    const mouseOverFunc = (item: MenuChildrenProps, index: number) => (e: any) => {
+    const mouseEnterFunc = (item: MenuChildrenProps, index: number) => (e: any) => {
         clearTimeout(timerJson.leaveTimer);
         let childListHand: MenuListProps[] = [item];
         if (item.children && item.children.length > 0) {
@@ -545,7 +552,7 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
      * @param item {MenuChildrenProps} 移出当前项参数
      * @param e 当前元素
      */
-    const MouseLeaveFunc = (item: MenuChildrenProps) => (e: any) => {
+    const mouseLeaveFunc = (item: MenuChildrenProps) => (e: any) => {
         clearTimeout(timerJson.leaveTimer);
         timerJson.leaveTimer = setTimeout(() => {
             leaveFunc();
@@ -651,8 +658,8 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
             return (
                 <div
                     className={handShrinkClass(item, index)}
-                    onMouseEnter={mouseOverFunc(item, index)}
-                    onMouseLeave={MouseLeaveFunc(item)}
+                    onMouseEnter={mouseEnterFunc(item, index)}
+                    onMouseLeave={mouseLeaveFunc(item)}
                     key={index}
                 >
                     <span>{handShrink(item)}</span>
