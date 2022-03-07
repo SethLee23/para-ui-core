@@ -157,6 +157,110 @@ const listData = [
 />
 `;
 
+export const radioTableCombo = `
+import ComboSelect from '@para-ui/core/ComboSelect';
+import {TableProps, SelectedOptions} from '@para-ui/core/ComboSelect/interface';
+
+const [value, setValue] = React.useState<SelectedOptions>([]);
+
+const onChange = (opts: any) => {
+    console.log('onChange:::', opts);
+    setValue(opts);
+};
+
+const getTableData = () => {
+    const data = [];
+    for (let i = 0; i < 10; i++) {
+        data.push({title: \`para-ui-\${i}\`, address: '上海', key: i + ''});
+    }
+    return data;
+};
+
+const tableProps: TableProps = {
+    headData: [
+        {
+            name: 'title',
+            label: '名称',
+            selected: true,
+            width: '200px'
+        },
+        {
+            name: 'address',
+            label: '地址',
+            selected: true,
+            width: '200px'
+        }
+    ],
+    data: getTableData()
+};
+
+<ComboSelect
+    mode={'table'}
+    checkable={false}
+    allowClear={true}
+    TableProps={tableProps}
+    value={value}
+    onChange={onChange}
+/>
+`;
+
+export const radioTreeCombo = `
+import ComboSelect from '@para-ui/core/ComboSelect';
+import {TreeProps, SelectedOptions} from '@para-ui/core/ComboSelect/interface';
+
+const [value, setValue] = React.useState<SelectedOptions>([]);
+
+const onChange = (opts: any) => {
+    console.log('onChange:::', opts);
+    setValue(opts);
+};
+
+const treeData = [
+    {
+        title: '0-0',
+        key: '0-0',
+        children: [
+            {
+                title: '0-0-0',
+                key: '0-0-0',
+                children: [
+                    {title: '0-0-0-0', key: '0-0-0-0'},
+                    {title: '0-0-0-1', key: '0-0-0-1'},
+                    {title: '0-0-0-2', key: '0-0-0-2'},
+                ],
+            }
+        ]
+    },
+    {
+        title: '0-1',
+        key: '0-1',
+        children: [
+            {title: '0-1-0-0', key: '0-1-0-0'},
+            {title: '0-1-0-1', key: '0-1-0-1'},
+            {title: '0-1-0-2', key: '0-1-0-2'},
+        ],
+    },
+    {
+        title: '0-2',
+        key: '0-2',
+    }
+];
+
+const treeProps: TreeProps = {
+    treeData
+};
+
+<ComboSelect
+    mode={'tree'}
+    checkable={false}
+    allowClear={true}
+    TreeProps={treeProps}
+    value={value}
+    onChange={onChange}
+/>
+`;
+
+
 export const defaultValueCombo = `
 import ComboSelect from '@para-ui/core/ComboSelect';
 import {SelectedOptions} from '@para-ui/core/ComboSelect/interface';

@@ -16,6 +16,9 @@ export * from './Button';
 export { default as ButtonGroup } from './ButtonGroup';
 export * from './ButtonGroup';
 
+export { default as Carousel } from './Carousel';
+export * from './Carousel';
+
 export { default as Cascader } from './Cascader';
 export * from './Cascader';
 

@@ -69,6 +69,14 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
     const [constData] = useState<any>({})
 
     useEffect(() => {
+        return () => {
+            window.removeEventListener("resize", changeSize);
+            clearTimeout(constData.timer);
+            clearTimeout(constData.timerClass);
+        }
+    }, [])
+
+    useEffect(() => {
         if (currentRowsPerPage !== currentRowsPerPageCom) setCurrentRowsPerPageCom(currentRowsPerPage);
     }, [currentRowsPerPage])
 
@@ -102,23 +110,19 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
     }, [props.rowsPerPage])
 
     useEffect(() => {
-        setTypeCom(type)
-        if (type === 'complex') {
-            changeSize();
-            window.addEventListener("resize", changeSize);
-        } else {
-            window.removeEventListener("resize", changeSize);
-        }
-        return () => {
-            window.removeEventListener("resize", changeSize);
-        }
+        setTypeCom(type);
     }, [type])
 
     useEffect(() => {
-        if (!autoType) {
+        if (type === 'complex' && autoType) {
+            changeSize();
+            // 复杂模式,且开启自适应模式
+            window.addEventListener("resize", changeSize);
+        } else {
             window.removeEventListener("resize", changeSize);
+            setTypeCom(type);
         }
-    }, [autoType])
+    }, [type, autoType])
 
     const changeSize = () => {
         clearTimeout(constData.timer);
