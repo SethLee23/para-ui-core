@@ -2,20 +2,20 @@
   width: 100%;
   height: 100%;
 
-  .para-container {
+  & > .para-container {
     display: flex !important;
 
-    .para-body {
+    & > .para-body {
       width: 100% !important;
       height: 100% !important;
       display: inline-block !important;
 
-      .para-container-top {
+      & > .para-container-top {
         z-index: 1;
         position: relative;
       }
 
-      .para-container-right {
+      & > .para-container-right {
         padding: 32px 64px;
         height: calc(100% - 60px);
       }

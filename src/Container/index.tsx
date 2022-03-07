@@ -121,7 +121,7 @@ export const Container = (props: Props = {}) => {
                 };
 
                 return (
-                    <div className={"para-container tlf " + className}>
+                    <div className={"para-container tlr " + className}>
                         <div className={"para-container-top"} style={topSty}>
                             {top}
                         </div>

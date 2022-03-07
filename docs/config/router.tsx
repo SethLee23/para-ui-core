@@ -17,6 +17,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         // {label: '图标', type: 'iframe', path: '/icons', url: 'http://fed.paraview.cn/para-ui-icons'},
         {label: '按钮', type: 'router', path: '/button', component: lazy(() => import('../view/button'))},
         {label: '按钮组', type: 'router', path: '/buttonGroup', component: lazy(() => import('../view/buttonGroup'))},
+        {label: '容器', type: 'router', path: '/container', component: lazy(() => import('../view/container'))},
         {label: '滑动输入条', type: 'router', path: '/slider', component: lazy(() => import('../view/slider'))},
         {label: '步骤条', type: 'router', path: '/stepper', component: lazy(() => import('../view/stepper'))},
         {label: '开关', type: 'router', path: '/switch', component: lazy(() => import('../view/switch'))},
