@@ -1,27 +1,189 @@
-import React, {FunctionComponent} from 'react';
+import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
-import AutoTips from 'src/AutoTips';
+import Menu from 'src/Menu';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicMenu} from './codeString';
-import apiData from './api';
+import apiData, {
+    apiDataLogoProps,
+    apiDataMenuProps,
+    apiDataMenuChildrenProps,
+    apiDataFooterExpansionProps
+} from './api';
 import './index.scss';
+
+const img = require('../../assets/logo.png');
 
 const ParaMenu: FunctionComponent = () => {
 
+    const [expansion, setExpansion] = useState<boolean>(true);
+    const [menuId, setMenuId] = useState<string>('');
+    const menu: any = [
+        {
+            label: "默认跳转",
+            type: "redirect",
+            path: "/",
+            icon: "Application"
+        },
+        {
+            label: "按钮",
+            type: "router",
+            path: "/button",
+            children: [
+                {
+                    label: "按钮1",
+                    type: "router",
+                    path: "/button1",
+                    children: [
+                        {
+                            label: "按钮1-1",
+                            type: "router",
+                            path: "/button11",
+
+                        },
+                        {
+                            label: "按钮1-2",
+                            type: "router",
+                            path: "/button12",
+                        },
+                        {
+                            label: "按钮1-3",
+                            type: "router",
+                            path: "/button13",
+                        },
+                        {
+                            label: "按钮1-4",
+                            type: "router",
+                            path: "/button14",
+                        },
+                        {
+                            label: "按钮1-5",
+                            type: "router",
+                            path: "/button15",
+                        }
+                    ]
+                },
+                {
+                    label: "按钮2",
+                    type: "router",
+                    path: "/button2",
+                }
+            ]
+        },
+        {
+            label: "面包屑",
+            type: "router",
+            path: "/breadcrumbs",
+            icon: 'StartCircle'
+        },
+        {
+            label: "菜单",
+            type: "router",
+            path: "/caidan",
+            icon: "Application",
+            children: [
+                {
+                    label: "菜单1",
+                    type: "router",
+                    path: "/caidan1",
+                    icon: "Application"
+                },
+                {
+                    label: "菜单2",
+                    type: "router",
+                    path: "/caidan2",
+                    icon: "Application",
+                    children: [
+                        {
+                            label: "菜单2-1",
+                            type: "router",
+                            path: "/caidan21"
+                        },
+                        {
+                            label: "菜单2-2",
+                            type: "router",
+                            path: "/caidan22",
+                            icon: "Application",
+                            children: [
+                                {
+                                    label: "菜单2-2-1",
+                                    type: "router",
+                                    path: "/caidan221",
+                                    icon: "Application"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+
+    const clickExpansion = (bol: boolean) => {
+        setExpansion(bol);
+    }
+
+    const clickMenu = (item: any) => {
+        console.log(item);
+        setMenuId(item.path);
+    }
+
     return (
         <div className={'paraui-menu-demo'}>
-            <Title name={'超出...'}>代码演示</Title>
+            <Title name={'菜单'}>代码演示</Title>
             <CodeBox
                 code={basicMenu}
                 title={'基本'}
-                description={'当文本超出外容器,自动...,鼠标移入显示。'}
+                description={'基本。'}
             >
-                <div style={{width: '100px'}}>
-                    <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
+                <div className={expansion ? 'menu-box' : 'menu-box menu-box-shrink'}>
+                    <Menu
+                        color={"deep"}
+                        logoProps={{
+                            render: <div className="logo-render">
+                                <img src={img} alt="" />
+                                <span>派拉软件</span>
+                            </div>
+                        }}
+                        menuListProps={{
+                            list: menu
+                        }}
+                        footerExpansionProps={{
+                            version: 'V1.0.0'
+                        }}
+                        expansion={expansion}
+                        onClickExpansion={clickExpansion}
+                        selectMenu={menuId}
+                        onClickMenu={clickMenu}
+                    />
+                </div>
+                <div className={expansion ? 'menu-box' : 'menu-box menu-box-shrink'}>
+                    <Menu
+                        color={"light"}
+                        logoProps={{
+                            render: <div className="logo-render">
+                                <img src={img} alt="" />
+                                <span>派拉软件</span>
+                            </div>
+                        }}
+                        menuListProps={{
+                            list: menu
+                        }}
+                        footerExpansionProps={{
+                            version: 'V1.0.0'
+                        }}
+                        expansion={expansion}
+                        onClickExpansion={clickExpansion}
+                        selectMenu={menuId}
+                        onClickMenu={clickMenu}
+                    />
                 </div>
             </CodeBox>
-            <APITable data={apiData} />
+            <APITable data={apiData} subTitle={'MenuProps'}  />
+            <APITable data={apiDataMenuProps} subTitle={'MenuListProps'} showApi={false} />
+            <APITable data={apiDataMenuChildrenProps} subTitle={'MenuChildrenProps'} showApi={false} />
+            <APITable data={apiDataLogoProps} subTitle={'LogoProps'} showApi={false}/>
+            <APITable data={apiDataFooterExpansionProps} subTitle={'FooterExpansionProps'} showApi={false} />
         </div>
     );
 };

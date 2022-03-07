@@ -11,10 +11,11 @@
   font-size: $small;
   font-weight: $normal;
   line-height: 0;
+  height: 17px;
 
   & > div {
     display: inline-block;
-    line-height: $small;
+    line-height: 17px;
     vertical-align: middle;
     color: $D2;
 

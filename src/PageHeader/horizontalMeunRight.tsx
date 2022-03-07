@@ -45,7 +45,7 @@ const BackSelfcare: FunctionComponent<BackSelfcareProps> = (props: BackSelfcareP
      */
     const handContent = () => {
         return <Button startIcon={icon} variant={"contained"}
-                       onClick={onClickCom}>{label}</Button>
+            onClick={onClickCom}>{label}</Button>
     }
 
     /**
@@ -213,7 +213,7 @@ const Language: FunctionComponent<LanguageProps> = (props: LanguageProps) => {
                                         {item.icon && <span className="icon">{item.icon}</span>}
                                         {/* label */}
                                         {item.label &&
-                                        <span className="label" style={{marginLeft: '5px'}}>{item.label}</span>}
+                                            <span className="label" style={{marginLeft: '5px'}}>{item.label}</span>}
                                     </div>
                                 )
                             })
@@ -223,7 +223,7 @@ const Language: FunctionComponent<LanguageProps> = (props: LanguageProps) => {
             )
         }
 
-        return createPortal(<MenuPopover/>, document.getElementsByTagName('body')[0])
+        return createPortal(<MenuPopover />, document.getElementsByTagName('body')[0])
     }, [language, selectItem, showDialog, anchorEl, timerJson, onClick])
 
     return (
@@ -343,6 +343,12 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
     const [timerJson] = useState<any>({});
     const posDom: any = useRef<any>();
 
+    useEffect(() => {
+        return () => {
+            clearTimeout(timerJson.timer);
+        }
+    }, [])
+
     /**
      * 点击
      * @param e 元素
@@ -432,7 +438,7 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
                                         onClick={clickUserItem(item)}
                                     >
                                         {item.icon &&
-                                        <span className="icon" style={{marginRight: '5px'}}>{item.icon}</span>}
+                                            <span className="icon" style={{marginRight: '5px'}}>{item.icon}</span>}
                                         {/* label */}
                                         {item.label && <span className="label">{item.label}</span>}
                                     </div>
@@ -444,7 +450,7 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
             )
         }
 
-        return createPortal(<MenuPopover/>, document.getElementsByTagName('body')[0])
+        return createPortal(<MenuPopover />, document.getElementsByTagName('body')[0])
     }, [list, selectValue, showDialog, anchorEl, timerJson])
 
     /**
@@ -454,9 +460,9 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
     const handContent = () => {
         if (render) return render;
         return <>
-            {imgRender ? imgRender : (img && <img src={img} alt=""/>)}
+            {imgRender ? imgRender : (img && <img src={img} alt="" />)}
             {label && <span className='label'>{label}</span>}
-            {list && list.length > 0 && <span className="arrow"><Down/></span>}
+            {list && list.length > 0 && <span className="arrow"><Down /></span>}
         </>
     }
 

@@ -4,9 +4,203 @@
  * @description 源码字符串
  */
 export const basicMenu = `
-import AutoTips from '@para-ui/core/AutoTips';
+import Menu from '@para-ui/core/Menu';
+import {MenuChildrenProps} from '@para-ui/core/Menu/interface';
 
-<div style={{width: '100px'}}>
-   <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
+const [expansion, setExpansion] = useState<boolean>(true);
+const [menuId, setMenuId] = useState<string>('');
+const menu: MenuChildrenProps[] = [
+    {
+        label: "默认跳转",
+        type: "redirect",
+        path: "/",
+        icon: "Application"
+    },
+    {
+        label: "按钮",
+        type: "router",
+        path: "/button",
+        children: [
+            {
+                label: "按钮1",
+                type: "router",
+                path: "/button1",
+                children: [
+                    {
+                        label: "按钮1-1",
+                        type: "router",
+                        path: "/button11",
+
+                    },
+                    {
+                        label: "按钮1-2",
+                        type: "router",
+                        path: "/button12",
+                    },
+                    {
+                        label: "按钮1-3",
+                        type: "router",
+                        path: "/button13",
+                    },
+                    {
+                        label: "按钮1-4",
+                        type: "router",
+                        path: "/button14",
+                    },
+                    {
+                        label: "按钮1-5",
+                        type: "router",
+                        path: "/button15",
+                    }
+                ]
+            },
+            {
+                label: "按钮2",
+                type: "router",
+                path: "/button2",
+            }
+        ]
+    },
+    {
+        label: "面包屑",
+        type: "router",
+        path: "/breadcrumbs",
+        icon: 'StartCircle'
+    },
+    {
+        label: "菜单",
+        type: "router",
+        path: "/caidan",
+        icon: "Application",
+        children: [
+            {
+                label: "菜单1",
+                type: "router",
+                path: "/caidan1",
+                icon: "Application"
+            },
+            {
+                label: "菜单2",
+                type: "router",
+                path: "/caidan2",
+                icon: "Application",
+                children: [
+                    {
+                        label: "菜单2-1",
+                        type: "router",
+                        path: "/caidan21"
+                    },
+                    {
+                        label: "菜单2-2",
+                        type: "router",
+                        path: "/caidan22",
+                        icon: "Application",
+                        children: [
+                            {
+                                label: "菜单2-2-1",
+                                type: "router",
+                                path: "/caidan221",
+                                icon: "Application"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+];
+
+const clickExpansion = (bol: boolean) => {
+    setExpansion(bol);
+}
+
+const clickMenu = (item: any) => {
+    setMenuId(item.path);
+}
+
+<div className={expansion ? 'menu-box' : 'menu-box menu-box-shrink'}>
+    <Menu
+        color={"deep"}
+        logoProps={{
+            render: <div className="logo-render">
+                <img src={img} alt="" />
+                <span>派拉软件</span>
+            </div>
+        }}
+        menuListProps={{
+            list: menu
+        }}
+        footerExpansionProps={{
+            version: 'V1.0.0'
+        }}
+        expansion={expansion}
+        onClickExpansion={clickExpansion}
+        selectMenu={menuId}
+        onClickMenu={clickMenu}
+    />
 </div>
+<div className={expansion ? 'menu-box' : 'menu-box menu-box-shrink'}>
+    <Menu
+        color={"light"}
+        logoProps={{
+            render: <div className="logo-render">
+                <img src={img} alt="" />
+                <span>派拉软件</span>
+            </div>
+        }}
+        menuListProps={{
+            list: menu
+        }}
+        footerExpansionProps={{
+            version: 'V1.0.0'
+        }}
+        expansion={expansion}
+        onClickExpansion={clickExpansion}
+        selectMenu={menuId}
+        onClickMenu={clickMenu}
+    />
+</div>
+
+<style>
+  .menu-box {
+    display: inline-block;
+    width: 300px;
+    height: 700px;
+    transition: all .3s;
+    margin-right: 250px;
+
+    &:last-child {
+      margin-right: 0;
+    }
+
+    .logo-render {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      & > img {
+        width: 40px;
+        height: 40px;
+      }
+
+      & > span {
+        display: inline-block;
+        margin-left: 12px;
+        white-space: nowrap;
+        width: calc(100% - 52px);
+        font-size: 22px;
+      }
+    }
+
+    &.menu-box-shrink {
+      width: 64px;
+
+      .logo-render {
+        & > span {
+          display: none;
+        }
+      }
+    }
+  }
+</style>
 `;

@@ -33,6 +33,12 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
     const [childList, setChildList] = useState<MenuListProps[]>([]);
     const [timerJson] = useState<any>({});
 
+    useEffect(()=>{
+        return () => {
+            clearTimeout(timerJson.leaveTimer);
+        }
+    }, [])
+
     /**
      * 移入
      * @param item {MenuChildrenProps} 移入当前项参数
@@ -40,6 +46,11 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
      * @param e 当前元素
      */
     const mouseEnterItem = (item: MenuChildrenProps, index: number) => (e: any) => {
+        // 防止火狐浏览器一直重绘,死循环,不触发点击事件了
+        if (timerJson.lastItem && timerJson.lastItem.path === item.path) {
+            return;
+        }
+        timerJson.lastItem = item;
         ((event: any) => {
             clearTimeout(timerJson.leaveTimer);
             timerJson.leaveTimer = setTimeout(() => {
@@ -244,6 +255,8 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
         window.addEventListener("resize", changeSize);
         return () => {
             window.removeEventListener("resize", changeSize);
+            clearTimeout(timerJson.timerResize);
+            clearTimeout(timerJson.leaveTimer);
         }
     }, [list])
 
