@@ -6,6 +6,7 @@
         【Pagination】修改分页自适应autoType不生效
         【Switch】修复溢出隐藏问题
         【PageHeader】火狐浏览器上面不可点击问题
+        【面包屑】英文被隐藏,固定了高度
 
 ## 版本: 2.1.8
 
