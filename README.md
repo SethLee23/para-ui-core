@@ -4,7 +4,7 @@
         【ComboSelect】修复 helperText 不受控问题
         【ComboSelect】增加 empty data 描述
         【DatePicker,TimePicker,RangePicker】.paraui-picker 增加 width:100% 样式
-        
+        【ComboSelect】增加选中项超出隐藏
     
 ## 版本: 2.1.9
 
