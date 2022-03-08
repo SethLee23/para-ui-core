@@ -153,6 +153,7 @@ if (isEnvDevelopment || buildDocs) {
         'rc-cascader': 'rc-cascader',
         'rc-drawer': 'rc-drawer',
         'rc-notification': 'rc-notification',
+        'rc-collapse': 'rc-collapse',
         'react-slick': 'react-slick'
     };
     // tsconfig复写

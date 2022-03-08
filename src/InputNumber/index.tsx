@@ -24,7 +24,7 @@ export interface InputNumberProps extends Omit<TextFieldProps, 'onChange' | 'def
     defaultValue?: number | null;
     /** 输入框值 受控 */
     value?: number | null;
-    /** 禁止输入字符 */
+    /** 禁止输入字符 默认[e] */
     disabledStr?: (string | number)[];
     /** 禁用加 */
     disabledAdd?: boolean;
@@ -111,14 +111,14 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         size = 'large',
         btnMode = 'tb',
         disabled = false,
-        disabledStr,
+        disabledStr = ['e'],
         disabledAdd = false,
         disabledReduce = false,
         onChange,
         step = 1,
         onKeydown,
         onEnter,
-        onFocus,
+        onBlur,
         ...otherProps
     } = props;
     const [valueCom, setValueCom] = useState<number | null>();
@@ -246,10 +246,10 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
     }
 
     /**
-     * 得到焦点
+     * 失去焦点
      * @param e
      */
-    const onFocusCom = (e: React.FocusEvent<HTMLInputElement>) => {
+    const onBlurCom = (e: React.FocusEvent<HTMLInputElement>) => {
         if (valueCom !== undefined) {
             const val = limitHand(Number(valueCom));
             if (valueCom !== val) {
@@ -257,7 +257,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                 onChange && onChange(val, e);
             }
         }
-        onFocus && onFocus(e);
+        onBlur && onBlur(e);
     }
 
     /**
@@ -293,7 +293,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                 addonBefore={addonBeforeDom()}
                 onChange={onChangeCom}
                 onKeyDown={onKeyDownCom}
-                onFocus={onFocusCom}
+                onBlur={onBlurCom}
                 min={min}
                 max={max}
             />

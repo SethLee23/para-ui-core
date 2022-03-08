@@ -3,32 +3,184 @@
  * @date 2022/2/14 2:04 PM
  * @description 源码字符串
  */
-export const basicAutoTips = `
-import AutoTips from '@para-ui/core/AutoTips';
+export const basicCollapse = `
+import Collapse from '@para-ui/core/Collapse';
+const {Panel} = Collapse;
 
-<div style={{width: '100px'}}>
-   <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
+const callback = (key: any) => {
+    console.log(key);
+}
+
+const text = \`
+A dog is a type of domesticated animal.
+Known for its loyalty and faithfulness,
+it can be found as a welcome guest in many households across the world.
+\`;
+
+<Collapse defaultActiveKey={['1']} onChange={callback}>
+    <Panel header="This is panel header 1" key="1">
+        <p>{text}</p>
+    </Panel>
+    <Panel header="This is panel header 2" key="2">
+        <p>{text}</p>
+    </Panel>
+    <Panel header="This is panel header 3" key="3">
+        <p>{text}</p>
+    </Panel>
+</Collapse>
+`;
+
+export const accordionCollapse = `
+import Collapse from '@para-ui/core/Collapse';
+const {Panel} = Collapse;
+
+const text = \`
+A dog is a type of domesticated animal.
+Known for its loyalty and faithfulness,
+it can be found as a welcome guest in many households across the world.
+\`;
+
+<Collapse accordion>
+    <Panel header="This is panel header 1" key="1">
+        <p>{text}</p>
+    </Panel>
+    <Panel header="This is panel header 2" key="2">
+        <p>{text}</p>
+    </Panel>
+    <Panel header="This is panel header 3" key="3">
+        <p>{text}</p>
+    </Panel>
+</Collapse>
+`;
+
+export const nestCollapse = `
+import Collapse from '@para-ui/core/Collapse';
+const {Panel} = Collapse;
+
+const callback = (key: any) => {
+    console.log(key);
+}
+
+const text = \`
+A dog is a type of domesticated animal.
+Known for its loyalty and faithfulness,
+it can be found as a welcome guest in many households across the world.
+\`;
+
+<Collapse onChange={callback}>
+    <Panel header="This is panel header 1" key="1">
+        <Collapse defaultActiveKey="1">
+            <Panel header="This is panel nest panel" key="1">
+                <p>{text}</p>
+            </Panel>
+        </Collapse>
+    </Panel>
+    <Panel header="This is panel header 2" key="2">
+        <p>{text}</p>
+    </Panel>
+    <Panel header="This is panel header 3" key="3">
+        <p>{text}</p>
+    </Panel>
+</Collapse>
+`;
+
+export const arrowCollapse = `
+import Collapse from '@para-ui/core/Collapse';
+const {Panel} = Collapse;
+
+const callback = (key: any) => {
+    console.log(key);
+}
+
+const text = \`
+A dog is a type of domesticated animal.
+Known for its loyalty and faithfulness,
+it can be found as a welcome guest in many households across the world.
+\`;
+
+<Collapse defaultActiveKey={['1']} onChange={callback}>
+    <Panel header="This is panel header with arrow icon" key="1">
+        <p>{text}</p>
+    </Panel>
+    <Panel showArrow={false} header="This is panel header with no arrow icon" key="2">
+        <p>{text}</p>
+    </Panel>
+</Collapse>
+`;
+
+export const posCollapse = `
+import Collapse from '@para-ui/core/Collapse';
+const {Panel} = Collapse;
+
+const [expandIconPosition, setExpandIconPosition] = useState<any>('left')
+
+const callback = (key: any) => {
+    console.log(key);
+}
+
+const text = \`
+A dog is a type of domesticated animal.
+Known for its loyalty and faithfulness,
+it can be found as a welcome guest in many households across the world.
+\`;
+
+const genExtra = () => (
+    <AdvancedSet
+        onClick={(event: any) => {
+            // If you don't want click extra trigger collapse, you can prevent this:
+            event.stopPropagation();
+        }}
+    />
+);
+
+const clickBtn = (type: any) => () => {
+    setExpandIconPosition(type)
+}
+
+<Collapse
+    defaultActiveKey={['1']}
+    onChange={callback}
+    expandIconPosition={expandIconPosition}
+>
+    <Panel header="This is panel header 1" key="1" extra={genExtra()}>
+        <div>{text}</div>
+    </Panel>
+    <Panel header="This is panel header 2" key="2" extra={genExtra()}>
+        <div>{text}</div>
+    </Panel>
+    <Panel header="This is panel header 3" key="3" extra={genExtra()}>
+        <div>{text}</div>
+    </Panel>
+</Collapse>
+<br />
+<div>
+    <Button onClick={clickBtn('left')} variant={"outlined"} style={{marginRight: '10px'}}>left</Button>
+    <Button onClick={clickBtn('right')} variant={"outlined"}>right</Button>
 </div>
 `;
 
-export const posAutoTips = `
-import AutoTips from '@para-ui/core/AutoTips';
+export const disabledCollapse = `
+import Collapse from '@para-ui/core/Collapse';
+const {Panel} = Collapse;
 
-<div style={{width: '100px'}}>
-    <AutoTips
-        placement={"top-start"}
-    >超出超出超出超出超出超出超出超出超出超出</AutoTips>
-</div>
-`;
+const text = \`
+A dog is a type of domesticated animal.
+Known for its loyalty and faithfulness,
+it can be found as a welcome guest in many households across the world.
+\`;
 
-export const contentAutoTips = `
-import AutoTips from '@para-ui/core/AutoTips';
-
-<div style={{width: '100px'}}>
-   <AutoTips
-       tips={
-          <div>自定义超出内容</div>
-       }                 
-   >超出超出超出超出超出超出超出超出超出超出</AutoTips>
-</div>
+<Collapse collapsible="header" defaultActiveKey={['1']}>
+    <Panel header="This panel can only be collapsed by clicking text" key="1">
+        <p>{text}</p>
+    </Panel>
+    <Panel header="This panel can only be collapsed by clicking text" key="2" collapsible="disabled">
+        <p>{text}</p>
+    </Panel>
+</Collapse>
+<br />
+<Collapse collapsible="disabled">
+    <Panel header="This panel can't be collapsed" key="1">
+        <p>{text}</p>
+    </Panel>
+</Collapse>
 `;
