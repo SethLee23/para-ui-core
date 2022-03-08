@@ -280,6 +280,9 @@
     }
 
     .paraui-comboselect-table {
+      height: 100%;
+      padding-bottom: 10px;
+
       .paraui-table {
         box-shadow: none;
       }
@@ -315,6 +318,13 @@
         padding-right: 10px;
         border-right: 1px solid $B7;
       }
+    }
+
+    .paraui-comboselect-popover-empty {
+      text-align: center;
+      font-size: $small;
+      color: $D1;
+      padding: 10px;
     }
   }
 

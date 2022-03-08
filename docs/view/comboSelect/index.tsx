@@ -144,6 +144,7 @@ const ParaComboSelect: FunctionComponent = () => {
         data: getTableData()
     };
 
+    // const [treeDateTest, setTreeData] = React.useState<any[]>(treeData);
     const treeProps: TreeProps = {
         treeData,
         checkStrictly: true
