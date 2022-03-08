@@ -13,6 +13,7 @@ $picker-prefix-cls: 'paraui-picker';
   @include reset-component;
   padding: 6px 11px 6px;
   position: relative;
+  width: 100%;
   display: inline-flex;
   align-items: center;
   background: $B10;
