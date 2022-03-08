@@ -114,15 +114,16 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
     }, [type])
 
     useEffect(() => {
+        window.removeEventListener("resize", changeSize);
         if (type === 'complex' && autoType) {
             changeSize();
             // 复杂模式,且开启自适应模式
             window.addEventListener("resize", changeSize);
         } else {
-            window.removeEventListener("resize", changeSize);
+            //window.removeEventListener("resize", changeSize);
             setTypeCom(type);
         }
-    }, [type, autoType])
+    }, [type, autoType, total, currentRowsPerPageCom, pageCom])
 
     const changeSize = () => {
         clearTimeout(constData.timer);
@@ -131,14 +132,17 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
         current.classList.add('paraui-pagination-over');
         constData.timer = setTimeout(() => {
             if (!current) return;
+            let bol = false;
             const skipDom = current.querySelector('.skip-page-memo');
             if (skipDom) {
                 if (current.offsetTop !== skipDom.offsetTop) {
                     setTypeCom('simple')
+                    bol = true
                 }
             } else {
                 setTypeCom('complex');
                 changeSize();
+                bol = true
             }
             constData.timerClass = setTimeout(() => {
                 current.classList.remove('paraui-pagination-over');
