@@ -27,36 +27,6 @@ const ParaInputNumber: FunctionComponent = () => {
         setVal2(val);
     }
 
-
-    return (
-        <CodeBox
-            code={limitInputNumber}
-            title={'最大最小限制'}
-            description={'最大最小限制。'}
-        >
-            <InputNumber
-                label={'数字输入框(最大)'}
-                value={val}
-                max={10}
-                min={1}
-                onChange={change}
-            />
-            <InputNumber
-                label={'数字输入框(最小)'}
-                value={val1}
-                //min={1}
-                onChange={change1}
-            />
-            <InputNumber
-                label={'数字输入框(最大最小)'}
-                value={val2}
-                min={1}
-                max={10}
-                onChange={change2}
-            />
-        </CodeBox>
-    )
-
     return (
         <div className={'paraui-input-number-demo'}>
             <Title name={'数字输入框'}>代码演示</Title>
