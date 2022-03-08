@@ -8,7 +8,7 @@ import apiData from './api';
 import './index.scss';
 
 const ParaInputNumber: FunctionComponent = () => {
-    const [val, setVal] = useState<number>();
+    const [val, setVal] = useState<number>(15);
     const [val1, setVal1] = useState<number>();
     const [val2, setVal2] = useState<number>();
 
@@ -18,7 +18,7 @@ const ParaInputNumber: FunctionComponent = () => {
     }
 
     const change1 = (val: any) => {
-        console.log(val);
+        console.log(val, 'change1');
         setVal1(val);
     }
 
@@ -26,6 +26,36 @@ const ParaInputNumber: FunctionComponent = () => {
         console.log(val);
         setVal2(val);
     }
+
+
+    return (
+        <CodeBox
+            code={limitInputNumber}
+            title={'最大最小限制'}
+            description={'最大最小限制。'}
+        >
+            <InputNumber
+                label={'数字输入框(最大)'}
+                value={val}
+                max={10}
+                min={1}
+                onChange={change}
+            />
+            <InputNumber
+                label={'数字输入框(最小)'}
+                value={val1}
+                //min={1}
+                onChange={change1}
+            />
+            <InputNumber
+                label={'数字输入框(最大最小)'}
+                value={val2}
+                min={1}
+                max={10}
+                onChange={change2}
+            />
+        </CodeBox>
+    )
 
     return (
         <div className={'paraui-input-number-demo'}>
