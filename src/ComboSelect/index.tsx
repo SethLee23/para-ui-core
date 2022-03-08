@@ -569,7 +569,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 </div>
             </>
         );
-    }, [checkKeys, inputValue, searchKey, refresh, params, fullPath, hasAllClear]);
+    }, [checkKeys, inputValue, searchKey, refresh, params, fullPath, hasAllClear, helperText]);
 
     //popover 浮层
     const renderOverlay = (
@@ -603,7 +603,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 </div>
             </Tooltip>
         );
-    }, [open, checkKeys, inputValue, searchKey, refresh, params, fullPath, inRefresh, hasAllClear]);
+    }, [open, checkKeys, inputValue, searchKey, refresh, params, fullPath, inRefresh, hasAllClear, helperText]);
 
     return (
         <div className={makeSelectCls()}>
