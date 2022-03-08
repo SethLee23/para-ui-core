@@ -1,12 +1,11 @@
 ## 版本: 2.1.10
-
+    
     para-ui/core@2.1.10 发布
         【ComboSelect】修复 helperText 不受控问题
         【ComboSelect】增加 empty data 描述
         【DatePicker,TimePicker,RangePicker】.paraui-picker 增加 width:100% 样式
-        【折叠面包Collapse】增加折叠面板
-        【pagination】修复改变页数,不计算换行
-
+        【ComboSelect】增加选中项超出隐藏
+    
 ## 版本: 2.1.9
 
     para-ui/core@2.1.9 发布
