@@ -4,7 +4,12 @@ import Menu from 'src/Menu';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicMenu} from './codeString';
-import apiData from './api';
+import apiData, {
+    apiDataLogoProps,
+    apiDataMenuProps,
+    apiDataMenuChildrenProps,
+    apiDataFooterExpansionProps
+} from './api';
 import './index.scss';
 
 const img = require('../../assets/logo.png');
@@ -174,7 +179,11 @@ const ParaMenu: FunctionComponent = () => {
                     />
                 </div>
             </CodeBox>
-            <APITable data={apiData} />
+            <APITable data={apiData} subTitle={'MenuProps'}  />
+            <APITable data={apiDataMenuProps} subTitle={'MenuListProps'} showApi={false} />
+            <APITable data={apiDataMenuChildrenProps} subTitle={'MenuChildrenProps'} showApi={false} />
+            <APITable data={apiDataLogoProps} subTitle={'LogoProps'} showApi={false}/>
+            <APITable data={apiDataFooterExpansionProps} subTitle={'FooterExpansionProps'} showApi={false} />
         </div>
     );
 };
