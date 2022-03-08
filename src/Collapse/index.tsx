@@ -68,6 +68,7 @@ export const Collapse: CollapseInterface = props => {
         expandIconPosition = 'left'
     } = props;
 
+    /** 处理字内容 */
     const getItems = () => {
         const {children} = props;
         return toArray(children).map((child: any, index: number) => {
@@ -85,6 +86,7 @@ export const Collapse: CollapseInterface = props => {
         });
     };
 
+    /** 处理展开图标 */
     const renderExpandIcon = (panelProps: PanelProps = {}) => {
         const {expandIcon} = props;
         const icon = (
@@ -102,6 +104,7 @@ export const Collapse: CollapseInterface = props => {
         );
     };
 
+    /** 处理className */
     const handClass = () => {
         let str: string = '';
         if (className) str += className;
@@ -109,6 +112,7 @@ export const Collapse: CollapseInterface = props => {
         return str;
     }
 
+    /** 处理过度动画 */
     const openMotion: CSSMotionProps = {
         ...collapseMotion,
         motionAppear: false,
