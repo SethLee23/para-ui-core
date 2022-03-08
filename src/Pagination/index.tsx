@@ -45,6 +45,19 @@ interface listProps {
     value: number
 }
 
+interface constDataProps {
+    /** 模式 */
+    type?: 'simple' | 'complex';
+    /** 自适应模式 只有type=complex生效 */
+    autoType?: boolean;
+    /** 改变屏幕大小定时器 */
+    timer?: any;
+    /** 改变屏幕大小设置class定时器 */
+    timerClass?: any;
+    /** 改变分页数据定时器 */
+    changePagination?: any;
+}
+
 export const Pagination: FunctionComponent<PaginationProps> = (props: PaginationProps) => {
     const {
         className,
@@ -64,15 +77,18 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
     const [totalPage, setTotalPage] = useState<number>(); // 总页数
     const [skipValue, setSkipValue] = useState<number>();
     const [rowsPerPageCom, setRowsPerPageCom] = useState<listProps[]>([]);
-    const [typeCom, setTypeCom] = useState<any>();
+    const [typeCom, setTypeCom] = useState<'simple' | 'complex'>();
     const refDom: any = useRef<any>();
-    const [constData] = useState<any>({})
+    const [constData] = useState<constDataProps>({})
+    constData.type = type;
+    constData.autoType = autoType;
 
     useEffect(() => {
         return () => {
             window.removeEventListener("resize", changeSize);
             clearTimeout(constData.timer);
             clearTimeout(constData.timerClass);
+            clearTimeout(constData.changePagination);
         }
     }, [])
 
@@ -114,35 +130,62 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
     }, [type])
 
     useEffect(() => {
-        window.removeEventListener("resize", changeSize);
         if (type === 'complex' && autoType) {
             changeSize();
             // 复杂模式,且开启自适应模式
             window.addEventListener("resize", changeSize);
         } else {
-            //window.removeEventListener("resize", changeSize);
+            window.removeEventListener("resize", changeSize);
             setTypeCom(type);
         }
-    }, [type, autoType, total, currentRowsPerPageCom, pageCom])
+    }, [type, autoType])
 
+    useEffect(() => {
+        if (constData.type === 'complex' && constData.autoType) {
+            changePagination();
+        }
+    }, [total, currentRowsPerPageCom, pageCom])
+
+    /**
+     * 改变了分页数据,需要判断当前是否换行了
+     * */
+    const changePagination = () => {
+        clearTimeout(constData.changePagination)
+        constData.changePagination = setTimeout(() => {
+            const current: any = refDom.current;
+            const skipDom = current.querySelector('.skip-page-memo');
+            if (skipDom) {
+                if (current.offsetTop !== skipDom.offsetTop) {
+                    setTypeCom('simple');
+                }
+            } else {
+                setTypeCom('complex');
+                // 简单模式 -> 复杂, 需要再次判断是否换行了
+                changePagination();
+            }
+        })
+    }
+
+    /** 屏幕宽度发生变化 */
     const changeSize = () => {
         clearTimeout(constData.timer);
         clearTimeout(constData.timerClass);
         const current: any = refDom.current;
+        if (!current) return;
         current.classList.add('paraui-pagination-over');
         constData.timer = setTimeout(() => {
             if (!current) return;
-            let bol = false;
             const skipDom = current.querySelector('.skip-page-memo');
+            // 简单模式,不存在跳转
             if (skipDom) {
+                // 复杂模式,换行了 -> 变成简单模式
                 if (current.offsetTop !== skipDom.offsetTop) {
-                    setTypeCom('simple')
-                    bol = true
+                    setTypeCom('simple');
                 }
             } else {
                 setTypeCom('complex');
+                // 简单模式 -> 复杂, 需要再次判断是否换行了
                 changeSize();
-                bol = true
             }
             constData.timerClass = setTimeout(() => {
                 current.classList.remove('paraui-pagination-over');

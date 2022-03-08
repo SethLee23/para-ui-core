@@ -214,39 +214,6 @@ const ParaTable: FunctionComponent = () => {
         )
     }
 
-    /*const requestCallback = (data: any, cb: any) => {
-       setTimeout(()=>{
-           cb(data);
-       }, 1000)
-    }
-
-    return (
-        <CodeBox
-            code={reqTable}
-            title={'远程数据'}
-            description={<div>
-                <p>1. pagination 控制表格的分页, 分页数据 {JSON.stringify({
-                    data: {
-                        list: [],
-                        page: 1,
-                        size: 10,
-                        total: 500
-                    }
-                })}。</p>
-                <p>2. requestCallback 请求回调参数 requestCallback(data, cb) cb(data) 需要回调数据回来。</p>
-            </div>}
-        >
-            <div style={{width: '100%', height: '600px'}}>
-                <Table
-                    ctx={'demo'}
-                    url={'/list'}
-                    headData={headData3}
-                    requestCallback={requestCallback}
-                />
-            </div>
-        </CodeBox>
-    )*/
-
     return (
         <div className={'paraui-table-demo'}>
             <Title name={'表格'}>代码演示</Title>
