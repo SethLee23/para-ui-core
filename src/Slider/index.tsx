@@ -1,8 +1,8 @@
 /**
- * @author linhd
- * @date 2021/8/13 10:57
- * @description 韩振
- */
+* @author Hanz
+* @date 2022/3/7 下午3:52
+* @description
+*/
 import React, {FunctionComponent} from 'react';
 import RcSlider, {Range as RcRange, Handle as RcHandle, SliderTooltip} from 'rc-slider';
 import {

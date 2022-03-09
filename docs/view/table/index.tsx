@@ -363,8 +363,8 @@ const ParaTable: FunctionComponent = () => {
                     />
                 </div>
             </CodeBox>
-            <APITable data={apiHeadData} subTitle={'HeadDataProps'}/>
-            <APITable data={apiData} subTitle={'TableProps'} showApi={false}/>
+            <APITable data={apiHeadData} subTitle={'HeadDataProps'} />
+            <APITable data={apiData} subTitle={'TableProps'} showApi={false} />
         </div>
     );
 };

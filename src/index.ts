@@ -28,6 +28,9 @@ export * from './Checkbox';
 export { default as CheckboxGroup } from './CheckboxGroup';
 export * from './CheckboxGroup';
 
+export { default as Collapse } from './Collapse';
+export * from './Collapse';
+
 export { default as ColorPicker } from './ColorPicker';
 export * from './ColorPicker';
 

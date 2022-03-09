@@ -1,7 +1,7 @@
 {
   "name": "@para-ui/core",
   "private": false,
-  "version": "2.1.9",
+  "version": "2.1.10",
   "main": "./index.js",
   "typings": "./index.d.ts",
   "description": "Powered by Para FED",
@@ -26,6 +26,7 @@
     "clsx": "1.1.1",
     "moment": "2.29.1",
     "rc-cascader": "2.1.2",
+    "rc-collapse": "3.1.2",
     "rc-cropping": "1.0.1",
     "rc-drawer": "4.4.2",
     "rc-motion": "2.4.4",

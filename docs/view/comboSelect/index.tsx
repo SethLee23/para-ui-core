@@ -44,7 +44,14 @@ const ParaComboSelect: FunctionComponent = () => {
     const getTableData = () => {
         const data = [];
         for (let i = 0; i < 10; i++) {
-            data.push({title: `para-ui-${i}`, address: '上海', key: i + ''});
+            if (i === 0)
+                data.push({
+                    title: `para-ui-${i}弹出一个下拉菜单给用户选择操作，用于代替原生的选择给用户选择操作，用于代替原生的选择给用户选择操作，用于代替原生的选择器，或者需要一个更优雅的多选器时`,
+                    address: '上海',
+                    key: i + ''
+                });
+            else
+                data.push({title: `para-ui-${i}`, address: '上海', key: i + ''});
         }
         return data;
     };
@@ -144,6 +151,7 @@ const ParaComboSelect: FunctionComponent = () => {
         data: getTableData()
     };
 
+    // const [treeDateTest, setTreeData] = React.useState<any[]>(treeData);
     const treeProps: TreeProps = {
         treeData,
         checkStrictly: true
