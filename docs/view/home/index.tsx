@@ -36,7 +36,7 @@ const Home: FunctionComponent = (props: Props) => {
     return (
         <div className={'home'}>
             <h1>ParaUI of React</h1>
-            <p>基于 MUI 和 RC 的 React UI 组件库，派拉前端研发部提供技术支持。</p>
+            <p>派拉前端研发部提供技术支持</p>
             <h2>兼容环境</h2>
             <table>
                 <thead>
@@ -87,7 +87,7 @@ const Home: FunctionComponent = (props: Props) => {
             <h2>版本</h2>
             <div>
                 <span style={{verticalAlign: 'middle'}}>稳定版：</span>
-                <img className={'npm-version'}
+                <img style={{verticalAlign: 'middle'}}
                      src={`https://img.shields.io/npm/v/${window.ParaWeb.name}.svg?style=flat`} onClick={openNpm}></img>
             </div>
             <h2>安装</h2>
