@@ -9,11 +9,17 @@ export interface RouterConfig {
     url?: string // iframe | iframe | snackPage 模式
     component?: FunctionComponent // router | redirect 模式 两种模式实现方式相同，为了渲染菜单过滤重定向
     snackType?: string // snack分类
+    children?: RouterConfig[]
 }
 
 export const router = async (): Promise<Array<RouterConfig>> => {
     return [
-        {label: '主页', type: 'router', path: '/home', component: lazy(() => import('../view/home'))},
+        {
+            label: '主页',
+            type: 'router',
+            path: '/home',
+            component: lazy(() => import('../view/home'))
+        },
         // {label: '图标', type: 'iframe', path: '/icons', url: 'http://fed.paraview.cn/para-ui-icons'},
         {label: '按钮', type: 'router', path: '/button', component: lazy(() => import('../view/button'))},
         {label: '按钮组', type: 'router', path: '/buttonGroup', component: lazy(() => import('../view/buttonGroup'))},
