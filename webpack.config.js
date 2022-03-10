@@ -140,7 +140,6 @@ if (isEnvDevelopment || buildDocs) {
         '@para-ui/core/GlobalContext': '@para-ui/core/GlobalContext',
         '@material-ui/core/styles': '@material-ui/core/styles',
         '@material-ui/core': '@material-ui/core',
-        '@material-ui/icons': '@material-ui/icons',
         '@material-ui/lab': '@material-ui/lab',
         'rc-cropping': 'rc-cropping',
         'rc-picker': 'rc-picker',
