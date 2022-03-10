@@ -3,7 +3,7 @@ import CodeBox from '../../components/codeBox';
 import SelectInput from 'src/SelectInput';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicSelectInput} from './codeString';
+import {basicSelectInput, inputSelectInput} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -37,6 +37,37 @@ const ParaSelect: FunctionComponent = () => {
     return (
         <div className={'paraui-select-input-demo'}>
             <Title name={'下拉输入'}>代码演示</Title>
+            <CodeBox
+                code={inputSelectInput}
+                title={'输入框回车输入'}
+                description={<div>
+                    <p>showSelect=false, 变成输入框模式</p>
+                </div>}
+            >
+                <div className="paraui-select-input-demo-item">
+                    <h3>单选</h3>
+                    <SelectInput
+                        label="下拉输入"
+                        placeholder="请选择"
+                        list={list1}
+                        value={valueRadio1}
+                        onChange={changeRadio1}
+                        showSelect={false}
+                    />
+                </div>
+                <div className="paraui-select-input-demo-item">
+                    <h3>多选</h3>
+                    <SelectInput
+                        label="下拉输入"
+                        placeholder="请选择"
+                        list={list1}
+                        value={valueCheck1}
+                        onChange={changeCheck1}
+                        multiple={true}
+                        showSelect={false}
+                    />
+                </div>
+            </CodeBox>
             <CodeBox
                 code={basicSelectInput}
                 title={'多种模式'}

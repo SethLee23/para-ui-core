@@ -115,3 +115,57 @@ const list1: any[] = [
     />
 </div>
 `;
+
+export const inputSelectInput = `
+import SelectInput from '@para-ui/core/SelectInput';
+
+const [valueCheck1, setValueCheck1] = useState<any>([]);
+const [valueRadio1, setValueRadio1] = useState<any>('');
+
+const changeRadio1 = (val: any, e: any) => {
+    setValueRadio1(val);
+}
+
+const changeCheck1 = (val: any, e: any) => {
+    setValueCheck1(val);
+}
+
+const list1: any[] = [
+    {
+        label: '选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1',
+        value: 1
+    },
+    {
+        label: 'casd234',
+        value: 'casd234'
+    },
+    {
+        label: 'casd434',
+        value: 'casd434'
+    },
+];
+
+<div className="paraui-select-input-demo-item">
+    <h3>单选</h3>
+    <SelectInput
+        label="下拉输入"
+        placeholder="请选择"
+        list={list1}
+        value={valueRadio1}
+        onChange={changeRadio1}
+        showSelect={false}
+    />
+</div>
+<div className="paraui-select-input-demo-item">
+    <h3>多选</h3>
+    <SelectInput
+        label="下拉输入"
+        placeholder="请选择"
+        list={list1}
+        value={valueCheck1}
+        onChange={changeCheck1}
+        multiple={true}
+        showSelect={false}
+    />
+</div>
+`;

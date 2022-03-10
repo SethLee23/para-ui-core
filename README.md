@@ -7,6 +7,7 @@
         【TagGroup】data 属性支持对象数组和字符串数组
         【TagGroup】增加 defaultInputValue 默认值属性
         【SelectInput】增加下拉输入组件
+        【Select】增加searchInputProps属性
 
 ## 版本: 2.1.10
     

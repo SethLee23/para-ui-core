@@ -17,6 +17,11 @@ const apiData: RowsData = [
         type: 'CSSProperties'
     },
     {
+        name: 'searchInputProps',
+        desc: '搜索框的props, input的所有属性',
+        type: '{ [name: string]: any }'
+    },
+    {
         name: 'showSelect',
         desc: '是否显示下拉',
         type: 'boolean',

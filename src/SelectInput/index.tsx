@@ -22,6 +22,8 @@ export const SelectInput: FunctionComponent<SelectInputProps> = (props: SelectIn
         <Select
             {...props}
             className={handClass()}
+            showSelect={props.showSelect}
+            searchModel={props.showSelect === false ? 'outside' : props.searchModel}
             search={true}
             input={true}
         />
