@@ -4,6 +4,8 @@
         【inputNumber】替换成rc-input-number
         【table】Get方法少参数问题
         【table】接口columns过滤单选参数filterRadioFlag配置
+        【TagGroup】data 属性支持对象数组和字符串数组
+        【TagGroup】增加 defaultInputValue 默认值属性
 
 ## 版本: 2.1.10
     
