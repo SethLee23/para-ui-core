@@ -6,6 +6,7 @@
         【table】接口columns过滤单选参数filterRadioFlag配置
         【TagGroup】data 属性支持对象数组和字符串数组
         【TagGroup】增加 defaultInputValue 默认值属性
+        【SelectInput】增加下拉输入组件
 
 ## 版本: 2.1.10
     

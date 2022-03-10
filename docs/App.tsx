@@ -52,11 +52,11 @@ function App(props: IProps) {
                 <ParaUIProvider>
                     <Container
                         className="para-react"
-                        topStyle={{height: '60px'}}
+                        //topStyle={{height: '60px'}}
                         type={"ltrb"}
                         left={<Menu/>}
                         right={<Router/>}
-                        top={<Header/>}
+                        //top={<Header/>}
                     />
                 </ParaUIProvider>
             </IntlProvider>

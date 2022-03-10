@@ -4,10 +4,8 @@
  * @description 下拉框
  */
 import React, {FunctionComponent, useState, useEffect, useRef, useMemo, ReactNode} from 'react';
-import {
-    Popover,
-    Tooltip,
-} from '@material-ui/core';
+import Popover from '../Popover';
+import Tooltip from '../Tooltip';
 import Down from '@para-ui/icons/Down';
 import Search from '@para-ui/icons/Search';
 import Check from '@para-ui/icons/Check';
@@ -24,8 +22,6 @@ export interface SelectProps {
     style?: React.CSSProperties;
     /** 是否显示下拉 */
     showSelect?: boolean;
-    /** 可输入回车 */
-    input?: boolean;
     /** 大小 */
     size?: 'small' | 'medium' | 'large';
     /** 标题模式 outside外,inside内 */
@@ -64,6 +60,8 @@ export interface SelectProps {
     overLine?: boolean;
     /** 是否有搜索 */
     search?: boolean;
+    /** 可输入回车 */
+    input?: boolean;
     /** 搜索模块 */
     searchModel?: 'outside' | 'inside';
     /** 下拉框className */
