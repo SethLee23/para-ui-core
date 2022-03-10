@@ -1,85 +1,225 @@
 @import "../Styles/theme";
 
 .paraui-input-number {
-  width: 100%;
   font-family: $font-family;
   font-size: $small;
   font-weight: $normal;
   display: inline-block;
+  width: 100%;
+  padding-bottom: 20px;
 
-  & > .paraui-text-field {
-    & > .text-field-content {
-      & > .text-field-content-before {
-        padding: 0;
-        background-color: white;
-      }
+  & > .input-number-label {
+    color: $D2;
+    margin-bottom: 8px;
+    display: inline-block;
 
-      & > .text-field-content-after {
-        padding: 0;
-        background-color: white;
-      }
+    & > .input-number-required {
+      margin-left: 2px;
+      color: $C1;
     }
   }
 
-  // 超出限制
-  &.input-number-limit {
-    & > .paraui-text-field {
-      & > .text-field-content {
-        & > .text-field-content-within {
-          & > .text-field-content-within-input {
+  & > .input-number-content {
+    border: 1px solid;
+    border-radius: $radius;
+    border-color: $B6;
+    display: flex;
+    width: 100%;
+    position: relative;
+    background-color: $B10;
+
+    &:hover {
+      border-color: $A5;
+    }
+
+    & > .input-number-content-before {
+      width: 30px;
+      color: $D1;
+      border-right: 1px solid $B6;
+      border-bottom-left-radius: $radius;
+      border-top-left-radius: $radius;
+    }
+
+    & > .input-number-content-within {
+      width: 100%;
+      position: relative;
+
+      & > .paraui-input-number-rc {
+        width: 100%;
+        height: 100%;
+
+        & > .paraui-input-number-rc-handler-wrap {
+
+        }
+
+        & > .paraui-input-number-rc-input-wrap {
+          width: 100%;
+          height: 100%;
+          position: relative;
+          z-index: 1;
+
+          & > input {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            border-radius: $radius;
+            padding: 10px 12px;
+            background: transparent;
+            font-size: $small;
+            color: $D1;
+          }
+        }
+
+        // 超出长度限制
+        &.paraui-input-number-rc-out-of-range {
+          & > .paraui-input-number-rc-input-wrap {
             & > input {
               color: $C1;
             }
           }
         }
       }
+
+      & > .input-number-label-placeholder {
+        width: 100%;
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        padding: 0 12px;
+        color: $D3;
+        cursor: text;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        & > .input-number-required {
+          margin-left: 2px;
+          color: $C1;
+        }
+      }
+    }
+
+    & > .input-number-content-after {
+      width: 30px;
+      color: $D1;
+      border-left: 1px solid $B6;
+      border-bottom-right-radius: $radius;
+      border-top-right-radius: $radius;
     }
   }
 
-  // 左右
-  &.input-number-lr {
-    & > .paraui-text-field {
-      & > .text-field-content {
-        & > .text-field-content-before {
-          & > span {
-            display: flex;
-            align-items: center;
-            justify-content: center;
+  & > .input-number-error-text {
+    margin: 8px 0 0 0;
+    padding-left: 12px;
+    line-height: 1;
+  }
+
+  // 按钮上下
+  &.paraui-input-number-tb {
+    & > .input-number-content {
+      & > .input-number-content-within {
+        width: calc(100% - 30px);
+
+        & > .paraui-input-number-rc {
+          & > .paraui-input-number-rc-handler-wrap {
+            position: absolute;
+            top: 0;
+            right: -30px;
             width: 30px;
             height: 100%;
-            cursor: pointer;
-            background-color: $B8;
+            border-bottom-right-radius: $radius;
+            border-top-right-radius: $radius;
+            overflow: hidden;
 
-            &:hover {
-              & > svg {
-                color: $A5;
+            & > .paraui-input-number-rc-handler-up {
+              // 禁用加
+              &.paraui-input-number-rc-handler-up-disabled {
+                & > .tb-btn-top {
+                  cursor: not-allowed;
+
+                  &:hover {
+                    & > svg {
+                      color: $D3;
+                    }
+                  }
+
+                  & > svg {
+                    color: $D3;
+                  }
+                }
+              }
+
+              & > .tb-btn-top {
+                line-height: 0;
+                height: 50%;
+                width: 100%;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: $B8;
+
+                &:hover {
+                  & > svg {
+                    color: $A5;
+                  }
+                }
+
+                & > svg {
+                  color: $D2;
+                }
+
+                &:last-child {
+                  border-top: 1px solid;
+                  border-color: $B7;
+                }
               }
             }
 
-            & > svg {
-              color: $D2;
-            }
-          }
-        }
+            & > .paraui-input-number-rc-handler-down {
+              // 禁用减
+              &.paraui-input-number-rc-handler-down-disabled {
+                & > .tb-btn-bottom {
+                  cursor: not-allowed;
 
-        & > .text-field-content-after {
-          & > span {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 30px;
-            height: 100%;
-            cursor: pointer;
-            background-color: $B8;
+                  &:hover {
+                    & > svg {
+                      color: $D3;
+                    }
+                  }
 
-            &:hover {
-              & > svg {
-                color: $A5;
+                  & > svg {
+                    color: $D3;
+                  }
+                }
               }
-            }
 
-            & > svg {
-              color: $D2;
+              & > .tb-btn-bottom {
+                line-height: 0;
+                height: 50%;
+                width: 100%;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: $B8;
+
+                &:hover {
+                  & > svg {
+                    color: $A5;
+                  }
+                }
+
+                & > svg {
+                  color: $D2;
+                }
+
+                &:last-child {
+                  border-top: 1px solid;
+                  border-color: $B7;
+                }
+              }
             }
           }
         }
@@ -87,131 +227,187 @@
     }
   }
 
-  // 上下
-  &.input-number-tb {
-    & > .paraui-text-field {
-      & > .text-field-content {
-        & > .text-field-content-after {
-          & > .tb-btn {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 30px;
+  // 按钮左右
+  &.paraui-input-number-lr {
+    & > .input-number-content {
+      & > .input-number-content-within {
+        width: calc(100% - 60px);
 
-            & > span {
-              line-height: 0;
-              height: 50%;
-              width: 100%;
-              cursor: pointer;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              background-color: $B8;
+        & > .paraui-input-number-rc {
+          & > .paraui-input-number-rc-handler-wrap {
+            position: absolute;
+            width: 100%;
+            height: 100%;
 
-              &:hover {
-                & > svg {
-                  color: $A5;
+            & > .paraui-input-number-rc-handler-up {
+              position: absolute;
+              left: -30px;
+              top: 0;
+              height: 100%;
+              border-bottom-left-radius: $radius;
+              border-top-left-radius: $radius;
+              overflow: hidden;
+              // 禁用加
+              &.paraui-input-number-rc-handler-up-disabled {
+                & > .add-btn {
+                  cursor: not-allowed;
+
+                  &:hover {
+                    & > svg {
+                      color: $D3;
+                    }
+                  }
+
+                  & > svg {
+                    color: $D3;
+                  }
                 }
               }
 
-              & > svg {
-                color: $D2;
+              & > .add-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 30px;
+                height: 100%;
+                cursor: pointer;
+                background-color: $B8;
+
+                &:hover {
+                  & > svg {
+                    color: $A5;
+                  }
+                }
+
+                & > svg {
+                  color: $D2;
+                  font-size: 20px;
+                }
+              }
+            }
+
+            & > .paraui-input-number-rc-handler-down {
+              position: absolute;
+              right: -30px;
+              top: 0;
+              height: 100%;
+              border-bottom-right-radius: $radius;
+              border-top-right-radius: $radius;
+              overflow: hidden;
+              // 禁用减
+              &.paraui-input-number-rc-handler-down-disabled {
+                & > .reduce-btn {
+                  cursor: not-allowed;
+
+                  &:hover {
+                    & > svg {
+                      color: $D3;
+                    }
+                  }
+
+                  & > svg {
+                    color: $D3;
+                  }
+                }
               }
 
-              &:last-child {
-                border-top: 1px solid;
-                border-color: $B7;
+              & > .reduce-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 30px;
+                height: 100%;
+                cursor: pointer;
+                background-color: $B8;
+
+                &:hover {
+                  & > svg {
+                    color: $A5;
+                  }
+                }
+
+                & > svg {
+                  color: $D2;
+                  font-size: 20px;
+                }
               }
             }
           }
         }
+      }
+    }
+  }
+
+  // 得到焦点
+  &.paraui-input-number-focus {
+    & > .input-number-content {
+      border-color: $A5;
+    }
+  }
+
+  // 错误
+  &.paraui-input-number-error {
+    & > .input-number-error-text {
+      color: $C1;
+    }
+
+    & > .input-number-content {
+      border-color: $C1;
+
+      &:hover {
+        border-color: $C1;
       }
     }
   }
 
   // 禁用
-  &.input-number-disabled {
-    &.input-number-tb {
-      & > .paraui-text-field {
-        & > .text-field-content {
-          & > .text-field-content-after {
-            & > .tb-btn {
-              & > span {
-                cursor: not-allowed;
+  &.paraui-input-number-disabled {
+    & > .input-number-content {
+      background-color: $B8;
 
-                &:hover {
-                  & > svg {
-                    color: $D3;
-                  }
-                }
+      &:hover {
+        border-color: $B6;
+      }
 
-                & > svg {
-                  color: $D3;
-                }
-              }
+      & > .input-number-content-within {
+        cursor: not-allowed;
+
+        & > .paraui-input-number-rc {
+          & > .paraui-input-number-rc-input-wrap {
+            & > input {
+              cursor: not-allowed;
             }
           }
         }
-      }
-    }
 
-    &.input-number-lr {
-      & > .paraui-text-field {
-        & > .text-field-content {
-          & > .text-field-content-before {
-            & > span {
-              cursor: not-allowed;
-
-              &:hover {
-                & > svg {
-                  color: $D3;
-                }
-              }
-
-              & > svg {
-                color: $D3;
-              }
-            }
-          }
-
-          & > .text-field-content-after {
-            & > span {
-              cursor: not-allowed;
-
-              &:hover {
-                & > svg {
-                  color: $D3;
-                }
-              }
-
-              & > svg {
-                color: $D3;
-              }
-            }
-          }
+        & > .input-number-label-placeholder {
+          cursor: not-allowed;
         }
       }
     }
   }
 
   // 禁用加
-  &.input-number-disabled-add {
-    &.input-number-tb {
-      & > .paraui-text-field {
-        & > .text-field-content {
-          & > .text-field-content-after {
-            & > .tb-btn {
-              & > .tb-btn-top {
-                cursor: not-allowed;
+  &.paraui-input-number-disabled-add {
+    &.paraui-input-number-tb {
+      & > .input-number-content {
+        & > .input-number-content-within {
+          & > .paraui-input-number-rc {
+            & > .paraui-input-number-rc-handler-wrap {
+              & > .paraui-input-number-rc-handler-up {
+                // 禁用加
+                & > .tb-btn-top {
+                  cursor: not-allowed;
 
-                &:hover {
+                  &:hover {
+                    & > svg {
+                      color: $D3;
+                    }
+                  }
+
                   & > svg {
                     color: $D3;
                   }
-                }
-
-                & > svg {
-                  color: $D3;
                 }
               }
             }
@@ -220,21 +416,26 @@
       }
     }
 
-    &.input-number-lr {
-      & > .paraui-text-field {
-        & > .text-field-content {
-          & > .text-field-content-before {
-            & > .add-btn {
-              cursor: not-allowed;
+    &.paraui-input-number-lr {
+      & > .input-number-content {
+        & > .input-number-content-within {
+          & > .paraui-input-number-rc {
+            & > .paraui-input-number-rc-handler-wrap {
+              & > .paraui-input-number-rc-handler-up {
+                // 禁用加
+                & > .add-btn {
+                  cursor: not-allowed;
 
-              &:hover {
-                & > svg {
-                  color: $D3;
+                  &:hover {
+                    & > svg {
+                      color: $D3;
+                    }
+                  }
+
+                  & > svg {
+                    color: $D3;
+                  }
                 }
-              }
-
-              & > svg {
-                color: $D3;
               }
             }
           }
@@ -244,23 +445,26 @@
   }
 
   // 禁用减
-  &.input-number-disabled-reduce {
-    &.input-number-tb {
-      & > .paraui-text-field {
-        & > .text-field-content {
-          & > .text-field-content-after {
-            & > .tb-btn {
-              & > .tb-btn-bottom {
-                cursor: not-allowed;
+  &.paraui-input-number-disabled-reduce {
+    &.paraui-input-number-tb {
+      & > .input-number-content {
+        & > .input-number-content-within {
+          & > .paraui-input-number-rc {
+            & > .paraui-input-number-rc-handler-wrap {
+              & > .paraui-input-number-rc-handler-down {
+                // 禁用减
+                & > .tb-btn-bottom {
+                  cursor: not-allowed;
 
-                &:hover {
+                  &:hover {
+                    & > svg {
+                      color: $D3;
+                    }
+                  }
+
                   & > svg {
                     color: $D3;
                   }
-                }
-
-                & > svg {
-                  color: $D3;
                 }
               }
             }
@@ -269,21 +473,26 @@
       }
     }
 
-    &.input-number-lr {
-      & > .paraui-text-field {
-        & > .text-field-content {
-          & > .text-field-content-after {
-            & > span {
-              cursor: not-allowed;
+    &.paraui-input-number-lr {
+      & > .input-number-content {
+        & > .input-number-content-within {
+          & > .paraui-input-number-rc {
+            & > .paraui-input-number-rc-handler-wrap {
+              & > .paraui-input-number-rc-handler-down {
+                // 禁用减
+                & > .reduce-btn {
+                  cursor: not-allowed;
 
-              &:hover {
-                & > svg {
-                  color: $D3;
+                  &:hover {
+                    & > svg {
+                      color: $D3;
+                    }
+                  }
+
+                  & > svg {
+                    color: $D3;
+                  }
                 }
-              }
-
-              & > svg {
-                color: $D3;
               }
             }
           }
@@ -293,15 +502,35 @@
   }
 
   // 小
-  &.input-number-small {
-    &.input-number-tb {
-      & > .paraui-text-field {
-        & > .text-field-content {
-          & > .text-field-content-after {
-            & > .tb-btn {
-              & > span {
-                & > svg {
-                  font-size: 13px;
+  &.paraui-input-number-small {
+    & > .input-number-content {
+      height: 28px;
+
+      & > .input-number-content-within {
+        & > .input-number-label-placeholder {
+          line-height: 26px;
+        }
+      }
+    }
+
+    &.paraui-input-number-tb {
+      & > .input-number-content {
+        & > .input-number-content-within {
+          & > .paraui-input-number-rc {
+            & > .paraui-input-number-rc-handler-wrap {
+              & > .paraui-input-number-rc-handler-up {
+                & > .tb-btn-top {
+                  & > svg {
+                    font-size: 13px;
+                  }
+                }
+              }
+
+              & > .paraui-input-number-rc-handler-down {
+                & > .tb-btn-bottom {
+                  & > svg {
+                    font-size: 13px;
+                  }
                 }
               }
             }
@@ -312,15 +541,35 @@
   }
 
   // 中
-  &.input-number-medium {
-    &.input-number-tb {
-      & > .paraui-text-field {
-        & > .text-field-content {
-          & > .text-field-content-after {
-            & > .tb-btn {
-              & > span {
-                & > svg {
-                  font-size: 15px;
+  &.paraui-input-number-medium {
+    & > .input-number-content {
+      height: 32px;
+
+      & > .input-number-content-within {
+        & > .input-number-label-placeholder {
+          line-height: 30px;
+        }
+      }
+    }
+
+    &.paraui-input-number-tb {
+      & > .input-number-content {
+        & > .input-number-content-within {
+          & > .paraui-input-number-rc {
+            & > .paraui-input-number-rc-handler-wrap {
+              & > .paraui-input-number-rc-handler-up {
+                & > .tb-btn-top {
+                  & > svg {
+                    font-size: 15px;
+                  }
+                }
+              }
+
+              & > .paraui-input-number-rc-handler-down {
+                & > .tb-btn-bottom {
+                  & > svg {
+                    font-size: 15px;
+                  }
                 }
               }
             }
@@ -331,15 +580,35 @@
   }
 
   // 大
-  &.input-number-large {
-    &.input-number-tb {
-      & > .paraui-text-field {
-        & > .text-field-content {
-          & > .text-field-content-after {
-            & > .tb-btn {
-              & > span {
-                & > svg {
-                  font-size: 17px;
+  &.paraui-input-number-large {
+    & > .input-number-content {
+      height: 36px;
+
+      & > .input-number-content-within {
+        & > .input-number-label-placeholder {
+          line-height: 34px;
+        }
+      }
+    }
+
+    &.paraui-input-number-tb {
+      & > .input-number-content {
+        & > .input-number-content-within {
+          & > .paraui-input-number-rc {
+            & > .paraui-input-number-rc-handler-wrap {
+              & > .paraui-input-number-rc-handler-up {
+                & > .tb-btn-top {
+                  & > svg {
+                    font-size: 17px;
+                  }
+                }
+              }
+
+              & > .paraui-input-number-rc-handler-down {
+                & > .tb-btn-bottom {
+                  & > svg {
+                    font-size: 17px;
+                  }
                 }
               }
             }
