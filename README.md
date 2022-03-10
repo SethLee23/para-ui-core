@@ -3,6 +3,7 @@
     para-ui/core@2.1.10 发布
         【inputNumber】替换成rc-input-number
         【table】Get方法少参数问题
+        【table】接口columns过滤单选参数filterRadioFlag配置
 
 ## 版本: 2.1.10
     

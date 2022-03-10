@@ -439,6 +439,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                     item.label = item.displayName;
                     item.name = key;
                     item.filter = item.filterFlag;
+                    item.filterRadio = item.filterRadioFlag;
                     item.sort = item.orderFlag;
                     item.selected = item.selectedFlag;
                     if (item && item.selected) { // 当前显示字段
