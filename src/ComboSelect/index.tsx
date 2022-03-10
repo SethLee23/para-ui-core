@@ -24,6 +24,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         disabled = false,
         allowClear = false,
         className,
+        style,
         maxHeight = 400,
         popoverClassName,
         size = 'medium',
@@ -649,7 +650,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     }, [open, checkKeys, inputValue, searchKey, refresh, params, fullPath, inRefresh, hasAllClear, helperText, isEmpty]);
 
     return (
-        <div className={makeSelectCls()}>
+        <div className={makeSelectCls()} style={style}>
             {
                 disablePopup ? nonPopoverMemo :
                     <div className={'paraui-comboselect-container'}>

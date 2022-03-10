@@ -1,4 +1,4 @@
-import React, {FunctionComponent, useState, useEffect} from 'react';
+import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import TextField from 'src/TextField';
 import APITable from '../../components/apiTable';
@@ -241,6 +241,12 @@ const ParaTextField: FunctionComponent = () => {
                 title={'多行文本'}
                 description={'多行文本。'}
             >
+                <TextField
+                    label={'多行文本(不可拖动)'}
+                    placeholder="请输入"
+                    multiline={true}
+                    resize={false}
+                />
                 <TextField
                     label={'多行文本'}
                     placeholder="请输入"

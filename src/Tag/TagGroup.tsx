@@ -21,12 +21,19 @@ interface TagItem extends Omit<TagProps, 'visible' | 'size' | 'bordered'> {
     value: string;
 }
 
+//tag item
+type Item = string | number;
+
 //tagGroup属性
 export interface TagGroupProps {
     /**
      * cls
      */
     className?: string;
+    /**
+     * 样式
+     */
+    style?: React.CSSProperties;
     /**
      * 大小
      */
@@ -35,6 +42,10 @@ export interface TagGroupProps {
      * 显示边框
      */
     bordered?: boolean;
+    /**
+     * input 默认值
+     */
+    defaultInputValue?: string;
     /**
      * 动态添加
      */
@@ -51,7 +62,7 @@ export interface TagGroupProps {
     /**
      * 组数据源
      */
-    data?: TagItem[];
+    data?: TagItem[] | Item[];
     /**
      * onchange
      * @param tagData
@@ -62,15 +73,31 @@ export interface TagGroupProps {
 
 //tag group
 const TagGroup: FunctionComponent<TagGroupProps> = (props) => {
-    const {className, size = 'small', bordered = false, increased = false, increasedTag, onChange} = props;
+    const {
+        className,
+        size = 'small',
+        style,
+        bordered = false,
+        defaultInputValue,
+        increased = false,
+        increasedTag,
+        onChange
+    } = props;
     const [inData, setInData] = useState<TagItem[]>([]); //数据源
-    const [inputValue, setInputValue] = useState<string>(''); //input value
+    const [inputValue, setInputValue] = useState<string>(defaultInputValue ?? ''); //input value
     const [inputVisible, setInputVisible] = useState<boolean>(false); //input visible
     const inputRef = useRef<HTMLInputElement>(); //input ref
 
     useEffect(() => {
-        if (props.data)
-            setInData([...props.data]);
+        if (props.data) {
+            let tArr: any[] = props.data;
+            //Item[]
+            let unObjType: boolean = tArr.some((v: TagItem | Item) => ['string', 'number'].includes(typeof v));
+            if (unObjType) {
+                tArr = tArr.map((_: TagItem | Item) => ({value: _, label: _}));
+            }
+            setInData([...tArr]);
+        }
     }, [props.data]);
 
     //tag value
@@ -99,7 +126,7 @@ const TagGroup: FunctionComponent<TagGroupProps> = (props) => {
             setInData([...inData]);
             onChange?.(inData, getTagGroupVal(inData));
         }
-        setInputValue('');
+        setInputValue(defaultInputValue ?? '');
         setInputVisible(false);
     };
 
@@ -179,7 +206,7 @@ const TagGroup: FunctionComponent<TagGroupProps> = (props) => {
     };
 
     return (
-        <div className={clsx('paraui-tag-group', className)}>
+        <div className={clsx('paraui-tag-group', className)} style={style}>
             {renderTagGroup()}
             {increased && renderNewInput()}
         </div>

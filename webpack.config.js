@@ -140,7 +140,6 @@ if (isEnvDevelopment || buildDocs) {
         '@para-ui/core/GlobalContext': '@para-ui/core/GlobalContext',
         '@material-ui/core/styles': '@material-ui/core/styles',
         '@material-ui/core': '@material-ui/core',
-        '@material-ui/icons': '@material-ui/icons',
         '@material-ui/lab': '@material-ui/lab',
         'rc-cropping': 'rc-cropping',
         'rc-picker': 'rc-picker',
@@ -154,6 +153,7 @@ if (isEnvDevelopment || buildDocs) {
         'rc-drawer': 'rc-drawer',
         'rc-notification': 'rc-notification',
         'rc-collapse': 'rc-collapse',
+        'rc-input-number': 'rc-input-number',
         'react-slick': 'react-slick'
     };
     // tsconfig复写

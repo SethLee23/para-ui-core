@@ -134,6 +134,11 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'searchInputProps',
+        desc: '搜索框的props, input的所有属性',
+        type: '{ [name: string]: any }'
+    },
+    {
         name: 'searchModel',
         desc: '搜索模块',
         type: 'outside | inside',

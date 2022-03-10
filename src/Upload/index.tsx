@@ -16,6 +16,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
     const {
         type = 'select',
         className,
+        style,
         onStart,
         onSuccess,
         onError,
@@ -259,7 +260,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
     }
 
     return (
-        <div className={clsx('paraui-upload', className, showLoading && 'paraui-upload--loading')}>
+        <div className={clsx('paraui-upload', className, showLoading && 'paraui-upload--loading')} style={style}>
             <RcUpload {...(overrideProps as any)}>
                 {renderButton()}
                 {errTip && <ErrorTip message={uploadErrorMsg}/>}
