@@ -1,38 +1,55 @@
 .home {
-  color: #282c34;
-  text-align: center;
-  padding-top: 15%;
+  h1 {
+    margin: 0 0 20px 0;
+    color: #282c34;
+    font-weight: 500;
+    font-size: 30px;
+  }
 
-  .title {
-    & > * {
-      vertical-align: middle;
-    }
+  h2 {
+    margin-top: 40px;
+    margin-bottom: 20px;
+    color: #282c34;
+  }
 
-    img {
-      height: 120px;
-    }
+  p {
+    margin: 20px 0;
+    color: #282c34;
+  }
 
-    .label {
-      font-size: 70px;
-      margin-left: 30px;
+  a {
+    color: #3666d6;
+    text-decoration: none;
+  }
+
+  ol {
+    list-style: disc;
+    padding-left: 30px;
+    color: #282c34;
+
+    li {
+      margin: 8px 0;
     }
   }
 
-  .info {
-    margin-top: 60px;
-    font-size: 20px;
-  }
+  table {
+    border-collapse: collapse;
+    border-spacing: 0;
 
-  .locales-text {
-    margin: 5px;
-    cursor: pointer;
-
-    &:hover {
-      opacity: .8;
+    th {
+      padding: 16px 24px;
+      text-align: left;
+      color: #5c6b77;
+      font-weight: 500;
+      border: 1px solid rgba(0, 0, 0, .06);
+      white-space: nowrap;
+      background: rgba(0, 0, 0, .02);
     }
 
-    &:active {
-      opacity: .5;
+    td {
+      padding: 16px 24px;
+      text-align: left;
+      border: 1px solid rgba(0, 0, 0, .06);
     }
   }
 }

@@ -1,6 +1,7 @@
 import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import InputNumber from 'src/InputNumber';
+import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicInputNumber, limitInputNumber, sizeInputNumber} from './codeString';

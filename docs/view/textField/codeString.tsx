@@ -194,6 +194,12 @@ export const multilineTextField = `
 import TextField from '@para-ui/core/TextField';
 
 <TextField
+    label={'多行文本(不可拖动)'}
+    placeholder="请输入"
+    multiline={true}
+    resize={false}
+/>
+<TextField
     label={'多行文本'}
     placeholder="请输入"
     multiline={true}

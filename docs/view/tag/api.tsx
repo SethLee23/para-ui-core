@@ -48,11 +48,52 @@ const apiData: RowsData = [
         name: 'onClose',
         desc: `关闭时回调函数`,
         type: '(event: React.MouseEvent) => void'
-    },
-    {
-        name: 'TagGroup',
-        desc: `标签组，用法见上述demo`,
-        type: 'FunctionComponent'
     }
 ];
+export const tagGroupApiData: RowsData = [
+    {
+        name: 'data',
+        desc: '标签组数据',
+        type: 'TagItem[] | Item[]'
+    },
+    {
+        name: 'increased',
+        desc: '开启动态添加标签',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'increasedTag',
+        desc: '动态添加按钮，increased 为true 有效',
+        type: `{
+            /** 图标 */
+            icon?: React.ReactNode;
+            /** 文字 */
+            text?: string;
+        }`,
+    },
+    {
+        name: 'defaultInputValue',
+        desc: 'input 默认值，increased 为true 有效',
+        type: 'string'
+    },
+    {
+        name: 'bordered',
+        desc: '是否显示边框',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'size',
+        desc: '标签大小',
+        type: 'small | large',
+        default: 'small'
+    },
+    {
+        name: 'onChange',
+        desc: '标签变化时回调',
+        type: '(tagData: TagItem[], value: string[]) => void;',
+    }
+];
+
 export default apiData;

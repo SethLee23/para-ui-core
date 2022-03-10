@@ -62,6 +62,8 @@ export interface UploadProps<T = any> {
     type?: UploadType;
     /**发到后台的文件参数名*/
     name?: string;
+    /**样式*/
+    style?: React.CSSProperties;
     /**cls*/
     className?: string;
     /**禁用*/

@@ -33,21 +33,21 @@ const Root: FunctionComponent = () => {
     const getRoute = (config: RouterConfig) => {
         switch (config.type) {
             case "router":
-                return <Route key={config.path} path={config.path} component={config.component}/>
+                return <Route exact key={config.path} path={config.path} component={config.component}/>
             case "iframe":
-                return <Route key={config.path} path={config.path} render={() => {
+                return <Route exact key={config.path} path={config.path} render={() => {
                     return <Iframe url={config.url}/>
                 }}/>
             case "snack":
-                return <Route key={config.path} path={config.path} render={() => {
+                return <Route exact key={config.path} path={config.path} render={() => {
                     return <SnackFrame typePage="snack" name={config.url} type={config.snackType}/>
                 }}/>
             case "snackPage":
-                return <Route key={config.path} path={config.path} render={() => {
+                return <Route exact key={config.path} path={config.path} render={() => {
                     return <SnackFrame typePage="snackPage" id={config.url} type={config.snackType}/>
                 }}/>
             case "redirect":
-                return <Route key={config.path} path={config.path} component={config.component}/>
+                return <Route exact key={config.path} path={config.path} component={config.component}/>
         }
     }
 

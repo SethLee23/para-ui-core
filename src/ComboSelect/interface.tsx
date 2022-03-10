@@ -44,6 +44,8 @@ export interface ComboSelectProps {
     allowClear?: boolean;
     /**cls*/
     className?: string; //class
+    /**样式*/
+    style?: React.CSSProperties;
     /**弹出层className*/
     popoverClassName?: string; //popover class
     /**容器最大高度*/
