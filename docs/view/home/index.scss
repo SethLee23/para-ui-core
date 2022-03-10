@@ -17,6 +17,21 @@
     color: #282c34;
   }
 
+  a {
+    color: #3666d6;
+    text-decoration: none;
+  }
+
+  ol {
+    list-style: disc;
+    padding-left: 30px;
+    color: #282c34;
+
+    li {
+      margin: 8px 0;
+    }
+  }
+
   table {
     border-collapse: collapse;
     border-spacing: 0;
