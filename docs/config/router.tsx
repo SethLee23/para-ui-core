@@ -48,6 +48,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             component: lazy(() => import('../view/textField'))
         },
         {label: '下拉框', type: 'router', path: '/dataEntry/select', component: lazy(() => import('../view/select'))},
+        {label: '下拉输入', type: 'router', path: '/dataEntry/selectInput', component: lazy(() => import('../view/selectInput'))},
         {label: '单选框', type: 'router', path: '/dataEntry/radio', component: lazy(() => import('../view/radio'))},
         {label: '多选框', type: 'router', path: '/dataEntry/checkbox', component: lazy(() => import('../view/checkbox'))},
         {

@@ -51,6 +51,8 @@ export interface TextFieldProps {
     type?: 'text' | 'number' | 'password';
     /** 多行文本行 */
     rows?: number;
+    /** 多行文本是否可拖动 */
+    resize?: boolean;
     /** 右侧图标 */
     rightIcon?: ReactNode;
     /** 是否显示右边图标 */
@@ -118,6 +120,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         selectPopoverClass,
         renderSelectItem,
         showSelectName = 'value',
+        resize = true,
         onBlur,
         onFocus,
         onChange,
@@ -603,6 +606,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         if (multiline) str += ' text-field-multiline';
         if (props.limitLength) str += ' text-field-limit-length';
         if (props.limitLength && valueCom && ((valueCom.toString()).length > props.limitLength)) str += ' text-field-limit';
+        if (resize) str += ' text-field-resize';
         return str;
     }
 

@@ -99,6 +99,7 @@
         & > textarea {
           width: 100% !important;
           padding: 12px;
+          resize: none;
         }
 
         & > input, & > textarea {
@@ -364,6 +365,19 @@
 
       & .text-field-content-after {
         line-height: 34px;
+      }
+    }
+  }
+
+  // 多文本可拖动
+  &.text-field-resize {
+    & > .text-field-content {
+      & > .text-field-content-within {
+        & > .text-field-content-within-input {
+          & > textarea {
+            resize: both;
+          }
+        }
       }
     }
   }
