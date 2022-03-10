@@ -14,6 +14,7 @@ export interface RouterConfig {
 export const router = async (): Promise<Array<RouterConfig>> => {
     return [
         {label: '主页', type: 'router', path: '/home', component: lazy(() => import('../view/home'))},
+        {label: '图标库', type: 'router', path: '/icons', component: lazy(() => import('../view/icons'))},
         // 通用
         {label: '通用', type: 'router', path: '/currency',},
         {label: '按钮', type: 'router', path: '/currency/button', component: lazy(() => import('../view/button'))},
