@@ -168,7 +168,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                         defaultValue={backData[name]}
                         disabled={disabled}
                         name={name}
-                        onChange={(val: number | string | null) => {
+                        onChange={(val: number | null) => {
                             validateFunction(val);
                         }}
                         {...inputProps}
