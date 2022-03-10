@@ -215,6 +215,19 @@ const ParaTable: FunctionComponent = () => {
     }
 
     return (
+        <Table
+            ctx={'demo'}
+            url={'/list'}
+            headData={headData3}
+            paramsCallback={(config: any, cb: any) => {
+                config.headers = {lin: '12'}
+                console.log(config, '123')
+                cb(JSON.parse(JSON.stringify(config)))
+            }}
+        />
+    )
+
+    return (
         <div className={'paraui-table-demo'}>
             <Title name={'表格'}>代码演示</Title>
             <CodeBox
@@ -308,6 +321,10 @@ const ParaTable: FunctionComponent = () => {
                         ctx={'demo'}
                         url={'/list'}
                         headData={headData3}
+                        paramsCallback={(config: any, cb: any) => {
+                            config.headers = {lin: '12'}
+                            cb(config)
+                        }}
                     />
                 </div>
             </CodeBox>

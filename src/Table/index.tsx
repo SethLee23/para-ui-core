@@ -267,7 +267,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                     if (paramsCallback) {
                         paramsCallback(obj, (handObj: ReqProps) => {
                             const handUrl: string = handGetReqParams(handObj);
-                            requestData({url: handUrl, ctx, method});
+                            requestData({...handObj, url: handUrl, ctx, method});
                         })
                     } else {
                         const handUrl: string = handGetReqParams(obj);
