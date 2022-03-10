@@ -20,7 +20,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             path: '/home',
             component: lazy(() => import('../view/home'))
         },
-        // {label: '图标', type: 'iframe', path: '/icons', url: 'http://fed.paraview.cn/para-ui-icons'},
+        {label: '图标库', type: 'router', path: '/icons', component: lazy(() => import('../view/icons'))},
         {label: '按钮', type: 'router', path: '/button', component: lazy(() => import('../view/button'))},
         {label: '按钮组', type: 'router', path: '/buttonGroup', component: lazy(() => import('../view/buttonGroup'))},
         {label: '容器', type: 'router', path: '/container', component: lazy(() => import('../view/container'))},
