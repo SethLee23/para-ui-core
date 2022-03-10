@@ -14,6 +14,7 @@ export type ImageUploadProps = Omit<UploadProps, 'type'>;
 const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProps) => {
     const {
         className,
+        style,
         onStart,
         onSuccess,
         onError,
@@ -191,7 +192,7 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
     };
 
     return (
-        <div className={clsx('paraui-upload-image', className)}>
+        <div className={clsx('paraui-upload-image', className)} style={style}>
             {renderUploadList()}
             {renderUploadSelector()}
         </div>

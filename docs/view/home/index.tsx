@@ -5,7 +5,7 @@ import {languages} from '../../locale/index'
 import Global from '../../context/global'
 import {Prism as SyntaxHighlighter} from 'react-syntax-highlighter';
 import './index.scss';
-import {materialDark, materialLight} from "react-syntax-highlighter/dist/esm/styles/prism";
+import {materialDark} from "react-syntax-highlighter/dist/esm/styles/prism";
 
 interface Props {
 
@@ -87,7 +87,7 @@ const Home: FunctionComponent = (props: Props) => {
             <h2>版本</h2>
             <div>
                 <span style={{verticalAlign: 'middle'}}>稳定版：</span>
-                <img style={{verticalAlign: 'middle'}}
+                <img style={{verticalAlign: 'middle', cursor: 'pointer'}}
                      src={`https://img.shields.io/npm/v/${window.ParaWeb.name}.svg?style=flat`} onClick={openNpm}></img>
             </div>
             <h2>安装</h2>
