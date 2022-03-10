@@ -4,9 +4,7 @@
  * @description 输入框
  */
 import React, {FunctionComponent, useState, useEffect, useRef, useMemo, ReactNode} from 'react';
-import {
-    Tooltip
-} from '@material-ui/core';
+import Tooltip from '../Tooltip';
 import AutoTips from '../AutoTips';
 import Loading from '../Loading';
 import Visibility from '@para-ui/icons/PreviewOpen';

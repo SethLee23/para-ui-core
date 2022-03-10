@@ -4,10 +4,8 @@
  * @description 下拉框
  */
 import React, {FunctionComponent, useState, useEffect, useRef, useMemo, ReactNode} from 'react';
-import {
-    Popover,
-    Tooltip,
-} from '@material-ui/core';
+import Popover from '../Popover';
+import Tooltip from '../Tooltip';
 import Down from '@para-ui/icons/Down';
 import Search from '@para-ui/icons/Search';
 import Check from '@para-ui/icons/Check';
