@@ -63,7 +63,7 @@ interface InputNumberProps {
     defaultValue?: number;
     /** 默认值 受控 */
     value?: number;
-    /** 改变事件 */
+    /** 改变事件 number / null */
     onChange?: (value: any) => void;
     /** 回车事件 */
     onEnter?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
