@@ -11,7 +11,7 @@ import Minus from "@para-ui/icons/Minus";
 import Plus from "@para-ui/icons/Plus";
 import './index.scss'
 
-interface InputNumberRcProps {
+interface InputNumberProps {
     /** 样式class */
     className?: string;
     /** style */
@@ -63,8 +63,8 @@ interface InputNumberRcProps {
     defaultValue?: number;
     /** 默认值 受控 */
     value?: number;
-    /** 改变事件 */
-    onChange?: (value: number | null) => void;
+    /** 改变事件 number / null */
+    onChange?: (value: any) => void;
     /** 回车事件 */
     onEnter?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
     /** 失去焦点 */
@@ -75,8 +75,7 @@ interface InputNumberRcProps {
     [name: string]: any;
 }
 
-
-export const InputNumberRc: FunctionComponent<InputNumberRcProps> = (props: InputNumberRcProps) => {
+export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNumberProps) => {
     const {
         className,
         style,
@@ -207,7 +206,7 @@ export const InputNumberRc: FunctionComponent<InputNumberRcProps> = (props: Inpu
         // 上下
         if (btnMode === 'tb') {
             if (bol) return (
-                <span className="tb-btn-bottom" onMouseDown={reduce}><Down/></span>
+                <span className="tb-btn-bottom" onMouseDown={reduce}><Down /></span>
             )
             return (
                 <div className="input-number-content-after"></div>
@@ -215,7 +214,7 @@ export const InputNumberRc: FunctionComponent<InputNumberRcProps> = (props: Inpu
         }
         // 左右
         if (btnMode === 'lr') {
-            if (bol) return <span className="reduce-btn" onMouseDown={reduce}><Minus/></span>
+            if (bol) return <span className="reduce-btn" onMouseDown={reduce}><Minus /></span>
             return (
                 <div className="input-number-content-after"></div>
             );
@@ -228,12 +227,12 @@ export const InputNumberRc: FunctionComponent<InputNumberRcProps> = (props: Inpu
         if (disabled || readOnly) return undefined;
         // 上下
         if (btnMode === 'tb') {
-            if (bol) return <span className="tb-btn-top" onMouseDown={add}><ExpandLess/></span>
+            if (bol) return <span className="tb-btn-top" onMouseDown={add}><ExpandLess /></span>
             return undefined;
         }
         // 左右
         if (btnMode === 'lr') {
-            if (bol) return <span className="add-btn" onMouseDown={add}><Plus/></span>;
+            if (bol) return <span className="add-btn" onMouseDown={add}><Plus /></span>;
             return (
                 <div className="input-number-content-before"></div>
             );
@@ -292,4 +291,4 @@ export const InputNumberRc: FunctionComponent<InputNumberRcProps> = (props: Inpu
 
 }
 
-export default InputNumberRc;
+export default InputNumber;

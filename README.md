@@ -1,3 +1,9 @@
+## 版本: 2.1.12
+
+    para-ui/core@2.1.12 发布
+        【Textfield】输入框修改错误时候,鼠标得到焦点后,边框还是蓝色
+        【Textfield, Select】下拉框的颜色
+
 ## 版本: 2.1.11
 
     para-ui/core@2.1.11 发布

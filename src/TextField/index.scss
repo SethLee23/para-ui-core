@@ -243,7 +243,7 @@
     }
 
     & > .text-field-content {
-      border-color: $C1;
+      border-color: $C1 !important;
 
       &:hover {
         border-color: $C1;
@@ -385,79 +385,81 @@
 
 // 下拉框搜索样式
 .paraui-text-field-select {
-  & > div {
-    max-width: none;
-    padding: 0;
-    background-color: white;
-    box-shadow: $boxShadow;
-    border-radius: $radius;
-    font-family: $font-family;
-    font-size: $small;
-    font-weight: $normal;
-
-    & > span {
-      color: white;
-    }
-
-    & .text-field-select-content {
-      max-height: 300px;
-      overflow: auto;
-
-      & > .text-field-select-content-item {
-        display: flex;
-        cursor: pointer;
-        color: $D1;
-        padding: 0 12px;
-
-        &:hover {
-          background-color: $B8;
-          color: $A5;
-        }
-
-        // keydown
-        &.text-field-select-content-item-keydown {
-          background-color: $B8;
-          color: $A5;
-        }
-      }
-
-      // loading
-      &.text-field-select-content-loading {
-        height: 100px;
-        position: relative;
-        overflow: hidden;
-      }
-    }
-  }
-
-  // 小
-  &.paraui-text-field-select-small {
+  &.paraui-tooltip {
     & > div {
+      max-width: none;
+      padding: 0;
+      background-color: white;
+      box-shadow: $boxShadow;
+      border-radius: $radius;
+      font-family: $font-family;
+      font-size: $small;
+      font-weight: $normal;
+
+      & > span {
+        color: white;
+      }
+
       & .text-field-select-content {
+        max-height: 300px;
+        overflow: auto;
+
         & > .text-field-select-content-item {
-          line-height: 28px;
+          display: flex;
+          cursor: pointer;
+          color: $D1;
+          padding: 0 12px;
+
+          &:hover {
+            background-color: $B8;
+            color: $A5;
+          }
+
+          // keydown
+          &.text-field-select-content-item-keydown {
+            background-color: $B8;
+            color: $A5;
+          }
+        }
+
+        // loading
+        &.text-field-select-content-loading {
+          height: 100px;
+          position: relative;
+          overflow: hidden;
         }
       }
     }
-  }
 
-  // 中
-  &.paraui-text-field-select-medium {
-    & > div {
-      & .text-field-select-content {
-        & > .text-field-select-content-item {
-          line-height: 32px;
+    // 小
+    &.paraui-text-field-select-small {
+      & > div {
+        & .text-field-select-content {
+          & > .text-field-select-content-item {
+            line-height: 28px;
+          }
         }
       }
     }
-  }
 
-  // 大
-  &.paraui-text-field-select-large {
-    & > div {
-      & .text-field-select-content {
-        & > .text-field-select-content-item {
-          line-height: 36px;
+    // 中
+    &.paraui-text-field-select-medium {
+      & > div {
+        & .text-field-select-content {
+          & > .text-field-select-content-item {
+            line-height: 32px;
+          }
+        }
+      }
+    }
+
+    // 大
+    &.paraui-text-field-select-large {
+      & > div {
+        & .text-field-select-content {
+          & > .text-field-select-content-item {
+            line-height: 36px;
+          }
         }
       }
     }
