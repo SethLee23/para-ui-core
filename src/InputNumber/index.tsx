@@ -11,7 +11,7 @@ import Minus from "@para-ui/icons/Minus";
 import Plus from "@para-ui/icons/Plus";
 import './index.scss'
 
-interface InputNumberRcProps {
+interface InputNumberProps {
     /** 样式class */
     className?: string;
     /** style */
@@ -64,7 +64,7 @@ interface InputNumberRcProps {
     /** 默认值 受控 */
     value?: number;
     /** 改变事件 */
-    onChange?: (value: number | string | null) => void;
+    onChange?: (value: any) => void;
     /** 回车事件 */
     onEnter?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
     /** 失去焦点 */
@@ -75,8 +75,7 @@ interface InputNumberRcProps {
     [name: string]: any;
 }
 
-
-export const InputNumberRc: FunctionComponent<InputNumberRcProps> = (props: InputNumberRcProps) => {
+export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNumberProps) => {
     const {
         className,
         style,
@@ -292,4 +291,4 @@ export const InputNumberRc: FunctionComponent<InputNumberRcProps> = (props: Inpu
 
 }
 
-export default InputNumberRc;
+export default InputNumber;
