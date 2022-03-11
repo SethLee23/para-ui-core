@@ -142,7 +142,7 @@ const apiData: RowsData = [
     {
         name: 'onChange',
         desc: '改变输入框',
-        type: '(value: number | string | null) => void'
+        type: '(value: number | null) => void'
     },
     {
         name: 'onEnter',
