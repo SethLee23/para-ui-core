@@ -7,15 +7,17 @@ import {
     StylesProvider,
     createGenerateClassName
 } from '@material-ui/core/styles';
+import GlobalContext, {GlobalContextProps} from '@para-ui/core/GlobalContext';
+import {GetLanguage} from '@paraview/lib';
+import {I18nData, i18nIntl} from "../GlobalContext/intl";
 import '../Styles/index.scss';
-// @ts-ignore
-// import GlobalContext from '@para-ui/core/GlobalContext';
-interface Props {
-    locale?: string;
+
+interface Props extends GlobalContextProps {
     children: ReactNode;
     theme?: ThemeOptions;
     seed?: string;
     productionPrefix?: string;
+    /***/
 }
 
 export const ParauiProvider = (props: Props) => {
@@ -30,15 +32,43 @@ export const ParauiProvider = (props: Props) => {
         theme = createMuiTheme({...props.theme});
     else
         theme = createMuiTheme({});
+
+    /**
+     * 国际化
+     * @param defI18nData 默认组件语言
+     * @param comName 组件名称
+     * @param id 键值
+     * */
+    const intlFormat = (comName: string, defI18nData: I18nData) => (ops: string | { id: string }, params?: object) => {
+        const lang = props.language || GetLanguage();
+        const locale = props.locale || {};
+        let i18nData = locale[lang] || {};
+        i18nData = {
+            [lang]: i18nData[comName] || {}
+        }
+        return i18nIntl({
+            ops,
+            i18nData,
+            lang,
+            params,
+            defI18nData
+        })
+    }
+
     return (
         <StylesProvider generateClassName={generateClassName} injectFirst={true}>
             <ThemeProvider theme={theme}>
-                {props.children}
-                {/*<GlobalContext.Provider*/}
-                {/*    value={{}}*/}
-                {/*>*/}
-                {/*    {props.children}*/}
-                {/*</GlobalContext.Provider>*/}
+                <GlobalContext.Provider
+                    value={
+                        {
+                            ...props,
+                            language: props.language || GetLanguage(),
+                            intlFormat
+                        }
+                    }
+                >
+                    {props.children}
+                </GlobalContext.Provider>
             </ThemeProvider>
         </StylesProvider>
     )

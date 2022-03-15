@@ -49,14 +49,52 @@ function App(props: IProps) {
                 Confirm
             }}>
             <IntlProvider locale={locale} defaultLocale={(defaultLocale as languages)} messages={locales[locale].pack}>
-                <ParaUIProvider>
+                <ParaUIProvider
+                    language={locale}
+                    locale={{
+                        zh: {
+                            Pagination: {
+                                total: '共{total}条',
+                                linePerPage: '每页行数',
+                                currentPage: '当前第{currentPage}页',
+                                jumpTo: '跳转到',
+                                page: '页'
+                            },
+                            Select: {
+                                searchPlaceholder: '请输入搜索名',
+                                selected: '已选中'
+                            },
+                            Table: {
+                                reset: '重置',
+                                determine: '确定'
+                            }
+                        },
+                        en: {
+                            Pagination: {
+                                total: 'Total {total}',
+                                linePerPage: 'Lines per page',
+                                currentPage: 'Current page {CurrentPage}',
+                                jumpTo: 'Jump to',
+                                page: 'page'
+                            },
+                            Select: {
+                                searchPlaceholder: 'Please enter a search name',
+                                selected: 'Selected'
+                            },
+                            Table: {
+                                reset: 'Reset',
+                                determine: 'Ok'
+                            }
+                        }
+                    }}
+                >
                     <Container
                         className="para-react"
-                        //topStyle={{height: '60px'}}
+                        topStyle={{height: '60px'}}
                         type={"ltrb"}
                         left={<Menu/>}
                         right={<Router/>}
-                        //top={<Header/>}
+                        top={<Header/>}
                     />
                 </ParaUIProvider>
             </IntlProvider>

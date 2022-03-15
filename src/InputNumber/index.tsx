@@ -11,7 +11,7 @@ import Minus from "@para-ui/icons/Minus";
 import Plus from "@para-ui/icons/Plus";
 import './index.scss'
 
-interface InputNumberProps {
+export interface InputNumberProps {
     /** 样式class */
     className?: string;
     /** style */
