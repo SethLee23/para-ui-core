@@ -1,3 +1,12 @@
+## 版本: 2.1.13
+
+    para-ui/core@2.1.13 发布
+        【InputNumber】导出InputNumberProps
+        【GlobalContext】增加国际化 language当前语言 locale国际化详情
+        【Pagination】国际化
+        【Select】国际化
+        【Table】国际化
+
 ## 版本: 2.1.12
 
     para-ui/core@2.1.12 发布

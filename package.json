@@ -1,7 +1,7 @@
 {
   "name": "@para-ui/core",
   "private": false,
-  "version": "2.1.12",
+  "version": "2.1.13",
   "main": "./index.js",
   "typings": "./index.d.ts",
   "description": "Powered by Para FED",
