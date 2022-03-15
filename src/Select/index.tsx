@@ -13,6 +13,9 @@ import CloseIcon from '@para-ui/icons/Close';
 import AutoTips from '../AutoTips';
 import Loading from '../Loading';
 import {DeepClone, UUID} from '@paraview/lib';
+import localeJson from './lang';
+import GlobalContext from "@para-ui/core/GlobalContext";
+import useFormatMessage from "../GlobalContext/useFormatMessage";
 import './index.scss';
 
 export interface SelectProps {
@@ -122,7 +125,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         size = 'large',
         labelMode = 'outside',
         placeholder = '',
-        searchPlaceholder = '请输入搜索名',
+        searchPlaceholder,
         label = '',
         input = false,
         disabled = false,
@@ -147,6 +150,10 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         onEnter,
         onEnterInput
     } = props;
+    const {
+        language,
+        locale
+    } = React.useContext(GlobalContext);
     const posDom: any = useRef(null);
     const [classOne] = useState<string>('select-' + UUID()); // 唯一class
     const [classOneSelect] = useState<string>('select-popover-' + UUID()); // 唯一class
@@ -162,6 +169,8 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const [overLineCom, setOverLineCom] = useState<boolean>(false); // 超出是否换行
     const [loading, setLoading] = useState<boolean>(false); // 下拉加载loading
     const textDom: any = useRef(null);
+
+    const intl = useFormatMessage('Select', localeJson);
 
     useEffect(() => {
         if (props.defaultValue !== undefined) {
@@ -977,7 +986,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 {loading && <Loading />}
             </div>
         )
-    }, [listCom, showName, showValue, valueCom, onChange, multiple, loading])
+    }, [listCom, showName, showValue, valueCom, onChange, multiple, loading, language, locale])
 
     // 下拉框popover memo
     const SelectPopoverMemo: ReactNode = useMemo(() => {
@@ -999,7 +1008,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                         <div className="select-popover-search">
                             <input
                                 {...searchInputProps}
-                                placeholder={searchPlaceholder}
+                                placeholder={searchPlaceholder || intl({id: 'searchPlaceholder'})}
                                 value={searchValue}
                                 onChange={changeSearch}
                                 onKeyDown={onKeyDownSearch}
@@ -1013,7 +1022,8 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 {SelectPopoverListMemo}
             </div>
         )
-    }, [open, posDom, listCom, childrenName, showValue, showName, valueCom, searchValue, search, classOneSelect, searchModel, multiple, searchPlaceholder, showSelect, loading, searchInputProps])
+    }, [open, posDom, listCom, childrenName, showValue, showName, valueCom, searchValue, search, classOneSelect, searchModel,
+        multiple, searchPlaceholder, showSelect, loading, searchInputProps, language, locale])
 
     // 更多popover memo
     const MorePopoverMemo = useMemo(() => {
@@ -1038,7 +1048,8 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             >
                 <div className="select-more">
                     <div className="select-more-title">
-                        <span>已选中</span>
+                        {/* 已选中 */}
+                        <span>{intl({id: 'selected'})}</span>
                         <span>({valueCom.length - Number(morePos)})</span>
                     </div>
                     <div className="select-more-content">
@@ -1062,7 +1073,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 </div>
             </Popover>
         )
-    }, [openMore, valueCom, morePos, listJson, disabled, showName, morePopoverClassName, size])
+    }, [openMore, valueCom, morePos, listJson, disabled, showName, morePopoverClassName, size, language, locale])
 
     return (
         <div className={handClass()} style={style}>

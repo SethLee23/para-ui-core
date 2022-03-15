@@ -22,6 +22,9 @@ import AutoTips from '../AutoTips';
 import {TableHeadProps} from './tableHeadInterface';
 import {HeadDataProps} from './interface';
 import {DeepClone} from '@paraview/lib';
+import localeJson from './lang';
+import GlobalContext from "@para-ui/core/GlobalContext";
+import useFormatMessage from "../GlobalContext/useFormatMessage";
 
 export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadProps) => {
     const {
@@ -47,6 +50,10 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         outsideShowColumns,
         fixedTable
     } = props;
+    const {
+        language,
+        locale
+    } = React.useContext(GlobalContext);
     const [indeterminate, setIndeterminate] = useState<boolean>(false); // 半选中
     const [checked, setChecked] = useState<boolean>(false); // 选中
     const [anchorElColums, setAnchorElColums] = useState<HTMLTableCellElement | HTMLButtonElement | null>(null); // 显示列定位元素
@@ -54,6 +61,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     const [headDataJson, setHeadDataJson] = useState<any>({}); // 显示列json
     const [filterHead, setFilterHead] = useState<any>({}); // 过滤项当前表头数据
     const [selectFilterCom, setSelectFilterCom] = useState<any>({}); // 过滤项当前选中值
+
+    const intl = useFormatMessage('Table', localeJson);
 
     useEffect(() => {
         // 全选
@@ -398,11 +407,12 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         }
                     </div>
                     <div className="show-colums-select-footer">
+                        {/* 重置 */}
                         <Button
                             variant="outlined"
                             startIcon={<Reset />}
                             onClick={resetShowList}
-                        >重置</Button>
+                        >{intl({id: 'reset'})}</Button>
                     </div>
                 </div>
             </Popover>
@@ -454,8 +464,12 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         }
                     </div>
                     <div className="filter-select-footer">
-                        <Button startIcon={<Reset />} onClick={filterFunc('reset')} variant="outlined">重置</Button>
-                        <Button startIcon={<Complete />} onClick={filterFunc('confirm')} variant="outlined">确定</Button>
+                        {/* 重置 */}
+                        <Button startIcon={<Reset />} onClick={filterFunc('reset')}
+                            variant="outlined">{intl({id: 'reset'})}</Button>
+                        {/* 确定 */}
+                        <Button startIcon={<Complete />} onClick={filterFunc('confirm')}
+                            variant="outlined">{intl({id: 'determine'})}</Button>
                     </div>
                 </div>
             </Popover>

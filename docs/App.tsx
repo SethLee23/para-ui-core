@@ -59,6 +59,14 @@ function App(props: IProps) {
                                 currentPage: '当前第{currentPage}页',
                                 jumpTo: '跳转到',
                                 page: '页'
+                            },
+                            Select: {
+                                searchPlaceholder: '请输入搜索名',
+                                selected: '已选中'
+                            },
+                            Table: {
+                                reset: '重置',
+                                determine: '确定'
                             }
                         },
                         en: {
@@ -68,6 +76,14 @@ function App(props: IProps) {
                                 currentPage: 'Current page {CurrentPage}',
                                 jumpTo: 'Jump to',
                                 page: 'page'
+                            },
+                            Select: {
+                                searchPlaceholder: 'Please enter a search name',
+                                selected: 'Selected'
+                            },
+                            Table: {
+                                reset: 'Reset',
+                                determine: 'Ok'
                             }
                         }
                     }}
