@@ -49,14 +49,36 @@ function App(props: IProps) {
                 Confirm
             }}>
             <IntlProvider locale={locale} defaultLocale={(defaultLocale as languages)} messages={locales[locale].pack}>
-                <ParaUIProvider>
+                <ParaUIProvider
+                    language={locale}
+                    locale={{
+                        zh: {
+                            Pagination: {
+                                total: '共{total}条',
+                                linePerPage: '每页行数',
+                                currentPage: '当前第{currentPage}页',
+                                jumpTo: '跳转到',
+                                page: '页'
+                            }
+                        },
+                        en: {
+                            Pagination: {
+                                total: 'Total {total}',
+                                linePerPage: 'Lines per page',
+                                currentPage: 'Current page {CurrentPage}',
+                                jumpTo: 'Jump to',
+                                page: 'page'
+                            }
+                        }
+                    }}
+                >
                     <Container
                         className="para-react"
-                        //topStyle={{height: '60px'}}
+                        topStyle={{height: '60px'}}
                         type={"ltrb"}
                         left={<Menu/>}
                         right={<Router/>}
-                        //top={<Header/>}
+                        top={<Header/>}
                     />
                 </ParaUIProvider>
             </IntlProvider>
