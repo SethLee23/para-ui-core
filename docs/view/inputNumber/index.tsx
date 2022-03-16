@@ -1,6 +1,7 @@
 import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import InputNumber from 'src/InputNumber';
+import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicInputNumber, limitInputNumber, sizeInputNumber} from './codeString';
@@ -8,7 +9,7 @@ import apiData from './api';
 import './index.scss';
 
 const ParaInputNumber: FunctionComponent = () => {
-    const [val, setVal] = useState<number>();
+    const [val, setVal] = useState<number>(15);
     const [val1, setVal1] = useState<number>();
     const [val2, setVal2] = useState<number>();
 
@@ -18,7 +19,7 @@ const ParaInputNumber: FunctionComponent = () => {
     }
 
     const change1 = (val: any) => {
-        console.log(val);
+        console.log(val, 'change1');
         setVal1(val);
     }
 

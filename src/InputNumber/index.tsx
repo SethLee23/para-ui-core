@@ -3,302 +3,292 @@
  * @date 2021/8/11 13:53
  * @description 数字输入框
  */
-import React, {FunctionComponent, useState, useEffect, useRef} from 'react';
+import React, {FunctionComponent, useState, useEffect, useRef, ReactNode, useMemo} from 'react';
+import RcInputNumber from 'rc-input-number';
 import ExpandLess from "@para-ui/icons/Up";
 import Down from "@para-ui/icons/Down";
 import Minus from "@para-ui/icons/Minus";
 import Plus from "@para-ui/icons/Plus";
-import TextField, {TextFieldProps} from "../TextField";
 import './index.scss'
 
-export interface InputNumberProps extends Omit<TextFieldProps, 'onChange' | 'defaultValue' | 'value'> {
+export interface InputNumberProps {
+    /** 样式class */
+    className?: string;
+    /** style */
+    style?: React.CSSProperties;
+    /** 大小 */
+    size?: 'small' | 'medium' | 'large';
     /** 间隔 */
     step?: number;
     /** 最大值 */
     max?: number;
     /** 最小值 */
     min?: number;
+    /** 标题 */
+    label?: ReactNode;
+    /** 标题在外,还是在内 */
+    labelMode?: 'outside' | 'inside';
+    /** 标题提示 */
+    labelSign?: ReactNode;
+    /** 提示语 */
+    placeholder?: ReactNode;
     /** 按钮模式 左右/上下/无 */
-    btnMode?: 'lr' | 'tb' | 'none',
-    /** 输入框值 不受控 */
-    defaultValue?: number | null;
-    /** 输入框值 受控 */
-    value?: number | null;
-    /** 禁止输入字符 */
-    disabledStr?: (string | number)[];
+    btnMode?: 'lr' | 'tb' | 'none';
+    /** 是否禁用 */
+    disabled?: boolean;
     /** 禁用加 */
     disabledAdd?: boolean;
     /** 禁用减 */
     disabledReduce?: boolean;
-    /** 改变值 */
-    onChange?: (val: any, event: any) => void;
-}
+    /** 是否必填 */
+    required?: boolean;
+    /** 是否显示错误 */
+    error?: boolean;
+    /** 错误提示 */
+    helperText?: ReactNode;
+    /** 是否启用键盘快捷行为 */
+    keyboard?: boolean;
+    /** 是否自动获取焦点 */
+    autoFocus?: boolean;
+    /** 只读 */
+    readOnly?: boolean;
+    /** 指定输入框展示值的格式 */
+    formatter?: (value: number | string, info: {
+        userTyping: boolean;
+        input: string;
+    }) => string;
+    /** 指定从 formatter 里转换回数字的方式，和 formatter 搭配使用 */
+    parser?: (displayValue: string) => number;
+    /** 默认值 不受控 */
+    defaultValue?: number;
+    /** 默认值 受控 */
+    value?: number;
+    /** 改变事件 number / null */
+    onChange?: (value: any) => void;
+    /** 回车事件 */
+    onEnter?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+    /** 失去焦点 */
+    onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
+    /** 得到焦点 */
+    onFocus?: (event: React.FocusEvent<HTMLInputElement>) => void;
 
-// 加
-function accAdd(arg1: number, arg2: number) {
-    if (isNaN(arg1)) {
-        arg1 = 0;
-    }
-    if (isNaN(arg2)) {
-        arg2 = 0;
-    }
-    arg1 = Number(arg1);
-    arg2 = Number(arg2);
-    var r1, r2, m, c;
-    try {
-        r1 = arg1.toString().split(".")[1].length;
-    } catch (e) {
-        r1 = 0;
-    }
-    try {
-        r2 = arg2.toString().split(".")[1].length;
-    } catch (e) {
-        r2 = 0;
-    }
-    c = Math.abs(r1 - r2);
-    m = Math.pow(10, Math.max(r1, r2));
-    if (c > 0) {
-        var cm = Math.pow(10, c);
-        if (r1 > r2) {
-            arg1 = Number(arg1.toString().replace(".", ""));
-            arg2 = Number(arg2.toString().replace(".", "")) * cm;
-        } else {
-            arg1 = Number(arg1.toString().replace(".", "")) * cm;
-            arg2 = Number(arg2.toString().replace(".", ""));
-        }
-    } else {
-        arg1 = Number(arg1.toString().replace(".", ""));
-        arg2 = Number(arg2.toString().replace(".", ""));
-    }
-    return (arg1 + arg2) / m;
-}
-
-// 减
-function accSub(arg1: number, arg2: number) {
-    if (isNaN(arg1)) {
-        arg1 = 0;
-    }
-    if (isNaN(arg2)) {
-        arg2 = 0;
-    }
-    arg1 = Number(arg1);
-    arg2 = Number(arg2);
-
-    var r1, r2, m, n;
-    try {
-        r1 = arg1.toString().split(".")[1].length;
-    } catch (e) {
-        r1 = 0;
-    }
-    try {
-        r2 = arg2.toString().split(".")[1].length;
-    } catch (e) {
-        r2 = 0;
-    }
-    m = Math.pow(10, Math.max(r1, r2)); //last modify by deeka //动态控制精度长度
-    n = (r1 >= r2) ? r1 : r2;
-    return ((arg1 * m - arg2 * m) / m).toFixed(n);
+    [name: string]: any;
 }
 
 export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNumberProps) => {
     const {
         className,
         style,
-        max,
+        step,
         min,
-        defaultValue,
-        value,
+        max,
         size = 'large',
+        placeholder = '',
+        label = '',
+        labelMode = 'outside',
+        labelSign,
         btnMode = 'tb',
         disabled = false,
-        disabledStr,
+        readOnly = false,
         disabledAdd = false,
         disabledReduce = false,
+        required = false,
+        error = false,
+        helperText = '',
+        keyboard = true,
+        autoFocus = false,
+        formatter,
+        parser,
+        value,
         onChange,
-        step = 1,
-        onKeydown,
         onEnter,
+        onBlur,
         onFocus,
         ...otherProps
     } = props;
-    const [valueCom, setValueCom] = useState<number | null>();
+    const [focus, setFocus] = useState<boolean>(false); // 是否获取焦点
+    const [valueCom, setValueCom] = useState<number>();
+    const inputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
-        if (props.defaultValue !== undefined) {
-            setValueCom(props.defaultValue);
-        }
+        if (props.defaultValue !== undefined) setValueCom(props.defaultValue);
     }, [])
 
+    // 监听value
     useEffect(() => {
         if (value !== undefined) {
             setValueCom(value);
         }
     }, [value])
 
-    const limitHand = (val: number) => {
-        // 存在最小值,切当前值小于最小值,那么最小值赋值给val
-        if (min !== undefined && Number(val) < min) {
-            val = min;
-        }
-        // 存在最大值,切当前值大于最大值,那么最大值赋值给val
-        if (max !== undefined && Number(val) > max) {
-            val = max;
-        }
-        return val;
+    const handValue = () => {
+        if (props.value === undefined) return valueCom;
+        return value;
     }
 
-    /**
-     * 加
-     * @param event 元素
-     */
-    const add = (event: any) => {
-        if (disabled || disabledAdd || (valueCom && max !== undefined && valueCom >= max)) return;
-        let val = accAdd(Number(valueCom || ''), step);
-        val = limitHand(val);
-        // 处理后的值跟上一次的值一样,不返回
-        if (val === valueCom) {
-            return;
+    const add = (e: any) => {
+        if (disabled || disabledAdd || readOnly) {
+            e.stopPropagation()
         }
-        if (props.value === undefined) setValueCom(val);
-        onChange && onChange(val, event);
     }
 
-    /**
-     * 减
-     * @param event 元素
-     */
-    const reduce = (event: any) => {
-        if (disabled || disabledReduce || (valueCom && min !== undefined && valueCom <= min)) return;
-        let val = Number(accSub(Number(valueCom || ''), step));
-        val = limitHand(val);
-        // 处理后的值跟上一次的值一样,不返回
-        if (val === valueCom) {
-            return;
+    const reduce = (e: any) => {
+        if (disabled || disabledReduce || readOnly) {
+            e.stopPropagation()
         }
-        if (props.value === undefined) setValueCom(val);
-        onChange && onChange(val, event);
+    }
+
+    const clickPlaceholder = () => {
+        if (disabled || readOnly) return;
+        const dom: any = inputRef && inputRef.current;
+        dom.focus();
+    }
+
+    /** 得到焦点 */
+    const onFocusCom = (event: React.FocusEvent<HTMLInputElement>) => {
+        setFocus(true);
+        onFocus && onFocus(event);
+    }
+
+    /** 失去焦点 */
+    const onBlurCom = (event: React.FocusEvent<HTMLInputElement>) => {
+        setFocus(false);
+        onBlur && onBlur(event);
+    }
+
+    /** 改变事件 */
+    const onChangeCom = (val: any) => {
+        if (props.value === undefined) {
+            setValueCom(val);
+        }
+        onChange && onChange(val);
+    }
+
+    /** 外标题 */
+    const outSideMemo = useMemo(() => {
+        const showTag: boolean = Boolean(required || labelSign || label);
+        if (labelMode === 'outside' && showTag) {
+            return (
+                <label className="input-number-label">
+                    <>{label}</>
+                    {required && <span className="input-number-required">*</span>}
+                    {labelSign && <span>{labelSign}</span>}
+                </label>
+            )
+        }
+        return null;
+    }, [labelMode, label, labelSign, required])
+
+    /** 处理placeholder, 内标题 */
+    const handPlaceholderLabel = () => {
+        const val = handValue();
+        if (focus || (val !== undefined && val !== null)) return undefined; // 得到焦点不显示 或者 (存在val值)
+        const handPlaceholderCom = () => {
+            if (labelMode === 'outside') return placeholder; // 外标题只返回placeholder
+            return (
+                <>
+                    {label || placeholder}
+                    {required && <span className="input-number-required">*</span>}
+                    {labelSign && <span>{labelSign}</span>}
+                </>
+            )
+        }
+        return (
+            <span className="input-number-label-placeholder" onClick={clickPlaceholder}>
+                {handPlaceholderCom()}
+            </span>
+        )
     }
 
     // 后
-    const addonAfterDom = () => {
-        if (disabled) return undefined;
+    const addonAfterDom = (bol?: boolean) => {
+        if (disabled || readOnly) return undefined;
         // 上下
         if (btnMode === 'tb') {
+            if (bol) return (
+                <span className="tb-btn-bottom" onMouseDown={reduce}><Down /></span>
+            )
             return (
-                <div className="tb-btn">
-                    <span className="tb-btn-top" onClick={add}><ExpandLess /></span>
-                    <span className="tb-btn-bottom" onClick={reduce}><Down /></span>
-                </div>
+                <div className="input-number-content-after"></div>
             )
         }
         // 左右
         if (btnMode === 'lr') {
-            return <span className="reduce-btn" onClick={reduce}><Minus /></span>;
+            if (bol) return <span className="reduce-btn" onMouseDown={reduce}><Minus /></span>
+            return (
+                <div className="input-number-content-after"></div>
+            );
         }
         return undefined;
     }
 
     // 前
-    const addonBeforeDom = () => {
-        if (disabled) return undefined;
+    const addonBeforeDom = (bol?: boolean) => {
+        if (disabled || readOnly) return undefined;
         // 上下
         if (btnMode === 'tb') {
+            if (bol) return <span className="tb-btn-top" onMouseDown={add}><ExpandLess /></span>
             return undefined;
         }
         // 左右
         if (btnMode === 'lr') {
-            return <span className="add-btn" onClick={add}><Plus /></span>;
+            if (bol) return <span className="add-btn" onMouseDown={add}><Plus /></span>;
+            return (
+                <div className="input-number-content-before"></div>
+            );
         }
         return undefined;
     }
 
-    /**
-     * 键盘按下
-     * @param event {React.KeyboardEvent<HTMLInputElement>} 元素
-     */
-    const onKeyDownCom = (event: React.KeyboardEvent<HTMLInputElement>) => {
-        if (disabledStr) {
-            for (let i = 0, l = disabledStr.length; i < l; i++) {
-                const item: string | number = disabledStr[i];
-                if (event.key === item) {
-                    event.preventDefault();
-                }
-            }
-        }
-        if (event.keyCode === 13) onEnter && onEnter(event);
-        onKeydown && onKeydown(event);
-    }
-
-    /**
-     * 改变输入框
-     * @param event {React.ChangeEvent<HTMLInputElement>} 元素
-     */
-    const onChangeCom = (event: React.ChangeEvent<HTMLInputElement>) => {
-        let val: any = event.target.value;
-        if (val === '') val = null;
-        if (val) val = Number(val);
-        val = limitHand(val);
-        if (val === valueCom) {
-            return;
-        }
-        if (props.value === undefined) setValueCom(val);
-        onChange && onChange(val, event);
-    }
-
-    /**
-     * 得到焦点
-     * @param e
-     */
-    const onFocusCom = (e: React.FocusEvent<HTMLInputElement>) => {
-        if (valueCom !== undefined) {
-            const val = limitHand(Number(valueCom));
-            if (valueCom !== val) {
-                if (props.value === undefined) setValueCom(val);
-                onChange && onChange(val, e);
-            }
-        }
-        onFocus && onFocus(e);
-    }
-
-    /**
-     * 处理class
-     * @return {string}
-     */
-    const handClass = (): string => {
+    /** 处理class */
+    const handClass = () => {
         let str: string = 'paraui-input-number';
         if (className) str += ' ' + className;
-        if (size) str += ' input-number-' + size;
-        if (disabled) str += ' input-number-disabled';
-        if (disabledAdd || ((valueCom !== undefined && valueCom !== null) && max !== undefined && valueCom >= max))
-            str += ' input-number-disabled-add';
-        if (disabledReduce || ((valueCom !== undefined && valueCom !== null) && min !== undefined && valueCom <= min))
-            str += ' input-number-disabled-reduce';
-        if (btnMode) str += ' input-number-' + btnMode;
-        if ((valueCom !== undefined && valueCom !== null) && ((max !== undefined && valueCom > max) || (min !== undefined && valueCom < min))) {
-            str += ' input-number-limit';
-        }
+        if (size) str += ' paraui-input-number-' + size;
+        if (btnMode) str += ' paraui-input-number-' + btnMode;
+        if (focus) str += ' paraui-input-number-focus';
+        if (disabled) str += ' paraui-input-number-disabled';
+        if (disabledAdd) str += ' paraui-input-number-disabled-add';
+        if (disabledReduce) str += ' paraui-input-number-disabled-reduce';
+        if (error) str += ' paraui-input-number-error';
         return str;
     }
 
     return (
         <div className={handClass()} style={style}>
-            <TextField
-                {...otherProps}
-                step={step}
-                value={(valueCom === undefined || valueCom === null) ? '' : valueCom}
-                type={"number"}
-                size={size}
-                disabled={disabled}
-                addonAfter={addonAfterDom()}
-                addonBefore={addonBeforeDom()}
-                onChange={onChangeCom}
-                onKeyDown={onKeyDownCom}
-                onFocus={onFocusCom}
-                min={min}
-                max={max}
-            />
+            {outSideMemo}
+            <div className="input-number-content">
+                {addonBeforeDom()}
+                <div className="input-number-content-within">
+                    <RcInputNumber
+                        ref={inputRef}
+                        step={step}
+                        min={min}
+                        max={max}
+                        keyboard={keyboard}
+                        disabled={disabled}
+                        value={handValue()}
+                        autoFocus={autoFocus}
+                        readOnly={readOnly}
+                        formatter={formatter as any}
+                        parser={parser as any}
+                        prefixCls={'paraui-input-number-rc'}
+                        upHandler={addonBeforeDom(true)}
+                        downHandler={addonAfterDom(true)}
+                        onChange={onChangeCom}
+                        onFocus={onFocusCom}
+                        onBlur={onBlurCom}
+                        onPressEnter={onEnter}
+                        {...otherProps}
+                    />
+                    {handPlaceholderLabel()}
+                </div>
+                {addonAfterDom()}
+            </div>
+            {helperText && <p className="input-number-error-text">{helperText}</p>}
         </div>
-    );
+    )
+
 }
 
 export default InputNumber;

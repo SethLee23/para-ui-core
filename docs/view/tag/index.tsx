@@ -4,7 +4,7 @@ import Tag, {TagGroup} from 'src/Tag';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicTag, tagWithIcon, tagClosable, presetTag, customColor, tagGroupCode} from './codeString';
-import apiData from './api';
+import apiData, {tagGroupApiData} from './api';
 import Accelerate from "@para-ui/icons/Accelerate";
 import './index.scss';
 
@@ -26,8 +26,13 @@ const ParaTag: FunctionComponent = () => {
         }
     ];
 
+    const tagDataStr = ['a', 'b', 'c'];
+
     const handleClose = (e: React.MouseEvent) => {
         console.log('Clicked close', e);
+    };
+    const handleChange = (data: unknown, value: string[]) => {
+        console.log('onChange:::', data, value);
     };
 
     return (
@@ -65,16 +70,20 @@ const ParaTag: FunctionComponent = () => {
             </CodeBox>
             <CodeBox code={tagGroupCode} title={'标签组'} description={'提供方便使用的标签组'}>
                 <TagGroup data={tagData}
-                          onChange={(data: any, value) => {
-                              console.log('onchange::', data, value);
-                          }}
+                          onChange={handleChange}
                           increased
-                          increasedTag={{
-                              text: ''
-                          }}
+                          increasedTag={{text: ''}}
+                />
+                <br/>
+                <TagGroup data={tagDataStr}
+                          onChange={handleChange}
+                          increased
+                          increasedTag={{text: '请输入'}}
+                          defaultInputValue={'/'}
                 />
             </CodeBox>
-            <APITable data={apiData}/>
+            <APITable data={apiData} subTitle={'Tag props'}/>
+            <APITable data={tagGroupApiData} showApi={false} subTitle={'TagGroup props'}/>
         </div>
     );
 };

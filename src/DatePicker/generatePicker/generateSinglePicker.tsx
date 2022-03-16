@@ -7,16 +7,17 @@ import CloseCircleFilled from '@para-ui/icons/CloseCircleF';
 import CloseCircleOutlined from '@para-ui/icons/CloseCircle';
 import DateIcon from '@para-ui/icons/Calendar';
 import TimeIcon from '@para-ui/icons/Time';
-import {getPlaceholder, getPrefixCls, getTimeProps, formatPickerValue} from '../util';
+import {getPlaceholder, getPrefixCls, getTimeProps, formatPickerValue, mergedLocale} from '../util';
 import {
     PickerProps,
     PickerLocale,
     PickerDateProps,
     PickerTimeProps,
-    ELocale,
     Components,
     pickerFormatMap
 } from '.';
+import ELocale from '../lang';
+import GlobalContext from "@para-ui/core/GlobalContext";
 
 //picker
 export default function generatePicker<DateType>(generateConfig: GenerateConfig<DateType>) {
@@ -29,6 +30,8 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
             constructor(props: InnerPickerProps) {
                 super(props);
             }
+
+            static contextType = GlobalContext;
 
             focus = () => {
                 if (this.pickerRef.current) {
@@ -123,10 +126,17 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
             };
 
             render() {
-                let locale = ELocale[(this.props as any).locale || 'zh'];
+                let {language, locale} = this.context;
+                let outerLocale: any = {};
+                if (locale) {
+                    let t = locale[language || 'zh'];
+                    if (t) outerLocale = t['DatePicker'];
+                }
+                let defaultLocale: any = (ELocale as any)[language || 'zh'];
+                let newLocale = mergedLocale(outerLocale, defaultLocale);
                 return (
                     <>
-                        {this.renderPicker(locale)}
+                        {this.renderPicker(newLocale)}
                     </>
                 );
             }

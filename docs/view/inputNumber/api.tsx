@@ -67,11 +67,6 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
-        name: 'disabledStr',
-        desc: '禁止输入字符',
-        type: '(string | number)[]',
-    },
-    {
         name: 'required',
         desc: '是否必填',
         type: 'boolean',
@@ -114,6 +109,31 @@ const apiData: RowsData = [
         type: 'number'
     },
     {
+        name: 'keyboard',
+        desc: '是否启用键盘快捷行为',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'readOnly',
+        desc: '只读',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'formatter',
+        desc: '指定输入框展示值的格式',
+        type: '(value: number | string, info: {\n' +
+            '        userTyping: boolean;\n' +
+            '        input: string;\n' +
+            '    }) => string'
+    },
+    {
+        name: 'parser',
+        desc: '指定从 formatter 里转换回数字的方式，和 formatter 搭配使用',
+        type: '(displayValue: string) => number'
+    },
+    {
         name: 'autoFocus',
         desc: '是否得到焦点',
         type: 'boolean',
@@ -122,23 +142,23 @@ const apiData: RowsData = [
     {
         name: 'onChange',
         desc: '改变输入框',
-        type: '(val: any, event: any) => void'
-    },
-    {
-        name: 'onKeydown',
-        desc: '键盘按下',
-        type: '(event: React.KeyboardEvent<HTMLInputElement>) => void'
-    },
-    {
-        name: 'onKeyUp',
-        desc: '键盘抬起',
-        type: '(event: React.KeyboardEvent<HTMLInputElement>) => void'
+        type: '(value: number | null) => void'
     },
     {
         name: 'onEnter',
         desc: '回车事件',
         type: '(event: React.KeyboardEvent<HTMLInputElement>) => void'
     },
+    {
+        name: 'onBlur',
+        desc: '失去焦点',
+        type: '(event: React.FocusEvent<HTMLInputElement>) => void'
+    },
+    {
+        name: 'onFocus',
+        desc: '得到焦点',
+        type: '(event: React.FocusEvent<HTMLInputElement>) => void'
+    }
 ];
 
 export default apiData;

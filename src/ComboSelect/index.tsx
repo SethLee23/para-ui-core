@@ -12,6 +12,9 @@ import clsx from "clsx";
 import TabsComboSelect, {TabsComboSelectProps} from "./WithTabsCombo";
 import {getReplaceField, toArray} from './utils';
 import {DeepClone} from '@paraview/lib';
+import GlobalContext from "@para-ui/core/GlobalContext";
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
 import './index.scss';
 
 //组合选择器
@@ -24,6 +27,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         disabled = false,
         allowClear = false,
         className,
+        style,
         maxHeight = 400,
         popoverClassName,
         size = 'medium',
@@ -60,6 +64,10 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         action
     } = props;
 
+    const {
+        language,
+        locale
+    } = React.useContext(GlobalContext);
     const selectRef = useRef<HTMLElement>();
     const [open, setOpen] = useState<boolean>(false); //打开popover
     const [checkKeys, setCheckKeys] = useState<any>([]); //选中key
@@ -72,9 +80,13 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     const originValueRef = useRef<SelectedOptions>([]); // 保存value
     const hasPopup = useRef<boolean>(false); //显示弹框
     const popUpNodeRef = useRef<HTMLDivElement>(); //popup dom
+    const popperRef = useRef<any>(); //popper instance
+    const popperTimer = useRef<any>(); //popper 定时器
+    const [isEmpty, setIsEmpty] = useState<boolean>(false); // no data
     const mergedReplaceF = getReplaceField(mode, replaceFields, TableProps, TreeProps); //替换字段
     const {key: fieldKey = '', title: fieldTitle = ''} = mergedReplaceF;
     const {outputKey = 'key', outputTitle = 'label'} = outputFields || {};
+    const intl = useFormatMessage('ComboSelect', localeJson);
 
     //选择框点击
     const handleSelectorClick = (event: React.ChangeEvent<{}>) => {
@@ -189,7 +201,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         if (helpTextNode) {
             helpTextStyle.marginTop = -helpTextNode.offsetHeight + 'px';
         }
-        return {width: w, maxHeight: `${h}px`, overflow: 'auto', ...helpTextStyle};
+        return {width: w, [mode === 'table' ? 'height' : 'maxHeight']: `${h}px`, overflow: 'auto', ...helpTextStyle};
     };
 
     //select className
@@ -257,7 +269,8 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
 
     //渲染placeholder
     const renderPlaceholder = () => {
-        return (!checkList?.length && <span className={'paraui-comboselect-placeholder'}>{placeholder || '请选择'}</span>);
+        return (!checkList?.length &&
+            <span className={'paraui-comboselect-placeholder'}>{placeholder ?? intl({id: 'pleaseSelect'})}</span>);
     };
 
     //渲染搜索
@@ -267,7 +280,8 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 <span className={'paraui-comboselect-search-icon'} onClick={() => handleEnterSearch(null, 'click')}>
                     <SearchIcon/>
                 </span>
-                <input placeholder={searchPlaceholder || '请输入'} className={'paraui-comboselect-search-input'}
+                <input placeholder={searchPlaceholder ?? intl({id: 'searchPlaceholder'})}
+                       className={'paraui-comboselect-search-input'}
                        onChange={handleInputChange}
                        value={inputValue}
                        onKeyUp={(evt: React.KeyboardEvent<HTMLInputElement>) => handleEnterSearch(evt, 'enter')}/>
@@ -289,11 +303,11 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                         variant="outlined"
                         size={'small'}
 
-                >取消</Button>
+                >{intl({id: 'cancel'})}</Button>
                 <Button variant="outlined"
                         onClick={(evt: React.MouseEvent) => handlePopoverDone(evt, true)}
                         size={'small'}
-                >确定</Button>
+                >{intl({id: 'ok'})}</Button>
             </div>
         );
     };
@@ -308,7 +322,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         }
         return (
             <div className={'paraui-comboselect-fullPath'}>
-                <span>完整路径</span>
+                <span>{intl({id: 'fullPath'})}</span>
                 {fullPath[fullPathKey as string]}
             </div>
         );
@@ -456,6 +470,42 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         return paramsCallback?.(P) || P;
     };
 
+    //table request callback 暂时保留
+    const tableRequestCallback = (data: any, callback: Function) => {
+        let tData = data;
+        let {requestCallback, pagination} = TableProps ?? {};
+        if (requestCallback) {
+            requestCallback(tData, (t: any) => {
+                tData = t;
+            });
+        }
+        if (pagination) {
+            setIsEmpty(!tData?.data?.list?.length);
+        } else {
+            setIsEmpty(!tData?.data?.length);
+        }
+        callback(tData);
+    };
+
+    //tree request callback
+    const treeRequestCallback = (data: any) => {
+        let tData = data;
+        let {requestCallback, pagination} = TreeProps ?? {};
+        if (requestCallback) {
+            tData = requestCallback(tData);
+        }
+        if (pagination) {
+            setIsEmpty(!tData?.list?.length);
+        } else {
+            setIsEmpty(!tData?.length);
+        }
+        popperTimer.current = setTimeout(() => {
+            clearTimeout(popperTimer.current);
+            popperRef.current?.update();
+        });
+        return tData || [];
+    };
+
     //表格组件
     const tableMemo = useMemo(() => {
         if (mode !== 'table') return null;
@@ -475,9 +525,11 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 <Table
                     {...reqOpts}
                     {...TableProps}
+                    // requestCallback={tableRequestCallback}
                     check={checkable}
                     radio={!checkable}
                     rowKey={fieldKey}
+                    paginationType={'simple'}
                     setCheck={handleChecked}
                     setRadio={handleTableRadio}
                     checkDefaultValue={checkKeys}
@@ -492,6 +544,12 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     //树组件
     const treeMemo = useMemo(() => {
         if (!['tree', 'list'].includes(mode)) return null;
+        //no data
+        if (isEmpty || (TreeProps && Array.isArray(TreeProps.treeData) && !TreeProps.treeData.length)) {
+            if (isEmpty) setIsEmpty(false);
+            return <div className='paraui-comboselect-popover-empty'>暂无选项</div>;
+        }
+
         let reqOpts = {
             url,
             ctx,
@@ -519,6 +577,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 <Tree
                     {...reqOpts}
                     {...TreeProps}
+                    requestCallback={treeRequestCallback}
                     replaceFields={mergedReplaceF}
                     checkable={checkable}
                     radioable={!checkable}
@@ -530,7 +589,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 />
             </div>
         );
-    }, [checkKeys, refresh, params, searchKey, inRefresh]);
+    }, [checkKeys, refresh, params, searchKey, inRefresh, isEmpty]);
 
     //组合选择器输入框
     const comboSelectorInput = (
@@ -569,17 +628,19 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 </div>
             </>
         );
-    }, [checkKeys, inputValue, searchKey, refresh, params, fullPath, hasAllClear]);
+    }, [checkKeys, inputValue, searchKey, refresh, params, fullPath, hasAllClear, helperText, isEmpty, language, locale]);
 
     //popover 浮层
-    const renderOverlay = (
-        <div style={setPopoverWH()} ref={popUpNodeRef as any}>
-            {showSearch && renderSearch()}
-            {mode === 'table' ? tableMemo : treeMemo}
-            {renderFullPath()}
-            {showPopoverActions && renderActions()}
-        </div>
-    );
+    const renderOverlay = () => {
+        return (
+            <div style={setPopoverWH()} ref={popUpNodeRef as any}>
+                {showSearch && renderSearch()}
+                {mode === 'table' ? tableMemo : treeMemo}
+                {renderFullPath()}
+                {showPopoverActions && renderActions()}
+            </div>
+        );
+    };
 
     //popover 模式
     const popoverMemo = useMemo(() => {
@@ -592,7 +653,8 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 disableFocusListener={true}
                 disableHoverListener={true}
                 disableTouchListener={true}
-                title={renderOverlay}
+                title={renderOverlay()}
+                PopperProps={{popperRef}}
                 classes={{
                     popper: clsx('paraui-comboselect-popover', popoverClassName),
                     tooltip: 'paraui-comboselect-popover-wrapper'
@@ -603,10 +665,10 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 </div>
             </Tooltip>
         );
-    }, [open, checkKeys, inputValue, searchKey, refresh, params, fullPath, inRefresh, hasAllClear]);
+    }, [open, checkKeys, inputValue, searchKey, refresh, params, fullPath, inRefresh, hasAllClear, helperText, isEmpty, language, locale]);
 
     return (
-        <div className={makeSelectCls()}>
+        <div className={makeSelectCls()} style={style}>
             {
                 disablePopup ? nonPopoverMemo :
                     <div className={'paraui-comboselect-container'}>

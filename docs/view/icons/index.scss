@@ -1,0 +1,48 @@
+.paraui-icon-list {
+  position: relative;
+
+  .paraui-icon-list-item {
+    display: inline-block;
+    width: 14%;
+    height: 100px;
+    padding-top: 10px;
+    text-align: center;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: color .3s ease-in-out, background-color .3s ease-in-out;;
+
+    svg {
+      margin: 12px 0 8px;
+      font-size: 30px;
+      transition: transform .3s ease-in-out;
+      will-change: transform;
+    }
+
+    &:hover {
+      color: #fff;
+      background-color: #1890ff;
+
+      svg {
+        transform: scale(1.4);
+        color: inherit;
+      }
+    }
+  }
+
+  .paraui-icon-list-hide-input {
+    position: absolute;
+    z-index: -1;
+    opacity: 0;
+  }
+
+  .paraui-icon-list-search {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 30px;
+
+    .paraui-search {
+      width: 500px;
+    }
+  }
+}

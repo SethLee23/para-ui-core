@@ -71,15 +71,24 @@ const tagData = [
         label: 'tag2'
     }
 ];
+const tagDataStr = ['a', 'b', 'c'];
 
+const handleChange = (data: unknown, value: string[]) => {
+    console.log('onChange:::', data, value);
+};
+
+//对象数组
 <TagGroup data={tagData}
-          onChange={(data: any, value) => {
-              console.log('onchange::', data, value);
-          }}
+          onChange={handleChange}
           increased
-          increasedTag={{
-              text: ''
-          }}
+          increasedTag={{text: ''}}
+/>
+//字符串数组
+<TagGroup data={tagDataStr}
+          onChange={handleChange}
+          increased
+          increasedTag={{text: '请输入'}}
+          defaultInputValue={'/'}
 />
 `;
 

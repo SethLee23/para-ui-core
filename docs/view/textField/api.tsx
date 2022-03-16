@@ -116,6 +116,12 @@ const apiData: RowsData = [
         default: '2'
     },
     {
+        name: 'resize',
+        desc: '多行文本是否可拖动',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
         name: 'rightIcon',
         desc: '右侧图标',
         type: 'ReactNode'

@@ -9,30 +9,34 @@ import Tooltip from '../../Tooltip';
 import {UUID} from '@paraview/lib';
 import {IActions, CustomActionItem, ActionType} from "../interface";
 import clsx from "clsx";
+import useFormatMessage from '../../GlobalContext/useFormatMessage';
+import localeJson from '../lang';
 import './index.scss';
 
 //默认扇形按钮图标
-const IconMap: { [key: string]: { icon: React.ReactNode, text: string } } = {
+const getIconMap = (intl: Function) => ({
     'add': {
         icon: <AddOutlinedIcon/>,
-        text: '新增'
+        text: intl({id: 'add'})
     },
     'edit': {
         icon: <EditOutlinedIcon/>,
-        text: '编辑'
+        text: intl({id: 'edit'})
     },
     'enable': {
         icon: <DisabledIcon/>,
-        text: '禁用'
+        text: intl({id: 'disabled'})
     },
     'del': {
         icon: <DeleteIcon/>,
-        text: '删除'
+        text: intl({id: 'delete'})
     }
-};
+});
+//图标类型
+type IconType = { [key: string]: { icon: React.ReactNode, text: string } };
 
 //action array
-const toActionArr = (actions: IActions | undefined, nodeData: DataNode) => {
+const toActionArr = (actions: IActions | undefined, nodeData: DataNode, IconMap: IconType) => {
     if (actions === undefined || actions === false) return [];
     if (actions === true) {
         return Object.keys(IconMap).map((k: string) => ({...IconMap[k], action: k}));
@@ -87,6 +91,7 @@ const OperateBar: FunctionComponent<OperateBarProps> = (props: OperateBarProps) 
     const [isRender, setIsRender] = useState<boolean>(false); //重新渲染
     const [hasPortal, setHasPortal] = useState<boolean>(false); //创建插槽portal
     const opRefCurrent = opRef.current;
+    const intl = useFormatMessage('Tree', localeJson);
 
     //扇形位置
     const getPosition = (length: number, deg: number) => {
@@ -214,7 +219,7 @@ const OperateBar: FunctionComponent<OperateBarProps> = (props: OperateBarProps) 
 
     //渲染操作栏
     const renderOperateBar = () => {
-        const actionArr = toActionArr(showActions, nodeData as DataNode);
+        const actionArr = toActionArr(showActions, nodeData as DataNode, getIconMap(intl));
         if (!actionArr?.length) return null;
         return actionArr.map((item: any, idx: number) => {
             let {action, text, icon} = item ?? {};

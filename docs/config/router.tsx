@@ -14,51 +14,151 @@ export interface RouterConfig {
 export const router = async (): Promise<Array<RouterConfig>> => {
     return [
         {label: '主页', type: 'router', path: '/home', component: lazy(() => import('../view/home'))},
-        // {label: '图标', type: 'iframe', path: '/icons', url: 'http://fed.paraview.cn/para-ui-icons'},
-        {label: '按钮', type: 'router', path: '/button', component: lazy(() => import('../view/button'))},
-        {label: '按钮组', type: 'router', path: '/buttonGroup', component: lazy(() => import('../view/buttonGroup'))},
-        {label: '容器', type: 'router', path: '/container', component: lazy(() => import('../view/container'))},
-        {label: '滑动输入条', type: 'router', path: '/slider', component: lazy(() => import('../view/slider'))},
-        {label: '步骤条', type: 'router', path: '/stepper', component: lazy(() => import('../view/stepper'))},
-        {label: '开关', type: 'router', path: '/switch', component: lazy(() => import('../view/switch'))},
-        {label: '标签页', type: 'router', path: '/tabs', component: lazy(() => import('../view/tabs'))},
-        {label: '标签', type: 'router', path: '/tag', component: lazy(() => import('../view/tag'))},
-        {label: '切换按钮', type: 'router', path: '/toggleButton', component: lazy(() => import('../view/toggleButton'))},
-        {label: '文字提示', type: 'router', path: '/toolTip', component: lazy(() => import('../view/toolTip'))},
-        {label: '时间轴', type: 'router', path: '/timeLine', component: lazy(() => import('../view/timeLine'))},
-        {label: '全局提示', type: 'router', path: '/message', component: lazy(() => import('../view/message'))},
-        {label: '超出省略', type: 'router', path: '/autoTips', component: lazy(() => import('../view/autoTips'))},
-        {label: '输入框', type: 'router', path: '/textField', component: lazy(() => import('../view/textField'))},
-        {label: '帮助提示', type: 'router', path: '/help', component: lazy(() => import('../view/help'))},
-        {label: '弹出框', type: 'router', path: '/popover', component: lazy(() => import('../view/popover'))},
-        {label: '颜色选择器', type: 'router', path: '/colorPicker', component: lazy(() => import('../view/colorPicker'))},
-        {label: '抽屉', type: 'router', path: '/drawer', component: lazy(() => import('../view/drawer'))},
-        {label: '对话框', type: 'router', path: '/modal', component: lazy(() => import('../view/modal'))},
-        {label: '面包屑', type: 'router', path: '/breadcrumbs', component: lazy(() => import('../view/breadcrumbs'))},
-        {label: '下拉框', type: 'router', path: '/select', component: lazy(() => import('../view/select'))},
-        {label: '单选框', type: 'router', path: '/radio', component: lazy(() => import('../view/radio'))},
-        {label: '多选框', type: 'router', path: '/checkbox', component: lazy(() => import('../view/checkbox'))},
-        {label: '气泡确认框', type: 'router', path: '/popConfirm', component: lazy(() => import('../view/popConfirm'))},
-        {label: '日期选择框', type: 'router', path: '/datePicker', component: lazy(() => import('../view/datePicker'))},
-        {label: '时间选择框', type: 'router', path: '/timePicker', component: lazy(() => import('../view/timePicker'))},
-        {label: '通知提醒框', type: 'router', path: '/notification', component: lazy(() => import('../view/notification'))},
-        {label: '上传', type: 'router', path: '/upload', component: lazy(() => import('../view/upload'))},
-        {label: '树形控件', type: 'router', path: '/tree', component: lazy(() => import('../view/tree'))},
-        {label: '组合选择器', type: 'router', path: '/comboSelect', component: lazy(() => import('../view/comboSelect'))},
-        {label: '超出自适应盒子', type: 'router', path: '/autoBox', component: lazy(() => import('../view/autoBox'))},
-        {label: '国际化输入框', type: 'router', path: '/inputLang', component: lazy(() => import('../view/inputLang'))},
-        {label: '数字输入框', type: 'router', path: '/inputNumber', component: lazy(() => import('../view/inputNumber'))},
-        {label: 'loading', type: 'router', path: '/loading', component: lazy(() => import('../view/loading'))},
-        {label: '菜单', type: 'router', path: '/menu', component: lazy(() => import('../view/menu'))},
-        {label: '多值框', type: 'router', path: '/multiBox', component: lazy(() => import('../view/multiBox'))},
-        {label: '单值框', type: 'router', path: '/singleBox', component: lazy(() => import('../view/singleBox'))},
-        {label: '页头', type: 'router', path: '/pageHeader', component: lazy(() => import('../view/pageHeader'))},
-        {label: '分页', type: 'router', path: '/pagination', component: lazy(() => import('../view/pagination'))},
-        {label: '搜索', type: 'router', path: '/search', component: lazy(() => import('../view/search'))},
-        {label: '表格', type: 'router', path: '/table', component: lazy(() => import('../view/table'))},
-        {label: '走马灯', type: 'router', path: '/carousel', component: lazy(() => import('../view/carousel'))},
-        {label: '折叠面板', type: 'router', path: '/collapse', component: lazy(() => import('../view/collapse'))},
+        {label: '图标库', type: 'router', path: '/icons', component: lazy(() => import('../view/icons'))},
+        // 通用
+        {label: '通用', type: 'router', path: '/currency',},
+        {label: '按钮', type: 'router', path: '/currency/button', component: lazy(() => import('../view/button'))},
+        {
+            label: '按钮组',
+            type: 'router',
+            path: '/currency/buttonGroup',
+            component: lazy(() => import('../view/buttonGroup'))
+        },
+        {
+            label: '切换按钮',
+            type: 'router',
+            path: '/currency/toggleButton',
+            component: lazy(() => import('../view/toggleButton'))
+        },
+        {label: '容器', type: 'router', path: '/currency/container', component: lazy(() => import('../view/container'))},
+
+        // 导航
+        {label: '导航', type: 'router', path: '/nav',},
+        {label: '步骤条', type: 'router', path: '/nav/stepper', component: lazy(() => import('../view/stepper'))},
+        {label: '菜单', type: 'router', path: '/nav/menu', component: lazy(() => import('../view/menu'))},
+        {label: '页头', type: 'router', path: '/nav/pageHeader', component: lazy(() => import('../view/pageHeader'))},
+        {label: '分页', type: 'router', path: '/nav/pagination', component: lazy(() => import('../view/pagination'))},
+        {label: '面包屑', type: 'router', path: '/nav/breadcrumbs', component: lazy(() => import('../view/breadcrumbs'))},
+        // 数据录入
+        {label: '数据录入', type: 'router', path: '/dataEntry',},
+        {
+            label: '输入框',
+            type: 'router',
+            path: '/dataEntry/textField',
+            component: lazy(() => import('../view/textField'))
+        },
+        {label: '下拉框', type: 'router', path: '/dataEntry/select', component: lazy(() => import('../view/select'))},
+        {label: '下拉输入', type: 'router', path: '/dataEntry/selectInput', component: lazy(() => import('../view/selectInput'))},
+        {label: '单选框', type: 'router', path: '/dataEntry/radio', component: lazy(() => import('../view/radio'))},
+        {label: '多选框', type: 'router', path: '/dataEntry/checkbox', component: lazy(() => import('../view/checkbox'))},
+        {
+            label: '数字输入框',
+            type: 'router',
+            path: '/dataEntry/inputNumber',
+            component: lazy(() => import('../view/inputNumber'))
+        },
+        {
+            label: '国际化输入框',
+            type: 'router',
+            path: '/dataEntry/inputLang',
+            component: lazy(() => import('../view/inputLang'))
+        },
+        {label: '多值框', type: 'router', path: '/dataEntry/multiBox', component: lazy(() => import('../view/multiBox'))},
+        {
+            label: '单值框',
+            type: 'router',
+            path: '/dataEntry/singleBox',
+            component: lazy(() => import('../view/singleBox'))
+        },
+        {
+            label: '日期选择框',
+            type: 'router',
+            path: '/dataEntry/datePicker',
+            component: lazy(() => import('../view/datePicker'))
+        },
+        {
+            label: '时间选择框',
+            type: 'router',
+            path: '/dataEntry/timePicker',
+            component: lazy(() => import('../view/timePicker'))
+        },
+        {
+            label: '组合选择器',
+            type: 'router',
+            path: '/dataEntry/comboSelect',
+            component: lazy(() => import('../view/comboSelect'))
+        },
+        {label: '开关', type: 'router', path: '/dataEntry/switch', component: lazy(() => import('../view/switch'))},
+        {label: '滑动输入条', type: 'router', path: '/dataEntry/slider', component: lazy(() => import('../view/slider'))},
+        {label: '上传', type: 'router', path: '/dataEntry/upload', component: lazy(() => import('../view/upload'))},
+        {
+            label: '颜色选择器',
+            type: 'router',
+            path: '/dataEntry/colorPicker',
+            component: lazy(() => import('../view/colorPicker'))
+        },
+        {label: '搜索', type: 'router', path: '/dataEntry/search', component: lazy(() => import('../view/search'))},
+
+        // 数据展示
+        {label: '数据展示', type: 'router', path: '/dataDisplay',},
+        {label: '表格', type: 'router', path: '/dataDisplay/table', component: lazy(() => import('../view/table'))},
+        {label: '树形控件', type: 'router', path: '/dataDisplay/tree', component: lazy(() => import('../view/tree'))},
+        {label: '标签页', type: 'router', path: '/dataDisplay/tabs', component: lazy(() => import('../view/tabs'))},
+        {label: '标签', type: 'router', path: '/dataDisplay/tag', component: lazy(() => import('../view/tag'))},
+        {
+            label: '走马灯',
+            type: 'router',
+            path: '/dataDisplay/carousel',
+            component: lazy(() => import('../view/carousel'))
+        },
+        {
+            label: '折叠面板',
+            type: 'router',
+            path: '/dataDisplay/collapse',
+            component: lazy(() => import('../view/collapse'))
+        },
+        {label: '文字提示', type: 'router', path: '/dataDisplay/toolTip', component: lazy(() => import('../view/toolTip'))},
+        {
+            label: '时间轴',
+            type: 'router',
+            path: '/dataDisplay/timeLine',
+            component: lazy(() => import('../view/timeLine'))
+        },
+        {
+            label: '超出省略',
+            type: 'router',
+            path: '/dataDisplay/autoTips',
+            component: lazy(() => import('../view/autoTips'))
+        },
+        {
+            label: '超出自适应盒子',
+            type: 'router',
+            path: '/dataDisplay/autoBox',
+            component: lazy(() => import('../view/autoBox'))
+        },
+        {label: '弹出框', type: 'router', path: '/dataDisplay/popover', component: lazy(() => import('../view/popover'))},
         {label: '进度条', type: 'router', path: '/progress', component: lazy(() => import('../view/progress'))},
+        // 反馈
+        {label: '反馈', type: 'router', path: '/feedback',},
+        {label: '全局提示', type: 'router', path: '/feedback/message', component: lazy(() => import('../view/message'))},
+        {label: '帮助提示', type: 'router', path: '/feedback/help', component: lazy(() => import('../view/help'))},
+        {label: '抽屉', type: 'router', path: '/feedback/drawer', component: lazy(() => import('../view/drawer'))},
+        {label: '对话框', type: 'router', path: '/feedback/modal', component: lazy(() => import('../view/modal'))},
+        {
+            label: '气泡确认框',
+            type: 'router',
+            path: '/feedback/popConfirm',
+            component: lazy(() => import('../view/popConfirm'))
+        },
+        {
+            label: '通知提醒框',
+            type: 'router',
+            path: '/feedback/notification',
+            component: lazy(() => import('../view/notification'))
+        },
+        // 其它
+        {label: '其它', type: 'router', path: '/other',},
+        {label: 'loading', type: 'router', path: '/other/loading', component: lazy(() => import('../view/loading'))}
     ];
 }
 

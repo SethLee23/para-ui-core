@@ -27,7 +27,7 @@ const ParaTimePicker: FunctionComponent = () => {
         <div className={'paraui-timePicker-demo'}>
             <Title name={'时间选择框'}>代码演示</Title>
             <CodeBox code={basicTimePicker} title={'基本'} description={'点击 TimePicker，然后可以在浮层中选择或者输入某一时间。'}>
-                <TimePicker onChange={onChange} defaultOpenValue={moment('00:00:00', 'HH:mm:ss')}/>
+                <TimePicker onChange={onChange} defaultValue={moment('00:00:00', 'HH:mm:ss')}/>
             </CodeBox>
             <CodeBox code={stepTimePicker} title={'步长选项'}
                      description={'可以使用 hourStep minuteStep secondStep 按步长展示可选的时分秒。'}>

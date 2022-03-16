@@ -1,3 +1,49 @@
+## 版本: 2.1.13
+
+    para-ui/core@2.1.13 发布
+        【InputNumber】导出InputNumberProps
+        【GlobalContext】增加国际化 language当前语言 locale国际化详情
+        【ComboSelect】解决弹框超出屏幕，不自动改变位置
+        【Pagination】国际化
+        【Select】国际化
+        【Table】国际化
+        【ComboSelect】国际化
+        【Modal】国际化
+        【Confirm】国际化
+        【PopConfirm】国际化
+        【Tree】国际化
+        【Upload】国际化
+        【DatePicker,TimePicker,RangePicker】国际化
+
+## 版本: 2.1.12
+
+    para-ui/core@2.1.12 发布
+        【Textfield】输入框修改错误时候,鼠标得到焦点后,边框还是蓝色
+        【Textfield, Select】修复下拉框颜色被Tooltip覆盖,变成黑色半透明
+        【InputNumber】导出Props还原成以前的为InputNumberProps
+
+## 版本: 2.1.11
+
+    para-ui/core@2.1.11 发布
+        【inputNumber】替换成rc-input-number
+        【table】Get方法少参数问题
+        【table】接口columns过滤单选参数filterRadioFlag配置
+        【TagGroup】data 属性支持对象数组和字符串数组
+        【TagGroup】增加 defaultInputValue 默认值属性
+        【SelectInput】增加下拉输入组件
+        【Select】增加searchInputProps属性
+
+## 版本: 2.1.10
+
+    para-ui/core@2.1.10 发布
+        【ComboSelect】修复 helperText 不受控问题
+        【ComboSelect】增加 empty data 描述
+        【DatePicker,TimePicker,RangePicker】.paraui-picker 增加 width:100% 样式
+        【折叠面包Collapse】增加折叠面板
+        【pagination】修复改变页数,不计算换行
+        【ComboSelect】增加选中项超出隐藏
+        【inputNumber】失去焦点触发校验
+
 ## 版本: 2.1.9
 
     para-ui/core@2.1.9 发布

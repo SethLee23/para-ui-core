@@ -4,10 +4,8 @@
  * @description 下拉框
  */
 import React, {FunctionComponent, useState, useEffect, useRef, useMemo, ReactNode} from 'react';
-import {
-    Popover,
-    Tooltip,
-} from '@material-ui/core';
+import Popover from '../Popover';
+import Tooltip from '../Tooltip';
 import Down from '@para-ui/icons/Down';
 import Search from '@para-ui/icons/Search';
 import Check from '@para-ui/icons/Check';
@@ -15,6 +13,9 @@ import CloseIcon from '@para-ui/icons/Close';
 import AutoTips from '../AutoTips';
 import Loading from '../Loading';
 import {DeepClone, UUID} from '@paraview/lib';
+import localeJson from './lang';
+import GlobalContext from "@para-ui/core/GlobalContext";
+import useFormatMessage from "../GlobalContext/useFormatMessage";
 import './index.scss';
 
 export interface SelectProps {
@@ -24,8 +25,6 @@ export interface SelectProps {
     style?: React.CSSProperties;
     /** 是否显示下拉 */
     showSelect?: boolean;
-    /** 可输入回车 */
-    input?: boolean;
     /** 大小 */
     size?: 'small' | 'medium' | 'large';
     /** 标题模式 outside外,inside内 */
@@ -64,6 +63,10 @@ export interface SelectProps {
     overLine?: boolean;
     /** 是否有搜索 */
     search?: boolean;
+    /** 搜索框的props, input的所有属性 */
+    searchInputProps?: { [name: string]: any };
+    /** 可输入回车 */
+    input?: boolean;
     /** 搜索模块 */
     searchModel?: 'outside' | 'inside';
     /** 下拉框className */
@@ -122,7 +125,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         size = 'large',
         labelMode = 'outside',
         placeholder = '',
-        searchPlaceholder = '请输入搜索名',
+        searchPlaceholder,
         label = '',
         input = false,
         disabled = false,
@@ -143,9 +146,14 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         selectPopoverClassName,
         morePopoverClassName,
         fetchSuggestions,
+        searchInputProps,
         onEnter,
         onEnterInput
     } = props;
+    const {
+        language,
+        locale
+    } = React.useContext(GlobalContext);
     const posDom: any = useRef(null);
     const [classOne] = useState<string>('select-' + UUID()); // 唯一class
     const [classOneSelect] = useState<string>('select-popover-' + UUID()); // 唯一class
@@ -161,6 +169,8 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const [overLineCom, setOverLineCom] = useState<boolean>(false); // 超出是否换行
     const [loading, setLoading] = useState<boolean>(false); // 下拉加载loading
     const textDom: any = useRef(null);
+
+    const intl = useFormatMessage('Select', localeJson);
 
     useEffect(() => {
         if (props.defaultValue !== undefined) {
@@ -532,6 +542,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
      */
     const changeSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
         setSearchValue(e.target.value);
+        searchInputProps && searchInputProps.onChange && searchInputProps.onChange(e);
     }
 
     /**
@@ -560,6 +571,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 setSearchValue('')
             }
         }
+        searchInputProps && searchInputProps.onKeyDown && searchInputProps.onKeyDown(e);
     }
 
     /**
@@ -779,6 +791,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         if (searchModel === 'outside') {
             return (
                 <input
+                    {...searchInputProps}
                     className={str}
                     value={searchValue}
                     onChange={changeSearch}
@@ -815,7 +828,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 }
             </>
         )
-    }, [multiple, showText, overLineCom, listJson, valueCom, showName, search, searchModel, searchValue, disabled, input])
+    }, [multiple, showText, overLineCom, listJson, valueCom, showName, search, searchModel, searchValue, disabled, input, searchInputProps])
 
     // 多选内容
     const CheckMemo = useMemo(() => {
@@ -866,7 +879,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 }
             </>
         )
-    }, [multiple, showText, valueCom, morePos, listJson, disabled, onChange, searchValue, search, searchModel, input])
+    }, [multiple, showText, valueCom, morePos, listJson, disabled, onChange, searchValue, search, searchModel, input, searchInputProps])
 
     // 主体内容
     const ContentMemo = useMemo(() => {
@@ -886,7 +899,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 {CheckMemo}
             </div>
         )
-    }, [posDom, showText, labelMode, placeholder, label, labelSign, required, overLineCom, listJson, valueCom, showName, multiple, morePos, disabled, onChange, searchValue, searchModel, input, showSelect])
+    }, [posDom, showText, labelMode, placeholder, label, labelSign, required, overLineCom, listJson, valueCom, showName, multiple, morePos, disabled, onChange, searchValue, searchModel, input, showSelect, searchInputProps])
 
     // 下拉框popover 列表
     const SelectPopoverListMemo = useMemo(() => {
@@ -973,7 +986,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 {loading && <Loading />}
             </div>
         )
-    }, [listCom, showName, showValue, valueCom, onChange, multiple, loading])
+    }, [listCom, showName, showValue, valueCom, onChange, multiple, loading, language, locale])
 
     // 下拉框popover memo
     const SelectPopoverMemo: ReactNode = useMemo(() => {
@@ -994,7 +1007,8 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                     search && searchModel === 'inside' && (
                         <div className="select-popover-search">
                             <input
-                                placeholder={searchPlaceholder}
+                                {...searchInputProps}
+                                placeholder={searchPlaceholder || intl({id: 'searchPlaceholder'})}
                                 value={searchValue}
                                 onChange={changeSearch}
                                 onKeyDown={onKeyDownSearch}
@@ -1008,7 +1022,8 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 {SelectPopoverListMemo}
             </div>
         )
-    }, [open, posDom, listCom, childrenName, showValue, showName, valueCom, searchValue, search, classOneSelect, searchModel, multiple, searchPlaceholder, showSelect, loading])
+    }, [open, posDom, listCom, childrenName, showValue, showName, valueCom, searchValue, search, classOneSelect, searchModel,
+        multiple, searchPlaceholder, showSelect, loading, searchInputProps, language, locale])
 
     // 更多popover memo
     const MorePopoverMemo = useMemo(() => {
@@ -1033,7 +1048,8 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             >
                 <div className="select-more">
                     <div className="select-more-title">
-                        <span>已选中</span>
+                        {/* 已选中 */}
+                        <span>{intl({id: 'selected'})}</span>
                         <span>({valueCom.length - Number(morePos)})</span>
                     </div>
                     <div className="select-more-content">
@@ -1057,7 +1073,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 </div>
             </Popover>
         )
-    }, [openMore, valueCom, morePos, listJson, disabled, showName, morePopoverClassName, size])
+    }, [openMore, valueCom, morePos, listJson, disabled, showName, morePopoverClassName, size, language, locale])
 
     return (
         <div className={handClass()} style={style}>

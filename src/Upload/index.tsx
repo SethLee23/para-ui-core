@@ -9,6 +9,8 @@ import Button from "../Button";
 import Dragger, {DraggerProps} from "./Dragger";
 import clsx from "clsx";
 import ErrorTip from "./ErroTip";
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
 import './index.scss';
 
 //upload
@@ -16,6 +18,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
     const {
         type = 'select',
         className,
+        style,
         onStart,
         onSuccess,
         onError,
@@ -39,11 +42,12 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         ...restProps
     } = props;
 
+    const intl = useFormatMessage('Upload', localeJson);
     const [uploadFileList, setUploadFileList] = useState<UploadFile[]>(defaultFileList); //文件列表
     const [showLoading, setShowLoading] = useState<boolean>(false); //upload loading
     const [errTip, setErrTip] = useState<boolean>(false); //upload error tip
     const {showRemoveIcon, removeIcon} = typeof showUploadList === 'boolean' ? ({} as IShowUploadList) : showUploadList; //显示上传列表
-    const {uploadErrorMsg = '上传失败', leaveDelay = 3000} = typeof showUploadError === 'boolean' ? {} : showUploadError; //错误信息提示
+    const {uploadErrorMsg = intl({id: 'uploadError'}), leaveDelay = 3000} = typeof showUploadError === 'boolean' ? {} : showUploadError; //错误信息提示
     const [dragState, setDragState] = useState<string>('drop'); //拖拽状态
     const curFileRef = useRef<RcFile | null>(); //正上传文件
 
@@ -191,7 +195,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         let text: ReactNode = children;
         if (showLoading) {
             icon = <LoadingIcon/>;
-            text = '正在上传';
+            text = intl({id: 'uploading'});
         }
         return (
             <Button variant={'outlined'} size={size} startIcon={icon}
@@ -204,13 +208,19 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
     //渲染拖拽区域
     const renderDragArea = () => {
         let icon: ReactNode = <UploadIcon/>;
-        let text: ReactNode = '点击上传文件';
-        let hint: ReactNode = '下载模板并完善信息后，可直接将文件拖拽到此处进行上传，支持格式：XLS、XLSX...';
+        let text: ReactNode = intl({id: 'clickUploadFile'});
+        let hint: ReactNode = intl({id: 'dragFileUpload'});
         let {areaIcon = icon, areaText = text, areaDesc = hint} = dragArea ?? {};
         if (showLoading) {
             areaIcon = <LoadingIcon className={'paraui-upload-drag-loading'}/>;
-            areaText = <span className={'paraui-upload-drag-text--loading'}><span
-                className='paraui-upload-drag-text-filename'>{curFileRef.current?.name}</span>正在上传...</span>;
+            areaText = (
+                <span className={'paraui-upload-drag-text--loading'}>
+                    <span className='paraui-upload-drag-text-filename'>
+                        {curFileRef.current?.name}
+                    </span>
+                    {intl({id: 'uploading'})}...
+                </span>
+            );
         }
 
         return (
@@ -259,7 +269,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
     }
 
     return (
-        <div className={clsx('paraui-upload', className, showLoading && 'paraui-upload--loading')}>
+        <div className={clsx('paraui-upload', className, showLoading && 'paraui-upload--loading')} style={style}>
             <RcUpload {...(overrideProps as any)}>
                 {renderButton()}
                 {errTip && <ErrorTip message={uploadErrorMsg}/>}

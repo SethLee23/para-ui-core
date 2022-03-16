@@ -44,7 +44,14 @@ const ParaComboSelect: FunctionComponent = () => {
     const getTableData = () => {
         const data = [];
         for (let i = 0; i < 10; i++) {
-            data.push({title: `para-ui-${i}`, address: '上海', key: i + ''});
+            if (i === 0)
+                data.push({
+                    title: `para-ui-${i}弹出一个下拉菜单给用户选择操作，用于代替原生的选择给用户选择操作，用于代替原生的选择给用户选择操作，用于代替原生的选择器，或者需要一个更优雅的多选器时`,
+                    address: '上海',
+                    key: i + ''
+                });
+            else
+                data.push({title: `para-ui-${i}`, address: '上海', key: i + ''});
         }
         return data;
     };
@@ -144,6 +151,7 @@ const ParaComboSelect: FunctionComponent = () => {
         data: getTableData()
     };
 
+    // const [treeDateTest, setTreeData] = React.useState<any[]>(treeData);
     const treeProps: TreeProps = {
         treeData,
         checkStrictly: true
@@ -177,6 +185,7 @@ const ParaComboSelect: FunctionComponent = () => {
             <CodeBox code={listCombo} title={'列表用法'} description={'数据以列表形式展示。'}>
                 <ComboSelect
                     mode={'list'}
+                    checkable={false}
                     TreeProps={{
                         treeData: listData
                     }}
@@ -256,11 +265,12 @@ const ParaComboSelect: FunctionComponent = () => {
             </CodeBox>
             <CodeBox code={remoteLoadCombo} title={'远程加载数据'} description={'提供快捷简单的远程加载数据。'}>
                 <ComboSelect
-                    mode={'tree'}
+                    mode={'list'}
+                    ctx={'demo'}
+                    url={'/list/all'}
+                    replaceFields={{key: 'key', title: 'name'}}
                     TreeProps={{
-                        treeData,
-                        checkStrictly: true,
-                        defaultExpandAll: true
+                        pagination: true
                     }}
                 />
             </CodeBox>
