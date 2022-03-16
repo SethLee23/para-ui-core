@@ -73,6 +73,8 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     const originValueRef = useRef<SelectedOptions>([]); // 保存value
     const hasPopup = useRef<boolean>(false); //显示弹框
     const popUpNodeRef = useRef<HTMLDivElement>(); //popup dom
+    const popperRef = useRef<any>(); //popper instance
+    const popperTimer = useRef<any>(); //popper 定时器
     const [isEmpty, setIsEmpty] = useState<boolean>(false); // no data
     const mergedReplaceF = getReplaceField(mode, replaceFields, TableProps, TreeProps); //替换字段
     const {key: fieldKey = '', title: fieldTitle = ''} = mergedReplaceF;
@@ -487,6 +489,10 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         } else {
             setIsEmpty(!tData?.length);
         }
+        popperTimer.current = setTimeout(() => {
+            clearTimeout(popperTimer.current);
+            popperRef.current?.update();
+        });
         return tData || [];
     };
 
@@ -637,6 +643,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 disableHoverListener={true}
                 disableTouchListener={true}
                 title={renderOverlay()}
+                PopperProps={{popperRef}}
                 classes={{
                     popper: clsx('paraui-comboselect-popover', popoverClassName),
                     tooltip: 'paraui-comboselect-popover-wrapper'
