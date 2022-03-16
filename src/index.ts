@@ -121,6 +121,9 @@ export * from './Search';
 export { default as Select } from './Select';
 export * from './Select';
 
+export { default as SelectInput } from './SelectInput';
+export * from './SelectInput';
+
 export { default as SingleBox } from './SingleBox';
 export * from './SingleBox';
 

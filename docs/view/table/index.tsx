@@ -308,10 +308,6 @@ const ParaTable: FunctionComponent = () => {
                         ctx={'demo'}
                         url={'/list'}
                         headData={headData3}
-                        paramsCallback={(config: any, cb: any) => {
-                            config.headers = {lin: '12'}
-                            cb(config)
-                        }}
                     />
                 </div>
             </CodeBox>

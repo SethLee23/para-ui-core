@@ -1,3 +1,19 @@
+## 版本: 2.1.13
+
+    para-ui/core@2.1.13 发布
+        【InputNumber】导出InputNumberProps
+        【GlobalContext】增加国际化 language当前语言 locale国际化详情
+        【Pagination】国际化
+        【Select】国际化
+        【Table】国际化
+
+## 版本: 2.1.12
+
+    para-ui/core@2.1.12 发布
+        【Textfield】输入框修改错误时候,鼠标得到焦点后,边框还是蓝色
+        【Textfield, Select】修复下拉框颜色被Tooltip覆盖,变成黑色半透明
+        【InputNumber】导出Props还原成以前的为InputNumberProps
+
 ## 版本: 2.1.11
 
     para-ui/core@2.1.11 发布
