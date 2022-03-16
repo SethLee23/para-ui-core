@@ -12,6 +12,8 @@ import WarningCircleF from "@para-ui/icons/WarningCircleF";
 import Button, {ButtonProps} from "../Button";
 import Tooltip, {TooltipProps} from "../Tooltip";
 import clsx from "clsx";
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
 import './index.scss';
 
 //confirm type
@@ -85,6 +87,7 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
         controllable = false
     } = props;
 
+    const intl = useFormatMessage('PopConfirm', localeJson);
     //复写属性
     const overrideProps: Record<string, boolean> = {interactive: true, arrow: false};
     const isClick: boolean = trigger === 'click';
@@ -146,7 +149,7 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
                         size={'small'}
                         {...cancelButtonProps}
                 >
-                    {cancelText || '取消'}
+                    {cancelText ?? intl({id: 'cancel'})}
                 </Button>
                 <Button
                     onClick={handleOk}
@@ -154,7 +157,7 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
                     size={'small'}
                     {...okButtonProps}
                 >
-                    {okText || '确定'}
+                    {okText ?? intl({id: 'ok'})}
                 </Button>
             </div>
         </div>

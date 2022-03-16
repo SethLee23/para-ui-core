@@ -11,6 +11,7 @@ import {Message} from 'src/Message';
 import {Confirm} from 'src/Modal';
 import {SnackSDK} from "@para-snack/core";
 import Interceptors from './config/interceptors';
+import CalendarLocale from "rc-picker/lib/locale/zh_CN";
 
 // 全局拦截器
 Interceptors(Message);
@@ -67,6 +68,64 @@ function App(props: IProps) {
                             Table: {
                                 reset: '重置',
                                 determine: '确定'
+                            },
+                            ComboSelect: {
+                                searchPlaceholder: '请输入',
+                                cancel: '取消',
+                                ok: '确定',
+                                fullPath: '完整路径',
+                                pleaseSelect: '请选择',
+                            },
+                            Modal: {
+                                cancel: '取消',
+                                ok: '确定',
+                            },
+                            Confirm: {
+                                cancel: '取消',
+                                ok: '确定',
+                            },
+                            PopConfirm: {
+                                cancel: '取消',
+                                ok: '确定',
+                            },
+                            Tree: {
+                                loadMore: '加载更多',
+                                add: '新增',
+                                edit: '编辑',
+                                disabled: '禁用',
+                                delete: '删除',
+                            },
+                            Upload: {
+                                uploadError: '上传失败',
+                                uploading: '正在上传',
+                                clickUploadFile: '点击上传文件',
+                                dragFileUpload: '下载模板并完善信息后，可直接将文件拖拽到此处进行上传，支持格式：XLS、XLSX...',
+                                add: '新增',
+                                edit: '编辑',
+                                disabled: '禁用',
+                                delete: '删除',
+                            },
+                            DatePicker: {
+                                lang: {
+                                    placeholder: '请选择日期',
+                                    yearPlaceholder: '请选择年份',
+                                    quarterPlaceholder: '请选择季度',
+                                    monthPlaceholder: '请选择月份',
+                                    weekPlaceholder: '请选择周',
+                                    rangePlaceholder: ['开始日期', '结束日期'],
+                                    rangeYearPlaceholder: ['开始年份', '结束年份'],
+                                    rangeMonthPlaceholder: ['开始月份', '结束月份'],
+                                    rangeWeekPlaceholder: ['开始周', '结束周'],
+                                    ...CalendarLocale,
+                                    today: '选择今天',
+                                    now: '当前时间',
+                                    ok: '确 定'
+
+                                },
+                                timeLang: {
+                                    placeholder: '请选择时间',
+                                    rangePlaceholder: ['开始时间', '结束时间'],
+                                },
                             }
                         },
                         en: {
@@ -84,6 +143,42 @@ function App(props: IProps) {
                             Table: {
                                 reset: 'Reset',
                                 determine: 'Ok'
+                            },
+                            ComboSelect: {
+                                searchPlaceholder: 'Please enter',
+                                cancel: 'Cancel',
+                                ok: 'Ok',
+                                fullPath: 'Full path',
+                                pleaseSelect: 'Please select',
+                            },
+                            Modal: {
+                                cancel: 'Cancel',
+                                ok: 'Ok',
+                            },
+                            Confirm: {
+                                cancel: 'Cancel',
+                                ok: 'Ok',
+                            },
+                            PopConfirm: {
+                                cancel: 'Cancel',
+                                ok: 'Ok',
+                            },
+                            Tree: {
+                                loadMore: 'Load more',
+                                add: 'Add',
+                                edit: 'Edit',
+                                disabled: 'Disabled',
+                                delete: 'Delete',
+                            },
+                            Upload: {
+                                uploadError: 'Upload error',
+                                uploading: 'Uploading',
+                                clickUploadFile: 'Click to upload file',
+                                dragFileUpload: 'After downloading the template and completing the information, you can directly drag and drop the file here to upload it. Supported formats: XLS, XLSX...',
+                                add: 'Add',
+                                edit: 'Edit',
+                                disabled: 'Disabled',
+                                delete: 'Delete',
                             }
                         }
                     }}

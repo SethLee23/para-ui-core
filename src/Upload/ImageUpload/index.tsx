@@ -6,6 +6,8 @@ import {UploadProps, UploadFile, RcFile, IShowUploadList, BeforeUploadFileType} 
 import UploadList from '../UploadList';
 import clsx from "clsx";
 import ErrorTip from "../ErroTip";
+import useFormatMessage from '../../GlobalContext/useFormatMessage';
+import localeJson from '../lang';
 import './index.scss';
 
 export type ImageUploadProps = Omit<UploadProps, 'type'>;
@@ -34,12 +36,12 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         showLoading: loading = true,
         ...restProps
     } = props;
-
+    const intl = useFormatMessage('Upload', localeJson);
     const [uploadFileList, setUploadFileList] = useState<UploadFile[]>(defaultFileList); //文件列表
     const [showLoading, setShowLoading] = useState<boolean>(false); //upload loading
     const [errTip, setErrTip] = useState<boolean>(false); //upload error tip
     const {showRemoveIcon, removeIcon} = typeof showUploadList === 'boolean' ? ({} as IShowUploadList) : showUploadList; //显示上传列表
-    const {uploadErrorMsg = '上传失败', leaveDelay = 2000} = typeof showUploadError === 'boolean' ? {} : showUploadError; //错误信息提示
+    const {uploadErrorMsg = intl({id: 'uploadError'}), leaveDelay = 2000} = typeof showUploadError === 'boolean' ? {} : showUploadError; //错误信息提示
 
     //复写属性
     const overrideProps = {
@@ -182,7 +184,7 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
                         <span className={clsx('paraui-upload-image-text',
                             showLoading && 'paraui-upload-image-text--loading')}
                         >
-                                    {showLoading ? '正在上传' : children}
+                                    {showLoading ? intl({id: 'uploading'}) : children}
                                 </span>
                     </div>
                 </RcUpload>
