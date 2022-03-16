@@ -17,7 +17,6 @@ import OperateBar from "./OperateBar";
 import {Request, ParaRequestConfig as RequestConfig} from '@paraview/lib';
 import MoreOutlinedIcon from "@para-ui/icons/MoreCircle";
 import {TreeProps, TreeNodeProps, PageInfo, ICheckedKeys} from './interface';
-import GlobalContext from "@para-ui/core/GlobalContext";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 

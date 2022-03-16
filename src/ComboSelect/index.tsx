@@ -546,6 +546,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         if (!['tree', 'list'].includes(mode)) return null;
         //no data
         if (isEmpty || (TreeProps && Array.isArray(TreeProps.treeData) && !TreeProps.treeData.length)) {
+            if (isEmpty) setIsEmpty(false);
             return <div className='paraui-comboselect-popover-empty'>暂无选项</div>;
         }
 
