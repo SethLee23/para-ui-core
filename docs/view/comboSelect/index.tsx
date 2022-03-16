@@ -25,8 +25,6 @@ const ParaComboSelect: FunctionComponent = () => {
     const [value, setValue] = React.useState<SelectedOptions>([]);
     const [treeValue, setTreeValue] = React.useState<SelectedOptions>([]);
     const [listValue, setListValue] = React.useState<SelectedOptions>([]);
-    const [data, setData] = React.useState<any>([]);
-    const [refresh, setRfresh] = React.useState<any>([]);
 
     const onChange = (opts: any) => {
         console.log('onChange:::', opts);
@@ -162,33 +160,6 @@ const ParaComboSelect: FunctionComponent = () => {
     const onSearch = (searchKey: string) => {
         console.log('onSearch:::', searchKey);
     };
-    React.useEffect(() => {
-        setTimeout(() => {
-            setData(listData)
-            // setRfresh(Math.random())
-        }, 2000);
-    }, []);
-    return (
-        <CodeBox code={listCombo} title={'列表用法'} description={'数据以列表形式展示。'}>
-            <div style={{height: '400px'}}></div>
-            <ComboSelect
-                mode={'list'}
-                ctx={'demo'}
-                url={'/list/all'}
-                allowClear={true}
-                replaceFields={{key: 'key', title: 'name'}}
-                TreeProps={{
-                    pagination: true,
-                    // requestCallback(data) {
-                    //     console.log(data)
-                    //     return data.data.list;
-                    // }
-                }}
-                value={value}
-                onChange={onChange}
-            />
-        </CodeBox>
-    )
 
     return (
         <div className={'paraui-comboSelect-demo'}>
@@ -294,11 +265,12 @@ const ParaComboSelect: FunctionComponent = () => {
             </CodeBox>
             <CodeBox code={remoteLoadCombo} title={'远程加载数据'} description={'提供快捷简单的远程加载数据。'}>
                 <ComboSelect
-                    mode={'tree'}
+                    mode={'list'}
+                    ctx={'demo'}
+                    url={'/list/all'}
+                    replaceFields={{key: 'key', title: 'name'}}
                     TreeProps={{
-                        treeData,
-                        checkStrictly: true,
-                        defaultExpandAll: true
+                        pagination: true
                     }}
                 />
             </CodeBox>
