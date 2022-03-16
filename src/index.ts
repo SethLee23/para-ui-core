@@ -166,3 +166,6 @@ export * from './Tree';
 export { default as Upload } from './Upload';
 export * from './Upload';
 
+export { default as Upload } from './Progress';
+export * from './Progress';
+

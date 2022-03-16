@@ -32,6 +32,7 @@
     "rc-notification": "4.5.7",
     "rc-pagination": "3.1.9",
     "rc-picker": "2.5.14",
+    "rc-progress": "^3.2.4",
     "rc-slider": "9.7.4",
     "rc-switch": "3.2.2",
     "rc-tree": "4.2.2",
