@@ -1,0 +1,7 @@
+export default {
+    searchPlaceholder: '请输入',
+    cancel: '取消',
+    ok: '确定',
+    fullPath: '完整路径',
+    pleaseSelect: '请选择',
+};

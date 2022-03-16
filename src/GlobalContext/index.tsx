@@ -8,7 +8,7 @@ export interface localeProps {
         /** 组件名 */
         [name: string]: {
             /** 键值 */
-            [name: string]: string
+            [name: string]: any;
         }
     }
 }

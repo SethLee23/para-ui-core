@@ -9,6 +9,8 @@ import Button, {ButtonProps} from "../Button";
 import CloseIcon from "@para-ui/icons/Close";
 import clsx from "clsx";
 import {Confirm, ConfirmObject} from "./Confirm";
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
 import './index.scss';
 
 //modal size
@@ -92,6 +94,7 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
 
     const [openIn, setOpenIn] = useState<boolean>(false); //open modal
     const isFullScreen: boolean = fullScreen || size === 'fullScreen'; //是否全屏
+    const intl = useFormatMessage('Modal', localeJson);
 
     //处理cancel
     const handleCancel = () => {
@@ -160,7 +163,7 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
                     onClick={handleOk}
                     {...okButtonProps}
             >
-                {okText || '确定'}
+                {okText ?? intl({id: 'ok'})}
             </Button>
         );
         const cancelBtn = (
@@ -168,7 +171,7 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
                                   size="small"
                                   onClick={handleCancel}
                                   {...cancelButtonProps}>
-                {cancelText || '取消'}
+                {cancelText ?? intl({id: 'cancel'})}
             </Button>
         );
 
