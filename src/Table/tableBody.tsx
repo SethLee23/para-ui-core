@@ -107,7 +107,6 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
 
     useEffect(() => {
         if (loadMoreUrl) {
-            console.log(total, page, currentRowsPerPage)
             const bol: boolean = Number(total) > Number(page) * Number(currentRowsPerPage);
             setShowMoreBtn(bol);
         }
@@ -174,7 +173,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
     // 暂无数据memo
     const NodataMemo = useMemo(() => {
         return (
-            <TableRow>
+            <TableRow className='table-no-data'>
                 {/* 暂无数据 */}
                 <TableCell align="center" colSpan={expandableColSpan}>
                     暂无数据

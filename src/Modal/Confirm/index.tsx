@@ -9,7 +9,9 @@ import WarningCircleF from "@para-ui/icons/WarningCircleF";
 import clsx from "clsx";
 import Button, {ButtonProps} from "../../Button";
 import ParauiProvider from "../../ParauiProvider";
-import {UUID} from '@paraview/lib'
+import {UUID} from '@paraview/lib';
+import useFormatMessage from '../../GlobalContext/useFormatMessage';
+import localeJson from '../lang';
 import './index.scss';
 
 //confirm type
@@ -92,6 +94,8 @@ export const InternalConfirm: FunctionComponent<InternalConfirmProps> = (props: 
         destroy
     } = props;
 
+    const intl = useFormatMessage('Confirm', localeJson);
+
     //取消
     const handleCancel = () => {
         onCancel?.();
@@ -120,14 +124,14 @@ export const InternalConfirm: FunctionComponent<InternalConfirmProps> = (props: 
                         size={'small'}
                         onClick={handleCancel}
                         {...cancelButtonProps}>
-                        {cancelText || '取消'}
+                        {cancelText ?? intl({id: 'cancel'})}
                     </Button>
                 }
                 <Button variant={'contained'}
                         size={'small'}
                         onClick={handleOk}
                         {...okButtonProps}>
-                    {okText || '确定'}
+                    {okText ?? intl({id: 'ok'})}
                 </Button>
             </div>
         );

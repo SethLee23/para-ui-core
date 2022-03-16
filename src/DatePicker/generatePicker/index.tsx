@@ -15,8 +15,8 @@ import PickerButton from '../PickerButton';
 import PickerTag from '../PickerTag';
 import generateSinglePicker from './generateSinglePicker';
 import generateRangePicker from './generateRangePicker';
-import zh_CN from "../locale/zh_CN";
-import en_US from "../locale/en_US";
+// import zh_CN from "../lang/zh_CN";
+// import en_US from "../lang/en_US";
 import {Moment} from "moment";
 
 type SizeType = 'small' | 'medium' | 'large' | undefined;
@@ -52,10 +52,10 @@ export const pickerFormatMap: { [index: string]: string } = {
     'time': 'HH:mm:ss'
 };
 //国际化
-export const ELocale: { [index: string]: PickerLocale } = {
-    'zh': zh_CN,
-    'en': en_US
-};
+// export const ELocale: { [index: string]: PickerLocale } = {
+//     'zh': zh_CN,
+//     'en': en_US
+// };
 //国际化接口
 export type PickerLocale = {
     lang: RcPickerLocale & AdditionalPickerLocaleLangProps;

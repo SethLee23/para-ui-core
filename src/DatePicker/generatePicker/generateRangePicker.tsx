@@ -7,14 +7,18 @@ import DateIcon from '@para-ui/icons/Calendar';
 import TimeIcon from '@para-ui/icons/Time';
 import {RangePicker as RCRangePicker} from 'rc-picker';
 import {GenerateConfig} from 'rc-picker/lib/generate/index';
-import {getPrefixCls, getRangePlaceholder, getTimeProps, formatPickerValue} from '../util';
-import {RangePickerProps, PickerLocale, Components, ELocale, pickerFormatMap} from '.';
+import {getPrefixCls, getRangePlaceholder, getTimeProps, formatPickerValue, mergedLocale} from '../util';
+import {RangePickerProps, PickerLocale, Components, pickerFormatMap} from '.';
+import ELocale from '../lang';
+import GlobalContext from "@para-ui/core/GlobalContext";
 
 //范围选择器
 export default function generateRangePicker<DateType>(generateConfig: GenerateConfig<DateType>): React.ComponentClass<RangePickerProps<DateType>> {
     class RangePicker extends React.Component<RangePickerProps<DateType>> {
 
         pickerRef = React.createRef<RCRangePicker<DateType>>();
+
+        static contextType = GlobalContext;
 
         focus = () => {
             if (this.pickerRef.current) {
@@ -103,10 +107,17 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
         };
 
         render() {
-            let locale = ELocale[(this.props as any).locale || 'zh'];
+            let {language, locale} = this.context;
+            let outerLocale: any = {};
+            if (locale) {
+                let t = locale[language || 'zh'];
+                if (t) outerLocale = t['DatePicker'];
+            }
+            let defaultLocale: any = (ELocale as any)[language || 'zh'];
+            let newLocale = mergedLocale(outerLocale, defaultLocale);
             return (
                 <>
-                    {this.renderPicker(locale)}
+                    {this.renderPicker(newLocale)}
                 </>
             );
         }

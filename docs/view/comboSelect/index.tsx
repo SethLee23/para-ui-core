@@ -185,6 +185,7 @@ const ParaComboSelect: FunctionComponent = () => {
             <CodeBox code={listCombo} title={'列表用法'} description={'数据以列表形式展示。'}>
                 <ComboSelect
                     mode={'list'}
+                    checkable={false}
                     TreeProps={{
                         treeData: listData
                     }}
@@ -264,11 +265,12 @@ const ParaComboSelect: FunctionComponent = () => {
             </CodeBox>
             <CodeBox code={remoteLoadCombo} title={'远程加载数据'} description={'提供快捷简单的远程加载数据。'}>
                 <ComboSelect
-                    mode={'tree'}
+                    mode={'list'}
+                    ctx={'demo'}
+                    url={'/list/all'}
+                    replaceFields={{key: 'key', title: 'name'}}
                     TreeProps={{
-                        treeData,
-                        checkStrictly: true,
-                        defaultExpandAll: true
+                        pagination: true
                     }}
                 />
             </CodeBox>
