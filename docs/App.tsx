@@ -11,10 +11,7 @@ import {Message} from 'src/Message';
 import {Confirm} from 'src/Modal';
 import {SnackSDK} from "@para-snack/core";
 import Interceptors from './config/interceptors';
-import Tree from "../src/Tree";
-import Upload from "../src/Upload";
 import CalendarLocale from "rc-picker/lib/locale/zh_CN";
-import TimePickerLocale from "../src/TimePicker";
 
 // 全局拦截器
 Interceptors(Message);
