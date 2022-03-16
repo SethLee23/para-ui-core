@@ -12,6 +12,9 @@ import clsx from "clsx";
 import TabsComboSelect, {TabsComboSelectProps} from "./WithTabsCombo";
 import {getReplaceField, toArray} from './utils';
 import {DeepClone} from '@paraview/lib';
+import GlobalContext from "@para-ui/core/GlobalContext";
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
 import './index.scss';
 
 //组合选择器
@@ -61,6 +64,10 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         action
     } = props;
 
+    const {
+        language,
+        locale
+    } = React.useContext(GlobalContext);
     const selectRef = useRef<HTMLElement>();
     const [open, setOpen] = useState<boolean>(false); //打开popover
     const [checkKeys, setCheckKeys] = useState<any>([]); //选中key
@@ -79,6 +86,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     const mergedReplaceF = getReplaceField(mode, replaceFields, TableProps, TreeProps); //替换字段
     const {key: fieldKey = '', title: fieldTitle = ''} = mergedReplaceF;
     const {outputKey = 'key', outputTitle = 'label'} = outputFields || {};
+    const intl = useFormatMessage('ComboSelect', localeJson);
 
     //选择框点击
     const handleSelectorClick = (event: React.ChangeEvent<{}>) => {
@@ -261,7 +269,8 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
 
     //渲染placeholder
     const renderPlaceholder = () => {
-        return (!checkList?.length && <span className={'paraui-comboselect-placeholder'}>{placeholder || '请选择'}</span>);
+        return (!checkList?.length &&
+            <span className={'paraui-comboselect-placeholder'}>{placeholder ?? intl({id: 'pleaseSelect'})}</span>);
     };
 
     //渲染搜索
@@ -271,7 +280,8 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 <span className={'paraui-comboselect-search-icon'} onClick={() => handleEnterSearch(null, 'click')}>
                     <SearchIcon/>
                 </span>
-                <input placeholder={searchPlaceholder || '请输入'} className={'paraui-comboselect-search-input'}
+                <input placeholder={searchPlaceholder ?? intl({id: 'searchPlaceholder'})}
+                       className={'paraui-comboselect-search-input'}
                        onChange={handleInputChange}
                        value={inputValue}
                        onKeyUp={(evt: React.KeyboardEvent<HTMLInputElement>) => handleEnterSearch(evt, 'enter')}/>
@@ -293,11 +303,11 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                         variant="outlined"
                         size={'small'}
 
-                >取消</Button>
+                >{intl({id: 'cancel'})}</Button>
                 <Button variant="outlined"
                         onClick={(evt: React.MouseEvent) => handlePopoverDone(evt, true)}
                         size={'small'}
-                >确定</Button>
+                >{intl({id: 'ok'})}</Button>
             </div>
         );
     };
@@ -312,7 +322,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         }
         return (
             <div className={'paraui-comboselect-fullPath'}>
-                <span>完整路径</span>
+                <span>{intl({id: 'fullPath'})}</span>
                 {fullPath[fullPathKey as string]}
             </div>
         );
@@ -617,7 +627,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 </div>
             </>
         );
-    }, [checkKeys, inputValue, searchKey, refresh, params, fullPath, hasAllClear, helperText, isEmpty]);
+    }, [checkKeys, inputValue, searchKey, refresh, params, fullPath, hasAllClear, helperText, isEmpty, language, locale]);
 
     //popover 浮层
     const renderOverlay = () => {
@@ -654,7 +664,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 </div>
             </Tooltip>
         );
-    }, [open, checkKeys, inputValue, searchKey, refresh, params, fullPath, inRefresh, hasAllClear, helperText, isEmpty]);
+    }, [open, checkKeys, inputValue, searchKey, refresh, params, fullPath, inRefresh, hasAllClear, helperText, isEmpty, language, locale]);
 
     return (
         <div className={makeSelectCls()} style={style}>

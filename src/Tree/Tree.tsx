@@ -17,6 +17,9 @@ import OperateBar from "./OperateBar";
 import {Request, ParaRequestConfig as RequestConfig} from '@paraview/lib';
 import MoreOutlinedIcon from "@para-ui/icons/MoreCircle";
 import {TreeProps, TreeNodeProps, PageInfo, ICheckedKeys} from './interface';
+import GlobalContext from "@para-ui/core/GlobalContext";
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
 
 //默认分页信息
 const defaultPageSize = {page: 1, size: 10};
@@ -77,7 +80,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     const unMatchKeys = getUnMatchDataOfKeys(inCheckedKeys, treeData); //没有匹配数据的keys
     const nPageSize = {...defaultPageSize, ...pageSize};
     const halfCheckedKeys = useRef<Key[]>([]); //半选keys
-
+    const intl = useFormatMessage('Tree', localeJson);
     //新属性
     const newProps = {
         ...props,
@@ -270,7 +273,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     const getLoadMoreData = () => {
         return {
             key: String((Math.random() * 1000000 | 0) + Date.now()),
-            title: '加载更多',
+            title: intl({id: 'loadMore'}),
             checkable: false,
             disableCheckbox: true,
             isLeaf: true,
@@ -587,7 +590,8 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
                                         mouseInRef={mouseInSectorRef}
                                         actionsCallback={actionsCallback}
                                         onRemove={handleOnRemove}
-                                        showActions={showActions}/>
+                                        showActions={showActions}
+                />
                 : null
         );
     };
