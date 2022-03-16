@@ -3,9 +3,18 @@
     para-ui/core@2.1.13 发布
         【InputNumber】导出InputNumberProps
         【GlobalContext】增加国际化 language当前语言 locale国际化详情
+        【ComboSelect】解决弹框超出屏幕，不自动改变位置
         【Pagination】国际化
         【Select】国际化
         【Table】国际化
+        【ComboSelect】国际化
+        【Modal】国际化
+        【Confirm】国际化
+        【PopConfirm】国际化
+        【Tree】国际化
+        【Upload】国际化
+        【DatePicker,TimePicker,RangePicker】国际化
+          
 
 ## 版本: 2.1.12
 
