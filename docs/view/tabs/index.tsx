@@ -10,7 +10,8 @@ import {
     centerTabs,
     tabsWithEdit,
     tabsScrollable,
-    cardTabs
+    cardTabs,
+    trackTabs
 } from './codeString';
 import apiData from './api';
 import './index.scss';
@@ -98,11 +99,14 @@ const ParaTabs: FunctionComponent = () => {
             </CodeBox>
             <CodeBox code={tabsScrollable} title={'滚动'} description={'可滚动容纳更多标签。'}>
                 <section style={{width: '500px'}}>
-                    <Tabs data={dataScroll} value={value} onChange={handleChange} variant={'scrollable'}/>
+                    <Tabs data={dataScroll} value={value} onChange={handleChange} variant={'scrollable'} scrollButtons={'on'}/>
                 </section>
             </CodeBox>
             <CodeBox code={cardTabs} title={'卡片式页签'} description={'提供卡片式页签样式。'}>
                 <Tabs mode={'card'} data={tabsData} value={value} onChange={handleChange}/>
+            </CodeBox>
+            <CodeBox code={trackTabs} title={'轨道式页签'} description={'提供轨道式页签样式。'}>
+                <Tabs mode={'track'} data={tabsData} value={value} onChange={handleChange}/>
             </CodeBox>
             <APITable data={apiData}/>
         </div>

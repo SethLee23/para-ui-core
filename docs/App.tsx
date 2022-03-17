@@ -119,11 +119,9 @@ function App(props: IProps) {
                                     rangeYearPlaceholder: ['开始年份', '结束年份'],
                                     rangeMonthPlaceholder: ['开始月份', '结束月份'],
                                     rangeWeekPlaceholder: ['开始周', '结束周'],
-                                    ...CalendarLocale,
                                     today: '选择今天',
                                     now: '当前时间',
                                     ok: '确 定'
-
                                 },
                                 timeLang: {
                                     placeholder: '请选择时间',

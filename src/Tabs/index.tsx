@@ -29,7 +29,7 @@ export interface TabProps {
 //tabs属性
 export interface TabsProps extends Omit<MuiTabsProps, 'onChange'> {
     /** 模式:线性、卡片*/
-    mode?: 'line' | 'card';
+    mode?: 'line' | 'card' | 'track';
     /**可编辑标签页*/
     editable?: boolean;
     /** 数据列表*/
@@ -61,8 +61,11 @@ export const Tabs: FunctionComponent<TabsProps> = (props: TabsProps) => {
         return clsx('paraui-tabs',
             className,
             `paraui-tabs-${orientation}`,
-            mode === 'card' && 'paraui-tabs-card',
-            {'paraui-tabs-card--editable': mode === 'card' && editable}
+            {
+                'paraui-tabs-card': mode === 'card',
+                'paraui-tabs-card--editable': mode === 'card' && editable,
+                'paraui-tabs-track': mode === 'track',
+            }
         );
     };
     //生成label
