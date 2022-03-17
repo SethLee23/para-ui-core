@@ -20,7 +20,6 @@
         【Tree】国际化
         【Upload】国际化
         【DatePicker,TimePicker,RangePicker】国际化
-          
 
 ## 版本: 2.1.12
 
@@ -41,7 +40,7 @@
         【Select】增加searchInputProps属性
 
 ## 版本: 2.1.10
-    
+
     para-ui/core@2.1.10 发布
         【ComboSelect】修复 helperText 不受控问题
         【ComboSelect】增加 empty data 描述
@@ -50,7 +49,7 @@
         【pagination】修复改变页数,不计算换行
         【ComboSelect】增加选中项超出隐藏
         【inputNumber】失去焦点触发校验
-    
+
 ## 版本: 2.1.9
 
     para-ui/core@2.1.9 发布
