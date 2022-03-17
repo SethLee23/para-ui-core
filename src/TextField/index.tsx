@@ -567,7 +567,6 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 disableFocusListener={true}
                 disableHoverListener={true}
                 disableTouchListener={true}
-                arrow={true}
                 classes={{
                     popper: handleClassPopover()
                 }}

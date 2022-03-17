@@ -388,7 +388,7 @@
   &.paraui-tooltip {
     & > div {
       max-width: none;
-      padding: 0;
+      padding: 8px 0;
       background-color: white;
       box-shadow: $boxShadow;
       border-radius: $radius;
