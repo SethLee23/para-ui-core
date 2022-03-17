@@ -12,7 +12,7 @@ import Debugger from '@paraview/lib/debugger';
 /* @dynamic end */
 
 /* @dynamic version */
-window.ParaWeb = {name:'@para-ui/core',version: '2.1.13', env: 'dev', buildTime: '3/17/2022, 6:39:48 PM'}
+window.ParaWeb = {name:'@para-ui/core',version: '2.1.13', env: 'dev', buildTime: '3/17/2022, 5:09:24 PM'}
 /* @dynamic end */
 
 const init = async (debug: Array<string> = []) => {
