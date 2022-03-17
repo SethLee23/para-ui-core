@@ -196,3 +196,32 @@ const handleChange = (value: any, selectItem: any): void => {
 `;
 
 
+export const trackTabs = `
+import Tabs from '@para-ui/core/Tabs';
+
+const [value, setValue] = React.useState<any>(0);
+
+const tabsData = [
+    {
+        label: 'Tab1',
+        value: 0
+    },
+    {
+        label: 'Tab2',
+        value: 1
+    },
+    {
+        label: 'Tab3',
+        value: 2
+    }
+];
+
+const handleChange = (value: any, selectItem: any): void => {
+    setValue(value);
+    console.log('::::onchange', value, selectItem);
+};
+
+<Tabs mode={'track'} data={tabsData} value={value} onChange={handleChange}/>
+`;
+
+
