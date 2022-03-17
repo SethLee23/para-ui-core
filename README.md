@@ -1,3 +1,9 @@
+## 版本: 2.1.14
+
+    para-ui/core@2.1.14 发布
+        【Tabs】增加 mode='track'形态
+        【Tabs】解决透传属性报错
+
 ## 版本: 2.1.13
 
     para-ui/core@2.1.13 发布

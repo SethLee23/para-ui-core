@@ -24,6 +24,8 @@ export interface TabProps {
     closable?: boolean;
     /** 鼠标悬浮显示关闭图标 */
     interactive?: boolean;
+
+    [name: string]: any;
 }
 
 //tabs属性
@@ -126,10 +128,12 @@ export const Tabs: FunctionComponent<TabsProps> = (props: TabsProps) => {
     const renderTab = () => {
         if (!data?.length) return null;
         return data.map((item: TabProps, index: number) => {
-            let {label, closable, className, interactive, ...rest} = item;
+            let {value, disabled, className} = item;
+
             return (
                 <Tab
-                    {...rest}
+                    value={value}
+                    disabled={disabled}
                     key={index}
                     disableRipple
                     label={generateLabel(item)}
