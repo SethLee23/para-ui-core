@@ -54,6 +54,10 @@
     }
   }
 
+  & > .breadcrumbs-item-disabled {
+    color: $D3;
+  }
+
   & > .more-breadcrumbs {
     cursor: pointer;
   }
@@ -65,9 +69,9 @@
 }
 
 .paraui-breadcrumbs-popover {
-  margin-top: 8px;
-
-  & .paraui-breadcrumbs {
-    padding: 10px;
+  & > div:nth-of-type(3), & > div:nth-of-type(2) {
+    margin-top: 8px;
+    line-height: 0;
+    padding: 10px 12px;
   }
 }

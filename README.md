@@ -5,6 +5,8 @@
         【TextField】搜索下拉去除下拉小三角
         【TextField】搜索下拉增加上下8px间距
         【TextField】密码框小眼睛图标,增加移入效果
+        【Breadcrumbs】面包屑更改禁用文字色为D3
+        【Breadcrumbs】修复面包屑超出隐藏,折叠面包的样式
 
 ## 版本: 2.1.14
 
