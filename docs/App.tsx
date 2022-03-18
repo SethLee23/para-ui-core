@@ -11,7 +11,6 @@ import {Message} from 'src/Message';
 import {Confirm} from 'src/Modal';
 import {SnackSDK} from "@para-snack/core";
 import Interceptors from './config/interceptors';
-import CalendarLocale from "rc-picker/lib/locale/zh_CN";
 
 // 全局拦截器
 Interceptors(Message);
@@ -116,11 +115,9 @@ function App(props: IProps) {
                                     rangeYearPlaceholder: ['开始年份', '结束年份'],
                                     rangeMonthPlaceholder: ['开始月份', '结束月份'],
                                     rangeWeekPlaceholder: ['开始周', '结束周'],
-                                    ...CalendarLocale,
                                     today: '选择今天',
                                     now: '当前时间',
                                     ok: '确 定'
-
                                 },
                                 timeLang: {
                                     placeholder: '请选择时间',

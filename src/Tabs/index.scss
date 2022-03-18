@@ -19,7 +19,7 @@
       &-icon {
         position: absolute;
         right: -18px;
-        top: 4px;
+        top: 3px;
         line-height: 0;
         cursor: pointer;
 
@@ -99,8 +99,14 @@
   }
 
   &-scrollbtn {
+    width: auto;
+
     > svg {
       color: $D2;
+
+      &:hover {
+        color: $B2;
+      }
     }
   }
 
@@ -230,6 +236,33 @@
           text-align: center;
         }
       }
+    }
+  }
+
+  //轨道
+  &-track {
+    display: inline-flex;
+    height: 36px;
+    border-bottom: 0;
+    background-color: $B8;
+    border-radius: $radius;
+
+    .paraui-tabs-tab {
+      height: 28px;
+      margin: 4px;
+      padding: 0 16px;
+      background-color: transparent;
+      border-radius: $radius;
+
+      &--selected.paraui-tabs-tab {
+        color: $A5;
+        background-color: $B10;
+        font-weight: $normal;
+      }
+    }
+
+    .paraui-tabs-indicator {
+      display: none;
     }
   }
 
