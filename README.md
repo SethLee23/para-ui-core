@@ -7,6 +7,7 @@
         【TextField】密码框小眼睛图标,增加移入效果
         【Breadcrumbs】面包屑更改禁用文字色为D3
         【Breadcrumbs】修复面包屑超出隐藏,折叠面包的样式
+        【InputNumber】defalutValue,value支持传入null
 
 ## 版本: 2.1.14
 
