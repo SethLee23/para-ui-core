@@ -445,7 +445,8 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         return <>
             {
                 showRightIcon && rightIconContent && (
-                    <span className="right-icon" onClick={onClickRightIcon}>
+                    <span className={type === 'password' ? 'right-icon right-icon-password' : 'right-icon'}
+                        onClick={onClickRightIcon}>
                        {rightIconContent}
                     </span>
                 )

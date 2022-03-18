@@ -63,6 +63,14 @@
         position: relative;
         z-index: 1;
 
+        &.right-icon-password {
+          &:hover {
+            & svg {
+              color: $B2;
+            }
+          }
+        }
+
         & svg {
           color: $D2;
           font-size: 20px;
