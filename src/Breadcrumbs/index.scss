@@ -69,9 +69,13 @@
 }
 
 .paraui-breadcrumbs-popover {
-  & > div:nth-of-type(3), & > div:nth-of-type(2) {
+  & > div[tabindex='-1'] {
     margin-top: 8px;
-    line-height: 0;
-    padding: 10px 12px;
+    box-shadow: $boxShadow;
+    padding: 0 12px;
+    height: 36px;
+    line-height: 36px;
+    display: flex;
+    align-items: center;
   }
 }
