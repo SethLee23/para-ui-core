@@ -11,6 +11,11 @@
         【Select】修改下拉框间距,去除小三角,修改下拉弹窗里面的字体粗细为400
         【Pagination】修改文字图标为居中对齐
         【Table】表格修改弹窗阴影,修改每一个之间的间距,保持第一列间距为16px
+        【Tabs】支持新增 tab 属性
+        【Tabs】支持删除时弹框 popConfirm 确认
+        【Tabs】scroll button 移入色为B2
+        【Tabs】修改 scroll button 移入色为B2，外框20px去掉，关闭按钮和文字不在同一水平线
+
 
 ## 版本: 2.1.14
 
