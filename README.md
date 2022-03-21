@@ -1,6 +1,15 @@
 ## 版本: 2.1.15
 
     para-ui/core@2.1.15 发布
+        【全局】全局圆角修改为4px
+        【TextField】搜索下拉去除下拉小三角
+        【TextField】搜索下拉增加上下8px间距
+        【TextField】密码框小眼睛图标,增加移入效果
+        【Breadcrumbs】面包屑更改禁用文字色为D3
+        【Breadcrumbs】修复面包屑超出隐藏,折叠面包的样式
+        【InputNumber】defalutValue,value支持传入null
+        【Select】修改下拉框间距,去除小三角,修改下拉弹窗里面的字体粗细为400
+        【Pagination】修改文字图标为居中对齐
         【Tabs】支持新增 tab 属性
         【Tabs】支持删除时弹框 popConfirm 确认
 
