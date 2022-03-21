@@ -8,6 +8,7 @@
         【Breadcrumbs】面包屑更改禁用文字色为D3
         【Breadcrumbs】修复面包屑超出隐藏,折叠面包的样式
         【InputNumber】defalutValue,value支持传入null
+        【Select】修改下拉框间距,去除小三角,修改下拉弹窗里面的字体粗细为400
 
 ## 版本: 2.1.14
 
