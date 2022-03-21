@@ -267,3 +267,15 @@
   }
 
 }
+
+//带有新增按钮
+.paraui-tabs-with-add {
+  position: relative;
+
+  .paraui-tabs-tab-add {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
