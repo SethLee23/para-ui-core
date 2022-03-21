@@ -1,3 +1,10 @@
+## 版本: 2.1.15
+
+    para-ui/core@2.1.15 发布
+        【Tabs】支持新增 tab 属性
+        【Tabs】支持删除时弹框 popConfirm 确认
+
+
 ## 版本: 2.1.14
 
     para-ui/core@2.1.14 发布
