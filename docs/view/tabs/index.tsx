@@ -82,7 +82,7 @@ const ParaTabs: FunctionComponent = () => {
     const handleAdd = () => {
         data.push({
             label: 'New Tab',
-            value: Math.ceil(Math.random() * 10)
+            value: Math.ceil(Math.random() * 100)
         });
         setData([...data]);
     };
@@ -105,7 +105,6 @@ const ParaTabs: FunctionComponent = () => {
             <CodeBox code={tabsWithEdit} title={'带有关闭和新增'} description={'标签页支持关闭、新增选项。'}>
                 <Tabs data={data}
                       value={value}
-                      mode={'line'}
                       editable
                       showAdd
                       showPopConfirm

@@ -159,6 +159,7 @@ const handleAdd = () => {
       value={value}
       editable
       showAdd
+      showPopConfirm
       onChange={handleChange}
       onEdit={handleEdit}
       onAdd={handleAdd}
