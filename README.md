@@ -10,6 +10,7 @@
         【InputNumber】defalutValue,value支持传入null
         【Select】修改下拉框间距,去除小三角,修改下拉弹窗里面的字体粗细为400
         【Pagination】修改文字图标为居中对齐
+        【Table】表格修改弹窗阴影,修改每一个之间的间距,保持第一列间距为16px
 
 ## 版本: 2.1.14
 

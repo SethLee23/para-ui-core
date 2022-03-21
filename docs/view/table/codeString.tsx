@@ -140,11 +140,10 @@ const formatter = (row: any, item: any, value: any, index: any) => {
 </div>
 `;
 
-export const selectTable = `
+export const selectTableCheck = `
 import Table from '@para-ui/core/Table';
 import {HeadDataProps} from '@para-ui/core/Table/interface';
 const [dataSource, setDataSource] = useState<any[]>([]);
-const [radioValue, setRadioValue] = useState<any>();
 const [checkValue, setCheckValue] = useState<any>([]);
 
 useEffect(() => {
@@ -196,6 +195,69 @@ const changeCheck = (a: any, b: any) => {
     setCheckValue(a);
 }
 
+<div style={{width: '100%', height: '600px'}}>
+    <Table
+        data={dataSource}
+        headData={headData}
+        check={true}
+        checkDefaultValue={checkValue}
+        setCheck={changeCheck}
+        disabledArr={['1key']}
+        checkRememberPage={true}
+    />
+</div>
+`;
+
+export const selectTableRadio = `
+import Table from '@para-ui/core/Table';
+import {HeadDataProps} from '@para-ui/core/Table/interface';
+const [dataSource, setDataSource] = useState<any[]>([]);
+const [radioValue, setRadioValue] = useState<any>();
+
+useEffect(() => {
+    const arr: any[] = [];
+    for (let i = 0; i < 500; i += 1) {
+        const obj: any = {
+            key: i + 'key',
+            name: '张三',
+            age: '18',
+            sex: '男',
+            address: '上海市浦东新区川沙新镇666号'
+        }
+        arr.push(obj);
+    }
+    setDataSource(arr);
+}, [])
+
+const headData: HeadDataProps[] = [
+    {
+        name: 'key',
+        label: 'key',
+        align: 'left',
+        //selected: true,
+    },
+    {
+        name: 'name',
+        label: '姓名',
+        selected: true,
+    },
+    {
+        name: 'age',
+        label: '年龄',
+        selected: true,
+    },
+    {
+        name: 'sex',
+        label: '性别',
+        selected: true
+    },
+    {
+        name: 'address',
+        label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+        selected: true
+    }
+];
+
 const changeRadio = (a: any, b: any) => {
     console.log('单选', a, b);
     setRadioValue(a);
@@ -205,9 +267,6 @@ const changeRadio = (a: any, b: any) => {
     <Table
         data={dataSource}
         headData={headData}
-        check={true}
-        checkDefaultValue={checkValue}
-        setCheck={changeCheck}
         radio={true}
         radioDefaultValue={radioValue}
         setRadio={changeRadio}

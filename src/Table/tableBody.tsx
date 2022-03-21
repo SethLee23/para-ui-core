@@ -150,6 +150,8 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
     const handClass = (): string => {
         let str: string = 'table-body';
         if (!fixedTable) str += ' table-body-scroll';
+        // 没有 复选框,单选框,展开 按钮
+        if (!check && !radio && !expandable) str += ' table-body-no-btn';
         return str;
     }
 
@@ -185,7 +187,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
     // 复选框useCallback
     const TableCheckCallback = useCallback((row: any) => {
         if (check) {
-            return <TableCell align="center" className="table-checkbox">
+            return <TableCell align="center" className="table-checkbox table-body-btn">
                 <Checkbox
                     disabled={Boolean(disabledJson[row[rowKey]])}
                     checked={checkJson[row[rowKey]] || false}
@@ -199,7 +201,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
     // 单选框useCallback
     const TableRadioCallback = useCallback((row: any) => {
         if (radio) {
-            return <TableCell align="center" className="table-radio">
+            return <TableCell align="center" className="table-radio table-body-btn">
                 <Radio
                     disabled={Boolean(disabledJson[row[rowKey]])}
                     checked={radioValue === row[rowKey]}
@@ -217,7 +219,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         const expandableDemo: any = expandable(row);
         // 禁用一行表格展开 或者 展开表格返回值为false,返回空列
         if (disabledExpandJson[row[rowKey]] || expandableDemo === false) return <TableCell></TableCell>;
-        return <TableCell align="center" className="table-expandable">
+        return <TableCell align="center" className="table-expandable table-body-btn">
             <Down
                 className={handExpandClass(row)}
                 onClick={handClickNestTable(row)}
