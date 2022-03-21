@@ -3,7 +3,7 @@
     "declaration": true,
     "target": "es5",
     "module": "esnext",
-    "emitDeclarationOnly": false,
+    "emitDeclarationOnly": true,
     "outDir": "./dist",
     "sourceMap": true,
     "baseUrl": ".",
@@ -28,9 +28,13 @@
         "src/*"
       ]
     },
-    "rootDir": "src"
+    "rootDirs": [
+      "./docs",
+      "./src"
+    ]
   },
   "include": [
+    "docs",
     "src"
   ],
   "exclude": [

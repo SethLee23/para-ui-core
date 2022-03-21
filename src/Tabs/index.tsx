@@ -7,7 +7,10 @@ import React, {FunctionComponent, ReactNode} from 'react';
 import {Tabs as MuiTabs, Tab, TabsProps as MuiTabsProps} from "@material-ui/core";
 import CloseIcon from "@para-ui/icons/Close";
 import Tooltip from '../Tooltip';
+import Button from '../Button';
+import PopConfirm, {PopConfirmProps} from '../PopConfirm';
 import clsx from "clsx";
+import Plus from "@para-ui/icons/Plus";
 import './index.scss';
 
 //tab属性接口
@@ -34,10 +37,18 @@ export interface TabsProps extends Omit<MuiTabsProps, 'onChange'> {
     mode?: 'line' | 'card' | 'track';
     /**可编辑标签页*/
     editable?: boolean;
+    /**显示新增按钮*/
+    showAdd?: boolean | React.ReactNode;
+    /**显示 popconfirm，editable 为true 有效*/
+    showPopConfirm?: boolean;
+    /** popConfirm props*/
+    popConfirmProps?: PopConfirmProps;
     /** 数据列表*/
     data?: Array<TabProps>;
     /** 显示tooltip*/
     showToolTip?: boolean;
+    /** 新增按钮回调 showAdd 为 true 时有效*/
+    onAdd?: (event?: React.MouseEvent) => void;
     /** 切换标签页的回调 */
     onChange?: (value: any, tabData?: TabProps, event?: React.ChangeEvent) => void;
     /** 关闭标签页的回调*/
@@ -49,12 +60,16 @@ export const Tabs: FunctionComponent<TabsProps> = (props: TabsProps) => {
     const {
         mode = 'line',
         editable = false,
+        showAdd = false,
+        showPopConfirm = false,
+        popConfirmProps,
         data = [],
         showToolTip = false,
         orientation = 'horizontal',
         className,
         onChange,
         onEdit,
+        onAdd,
         ...restProps
     } = props;
 
@@ -90,19 +105,37 @@ export const Tabs: FunctionComponent<TabsProps> = (props: TabsProps) => {
         //关闭图标
         let renderCloseIcon = () => {
             if (closable === false) return null;
+            if (showPopConfirm) {
+                let e: React.MouseEvent;
+                return (
+                    <span onClick={(evt: React.MouseEvent) => evt.stopPropagation()}>
+                            <PopConfirm content={'确认删除吗？'}
+                                        placement={'top'}
+                                        {...popConfirmProps}
+                                        onOk={() => handleEdit(item, e)}>
+                                    <span className={editableIcon} onClick={(evt: React.MouseEvent) => e = evt}>
+                                        <CloseIcon/>
+                                    </span>
+                            </PopConfirm>
+                        </span>
+                );
+            }
+
             return (
                 <span
                     className={editableIcon}
-                    onClick={(evt: React.MouseEvent) => handleEdit(item, evt)}><CloseIcon/></span>
+                    onClick={(evt: React.MouseEvent) => handleEdit(item, evt)}>
+                        <CloseIcon/>
+                    </span>
             );
         };
 
         if (editable) { //可编辑
             return (
                 <span className={'paraui-tabs-tab-editable'}>
-                    {labelNode}
+                        {labelNode}
                     {renderCloseIcon()}
-                </span>
+                    </span>
             );
         }
         return labelNode;
@@ -122,6 +155,29 @@ export const Tabs: FunctionComponent<TabsProps> = (props: TabsProps) => {
     const handleEdit = (data: TabsProps, evt: React.MouseEvent) => {
         evt.stopPropagation();
         onEdit?.(data, evt);
+    }
+
+    //新增tab
+    const handleAddTab = (e: React.MouseEvent) => {
+        onAdd?.(e);
+    };
+
+    //渲染新增按钮
+    const renderAddBtn = () => {
+        if (!showAdd) return null;
+        if (typeof showAdd !== 'boolean') {
+            return <span className={'paraui-tabs-tab-add'}>
+                    {showAdd}
+                </span>
+        }
+        return (
+            <Button.IconButton variant={'outlined'}
+                               size={'small'}
+                               onClick={handleAddTab}
+                               className={'paraui-tabs-tab-add'}>
+                <Plus/>
+            </Button.IconButton>
+        );
     };
 
     //渲染tab
@@ -129,7 +185,6 @@ export const Tabs: FunctionComponent<TabsProps> = (props: TabsProps) => {
         if (!data?.length) return null;
         return data.map((item: TabProps, index: number) => {
             let {value, disabled, className} = item;
-
             return (
                 <Tab
                     value={value}
@@ -144,7 +199,7 @@ export const Tabs: FunctionComponent<TabsProps> = (props: TabsProps) => {
         });
     };
 
-    return (
+    const rootTabs = (
         <MuiTabs className={makeCls()}
                  indicatorColor="primary"
                  textColor="inherit"
@@ -156,5 +211,17 @@ export const Tabs: FunctionComponent<TabsProps> = (props: TabsProps) => {
             {renderTab()}
         </MuiTabs>
     );
+
+    if (showAdd) {
+        return (
+            <div className={'paraui-tabs-with-add'}>
+                {rootTabs}
+                {renderAddBtn()}
+            </div>
+        );
+    }
+
+    return rootTabs;
 };
+
 export default Tabs;

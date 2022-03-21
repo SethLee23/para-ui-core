@@ -54,6 +54,10 @@
     }
   }
 
+  & > .breadcrumbs-item-disabled {
+    color: $D3;
+  }
+
   & > .more-breadcrumbs {
     cursor: pointer;
   }
@@ -65,9 +69,13 @@
 }
 
 .paraui-breadcrumbs-popover {
-  margin-top: 8px;
-
-  & .paraui-breadcrumbs {
-    padding: 10px;
+  & > div[tabindex='-1'] {
+    margin-top: 8px;
+    box-shadow: $boxShadow;
+    padding: 0 12px;
+    height: 36px;
+    line-height: 36px;
+    display: flex;
+    align-items: center;
   }
 }

@@ -993,7 +993,8 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         if (!showSelect) return '';
 
         const handSelectPopoverMemoClass = (): string => {
-            const classStr: any = 'select-popover-content ' + classOneSelect;
+            let classStr: string = 'select-popover-content ' + classOneSelect;
+            if (search && searchModel === 'inside') classStr += ' select-popover-content-search';
             return classStr;
         }
 
@@ -1088,7 +1089,6 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 disableFocusListener={true}
                 disableHoverListener={true}
                 disableTouchListener={true}
-                arrow={true}
                 classes={{
                     popper: handleClassPopover()
                 }}

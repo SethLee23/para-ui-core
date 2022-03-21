@@ -8,7 +8,8 @@ import Title from '../../components/title';
 import {
     basicTable,
     customTable,
-    selectTable,
+    selectTableCheck,
+    selectTableRadio,
     expandableTable,
     reqTable,
     filterSortTable,
@@ -247,8 +248,8 @@ const ParaTable: FunctionComponent = () => {
                 </div>
             </CodeBox>
             <CodeBox
-                code={selectTable}
-                title={'可选择'}
+                code={selectTableCheck}
+                title={'可选择多选'}
                 description={<div>
                     <p>1. disabledArr=[] 来设置禁用选择项。</p>
                     <p>2. 多选可以通过 checkRememberPage=true 记住前面选中的数据,默认是不记录的。</p>
@@ -261,6 +262,25 @@ const ParaTable: FunctionComponent = () => {
                         check={true}
                         checkDefaultValue={checkValue}
                         setCheck={changeCheck}
+                        //radio={true}
+                        //expandable={()=><div>asd</div>}
+                        disabledArr={['1key']}
+                        checkRememberPage={true}
+                    />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={selectTableRadio}
+                title={'可选择单选'}
+                description={<div>
+                    <p>1. disabledArr=[] 来设置禁用选择项。</p>
+                    <p>2. 多选可以通过 checkRememberPage=true 记住前面选中的数据,默认是不记录的。</p>
+                </div>}
+            >
+                <div style={{width: '100%', height: '600px'}}>
+                    <Table
+                        data={dataSource}
+                        headData={headData}
                         radio={true}
                         radioDefaultValue={radioValue}
                         setRadio={changeRadio}

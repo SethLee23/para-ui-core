@@ -147,7 +147,23 @@ const handleEdit = (tab: any) => {
     setValue(0);
 };
 
-<Tabs data={data} value={value} onChange={handleChange} editable onEdit={handleEdit}/>
+const handleAdd = () => {
+    data.push({
+        label: 'New Tab',
+        value: Math.ceil(Math.random() * 100)
+    });
+    setData([...data]);
+};
+
+<Tabs data={data}
+      value={value}
+      editable
+      showAdd
+      showPopConfirm
+      onChange={handleChange}
+      onEdit={handleEdit}
+      onAdd={handleAdd}
+/>
 `;
 
 export const tabsScrollable = `

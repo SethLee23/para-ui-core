@@ -259,7 +259,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     const TableCheckMemo = useMemo(() => {
         if (check) {
             return (
-                <TableCell align="center" className="table-checkbox">
+                <TableCell align="center" className="table-checkbox table-head-btn">
                     <Checkbox
                         indeterminate={indeterminate}
                         checked={checked}
@@ -273,7 +273,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     const TableRadioMemo = useMemo(() => {
         if (radio) {
             return (
-                <TableCell align="center" className="table-radio"></TableCell>
+                <TableCell align="center" className="table-radio table-head-btn"></TableCell>
             )
         }
     }, [radio])
@@ -282,7 +282,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     const TableExpandableMemo = useMemo(() => {
         if (expandable) {
             return (
-                <TableCell align="center" className="table-expandable"></TableCell>
+                <TableCell align="center" className="table-expandable table-head-btn"></TableCell>
             )
         }
     }, [expandable])
@@ -482,6 +482,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         if (showColumns === 'inside') str += ' table-head-inside';
         if (showColumns === 'outside') str += ' table-head-outside';
         if (!fixedTable) str += ' table-head-scroll';
+        // 没有 复选框,单选框,展开 按钮
+        if (!check && !radio && !expandable) str += ' table-head-no-btn';
         return str;
     }
 
