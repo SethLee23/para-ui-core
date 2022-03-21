@@ -136,6 +136,7 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
         let str = ' breadcrumbs-item';
         if (index === (arr.length - 1)) str += ' current-breadcrumbs';
         if (!item.disabled) str += ' breadcrumbs-item-click';
+        else str += ' breadcrumbs-item-disabled'
         return str;
     }
 

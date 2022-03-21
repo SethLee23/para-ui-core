@@ -60,9 +60,9 @@ export interface InputNumberProps {
     /** 指定从 formatter 里转换回数字的方式，和 formatter 搭配使用 */
     parser?: (displayValue: string) => number;
     /** 默认值 不受控 */
-    defaultValue?: number;
+    defaultValue?: number | null;
     /** 默认值 受控 */
-    value?: number;
+    value?: number | null;
     /** 改变事件 number / null */
     onChange?: (value: any) => void;
     /** 回车事件 */
@@ -107,7 +107,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         ...otherProps
     } = props;
     const [focus, setFocus] = useState<boolean>(false); // 是否获取焦点
-    const [valueCom, setValueCom] = useState<number>();
+    const [valueCom, setValueCom] = useState<number | null>();
     const inputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
@@ -267,7 +267,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                         max={max}
                         keyboard={keyboard}
                         disabled={disabled}
-                        value={handValue()}
+                        value={handValue() as any}
                         autoFocus={autoFocus}
                         readOnly={readOnly}
                         formatter={formatter as any}
