@@ -12,6 +12,8 @@
         【Pagination】修改文字图标为居中对齐
         【Tabs】支持新增 tab 属性
         【Tabs】支持删除时弹框 popConfirm 确认
+        【Tabs】scroll button 移入色为B2
+        【Tabs】修改 scroll button 移入色为B2，外框20px去掉，关闭按钮和文字不在同一水平线
 
 
 ## 版本: 2.1.14
