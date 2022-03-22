@@ -10,8 +10,16 @@
     & > .text-field-content {
       & > .text-field-content-within {
         & > .right-icon {
+          display: none;
+
           & > svg {
             font-size: 16px;
+          }
+
+          &:hover {
+            & > svg {
+              color: $B2;
+            }
           }
         }
       }
@@ -22,6 +30,32 @@
 
         .paraui-button {
           border: 0;
+        }
+      }
+    }
+  }
+
+  // 一直存在右侧图标
+  &.paraui-search-right-icon-exist {
+    & > .paraui-text-field {
+      & > .text-field-content {
+        & > .text-field-content-within {
+          & > .right-icon {
+            display: flex;
+          }
+        }
+      }
+    }
+  }
+
+  // 有值
+  &.paraui-search-value {
+    & > .paraui-text-field {
+      & > .text-field-content {
+        & > .text-field-content-within {
+          & > .right-icon {
+            display: flex;
+          }
         }
       }
     }
@@ -67,15 +101,21 @@
     }
   }
 
-  // 存在按钮文字
-  &.search-btntext {
+  // 小
+  &.search-small {
+    & > .paraui-text-field {
+      & > .text-field-content {
+        & > .text-field-content-after {
+          .paraui-button {
+            height: 26px;
+          }
+        }
+      }
+    }
+
     & .paraui-button {
       & > span {
-        white-space: nowrap;
-
         & > span {
-          margin-right: 8px;
-
           & > span {
             & > svg {
               font-size: 16px;
@@ -84,15 +124,19 @@
         }
       }
     }
-  }
 
-  // 小
-  &.search-small {
-    & > .paraui-text-field {
-      & > .text-field-content {
-        & > .text-field-content-after {
-          .paraui-button {
-            height: 26px;
+    // 存在按钮文字
+    &.search-btntext {
+      & .paraui-button {
+        & > span {
+          & > span {
+            margin-right: 8px;
+
+            & > span {
+              & > svg {
+                font-size: 16px;
+              }
+            }
           }
         }
       }
@@ -110,6 +154,36 @@
         }
       }
     }
+
+    & .paraui-button {
+      & > span {
+        & > span {
+          & > span {
+            & > svg {
+              font-size: 18px;
+            }
+          }
+        }
+      }
+    }
+
+    // 存在按钮文字
+    &.search-btntext {
+      & .paraui-button {
+        & > span {
+
+          & > span {
+            margin-right: 8px;
+
+            & > span {
+              & > svg {
+                font-size: 16px;
+              }
+            }
+          }
+        }
+      }
+    }
   }
 
   // 大
@@ -119,6 +193,36 @@
         & > .text-field-content-after {
           .paraui-button {
             height: 34px;
+          }
+        }
+      }
+    }
+
+    & .paraui-button {
+      & > span {
+        & > span {
+          & > span {
+            & > svg {
+              font-size: 20px;
+            }
+          }
+        }
+      }
+    }
+
+    // 存在按钮文字
+    &.search-btntext {
+      & .paraui-button {
+        & > span {
+
+          & > span {
+            margin-right: 8px;
+
+            & > span {
+              & > svg {
+                font-size: 16px;
+              }
+            }
           }
         }
       }

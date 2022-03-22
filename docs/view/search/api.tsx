@@ -65,6 +65,12 @@ const apiData: RowsData = [
         type: 'ReactNode'
     },
     {
+        name: 'rightIconExist',
+        desc: '一直存在右侧图标',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
         name: 'showRightIcon',
         desc: '是否显示输入框右侧图标',
         type: 'boolean',
