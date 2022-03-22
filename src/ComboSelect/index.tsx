@@ -581,6 +581,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                     replaceFields={mergedReplaceF}
                     checkable={checkable}
                     radioable={!checkable}
+                    showRadio={mode !== 'list'}
                     selectable={mode !== 'list'}
                     checkedKeys={checkKeys}
                     onCheck={handleTreeCheck}
