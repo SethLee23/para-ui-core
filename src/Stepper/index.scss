@@ -22,6 +22,7 @@
     margin-top: 8px;
     color: $D2;
     font-size: $small;
+    font-weight: $normal;
 
     &--active {
       color: $A5;
@@ -70,8 +71,8 @@
 
   & &-connector {
     top: 15px;
-    left: calc(-50% + 25px);
-    right: calc(50% + 25px);
+    left: calc(-50% + 27px);
+    right: calc(50% + 27px);
 
     > span {
       border-top: 1px dashed $B6;
