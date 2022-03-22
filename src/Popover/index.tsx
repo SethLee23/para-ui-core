@@ -8,6 +8,7 @@ import {
     Popover as MuiPopover,
     PopoverProps as MuiPopoverProps
 } from '@material-ui/core';
+import './index.scss';
 
 export interface PopoverProps extends MuiPopoverProps {
     /** 样式class */
@@ -34,6 +35,7 @@ export const Popover: FunctionComponent<PopoverProps> = (props: PopoverProps) =>
     return (
         <MuiPopover
             className={handClass()}
+            classes={{paper: 'paraui-popover-paper'}}
             {...otherProps}
         >
             {children}

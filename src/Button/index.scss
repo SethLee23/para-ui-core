@@ -97,6 +97,10 @@
 
     &.paraui-button-dangerous {
       background-color: $C1;
+
+      &:hover {
+        background-color: $C7;
+      }
     }
   }
 
@@ -118,6 +122,7 @@
       border-color: $C1;
 
       &:hover {
+        color: $C7;
         border-color: $C7;
       }
     }
@@ -145,6 +150,10 @@
 
     &.paraui-button-dangerous {
       color: $C1;
+
+      &:hover {
+        color: $C7;
+      }
     }
   }
 
@@ -196,6 +205,10 @@
 
     &.paraui-icon-button-dangerous {
       background-color: $C1;
+
+      &:hover {
+        background-color: $C7;
+      }
     }
   }
 
@@ -221,6 +234,7 @@
       border-color: $C1;
 
       &:hover {
+        color: $C7;
         border-color: $C7;
       }
     }
@@ -248,6 +262,10 @@
 
     &.paraui-icon-button-dangerous {
       color: $C1;
+
+      &:hover {
+        color: $C7;
+      }
     }
 
     &.paraui-icon-button-large {
