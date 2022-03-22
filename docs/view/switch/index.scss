@@ -1,5 +1,16 @@
-.paraui-stepper-demo {
+.paraui-switch-demo {
   .code-box-demo {
+    .switch-with-text {
+      > span {
+        margin-right: 15px;
 
+        > span {
+          margin-right: 8px;
+          font-size: 14px;
+          font-weight: 400;
+          color: rgba(46, 55, 67, 0.70);
+        }
+      }
+    }
   }
 }
