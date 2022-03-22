@@ -36,7 +36,7 @@ const ParaButton: FunctionComponent = () => {
                 <Button.IconButton toolTipTitle={'search'}>
                     <Search/>
                 </Button.IconButton>
-                <Button.IconButton variant={'outlined'} toolTipTitle={'search'} TooltipProps={{open: true}}>
+                <Button.IconButton variant={'outlined'} toolTipTitle={'search'}>
                     <Search/>
                 </Button.IconButton>
                 <Button.IconButton variant={'text'} size={'small'} toolTipTitle={'search'}>
@@ -50,13 +50,22 @@ const ParaButton: FunctionComponent = () => {
                 <Button variant="contained" size={'medium'}>
                     medium
                 </Button>
-                <Button variant="outlined" size={'small'}>
+                <Button variant="contained" size={'small'}>
                     small
                 </Button>
                 <Button.IconButton toolTipTitle={'search'} size={'large'}>
                     <Search/>
                 </Button.IconButton>
-                <Button.IconButton variant={'outlined'} toolTipTitle={'search'} size={'medium'}>
+                <Button.IconButton toolTipTitle={'search'} size={'medium'}>
+                    <Search/>
+                </Button.IconButton>
+                <Button.IconButton toolTipTitle={'search'} size={'small'}>
+                    <Search/>
+                </Button.IconButton>
+                <Button.IconButton variant={'text'} toolTipTitle={'search'} size={'large'}>
+                    <Search/>
+                </Button.IconButton>
+                <Button.IconButton variant={'text'} toolTipTitle={'search'} size={'medium'}>
                     <Search/>
                 </Button.IconButton>
                 <Button.IconButton variant={'text'} toolTipTitle={'search'} size={'small'}>
