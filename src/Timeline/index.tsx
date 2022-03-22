@@ -62,7 +62,10 @@ export const Timeline: FunctionComponent<TimelineProps> = (props: TimelineProps)
                         {!lastIdx ? <TimelineConnector className={'paraui-timeline-connector'}/> : null}
                     </TimelineSeparator>
                     <TimelineContent
-                        className={clsx('paraui-timeline-content', disabled && 'paraui-timeline-content--disabled')}>
+                        className={clsx('paraui-timeline-content', {
+                            'paraui-timeline-content--disabled': disabled,
+                            'paraui-timeline-content-dot': !dotIcon
+                        })}>
                         {content}
                     </TimelineContent>
                 </TimelineItem>
