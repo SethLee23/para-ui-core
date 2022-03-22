@@ -36,7 +36,7 @@ const ParaButton: FunctionComponent = () => {
                 <Button.IconButton toolTipTitle={'search'}>
                     <Search/>
                 </Button.IconButton>
-                <Button.IconButton variant={'outlined'} toolTipTitle={'search'}>
+                <Button.IconButton variant={'outlined'} toolTipTitle={'search'} TooltipProps={{open: true}}>
                     <Search/>
                 </Button.IconButton>
                 <Button.IconButton variant={'text'} size={'small'} toolTipTitle={'search'}>

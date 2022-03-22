@@ -119,6 +119,7 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
             disableRipple
             disableElevation
             className={makeCls()}
+            classes={{label:'paraui-button-label'}}
             startIcon={renderBtnIcon('start')}
             endIcon={renderBtnIcon('end')}
         >

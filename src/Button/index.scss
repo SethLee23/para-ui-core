@@ -38,15 +38,15 @@
     }
 
     &.start-icon {
-      margin-right: -3px;
+      margin-left: 3px;
     }
 
     &.end-icon {
-      margin-left: -3px;
+      margin-right: 3px;
     }
 
     &.loading-icon {
-      margin-right: -3px;
+      margin-left: 3px;
       animation: loadingSpin 1s infinite linear;
     }
   }
@@ -75,6 +75,10 @@
   font-size: $small;
   font-weight: $normal;
   white-space: nowrap;
+
+  &-label {
+    height: 100%;
+  }
 
   &-loading {
     pointer-events: none;
@@ -226,6 +230,7 @@
     color: $A5;
 
     &:hover {
+      color: $B2;
       background-color: transparent;
     }
 
