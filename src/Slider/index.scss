@@ -163,7 +163,7 @@
   }
 
   &-vertical &-handle {
-    margin-left: -5px;
+    margin-left: -6px;
     touch-action: pan-y;
   }
 
@@ -179,7 +179,7 @@
   }
 
   &-vertical &-dot {
-    left: 2px;
+    left: 0px;
     margin-bottom: -4px;
   }
 
@@ -272,11 +272,12 @@
   }
 
   &-tooltip-placement-top {
-    padding: 4px 0 8px 0;
+    //padding: 4px 0 8px 0;
   }
 
   &-tooltip-inner {
     min-width: 24px;
+    padding-bottom: 3px;
     font-size: $small;
     line-height: 1;
     color: $D2;
