@@ -45,7 +45,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     button {
       padding: 0;
       color: $D2;
-      line-height: 40px;
+      line-height: 0;
       background: transparent;
       border: 0;
       cursor: pointer;
@@ -185,7 +185,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     &:hover:not(&-selected):not(&-range-start):not(&-range-end):not(&-range-hover-start):not(&-range-hover-end) {
       .#{$cellClassName} {
         background: #ededed;
-        border-radius: 4px;
+        border-radius: $radius;
       }
     }
 
@@ -198,8 +198,9 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
         bottom: 0;
         left: 0;
         z-index: 1;
-        border: 1px solid $A5;
-        border-radius: 4px;
+        //border: 1px solid $A5;
+        background-color: $B8;
+        border-radius: $radius;
         content: '';
       }
     }
@@ -283,12 +284,12 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
 
     // range start border-radius
     &-in-view#{$pre}-rage-start:not(&-range-start-single):not(&-range-end) .#{$cellClassName} {
-      border-radius: 4px;
+      border-radius: $radius;
     }
 
     // range end border-radius
     &-in-view#{$pre}-range-end:not(&-range-end-single):not(&-range-start) .#{$cellClassName} {
-      border-radius: 4px;
+      border-radius: $radius;
     }
 
     // DatePanel only
@@ -415,7 +416,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
   &-footer {
     width: min-content;
     min-width: 100%;
-    line-height: 42px;
+    line-height: 43px;
     text-align: center;
 
     .#{$picker-prefix-cls}-panel & {
