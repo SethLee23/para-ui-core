@@ -13,12 +13,13 @@
     }
   }
 
-  &-dot {
+  & &-dot {
     width: 8px;
     height: 8px;
     padding: 0;
     border: none;
     background-color: $A5;
+    box-shadow: none;
 
     &--disabled {
       background-color: $B6;
@@ -29,7 +30,7 @@
     }
   }
 
-  &-dot-custom {
+  & &-dot-custom {
     margin: 0;
     color: transparent;
     border: none;
@@ -39,8 +40,12 @@
 
   &-content {
     color: $D1;
-    padding: 0 12px;
+    padding: 4px 12px;
     font-size: $small;
+
+    &-dot {
+      padding: 3px 12px;
+    }
 
     &--disabled {
       color: $D3;
