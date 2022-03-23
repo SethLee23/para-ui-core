@@ -6,8 +6,8 @@
 @import "../Styles/theme";
 
 .paraui-toggle-button {
-  width: 120px;
   height: 30px;
+  padding: 0 20px;
   line-height: 30px;
   border-radius: 4px;
   color: $D1;
@@ -54,8 +54,9 @@
     }
   }
 
-  &-disabled {
-
+  &-disabled#{&} {
+    pointer-events: auto;
+    cursor: not-allowed;
   }
 }
 

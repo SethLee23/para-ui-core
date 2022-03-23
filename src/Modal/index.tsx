@@ -31,11 +31,11 @@ export interface ModalProps {
     /**底部操作栏*/
     actions?: ((buttons: ReactNode[]) => ReactNode[]) | ReactNode; //modal actions 底部操作
     /**是否显示actions*/
-    showActions?: boolean; //显示actions
+    showActions?: boolean; //显actions
     /**确定回调*/
     onOk?: Function; //确定回调
-    /**取消回调*/
-    onCancel?: Function; //取消回调
+    /**取消回调 return false 不关闭*/
+    onCancel?: () => boolean | void; //取消回调
     /**OK文本*/
     okText?: string; //ok 文本
     /**取消文本*/
@@ -98,8 +98,9 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
 
     //处理cancel
     const handleCancel = () => {
+        let isClose = onCancel?.();
+        if (isClose === false) return;
         setOpenIn(false);
-        onCancel?.();
     };
     //处理ok
     const handleOk = () => {
@@ -122,7 +123,7 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
             return {paper: 'paraui-modal-paper-customizesize'};
         if (isFullScreen)
             return {paper: sizeMap['fullScreen']};
-        return {paper: sizeMap[size]};
+        return {paper: sizeMap[size] + ' paraui-modal-paper'};
     };
     //自定义样式
     const getCStyle = () => {
@@ -159,7 +160,7 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
         if (!showActions) return null;
         const okBtn = (
             <Button variant="contained"
-                    size="small"
+                    size="medium"
                     onClick={handleOk}
                     {...okButtonProps}
             >
@@ -168,7 +169,7 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
         );
         const cancelBtn = (
             showCancel && <Button variant="outlined"
-                                  size="small"
+                                  size="medium"
                                   onClick={handleCancel}
                                   {...cancelButtonProps}>
                 {cancelText ?? intl({id: 'cancel'})}
@@ -212,7 +213,7 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
                 disableEnforceFocus={disableEnforceFocus}
                 fullScreen={isFullScreen}
                 {...restProps}
-                PaperProps={{style: getCStyle()}}
+                PaperProps={{style: getCStyle(), elevation: 0}}
                 classes={getPaperCls()}
         >
             {renderHeader()}

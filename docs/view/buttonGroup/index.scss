@@ -1,5 +1,9 @@
 .paraui-buttonGroup-demo {
   .code-box-demo {
-
+    .btn-size {
+      > div {
+        margin-right: 15px;
+      }
+    }
   }
 }
