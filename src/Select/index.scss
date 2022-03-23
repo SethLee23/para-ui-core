@@ -9,17 +9,6 @@
   vertical-align: top;
   width: 100%;
 
-  & > .select-label {
-    display: inline-block;
-    margin-bottom: 8px;
-    color: $D2;
-
-    & > .select-required {
-      margin-left: 2px;
-      color: $C1;
-    }
-  }
-
   & > .select-content {
     line-height: 0;
     border: 1px solid;
@@ -164,13 +153,6 @@
     }
   }
 
-  // 错误提示语
-  & > .select-error-text {
-    margin: 8px 0 0 0;
-    padding-left: 12px;
-    line-height: 1;
-  }
-
   // 禁用
   &.select-disabled {
     & > .select-content {
@@ -201,10 +183,6 @@
   &.select-error {
     & > .select-content {
       border-color: $C1 !important;
-    }
-
-    & > .select-error-text {
-      color: $C1;
     }
   }
 

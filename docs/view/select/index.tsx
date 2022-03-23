@@ -167,6 +167,15 @@ const ParaSelect: FunctionComponent = () => {
                         helperText={'请选择'}
                         size={size}
                     />
+                    <Select
+                        label={'下拉框'}
+                        placeholder={'请选择'}
+                        list={list}
+                        size={size}
+                        tooptipCinfig={{
+                            tooltip: '帮助提示'
+                        }}
+                    />
                 </div>
                 <div className="paraui-select-demo-item">
                     <h3>多选</h3>
@@ -209,6 +218,16 @@ const ParaSelect: FunctionComponent = () => {
                         helperText={'请选择'}
                         multiple={true}
                         size={size}
+                    />
+                    <Select
+                        label={'下拉框'}
+                        placeholder={'请选择'}
+                        list={list}
+                        multiple={true}
+                        size={size}
+                        tooptipCinfig={{
+                            tooltip: '帮助提示'
+                        }}
                     />
                 </div>
             </CodeBox>

@@ -12,6 +12,8 @@ import Check from '@para-ui/icons/Check';
 import CloseIcon from '@para-ui/icons/Close';
 import AutoTips from '../AutoTips';
 import Loading from '../Loading';
+import Label, {LabelTooltipProps} from '../Label';
+import HelperText from '../HelperText';
 import {DeepClone, UUID} from '@paraview/lib';
 import localeJson from './lang';
 import GlobalContext from "@para-ui/core/GlobalContext";
@@ -33,6 +35,8 @@ export interface SelectProps {
     label?: ReactNode;
     /** 标题提示 */
     labelSign?: ReactNode;
+    /** 帮组提示信息 */
+    tooptipCinfig?: LabelTooltipProps;
     /** 提示语 */
     placeholder?: ReactNode;
     /** 搜索提示语 */
@@ -124,6 +128,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         showSelect = true,
         size = 'large',
         labelMode = 'outside',
+        tooptipCinfig,
         placeholder = '',
         searchPlaceholder,
         label = '',
@@ -747,17 +752,27 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     // 外标题memo
     const OutLabelMemo = useMemo(() => {
         const bol: boolean = Boolean(label || required || labelSign);
+        const handLabelClass = () => {
+            let str = 'select-label';
+            if (tooptipCinfig && tooptipCinfig.className) {
+                str += ' ' + tooptipCinfig.className
+            }
+            return str;
+        }
         return (
             <>
                 {labelMode === 'outside' && bol &&
-                    <label className="select-label">
-                        {label}
-                        {required && <span className="select-required">*</span>}
-                        {labelSign && <span>{labelSign}</span>}
-                    </label>}
+                    <Label
+                        label={label}
+                        required={required}
+                        labelSign={labelSign}
+                        {...tooptipCinfig}
+                        className={handLabelClass()}
+                    />
+                }
             </>
         )
-    }, [labelMode, label, labelSign, required])
+    }, [labelMode, label, labelSign, required, tooptipCinfig])
 
     // 内标题memo
     const InsideMemo = useMemo(() => {
@@ -1097,7 +1112,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 {ContentMemo}
             </Tooltip>
             {/* 错误提示 */}
-            {helperText && <p className="select-error-text">{helperText}</p>}
+            <HelperText className="select-error-text" error={error} helperText={helperText} />
             {/* 更多 */}
             {MorePopoverMemo}
         </div>

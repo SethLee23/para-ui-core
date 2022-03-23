@@ -42,6 +42,13 @@ const changeValue = (event: React.ChangeEvent<HTMLInputElement>) => {
     error={true}
     helperText="请输入"
 />
+<TextField
+    label="输入框"
+    placeholder="请输入用户名"
+    tooptipCinfig={{
+        tooltip: '帮助提示'
+    }}
+/>
 `;
 
 export const sizeTextField = `
