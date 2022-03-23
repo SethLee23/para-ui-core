@@ -1,0 +1,38 @@
+/**
+* @author linhd
+* @date 2021/11/1 20:28
+* @description 文字隐藏...
+*/
+@import "../Styles/theme";
+
+.paraui-label {
+  font-family: $font-family;
+  font-size: $small;
+  font-weight: $normal;
+  color: $D2;
+  margin-bottom: 8px;
+  display: inline-block;
+
+  & > .paraui-label-required {
+    margin-left: 2px;
+    color: $C1;
+  }
+
+  & > .paraui-help {
+    vertical-align: top;
+    margin-left: 4px;
+
+    & svg {
+      color: $D3;
+      vertical-align: middle;
+    }
+  }
+
+  // 下划线且有值
+  &.paraui-label-line {
+    &.paraui-label-tooltip {
+      border-bottom: 1px dashed $D3;
+      padding-bottom: 2px;
+    }
+  }
+}

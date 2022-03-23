@@ -8,6 +8,7 @@
   "author": "HKLMTT",
   "license": "ParaView",
   "scripts": {
+    "ci": "npm ci --unsafe-perm && npm run build",
     "start": "node run dev && webpack serve --mode=development --config=webpack.config.js",
     "build": "npm run build:css && npm run build:js && npm run build:cdn",
     "build:docs": "node run && webpack --config=webpack.config.js",
