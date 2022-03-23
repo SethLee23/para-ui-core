@@ -588,13 +588,20 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
     const outSideMemo = useMemo(() => {
         const showTag: boolean = Boolean(required || labelSign || label);
         if (labelMode === 'outside' && showTag) {
+            const handLabelClass = () => {
+                let str = 'text-field-label';
+                if (tooptipCinfig && tooptipCinfig.className) {
+                    str += ' ' + tooptipCinfig.className
+                }
+                return str;
+            }
             return (
                 <Label
                     label={label}
                     required={required}
                     labelSign={labelSign}
                     {...tooptipCinfig}
-                    className="text-field-label"
+                    className={handLabelClass()}
                 />
             )
         }
@@ -644,7 +651,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 }
             </div>
             {/* 错误提示 */}
-            <HelperText className="text-field-error-text" error={error} helperText={helperText}/>
+            <HelperText className="text-field-error-text" error={error} helperText={helperText} />
         </div>
     );
 }
