@@ -31,11 +31,11 @@ export interface ModalProps {
     /**底部操作栏*/
     actions?: ((buttons: ReactNode[]) => ReactNode[]) | ReactNode; //modal actions 底部操作
     /**是否显示actions*/
-    showActions?: boolean; //显示actions
+    showActions?: boolean; //显actions
     /**确定回调*/
     onOk?: Function; //确定回调
-    /**取消回调*/
-    onCancel?: Function; //取消回调
+    /**取消回调 return false 不关闭*/
+    onCancel?: () => boolean | void; //取消回调
     /**OK文本*/
     okText?: string; //ok 文本
     /**取消文本*/
@@ -98,8 +98,9 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
 
     //处理cancel
     const handleCancel = () => {
+        let isClose = onCancel?.();
+        if (isClose === false) return;
         setOpenIn(false);
-        onCancel?.();
     };
     //处理ok
     const handleOk = () => {
