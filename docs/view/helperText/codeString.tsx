@@ -4,9 +4,13 @@
  * @description 表单错误提示
  */
 export const basicHelperText = `
-import Label from '@para-ui/core/Label';
+import HelperText from '@para-ui/core/HelperText';
 
-<div style={{width: '100px'}}>
-   <AutoTips>超出超出超出超出超出超出超出超出超出超出</AutoTips>
-</div>
+<HelperText
+    helperText={'请输入'}
+/>
+<HelperText
+    error={true}
+    helperText={'请输入'}
+/>
 `;

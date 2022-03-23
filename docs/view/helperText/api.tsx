@@ -17,15 +17,15 @@ const apiData: RowsData = [
         type: 'CSSProperties'
     },
     {
-        name: 'tips',
-        desc: '超出显示的内容',
-        type: 'ReactNode'
+        name: 'error',
+        desc: '是否显示错误',
+        type: 'boolean',
+        default: 'false'
     },
     {
-        name: 'placement',
-        desc: '定位方向',
-        type: 'top-start | bottom-end | bottom-start | bottom | left-end | left-start | left | right-end | right-start | right | top-end | top',
-        default: 'bottom-start'
-    }
+        name: 'helperText',
+        desc: '错误提示',
+        type: 'ReactNode'
+    },
 ];
 export default apiData;

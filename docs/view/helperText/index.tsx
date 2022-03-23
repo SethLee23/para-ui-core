@@ -17,7 +17,13 @@ const ParaHelperText: FunctionComponent = () => {
                 title={'基本'}
                 description={'标题。'}
             >
-                <HelperText />
+                <HelperText
+                    helperText={'请输入'}
+                />
+                <HelperText
+                    error={true}
+                    helperText={'请输入'}
+                />
             </CodeBox>
             <APITable data={apiData} />
         </div>
