@@ -33,6 +33,8 @@ export interface SearchProps {
     btnIcon?: ReactNode;
     /** 输入框右侧图标 */
     rightIcon?: ReactNode;
+    /** 一直存在右侧图标 */
+    rightIconExist?: boolean;
     /** 是否显示输入框右侧图标 */
     showRightIcon?: boolean;
     /** 改变值 */
@@ -67,6 +69,7 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
         value,
         rightIcon,
         showRightIcon = true,
+        rightIconExist = false,
         onChange,
         onBlur,
         onFocus,
@@ -83,6 +86,7 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
             setValueCom(props.defaultValue);
         }
     }, [])
+
     // 监听value
     useEffect(() => {
         if (value !== undefined) {
@@ -113,7 +117,15 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
      * 点击输入框右侧按钮
      */
     const clickRightIcon = () => {
-        onClickRightIcon && onClickRightIcon(valueCom);
+        let val: string = valueCom;
+        // 显示右侧图标 且 没有自定义右侧图标 为清空按钮
+        if (showRightIcon && !rightIcon) {
+            if (props.value === undefined) {
+                val = '';
+                setValueCom('');
+            }
+        }
+        onClickRightIcon && onClickRightIcon(val);
     }
 
     /**
@@ -163,6 +175,8 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
         if (btnType) str += ' search-' + btnType;
         if (showBtn) str += ' search-showbtn';
         if (btnText) str += ' search-btntext';
+        if (valueCom) str += ' paraui-search-value';
+        if (rightIconExist) str += ' paraui-search-right-icon-exist';
         return str;
     }
 

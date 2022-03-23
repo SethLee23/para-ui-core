@@ -31,4 +31,11 @@ import Switch from '@para-ui/core/Switch';
 <Switch loading defaultChecked/>
 `;
 
+export const switchWithText = `
+import Switch from '@para-ui/core/Switch';
+
+<span><span>启用</span><Switch defaultChecked/></span>
+<span><span>禁用</span><Switch/></span>
+`;
+
 
