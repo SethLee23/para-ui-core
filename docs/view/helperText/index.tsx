@@ -11,7 +11,7 @@ const ParaHelperText: FunctionComponent = () => {
 
     return (
         <div className={'paraui-help-text-demo'}>
-            <Title name={'标题'}>代码演示</Title>
+            <Title name={'错误提示'}>代码演示</Title>
             <CodeBox
                 code={basicHelperText}
                 title={'基本'}

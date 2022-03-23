@@ -3,7 +3,7 @@
  * @date 2022/3/22 3:23 PM
  * @description 表单label
  */
-import React, {FunctionComponent, useRef, useState, useEffect, ReactNode} from 'react';
+import React, {FunctionComponent, ReactNode} from 'react';
 import Help from '../Help';
 import './index.scss';
 
