@@ -157,12 +157,6 @@
     }
   }
 
-  & > .text-field-error-text {
-    margin: 8px 0 0 0;
-    padding-left: 12px;
-    line-height: 1;
-  }
-
   // 多行
   &.text-field-multiline {
     & > .text-field-content {
@@ -235,10 +229,6 @@
 
   // 错误样式
   &.text-field-error {
-    & > .text-field-error-text {
-      color: $C1;
-    }
-
     & > .text-field-content {
       border-color: $C1 !important;
 
