@@ -114,7 +114,7 @@ const ParaTextField: FunctionComponent = () => {
                 <TextField
                     label="输入框"
                     placeholder="请输入用户名"
-                    tooptipCinfig={{
+                    labelTooltip={{
                         tooltip: '帮助提示'
                     }}
                 />

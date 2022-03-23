@@ -36,7 +36,7 @@ export interface SelectProps {
     /** 标题提示 */
     labelSign?: ReactNode;
     /** 帮组提示信息 */
-    tooptipCinfig?: LabelTooltipProps;
+    labelTooltip?: LabelTooltipProps;
     /** 提示语 */
     placeholder?: ReactNode;
     /** 搜索提示语 */
@@ -128,7 +128,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         showSelect = true,
         size = 'large',
         labelMode = 'outside',
-        tooptipCinfig,
+        labelTooltip,
         placeholder = '',
         searchPlaceholder,
         label = '',
@@ -754,8 +754,8 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         const bol: boolean = Boolean(label || required || labelSign);
         const handLabelClass = () => {
             let str = 'select-label';
-            if (tooptipCinfig && tooptipCinfig.className) {
-                str += ' ' + tooptipCinfig.className
+            if (labelTooltip && labelTooltip.className) {
+                str += ' ' + labelTooltip.className
             }
             return str;
         }
@@ -766,13 +766,13 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                         label={label}
                         required={required}
                         labelSign={labelSign}
-                        {...tooptipCinfig}
+                        {...labelTooltip}
                         className={handLabelClass()}
                     />
                 }
             </>
         )
-    }, [labelMode, label, labelSign, required, tooptipCinfig])
+    }, [labelMode, label, labelSign, required, labelTooltip])
 
     // 内标题memo
     const InsideMemo = useMemo(() => {

@@ -172,7 +172,7 @@ const ParaSelect: FunctionComponent = () => {
                         placeholder={'请选择'}
                         list={list}
                         size={size}
-                        tooptipCinfig={{
+                        labelTooltip={{
                             tooltip: '帮助提示'
                         }}
                     />
@@ -225,7 +225,7 @@ const ParaSelect: FunctionComponent = () => {
                         list={list}
                         multiple={true}
                         size={size}
-                        tooptipCinfig={{
+                        labelTooltip={{
                             tooltip: '帮助提示'
                         }}
                     />

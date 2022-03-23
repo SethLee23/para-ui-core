@@ -4,6 +4,7 @@
  * @description 单选框
  */
 import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
+import Label, {LabelTooltipProps} from '../Label';
 import './index.scss';
 
 export interface RadioProps {

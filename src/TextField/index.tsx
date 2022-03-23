@@ -30,7 +30,7 @@ export interface TextFieldProps {
     /** 是否必填 */
     required?: boolean;
     /** 帮组提示信息 */
-    tooptipCinfig?: LabelTooltipProps;
+    labelTooltip?: LabelTooltipProps;
     /** 提示语 */
     placeholder?: ReactNode;
     /** 是否禁用 */
@@ -103,7 +103,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         labelMode = 'outside',
         placeholder = '',
         label = '',
-        tooptipCinfig,
+        labelTooltip,
         disabled = false,
         multiline = false,
         required = false,
@@ -590,8 +590,8 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         if (labelMode === 'outside' && showTag) {
             const handLabelClass = () => {
                 let str = 'text-field-label';
-                if (tooptipCinfig && tooptipCinfig.className) {
-                    str += ' ' + tooptipCinfig.className
+                if (labelTooltip && labelTooltip.className) {
+                    str += ' ' + labelTooltip.className
                 }
                 return str;
             }
@@ -600,13 +600,13 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                     label={label}
                     required={required}
                     labelSign={labelSign}
-                    {...tooptipCinfig}
+                    {...labelTooltip}
                     className={handLabelClass()}
                 />
             )
         }
         return null;
-    }, [labelMode, label, labelSign, required, tooptipCinfig])
+    }, [labelMode, label, labelSign, required, labelTooltip])
 
     // 处理class
     const handClass = (): string => {

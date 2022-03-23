@@ -126,7 +126,7 @@ const clickBtnSize = (item: any) => {
         placeholder={'请选择'}
         list={list}
         size={size}
-        tooptipCinfig={{
+        labelTooltip={{
             tooltip: '帮助提示'
         }}
     />
@@ -179,7 +179,7 @@ const clickBtnSize = (item: any) => {
         list={list}
         multiple={true}
         size={size}
-        tooptipCinfig={{
+        labelTooltip={{
             tooltip: '帮助提示'
         }}
     />

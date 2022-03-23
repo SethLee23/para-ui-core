@@ -39,7 +39,7 @@ const apiData: RowsData = [
         type: 'ReactNode'
     },
     {
-        name: 'tooptipCinfig',
+        name: 'labelTooltip',
         desc: '提示语配置,看表单label组件用法',
         type: 'LabelTooltipProps'
     },
