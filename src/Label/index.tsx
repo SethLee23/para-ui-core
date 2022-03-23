@@ -7,17 +7,11 @@ import React, {FunctionComponent, ReactNode} from 'react';
 import Help from '../Help';
 import './index.scss';
 
-export interface LabelProps {
+export interface LabelTooltipProps {
     /** 样式class */
     className?: string;
     /** 样式 */
     style?: React.CSSProperties;
-    /** 是否必填 */
-    required?: boolean;
-    /** 标题 */
-    label?: ReactNode;
-    /** 标题提示,可用来自定义 */
-    labelSign?: ReactNode;
     /** 配置提示信息 */
     tooltip?: ReactNode;
     /** 提示类型 图标 / 线 */
@@ -39,6 +33,17 @@ export interface LabelProps {
         | 'top';
     /** 提示箭头 */
     arrow?: boolean;
+
+    [name: string]: any;
+}
+
+export interface LabelProps extends LabelTooltipProps {
+    /** 是否必填 */
+    required?: boolean;
+    /** 标题 */
+    label?: ReactNode;
+    /** 标题提示,可用来自定义 */
+    labelSign?: ReactNode;
 
     [name: string]: any;
 }
