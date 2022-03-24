@@ -76,6 +76,11 @@ const ParaInputNumber: FunctionComponent = () => {
                     error={true}
                     helperText={'请输入'}
                 />
+                <InputNumber
+                    label={'数字输入框'}
+                    onChange={change}
+                    labelTooltip={{tooltip: '帮助提示'}}
+                />
             </CodeBox>
             <CodeBox
                 code={sizeInputNumber}

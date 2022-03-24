@@ -8,22 +8,22 @@ import {
     TableHead as MuiTableHead,
     TableRow,
     TableCell,
-    Popover
 } from '@material-ui/core';
+import Popover from '../Popover';
 import Checkbox from '../Checkbox';
 import Button from '../Button';
+import AutoTips from '../AutoTips';
+import {TableHeadProps} from './tableHeadInterface';
+import {HeadDataProps} from './interface';
+import {DeepClone} from '@paraview/lib';
 import Screen from '@para-ui/icons/ScreenF';
 import SolidArrowUp from '@para-ui/icons/UpTriangleF';
 import SolidArrowDown from '@para-ui/icons/DownTriangleF';
 import Complete from '@para-ui/icons/CheckCircleF';
 import Panel from '@para-ui/icons/Panel';
 import Reset from '@para-ui/icons/RefreshLeftF';
-import AutoTips from '../AutoTips';
-import {TableHeadProps} from './tableHeadInterface';
-import {HeadDataProps} from './interface';
-import {DeepClone} from '@paraview/lib';
-import localeJson from './lang';
 import GlobalContext from "@para-ui/core/GlobalContext";
+import localeJson from './lang';
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 
 export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadProps) => {

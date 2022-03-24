@@ -5,6 +5,8 @@
  */
 import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
 import TextField from '../TextField';
+import Label, {LabelTooltipProps} from "../Label";
+import HelperText from "../HelperText";
 import Plus from "@para-ui/icons/Plus";
 import Delete from "@para-ui/icons/Delete";
 import './index.scss';
@@ -18,6 +20,8 @@ export interface SingleBoxProps {
     size?: 'small' | 'medium' | 'large';
     /** 标题 */
     label?: ReactNode;
+    /** 帮组提示信息 */
+    labelTooltip?: LabelTooltipProps;
     /** 标题提示 */
     labelSign?: ReactNode;
     /** 提示语 */
@@ -47,6 +51,7 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
         size = 'large',
         placeholder = '',
         label = '',
+        labelTooltip,
         labelSign,
         disabled = false,
         required = false,
@@ -107,12 +112,21 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
      * */
     const handLabel = (): ReactNode => {
         if (!label && !labelSign) return null;
+        const handLabelClass = () => {
+            let str = 'single-box-label';
+            if (labelTooltip && labelTooltip.className) {
+                str += ' ' + labelTooltip.className
+            }
+            return str;
+        }
         return (
-            <label className="single-box-label">
-                {label}
-                {required && <span className="single-box-label-required">*</span>}
-                {labelSign && <span>{labelSign}</span>}
-            </label>
+            <Label
+                label={label}
+                required={required}
+                labelSign={labelSign}
+                {...labelTooltip}
+                className={handLabelClass()}
+            />
         )
     }
 
@@ -157,8 +171,8 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
             <div className="single-box-add" onClick={add}>
                 <Plus />
             </div>
-            {/* error */}
-            {helperText && <p className="single-box-error">{helperText}</p>}
+            {/* 错误提示 */}
+            <HelperText className="single-box-error" error={error} helperText={helperText} />
         </div>
     )
 }

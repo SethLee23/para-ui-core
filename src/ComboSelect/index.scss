@@ -186,13 +186,6 @@
     }
   }
 
-  &-helpText {
-    padding: 8px 0 0 12px;
-    line-height: 1;
-    font-size: $small;
-    color: $C1;
-  }
-
   &-error {
     .paraui-comboselect-wrapper {
       border-color: $C1;

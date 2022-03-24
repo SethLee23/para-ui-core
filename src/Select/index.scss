@@ -9,17 +9,6 @@
   vertical-align: top;
   width: 100%;
 
-  & > .select-label {
-    display: inline-block;
-    margin-bottom: 8px;
-    color: $D2;
-
-    & > .select-required {
-      margin-left: 2px;
-      color: $C1;
-    }
-  }
-
   & > .select-content {
     line-height: 0;
     border: 1px solid;
@@ -78,7 +67,7 @@
     & > .radio-select-content {
       padding-left: 12px;
       font-size: $small;
-      line-height: 16px;
+      line-height: 1.43;
     }
 
     // 单选输入框
@@ -164,13 +153,6 @@
     }
   }
 
-  // 错误提示语
-  & > .select-error-text {
-    margin: 8px 0 0 0;
-    padding-left: 12px;
-    line-height: 1;
-  }
-
   // 禁用
   &.select-disabled {
     & > .select-content {
@@ -201,10 +183,6 @@
   &.select-error {
     & > .select-content {
       border-color: $C1 !important;
-    }
-
-    & > .select-error-text {
-      color: $C1;
     }
   }
 
@@ -247,8 +225,8 @@
       }
 
       & > .radio-select-content {
-        padding-bottom: 5px;
-        padding-top: 5px;
+        padding-bottom: 3px;
+        padding-top: 3px;
       }
 
       & > .check-select-content {
@@ -286,8 +264,8 @@
       }
 
       & > .radio-select-content {
-        padding-bottom: 7px;
-        padding-top: 7px;
+        padding-bottom: 5px;
+        padding-top: 5px;
       }
 
       & > .check-select-content {
@@ -325,8 +303,8 @@
       }
 
       & > .radio-select-content {
-        padding-bottom: 9px;
-        padding-top: 9px;
+        padding-bottom: 7px;
+        padding-top: 7px;
       }
 
       & > .check-select-content {
@@ -620,7 +598,7 @@
 }
 
 .paraui-select-more-popover {
-  & > div[tabindex='-1'] {
+  & > .paraui-popover-paper {
     margin-left: 20px;
   }
 

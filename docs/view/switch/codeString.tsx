@@ -34,8 +34,8 @@ import Switch from '@para-ui/core/Switch';
 export const switchWithText = `
 import Switch from '@para-ui/core/Switch';
 
-<span><span>启用</span><Switch defaultChecked/></span>
-<span><span>禁用</span><Switch/></span>
+<Switch defaultChecked label={'启用'}/>
+<Switch label={'禁用'}/>
 `;
 
 

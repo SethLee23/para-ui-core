@@ -137,6 +137,18 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             component: lazy(() => import('../view/autoBox'))
         },
         {label: '弹出框', type: 'router', path: '/dataDisplay/popover', component: lazy(() => import('../view/popover'))},
+        {
+            label: '表单组件标题',
+            type: 'router',
+            path: '/dataDisplay/label',
+            component: lazy(() => import('../view/label'))
+        },
+        {
+            label: '表单组件错误提示',
+            type: 'router',
+            path: '/dataDisplay/helperText',
+            component: lazy(() => import('../view/helperText'))
+        },
         // 反馈
         {label: '反馈', type: 'router', path: '/feedback',},
         {label: '全局提示', type: 'router', path: '/feedback/message', component: lazy(() => import('../view/message'))},

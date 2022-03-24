@@ -19,6 +19,7 @@ export const Popover: FunctionComponent<PopoverProps> = (props: PopoverProps) =>
     const {
         className,
         children,
+        classes,
         ...otherProps
     } = props;
 
@@ -35,7 +36,7 @@ export const Popover: FunctionComponent<PopoverProps> = (props: PopoverProps) =>
     return (
         <MuiPopover
             className={handClass()}
-            classes={{paper: 'paraui-popover-paper'}}
+            classes={{paper: classes ? `paraui-popover-paper ${classes}` : 'paraui-popover-paper'}}
             {...otherProps}
         >
             {children}

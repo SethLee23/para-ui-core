@@ -5,7 +5,9 @@
  */
 import React, {FunctionComponent, ReactNode, useEffect, useState} from 'react';
 import Radio, {RadioProps} from '../Radio';
-import './index.scss'
+import Label, {LabelTooltipProps} from "../Label";
+import HelperText from "../HelperText";
+import './index.scss';
 
 export interface RadioListProps extends RadioProps {
     [name: string]: any;
@@ -18,6 +20,8 @@ export interface RadioGroupProps {
     style?: React.CSSProperties;
     /** 标题 */
     label?: ReactNode;
+    /** 帮组提示信息 */
+    labelTooltip?: LabelTooltipProps;
     /** 尺寸 */
     size?: 'small' | 'medium' | 'large';
     /** 是否必填 */
@@ -49,6 +53,7 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
         className = '',
         style,
         label = '',
+        labelTooltip,
         size = 'large',
         row = true,
         disabled = false,
@@ -83,11 +88,20 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
 
     const handLabel = () => {
         if (label || required) {
+            const handLabelClass = () => {
+                let str = 'radio-group-label';
+                if (labelTooltip && labelTooltip.className) {
+                    str += ' ' + labelTooltip.className
+                }
+                return str;
+            }
             return (
-                <label className="radio-group-label">
-                    {label}
-                    {required && <span className="required-char">*</span>}
-                </label>
+                <Label
+                    label={label}
+                    required={required}
+                    {...labelTooltip}
+                    className={handLabelClass()}
+                />
             )
         }
         return null;
@@ -124,7 +138,8 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
                     })
                 }
             </div>
-            {helperText && <p className="radio-group-error-text">{helperText}</p>}
+            {/* 错误提示 */}
+            <HelperText className="radio-group-error-text" error={error} helperText={helperText} />
         </div>
     );
 }

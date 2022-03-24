@@ -15,6 +15,8 @@ import {DeepClone} from '@paraview/lib';
 import GlobalContext from "@para-ui/core/GlobalContext";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
+import Label from "../Label";
+import HelperText from "../HelperText";
 import './index.scss';
 
 //组合选择器
@@ -61,7 +63,10 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         disablePopup = false,
         tagRender,
         onTagRemove,
-        action
+        action,
+        label = '',
+        labelTooltip,
+        required = false
     } = props;
 
     const {
@@ -612,9 +617,23 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 }
                 {renderPlaceholder()}
             </div>
-            {!!helperText && <p className={'paraui-comboselect-helpText'}>{helperText}</p>}
+            <HelperText error={error} helperText={helperText}/>
         </>
     );
+
+    //渲染label
+    const renderLabel = () => {
+        if (label || required) {
+            return (
+                <Label
+                    label={label}
+                    required={required}
+                    {...labelTooltip}
+                />
+            );
+        }
+        return null;
+    };
 
     //非popover 模式
     const nonPopoverMemo = useMemo(() => {
@@ -670,6 +689,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
 
     return (
         <div className={makeSelectCls()} style={style}>
+            {renderLabel()}
             {
                 disablePopup ? nonPopoverMemo :
                     <div className={'paraui-comboselect-container'}>
