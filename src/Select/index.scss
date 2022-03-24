@@ -67,7 +67,7 @@
     & > .radio-select-content {
       padding-left: 12px;
       font-size: $small;
-      line-height: 16px;
+      line-height: 1.43;
     }
 
     // 单选输入框
@@ -225,8 +225,8 @@
       }
 
       & > .radio-select-content {
-        padding-bottom: 5px;
-        padding-top: 5px;
+        padding-bottom: 3px;
+        padding-top: 3px;
       }
 
       & > .check-select-content {
@@ -264,8 +264,8 @@
       }
 
       & > .radio-select-content {
-        padding-bottom: 7px;
-        padding-top: 7px;
+        padding-bottom: 5px;
+        padding-top: 5px;
       }
 
       & > .check-select-content {
@@ -303,8 +303,8 @@
       }
 
       & > .radio-select-content {
-        padding-bottom: 9px;
-        padding-top: 9px;
+        padding-bottom: 7px;
+        padding-top: 7px;
       }
 
       & > .check-select-content {

@@ -15,8 +15,8 @@ const list: any[] = [
         value: 1
     },
     {
-        label: 'casd234ggggjjjk',
-        value: 'casd234ggggjjjk'
+        label: 'casd234gg___gg',
+        value: 'casd234gg___gg'
     },
     {
         label: 'casd434',
@@ -198,8 +198,8 @@ const list: any[] = [
         value: 1
     },
     {
-        label: 'casd234ggggjjjk',
-        value: 'casd234ggggjjjk'
+        label: 'casd234gg___gg',
+        value: 'casd234gg___gg'
     },
     {
         label: 'casd434',
