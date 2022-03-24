@@ -202,7 +202,6 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                     horizontal: 'right',
                 }}
                 className={popoverHandClass()}
-                classes={{paper: 'input-lang-popover-box'}}
             >
                 <div className="input-lang-list">
                     <MultiBox

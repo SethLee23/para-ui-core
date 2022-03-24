@@ -598,7 +598,7 @@
 }
 
 .paraui-select-more-popover {
-  & > div[tabindex='-1'] {
+  & > .paraui-popover-paper {
     margin-left: 20px;
   }
 

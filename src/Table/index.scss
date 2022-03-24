@@ -385,10 +385,9 @@
   font-size: $small;
   font-weight: $normal;
 
-  & > div[tabindex='-1'] {
+  & > .paraui-popover-paper {
     margin-top: 8px;
     width: 200px;
-    box-shadow: $boxShadow;
 
     & > .show-colums-select {
       & > .show-colums-select-box {
@@ -482,10 +481,9 @@
   font-size: $small;
   font-weight: $normal;
 
-  & > div[tabindex='-1'] {
+  & > .paraui-popover-paper {
     margin-top: 8px;
     width: 200px;
-    box-shadow: $boxShadow;
 
     & > .filter-select {
       & > .filter-select-box {
