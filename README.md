@@ -4,6 +4,7 @@
         【表单组件】标题,错误替换成组件Label,HelperText, 标题增加提示功能
         【公共】Popover引入全部改为引用自己组件
         【Select】下拉框搜索,不区分大小写
+        【Table】修复表格显示不全问题(因为line-height导致了不全)
 
 ## 版本: 2.1.16
 
@@ -29,7 +30,6 @@
         【Tabs】支持删除时弹框 popConfirm 确认
         【Tabs】scroll button 移入色为B2
         【Tabs】修改 scroll button 移入色为B2，外框20px去掉，关闭按钮和文字不在同一水平线
-
 
 ## 版本: 2.1.14
 
