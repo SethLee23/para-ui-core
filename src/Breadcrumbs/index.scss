@@ -69,9 +69,8 @@
 }
 
 .paraui-breadcrumbs-popover {
-  & > div[tabindex='-1'] {
+  & > .paraui-popover-paper {
     margin-top: 8px;
-    box-shadow: $boxShadow;
     padding: 0 12px;
     height: 36px;
     line-height: 36px;

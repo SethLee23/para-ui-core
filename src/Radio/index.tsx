@@ -4,6 +4,7 @@
  * @description 单选框
  */
 import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
+import Label, {LabelTooltipProps} from '../Label';
 import './index.scss';
 
 export interface RadioProps {
@@ -13,6 +14,8 @@ export interface RadioProps {
     style?: React.CSSProperties;
     /** 标题 */
     label?: ReactNode;
+    /** 帮组提示信息 */
+    labelTooltip?: LabelTooltipProps;
     /** 大小 */
     size?: 'small' | 'medium' | 'large';
     /** 默认值  有值不受控组件 初始化第一次 */
@@ -37,6 +40,7 @@ export interface RadioProps {
 export const Radio: FunctionComponent<RadioProps> = (props: RadioProps) => {
     const {
         className = '',
+        labelTooltip,
         label = '',
         size = 'large',
         disabled = false,
@@ -73,17 +77,33 @@ export const Radio: FunctionComponent<RadioProps> = (props: RadioProps) => {
         return str;
     }
 
+    const handLabelClass = () => {
+        let str = 'paraui-radio-label';
+        if (labelTooltip && labelTooltip.className) {
+            str += ' ' + labelTooltip.className
+        }
+        return str;
+    }
+
     return (
         <label
             className={handClass()}
             onClick={clickCheck}
             style={style}
         >
-            <span className='paraui-radio-box'>
+            <span className="paraui-radio-box">
                 <input type="radio" value={checkedCom} {...props.inputProps} />
-                <span className='paraui-radio-box-inner'></span>
+                <span className="paraui-radio-box-inner"></span>
             </span>
-            {label && <span className='paraui-radio-label'>{label}</span>}
+            {
+                label && (
+                    <Label
+                        label={label}
+                        {...labelTooltip}
+                        className={handLabelClass()}
+                    />
+                )
+            }
         </label>
     );
 }

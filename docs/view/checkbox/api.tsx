@@ -22,6 +22,11 @@ const apiData: RowsData = [
         type: 'ReactNode'
     },
     {
+        name: 'labelTooltip',
+        desc: '提示语配置,看表单label组件用法',
+        type: 'LabelTooltipProps'
+    },
+    {
         name: 'size',
         desc: '尺寸',
         type: 'small | medium | large',
@@ -71,6 +76,11 @@ export const apiDataGroup: RowsData = [
         name: 'label',
         desc: '标题',
         type: 'ReactNode'
+    },
+    {
+        name: 'labelTooltip',
+        desc: '提示语配置,看表单label组件用法',
+        type: 'LabelTooltipProps'
     },
     {
         name: 'size',

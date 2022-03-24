@@ -39,6 +39,11 @@ const apiData: RowsData = [
         type: 'ReactNode'
     },
     {
+        name: 'labelTooltip',
+        desc: '提示语配置,看表单label组件用法',
+        type: 'LabelTooltipProps'
+    },
+    {
         name: 'disabled',
         desc: '是否禁用',
         type: 'boolean',

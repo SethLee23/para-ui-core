@@ -8,17 +8,6 @@
   font-weight: $normal;
   padding-bottom: 20px;
 
-  & > .multi-box-label {
-    color: $D2;
-    margin-bottom: 8px;
-    display: inline-block;
-
-    & > .multi-box-label-required {
-      margin-left: 2px;
-      color: $C1;
-    }
-  }
-
   & > .multi-box-content {
     line-height: 0;
 
@@ -74,12 +63,6 @@
     }
   }
 
-  & > .multi-box-error-text {
-    margin: 8px 0 0 0;
-    padding-left: 12px;
-    line-height: 1;
-  }
-
   // 小
   &.multi-box-small {
     & > .multi-box-add {
@@ -103,9 +86,6 @@
 
   // 错误
   &.multi-box-error {
-    & > .multi-box-error-text {
-      color: $C1;
-    }
   }
 
   // 禁用

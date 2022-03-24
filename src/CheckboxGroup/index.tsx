@@ -5,6 +5,8 @@
  */
 import React, {FunctionComponent, ReactNode, useEffect, useState} from 'react';
 import Checkbox, {CheckboxProps} from '../Checkbox';
+import Label, {LabelTooltipProps} from "../Label";
+import HelperText from "../HelperText";
 import {DeepClone} from '@paraview/lib';
 import './index.scss'
 
@@ -19,6 +21,8 @@ export interface CheckboxGroupProps {
     style?: React.CSSProperties;
     /** 标题 */
     label?: ReactNode;
+    /** 帮组提示信息 */
+    labelTooltip?: LabelTooltipProps;
     /** 大小 */
     size?: 'small' | 'medium' | 'large';
     /** 是否必填 */
@@ -46,6 +50,7 @@ export interface CheckboxGroupProps {
 export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: CheckboxGroupProps) => {
     const {
         label = '',
+        labelTooltip,
         size = 'large',
         row = true,
         disabled = false,
@@ -89,11 +94,20 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
 
     const handLabel = () => {
         if (label || required) {
+            const handLabelClass = () => {
+                let str = 'check-box-group-label';
+                if (labelTooltip && labelTooltip.className) {
+                    str += ' ' + labelTooltip.className
+                }
+                return str;
+            }
             return (
-                <label className="check-box-group-label">
-                    {label}
-                    {required && <span className="required-char">*</span>}
-                </label>
+                <Label
+                    label={label}
+                    required={required}
+                    {...labelTooltip}
+                    className={handLabelClass()}
+                />
             )
         }
         return null;
@@ -130,7 +144,8 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
                     })
                 }
             </div>
-            {helperText && <p className="check-box-group-error-text">{helperText}</p>}
+            {/* 错误提示 */}
+            <HelperText className="check-box-group-error-text" error={error} helperText={helperText} />
         </div>
     );
 }
