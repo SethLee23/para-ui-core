@@ -5,6 +5,10 @@
         【公共】Popover引入全部改为引用自己组件
         【Select】下拉框搜索,不区分大小写
         【Table】修复表格显示不全问题(因为line-height导致了不全)
+        【ComboSelect】更换Label 和 HelperText 组件
+        【DatePicker,TimerPicker,RangePicker】更换Label 和 HelperText 组件
+        【Drawer】增加title 属性，extra 操作栏属性
+        【Tabs】调整默认字体和禁用时字体色值
 
 ## 版本: 2.1.16
 
