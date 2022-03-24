@@ -4,7 +4,7 @@
         【表单组件】标题,错误替换成组件Label,HelperText, 标题增加提示功能
         【公共】Popover引入全部改为引用自己组件
         【Select】下拉框搜索,不区分大小写
-        【Table】修复表格显示不全问题(因为line-height导致了不全)
+        【Table, Select】修复表格显示不全问题(因为line-height导致了不全)
 
 ## 版本: 2.1.16
 
