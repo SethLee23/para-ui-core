@@ -12,6 +12,11 @@
   &:hover {
     & > .paraui-radio-label {
       color: $A5;
+      cursor: pointer;
+
+      svg {
+        color: $A5;
+      }
     }
 
     & > .paraui-radio-box {
@@ -64,6 +69,9 @@
   & > .paraui-radio-label {
     color: $D1;
     padding: 0 8px;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
   }
 
   // 选中
@@ -80,6 +88,10 @@
 
     & > .paraui-radio-label {
       color: $A5;
+
+      svg {
+        color: $A5;
+      }
     }
   }
 
@@ -89,6 +101,11 @@
 
     & > .paraui-radio-label {
       color: $D3;
+      cursor: not-allowed;
+
+      svg {
+        color: $D3;
+      }
     }
 
     & > .paraui-radio-box {
