@@ -450,6 +450,9 @@ const treeData = [
     }}
     error={true}
     helperText={'请选择'}
+    label={'必填'}
+    required={true}
+    labelTooltip={{tooltip: '帮助提示'}}
 />
 `;
 

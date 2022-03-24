@@ -8,11 +8,23 @@ import RcDrawer from 'rc-drawer';
 import {DrawerProps} from './interface';
 import clsx from "clsx";
 import {UUID} from "@paraview/lib";
+import Button from "../Button";
 import './index.scss';
 
 //drawer 抽屉
 export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
-    const {className, onClose, destroyOnClose = false, style, ...restProps} = props;
+    const {
+        className,
+        onClose,
+        destroyOnClose = false,
+        style,
+        title,
+        extra,
+        children,
+        onOk,
+        onCancel,
+        ...restProps
+    } = props;
     const [DKey, setDKey] = React.useState(UUID());
 
     //设置drawer width、height
@@ -45,6 +57,45 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
         }
     };
 
+    const handleOk = () => {
+        onOk?.();
+    };
+
+    const handleCancel = () => {
+        onCancel?.();
+    };
+
+    //渲染内容
+    const renderContent = () => {
+        if (!title) return children;
+        return (
+            <div className={'paraui-drawer-content-body'}>
+                <div className={'paraui-drawer-body-header'}>
+                    <div className={'paraui-drawer-header-title'}>{title}</div>
+                    {
+                        extra ?
+                            <div className={'paraui-drawer-header-extra'}>{extra}</div> :
+                            <div className={'paraui-drawer-header-extra'}>
+                                <Button variant="outlined"
+                                        size="medium"
+                                        onClick={handleCancel}
+                                >
+                                    取消
+                                </Button>
+                                <Button variant="contained"
+                                        size="medium"
+                                        onClick={handleOk}
+                                >
+                                    确定
+                                </Button>
+                            </div>
+                    }
+                </div>
+                <div className={'paraui-drawer-body-content'}>{children}</div>
+            </div>
+        );
+    };
+
     return (
         <RcDrawer
             key={DKey}
@@ -54,7 +105,9 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
             prefixCls={'paraui-drawer'}
             className={clsx('paraui-drawer', props.className)}
             onClose={handleClose}
-        />
+        >
+            {renderContent()}
+        </RcDrawer>
     );
 };
 

@@ -8,16 +8,16 @@ import App from "./App";
 import './styles/index.scss';
 
 /* @dynamic debug */
-
+import Debugger from '@paraview/lib/debugger';
 /* @dynamic end */
 
 /* @dynamic version */
-window.ParaWeb = {name:'@para-ui/core',version: '2.1.16', env: '', buildTime: '3/23/2022, 4:14:18 PM'}
+window.ParaWeb = {name:'@para-ui/core',version: '2.1.16', env: 'dev', buildTime: '3/24/2022, 10:21:00 AM'}
 /* @dynamic end */
 
 const init = async (debug: Array<string> = []) => {
     /* @dynamic Debugger */
-    await Context.load();
+    await Debugger.init(debug);
     /* @dynamic end */
 
     const sdk = new SnackSDK({
@@ -36,5 +36,5 @@ const init = async (debug: Array<string> = []) => {
 };
 
 /* @dynamic init */
-init();
+init(["http://192.168.7.27","http://192.168.3.1:10000","http://192.168.2.83:10000","http://10.10.2.48:10000","http://10.10.2.252:5554"])
 /* @dynamic end */

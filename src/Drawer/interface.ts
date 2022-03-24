@@ -66,4 +66,14 @@ export interface DrawerProps {
     getContainer?: GetContainer;
     /** 关闭时销毁 */
     destroyOnClose?: boolean;
+    /** 标题 */
+    title?: React.ReactNode;
+    /** 抽屉右上角的操作区域 */
+    extra?: React.ReactNode;
+    /** 内容节点 */
+    children?: React.ReactNode;
+    /** 确定回调 */
+    onOk?: () => void;
+    /** 取消回调 */
+    onCancel?: () => void;
 }
