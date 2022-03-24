@@ -9,6 +9,8 @@ import ExpandLess from "@para-ui/icons/Up";
 import Down from "@para-ui/icons/Down";
 import Minus from "@para-ui/icons/Minus";
 import Plus from "@para-ui/icons/Plus";
+import Label, {LabelTooltipProps} from "../Label";
+import HelperText from "../HelperText";
 import './index.scss'
 
 export interface InputNumberProps {
@@ -30,6 +32,8 @@ export interface InputNumberProps {
     labelMode?: 'outside' | 'inside';
     /** 标题提示 */
     labelSign?: ReactNode;
+    /** 帮组提示信息 */
+    labelTooltip?: LabelTooltipProps;
     /** 提示语 */
     placeholder?: ReactNode;
     /** 按钮模式 左右/上下/无 */
@@ -85,6 +89,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         size = 'large',
         placeholder = '',
         label = '',
+        labelTooltip,
         labelMode = 'outside',
         labelSign,
         btnMode = 'tb',
@@ -168,12 +173,21 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
     const outSideMemo = useMemo(() => {
         const showTag: boolean = Boolean(required || labelSign || label);
         if (labelMode === 'outside' && showTag) {
+            const handLabelClass = () => {
+                let str = 'input-number-label';
+                if (labelTooltip && labelTooltip.className) {
+                    str += ' ' + labelTooltip.className
+                }
+                return str;
+            }
             return (
-                <label className="input-number-label">
-                    <>{label}</>
-                    {required && <span className="input-number-required">*</span>}
-                    {labelSign && <span>{labelSign}</span>}
-                </label>
+                <Label
+                    label={label}
+                    required={required}
+                    labelSign={labelSign}
+                    {...labelTooltip}
+                    className={handLabelClass()}
+                />
             )
         }
         return null;
@@ -285,7 +299,8 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                 </div>
                 {addonAfterDom()}
             </div>
-            {helperText && <p className="input-number-error-text">{helperText}</p>}
+            {/* 错误提示 */}
+            <HelperText className="input-number-error-text" error={error} helperText={helperText} />
         </div>
     )
 

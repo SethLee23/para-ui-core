@@ -62,7 +62,7 @@
             font-size: $small;
             background-color: $Z1;
             border-color: $B8;
-            line-height: $small;
+            line-height: 1.43;
 
             &:hover {
               background-color: $Z2;
@@ -285,7 +285,7 @@
             font-size: $small;
             white-space: nowrap;
             border: 0;
-            line-height: $small;
+            line-height: 1.43;
             // 内容
             &.table-content-columms {
               &.table-content-columms-asc {
@@ -385,10 +385,9 @@
   font-size: $small;
   font-weight: $normal;
 
-  & > div[tabindex='-1'] {
+  & > .paraui-popover-paper {
     margin-top: 8px;
     width: 200px;
-    box-shadow: $boxShadow;
 
     & > .show-colums-select {
       & > .show-colums-select-box {
@@ -482,10 +481,9 @@
   font-size: $small;
   font-weight: $normal;
 
-  & > div[tabindex='-1'] {
+  & > .paraui-popover-paper {
     margin-top: 8px;
     width: 200px;
-    box-shadow: $boxShadow;
 
     & > .filter-select {
       & > .filter-select-box {

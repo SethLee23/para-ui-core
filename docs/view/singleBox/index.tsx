@@ -64,6 +64,10 @@ const ParaSingleBox: FunctionComponent = () => {
                     error={true}
                     helperText={'请输入'}
                 />
+                <SingleBox
+                    label={'单值框'}
+                    labelTooltip={{tooltip: '帮助提示'}}
+                />
             </CodeBox>
             <CodeBox
                 code={sizeSingleBox}

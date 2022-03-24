@@ -6,8 +6,9 @@
 import React, {FunctionComponent, useState, useEffect, ReactNode, useMemo} from 'react';
 import TextField from '../TextField';
 import MultiBox from '../MultiBox';
+import {LabelTooltipProps} from "../Label";
+import Popover from '../Popover';
 import Application from "@para-ui/icons/Application";
-import {Popover} from '@material-ui/core';
 import {UUID, ArrayToObject, GetLanguage} from '@paraview/lib';
 import './index.scss';
 
@@ -24,6 +25,8 @@ export interface InputLangProps {
     size?: 'small' | 'medium' | 'large';
     /** 标题 */
     label?: ReactNode;
+    /** 帮组提示信息 */
+    labelTooltip?: LabelTooltipProps;
     /** 提示语 */
     placeholder?: string;
     /** 提示语key */
@@ -55,6 +58,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
         className = '',
         style,
         label = '',
+        labelTooltip,
         size = 'large',
         placeholder = '',
         placeholderKey = '',
@@ -170,7 +174,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
     const AddonAfterMemo = useMemo(() => {
         return (
             <div className="lang-list-icon">
-                <Application/>
+                <Application />
             </div>
         )
     }, [])
@@ -198,7 +202,6 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                     horizontal: 'right',
                 }}
                 className={popoverHandClass()}
-                classes={{paper: 'input-lang-popover-box'}}
             >
                 <div className="input-lang-list">
                     <MultiBox
@@ -236,6 +239,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                 required={required}
                 helperText={helperText}
                 label={label}
+                labelTooltip={labelTooltip}
                 placeholder={placeholder}
                 value={valueCom[lang]}
                 addonAfter={AddonAfterMemo}

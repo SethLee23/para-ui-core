@@ -15,8 +15,8 @@ const list: any[] = [
         value: 1
     },
     {
-        label: 'casd234',
-        value: 'casd234'
+        label: 'casd234gg___gg',
+        value: 'casd234gg___gg'
     },
     {
         label: 'casd434',
@@ -121,6 +121,15 @@ const clickBtnSize = (item: any) => {
         helperText={'请选择'}
         size={size}
     />
+    <Select
+        label={'下拉框'}
+        placeholder={'请选择'}
+        list={list}
+        size={size}
+        labelTooltip={{
+            tooltip: '帮助提示'
+        }}
+    />
 </div>
 <div className="paraui-select-demo-item">
     <h3>多选</h3>
@@ -164,6 +173,16 @@ const clickBtnSize = (item: any) => {
         multiple={true}
         size={size}
     />
+    <Select
+        label={'下拉框'}
+        placeholder={'请选择'}
+        list={list}
+        multiple={true}
+        size={size}
+        labelTooltip={{
+            tooltip: '帮助提示'
+        }}
+    />
 </div>
 `;
 
@@ -179,8 +198,8 @@ const list: any[] = [
         value: 1
     },
     {
-        label: 'casd234',
-        value: 'casd234'
+        label: 'casd234gg___gg',
+        value: 'casd234gg___gg'
     },
     {
         label: 'casd434',

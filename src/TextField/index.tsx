@@ -7,6 +7,8 @@ import React, {FunctionComponent, useState, useEffect, useRef, useMemo, ReactNod
 import Tooltip from '../Tooltip';
 import AutoTips from '../AutoTips';
 import Loading from '../Loading';
+import Label, {LabelTooltipProps} from '../Label';
+import HelperText from '../HelperText';
 import Visibility from '@para-ui/icons/PreviewOpen';
 import VisibilityOff from '@para-ui/icons/PreviewClose';
 import {UUID} from '@paraview/lib';
@@ -23,14 +25,18 @@ export interface TextFieldProps {
     labelMode?: 'outside' | 'inside';
     /** 标题 */
     label?: ReactNode;
+    /** 标题提示 */
+    labelSign?: ReactNode;
+    /** 是否必填 */
+    required?: boolean;
+    /** 帮组提示信息 */
+    labelTooltip?: LabelTooltipProps;
     /** 提示语 */
     placeholder?: ReactNode;
     /** 是否禁用 */
     disabled?: boolean;
     /** 多行 */
     multiline?: boolean;
-    /** 是否必填 */
-    required?: boolean;
     /** 是否显示错误 */
     error?: boolean;
     /** 错误提示 */
@@ -39,8 +45,6 @@ export interface TextFieldProps {
     addonBefore?: ReactNode;
     /** 后缀 */
     addonAfter?: ReactNode;
-    /** 标题提示 */
-    labelSign?: ReactNode;
     /** 默认值 不受控 */
     defaultValue?: string | number;
     /** 默认值 受控 */
@@ -99,6 +103,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         labelMode = 'outside',
         placeholder = '',
         label = '',
+        labelTooltip,
         disabled = false,
         multiline = false,
         required = false,
@@ -583,16 +588,25 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
     const outSideMemo = useMemo(() => {
         const showTag: boolean = Boolean(required || labelSign || label);
         if (labelMode === 'outside' && showTag) {
+            const handLabelClass = () => {
+                let str = 'text-field-label';
+                if (labelTooltip && labelTooltip.className) {
+                    str += ' ' + labelTooltip.className
+                }
+                return str;
+            }
             return (
-                <label className="text-field-label">
-                    <>{label}</>
-                    {required && <span className="text-field-required">*</span>}
-                    {labelSign && <span>{labelSign}</span>}
-                </label>
+                <Label
+                    label={label}
+                    required={required}
+                    labelSign={labelSign}
+                    {...labelTooltip}
+                    className={handLabelClass()}
+                />
             )
         }
         return null;
-    }, [labelMode, label, labelSign, required])
+    }, [labelMode, label, labelSign, required, labelTooltip])
 
     // 处理class
     const handClass = (): string => {
@@ -636,7 +650,8 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                     addonAfter && <div className="text-field-content-after" onClick={clickAfter}>{addonAfter}</div>
                 }
             </div>
-            {helperText && <p className="text-field-error-text">{helperText}</p>}
+            {/* 错误提示 */}
+            <HelperText className="text-field-error-text" error={error} helperText={helperText} />
         </div>
     );
 }

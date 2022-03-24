@@ -5,6 +5,8 @@
  */
 import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
 import TextField from '../TextField';
+import Label, {LabelTooltipProps} from "../Label";
+import HelperText from "../HelperText";
 import Plus from "@para-ui/icons/Plus";
 import Delete from "@para-ui/icons/Delete";
 import './index.scss'
@@ -25,6 +27,8 @@ export interface MultiBoxProps {
     size?: 'small' | 'medium' | 'large';
     /** 标题 */
     label?: ReactNode;
+    /** 帮组提示信息 */
+    labelTooltip?: LabelTooltipProps;
     /** 标题提示 */
     labelSign?: ReactNode;
     /** 提示语key */
@@ -61,6 +65,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
         placeholderKey = '',
         placeholderValue = '',
         label = '',
+        labelTooltip,
         labelSign,
         disabled = false,
         required = false,
@@ -118,12 +123,21 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
      * */
     const handLabel = (): ReactNode => {
         if (!label && !labelSign) return null;
+        const handLabelClass = () => {
+            let str = 'multi-box-label';
+            if (labelTooltip && labelTooltip.className) {
+                str += ' ' + labelTooltip.className
+            }
+            return str;
+        }
         return (
-            <label className="multi-box-label">
-                {label}
-                {required && <span className="multi-box-label-required">*</span>}
-                {labelSign && <span>{labelSign}</span>}
-            </label>
+            <Label
+                label={label}
+                required={required}
+                labelSign={labelSign}
+                {...labelTooltip}
+                className={handLabelClass()}
+            />
         )
     }
 
@@ -196,8 +210,8 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
             <div className="multi-box-add" onClick={add}>
                 <Plus />
             </div>
-            {/* error */}
-            {helperText && <p className="multi-box-error-text">{helperText}</p>}
+            {/* 错误提示 */}
+            <HelperText className="multi-box-error-text" error={error} helperText={helperText} />
         </div>
     )
 }
