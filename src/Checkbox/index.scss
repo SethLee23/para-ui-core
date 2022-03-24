@@ -12,6 +12,7 @@
   &:hover {
     & > .paraui-check-box-label {
       color: $A5;
+      cursor: pointer;
 
       svg {
         color: $A5;
@@ -120,6 +121,7 @@
 
     & > .paraui-check-box-label {
       color: $D3;
+      cursor: not-allowed;
 
       svg {
         color: $D3;
