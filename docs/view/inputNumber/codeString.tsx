@@ -52,6 +52,11 @@ const change = (val: any) => {
     error={true}
     helperText={'请输入'}
 />
+<InputNumber
+    label={'数字输入框(上下加减)'}
+    onChange={change}
+    labelTooltip={{tooltip: '帮助提示'}}
+/>
 `;
 
 export const sizeInputNumber = `
