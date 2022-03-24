@@ -11,6 +11,8 @@ import {getPrefixCls, getRangePlaceholder, getTimeProps, formatPickerValue, merg
 import {RangePickerProps, PickerLocale, Components, pickerFormatMap} from '.';
 import ELocale from '../lang';
 import GlobalContext from "@para-ui/core/GlobalContext";
+import Label from "../../Label";
+import HelperText from "../../HelperText";
 
 //范围选择器
 export default function generateRangePicker<DateType>(generateConfig: GenerateConfig<DateType>): React.ComponentClass<RangePickerProps<DateType>> {
@@ -44,6 +46,9 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                 style,
                 value,
                 defaultValue,
+                label = '',
+                labelTooltip,
+                required = false,
                 ...restProps
             } = this.props;
             const {format, showTime, picker, use12Hours} = this.props as any;
@@ -63,9 +68,23 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                 let innerFormat = format ?? pickerFormatMap[picker as string];
                 return value.map((v: unknown) => formatPickerValue(v, innerFormat));
             };
+            //渲染label
+            const renderLabel = () => {
+                if (label || required) {
+                    return (
+                        <Label
+                            label={label}
+                            required={required}
+                            {...labelTooltip}
+                        />
+                    );
+                }
+                return null;
+            };
 
             return (
                 <div className={clsx('paraui-picker-wrapper', className)} style={style}>
+                    {renderLabel()}
                     <RCRangePicker<DateType>
                         separator={
                             <span aria-label="to" className={`${prefixCls}-separator`}>
@@ -101,7 +120,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                         direction={'ltr'}
                         dropdownClassName={clsx(restProps.dropdownClassName, use12Hours && 'paraui-picker-use12Hours')}
                     />
-                    {!!helperText ? <p className={'paraui-picker-helperText'}>{helperText}</p> : null}
+                    <HelperText error={error} helperText={helperText}/>
                 </div>
             );
         };

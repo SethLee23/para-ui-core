@@ -3,10 +3,11 @@
  * @date 2021/8/19 下午1:47
  * @description 接口
  */
-import React from 'react';
+import React, {ReactNode} from 'react';
 import {TableProps as ITableProps} from '../Table/interface';
 import {TreeProps, TreeNodeProps} from '../Tree/interface';
 import {TooltipProps} from "../Tooltip";
+import {LabelTooltipProps} from "../Label";
 
 type TableProps = ITableProps & {
     /** table 参数 */
@@ -121,4 +122,10 @@ export interface ComboSelectProps {
     onTagRemove?: (currentOpt?: SelectOpt) => void;
     /** 暴露给外部的行为，可扩展*/
     action?: React.Ref<{ closePopup(): void }>
+    /** 标题 */
+    label?: ReactNode;
+    /** 帮助提示信息 */
+    labelTooltip?: LabelTooltipProps;
+    /** 是否必填 */
+    required?: boolean;
 }

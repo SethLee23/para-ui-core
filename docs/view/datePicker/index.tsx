@@ -15,6 +15,8 @@ import {
 import apiData, {datePickerApiData, rangePickerApiData} from './api';
 import moment, {Moment} from 'moment';
 import './index.scss';
+import {Simulate} from "react-dom/test-utils";
+import error = Simulate.error;
 
 //datePicker
 const ParaDatePicker: FunctionComponent = () => {
@@ -96,6 +98,11 @@ const ParaDatePicker: FunctionComponent = () => {
                     <DatePicker onChange={onChange} picker="month"/>
                     <DatePicker onChange={onChange} picker="quarter"/>
                     <DatePicker onChange={onChange} picker="year"/>
+                    <DatePicker label={'必填'}
+                                required={true}
+                                labelTooltip={{tooltip: '帮助提示'}}
+                                error={true}
+                                helperText={'请选择'}/>
                 </section>
             </CodeBox>
             <CodeBox code={rangeDatePicker} title={'范围选择器'} description={'通过设置 picker 属性，指定范围选择器类型。'}>
@@ -105,6 +112,12 @@ const ParaDatePicker: FunctionComponent = () => {
                     <RangePicker picker="week"/>
                     <RangePicker picker="month"/>
                     <RangePicker picker="year"/>
+                    <RangePicker
+                        label={'必填'}
+                        required={true}
+                        labelTooltip={{tooltip: '帮助提示'}}
+                        error={true}
+                        helperText={'请选择'}/>
                 </section>
             </CodeBox>
             <CodeBox code={formatDatePicker} title={'日期格式'} description={'使用 format 属性，可以自定义日期显示格式。'}>
