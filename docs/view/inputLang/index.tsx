@@ -38,6 +38,10 @@ const ParaInputLang: FunctionComponent = () => {
                     error={true}
                     helperText={'请输入'}
                 />
+                <InputLang
+                    label={'国际化'}
+                    labelTooltip={{tooltip: '帮助提示'}}
+                />
             </CodeBox>
             <CodeBox
                 code={sizeInputLang}
