@@ -6,8 +6,8 @@
 import React, {FunctionComponent, ReactNode, useEffect, useState} from 'react';
 import Radio, {RadioProps} from '../Radio';
 import Label, {LabelTooltipProps} from "../Label";
-import './index.scss'
 import HelperText from "../HelperText";
+import './index.scss';
 
 export interface RadioListProps extends RadioProps {
     [name: string]: any;
@@ -139,7 +139,7 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
                 }
             </div>
             {/* 错误提示 */}
-            <HelperText className="text-field-error-text" error={error} helperText={helperText} />
+            <HelperText className="radio-group-error-text" error={error} helperText={helperText} />
         </div>
     );
 }

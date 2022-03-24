@@ -104,7 +104,6 @@ export const Radio: FunctionComponent<RadioProps> = (props: RadioProps) => {
                     />
                 )
             }
-            {/*{label && <span className='paraui-radio-label'>{label}</span>}*/}
         </label>
     );
 }
