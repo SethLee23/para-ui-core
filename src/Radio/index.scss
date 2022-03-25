@@ -19,6 +19,18 @@
       }
     }
 
+    // 帮助下划线
+    & > .paraui-help {
+      & > .paraui-radio-label {
+        color: $A5;
+        cursor: pointer;
+
+        svg {
+          color: $A5;
+        }
+      }
+    }
+
     & > .paraui-radio-box {
       & > .paraui-radio-box-inner {
         border-color: $A5;
@@ -72,6 +84,18 @@
     margin: 0;
     display: inline-flex;
     align-items: center;
+  }
+
+  // 帮助下划线
+  & > .paraui-help {
+    padding: 0 8px;
+
+    & > .paraui-radio-label {
+      color: $D1;
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+    }
   }
 
   // 选中

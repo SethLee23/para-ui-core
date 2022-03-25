@@ -40,6 +40,10 @@ const change = (str: any) => {
     label={'多值框'}
     labelTooltip={{tooltip: '帮助提示'}}
 />
+<MultiBox
+    label={'多值框'}
+    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
+/>
 `;
 
 export const sizeMultiBox = `

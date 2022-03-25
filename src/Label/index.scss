@@ -12,6 +12,7 @@
   color: $D2;
   margin-bottom: 8px;
   display: inline-block;
+  line-height: 1.43;
 
   & > .paraui-label-required {
     margin-left: 2px;
@@ -24,7 +25,9 @@
 
     & svg {
       color: $D3;
-      vertical-align: middle;
+      vertical-align: top;
+      position: relative;
+      top: 2px;
     }
   }
 

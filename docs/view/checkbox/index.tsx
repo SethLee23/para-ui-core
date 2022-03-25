@@ -102,6 +102,24 @@ const ParaCheckbox: FunctionComponent = () => {
                     disabled={true}
                     labelTooltip={{tooltip: '帮组提示'}}
                 />
+                <br />
+                <Checkbox
+                    label="默认"
+                    disabled={true}
+                    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
+                />
+                <Checkbox
+                    label="选中"
+                    checked={true}
+                    disabled={true}
+                    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
+                />
+                <Checkbox
+                    label="半选"
+                    indeterminate={true}
+                    disabled={true}
+                    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
+                />
             </CodeBox>
             <CodeBox
                 code={basicCheckboxGroup}
@@ -167,6 +185,14 @@ const ParaCheckbox: FunctionComponent = () => {
                     value={value}
                     size={size}
                     labelTooltip={{tooltip: '帮组提示'}}
+                />
+                <CheckboxGroup
+                    label={'复选框组'}
+                    list={list}
+                    onChange={onChange}
+                    value={value}
+                    size={size}
+                    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
                 />
             </CodeBox>
             <APITable data={apiData} subTitle={'CheckboxProps'} />
