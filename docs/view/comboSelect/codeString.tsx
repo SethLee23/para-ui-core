@@ -510,6 +510,16 @@ const treeData = [
     required={true}
     labelTooltip={{tooltip: '帮助提示'}}
 />
+
+<ComboSelect
+    mode={'tree'}
+    TreeProps={{
+        treeData,
+        checkStrictly: true
+    }}
+    label={'选填'}
+    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
+/>
 `;
 
 export const disablePopupCombo = `

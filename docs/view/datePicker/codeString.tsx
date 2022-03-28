@@ -21,6 +21,7 @@ const onChange = (date: Moment | null, dateString: string) => {
             labelTooltip={{tooltip: '帮助提示'}}
             error={true}
             helperText={'请选择'}/>
+<DatePicker label={'必填'} labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
 `;
 
 export const rangeDatePicker = `
@@ -32,6 +33,7 @@ const {RangePicker} = DatePicker;
 <RangePicker picker="week"/>
 <RangePicker picker="month"/>
 <RangePicker picker="year"/>
+<RangePicker label={'必填'} labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
 `;
 
 export const formatDatePicker = `

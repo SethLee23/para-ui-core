@@ -254,7 +254,6 @@ const ParaComboSelect: FunctionComponent = () => {
                     onSearch={onSearch}
                 />
             </CodeBox>
-
             <CodeBox code={comboWithError} title={'错误提示、帮助提示'} description={'带有错误提示和帮助提示。'}>
                 <ComboSelect
                     mode={'tree'}
@@ -267,6 +266,16 @@ const ParaComboSelect: FunctionComponent = () => {
                     label={'必填'}
                     required={true}
                     labelTooltip={{tooltip: '帮助提示'}}
+                />
+                <br/>
+                <ComboSelect
+                    mode={'tree'}
+                    TreeProps={{
+                        treeData,
+                        checkStrictly: true
+                    }}
+                    label={'选填'}
+                    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
                 />
             </CodeBox>
             <CodeBox code={disablePopupCombo} title={'非弹框模式'} description={'非弹框模式，添加 disablePopup 即内容直接平铺展示。'}>
