@@ -3,10 +3,11 @@
  * @date 2021/8/5
  * @description switch 开关
  */
-import React, {FunctionComponent} from 'react';
+import React, {FunctionComponent, ReactNode} from 'react';
 import RcSwitch from 'rc-switch';
 import clsx from "clsx";
 import LoadingOutlined from '@para-ui/icons/LoadingF';
+import Label, {LabelTooltipProps} from '../Label';
 import "./index.scss";
 
 type SwitchChangeEventHandler = (checked: boolean, event: React.MouseEvent | React.KeyboardEvent) => void;
@@ -67,11 +68,15 @@ export interface SwitchProps {
      */
     compact?: boolean;
     /**
-     * 文本
+     * 标题
      */
-    label?: React.ReactNode;
+    label?: ReactNode;
     /**
-     * 文本位置
+     * 帮助提示
+     */
+    labelTooltip?: LabelTooltipProps;
+    /**
+     * 标题位置
      */
     labelPlacement?: 'top' | 'bottom' | 'start' | 'end';
 }
@@ -86,6 +91,7 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
         disabled,
         className,
         label,
+        labelTooltip,
         labelPlacement = 'top',
         ...restProps
     } = props;
@@ -110,7 +116,7 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
 
     if (label) {
         return (
-            <label htmlFor={''} className={labelClasses}>
+            <span className={labelClasses}>
                 <RcSwitch
                     {...restProps}
                     prefixCls={'paraui-switch'}
@@ -118,8 +124,11 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
                     disabled={disabled || loading}
                     loadingIcon={loadingIcon}
                 />
-                <span className={'paraui-switch-text'}>{label}</span>
-            </label>
+                <Label label={label}
+                       {...labelTooltip}
+                       className={'paraui-switch-text'}
+                />
+            </span>
         );
     }
 

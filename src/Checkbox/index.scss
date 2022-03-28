@@ -7,7 +7,7 @@
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  line-height: $small;
+  line-height: 1.43;
 
   &:hover {
     & > .paraui-check-box-label {
@@ -16,6 +16,19 @@
 
       svg {
         color: $A5;
+      }
+    }
+
+    & > .paraui-help {
+      padding: 0 8px;
+
+      & > .paraui-check-box-label {
+        color: $A5;
+        cursor: pointer;
+
+        svg {
+          color: $A5;
+        }
       }
     }
 
@@ -67,6 +80,18 @@
     align-items: center;
   }
 
+  // 帮组下划线
+  & > .paraui-help {
+    padding: 0 8px;
+
+    & > .paraui-check-box-label {
+      color: $D1;
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+
   // 选中
   &.check-box-checked {
     & > .paraui-checkbox-box {
@@ -87,6 +112,17 @@
 
       svg {
         color: $A5;
+      }
+    }
+
+    // 帮组下划线
+    & > .paraui-help {
+      & > .paraui-check-box-label {
+        color: $A5;
+
+        svg {
+          color: $A5;
+        }
       }
     }
   }
@@ -113,6 +149,17 @@
         color: $A5;
       }
     }
+
+    // 帮组下划线
+    & > .paraui-help {
+      & > .paraui-check-box-label {
+        color: $A5;
+
+        svg {
+          color: $A5;
+        }
+      }
+    }
   }
 
   // 禁用
@@ -125,6 +172,18 @@
 
       svg {
         color: $D3;
+      }
+    }
+
+    // 帮组下划线
+    & > .paraui-help {
+      & > .paraui-check-box-label {
+        color: $D3;
+        cursor: not-allowed;
+
+        svg {
+          color: $D3;
+        }
       }
     }
 

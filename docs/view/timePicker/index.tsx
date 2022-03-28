@@ -36,6 +36,10 @@ const ParaTimePicker: FunctionComponent = () => {
                                 error={true}
                                 helperText={'请选择'}
                     />
+                    <TimePicker defaultValue={moment('00:00:00', 'HH:mm:ss')}
+                                label={'必填'}
+                                labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
+                    />
                 </section>
             </CodeBox>
             <CodeBox code={stepTimePicker} title={'步长选项'}

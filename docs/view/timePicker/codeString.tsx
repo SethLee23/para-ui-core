@@ -19,6 +19,10 @@ const onChange = (time: Moment | null, timeString: string) => {
             error={true}
             helperText={'请选择'}
 />
+<TimePicker defaultValue={moment('00:00:00', 'HH:mm:ss')}
+            label={'必填'}
+            labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
+/>
 `;
 
 export const stepTimePicker = `
