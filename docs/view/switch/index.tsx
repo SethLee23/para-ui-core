@@ -3,7 +3,7 @@ import CodeBox from '../../components/codeBox';
 import Switch from 'src/Switch';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicSwitch, disabledSwitch, switchWithLoading, switchWithText} from './codeString';
+import {basicSwitch, disabledSwitch, switchWithLoading, switchWithText, switchWithHelp} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -35,6 +35,12 @@ const ParaSwitch: FunctionComponent = () => {
                 <br/>
                 <br/>
                 <Switch label={'禁用'}/>
+            </CodeBox>
+            <CodeBox code={switchWithHelp} title={'帮助提示'} description={'带有帮助提示的开关。'}>
+                <Switch defaultChecked label={'启用'} labelTooltip={{tooltip: '帮助提示'}}/>
+                <br/>
+                <br/>
+                <Switch label={'禁用'} labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
             </CodeBox>
             <APITable data={apiData}/>
         </div>

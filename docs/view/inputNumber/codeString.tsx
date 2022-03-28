@@ -57,6 +57,11 @@ const change = (val: any) => {
     onChange={change}
     labelTooltip={{tooltip: '帮助提示'}}
 />
+<InputNumber
+    label={'数字输入框'}
+    onChange={change}
+    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
+/>
 `;
 
 export const sizeInputNumber = `

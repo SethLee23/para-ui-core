@@ -57,17 +57,10 @@ const Label: FunctionComponent<LabelProps> = (props: LabelProps) => {
         required = false,
         tooltip,
         tooltipType = 'icon',
-        placement,
+        placement = 'right-start',
         arrow = false,
         tooltipIcon
     } = props;
-
-    // 处理提示方向
-    const handPlacement = () => {
-        if (placement) return placement;
-        if (tooltipType === 'line') return 'bottom';
-        return 'right-start';
-    }
 
     // 处理class
     const handClass = (): string => {
@@ -89,7 +82,7 @@ const Label: FunctionComponent<LabelProps> = (props: LabelProps) => {
                         {labelSign && <span>{labelSign}</span>}
                         {tooltip && <Help
                             title={tooltip}
-                            placement={handPlacement()}
+                            placement={placement}
                             arrow={arrow}
                         >{tooltipIcon}</Help>}
                     </label>
@@ -100,7 +93,7 @@ const Label: FunctionComponent<LabelProps> = (props: LabelProps) => {
                 tooltipType === 'line' && (
                     <Help
                         title={tooltip || ''}
-                        placement={handPlacement()}
+                        placement={placement}
                         arrow={arrow}
                     >
                         <label className={handClass()} style={style}>

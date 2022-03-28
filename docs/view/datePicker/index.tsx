@@ -103,6 +103,7 @@ const ParaDatePicker: FunctionComponent = () => {
                                 labelTooltip={{tooltip: '帮助提示'}}
                                 error={true}
                                 helperText={'请选择'}/>
+                    <DatePicker label={'必填'} labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
                 </section>
             </CodeBox>
             <CodeBox code={rangeDatePicker} title={'范围选择器'} description={'通过设置 picker 属性，指定范围选择器类型。'}>
@@ -118,6 +119,7 @@ const ParaDatePicker: FunctionComponent = () => {
                         labelTooltip={{tooltip: '帮助提示'}}
                         error={true}
                         helperText={'请选择'}/>
+                    <RangePicker label={'必填'} labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
                 </section>
             </CodeBox>
             <CodeBox code={formatDatePicker} title={'日期格式'} description={'使用 format 属性，可以自定义日期显示格式。'}>

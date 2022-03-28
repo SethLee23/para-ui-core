@@ -64,6 +64,9 @@ export * from './GlobalContext';
 export { default as Help } from './Help';
 export * from './Help';
 
+export { default as HelperText } from './HelperText';
+export * from './HelperText';
+
 export { default as IconList } from './IconList';
 export * from './IconList';
 
@@ -72,6 +75,9 @@ export * from './InputLang';
 
 export { default as InputNumber } from './InputNumber';
 export * from './InputNumber';
+
+export { default as Label } from './Label';
+export * from './Label';
 
 export { default as Loading } from './Loading';
 export * from './Loading';
