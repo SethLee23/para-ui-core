@@ -62,7 +62,7 @@
             font-size: $small;
             background-color: $Z1;
             border-color: $B8;
-            line-height: 17px;
+            line-height: 1.43;
 
             &:hover {
               background-color: $Z2;
@@ -285,7 +285,7 @@
             font-size: $small;
             white-space: nowrap;
             border: 0;
-            line-height: 17px;
+            line-height: 1.43;
             // 内容
             &.table-content-columms {
               &.table-content-columms-asc {

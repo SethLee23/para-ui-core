@@ -26,6 +26,10 @@ import InputLang from '@para-ui/core/InputLang';
     label={'国际化'}
     labelTooltip={{tooltip: '帮助提示'}}
 />
+<InputLang
+    label={'国际化'}
+    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
+/>
 `;
 
 export const sizeInputLang = `

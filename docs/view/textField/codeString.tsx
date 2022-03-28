@@ -49,6 +49,14 @@ const changeValue = (event: React.ChangeEvent<HTMLInputElement>) => {
         tooltip: '帮助提示'
     }}
 />
+<TextField
+    label="输入框"
+    placeholder="请输入用户名"
+    labelTooltip={{
+        tooltip: '帮助提示',
+        tooltipType: 'line'
+    }}
+/>
 `;
 
 export const sizeTextField = `

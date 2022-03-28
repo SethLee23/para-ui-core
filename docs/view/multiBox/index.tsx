@@ -79,6 +79,10 @@ const ParaMultiBox: FunctionComponent = () => {
                     label={'多值框'}
                     labelTooltip={{tooltip: '帮助提示'}}
                 />
+                <MultiBox
+                    label={'多值框'}
+                    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
+                />
             </CodeBox>
             <CodeBox
                 code={sizeMultiBox}

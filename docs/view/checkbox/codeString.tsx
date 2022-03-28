@@ -65,6 +65,24 @@ import Checkbox from '@para-ui/core/Checkbox';
     disabled={true}
     labelTooltip={{tooltip: '帮组提示'}}
 />
+<br />
+<Checkbox
+    label="默认"
+    disabled={true}
+    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
+/>
+<Checkbox
+    label="选中"
+    checked={true}
+    disabled={true}
+    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
+/>
+<Checkbox
+    label="半选"
+    indeterminate={true}
+    disabled={true}
+    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
+/>
 `;
 
 export const basicCheckboxGroup = `
@@ -156,5 +174,13 @@ const onChange = (val: any) => {
     value={value}
     size={size}
     labelTooltip={{tooltip: '帮组提示'}}
+/>
+<CheckboxGroup
+    label={'复选框组'}
+    list={list}
+    onChange={onChange}
+    value={value}
+    size={size}
+    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
 />
 `;

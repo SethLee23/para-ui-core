@@ -1,10 +1,15 @@
+## 版本: 2.1.18
+
+    para-ui/core@2.1.18 发布
+        【表单组件】修复提示图标未居中对齐,文档展示下划线帮组模式
+
 ## 版本: 2.1.17
 
     para-ui/core@2.1.17 发布
         【表单组件】标题,错误替换成组件Label,HelperText, 标题增加提示功能
         【公共】Popover引入全部改为引用自己组件
         【Select】下拉框搜索,不区分大小写
-        【Table】修复表格显示不全问题(因为line-height导致了不全)
+        【Table, Select】修复表格显示不全问题(因为line-height导致了不全)
         【ComboSelect】更换Label 和 HelperText 组件
         【DatePicker,TimerPicker,RangePicker】更换Label 和 HelperText 组件
         【Drawer】增加title 属性，extra 操作栏属性
