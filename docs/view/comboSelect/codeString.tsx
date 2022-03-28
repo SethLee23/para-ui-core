@@ -149,6 +149,7 @@ const listData = [
 
 <ComboSelect
     mode={'list'}
+    allowClear={true}
     TreeProps={{
         treeData: listData
     }}
@@ -255,6 +256,61 @@ const treeProps: TreeProps = {
     checkable={false}
     allowClear={true}
     TreeProps={treeProps}
+    value={value}
+    onChange={onChange}
+/>
+`;
+
+
+export const radiosListCombo = `
+import ComboSelect from '@para-ui/core/ComboSelect';
+import {SelectedOptions} from '@para-ui/core/ComboSelect/interface';
+
+const [value, setValue] = React.useState<SelectedOptions>([]);
+
+const onChange = (opts: any) => {
+    console.log('onChange:::', opts);
+    setValue(opts);
+};
+
+const listData = [
+    {
+        title: '0-0',
+        key: '0-0',
+    },
+    {
+        title: '0-1',
+        key: '0-1'
+    },
+    {
+        title: '0-2',
+        key: '0-2',
+    },
+    {
+        title: '0-3',
+        key: '0-3',
+    },
+    {
+        title: '0-4',
+        key: '0-4',
+    },
+    {
+        title: '0-5',
+        key: '0-5',
+    },
+    {
+        title: '0-6',
+        key: '0-6',
+    }
+];
+
+<ComboSelect
+    mode={'list'}
+    checkable={false}
+    allowClear={true}
+    TreeProps={{
+        treeData: listData
+    }}
     value={value}
     onChange={onChange}
 />

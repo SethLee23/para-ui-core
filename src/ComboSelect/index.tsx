@@ -563,6 +563,9 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         };
         //处理tree nodes
         const handleTreeCheck = (checkedKeys: any, info: any) => {
+            if (mode === 'list' && !checkable) { //list模式单选时关闭先下拉框
+                handlePopoverClose(null);
+            }
             let nodes: any = info.checkedNodes;
             if (!checkable) { //单选
                 if (checkedKeys?.length)
