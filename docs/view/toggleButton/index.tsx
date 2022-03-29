@@ -8,7 +8,8 @@ import {
     disabledToggleBtn,
     selectedToggleBtn,
     toggleBtnGroup,
-    exclusiveToggleBtnGroup
+    exclusiveToggleBtnGroup,
+    exclusiveTextBtnGroup
 } from './codeString';
 import apiData from './api';
 import './index.scss';
@@ -86,6 +87,14 @@ const ParaToggleButton: FunctionComponent = () => {
                     data={data}
                     value={valueE}
                     exclusive
+                    onChange={handleExclusiveChange}
+                />
+            </CodeBox>
+            <CodeBox code={exclusiveTextBtnGroup} title={'文字类型（互斥）'} description={'文字类型切换按钮组，默认互斥'}>
+                <ToggleButtonGroup
+                    data={data}
+                    value={valueE}
+                    type={'text'}
                     onChange={handleExclusiveChange}
                 />
             </CodeBox>

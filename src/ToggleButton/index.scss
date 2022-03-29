@@ -36,7 +36,6 @@
       border: 10px solid $A5;
       border-top-color: transparent;
       border-left-color: transparent;
-      border-bottom-right-radius: 4px;
     }
 
     &::after {
@@ -66,5 +65,54 @@
 
   .paraui-toggle-button {
     margin: 0 10px
+  }
+
+  &--text {
+
+    .paraui-toggle-button {
+      margin: 0;
+      padding: 0 10px;
+
+      & ~ .paraui-toggle-button:before {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        content: '';
+        width: 1px;
+        height: 14px;
+        background-color: $D1;
+      }
+
+      &-selected {
+        border-color: $A5;
+        color: $A5;
+
+        &:hover {
+          border-color: $A5;
+          color: $A5;
+        }
+
+        &:first-child:before {
+          display: none;
+        }
+
+        &:not(:first-child)::before {
+          position: absolute;
+          left: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          content: '';
+          width: 1px;
+          height: 14px;
+          background-color: $D1;
+          border: 0;
+        }
+
+        &::after {
+          display: none;
+        }
+      }
+    }
   }
 }

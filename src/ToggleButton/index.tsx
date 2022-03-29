@@ -43,11 +43,23 @@ export interface ToggleButtonProps {
      * @param value
      */
     onClick?: (event: React.MouseEvent, value: any) => void;
+
+    [name: string]: any;
 }
 
 //切换按钮
 export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
-    const {className, style, children, disabled = false, selected = false, value, onClick} = props;
+    const {
+        className,
+        style,
+        children,
+        disabled = false,
+        selected = false,
+        value,
+        autoToolTipOverflow = true,
+        onClick,
+        ...restProps
+    } = props;
     const [hasTip, setHasTip] = useState<boolean>(false);
     const id = useRef<string>(UUID()).current;
 
@@ -63,6 +75,7 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
     };
 
     useLayoutEffect(() => {
+        if (!autoToolTipOverflow) return;
         let btn: HTMLButtonElement | null = document.querySelector(`[data-id="${id}"]`);
         if (!btn) return;
         let span: any = document.createElement('span');
@@ -82,6 +95,7 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
                 data-id={id}
                 variant={'outlined'}
                 size={'medium'}
+                {...restProps}
                 style={style}
                 className={cls}
                 disabled={disabled}
