@@ -34,9 +34,7 @@ const HelperText: FunctionComponent<HelperTextProps> = (props: HelperTextProps) 
     }
 
     return (
-        <>
-            {helperText && <p className={handClass()} style={style}>{helperText}</p>}
-        </>
+        <p className={handClass()} style={style}>{helperText}</p>
     )
 }
 
