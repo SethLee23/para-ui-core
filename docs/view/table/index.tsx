@@ -36,7 +36,7 @@ const ParaTable: FunctionComponent = () => {
             }
             arr.push(obj);
         }
-        setDataSource(arr);
+        //setDataSource(arr);
     }, [])
 
     const operate: HeadDataProps = {
