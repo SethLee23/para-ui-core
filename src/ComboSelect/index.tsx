@@ -87,7 +87,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     const popUpNodeRef = useRef<HTMLDivElement>(); //popup dom
     const popperRef = useRef<any>(); //popper instance
     const popperTimer = useRef<any>(); //popper 定时器
-    const [isEmpty, setIsEmpty] = useState<boolean>(false); // no data
+    const isEmptyRef = useRef<boolean>(false); //是否空数据
     const mergedReplaceF = getReplaceField(mode, replaceFields, TableProps, TreeProps); //替换字段
     const {key: fieldKey = '', title: fieldTitle = ''} = mergedReplaceF;
     const {outputKey = 'key', outputTitle = 'label'} = outputFields || {};
@@ -485,9 +485,11 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
             });
         }
         if (pagination) {
-            setIsEmpty(!tData?.data?.list?.length);
+            isEmptyRef.current = !tData?.data?.list?.length;
+            setInRefresh(Math.random());
         } else {
-            setIsEmpty(!tData?.data?.length);
+            isEmptyRef.current = !tData?.data?.length;
+            setInRefresh(Math.random());
         }
         callback(tData);
     };
@@ -500,9 +502,11 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
             tData = requestCallback(tData);
         }
         if (pagination) {
-            setIsEmpty(!tData?.list?.length);
+            isEmptyRef.current = !tData?.list?.length;
+            setInRefresh(Math.random());
         } else {
-            setIsEmpty(!tData?.length);
+            isEmptyRef.current = !tData?.length;
+            setInRefresh(Math.random());
         }
         popperTimer.current = setTimeout(() => {
             clearTimeout(popperTimer.current);
@@ -550,8 +554,8 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     const treeMemo = useMemo(() => {
         if (!['tree', 'list'].includes(mode)) return null;
         //no data
-        if (isEmpty || (TreeProps && Array.isArray(TreeProps.treeData) && !TreeProps.treeData.length)) {
-            if (isEmpty) setIsEmpty(false);
+        if (isEmptyRef.current || (TreeProps && Array.isArray(TreeProps.treeData) && !TreeProps.treeData.length)) {
+            isEmptyRef.current = false;
             return <div className='paraui-comboselect-popover-empty'>暂无选项</div>;
         }
 
@@ -598,7 +602,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 />
             </div>
         );
-    }, [checkKeys, refresh, params, searchKey, inRefresh, isEmpty]);
+    }, [checkKeys, refresh, params, searchKey, inRefresh]);
 
     //组合选择器输入框
     const comboSelectorInput = (
@@ -651,7 +655,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 </div>
             </>
         );
-    }, [checkKeys, inputValue, searchKey, refresh, params, fullPath, hasAllClear, helperText, isEmpty, language, locale]);
+    }, [checkKeys, inputValue, searchKey, refresh, params, fullPath, hasAllClear, helperText, language, locale]);
 
     //popover 浮层
     const renderOverlay = () => {
@@ -688,7 +692,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 </div>
             </Tooltip>
         );
-    }, [open, checkKeys, inputValue, searchKey, refresh, params, fullPath, inRefresh, hasAllClear, helperText, isEmpty, language, locale]);
+    }, [open, checkKeys, inputValue, searchKey, refresh, params, fullPath, inRefresh, hasAllClear, helperText, language, locale]);
 
     return (
         <div className={makeSelectCls()} style={style}>
