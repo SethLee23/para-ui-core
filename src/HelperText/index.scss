@@ -7,12 +7,12 @@
 
 .paraui-helper-text {
   font-family: $font-family;
-  font-size: $small;
+  font-size: 12px;
   font-weight: $normal;
-  margin: 8px 0 0 0;
   padding-left: 12px;
-  line-height: 1;
+  line-height: 20px;
   color: $D2;
+  min-height: 20px;
 
   &.paraui-helper-text-error {
     color: $C1;

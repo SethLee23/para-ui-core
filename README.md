@@ -1,3 +1,9 @@
+## 版本: 2.1.19
+
+    para-ui/core@2.1.19 发布
+        【HelperText】表单错误提示样式修改
+        【表单组件】去除所有下padding
+
 ## 版本: 2.1.18
 
     para-ui/core@2.1.18 发布

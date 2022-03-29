@@ -118,7 +118,7 @@ const apiData: RowsData = [
     },
     {
         name: 'check',
-        desc: '是否开启复选宽',
+        desc: '是否开启复选框',
         type: 'boolean',
         default: 'false'
     },
