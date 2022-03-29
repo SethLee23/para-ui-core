@@ -185,6 +185,11 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 setValueCom(props.defaultValue === '' ? [] : [props.defaultValue]);
             }
         }
+        return () => {
+            clearTimeout(constData.searchTimer);
+            clearTimeout(constData.timer);
+            clearTimeout(constData.scrollTimer);
+        }
     }, [])
 
     // 赋值value
@@ -278,7 +283,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 const listHand: any[] = handList(list);
                 handSelectList(listHand);
             }
-        }, 100)
+        }, 100);
     }, [search, searchValue, list]);
 
     useEffect(() => {
@@ -664,7 +669,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
      * @param selectDom 可见页面
      */
     const domClientTop = (currentDom: any, selectDom: any) => {
-        clearTimeout(constData.scrollTimer)
+        clearTimeout(constData.scrollTimer);
         const clientHeight: number = selectDom.clientHeight; // 可见区域的高度
         const top: number = currentDom.offsetTop + currentDom.clientHeight;
         const difference: number = top - clientHeight;

@@ -1,4 +1,4 @@
-import React, {FunctionComponent, useState} from 'react';
+import React, {FunctionComponent, useEffect, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import Select from 'src/Select';
 import APITable from '../../components/apiTable';
@@ -78,6 +78,13 @@ const ParaSelect: FunctionComponent = () => {
     const [valueCheck, setValueCheck] = useState<any>([]);
     const [valueRadio, setValueRadio] = useState<any>('');
     const [size, setSize] = useState<any>('large');
+    const [constData] = useState<any>({});
+
+    useEffect(() => {
+        return () => {
+            clearTimeout(constData.timer);
+        }
+    }, [])
 
     const clickBtnSize = (item: any) => {
         setSize(item.value)
@@ -92,12 +99,13 @@ const ParaSelect: FunctionComponent = () => {
     }
 
     const fetchSuggestions = (val: string, cb: Function) => {
+        clearTimeout(constData.timer);
         const data: any[] = [];
         for (let i = 0, l = list1.length; i < l; i++) {
             const item = list1[i];
             if ((item.value.toString()).indexOf(val) !== -1) data.push(item);
         }
-        setTimeout(() => {
+        constData.timer = setTimeout(() => {
             cb(data);
         }, 1000)
     }
