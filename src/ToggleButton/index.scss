@@ -28,6 +28,22 @@
       color: $A5;
     }
 
+    &[disabled] {
+      color: $D3;
+      background-color: $B8;
+      border: 1px solid $B6;
+
+      &:hover {
+        background-color: $B8;
+      }
+
+      &::before {
+        border-color: $D3;
+        border-top-color: transparent;
+        border-left-color: transparent;
+      }
+    }
+
     &::before {
       content: ' ';
       position: absolute;
@@ -71,7 +87,15 @@
 
     .paraui-toggle-button {
       margin: 0;
-      padding: 0 10px;
+      padding: 0 16px;
+
+      &:hover {
+        color: $B2;
+      }
+
+      &[disabled] {
+        color: $D3;
+      }
 
       & ~ .paraui-toggle-button:before {
         position: absolute;
@@ -81,15 +105,14 @@
         content: '';
         width: 1px;
         height: 14px;
-        background-color: $D1;
+        background-color: $B6;
       }
 
       &-selected {
-        border-color: $A5;
         color: $A5;
+        font-weight: $bold;
 
         &:hover {
-          border-color: $A5;
           color: $A5;
         }
 
@@ -105,7 +128,7 @@
           content: '';
           width: 1px;
           height: 14px;
-          background-color: $D1;
+          background-color: $B6;
           border: 0;
         }
 
