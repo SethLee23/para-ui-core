@@ -86,8 +86,9 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     const hasPopup = useRef<boolean>(false); //显示弹框
     const popUpNodeRef = useRef<HTMLDivElement>(); //popup dom
     const popperRef = useRef<any>(); //popper instance
-    const popperTimer = useRef<any>(); //popper 定时器
+    // const popperTimer = useRef<any>(); //popper 定时器
     const isEmptyRef = useRef<boolean>(false); //是否空数据
+    const [refreshToolTip, setRefreshToolTip] = useState(0); //仅刷新tooltip
     const mergedReplaceF = getReplaceField(mode, replaceFields, TableProps, TreeProps); //替换字段
     const {key: fieldKey = '', title: fieldTitle = ''} = mergedReplaceF;
     const {outputKey = 'key', outputTitle = 'label'} = outputFields || {};
@@ -486,11 +487,10 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         }
         if (pagination) {
             isEmptyRef.current = !tData?.data?.list?.length;
-            setInRefresh(Math.random());
         } else {
             isEmptyRef.current = !tData?.data?.length;
-            setInRefresh(Math.random());
         }
+        if (isEmptyRef.current) setInRefresh(Math.random());
         callback(tData);
     };
 
@@ -503,15 +503,14 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         }
         if (pagination) {
             isEmptyRef.current = !tData?.list?.length;
-            setInRefresh(Math.random());
         } else {
             isEmptyRef.current = !tData?.length;
-            setInRefresh(Math.random());
         }
-        popperTimer.current = setTimeout(() => {
-            clearTimeout(popperTimer.current);
-            popperRef.current?.update();
-        });
+        if (isEmptyRef.current) setInRefresh(Math.random());
+        // popperTimer.current = setTimeout(() => {
+        //     clearTimeout(popperTimer.current);
+        //     popperRef.current?.update();
+        // });
         return tData || [];
     };
 
@@ -530,7 +529,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         };
 
         return (
-            <div className={'paraui-comboselect-table'}>
+            <div className={clsx('paraui-comboselect-table', showSearch && 'paraui-comboselect-table--search')}>
                 <Table
                     {...reqOpts}
                     {...TableProps}
@@ -599,6 +598,10 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                     onCheck={handleTreeCheck}
                     onSelect={handleSelect}
                     refresh={refresh ?? inRefresh}
+                    onMounted={() => {
+                        if (TreeProps && Array.isArray(TreeProps.treeData)) return;
+                        setRefreshToolTip(Math.random());
+                    }}
                 />
             </div>
         );
@@ -692,7 +695,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 </div>
             </Tooltip>
         );
-    }, [open, checkKeys, inputValue, searchKey, refresh, params, fullPath, inRefresh, hasAllClear, helperText, language, locale]);
+    }, [open, checkKeys, inputValue, searchKey, refresh, params, fullPath, inRefresh, hasAllClear, helperText, language, locale, refreshToolTip]);
 
     return (
         <div className={makeSelectCls()} style={style}>
