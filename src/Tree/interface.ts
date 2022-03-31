@@ -147,6 +147,8 @@ export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 
     loadMoreNode?: ReactNode;
     /** 请求之前参数的回调 */
     paramsCallback?: (params: { [name: string]: any }) => any;
+    /** 非空渲染完成时回调 */
+    onMounted?: () => void;
 
     [key: string]: any;
 }

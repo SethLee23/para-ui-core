@@ -80,6 +80,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     const nPageSize = {...defaultPageSize, ...pageSize};
     const halfCheckedKeys = useRef<Key[]>([]); //半选keys
     const intl = useFormatMessage('Tree', localeJson);
+
     //新属性
     const newProps = {
         ...props,
@@ -548,7 +549,9 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         if (checkStrictly) {
             tCheckedKeys = {checked: inCheckedKeys, halfChecked: halfCheckedKeys.current};
         }
-
+        if (props.onMounted) {
+            props.onMounted();
+        }
         return (
             <RcTree
                 itemHeight={20}

@@ -28,6 +28,22 @@
       color: $A5;
     }
 
+    &[disabled] {
+      color: $D3;
+      background-color: $B8;
+      border: 1px solid $B6;
+
+      &:hover {
+        background-color: $B8;
+      }
+
+      &::before {
+        border-color: $D3;
+        border-top-color: transparent;
+        border-left-color: transparent;
+      }
+    }
+
     &::before {
       content: ' ';
       position: absolute;
@@ -36,7 +52,6 @@
       border: 10px solid $A5;
       border-top-color: transparent;
       border-left-color: transparent;
-      border-bottom-right-radius: 4px;
     }
 
     &::after {
@@ -66,5 +81,61 @@
 
   .paraui-toggle-button {
     margin: 0 10px
+  }
+
+  &--text {
+
+    .paraui-toggle-button {
+      margin: 0;
+      padding: 0 16px;
+
+      &:hover {
+        color: $B2;
+      }
+
+      &[disabled] {
+        color: $D3;
+      }
+
+      & ~ .paraui-toggle-button:before {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        content: '';
+        width: 1px;
+        height: 14px;
+        background-color: $B6;
+      }
+
+      &-selected {
+        color: $A5;
+        font-weight: $bold;
+
+        &:hover {
+          color: $A5;
+        }
+
+        &:first-child:before {
+          display: none;
+        }
+
+        &:not(:first-child)::before {
+          position: absolute;
+          left: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          content: '';
+          width: 1px;
+          height: 14px;
+          background-color: $B6;
+          border: 0;
+        }
+
+        &::after {
+          display: none;
+        }
+      }
+    }
   }
 }

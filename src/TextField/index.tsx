@@ -416,6 +416,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         let str: string = 'paraui-text-field-select';
         if (size) str += ' paraui-text-field-select-' + size;
         if (selectPopoverClass) str += ' ' + selectPopoverClass;
+        if (selectData.length > 0) str += ' paraui-text-field-select-data';
         return str;
     }
 
@@ -582,7 +583,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         )
     }, [showText, isFocus, autoFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder, label,
         disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onSelect, selectPosDom, open,
-        selectPopoverClass, size, onClickIcon])
+        selectPopoverClass, size, onClickIcon, selectData])
 
     // 外标题
     const outSideMemo = useMemo(() => {

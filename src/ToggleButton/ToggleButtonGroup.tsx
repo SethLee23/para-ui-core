@@ -12,6 +12,7 @@ type Item = { label: string, value: any, selected?: boolean; disabled?: boolean;
 
 //切换按钮组属性
 export interface ToggleButtonGroupProps {
+    type?: 'text' | 'outlined',
     /**
      * 类名
      */
@@ -42,8 +43,14 @@ export interface ToggleButtonGroupProps {
 
 //切换按钮组
 const ToggleButtonGroup: FunctionComponent<ToggleButtonGroupProps> = (props) => {
-    const {className, style, exclusive = false, data, value, onChange} = props;
-    const cls = clsx('paraui-togglebutton-group', className);
+    let {type = 'outlined', className, style, exclusive = false, data, value, onChange} = props;
+
+    if (type === 'text' && !('exclusive' in props)) {
+        exclusive = true;
+    }
+    const cls = clsx('paraui-togglebutton-group', className, {
+        'paraui-togglebutton-group--text': type === 'text'
+    });
 
     //多选
     const handleChange = (evt: React.MouseEvent, buttonValue: any) => {
@@ -85,6 +92,8 @@ const ToggleButtonGroup: FunctionComponent<ToggleButtonGroupProps> = (props) => 
                               {...rest}
                               style={style}
                               selected={hasSelected}
+                              autoToolTipOverflow={type !== 'text'}
+                              variant={type === 'text' ? 'text' : 'outlined'}
                               onClick={exclusive ? handleExclusiveChange : handleChange}>
                     {label}
                 </ToggleButton>
