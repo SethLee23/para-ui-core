@@ -11,6 +11,7 @@
         【ToggleButtonGroup】增加文字类型和样式
         【MultiBox】修改下边距过大
         【SingleBox】修改下边距过大
+        【Form】修改下边距过大
 
 ## 版本: 2.1.19
 
