@@ -4,6 +4,11 @@
         【TextField】修复输入模糊匹配,没数据显示下拉白边
         【Accordion】删除该组件
         【Menu】菜单修改收缩起来,菜单显示不全问题
+        【ComboSelect】解决超出屏幕时，上下闪动问题
+        【ComboSelect】解决数据为空时，频繁刷新问题
+        【ComboSelect】解决表格搜索模式时，多个滚动条问题
+        【Tree】增加onMounted属性，非空挂载完成回调
+        【ToggleButtonGroup】增加文字类型和样式
 
 ## 版本: 2.1.19
 
