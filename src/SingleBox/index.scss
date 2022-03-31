@@ -15,8 +15,11 @@
       display: flex;
 
       & > .text-field {
-        padding-bottom: 0;
         width: calc(100% - 30px);
+
+        & > .paraui-helper-text {
+          display: none;
+        }
       }
 
       & > .single-box-content-item-svg {

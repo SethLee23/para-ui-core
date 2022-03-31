@@ -19,8 +19,11 @@
         display: flex;
 
         & > .text-field {
-          padding-bottom: 0px;
           width: calc(50% - 10px);
+
+          & > .paraui-helper-text {
+            display: none;
+          }
         }
 
         & > span {

@@ -42,6 +42,12 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         // 数据录入
         {label: '数据录入', type: 'router', path: '/dataEntry',},
         {
+            label: '表单',
+            type: 'router',
+            path: '/dataEntry/form',
+            component: lazy(() => import('../view/form'))
+        },
+        {
             label: '输入框',
             type: 'router',
             path: '/dataEntry/textField',

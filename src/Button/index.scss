@@ -144,6 +144,10 @@
       color: $D3;
       background-color: transparent;
       border: none;
+
+      &:hover {
+        background-color: transparent;
+      }
     }
 
     @include btn-icon;
