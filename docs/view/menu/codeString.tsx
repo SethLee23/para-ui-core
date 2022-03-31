@@ -9,7 +9,7 @@ import {MenuChildrenProps} from '@para-ui/core/Menu/interface';
 
 const [expansion, setExpansion] = useState<boolean>(true);
 const [menuId, setMenuId] = useState<string>('');
-const menu: MenuChildrenProps[] = [
+const menu: any = [
     {
         label: "默认跳转",
         type: "redirect",
@@ -105,9 +105,80 @@ const menu: MenuChildrenProps[] = [
                         ]
                     }
                 ]
-            }
+            },
+            {
+                label: "菜单3",
+                type: "router",
+                path: "/caidan3",
+                icon: "Application",
+                children: [
+                    {
+                        label: "菜单3-1",
+                        type: "router",
+                        path: "/caidan31"
+                    },
+                    {
+                        label: "菜单3-2",
+                        type: "router",
+                        path: "/caidan32"
+                    },
+                    {
+                        label: "菜单3-3",
+                        type: "router",
+                        path: "/caidan33",
+                        children: [
+                            {
+                                label: "菜单3-3-1",
+                                type: "router",
+                                path: "/caidan331"
+                            },
+                            {
+                                label: "菜单3-3-1",
+                                type: "router",
+                                path: "/caidan332"
+                            },
+                        ]
+                    },
+                ]
+            },
+            {
+                label: "菜单4",
+                type: "router",
+                path: "/caidan4",
+                icon: "Application"
+            },
+            {
+                label: "菜单5",
+                type: "router",
+                path: "/caidan5",
+                icon: "Application"
+            },
+            {
+                label: "菜单6",
+                type: "router",
+                path: "/caidan6",
+                icon: "Application"
+            },
+            {
+                label: "菜单7",
+                type: "router",
+                path: "/caidan7",
+                icon: "Application"
+            },
+            {
+                label: "菜单8",
+                type: "router",
+                path: "/caidan8",
+                icon: "Application"
+            },
+            {
+                label: "菜单9",
+                type: "router",
+                path: "/caidan9",
+                icon: "Application"
+            },
         ]
-    }
+    },
 ];
 
 const clickExpansion = (bol: boolean) => {

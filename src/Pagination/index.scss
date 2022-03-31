@@ -52,10 +52,13 @@
     }
 
     .paraui-select {
-      padding-bottom: 0;
       min-width: 80px;
       width: inherit;
       vertical-align: middle;
+
+      & > .paraui-helper-text {
+        display: none;
+      }
     }
   }
 
@@ -181,7 +184,6 @@
 
     & > .paraui-text-field {
       width: 58px;
-      padding-bottom: 0;
 
       .right-icon {
         margin-right: 8px;
@@ -200,6 +202,10 @@
             }
           }
         }
+      }
+
+      & > .paraui-helper-text {
+        display: none;
       }
     }
   }

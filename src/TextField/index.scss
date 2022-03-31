@@ -6,7 +6,6 @@
   font-weight: $normal;
   display: inline-block;
   width: 100%;
-  padding-bottom: 20px;
 
   & > .text-field-content {
     border: 1px solid;
@@ -375,7 +374,7 @@
   &.paraui-tooltip {
     & > div {
       max-width: none;
-      padding: 8px 0;
+      padding: 0;
       background-color: white;
       box-shadow: $boxShadow;
       border-radius: $radius;
@@ -449,6 +448,12 @@
           }
         }
       }
+    }
+  }
+  // 有下拉值
+  &.paraui-text-field-select-data{
+    &.paraui-tooltip {
+      padding: 8px 0;
     }
   }
 }
