@@ -7,6 +7,16 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
+        name: 'className',
+        desc: '类名',
+        type: 'string'
+    },
+    {
+        name: 'style',
+        desc: '样式',
+        type: 'React.CSSProperties'
+    },
+    {
         name: 'trigger',
         desc: '触发方式',
         type: 'click | hover',

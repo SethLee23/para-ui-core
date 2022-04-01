@@ -7,6 +7,16 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
+        name: 'className',
+        desc: '类名',
+        type: 'string'
+    },
+    {
+        name: 'style',
+        desc: '样式',
+        type: 'React.CSSProperties'
+    },
+    {
         name: 'color',
         desc: '字体颜色',
         type: 'string'
@@ -52,9 +62,19 @@ const apiData: RowsData = [
 ];
 export const tagGroupApiData: RowsData = [
     {
+        name: 'className',
+        desc: '类名',
+        type: 'string'
+    },
+    {
+        name: 'style',
+        desc: '样式',
+        type: 'React.CSSProperties'
+    },
+    {
         name: 'data',
         desc: '标签组数据',
-        type: 'TagItem[] | Item[]'
+        type: '{ label: string; value: string; }[] | (string | number)[]'
     },
     {
         name: 'increased',

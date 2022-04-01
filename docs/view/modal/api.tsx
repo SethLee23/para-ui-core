@@ -7,6 +7,16 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
+        name: 'className',
+        desc: '类名',
+        type: 'string'
+    },
+    {
+        name: 'style',
+        desc: '样式',
+        type: 'React.CSSProperties'
+    },
+    {
         name: 'open',
         desc: '对话框是否可见',
         type: 'boolean',
@@ -46,8 +56,8 @@ const apiData: RowsData = [
     },
     {
         name: 'onCancel',
-        desc: '点击遮罩层或右上角叉或取消按钮的回调',
-        type: '() => void'
+        desc: '点击遮罩层或右上角叉或取消按钮的回调，返回 false 不关闭',
+        type: '() => boolean | void;'
     },
     {
         name: 'okText',
