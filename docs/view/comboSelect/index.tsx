@@ -291,6 +291,7 @@ const ParaComboSelect: FunctionComponent = () => {
                     mode={'list'}
                     ctx={'demo'}
                     url={'/list/all'}
+                    showSearch={true}
                     replaceFields={{key: 'key', title: 'name'}}
                     TreeProps={{
                         pagination: true

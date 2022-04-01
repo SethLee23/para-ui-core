@@ -7,6 +7,16 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
+        name: 'className',
+        desc: '类名',
+        type: 'string'
+    },
+    {
+        name: 'style',
+        desc: '样式',
+        type: 'React.CSSProperties'
+    },
+    {
         name: 'allowDrop',
         desc: '是否允许拖拽时放置在该节点',
         type: '({ dropNode, dropPosition }) => boolean'
@@ -346,6 +356,11 @@ const apiData: RowsData = [
         name: 'onSelect',
         desc: '点击树节点触发',
         type: 'function(selectedKeys, e:{selected: bool, selectedNodes, node, event})'
+    },
+    {
+        name: 'onMounted',
+        desc: '非空渲染完成时回调',
+        type: '() => void'
     }
 ];
 

@@ -11,7 +11,7 @@ import {
     exclusiveToggleBtnGroup,
     exclusiveTextBtnGroup
 } from './codeString';
-import apiData from './api';
+import apiData, {toggleButtonGroupApi} from './api';
 import './index.scss';
 
 //toggleButton
@@ -99,6 +99,7 @@ const ParaToggleButton: FunctionComponent = () => {
                 />
             </CodeBox>
             <APITable data={apiData}/>
+            <APITable data={toggleButtonGroupApi} showApi={false} subTitle={'ToggleButtonGroup'}/>
         </div>
     );
 };
