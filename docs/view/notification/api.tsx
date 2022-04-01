@@ -7,6 +7,16 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
+        name: 'className',
+        desc: '类名',
+        type: 'string'
+    },
+    {
+        name: 'style',
+        desc: '样式',
+        type: 'React.CSSProperties'
+    },
+    {
         name: 'bottom',
         desc: '消息从底部弹出时，距离底部的位置，单位像素',
         type: 'number',
