@@ -9,6 +9,9 @@
         【ComboSelect】解决表格搜索模式时，多个滚动条问题
         【Tree】增加onMounted属性，非空挂载完成回调
         【ToggleButtonGroup】增加文字类型和样式
+        【MultiBox】修改下边距过大
+        【SingleBox】修改下边距过大
+        【Form】修改下边距过大
 
 ## 版本: 2.1.19
 

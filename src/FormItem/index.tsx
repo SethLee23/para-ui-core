@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, ReactNode } from 'react';
-import Info from '@para-ui/icons/WarningCircle';
+import Info from '@para-ui/icons/Help';
 import { Tooltip } from '@material-ui/core';
 import ItemType, { ItemTypeProps } from './itemType';
 import ErrorTips from './errorTips';
