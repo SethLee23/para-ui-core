@@ -527,7 +527,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
 
     // 处理下拉弹框class
     const handleClassPopover = (): string => {
-        let str: string = 'paraui-select-popover';
+        let str: string = 'paraui-select-popover paraui-scrollbar-small';
         if (size) str += ' paraui-select-popover-' + size;
         if (multiple) {
             str += ' paraui-select-popover-multiple';
@@ -540,7 +540,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
 
     // 处理下拉框更多class
     const handleClassMorePopover = (): string => {
-        let str: string = 'paraui-select-more-popover';
+        let str: string = 'paraui-select-more-popover paraui-scrollbar-small';
         if (size) str += ' paraui-select-more-popover-' + size;
         if (morePopoverClassName) str += ' ' + morePopoverClassName;
         return str;

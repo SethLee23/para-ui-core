@@ -1,5 +1,6 @@
 @import "normalize";
 @import "theme";
+@import "scrollbar";
 
 * {
   font-family: $font-family;
@@ -30,34 +31,4 @@ select,
 button,
 textarea {
   outline: none;
-}
-
-// 滚动条整体宽度
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-// 滚动条滑槽样式
-::-webkit-scrollbar-track {
-  border-radius: 8px;
-}
-
-// 滚动条样式
-::-webkit-scrollbar-thumb {
-  border-radius: 8px;
-  background: #C6C6C6;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #cdcccc;
-}
-
-::-webkit-scrollbar-thumb:active {
-  background: #bababa;
-}
-
-// 浏览器失焦的样式
-::-webkit-scrollbar-thumb:window-inactive {
-  background-color: #C6C6C6;
 }
