@@ -413,7 +413,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
 
     // 处理下拉框样式
     const handleClassPopover = () => {
-        let str: string = 'paraui-text-field-select';
+        let str: string = 'paraui-text-field-select paraui-scrollbar-small';
         if (size) str += ' paraui-text-field-select-' + size;
         if (selectPopoverClass) str += ' ' + selectPopoverClass;
         if (selectData.length > 0) str += ' paraui-text-field-select-data';

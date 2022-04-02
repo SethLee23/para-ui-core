@@ -11,6 +11,7 @@ import Search from '@para-ui/icons/Search';
 import Check from '@para-ui/icons/Check';
 import CloseIcon from '@para-ui/icons/Close';
 import AutoTips from '../AutoTips';
+import Empty from '../Empty';
 import Loading from '../Loading';
 import Label, {LabelTooltipProps} from '../Label';
 import HelperText from '../HelperText';
@@ -527,7 +528,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
 
     // 处理下拉弹框class
     const handleClassPopover = (): string => {
-        let str: string = 'paraui-select-popover';
+        let str: string = 'paraui-select-popover paraui-scrollbar-small';
         if (size) str += ' paraui-select-popover-' + size;
         if (multiple) {
             str += ' paraui-select-popover-multiple';
@@ -540,7 +541,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
 
     // 处理下拉框更多class
     const handleClassMorePopover = (): string => {
-        let str: string = 'paraui-select-more-popover';
+        let str: string = 'paraui-select-more-popover paraui-scrollbar-small';
         if (size) str += ' paraui-select-more-popover-' + size;
         if (morePopoverClassName) str += ' ' + morePopoverClassName;
         return str;
@@ -1000,7 +1001,9 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                             })
                         }
                     </> : (
-                        !loading && <div className="select-nodata">暂无选项</div>
+                        !loading && <div className="select-nodata">
+                            <Empty size={"small"}/>
+                        </div>
                     )
                 }
                 {loading && <Loading />}
