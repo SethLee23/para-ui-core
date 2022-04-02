@@ -7,17 +7,21 @@ import Table from '../Table';
 import Tree from '../Tree';
 import Button from "../Button";
 import Tooltip from "../Tooltip";
+import Empty from "../Empty";
+import Querying from "../Querying";
 import {ComboSelectProps, SelectedOptions, TreeNodeProps, SelectOpt} from './interface';
 import clsx from "clsx";
 import TabsComboSelect, {TabsComboSelectProps} from "./WithTabsCombo";
-import {getReplaceField, toArray} from './utils';
+import {getReplaceField, toArray, isRemoteLoad} from './utils';
 import {DeepClone} from '@paraview/lib';
 import GlobalContext from "@para-ui/core/GlobalContext";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import Label from "../Label";
 import HelperText from "../HelperText";
+import {Delay} from '@paraview/lib';
 import './index.scss';
+
 
 //组合选择器
 const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSelectProps) => {
@@ -89,10 +93,12 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     // const popperTimer = useRef<any>(); //popper 定时器
     const isEmptyRef = useRef<boolean>(false); //是否空数据
     const [refreshToolTip, setRefreshToolTip] = useState(0); //仅刷新tooltip
+    const queryingRef = useRef<boolean>(true); //显示查询中插画
     const mergedReplaceF = getReplaceField(mode, replaceFields, TableProps, TreeProps); //替换字段
     const {key: fieldKey = '', title: fieldTitle = ''} = mergedReplaceF;
     const {outputKey = 'key', outputTitle = 'label'} = outputFields || {};
     const intl = useFormatMessage('ComboSelect', localeJson);
+    const isRemoteLoadRef = useRef<boolean>(isRemoteLoad(mode, mode === 'table' ? TableProps : TreeProps)); //是否远程加载数据
 
     //选择框点击
     const handleSelectorClick = (event: React.ChangeEvent<{}>) => {
@@ -207,7 +213,17 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         if (helpTextNode) {
             helpTextStyle.marginTop = -helpTextNode.offsetHeight + 'px';
         }
-        return {width: w, [mode === 'table' ? 'height' : 'maxHeight']: `${h}px`, overflow: 'auto', ...helpTextStyle};
+        let tmp = {};
+        if (isRemoteLoadRef.current && mode !== 'table') {//远程加载时设置弹框最小高度
+            tmp = {minHeight: showSearch ? '236px' : '196px'};
+        }
+        return {
+            width: w,
+            [mode === 'table' ? 'height' : 'maxHeight']: `${h}px`,
+            overflow: 'auto',
+            ...helpTextStyle,
+            ...tmp
+        };
     };
 
     //select className
@@ -495,22 +511,22 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     };
 
     //tree request callback
-    const treeRequestCallback = (data: any) => {
+    const treeRequestCallback = async (data: any) => {
         let tData = data;
         let {requestCallback, pagination} = TreeProps ?? {};
         if (requestCallback) {
-            tData = requestCallback(tData);
+            tData = await requestCallback(tData);
         }
+        await Delay(1000);
         if (pagination) {
             isEmptyRef.current = !tData?.list?.length;
         } else {
             isEmptyRef.current = !tData?.length;
         }
-        if (isEmptyRef.current) setInRefresh(Math.random());
-        // popperTimer.current = setTimeout(() => {
-        //     clearTimeout(popperTimer.current);
-        //     popperRef.current?.update();
-        // });
+        if (isEmptyRef.current) {
+            queryingRef.current = false;
+            setRefreshToolTip(Math.random());
+        }
         return tData || [];
     };
 
@@ -552,12 +568,6 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     //树组件
     const treeMemo = useMemo(() => {
         if (!['tree', 'list'].includes(mode)) return null;
-        //no data
-        if (isEmptyRef.current || (TreeProps && Array.isArray(TreeProps.treeData) && !TreeProps.treeData.length)) {
-            isEmptyRef.current = false;
-            return <div className='paraui-comboselect-popover-empty'>暂无选项</div>;
-        }
-
         let reqOpts = {
             url,
             ctx,
@@ -599,8 +609,10 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                     onSelect={handleSelect}
                     refresh={refresh ?? inRefresh}
                     onMounted={() => {
-                        if (TreeProps && Array.isArray(TreeProps.treeData)) return;
-                        setRefreshToolTip(Math.random());
+                        if (isRemoteLoadRef.current) {
+                            queryingRef.current = false;
+                            setRefreshToolTip(Math.random());
+                        }
                     }}
                 />
             </div>
@@ -662,11 +674,35 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
 
     //popover 浮层
     const renderOverlay = () => {
+        //重置查询和空状态
+        if (isRemoteLoadRef && !open) {
+            queryingRef.current = true;
+            isEmptyRef.current = false;
+        }
+        //渲染数据查询中
+        const renderQuerying = () => {
+            if (!isRemoteLoadRef.current || mode === 'table') return null;
+            let node = queryingRef.current ?
+                <div className={'paraui-comboselect-querying-empty'}><Querying size={'small'}/></div> : null;
+            queryingRef.current = true;
+            return node;
+        };
+        //渲染空状态
+        const renderEmpty = () => {
+            if (mode === 'table') return null;
+            if (isEmptyRef.current || (TreeProps && Array.isArray(TreeProps.treeData) && !TreeProps.treeData.length)) {
+                isEmptyRef.current = false;
+                return <div className={'paraui-comboselect-querying-empty'}><Empty size={'small'}/></div>;
+            }
+        };
+
         return (
             <div style={setPopoverWH()} ref={popUpNodeRef as any}>
                 {showSearch && renderSearch()}
                 {mode === 'table' ? tableMemo : treeMemo}
-                {renderFullPath()}
+                {open && renderQuerying()}
+                {open && renderEmpty()}
+                {open && renderFullPath()}
                 {showPopoverActions && renderActions()}
             </div>
         );

@@ -275,6 +275,13 @@
       }
     }
 
+    .paraui-comboselect-querying-empty {
+      display: flex;
+      height: 196px;
+      align-items: center;
+      justify-content: center;
+    }
+
     .paraui-comboselect-table {
       height: 100%;
       padding-bottom: 10px;
@@ -320,12 +327,12 @@
       }
     }
 
-    .paraui-comboselect-popover-empty {
-      text-align: center;
-      font-size: $small;
-      color: $D1;
-      padding: 10px;
-    }
+    //.paraui-comboselect-popover-empty {
+    //  text-align: center;
+    //  font-size: $small;
+    //  color: $D1;
+    //  padding: 10px;
+    //}
 
     //列表形式
     .paraui-comboselect-list {
