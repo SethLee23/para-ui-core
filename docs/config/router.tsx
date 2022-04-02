@@ -54,7 +54,12 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             component: lazy(() => import('../view/textField'))
         },
         {label: '下拉框', type: 'router', path: '/dataEntry/select', component: lazy(() => import('../view/select'))},
-        {label: '下拉输入', type: 'router', path: '/dataEntry/selectInput', component: lazy(() => import('../view/selectInput'))},
+        {
+            label: '下拉输入',
+            type: 'router',
+            path: '/dataEntry/selectInput',
+            component: lazy(() => import('../view/selectInput'))
+        },
         {label: '单选框', type: 'router', path: '/dataEntry/radio', component: lazy(() => import('../view/radio'))},
         {label: '多选框', type: 'router', path: '/dataEntry/checkbox', component: lazy(() => import('../view/checkbox'))},
         {
@@ -154,6 +159,18 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             type: 'router',
             path: '/dataDisplay/helperText',
             component: lazy(() => import('../view/helperText'))
+        },
+        {
+            label: '空状态',
+            type: 'router',
+            path: '/dataDisplay/empty',
+            component: lazy(() => import('../view/empty'))
+        },
+        {
+            label: '查询中',
+            type: 'router',
+            path: '/dataDisplay/querying',
+            component: lazy(() => import('../view/querying'))
         },
         // 反馈
         {label: '反馈', type: 'router', path: '/feedback',},
