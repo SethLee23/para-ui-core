@@ -226,8 +226,10 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
      * @return {string}
      */
     const handPopoverClass = () => {
-        let str: string = 'vertical-menu-item-popper paraui-vertical-menu-item-popper paraui-scrollbar-small';
+        let str: string = 'vertical-menu-item-popper paraui-vertical-menu-item-popper';
         if (color) str += ' paraui-vertical-menu-item-popper-' + color;
+        if(color === 'deep') str += ' paraui-scrollbar-small-deep';
+        else  str += ' paraui-scrollbar-small';
         if (className) str += ' ' + className;
         return str;
     }

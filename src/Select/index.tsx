@@ -11,6 +11,7 @@ import Search from '@para-ui/icons/Search';
 import Check from '@para-ui/icons/Check';
 import CloseIcon from '@para-ui/icons/Close';
 import AutoTips from '../AutoTips';
+import Empty from '../Empty';
 import Loading from '../Loading';
 import Label, {LabelTooltipProps} from '../Label';
 import HelperText from '../HelperText';
@@ -1000,7 +1001,9 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                             })
                         }
                     </> : (
-                        !loading && <div className="select-nodata">暂无选项</div>
+                        !loading && <div className="select-nodata">
+                            <Empty size={"small"}/>
+                        </div>
                     )
                 }
                 {loading && <Loading />}
