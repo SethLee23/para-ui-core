@@ -7,6 +7,16 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
+        name: 'className',
+        desc: '类名',
+        type: 'string'
+    },
+    {
+        name: 'style',
+        desc: '样式',
+        type: 'React.CSSProperties'
+    },
+    {
         name: 'value',
         desc: '按钮选中的值',
         type: 'any'
@@ -32,11 +42,47 @@ const apiData: RowsData = [
         name: 'onClick',
         desc: '点击时回调，',
         type: '(event: React.MouseEvent, value: any) => void'
-    },
-    {
-        name: 'ToggleButtonGroup',
-        desc: '切换按钮组，用法见上述demo',
-        type: 'FunctionComponent'
     }
 ];
+
+export const toggleButtonGroupApi: RowsData = [
+    {
+        name: 'className',
+        desc: '类名',
+        type: 'string'
+    },
+    {
+        name: 'style',
+        desc: '样式',
+        type: 'React.CSSProperties'
+    },
+    {
+        name: 'type',
+        desc: '切换按钮组类型',
+        type: 'text | outlined',
+        default: 'outlined'
+    },
+    {
+        name: 'exclusive',
+        desc: '是否互斥',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'value',
+        desc: '按钮组选中值',
+        type: 'any',
+    },
+    {
+        name: 'data',
+        desc: '按钮组数据',
+        type: `{ label: string, value: any, selected?: boolean; disabled?: boolean;}[]`
+    },
+    {
+        name: 'onChange',
+        desc: '切换时回调，',
+        type: '(event: React.MouseEvent, value: any) => void;'
+    }
+];
+
 export default apiData;

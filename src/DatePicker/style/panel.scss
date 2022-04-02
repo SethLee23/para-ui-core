@@ -45,7 +45,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     button {
       padding: 0;
       color: $D2;
-      line-height: 0;
+      line-height: 40px;
       background: transparent;
       border: 0;
       cursor: pointer;
@@ -54,6 +54,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
 
     > button {
       min-width: 1.6em;
+      line-height: 0;
       font-size: $medium;
       color: $D2;
 
