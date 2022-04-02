@@ -3,7 +3,9 @@
     para-ui/core@2.1.21 发布
         【Empty】空状态组件
         【Querying】数据查询中组件
-        
+        【全局】增加全局滚动条样式,提供3个尺寸的滚动条className: paraui-scrollbar-small,paraui-scrollbar-medium,paraui-scrollbar-large
+        【TextField,Select】下拉滚动为小尺寸
+
 ## 版本: 2.1.20
 
     para-ui/core@2.1.20 发布
