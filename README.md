@@ -3,6 +3,7 @@
     para-ui/core@2.1.21 发布
         【Empty】空状态组件
         【Querying】数据查询中组件
+        【ComboSelect】增加空状态和查询中状态
         
 ## 版本: 2.1.20
 
