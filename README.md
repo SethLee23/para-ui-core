@@ -7,6 +7,7 @@
         【全局】增加全局滚动条样式,提供3个尺寸的滚动条className: paraui-scrollbar-small,paraui-scrollbar-medium,paraui-scrollbar-large
         【全局】全局滚动条样式深色,浅色,默认浅色
         【TextField,Select】下拉滚动为小尺寸
+        【Table,Select】增加空状态
 
 ## 版本: 2.1.20
 
