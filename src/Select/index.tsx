@@ -11,7 +11,7 @@ import Search from '@para-ui/icons/Search';
 import Check from '@para-ui/icons/Check';
 import CloseIcon from '@para-ui/icons/Close';
 import AutoTips from '../AutoTips';
-import Empty from '../Empty';
+import Empty, {EmptyProps} from '../Empty';
 import Loading from '../Loading';
 import Label, {LabelTooltipProps} from '../Label';
 import HelperText from '../HelperText';
@@ -28,6 +28,8 @@ export interface SelectProps {
     style?: React.CSSProperties;
     /** 是否显示下拉 */
     showSelect?: boolean;
+    /** 空状态属性 */
+    emptyProps?: EmptyProps;
     /** 大小 */
     size?: 'small' | 'medium' | 'large';
     /** 标题模式 outside外,inside内 */
@@ -127,6 +129,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         className,
         style,
         showSelect = true,
+        emptyProps,
         size = 'large',
         labelMode = 'outside',
         labelTooltip,
@@ -169,12 +172,13 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const [listCom, setListCom] = useState<any[]>([]); // 下拉框渲染
     const [listJson, setListJson] = useState<any>({}); // 下拉选项对象
     const [morePos, setMorePos] = useState<number | null>(null); // 超出在原始位置
-    const [constData] = useState<any>({}); // 不变的常量 多行 不换行定时器  搜索定时器
     const [openMore, setOpenMore] = useState<boolean>(false); // 显示更多
     const [searchValue, setSearchValue] = useState<string>(''); // 搜索值
     const [overLineCom, setOverLineCom] = useState<boolean>(false); // 超出是否换行
     const [loading, setLoading] = useState<boolean>(false); // 下拉加载loading
+    const [emptyBol, setEmptyBol] = useState<boolean>(false); // 延迟显示空状态
     const textDom: any = useRef(null);
+    const [constData] = useState<any>({}); // 不变的常量 多行 不换行定时器  搜索定时器
 
     const intl = useFormatMessage('Select', localeJson);
 
@@ -190,6 +194,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             clearTimeout(constData.searchTimer);
             clearTimeout(constData.timer);
             clearTimeout(constData.scrollTimer);
+            clearTimeout(constData.timerEmpty);
         }
     }, [])
 
@@ -272,6 +277,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
 
     // 筛选下拉框数据
     useEffect(() => {
+        if (!open) return;
         clearTimeout(constData.searchTimer);
         constData.searchTimer = setTimeout(() => {
             setLoading(true)
@@ -285,7 +291,14 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 handSelectList(listHand);
             }
         }, 100);
-    }, [search, searchValue, list]);
+        // 延迟显示下拉框空状态
+        clearTimeout(constData.timerEmpty);
+        setEmptyBol(false);
+        constData.timerEmpty = setTimeout(() => {
+            constData.emptyBol = true;
+            setEmptyBol(true);
+        }, 200)
+    }, [search, searchValue, list, open]);
 
     useEffect(() => {
         if (open) {
@@ -1001,15 +1014,18 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                             })
                         }
                     </> : (
-                        !loading && <div className="select-nodata">
-                            <Empty size={"small"}/>
+                        !loading && emptyBol && <div className="select-nodata">
+                            <Empty
+                                {...emptyProps}
+                                size={emptyProps?.size || "small"}
+                            />
                         </div>
                     )
                 }
                 {loading && <Loading />}
             </div>
         )
-    }, [listCom, showName, showValue, valueCom, onChange, multiple, loading, language, locale])
+    }, [listCom, showName, showValue, valueCom, onChange, multiple, loading, language, locale, emptyProps, emptyBol])
 
     // 下拉框popover memo
     const SelectPopoverMemo: ReactNode = useMemo(() => {
@@ -1047,7 +1063,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             </div>
         )
     }, [open, posDom, listCom, childrenName, showValue, showName, valueCom, searchValue, search, classOneSelect, searchModel,
-        multiple, searchPlaceholder, showSelect, loading, searchInputProps, language, locale])
+        multiple, searchPlaceholder, showSelect, loading, searchInputProps, language, locale, emptyProps, emptyBol])
 
     // 更多popover memo
     const MorePopoverMemo = useMemo(() => {

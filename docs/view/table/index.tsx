@@ -216,35 +216,6 @@ const ParaTable: FunctionComponent = () => {
     }
 
     return (
-        <CodeBox
-            code={reqTable}
-            title={'远程数据'}
-            description={<div>
-                <p>1. pagination 控制表格的分页, 分页数据 {JSON.stringify({
-                    data: {
-                        list: [],
-                        page: 1,
-                        size: 10,
-                        total: 500
-                    }
-                })}。</p>
-                <p>2. requestCallback 请求回调参数 requestCallback(data, cb) cb(data) 需要回调数据回来。</p>
-            </div>}
-        >
-            <div style={{width: '100%', height: '600px'}}>
-                <Table
-                    ctx={'demo'}
-                    url={'/list'}
-                    headData={headData3}
-                    requestCallback={(data: any, cb: any) => {
-                        cb(data)
-                    }}
-                />
-            </div>
-        </CodeBox>
-    )
-
-    return (
         <div className={'paraui-table-demo'}>
             <Title name={'表格'}>代码演示</Title>
             <CodeBox
@@ -409,6 +380,24 @@ const ParaTable: FunctionComponent = () => {
                         url={'/list/all'}
                         sortTable={true}
                         filter={true}
+                    />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={reqTable}
+                title={'空状态'}
+                description={<div>
+                    <p>1. 又请求的空状态,默认展示了刷新按钮</p>
+                    <p>2. 本地数据的空状态,默认没有刷新按钮</p>
+                    <p>3. 可以通过emptyProps属性来改变空状态组件形态,具体可以参考空状态组件用法</p>
+                </div>}
+            >
+                <div style={{width: '100%', height: '600px'}}>
+                    <Table
+                        ctx={'demo'}
+                        url={'/list/null'}
+                        headData={headData3}
+                        //emptyProps={{size: 'small'}}
                     />
                 </div>
             </CodeBox>

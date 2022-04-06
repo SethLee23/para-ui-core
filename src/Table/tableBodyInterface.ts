@@ -5,9 +5,14 @@
  */
 import React, {ReactNode} from "react";
 import {TableHeadBodyPublicProps, Anyjson, ExpandableStatus} from './interface';
+import {EmptyProps} from "../Empty";
 
 /** 表格头部参数 */
 export interface TableBodyProps extends TableHeadBodyPublicProps {
+    /** 请求地址 */
+    url?: string;
+    /** 空状态属性 */
+    emptyProps?: EmptyProps;
     /** 当前表格页数据 */
     rowData?: any[];
     /** 渲染表格一行数据 (跟表格头部head里面的render参数互斥) */
@@ -54,4 +59,6 @@ export interface TableBodyProps extends TableHeadBodyPublicProps {
     onExpand?: (row: any, status: ExpandableStatus) => void;
     /** 是否展开所有行 */
     defaultExpandAllRows?: boolean;
+    /** 刷新表格 */
+    onRefresh?: () => void;
 }
