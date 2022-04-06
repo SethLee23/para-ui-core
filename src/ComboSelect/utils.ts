@@ -51,3 +51,10 @@ export const toArray = (list: any): any[] => {
     if (!list) return [];
     return Array.isArray(list) ? list : [list];
 };
+
+export const isRemoteLoad = (mode: string, props: any) => {
+    if (mode === 'table') {
+        return !(props && Array.isArray(props.data))
+    }
+    return !(props && Array.isArray(props.treeData));
+};
