@@ -215,7 +215,7 @@ const ParaTable: FunctionComponent = () => {
         )
     }
 
-    /*return (
+    return (
         <CodeBox
             code={reqTable}
             title={'远程数据'}
@@ -242,7 +242,7 @@ const ParaTable: FunctionComponent = () => {
                 />
             </div>
         </CodeBox>
-    )*/
+    )
 
     return (
         <div className={'paraui-table-demo'}>
