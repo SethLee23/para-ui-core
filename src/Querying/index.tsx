@@ -8,15 +8,13 @@ import clsx from "clsx";
 import {LargeSearch, SmallSearch} from './images';
 import './index.scss';
 
-interface QueryingProps {
+export interface QueryingProps {
     className?: string;
     style?: React.CSSProperties;
     size?: 'large' | 'small';
     imageStyle?: React.CSSProperties;
     image?: React.ReactNode;
     description?: React.ReactNode;
-    // showRefresh?: boolean;
-    // onRefresh?: (event: React.MouseEvent) => void;
 }
 
 const imageMap: Record<string, any> = {

@@ -8,7 +8,7 @@ import clsx from "clsx";
 import {LargeNull, SmallNull} from './images';
 import './index.scss';
 
-interface EmptyProps {
+export interface EmptyProps {
     className?: string;
     style?: React.CSSProperties;
     size?: 'large' | 'small';

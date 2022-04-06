@@ -70,7 +70,9 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         action,
         label = '',
         labelTooltip,
-        required = false
+        required = false,
+        emptyProps,
+        queryingProps
     } = props;
 
     const {
@@ -683,7 +685,9 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         const renderQuerying = () => {
             if (!isRemoteLoadRef.current || mode === 'table') return null;
             let node = queryingRef.current ?
-                <div className={'paraui-comboselect-querying-empty'}><Querying size={'small'}/></div> : null;
+                <div className={'paraui-comboselect-querying-empty'}>
+                    <Querying size={'small'} {...queryingProps}/>
+                </div> : null;
             queryingRef.current = true;
             return node;
         };
@@ -692,12 +696,16 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
             if (mode === 'table') return null;
             if (isEmptyRef.current || (TreeProps && Array.isArray(TreeProps.treeData) && !TreeProps.treeData.length)) {
                 isEmptyRef.current = false;
-                return <div className={'paraui-comboselect-querying-empty'}><Empty size={'small'}/></div>;
+                return (
+                    <div className={'paraui-comboselect-querying-empty'}>
+                        <Empty size={'small'} {...emptyProps}/>
+                    </div>
+                );
             }
         };
 
         return (
-            <div style={setPopoverWH()} ref={popUpNodeRef as any}>
+            <div style={setPopoverWH()} ref={popUpNodeRef as any} className={'paraui-scrollbar-small'}>
                 {showSearch && renderSearch()}
                 {mode === 'table' ? tableMemo : treeMemo}
                 {open && renderQuerying()}
