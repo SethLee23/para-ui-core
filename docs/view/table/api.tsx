@@ -34,6 +34,12 @@ const apiData: RowsData = [
         type: 'any'
     },
     {
+        name: 'emptyProps',
+        desc: '空状态属性',
+        type: 'EmptyProps',
+        default: '具体可以查看空状态组件用法'
+    },
+    {
         name: 'rowKey',
         desc: '指定每行key',
         type: 'string',
