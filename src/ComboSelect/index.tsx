@@ -342,8 +342,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     //全部清空
     const handleAllClear = (evt: React.MouseEvent) => {
         evt.stopPropagation();
-        setCheckList([]);
-        setCheckKeys([]);
+        clearSelectorData();
         handlePopoverClose(null);
         onChange?.(checkable ? [] : {});
     };
@@ -387,6 +386,12 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
             const target = evt.target as HTMLElement;
             let insideDOM: boolean = !doc.documentElement.contains(target)
                 || (popUpNodeRef.current?.contains(target) || selectRef.current?.contains(target) || false);
+            if (mode === 'table') { //表格模式时，切换页行数
+                let tablePageSelectDom = document.querySelector('.paraui-select-popover .select-popover-content');
+                if (tablePageSelectDom && tablePageSelectDom.contains(target)) {
+                    return;
+                }
+            }
             if (hasPopup.current && !insideDOM) {
                 handlePopoverClose(null);
             }
