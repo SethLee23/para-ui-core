@@ -17,6 +17,12 @@ const apiData: RowsData = [
         type: 'CSSProperties'
     },
     {
+        name: 'emptyProps',
+        desc: '空状态属性',
+        type: 'EmptyProps',
+        default: '具体可以查看空状态组件用法'
+    },
+    {
         name: 'showSelect',
         desc: '是否显示下拉',
         type: 'boolean',

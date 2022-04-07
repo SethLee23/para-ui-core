@@ -31,6 +31,18 @@
       vertical-align: middle;
       color: $D2;
     }
+
+    .paraui-auto-tips {
+      line-height: 0;
+
+      .auto-tips-content {
+        line-height: 17px;
+      }
+
+      span {
+        line-height: 17px;
+      }
+    }
   }
 
   & > .breadcrumbs-separator {

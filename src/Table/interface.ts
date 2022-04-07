@@ -4,6 +4,7 @@
  * @description 表格
  */
 import React, {ReactNode} from 'react';
+import {EmptyProps} from "../Empty";
 
 /** 任意类型 */
 export interface Anyjson {
@@ -83,6 +84,8 @@ export interface TableProps extends TableHeadBodyPublicProps {
     className?: string;
     /** style */
     style?: React.CSSProperties;
+    /** 空状态属性 */
+    emptyProps?: EmptyProps;
     /** 刷新表格 */
     refresh?: any;
     /** 请求地址 */

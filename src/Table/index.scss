@@ -333,6 +333,17 @@
               padding-left: 16px;
             }
           }
+
+          // 暂无数据
+          & > .table-no-data {
+            & > td:first-child {
+              padding: 56px 0 0 0;
+            }
+
+            &.table-no-data-small {
+
+            }
+          }
         }
 
         // 复选框,单选框,展开 按钮
@@ -342,6 +353,21 @@
 
           &:first-child {
             width: 48px;
+          }
+        }
+
+        // 暂无数据
+        & > .table-no-data {
+          &:hover {
+            background-color: white;
+          }
+
+          & > td {
+            padding: 56px 0 0 0;
+          }
+
+          &.table-no-data-small {
+
           }
         }
       }

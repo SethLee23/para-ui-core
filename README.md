@@ -9,6 +9,8 @@
         【TextField,Select】下拉滚动为小尺寸
         【DatePicker,RangePicker】修复safari年月日不显示问题
         【ComboSelect】开启表格分页自动模式
+        【Table,Select】增加空状态
+        【Menu】修复菜单数据里面有dom元素,页面崩溃问题
 
 ## 版本: 2.1.20
 

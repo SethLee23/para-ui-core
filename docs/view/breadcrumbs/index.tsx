@@ -143,7 +143,7 @@ const ParaBreadcrumbs: FunctionComponent = () => {
             <CodeBox
                 code={moreBreadcrumbs}
                 title={'超出...'}
-                description={'缩小屏幕,可看到缩小模式。'}
+                description={'缩小屏幕,可看到缩小模式。注意外部需要设置一个宽度,否则会出现问题。'}
             >
                 <div className="para-breadcrumbs-more-box">
                     <Breadcrumbs list={list3}></Breadcrumbs>
