@@ -14,7 +14,8 @@ import {
     reqTable,
     filterSortTable,
     loadMoreTable,
-    reqAllTable
+    reqAllTable,
+    nullTable
 } from './codeString';
 import apiData, {apiHeadData} from './api';
 import './index.scss';
@@ -380,6 +381,23 @@ const ParaTable: FunctionComponent = () => {
                         url={'/list/all'}
                         sortTable={true}
                         filter={true}
+                    />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={nullTable}
+                title={'空状态'}
+                description={<div>
+                    <p>1. 又请求的空状态,默认展示了刷新按钮</p>
+                    <p>2. 本地数据的空状态,默认没有刷新按钮</p>
+                    <p>3. 可以通过emptyProps属性来改变空状态组件形态,具体可以参考空状态组件用法</p>
+                </div>}
+            >
+                <div style={{width: '100%', height: '600px'}}>
+                    <Table
+                        ctx={'demo'}
+                        url={'/list/null'}
+                        headData={headData3}
                     />
                 </div>
             </CodeBox>

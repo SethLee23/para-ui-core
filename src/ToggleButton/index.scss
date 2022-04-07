@@ -5,7 +5,7 @@
 */
 @import "../Styles/theme";
 
-.paraui-toggle-button {
+.paraui-toggle-button.paraui-button {
   height: 30px;
   padding: 0 20px;
   line-height: 30px;
@@ -80,7 +80,8 @@
   flex-flow: row wrap;
 
   .paraui-toggle-button {
-    margin: 0 10px
+    margin: 0 10px;
+    line-height: 30px;
   }
 
   &--text {
@@ -88,6 +89,7 @@
     .paraui-toggle-button {
       margin: 0;
       padding: 0 16px;
+      line-height: 30px;
 
       &:hover {
         color: $B2;

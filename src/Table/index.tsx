@@ -95,6 +95,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
     const {
         url,
         ctx,
+        emptyProps,
         method = 'Get',
         data,
         page = 1,
@@ -162,6 +163,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
     const [loadState, setLoadState] = useState<boolean>(true); // 加载进度条状态
     const [loadMoreUrl, setLoadMoreUrl] = useState<boolean>(false);
     const [reqId] = useState<string>(Math.random().toString());
+    const [refreshCom, setRefreshCom] = useState<any>();
     const containerRef: any = useRef(); // 表格内容高度
     const [constData] = useState<TableConstDataProps>({}); // 存储常量
 
@@ -184,7 +186,8 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         } else {
             if (containerRef && containerRef.current) {
                 const height: number = containerRef.current.clientHeight - 50;
-                const columnsNUmber: number = Math.floor(height / lineHeight) || size;
+                const num: number = Math.floor(height / lineHeight);
+                const columnsNUmber: number = num < 1 ? size : num;
                 if (sizeArr.indexOf(columnsNUmber) === -1) {
                     sizeArr.unshift(columnsNUmber);
                     setSizeArrCom(sizeArr);
@@ -304,7 +307,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 setLoadState(false);
             }
         }, 50)
-    }, [pageCom, sizeCom, orderTypeArr, orderFieldArr, refresh, data, selectFilterCom, search, url])
+    }, [pageCom, sizeCom, orderTypeArr, orderFieldArr, refresh, data, selectFilterCom, search, url, refreshCom])
 
     // 单选赋值默认值
     useEffect(() => {
@@ -709,6 +712,8 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
     const TableBodyMemo = useMemo(() => {
         return (
             <TableBody
+                url={url}
+                emptyProps={emptyProps}
                 changePage={changePageMore}
                 loadMoreUrl={loadMoreUrl}
                 total={total}
@@ -742,12 +747,13 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 disabledExpand={disabledExpand}
                 onExpand={onExpand}
                 defaultExpandAllRows={defaultExpandAllRows}
+                onRefresh={() => setRefreshCom(Math.random())}
             />
         )
     }, [showColumns, formatter, rowKey, rowData, headDataCom, expandable, check, radio, checkJson, sortTable,
         orderTypeArr, orderFieldArr, radioValue, disabledJson, align, tableCell, operate, setRadio, setCheck,
         totalDataJson, loadMore, loadMoreRender, onClickMore, total, pageCom, sizeCom, loadMoreUrl, expandValue,
-        expandMultiple, disabledExpand, onExpand, defaultExpandAllRows, loadState])
+        expandMultiple, disabledExpand, onExpand, defaultExpandAllRows, loadState, emptyProps, url])
 
     // 表格分页memo
     const TablePaginationMemo = useMemo(() => {

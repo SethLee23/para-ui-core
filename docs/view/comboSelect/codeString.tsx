@@ -557,6 +557,16 @@ const tableProps: TableProps = {
     TableProps={tableProps}
     allowClear={true}
     disablePopup={true}
+    showSearch={true}
+/>
+`;
+
+export const emptyCombo = `
+import ComboSelect from '@para-ui/core/ComboSelect';
+
+<ComboSelect
+    mode={'list'}
+    TreeProps={{treeData: []}} //数据为空时
 />
 `;
 

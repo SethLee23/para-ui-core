@@ -12,12 +12,15 @@ import {
 import Checkbox from '../Checkbox';
 import Radio from '../Radio';
 import AutoTips from '../AutoTips';
+import Empty from '../Empty';
 import Down from '@para-ui/icons/Down';
 import {Anyjson, ExpandableRow, ExpandableStatus, ExpandableRowItem} from './interface';
 import {TableBodyProps} from './tableBodyInterface';
 
 export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyProps) => {
     const {
+        url,
+        emptyProps,
         rowData = [],
         rowKey = 'key',
         check,
@@ -51,7 +54,8 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         expandValue = [],
         disabledExpand = [],
         defaultExpandAllRows = false,
-        onExpand
+        onExpand,
+        onRefresh
     } = props;
     const [expandableColSpan, setExpandableColSpan] = useState<number>(0); // 嵌套表格合并列数
     const [expandableRow, setExpandableRow] = useState<ExpandableRow>({}); // 当前哪行展开表格嵌套
@@ -174,15 +178,45 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
 
     // 暂无数据memo
     const NodataMemo = useMemo(() => {
+
+        // 处理刷新按钮
+        const handRefreshBtn = () => {
+            if (emptyProps?.showRefresh !== undefined) {
+                return emptyProps?.showRefresh;
+            }
+            if (url) {
+                return true;
+            }
+            return false;
+        }
+
+        // 处理className
+        const handClassNoData = () => {
+            let str: string = 'table-no-data';
+            if (emptyProps?.size) str += ' table-no-data-' + emptyProps?.size;
+            return str;
+        }
+
         return (
-            <TableRow className='table-no-data'>
+            <TableRow className={handClassNoData()}>
                 {/* 暂无数据 */}
                 <TableCell align="center" colSpan={expandableColSpan}>
-                    暂无数据
+                    {/*暂无数据*/}
+                    <Empty
+                        {...emptyProps}
+                        showRefresh={handRefreshBtn()}
+                        onRefresh={(event: React.MouseEvent) => {
+                            if (emptyProps?.onRefresh) {
+                                emptyProps?.onRefresh(event);
+                                return;
+                            }
+                            onRefresh && onRefresh()
+                        }}
+                    />
                 </TableCell>
             </TableRow>
         )
-    }, [expandableColSpan])
+    }, [expandableColSpan, emptyProps, url, onRefresh])
 
     // 复选框useCallback
     const TableCheckCallback = useCallback((row: any) => {
