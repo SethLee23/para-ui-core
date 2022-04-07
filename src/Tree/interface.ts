@@ -150,6 +150,8 @@ export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 
     onMounted?: () => void;
     /** 空状态属性 */
     emptyProps?: EmptyProps;
+    /** 自定义空数据节点 */
+    notFoundContent?: ReactNode;
 
     [key: string]: any;
 }
