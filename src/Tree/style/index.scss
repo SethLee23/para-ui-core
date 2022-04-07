@@ -15,6 +15,17 @@ $select-tree-prefix-cls: 'paraui-select-tree';
 
 .#{$tree-prefix-cls} {
   @include paraTreeFn($tree-prefix-cls);
+  //empty data
+  &-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  //loading
+  &-loading {
+    position: relative;
+  }
 
   &-node-content-wrapper {
 

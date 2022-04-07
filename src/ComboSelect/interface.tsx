@@ -9,7 +9,6 @@ import {TreeProps, TreeNodeProps} from '../Tree/interface';
 import {TooltipProps} from "../Tooltip";
 import {LabelTooltipProps} from "../Label";
 import {EmptyProps} from '../Empty';
-import {QueryingProps} from '../Querying';
 
 type TableProps = ITableProps & {
     /** table 参数 */
@@ -132,6 +131,4 @@ export interface ComboSelectProps {
     required?: boolean;
     /** 空状态属性 */
     emptyProps?: EmptyProps;
-    /** 查询中属性 */
-    queryingProps?: QueryingProps;
 }

@@ -1,4 +1,4 @@
-import React, {FunctionComponent} from 'react';
+import React, {FunctionComponent, useRef} from 'react';
 import CodeBox from '../../components/codeBox';
 import ComboSelect from 'src/ComboSelect';
 import {TableProps, TreeProps, SelectedOptions} from 'src/ComboSelect/interface';
@@ -16,7 +16,8 @@ import {
     remoteLoadCombo,
     radioTableCombo,
     radioTreeCombo,
-    radiosListCombo
+    radiosListCombo,
+    emptyCombo
 } from './codeString';
 import apiData from './api';
 import './index.scss';
@@ -26,6 +27,7 @@ const ParaComboSelect: FunctionComponent = () => {
     const [value, setValue] = React.useState<SelectedOptions>([]);
     const [treeValue, setTreeValue] = React.useState<SelectedOptions>([]);
     const [listValue, setListValue] = React.useState<SelectedOptions>([]);
+    const loadParams = useRef<any>();
 
     const onChange = (opts: any) => {
         console.log('onChange:::', opts);
@@ -284,6 +286,13 @@ const ParaComboSelect: FunctionComponent = () => {
                     TableProps={tableProps}
                     allowClear={true}
                     disablePopup={true}
+                    showSearch={true}
+                />
+            </CodeBox>
+            <CodeBox code={emptyCombo} title={'数据为空'} description={'数据为空时状态。'}>
+                <ComboSelect
+                    mode={'list'}
+                    TreeProps={{treeData: []}}
                 />
             </CodeBox>
             <CodeBox code={remoteLoadCombo} title={'远程加载数据'} description={'提供快捷简单的远程加载数据。'}>
@@ -295,7 +304,19 @@ const ParaComboSelect: FunctionComponent = () => {
                     params={{}}
                     replaceFields={{key: 'key', title: 'name'}}
                     TreeProps={{
-                        pagination: true
+                        pagination: true,
+                        requestCallback: (data: any) => {
+                            if (loadParams.current) return [];
+                            return data;
+                        }
+                    }}
+                    paramsCallback={(params: any) => {
+                        if (params?.searchKey !== undefined && params?.searchKey !== '') {
+                            loadParams.current = params;
+                        } else {
+                            loadParams.current = null;
+                        }
+                        return params;
                     }}
                 />
             </CodeBox>

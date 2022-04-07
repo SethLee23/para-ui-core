@@ -275,20 +275,9 @@
       }
     }
 
-    .paraui-comboselect-querying-empty {
-      display: flex;
-      height: 196px;
-      align-items: center;
-      justify-content: center;
-    }
-
     .paraui-comboselect-table {
       height: 100%;
       padding-bottom: 10px;
-
-      &--search {
-        height: calc(100% - 40px);
-      }
 
       .paraui-table {
         box-shadow: none;
@@ -297,6 +286,10 @@
 
     .paraui-comboselect-tree {
       padding: 6px 7px;
+
+      .paraui-tree-empty {
+        padding: 16px 0;
+      }
     }
 
     .paraui-comboselect-actions {
