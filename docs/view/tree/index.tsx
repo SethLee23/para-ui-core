@@ -221,8 +221,13 @@ const ParaTree: FunctionComponent = () => {
     ];
 
     const [value, setValue] = React.useState<string>('');
+    const [valueR, setValueR] = React.useState<string>('');
+
     const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setValue(e.target.value);
+    };
+    const onChangeR = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setValueR(e.target.value);
     };
 
     const handleActionsCallback = (nodeData: DataNode, type: 'add' | 'edit' | 'enable' | 'del' | string) => {
@@ -282,7 +287,22 @@ const ParaTree: FunctionComponent = () => {
                 <Tree radioable treeData={treeDataControl}/>
             </CodeBox>
             <CodeBox code={remoteLoadTree} title={'远程加载数据'} description={'提供快捷简单的远程加载数据。'}>
-                <Tree loadData={onLoadData} treeData={loadTreeData}/>
+                <TextField
+                    value={valueR}
+                    onChange={onChangeR}
+                    placeholder="Search"
+                />
+                <Tree ctx={'demo'}
+                      url={'/list/all'}
+                      pagination={true}
+                      style={{height: '300px', overflow: 'auto'}}
+                      params={{page: 1, size: 10, searchValue: valueR}}
+                      replaceFields={{key: 'key', title: 'name'}}
+                      requestCallback={(data: any) => {
+                          if (valueR !== '') return [];
+                          return data;
+                      }}
+                />
             </CodeBox>
             <CodeBox code={localSearchTree} title={'本地搜索'} description={'可本地搜索的树。'}>
                 <TextField
