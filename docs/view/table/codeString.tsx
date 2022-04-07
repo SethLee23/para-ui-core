@@ -499,3 +499,44 @@ import Table from '@para-ui/core/Table';
     />
 </div>
 `;
+
+export const nullTable = `
+import Table,{HeadDataProps} from '@para-ui/core/Table';
+
+const headData: HeadDataProps[] = [
+    {
+        name: 'key',
+        label: 'key',
+        align: 'left',
+        selected: true,
+    },
+    {
+        name: 'name',
+        label: '姓名',
+        selected: true,
+    },
+    {
+        name: 'age',
+        label: '年龄',
+        selected: true,
+    },
+    {
+        name: 'sex',
+        label: '性别',
+        selected: true
+    },
+    {
+        name: 'address',
+        label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+        selected: true
+    }
+];
+
+<div style={{width: '100%', height: '600px'}}>
+    <Table
+        ctx={'demo'}
+        url={'/list/null'}
+        headData={headData}
+    />
+</div>
+`;

@@ -279,10 +279,6 @@
       height: 100%;
       padding-bottom: 10px;
 
-      &--search {
-        height: calc(100% - 40px);
-      }
-
       .paraui-table {
         box-shadow: none;
       }
@@ -290,6 +286,10 @@
 
     .paraui-comboselect-tree {
       padding: 6px 7px;
+
+      .paraui-tree-empty {
+        padding: 16px 0;
+      }
     }
 
     .paraui-comboselect-actions {
@@ -320,12 +320,12 @@
       }
     }
 
-    .paraui-comboselect-popover-empty {
-      text-align: center;
-      font-size: $small;
-      color: $D1;
-      padding: 10px;
-    }
+    //.paraui-comboselect-popover-empty {
+    //  text-align: center;
+    //  font-size: $small;
+    //  color: $D1;
+    //  padding: 10px;
+    //}
 
     //列表形式
     .paraui-comboselect-list {

@@ -228,6 +228,8 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
     const handPopoverClass = () => {
         let str: string = 'vertical-menu-item-popper paraui-vertical-menu-item-popper';
         if (color) str += ' paraui-vertical-menu-item-popper-' + color;
+        if (color === 'deep') str += ' paraui-scrollbar-small-deep';
+        else str += ' paraui-scrollbar-small';
         if (className) str += ' ' + className;
         return str;
     }
@@ -509,7 +511,13 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
     }, [])
 
     useEffect(() => {
-        handList(DeepClone(list));
+        // 浅拷贝一层,防止数据外部使用用了同一份数据,导致收缩的时候定位错误
+        const arr: MenuChildrenProps[] = [];
+        for (let i = 0, l = list.length; i < l; i++) {
+            const item: MenuChildrenProps = list[i]
+            arr.push({...item});
+        }
+        handList(arr);
     }, [list])
 
     useEffect(() => {
@@ -711,7 +719,7 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
             return isShowArrow();
         }
         closeShrink();
-        const handItem = DeepClone(item);
+        const handItem = {...item};
         delete handItem._paraui_menu_id;
         onClickMenu && onClickMenu(handItem);
     }

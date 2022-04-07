@@ -1,3 +1,20 @@
+## 版本: 2.1.21
+
+    para-ui/core@2.1.21 发布
+        【Empty】空状态组件
+        【Querying】数据查询中组件
+        【ComboSelect】增加空状态和查询中状态
+        【全局】增加全局滚动条样式,提供3个尺寸的滚动条className: paraui-scrollbar-small,paraui-scrollbar-medium,paraui-scrollbar-large
+        【全局】全局滚动条样式深色,浅色,默认浅色
+        【TextField,Select】下拉滚动为小尺寸
+        【DatePicker,RangePicker】修复safari年月日不显示问题
+        【ComboSelect】开启表格分页自动模式
+        【ComboSelect】增加loading交互，修改滚动问题
+        【Tree】增加loading 和 空状态, 增加 notFoundContent属性
+        【Table,Select】增加空状态
+        【Menu】修复菜单数据里面有dom元素,页面崩溃问题
+        【Table】修复表格外面高度设置过小,导致出现负数的参数
+
 ## 版本: 2.1.20
 
     para-ui/core@2.1.20 发布

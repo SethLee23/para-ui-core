@@ -8,6 +8,7 @@ import {TableProps as ITableProps} from '../Table/interface';
 import {TreeProps, TreeNodeProps} from '../Tree/interface';
 import {TooltipProps} from "../Tooltip";
 import {LabelTooltipProps} from "../Label";
+import {EmptyProps} from '../Empty';
 
 type TableProps = ITableProps & {
     /** table 参数 */
@@ -128,4 +129,6 @@ export interface ComboSelectProps {
     labelTooltip?: LabelTooltipProps;
     /** 是否必填 */
     required?: boolean;
+    /** 空状态属性 */
+    emptyProps?: EmptyProps;
 }

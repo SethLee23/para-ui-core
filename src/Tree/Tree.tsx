@@ -3,7 +3,6 @@ import RcTree from 'rc-tree';
 import clsx from 'clsx';
 import {DataNode, Key} from 'rc-tree/lib/interface';
 import {
-    getPrefixCls,
     flatten,
     convert,
     deepCopy,
@@ -17,6 +16,8 @@ import OperateBar from "./OperateBar";
 import {Request, ParaRequestConfig as RequestConfig} from '@paraview/lib';
 import MoreOutlinedIcon from "@para-ui/icons/MoreCircle";
 import {TreeProps, TreeNodeProps, PageInfo, ICheckedKeys} from './interface';
+import Empty from "../Empty";
+import Loading from '../Loading';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 
@@ -34,7 +35,6 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         refresh,
         replaceFields = {key: 'key', parentId: 'parentId', children: 'children', title: 'title', loadKey: 'key'},
         treeData: originTreeData,
-        prefixCls: customizePrefixCls,
         className,
         showIcon,
         icon,
@@ -63,7 +63,9 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         onFilter,
         loadMoreNode = null,
         paramsCallback,
-        titleRender
+        titleRender,
+        emptyProps,
+        notFoundContent
     } = props;
 
     const [treeData, setTreeData] = useState<DataNode[]>([]); //树数据
@@ -73,13 +75,15 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     const mouseInSectorRef = useRef<boolean>(false); //是否鼠标进入扇形
     const timeSectorRef = useRef<any>(-1); //定时显示扇形
     const nodesRef = useRef<any>([]); //保存节点状态
-    const prefixCls = getPrefixCls('tree', customizePrefixCls); //cls 前缀
+    const prefixCls = 'paraui-tree'; //cls 前缀
     const treeMapRef = useRef<any>({}); //tree map
     const treeOriDataRef = useRef<any>([]); //tree origin data
     const unMatchKeys = getUnMatchDataOfKeys(inCheckedKeys, treeData); //没有匹配数据的keys
     const nPageSize = {...defaultPageSize, ...pageSize};
     const halfCheckedKeys = useRef<Key[]>([]); //半选keys
     const intl = useFormatMessage('Tree', localeJson);
+    const [loading, setLoading] = useState<boolean>(false);
+    const firstRender = useRef<boolean>(true); //是否第一次渲染
 
     //新属性
     const newProps = {
@@ -91,7 +95,6 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     //生成class
     const makeCls = () => {
         return clsx(
-            'paraui-tree',
             {
                 [`${prefixCls}-icon-hide`]: !showIcon,
                 [`${prefixCls}-block-node`]: blockNode,
@@ -256,6 +259,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     //请求树数据
     const requestTreeData = async (params: any = {}) => {
         if (!url) return [];
+        setLoading(true);
         const tParams = paramsCallback?.(params) || params;
         let m = method?.toUpperCase() as any;
         const opts: RequestConfig = {
@@ -265,6 +269,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
             [m === 'GET' ? 'params' : 'data']: tParams || {}
         };
         const {data, err} = await Request(opts); //分页数据格式 {list,page,size,total}，否则 []
+        setLoading(false);
         if (err) return pagination ? {} : [];
         return pagination ? (data.data || {}) : (data.data || []);
     };
@@ -542,9 +547,22 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         }
     }, [localFilter, localParams]);
 
+    //渲染空状态
+    const renderEmpty = (
+        <div className={clsx('paraui-tree paraui-tree-empty', className)} style={props.style}>
+            {notFoundContent ?? <Empty {...emptyProps}/>}
+        </div>
+    );
+
     //tree memo
     const treeMemo = useMemo(() => {
-        if (!treeData?.length) return null;
+        if (!treeData?.length && firstRender.current) {
+            firstRender.current = false;
+            return null;
+        } else if (!treeData?.length) {
+            return renderEmpty;
+        }
+
         let tCheckedKeys: ICheckedKeys = inCheckedKeys;
         if (checkStrictly) {
             tCheckedKeys = {checked: inCheckedKeys, halfChecked: halfCheckedKeys.current};
@@ -600,7 +618,14 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
 
     return (
         <>
-            {treeMemo}
+            {
+                !loading ?
+                    treeMemo :
+                    <div className={clsx('paraui-tree paraui-tree-loading', className)} style={props.style}>
+                        {treeMemo}
+                        <Loading/>
+                    </div>
+            }
             {renderOperateBar()}
         </>
     );

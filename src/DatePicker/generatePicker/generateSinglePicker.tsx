@@ -137,7 +137,7 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                             superNextIcon={<span className={`${prefixCls}-super-next-icon`}/>}
                             components={Components}
                             direction={'ltr'}
-                            dropdownClassName={clsx(restProps.dropdownClassName, use12Hours && 'paraui-picker-use12Hours')}
+                            dropdownClassName={clsx(restProps.dropdownClassName, use12Hours && 'paraui-picker-use12Hours', 'paraui-scrollbar-small')}
                         />
                         <HelperText error={error} helperText={helperText}/>
                     </div>

@@ -1,0 +1,44 @@
+/**
+* @author Hanz
+* @date 2022/4/2 上午10:55
+* @description
+*/
+@import "../Styles/theme";
+
+.paraui-querying {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+
+  &-image {
+    img {
+      width: 100%;
+    }
+  }
+
+  &-description {
+    line-height: 1;
+    font-size: $small;
+    font-weight: $normal;
+    color: $D2;
+  }
+
+  &-large {
+    .paraui-querying-image {
+      width: 320px;
+      height: 228px;
+    }
+  }
+
+  &-small {
+    .paraui-querying-image {
+      width: 90px;
+      height: 90px;
+    }
+
+    .paraui-querying-description {
+      margin-top: 8px;
+      font-size: $smallest;
+    }
+  }
+}

@@ -3,6 +3,7 @@ import CodeBox from '../../components/codeBox';
 import Menu from 'src/Menu';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
+import Application from '@para-ui/icons/Application'
 import {basicMenu} from './codeString';
 import apiData, {
     apiDataLogoProps,
@@ -23,7 +24,7 @@ const ParaMenu: FunctionComponent = () => {
             label: "默认跳转",
             type: "redirect",
             path: "/",
-            icon: "Application"
+            icon: <Application/>
         },
         {
             label: "按钮",
