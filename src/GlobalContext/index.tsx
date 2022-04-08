@@ -1,6 +1,7 @@
 import React from "react";
 import {I18nData, i18nIntl} from "./intl";
 import {GetLanguage} from '@paraview/lib';
+import defaultModalLocale from "../Modal/lang";
 
 /** 国际化props */
 export interface localeProps {
@@ -24,6 +25,29 @@ export interface GlobalContextProps {
 
     [name: string]: any;
 }
+
+//confirm 默认中文
+let confirmRuntimeLocale = {
+    ...defaultModalLocale['zh']
+};
+
+export const changeConfirmLocale = (newLocale: { [name: string]: any }) => {
+    let confirmLocale = newLocale['Confirm'];
+    if (confirmLocale) {
+        confirmRuntimeLocale = {
+            ...confirmRuntimeLocale,
+            ...confirmLocale,
+        };
+    } else {
+        confirmRuntimeLocale = {
+            ...defaultModalLocale['zh']
+        };
+    }
+};
+
+export const getConfirmLocale = () => {
+    return confirmRuntimeLocale;
+};
 
 const GlobalContext = React.createContext<GlobalContextProps>({
     language: GetLanguage(),

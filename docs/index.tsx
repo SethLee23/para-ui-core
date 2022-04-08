@@ -8,11 +8,11 @@ import App from "./App";
 import './styles/index.scss';
 
 /* @dynamic debug */
-import Debugger from '@paraview/lib/debugger';
-/* @dynamic end */
+
+import Debugger from '@paraview/lib/debugger';/* @dynamic end */
 
 /* @dynamic version */
-window.ParaWeb = {name:'@para-ui/core',version: '2.1.21', env: 'dev', buildTime: '4/8/2022, 9:01:21 AM'}
+window.ParaWeb = {name:'@para-ui/core',version: '2.1.21', env: 'dev', buildTime: '4/8/2022, 6:10:19 PM'}
 /* @dynamic end */
 
 const init = async (debug: Array<string> = []) => {
