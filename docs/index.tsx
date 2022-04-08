@@ -1,3 +1,5 @@
+import 'react-app-polyfill/ie11';
+import 'core-js';
 import React from "react";
 import ReactDOM from "react-dom";
 import {SnackSDK} from '@para-snack/core';
@@ -12,7 +14,7 @@ import Debugger from '@paraview/lib/debugger';
 /* @dynamic end */
 
 /* @dynamic version */
-window.ParaWeb = {name:'@para-ui/core',version: '2.1.22', env: 'dev', buildTime: '4/8/2022, 5:37:24 PM'}
+window.ParaWeb = {name:'@para-ui/core',version: '2.1.22', env: 'dev', buildTime: '4/8/2022, 6:49:37 PM'}
 /* @dynamic end */
 
 const init = async (debug: Array<string> = []) => {
@@ -30,7 +32,7 @@ const init = async (debug: Array<string> = []) => {
     });
 
     ReactDOM.render(
-        <App sdk={sdk}/>,
+        <App sdk={sdk} />,
         document.getElementById('root')
     );
 };
