@@ -8,6 +8,7 @@
         【ParauiProvider】增加confirm切换语言方法
         【Drawer,Empty,Querying】国际化
         【ComboSelect】修复点击分页时自动关闭，单选时placeholder消失问题
+        【TextField】修复ie上面前后内容超出
         【文档】增加react-app-polyfill, core-js插件,让文档能在ie上打开
 
 ## 版本: 2.1.21
