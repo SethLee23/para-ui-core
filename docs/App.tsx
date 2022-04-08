@@ -135,6 +135,14 @@ function App(props: IProps) {
                             },
                             Querying: {
                                 querying: '数据查询中'
+                            },
+                            Transfer: {
+                                left: '左侧',
+                                right: '右侧',
+                                searchPlaceholder: '请输入搜索内容'
+                            },
+                            Cascader: {
+                                placeholder: '请选择'
                             }
                         },
                         en: {
@@ -220,6 +228,14 @@ function App(props: IProps) {
                             },
                             Querying: {
                                 querying: 'Data querying'
+                            },
+                            Transfer: {
+                                left: 'Left',
+                                right: 'Right',
+                                searchPlaceholder: 'Please enter the search content'
+                            },
+                            Cascader: {
+                                placeholder: 'Please select'
                             }
                         }
                     }}

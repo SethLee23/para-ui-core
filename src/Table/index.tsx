@@ -113,6 +113,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         setRadio,
         refresh,
         disabledArr,
+        disabledArrStatus,
         headData = [],
         sortTableRadio,
         sortTable = false,
@@ -579,17 +580,18 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
      * @param bol 全选 / 全不选
      */
     const setAllCheck = (event: React.ChangeEvent<HTMLInputElement>, bol: boolean) => {
+        const checkJsonDeep = {...checkJson}; // 解决直接使用checkJson, 复选框会一闪
         for (let i = 0, l = rowData.length; i < l; i++) {
             const key = rowData[i][rowKey];
             if (!disabledJson[key]) {
                 if (bol) {
-                    checkJson[key] = true;
+                    checkJsonDeep[key] = true;
                 } else {
-                    if (checkJson[key]) delete checkJson[key];
+                    if (checkJsonDeep[key]) delete checkJsonDeep[key];
                 }
             }
         }
-        handCheckValue(checkJson);
+        handCheckValue(checkJsonDeep);
     }
 
     /**
@@ -731,6 +733,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 checkJson={checkJson}
                 radioValue={radioValue}
                 disabledJson={disabledJson}
+                disabledArrStatus={disabledArrStatus}
                 align={align}
                 tableCell={tableCell}
                 operate={operate}
@@ -753,7 +756,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
     }, [showColumns, formatter, rowKey, rowData, headDataCom, expandable, check, radio, checkJson, sortTable,
         orderTypeArr, orderFieldArr, radioValue, disabledJson, align, tableCell, operate, setRadio, setCheck,
         totalDataJson, loadMore, loadMoreRender, onClickMore, total, pageCom, sizeCom, loadMoreUrl, expandValue,
-        expandMultiple, disabledExpand, onExpand, defaultExpandAllRows, loadState, emptyProps, url])
+        expandMultiple, disabledExpand, onExpand, defaultExpandAllRows, loadState, emptyProps, url, disabledArrStatus])
 
     // 表格分页memo
     const TablePaginationMemo = useMemo(() => {

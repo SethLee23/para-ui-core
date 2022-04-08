@@ -22,7 +22,6 @@ import SolidArrowDown from '@para-ui/icons/DownTriangleF';
 import Complete from '@para-ui/icons/CheckCircleF';
 import Panel from '@para-ui/icons/Panel';
 import Reset from '@para-ui/icons/RefreshLeftF';
-import GlobalContext from "@para-ui/core/GlobalContext";
 import localeJson from './lang';
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 
@@ -50,10 +49,6 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         outsideShowColumns,
         fixedTable
     } = props;
-    const {
-        language,
-        locale
-    } = React.useContext(GlobalContext);
     const [indeterminate, setIndeterminate] = useState<boolean>(false); // 半选中
     const [checked, setChecked] = useState<boolean>(false); // 选中
     const [anchorElColums, setAnchorElColums] = useState<HTMLTableCellElement | HTMLButtonElement | null>(null); // 显示列定位元素

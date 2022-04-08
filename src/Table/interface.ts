@@ -126,6 +126,10 @@ export interface TableProps extends TableHeadBodyPublicProps {
     checkRememberPage?: boolean;
     /** 选择框禁用 */
     disabledArr?: Array<string | number>;
+    /** 选择框禁用时的状态 true 选中, false不选中, null 不显示 */
+    disabledArrStatus?: {
+        [name: string]: true | false | null
+    };
     /** 是否过滤 */
     filter?: boolean;
     /** 排序 多个/单个 */
