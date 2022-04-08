@@ -8,10 +8,8 @@ import InfoOutlined from '@para-ui/icons/WarningCircle';
 import WarningCircleF from "@para-ui/icons/WarningCircleF";
 import clsx from "clsx";
 import Button, {ButtonProps} from "../../Button";
-import ParauiProvider from "../../ParauiProvider";
 import {UUID} from '@paraview/lib';
-import useFormatMessage from '../../GlobalContext/useFormatMessage';
-import localeJson from '../lang';
+import {getConfirmLocale} from '@para-ui/core/GlobalContext';
 import './index.scss';
 
 //confirm type
@@ -94,8 +92,6 @@ export const InternalConfirm: FunctionComponent<InternalConfirmProps> = (props: 
         destroy
     } = props;
 
-    const intl = useFormatMessage('Confirm', localeJson);
-
     //取消
     const handleCancel = () => {
         onCancel?.();
@@ -124,14 +120,14 @@ export const InternalConfirm: FunctionComponent<InternalConfirmProps> = (props: 
                         size={'small'}
                         onClick={handleCancel}
                         {...cancelButtonProps}>
-                        {cancelText ?? intl({id: 'cancel'})}
+                        {cancelText}
                     </Button>
                 }
                 <Button variant={'contained'}
                         size={'small'}
                         onClick={handleOk}
                         {...okButtonProps}>
-                    {okText ?? intl({id: 'ok'})}
+                    {okText}
                 </Button>
             </div>
         );
@@ -208,12 +204,19 @@ const confirm = (props: ConfirmProps, resolveFn?: Function, callback?: Function)
         $destroyFnsMap.delete(uuid);
     };
     $destroyFnsMap.set(uuid, destroy);
+
     //渲染组件
     setTimeout(() => {
+        const runtimeLocale = getConfirmLocale();
+
         ReactDOM.render(
-            <ParauiProvider>
-                <InternalConfirm {...props} open={true} resolveFn={resolveFn} callback={callback} destroy={destroy}/>
-            </ParauiProvider>,
+            <InternalConfirm {...props}
+                             okText={props.okText ?? runtimeLocale.ok}
+                             cancelText={props.cancelText ?? runtimeLocale.cancel}
+                             open={true}
+                             resolveFn={resolveFn}
+                             callback={callback}
+                             destroy={destroy}/>,
             box
         );
     });

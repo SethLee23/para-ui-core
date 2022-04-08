@@ -49,7 +49,7 @@ export const getReplaceField = (mode: string, repl: any, tableP: any, treeP: any
 //to array
 export const toArray = (list: any): any[] => {
     if (!list) return [];
-    return Array.isArray(list) ? list : [list];
+    return Array.isArray(list) ? list : (JSON.stringify(list) === '{}' ? [] : [list]);
 };
 
 export const isRemoteLoad = (mode: string, props: any) => {

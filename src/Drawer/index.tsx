@@ -9,6 +9,8 @@ import {DrawerProps} from './interface';
 import clsx from "clsx";
 import {UUID} from "@paraview/lib";
 import Button from "../Button";
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
 import './index.scss';
 
 //drawer 抽屉
@@ -25,7 +27,9 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
         onCancel,
         ...restProps
     } = props;
+
     const [DKey, setDKey] = React.useState(UUID());
+    const intl = useFormatMessage('Drawer', localeJson);
 
     //设置drawer width、height
     const getOffsetStyle = () => {
@@ -80,13 +84,13 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
                                         size="medium"
                                         onClick={handleCancel}
                                 >
-                                    取消
+                                    {intl({id: 'cancel'})}
                                 </Button>
                                 <Button variant="contained"
                                         size="medium"
                                         onClick={handleOk}
                                 >
-                                    确定
+                                    {intl({id: 'ok'})}
                                 </Button>
                             </div>
                     }

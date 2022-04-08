@@ -10,8 +10,8 @@ import App from "./App";
 import './styles/index.scss';
 
 /* @dynamic debug */
-import Debugger from '@paraview/lib/debugger';
-/* @dynamic end */
+
+import Debugger from '@paraview/lib/debugger';/* @dynamic end */
 
 /* @dynamic version */
 window.ParaWeb = {name:'@para-ui/core',version: '2.1.22', env: 'dev', buildTime: '4/8/2022, 6:49:37 PM'}
@@ -32,7 +32,7 @@ const init = async (debug: Array<string> = []) => {
     });
 
     ReactDOM.render(
-        <App sdk={sdk} />,
+        <App sdk={sdk}/>,
         document.getElementById('root')
     );
 };

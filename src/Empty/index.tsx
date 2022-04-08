@@ -6,6 +6,8 @@
 import React, {FC} from "react";
 import clsx from "clsx";
 import {LargeNull, SmallNull} from './images';
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
 import './index.scss';
 
 export interface EmptyProps {
@@ -37,15 +39,20 @@ const Empty: FC<EmptyProps> = (props) => {
         onRefresh
     } = props;
 
+    const intl = useFormatMessage('Empty', localeJson);
+
     const handleClick = (e: React.MouseEvent) => {
         onRefresh?.(e);
     };
 
-    const des = typeof description !== 'undefined' ? description : '暂无内容';
+    const des = typeof description !== 'undefined' ? description : intl({id: 'noData'});
     const alt = typeof des === 'string' ? des : 'empty';
     let imageNode: React.ReactNode = null;
     let refreshNode: React.ReactNode = showRefresh ?
-        <span className={'paraui-empty-description-refresh'}>，点击<span onClick={handleClick}>刷新</span></span> : null;
+        <span className={'paraui-empty-description-refresh'}>
+            {intl({id: 'click'})}
+            <span onClick={handleClick}>{intl({id: 'refresh'})}</span>
+        </span> : null;
 
     if (typeof image === 'string') {
         imageNode = <img src={image} alt={alt}/>;
