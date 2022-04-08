@@ -13,6 +13,7 @@
         【Tree】增加loading 和 空状态, 增加 notFoundContent属性
         【Table,Select】增加空状态
         【Menu】修复菜单数据里面有dom元素,页面崩溃问题
+        【Table】修复表格外面高度设置过小,导致出现负数的参数
 
 ## 版本: 2.1.20
 

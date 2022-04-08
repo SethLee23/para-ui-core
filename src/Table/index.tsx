@@ -186,7 +186,8 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         } else {
             if (containerRef && containerRef.current) {
                 const height: number = containerRef.current.clientHeight - 50;
-                const columnsNUmber: number = Math.floor(height / lineHeight) || size;
+                const num: number = Math.floor(height / lineHeight);
+                const columnsNUmber: number = num < 1 ? size : num;
                 if (sizeArr.indexOf(columnsNUmber) === -1) {
                     sizeArr.unshift(columnsNUmber);
                     setSizeArrCom(sizeArr);
