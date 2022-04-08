@@ -123,6 +123,14 @@ function App(props: IProps) {
                                     placeholder: '请选择时间',
                                     rangePlaceholder: ['开始时间', '结束时间'],
                                 },
+                            },
+                            Transfer: {
+                                left: '左侧',
+                                right: '右侧',
+                                searchPlaceholder: '请输入搜索内容'
+                            },
+                            Cascader: {
+                                placeholder: '请选择'
                             }
                         },
                         en: {
@@ -176,6 +184,14 @@ function App(props: IProps) {
                                 edit: 'Edit',
                                 disabled: 'Disabled',
                                 delete: 'Delete',
+                            },
+                            Transfer: {
+                                left: 'Left',
+                                right: 'Right',
+                                searchPlaceholder: 'Please enter the search content'
+                            },
+                            Cascader: {
+                                placeholder: 'Please select'
                             }
                         }
                     }}
@@ -184,9 +200,9 @@ function App(props: IProps) {
                         className="para-react"
                         topStyle={{height: '60px'}}
                         type={"ltrb"}
-                        left={<Menu/>}
-                        right={<Router/>}
-                        top={<Header/>}
+                        left={<Menu />}
+                        right={<Router />}
+                        top={<Header />}
                     />
                 </ParaUIProvider>
             </IntlProvider>

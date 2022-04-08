@@ -99,6 +99,18 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             path: '/dataEntry/comboSelect',
             component: lazy(() => import('../view/comboSelect'))
         },
+        {
+            label: '穿梭框',
+            type: 'router',
+            path: '/dataEntry/transfer',
+            component: lazy(() => import('../view/transfer'))
+        },
+        {
+            label: '级联选择器',
+            type: 'router',
+            path: '/dataEntry/cascader',
+            component: lazy(() => import('../view/cascader'))
+        },
         {label: '开关', type: 'router', path: '/dataEntry/switch', component: lazy(() => import('../view/switch'))},
         {label: '滑动输入条', type: 'router', path: '/dataEntry/slider', component: lazy(() => import('../view/slider'))},
         {label: '上传', type: 'router', path: '/dataEntry/upload', component: lazy(() => import('../view/upload'))},
