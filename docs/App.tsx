@@ -5,7 +5,7 @@ import Router from './Router';
 import Menu from './components/layout/menu';
 import Header from './components/layout/header';
 import locales, {languages, defaultLocale, saveDefaultLocale} from './locale/index'
-import ParaUIProvider from "@para-ui/core/ParauiProvider";
+import ParaUIProvider from "src/ParauiProvider";
 import Container from "src/Container";
 import {Message} from 'src/Message';
 import {Confirm} from 'src/Modal';
