@@ -7,7 +7,7 @@ import {
     StylesProvider,
     createGenerateClassName
 } from '@material-ui/core/styles';
-import GlobalContext, {GlobalContextProps, changeConfirmLocale} from '@para-ui/core/GlobalContext';
+import GlobalContext, {GlobalContextProps} from '@para-ui/core/GlobalContext';
 import {GetLanguage} from '@paraview/lib';
 import {I18nData, i18nIntl} from "../GlobalContext/intl";
 import '../Styles/index.scss';
@@ -60,7 +60,7 @@ export const ParauiProvider = (props: Props) => {
         const lang = props.language || GetLanguage();
         const locale = props.locale || {};
         let i18nData = locale[lang] || {};
-        changeConfirmLocale?.(i18nData);
+        // changeConfirmLocale?.(i18nData);
 
     }, [props]);
 
