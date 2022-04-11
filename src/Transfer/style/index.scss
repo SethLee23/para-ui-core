@@ -1,10 +1,12 @@
+@import "../../Styles/theme";
+
 .transfer {
   display: flex;
   font-size: 14px;
 
   .box {
     width: 289px;
-    border-radius: 8px;
+    border-radius: $radius;
     border: 1px solid #abb0b95e;
     overflow: hidden;
 
@@ -37,7 +39,7 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    border-radius: 8px;
+    border-radius: $radius;
     background: #3666D6;
   }
 

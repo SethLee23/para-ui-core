@@ -29,6 +29,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         expandable,
         headData = [],
         disabledJson = {},
+        disabledArrStatus,
         checkJson = {},
         radioValue,
         selectCheck,
@@ -221,31 +222,75 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
     // 复选框useCallback
     const TableCheckCallback = useCallback((row: any) => {
         if (check) {
+            const handId = row[rowKey];
+            const disabledHand: boolean = Boolean(disabledJson[handId]);
+            let checkHand: boolean = checkJson[handId] || false;
+            let showCheck = true;
+            if (disabledHand && disabledArrStatus) {
+                // 选中
+                if (disabledArrStatus[handId] === true) {
+                    checkHand = true;
+                }
+                // 不选中
+                if (disabledArrStatus[handId] === false) {
+                    checkHand = false;
+                }
+                // 不显示
+                if (disabledArrStatus[handId] === null) {
+                    showCheck = false;
+                }
+            }
             return <TableCell align="center" className="table-checkbox table-body-btn">
-                <Checkbox
-                    disabled={Boolean(disabledJson[row[rowKey]])}
-                    checked={checkJson[row[rowKey]] || false}
-                    onChange={(event: React.ChangeEvent<HTMLInputElement>, bol: boolean) => {
-                        selectCheck && selectCheck(event, bol, row[rowKey])
-                    }} />
+                {
+                    showCheck && (
+                        <Checkbox
+                            disabled={disabledHand}
+                            checked={checkHand}
+                            onChange={(event: React.ChangeEvent<HTMLInputElement>, bol: boolean) => {
+                                selectCheck && selectCheck(event, bol, row[rowKey])
+                            }} />
+                    )
+                }
             </TableCell>
         }
-    }, [check, disabledJson, rowKey, checkJson, selectCheck])
+    }, [check, disabledJson, rowKey, checkJson, selectCheck, disabledArrStatus])
 
     // 单选框useCallback
     const TableRadioCallback = useCallback((row: any) => {
         if (radio) {
+            const handId = row[rowKey];
+            const disabledHand: boolean = Boolean(disabledJson[handId]);
+            let checkHand: boolean = radioValue === row[rowKey];
+            let showRadio = true;
+            if (disabledHand && disabledArrStatus) {
+                // 选中
+                if (disabledArrStatus[handId] === true) {
+                    checkHand = true;
+                }
+                // 不选中
+                if (disabledArrStatus[handId] === false) {
+                    checkHand = false;
+                }
+                // 不显示
+                if (disabledArrStatus[handId] === null) {
+                    showRadio = false;
+                }
+            }
             return <TableCell align="center" className="table-radio table-body-btn">
-                <Radio
-                    disabled={Boolean(disabledJson[row[rowKey]])}
-                    checked={radioValue === row[rowKey]}
-                    onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-                        selectRadio && selectRadio(event, row[rowKey])
-                    }}
-                />
+                {
+                    showRadio && (
+                        <Radio
+                            disabled={disabledHand}
+                            checked={checkHand}
+                            onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+                                selectRadio && selectRadio(event, row[rowKey])
+                            }}
+                        />
+                    )
+                }
             </TableCell>
         }
-    }, [radio, disabledJson, radioValue, rowKey, selectRadio])
+    }, [radio, disabledJson, radioValue, rowKey, selectRadio, disabledArrStatus])
 
     // 嵌套加减useCallback
     const TableExpandableMemo = useCallback((row: any) => {
@@ -386,7 +431,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
             </>
         )
     }, [rowData, rowKey, disabledJson, checkJson, radio, radioValue, expandable, expandableRow, tableCell,
-        headData, align, operate, expandableColSpan, selectCheck, selectRadio, disabledExpandJson, onExpand])
+        headData, align, operate, expandableColSpan, selectCheck, selectRadio, disabledExpandJson, onExpand, disabledArrStatus])
 
     // 内容memo
     const TableBodyContentMemo = useMemo(() => {
@@ -400,7 +445,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         )
     }, [rowData, rowKey, disabledJson, checkJson, radio, radioValue, expandable, expandableRow, tableCell, headData, align,
         operate, expandableColSpan, selectCheck, selectRadio, loadMore, loadMoreRender, onClickMore, changePage, loadMoreUrl,
-        disabledExpandJson, onExpand, showMoreBtn])
+        disabledExpandJson, onExpand, showMoreBtn, disabledArrStatus])
 
     // 处理内容
     const handContent = () => {

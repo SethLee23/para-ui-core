@@ -254,6 +254,8 @@ const ParaTable: FunctionComponent = () => {
                 description={<div>
                     <p>1. disabledArr=[] 来设置禁用选择项。</p>
                     <p>2. 多选可以通过 checkRememberPage=true 记住前面选中的数据,默认是不记录的。</p>
+                    <p>3. 可以通过 disabledArrStatus 属性来更改禁用时复选框的状态是 选中/不选中/不显示。注意这边的选中不选中与checkDefaultValue无关</p>
+                    <p>4. 必须搭配 checkDefaultValue 属性来使用,否则改变不了状态</p>
                 </div>}
             >
                 <div style={{width: '100%', height: '600px'}}>
@@ -276,6 +278,8 @@ const ParaTable: FunctionComponent = () => {
                 description={<div>
                     <p>1. disabledArr=[] 来设置禁用选择项。</p>
                     <p>2. 多选可以通过 checkRememberPage=true 记住前面选中的数据,默认是不记录的。</p>
+                    <p>3. 可以通过 disabledArrStatus 属性来更改禁用时单选框的状态是 选中/不选中/不显示。注意这边的选中不选中与radioDefaultValue无关</p>
+                    <p>4. 必须搭配 radioDefaultValue 属性来使用,否则改变不了状态</p>
                 </div>}
             >
                 <div style={{width: '100%', height: '600px'}}>

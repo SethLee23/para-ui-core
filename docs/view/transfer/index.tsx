@@ -1,0 +1,59 @@
+import React, {FunctionComponent, useEffect, useState} from 'react';
+import CodeBox from '../../components/codeBox';
+import Transfer from 'src/Transfer';
+import APITable from '../../components/apiTable';
+import Title from '../../components/title';
+import {basicTransfer, valueTransfer} from './codeString';
+import apiData from './api';
+import './index.scss';
+
+const mockData: object[] = [];
+const mockData2: object[] = [];
+for (let i = 0; i < 4; i++) {
+    mockData.push({
+        key: i.toString(),
+        name: `content${i + 1}`,
+        description: `description of content${i + 1}`,
+        checked: false
+    });
+}
+for (let i = 0; i < 5; i++) {
+    mockData2.push({
+        key: i.toString(),
+        name: `content${i + 1}`,
+        description: `description of content${i + 1}`,
+        checked: i % 2 === 0
+    });
+}
+
+const ParaTransfer: FunctionComponent = () => {
+    return (
+        <div className={'paraui-transfer-demo'}>
+            <Title name={'穿梭框'}>代码演示</Title>
+            <CodeBox
+                code={basicTransfer}
+                title={'基本'}
+                description={'基本。'}
+            >
+                <Transfer
+                    data={mockData}
+                    onChange={(val) => {
+                        console.log(val)
+                    }} />
+            </CodeBox>
+            <CodeBox
+                code={valueTransfer}
+                title={'默认选中值'}
+                description={'默认选中值。'}
+            >
+                <Transfer data={mockData2} onChange={(val) => {
+                    //val 就是选中的值
+                    console.log(val)
+                }} />
+            </CodeBox>
+            <APITable data={apiData} />
+        </div>
+    );
+};
+
+export default ParaTransfer;

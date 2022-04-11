@@ -6,6 +6,8 @@
 import React, {FC} from "react";
 import clsx from "clsx";
 import {LargeSearch, SmallSearch} from './images';
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
 import './index.scss';
 
 export interface QueryingProps {
@@ -33,7 +35,9 @@ const Querying: FC<QueryingProps> = (props) => {
         description,
     } = props;
 
-    const des = typeof description !== 'undefined' ? description : '数据查询中';
+    const intl = useFormatMessage('Querying', localeJson);
+
+    const des = typeof description !== 'undefined' ? description : intl({id: 'querying'});
     const alt = typeof des === 'string' ? des : 'querying';
     let imageNode: React.ReactNode = null;
 

@@ -166,6 +166,11 @@ const apiData: RowsData = [
         type: 'Array<string | number>'
     },
     {
+        name: 'disabledArrStatus',
+        desc: '选择框禁用时的状态, true选中/false不选中/null不显示',
+        type: '{[name: string]: true | false | null}'
+    },
+    {
         name: 'sortTable',
         desc: '是否开启排序',
         type: 'boolean',

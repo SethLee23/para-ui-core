@@ -1,3 +1,14 @@
+## 版本: 2.1.22
+
+    para-ui/core@2.1.22 发布
+        【Table】表格增加禁用时候的状态,修复表格全选的时候(里面先选中,在抛给外部)
+        【Cascader】级联选择器编写文档,国际化
+        【Transfer】穿梭框编写文档,国际化
+        【Confirm】解决国际化问题
+        【ParauiProvider】增加confirm切换语言方法
+        【Drawer,Empty,Querying】国际化
+        【ComboSelect】修复点击分页时自动关闭，单选时placeholder消失问题
+
 ## 版本: 2.1.21
 
     para-ui/core@2.1.21 发布
