@@ -55,6 +55,15 @@ export const ParauiProvider = (props: Props) => {
         })
     }
 
+    React.useEffect(() => {
+        //Confirm 国际化
+        const lang = props.language || GetLanguage();
+        const locale = props.locale || {};
+        let i18nData = locale[lang] || {};
+        // changeConfirmLocale?.(i18nData);
+
+    }, [props]);
+
     return (
         <StylesProvider generateClassName={generateClassName} injectFirst={true}>
             <ThemeProvider theme={theme}>

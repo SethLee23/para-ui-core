@@ -5,7 +5,7 @@ import Button from 'src/Button';
 import RadioGroup from 'src/RadioGroup';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicDrawer, drawerPlace,drawerWithTitle} from './codeString';
+import {basicDrawer, drawerPlace, drawerWithTitle} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -13,6 +13,7 @@ import './index.scss';
 const ParaDrawer: FunctionComponent = () => {
     const [open, setOpen] = React.useState<boolean>(false);
     const [visible, setVisible] = React.useState<boolean>(false);
+    const [vTitle, setVtitle] = React.useState<boolean>(false);
     const [place, setPlace] = React.useState<any>('right');
 
     const showDrawer = () => {
@@ -23,6 +24,13 @@ const ParaDrawer: FunctionComponent = () => {
         setOpen(false);
     };
 
+    const showDrawerWithTitle = () => {
+        setVtitle(true);
+    };
+
+    const onCloseWithTitle = () => {
+        setVtitle(false);
+    };
     const showDrawerWithPlace = () => {
         setVisible(true);
     };
@@ -52,16 +60,17 @@ const ParaDrawer: FunctionComponent = () => {
                     </section>
                 </Drawer>
             </CodeBox>
-            <CodeBox code={drawerWithTitle} title={'标题和额外操作'} description={'带有标题和额外操作的抽屉。title 属性自定义标题，extra 属性可自定义右侧操作栏。'}>
-                <Button onClick={showDrawer}>
+            <CodeBox code={drawerWithTitle} title={'标题和额外操作'}
+                     description={'带有标题和额外操作的抽屉。title 属性自定义标题，extra 属性可自定义右侧操作栏。'}>
+                <Button onClick={showDrawerWithTitle}>
                     Open
                 </Button>
-                <Drawer onClose={onClose}
-                        open={open}
+                <Drawer onClose={onCloseWithTitle}
+                        open={vTitle}
                         title={'标题'}
-                        onOk={onClose}
-                        onCancel={onClose}
-                        // extra={<>操作栏</>}
+                        onOk={onCloseWithTitle}
+                        onCancel={onCloseWithTitle}
+                    // extra={<>操作栏</>}
                 >
                     <section style={{padding: 24}}>
                         <p>Some contents...</p>

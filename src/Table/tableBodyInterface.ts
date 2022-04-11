@@ -19,6 +19,10 @@ export interface TableBodyProps extends TableHeadBodyPublicProps {
     tableCell?: (row: any, params: any) => ReactNode;
     /** 禁用key的map */
     disabledJson?: Anyjson;
+    /** 选择框禁用时的状态 true 选中, false不选中, null 不显示 */
+    disabledArrStatus?: {
+        [name: string]: true | false | null
+    };
     /** 数据总数对象--用来分页记录数据的 */
     totalDataJson?: Anyjson;
     /** 多选 选中的数据 */

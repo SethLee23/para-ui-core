@@ -123,6 +123,26 @@ function App(props: IProps) {
                                     placeholder: '请选择时间',
                                     rangePlaceholder: ['开始时间', '结束时间'],
                                 },
+                            },
+                            Drawer: {
+                                cancel: '取消',
+                                ok: '确定'
+                            },
+                            Empty: {
+                                noData: '暂无内容',
+                                click: '，点击',
+                                refresh: '刷新'
+                            },
+                            Querying: {
+                                querying: '数据查询中'
+                            },
+                            Transfer: {
+                                left: '左侧',
+                                right: '右侧',
+                                searchPlaceholder: '请输入搜索内容'
+                            },
+                            Cascader: {
+                                placeholder: '请选择'
                             }
                         },
                         en: {
@@ -176,6 +196,46 @@ function App(props: IProps) {
                                 edit: 'Edit',
                                 disabled: 'Disabled',
                                 delete: 'Delete',
+                            },
+                            DatePicker: {
+                                lang: {
+                                    placeholder: 'Select date',
+                                    yearPlaceholder: 'Select year',
+                                    quarterPlaceholder: 'Select quarter',
+                                    monthPlaceholder: 'Select month',
+                                    weekPlaceholder: 'Select week',
+                                    rangePlaceholder: ['Start date', 'End date'],
+                                    rangeYearPlaceholder: ['Start year', 'End year'],
+                                    rangeMonthPlaceholder: ['Start month', 'End month'],
+                                    rangeWeekPlaceholder: ['Start week', 'End week'],
+                                    today: 'Today',
+                                    now: 'Now',
+                                    ok: 'Ok'
+                                },
+                                timeLang: {
+                                    placeholder: 'Select time',
+                                    rangePlaceholder: ['Start time', 'End time'],
+                                },
+                            },
+                            Drawer: {
+                                cancel: 'Cancel',
+                                ok: 'Ok'
+                            },
+                            Empty: {
+                                noData: 'No Data',
+                                click: ',Click to ',
+                                refresh: 'refresh'
+                            },
+                            Querying: {
+                                querying: 'Data querying'
+                            },
+                            Transfer: {
+                                left: 'Left',
+                                right: 'Right',
+                                searchPlaceholder: 'Please enter the search content'
+                            },
+                            Cascader: {
+                                placeholder: 'Please select'
                             }
                         }
                     }}
