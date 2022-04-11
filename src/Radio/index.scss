@@ -11,29 +11,29 @@
 
   &:hover {
     & > .paraui-radio-label {
-      color: $A5;
+      color: $B2;
       cursor: pointer;
 
       svg {
-        color: $A5;
+        color: $B2;
       }
     }
 
     // 帮助下划线
     & > .paraui-help {
       & > .paraui-radio-label {
-        color: $A5;
+        color: $B2;
         cursor: pointer;
 
         svg {
-          color: $A5;
+          color: $B2;
         }
       }
     }
 
     & > .paraui-radio-box {
       & > .paraui-radio-box-inner {
-        border-color: $A5;
+        border-color: $B2;
       }
     }
   }
@@ -62,15 +62,13 @@
       background-color: white;
       border: 1px solid $B6;
       border-radius: 50%;
-      background-color: white;
 
       &:after {
         position: absolute;
         display: table;
         content: " ";
         transform: scale(1) translate(-50%, -50%);
-        width: 6px;
-        height: 6px;
+        background-color: white;
         border-radius: 50%;
         left: 50%;
         top: 50%;
@@ -103,18 +101,7 @@
     & > .paraui-radio-box {
       & > .paraui-radio-box-inner {
         border-color: $A5;
-
-        &:after {
-          background-color: $A5;
-        }
-      }
-    }
-
-    & > .paraui-radio-label {
-      color: $A5;
-
-      svg {
-        color: $A5;
+        background-color: $A5;
       }
     }
   }
@@ -138,8 +125,12 @@
       }
 
       & > .paraui-radio-box-inner {
-        background-color: $B8;
+        background-color: $Z4;
         border-color: $B6;
+
+        &:after {
+          background-color: $Z4;
+        }
       }
     }
 
@@ -148,9 +139,19 @@
       & > .paraui-radio-box {
         & > .paraui-radio-box-inner {
           &:after {
-            background-color: $D3;
+            background-color: $B6;
           }
         }
+      }
+    }
+
+    // 帮助下划线
+    & > .paraui-help {
+      color: $D3;
+
+      & > .paraui-radio-label {
+        color: $D3;
+        cursor: not-allowed;
       }
     }
   }
@@ -161,6 +162,11 @@
       & > .paraui-radio-box-inner {
         width: 14px;
         height: 14px;
+
+        &:after {
+          width: 4px;
+          height: 4px;
+        }
       }
     }
   }
@@ -171,6 +177,11 @@
       & > .paraui-radio-box-inner {
         width: 16px;
         height: 16px;
+
+        &:after {
+          width: 6px;
+          height: 6px;
+        }
       }
     }
   }
@@ -181,6 +192,11 @@
       & > .paraui-radio-box-inner {
         width: 16px;
         height: 16px;
+
+        &:after {
+          width: 6px;
+          height: 6px;
+        }
       }
     }
   }
