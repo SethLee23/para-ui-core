@@ -9,7 +9,7 @@ import WarningCircleF from "@para-ui/icons/WarningCircleF";
 import clsx from "clsx";
 import Button, {ButtonProps} from "../../Button";
 import {UUID} from '@paraview/lib';
-import {getConfirmLocale} from '@para-ui/core/GlobalContext';
+// import {getConfirmLocale} from '@para-ui/core/GlobalContext';
 import './index.scss';
 
 //confirm type
@@ -207,8 +207,11 @@ const confirm = (props: ConfirmProps, resolveFn?: Function, callback?: Function)
 
     //渲染组件
     setTimeout(() => {
-        const runtimeLocale = getConfirmLocale();
-
+        // const runtimeLocale = getConfirmLocale();
+        const runtimeLocale: any = {
+            cancel: '取消',
+            ok: '确定',
+        };
         ReactDOM.render(
             <InternalConfirm {...props}
                              okText={props.okText ?? runtimeLocale.ok}
