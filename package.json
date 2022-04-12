@@ -1,7 +1,7 @@
 {
   "name": "@para-ui/core",
   "private": false,
-  "version": "2.1.22",
+  "version": "2.1.23",
   "main": "./index.js",
   "typings": "./index.d.ts",
   "description": "Powered by Para FED",
@@ -60,6 +60,7 @@
     "@types/react-router-dom": "^5.1.7",
     "@types/react-slick": "^0.23.8",
     "@types/react-syntax-highlighter": "^13.5.2",
+    "@types/react-transition-group": "^4.4.4",
     "concurrently": "^6.2.1",
     "copy-webpack-plugin": "^9.0.1",
     "core-js": "^3.21.1",
