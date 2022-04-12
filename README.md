@@ -1,4 +1,5 @@
 ## 版本: 2.1.23
+
     para-ui/core@2.1.23 发布
         【ComboSelect】解决列表模式单选时，点击可取消问题
         【Confirm】解决国际化问题

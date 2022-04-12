@@ -19,7 +19,6 @@
         font-size: $small;
         color: $D1;
         border-radius: 4px;
-        cursor: pointer;
         transition: background-color .3s;
 
         .paraui-upload-list-text {
@@ -48,6 +47,7 @@
             visibility: hidden;
             line-height: 0;
             transition: opacity .3s;
+            cursor: pointer;
 
             svg {
               color: $C1;
