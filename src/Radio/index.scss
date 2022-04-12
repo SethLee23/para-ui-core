@@ -6,8 +6,8 @@
   font-weight: $normal;
   cursor: pointer;
   display: inline-flex;
-  align-items: center;
-  line-height: $small;
+  align-items: flex-start;
+  line-height: 16px;
 
   &:hover {
     & > .paraui-radio-label {
@@ -81,7 +81,17 @@
     padding: 0 8px;
     margin: 0;
     display: inline-flex;
-    align-items: center;
+    align-items: flex-start;
+
+    & > .paraui-help {
+      & > svg {
+        top: 0;
+      }
+    }
+  }
+
+  .paraui-label {
+    line-height: 16px;
   }
 
   // 帮助下划线
@@ -100,8 +110,17 @@
   &.radio-checked {
     & > .paraui-radio-box {
       & > .paraui-radio-box-inner {
-        border-color: $A5;
+        border-color: transparent;
         background-color: $A5;
+      }
+    }
+
+    &:hover {
+      & > .paraui-radio-box {
+        & > .paraui-radio-box-inner {
+          border-color: transparent;
+          background-color: $B2;
+        }
       }
     }
   }
@@ -109,6 +128,15 @@
   // 禁用
   &.radio-disabled {
     cursor: not-allowed;
+
+    &:hover {
+      & > .paraui-radio-box {
+        & > .paraui-radio-box-inner {
+          background-color: $Z4;
+          border-color: $B6;
+        }
+      }
+    }
 
     & > .paraui-radio-label {
       color: $D3;
@@ -159,6 +187,8 @@
   // 小
   &.radio-small {
     & > .paraui-radio-box {
+      top: 1px;
+
       & > .paraui-radio-box-inner {
         width: 14px;
         height: 14px;

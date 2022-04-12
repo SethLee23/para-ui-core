@@ -55,6 +55,7 @@ const ParaCheckbox: FunctionComponent = () => {
                     indeterminate={true}
                 />
                 <br />
+                <br />
                 <Checkbox
                     label="默认"
                     disabled={true}
@@ -69,6 +70,7 @@ const ParaCheckbox: FunctionComponent = () => {
                     indeterminate={true}
                     disabled={true}
                 />
+                <br />
                 <br />
                 <Checkbox
                     label="默认"
@@ -85,6 +87,7 @@ const ParaCheckbox: FunctionComponent = () => {
                     labelTooltip={{tooltip: '帮组提示'}}
                 />
                 <br />
+                <br />
                 <Checkbox
                     label="默认"
                     disabled={true}
@@ -102,6 +105,23 @@ const ParaCheckbox: FunctionComponent = () => {
                     disabled={true}
                     labelTooltip={{tooltip: '帮组提示'}}
                 />
+                <br />
+                <br />
+                <Checkbox
+                    label="默认"
+                    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
+                />
+                <Checkbox
+                    label="选中"
+                    checked={true}
+                    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
+                />
+                <Checkbox
+                    label="半选"
+                    indeterminate={true}
+                    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
+                />
+                <br />
                 <br />
                 <Checkbox
                     label="默认"
@@ -119,6 +139,15 @@ const ParaCheckbox: FunctionComponent = () => {
                     indeterminate={true}
                     disabled={true}
                     labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
+                />
+                <br/>
+                <br/>
+                <Checkbox
+                    label="默认默认默认默认默认"
+                    style={{width: '100px'}}
+                />
+                <Checkbox
+                    label="默认"
                 />
             </CodeBox>
             <CodeBox

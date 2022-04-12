@@ -5,6 +5,8 @@
         【npm包】增加 @types/react-transition-group 解决ts警告
         【button】纯文字按钮增加移入状态色
         【Modal】对话框内文字颜色默认为$D1
+        【Radio】修改单选框样式
+        【Checkbox】修改复选框样式
 
 ## 版本: 2.1.22
 
