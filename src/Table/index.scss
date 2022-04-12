@@ -417,6 +417,10 @@
 
     & > .show-colums-select {
       & > .show-colums-select-box {
+        padding-top: 8px;
+        max-height: 296px;
+        overflow-y: auto;
+
         & > .show-colums-select-item {
           height: 36px;
           line-height: 36px;
@@ -427,11 +431,12 @@
           & > label {
             width: 32px;
             display: flex;
-            justify-content: center
+            justify-content: center;
+            align-items: center;
           }
 
           & > span {
-            color: $D2;
+            color: $D1;
             font-size: $small;
             display: inline-block;
             width: calc(100% - 32px);
@@ -478,10 +483,11 @@
 
             & > span {
               margin-right: 5px;
+              color: $D1;
 
               svg {
                 font-size: $small;
-                color: $D2;
+                color: $D1;
               }
             }
           }
@@ -513,6 +519,10 @@
 
     & > .filter-select {
       & > .filter-select-box {
+        padding-top: 8px;
+        max-height: 296px;
+        overflow-y: auto;
+
         & > .filter-select-item {
           height: 36px;
           line-height: 36px;
@@ -523,11 +533,12 @@
           & > label {
             width: 32px;
             display: flex;
-            justify-content: center
+            justify-content: center;
+            align-items: center;
           }
 
           & > span {
-            color: $D2;
+            color: $D1;
             font-size: $small;
             display: inline-block;
             width: calc(100% - 32px);
@@ -574,10 +585,11 @@
 
             & > span {
               margin-right: 5px;
+              color: $D1;
 
               svg {
                 font-size: $small;
-                color: $D2;
+                color: $D1;
               }
             }
           }

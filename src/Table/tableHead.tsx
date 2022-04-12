@@ -402,12 +402,12 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         }
                     </div>
                     <div className="show-colums-select-footer">
-                        {/* 重置 */}
+                        {/* 恢复默认 */}
                         <Button
                             variant="outlined"
                             startIcon={<Reset />}
                             onClick={resetShowList}
-                        >{intl({id: 'reset'})}</Button>
+                        >{intl({id: 'restoreDefault'})}</Button>
                     </div>
                 </div>
             </Popover>

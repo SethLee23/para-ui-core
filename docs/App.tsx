@@ -66,7 +66,8 @@ function App(props: IProps) {
                             },
                             Table: {
                                 reset: '重置',
-                                determine: '确定'
+                                determine: '确定',
+                                restoreDefault: '恢复默认'
                             },
                             ComboSelect: {
                                 searchPlaceholder: '请输入',
@@ -159,7 +160,8 @@ function App(props: IProps) {
                             },
                             Table: {
                                 reset: 'Reset',
-                                determine: 'Ok'
+                                determine: 'Ok',
+                                restoreDefault: 'Restore default'
                             },
                             ComboSelect: {
                                 searchPlaceholder: 'Please enter',

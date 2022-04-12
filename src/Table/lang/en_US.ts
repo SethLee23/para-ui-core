@@ -1,4 +1,5 @@
 export default {
     reset: 'Reset',
-    determine: 'Ok'
+    determine: 'Ok',
+    restoreDefault: 'Restore default'
 }
