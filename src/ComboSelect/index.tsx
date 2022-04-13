@@ -67,7 +67,8 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         label = '',
         labelTooltip,
         required = false,
-        emptyProps
+        emptyProps,
+        toggleSelectedOnSingle = false
     } = props;
 
     const {
@@ -259,7 +260,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         }
         setCheckList(opts);
         let cloneList = DeepClone(checkList);
-        if (checkable === false)  //单选
+        if (!checkable)  //单选
             onChange?.(opts[0], cloneList[0]);
         else
             onChange?.(opts, cloneList);
@@ -571,9 +572,11 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         };
         //处理tree nodes
         const handleTreeCheck = (checkedKeys: any, info: any) => {
-            if (!checkable) { //单选时关闭下拉框，点击自己不取消
+            if (!checkable) { //单选时
                 handlePopoverClose(null);
-                if (checkKeys.includes(info.node?.key)) return;
+                if (!toggleSelectedOnSingle) {
+                    if (checkKeys.includes(info.node?.key)) return;
+                }
             }
 
             let nodes: any = info.checkedNodes;

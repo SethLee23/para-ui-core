@@ -154,6 +154,7 @@ if (isEnvDevelopment || buildDocs) {
         'rc-notification': 'rc-notification',
         'rc-collapse': 'rc-collapse',
         'rc-input-number': 'rc-input-number',
+        'react-easy-crop': 'react-easy-crop',
         'react-slick': 'react-slick'
     };
     // tsconfig复写
