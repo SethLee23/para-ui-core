@@ -65,7 +65,7 @@ function App(props: IProps) {
                                 selected: '已选中'
                             },
                             Table: {
-                                reset: '重置',
+                                empty: '清空',
                                 determine: '确定',
                                 restoreDefault: '恢复默认'
                             },
@@ -159,7 +159,7 @@ function App(props: IProps) {
                                 selected: 'Selected'
                             },
                             Table: {
-                                reset: 'Reset',
+                                empty: 'Empty',
                                 determine: 'Ok',
                                 restoreDefault: 'Restore default'
                             },

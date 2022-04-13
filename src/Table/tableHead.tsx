@@ -377,7 +377,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     vertical: 'top',
                     horizontal: 'right',
                 }}
-                className={'paraui-table-show-colums-popover'}
+                className={'paraui-table-show-colums-popover paraui-scrollbar-small'}
             >
                 <div className="show-colums-select">
                     <div className="show-colums-select-box">
@@ -405,7 +405,6 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         {/* 恢复默认 */}
                         <Button
                             variant="outlined"
-                            startIcon={<Reset />}
                             onClick={resetShowList}
                         >{intl({id: 'restoreDefault'})}</Button>
                     </div>
@@ -429,7 +428,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     vertical: 'top',
                     horizontal: 'right',
                 }}
-                className={'paraui-filter-popover'}
+                className={'paraui-filter-popover paraui-scrollbar-small'}
             >
                 <div className="filter-select">
                     <div className="filter-select-box">
@@ -459,11 +458,11 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         }
                     </div>
                     <div className="filter-select-footer">
-                        {/* 重置 */}
-                        <Button startIcon={<Reset />} onClick={filterFunc('reset')}
-                            variant="outlined">{intl({id: 'reset'})}</Button>
+                        {/* 清空 */}
+                        <Button onClick={filterFunc('reset')}
+                            variant="outlined">{intl({id: 'empty'})}</Button>
                         {/* 确定 */}
-                        <Button startIcon={<Complete />} onClick={filterFunc('confirm')}
+                        <Button onClick={filterFunc('confirm')}
                             variant="outlined">{intl({id: 'determine'})}</Button>
                     </div>
                 </div>

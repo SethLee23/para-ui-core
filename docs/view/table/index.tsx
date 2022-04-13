@@ -189,7 +189,16 @@ const ParaTable: FunctionComponent = () => {
             name: 'address',
             label: '地址地址地址地址地址地址地址地址地址地址地址地址',
             selected: true
-        }
+        },
+        /*{
+            name: 'operate',
+            label: '操作',
+            selected: true,
+            sort: false,
+            render: () => {
+                return '操作'
+            }
+        }*/
     ];
 
     // 格式化内容
@@ -233,6 +242,15 @@ const ParaTable: FunctionComponent = () => {
                     headData={headData4}
                     sortTable={true}
                     filter={true}
+                    //showColumns={false}
+                    operate={{
+                        label: '操作111',
+                        render: () => {
+                            return <>
+                                1111
+                            </>
+                        }
+                    }}
                 />
             </div>
         </CodeBox>

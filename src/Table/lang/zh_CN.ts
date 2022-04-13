@@ -1,5 +1,5 @@
 export default {
-    reset: '重置',
+    empty: '清空',
     determine: '确定',
     restoreDefault: '恢复默认'
 };
