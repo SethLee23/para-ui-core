@@ -533,6 +533,10 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         };
         //处理table radio
         const handleTableRadio = (keys: any, values: any) => {
+            if (!checkable) { //单选时关闭下拉框，点击自己不取消
+                handlePopoverClose(null);
+                if (checkKeys.includes(keys)) return;
+            }
             handleChecked([keys], [values]);
         };
 
@@ -567,10 +571,11 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         };
         //处理tree nodes
         const handleTreeCheck = (checkedKeys: any, info: any) => {
-            if (mode === 'list' && !checkable) { //list模式，单选时关闭下拉框
+            if (!checkable) { //单选时关闭下拉框，点击自己不取消
                 handlePopoverClose(null);
                 if (checkKeys.includes(info.node?.key)) return;
             }
+
             let nodes: any = info.checkedNodes;
             if (!checkable) { //单选
                 if (checkedKeys?.length)
@@ -595,7 +600,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                     replaceFields={mergedReplaceF}
                     checkable={checkable}
                     radioable={!checkable}
-                    showRadio={mode !== 'list'}
+                    showRadio={false}
                     selectable={mode !== 'list'}
                     checkedKeys={checkKeys}
                     onCheck={handleTreeCheck}
