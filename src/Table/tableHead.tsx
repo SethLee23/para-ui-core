@@ -19,9 +19,7 @@ import {DeepClone} from '@paraview/lib';
 import Screen from '@para-ui/icons/ScreenF';
 import SolidArrowUp from '@para-ui/icons/UpTriangleF';
 import SolidArrowDown from '@para-ui/icons/DownTriangleF';
-import Complete from '@para-ui/icons/CheckCircleF';
 import Panel from '@para-ui/icons/Panel';
-import Reset from '@para-ui/icons/RefreshLeftF';
 import localeJson from './lang';
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 
