@@ -13,7 +13,8 @@ import {
     controlUpload,
     directoryUpload,
     manualUpload,
-    dragUpload
+    dragUpload,
+    updateAvatar
 } from './codeString';
 import apiData from './api';
 import {Post} from '@paraview/lib';
@@ -101,10 +102,21 @@ const ParaUpload: FunctionComponent = () => {
             <CodeBox code={imageUpload} title={'照片墙'} description={'用户可以上传图片并在列表中显示缩略图。'}>
                 <ImageUpload
                     action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
-                    defaultFileList={defaultImageList}
                     onChange={onChange}
+                    defaultFileList={defaultImageList}
                 >
                     上传图片
+                </ImageUpload>
+            </CodeBox>
+            <CodeBox code={updateAvatar} title={'更换头像'} description={'用户可以更换头像。'}>
+                <ImageUpload
+                    defaultImage={'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png'}
+                    showUploadList={false}
+                    stash={true}
+                    beforeUpload={(file) => false}
+                    onChange={onChange}
+                >
+                    更换头像
                 </ImageUpload>
             </CodeBox>
             <CodeBox code={alreadyUploadList} title={'已上传的文件列表'} description={'使用 defaultFileList 设置已上传的内容。'}>
@@ -138,7 +150,7 @@ const ParaUpload: FunctionComponent = () => {
                 <Upload
                     stash={true}
                     fileList={manualFileList}
-                    beforeUpload={(file: any) => false}
+                    beforeUpload={(file) => false}
                     onChange={onChange}
                 >
                     手动上传

@@ -58,3 +58,8 @@ export const isRemoteLoad = (mode: string, props: any) => {
     }
     return !(props && Array.isArray(props.treeData));
 };
+
+export const getOverlaySize = () => {
+    let clientW = document.documentElement.clientWidth;
+    let clientH = document.documentElement.clientHeight;
+};

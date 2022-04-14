@@ -10,7 +10,10 @@ import useFormatMessage from '../../GlobalContext/useFormatMessage';
 import localeJson from '../lang';
 import './index.scss';
 
-export type ImageUploadProps = Omit<UploadProps, 'type'>;
+export type ImageUploadProps = Omit<UploadProps, 'type'> & {
+    /** 默认图片 showUploadList为false时有效 */
+    defaultImage?: string;
+};
 
 //ImageUpload
 const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProps) => {
@@ -34,12 +37,14 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         stash = false,
         uploading = true,
         showLoading: loading = true,
+        defaultImage = '',
         ...restProps
     } = props;
     const intl = useFormatMessage('Upload', localeJson);
     const [uploadFileList, setUploadFileList] = useState<UploadFile[]>(defaultFileList); //文件列表
     const [showLoading, setShowLoading] = useState<boolean>(false); //upload loading
     const [errTip, setErrTip] = useState<boolean>(false); //upload error tip
+    const [imageUrl, setImageUrl] = useState<string>(!showUploadList ? defaultImage : ''); //不显示列表时上传的图片
     const {showRemoveIcon, removeIcon} = typeof showUploadList === 'boolean' ? ({} as IShowUploadList) : showUploadList; //显示上传列表
     const {uploadErrorMsg = intl({id: 'uploadError'}), leaveDelay = 2000} = typeof showUploadError === 'boolean' ? {} : showUploadError; //错误信息提示
 
@@ -86,9 +91,18 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
     };
 
     //内部变化
-    const onInternalChange = (changedFileList: UploadFile[]) => {
+    const onInternalChange = async (changedFileList: UploadFile[]) => {
         let cloneList = [...changedFileList];
-        // Cut to match count
+        if (!showUploadList) { //不显示上传列表
+            let file: UploadFile = cloneList.slice(-1)[0];
+            if (file) {
+                let imageUrl = await readerFileAsDataUrl(file);
+                file.dataUrl = imageUrl;
+                setImageUrl(imageUrl);
+            }
+            onChange?.(cloneList);
+            return;
+        }
         if (maxCount === 1) {
             cloneList = cloneList.slice(-1);
         } else if (maxCount) {
@@ -142,6 +156,19 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
             onInternalChange(uploadFileList);
         });
     };
+    //读取dataUrl
+    const readerFileAsDataUrl = async (file: UploadFile): Promise<string> => {
+        return new Promise((resolve) => {
+            const fileReader = new FileReader();
+            if (file.originFileObj) {
+                fileReader.onload = () => {
+                    resolve(fileReader.result as string);
+                }
+                fileReader.readAsDataURL(file.originFileObj);
+            } else
+                resolve('');
+        });
+    };
 
     //显示错误提示
     const showErrTip = (flag: boolean) => {
@@ -170,6 +197,31 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         />
     );
 
+    //渲染内容
+    const renderUploadContent = () => {
+        if (imageUrl && !showLoading) {
+            return (
+                <div className={'paraui-upload-img-wrapper'}>
+                    <img src={imageUrl} alt="avatar"/>
+                    <span className={'paraui-upload-img-wrapper-action'}>
+                         更换
+                    </span>
+                </div>
+            );
+        }
+        return (
+            <>
+                {
+                    showLoading ? <LoadingIcon className={'paraui-upload-image-loading'}/> :
+                        <UploadIcon className={'paraui-upload-image-icon'}/>
+                }
+                <span className={clsx('paraui-upload-image-text', showLoading && 'paraui-upload-image-text--loading')}>
+                        {showLoading ? intl({id: 'uploading'}) : children}
+                    </span>
+            </>
+        );
+    };
+
     //渲染上传控件
     const renderUploadSelector = () => {
         return (
@@ -177,15 +229,7 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
                 showLoading && 'paraui-upload-image-select--loading')}>
                 <RcUpload {...(overrideProps as any)}>
                     <div className={'paraui-upload-image-picture-card'}>
-                        {
-                            showLoading ? <LoadingIcon className={'paraui-upload-image-loading'}/> :
-                                <UploadIcon className={'paraui-upload-image-icon'}/>
-                        }
-                        <span className={clsx('paraui-upload-image-text',
-                            showLoading && 'paraui-upload-image-text--loading')}
-                        >
-                                    {showLoading ? intl({id: 'uploading'}) : children}
-                                </span>
+                        {renderUploadContent()}
                     </div>
                 </RcUpload>
                 {errTip && <ErrorTip message={uploadErrorMsg} className={'paraui-upload-error--image'}/>}
