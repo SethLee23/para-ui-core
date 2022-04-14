@@ -78,7 +78,9 @@
           }
 
           & > .table-operate {
-            width: 140px;
+            &.table-operate-small {
+              width: 112px;
+            }
           }
         }
 
@@ -430,7 +432,7 @@
     & > .show-colums-select {
       & > .show-colums-select-box {
         padding-top: 8px;
-        max-height: 296px;
+        max-height: 224px;
         overflow-y: auto;
 
         & > .show-colums-select-item {
@@ -460,7 +462,7 @@
             }
 
             & > label {
-              .rc-checkbox-inner {
+              .paraui-checkbox-box-inner {
                 border-color: $A5;
               }
             }
@@ -472,7 +474,7 @@
             }
 
             & > label {
-              .rc-checkbox-inner {
+              .paraui-checkbox-box-inner {
                 border-color: $A5;
               }
             }
@@ -532,7 +534,7 @@
     & > .filter-select {
       & > .filter-select-box {
         padding-top: 8px;
-        max-height: 296px;
+        max-height: 224px;
         overflow-y: auto;
 
         & > .filter-select-item {

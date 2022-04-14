@@ -5,6 +5,10 @@ import Tag from 'src/Tag';
 import {HeadDataProps} from 'src/Table/interface';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
+import Delete from "@para-ui/icons/Delete";
+import EditOutline from "@para-ui/icons/EditOutline";
+import BlacklistAudit from "@para-ui/icons/BlacklistAudit";
+import {OperateBtnListProps} from 'src/OperateBtn';
 import {
     basicTable,
     customTable,
@@ -15,10 +19,37 @@ import {
     filterSortTable,
     loadMoreTable,
     reqAllTable,
-    nullTable
+    nullTable,
+    operateTable
 } from './codeString';
 import apiData, {apiHeadData} from './api';
 import './index.scss';
+
+const list: OperateBtnListProps[] = [
+    {
+        label: '编辑',
+        icon: <EditOutline />,
+        onClick: (item: OperateBtnListProps) => {
+            console.log(item)
+        }
+    },
+    {
+        label: '查看',
+        disabled: true,
+        icon: <BlacklistAudit />
+    },
+    {
+        label: '删除',
+        icon: <Delete />,
+        danger: true
+    },
+    {
+        label: '清理'
+    },
+    {
+        label: '清理清理'
+    }
+]
 
 const ParaTable: FunctionComponent = () => {
     const [dataSource, setDataSource] = useState<any[]>([]);
@@ -189,16 +220,7 @@ const ParaTable: FunctionComponent = () => {
             name: 'address',
             label: '地址地址地址地址地址地址地址地址地址地址地址地址',
             selected: true
-        },
-        /*{
-            name: 'operate',
-            label: '操作',
-            selected: true,
-            sort: false,
-            render: () => {
-                return '操作'
-            }
-        }*/
+        }
     ];
 
     // 格式化内容
@@ -226,37 +248,6 @@ const ParaTable: FunctionComponent = () => {
     }
 
     return (
-        <CodeBox
-            code={filterSortTable}
-            title={'过滤与筛选'}
-            description={<div>
-                <p>1. paramsCallback 处理请求参数。</p>
-                <p>2. sortTableRadio=true 单个排序。</p>
-                <p>3. headData里面可以设置filterRadio=true 过滤单选。</p>
-            </div>}
-        >
-            <div style={{width: '100%', height: '600px'}}>
-                <Table
-                    ctx={'demo'}
-                    url={'/list'}
-                    headData={headData4}
-                    sortTable={true}
-                    filter={true}
-                    //showColumns={false}
-                    operate={{
-                        label: '操作111',
-                        render: () => {
-                            return <>
-                                1111
-                            </>
-                        }
-                    }}
-                />
-            </div>
-        </CodeBox>
-    )
-
-    return (
         <div className={'paraui-table-demo'}>
             <Title name={'表格'}>代码演示</Title>
             <CodeBox
@@ -272,6 +263,30 @@ const ParaTable: FunctionComponent = () => {
                         data={dataSource}
                         headData={headData}
                         operate={operate}
+                    />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={operateTable}
+                title={'操作列'}
+                description={<div>
+                    <p>1. operateBtnRender 按钮配置。存在这个参数,操作列宽度将会设置168px</p>
+                    <p>2. 如果operate里面存在render参数, operateBtnRender失效。</p>
+                </div>}
+            >
+                <div style={{width: '100%', height: '600px'}}>
+                    <Table
+                        ctx={'demo'}
+                        url={'/list'}
+                        headData={headData4}
+                        operate={{
+                            label: '操作',
+                            operateBtnRender: (row: any) => {
+                                return {
+                                    list: list
+                                };
+                            }
+                        }}
                     />
                 </div>
             </CodeBox>

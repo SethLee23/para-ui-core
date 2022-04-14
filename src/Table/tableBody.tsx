@@ -13,6 +13,7 @@ import Checkbox from '../Checkbox';
 import Radio from '../Radio';
 import AutoTips from '../AutoTips';
 import Empty from '../Empty';
+import OperateBtn, {OperateBtnProps} from '../OperateBtn';
 import Down from '@para-ui/icons/Down';
 import {Anyjson, ExpandableRow, ExpandableStatus, ExpandableRowItem} from './interface';
 import {TableBodyProps} from './tableBodyInterface';
@@ -359,12 +360,21 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         if (operate) {
             let colSpan = 1;
             if (showColumns === "inside") colSpan = 2;
+
+            const handOperate = () => {
+                if (operate.render) return operate.render(row);
+                if (operate.operateBtnRender) {
+                    const operateConfig: OperateBtnProps = operate.operateBtnRender(row);
+                    return <OperateBtn {...operateConfig} />
+                }
+            }
+
             return <TableCell
                 align={operate.align || align}
                 className="table-operate"
                 colSpan={colSpan}
             >
-                {operate.render && operate.render(row)}
+                {handOperate()}
             </TableCell>
         }
     }, [operate, align, showColumns])

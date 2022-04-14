@@ -331,11 +331,16 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     // 操作栏memo
     const TableOperateMemo = useMemo(() => {
         if (operate) {
+            const handOperate = () => {
+                let str:string = 'table-operate';
+                if(operate.operateBtnRender) str += ' table-operate-small'
+                return str;
+            }
             return (
                 <TableCell
                     align={operate.align || align}
                     style={{width: operate.width, ...(operate.style || {})}}
-                    className="table-operate"
+                    className={handOperate()}
                 >
                     <div className="table-header-box">
                         <div className="table-header-title">
