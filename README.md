@@ -1,4 +1,5 @@
 ## 版本: 2.1.23
+
     para-ui/core@2.1.23 发布
         【ComboSelect】解决列表模式单选时，点击可取消问题
         【Confirm】解决国际化问题
@@ -9,6 +10,7 @@
         【Checkbox】修改复选框样式
         【OperateBtn】新增表格操作列按钮
         【Table】修改表格操作列,增加按钮组操作
+        【Table】自动分页计算的条数,排序插入数组里面
         【Select】修改单选框内容文字色
         【PageHeader】头像增加50%圆角
 
