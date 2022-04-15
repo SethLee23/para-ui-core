@@ -108,9 +108,12 @@ const ParaUpload: FunctionComponent = () => {
                     上传图片
                 </ImageUpload>
             </CodeBox>
-            <CodeBox code={updateAvatar} title={'更换头像'} description={'用户可以更换头像。'}>
+            <CodeBox code={updateAvatar} title={'更换头像'} description={'点击上传头像。'}>
                 <ImageUpload
-                    defaultImage={'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png'}
+                    defaultImage={{
+                        imageUrl: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+                        imageName: 'avatar'
+                    }}
                     showUploadList={false}
                     stash={true}
                     beforeUpload={(file) => false}

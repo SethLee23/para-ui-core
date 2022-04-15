@@ -3,11 +3,14 @@
     para-ui/core@2.1.23 发布
         【ComboSelect】增加单选时自动关闭弹框
         【ComboSelect】增加toggleSelectedOnSingle属性设置切换选中值
+        【ComboSelect】解决远程加载数据时浮层闪动问题，增加loading
         【Confirm】解决国际化问题
         【npm包】增加 @types/react-transition-group 解决ts警告
         【npm包】增加 react-easy-crop
         【button】纯文字按钮增加移入状态色
         【Modal】对话框内文字颜色默认为$D1
+        【Modal】增加contentWidth,contentHeight,contentStyle 内容属性
+        【Upload】增加上传头像功能，增加defaultImage默认头像属性
         【Radio】修改单选框样式
         【Checkbox】修改复选框样式
         【OperateBtn】新增表格操作列按钮

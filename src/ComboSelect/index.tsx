@@ -10,7 +10,7 @@ import Tooltip from "../Tooltip";
 import {ComboSelectProps, SelectedOptions, TreeNodeProps, SelectOpt} from './interface';
 import clsx from "clsx";
 import TabsComboSelect, {TabsComboSelectProps} from "./WithTabsCombo";
-import {getReplaceField, toArray, isRemoteLoad} from './utils';
+import {getReplaceField, toArray, isRemoteLoad, getOverlaySize} from './utils';
 import {DeepClone} from '@paraview/lib';
 import GlobalContext from "@para-ui/core/GlobalContext";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
@@ -30,7 +30,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         allowClear = false,
         className,
         style,
-        maxHeight = 360,
+        maxHeight,
         popoverClassName,
         size = 'medium',
         popoverActions = null,
@@ -194,25 +194,14 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     };
 
     //设置容器宽高
-    const setPopoverWH = () => {
-        let w = 'auto', h = 360;
+    const setPopoverWH = (): React.CSSProperties => {
+        let w = 'auto';
         if (selectRef.current) w = selectRef.current.offsetWidth + 'px';
-        if (maxHeight) h = maxHeight;
-        let helpTextNode: any = selectRef.current?.nextSibling;
-        let helpTextStyle: React.CSSProperties = {};
-        if (helpTextNode) {
-            // helpTextStyle.marginTop = -helpTextNode.offsetHeight + 'px';
-        }
-        // let tmp = {};
-        // if (mode !== 'table') {
-        //     tmp = {minHeight: showSearch ? '236px' : '196px'};
-        // }
+        let overlayStyle = getOverlaySize(mode, isRemoteLoadRef.current, maxHeight);
         return {
             width: w,
-            [mode === 'table' ? 'height' : 'maxHeight']: `${h}px`,
             overflow: 'auto',
-            ...helpTextStyle,
-            // ...tmp
+            ...overlayStyle
         };
     };
 
@@ -598,6 +587,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 <Tree
                     {...reqOpts}
                     {...TreeProps}
+                    style={{position: 'static', ...TreeProps?.style}}
                     emptyProps={{size: 'small', ...emptyProps}}
                     // requestCallback={treeRequestCallback}
                     replaceFields={mergedReplaceF}

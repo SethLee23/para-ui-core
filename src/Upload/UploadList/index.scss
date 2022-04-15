@@ -86,6 +86,7 @@
       height: 100px;
       margin-right: 16px;
       border-radius: $radius;
+      cursor: default;
 
       &::before {
         content: ' ';

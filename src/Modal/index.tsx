@@ -62,6 +62,12 @@ export interface ModalProps {
     customizeSize?: React.CSSProperties; //自定义大小
     /**自定义大小 兼容customizeSize*/
     style?: React.CSSProperties;
+    /**内容宽度*/
+    contentWidth?: number | string;
+    /**内容高度*/
+    contentHeight?: number | string;
+    /**内容样式*/
+    contentStyle?: React.CSSProperties;
 }
 
 //Modal 对话框
@@ -89,6 +95,9 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
         fullScreen = false,
         customizeSize,
         style,
+        contentWidth,
+        contentHeight,
+        contentStyle,
         ...restProps
     } = props;
 
@@ -119,7 +128,9 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
             auto: 'paraui-modal-paper-auto',
             fullScreen: 'paraui-modal-paper-fullscreen'
         };
-        if (customizeSize)
+        if (contentWidth || contentHeight || contentStyle)
+            return {paper: 'paraui-modal-paper-auto paraui-modal-paper'};
+        if (customizeSize || style)
             return {paper: 'paraui-modal-paper-customizesize'};
         if (isFullScreen)
             return {paper: sizeMap['fullScreen']};
@@ -128,6 +139,10 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
     //自定义样式
     const getCStyle = () => {
         return {...customizeSize, ...style};
+    };
+    //自定义内容样式
+    const getContentStyle = () => {
+        return {width: contentWidth, height: contentHeight, ...contentStyle};
     };
 
     useEffect(() => {
@@ -217,7 +232,7 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
                 classes={getPaperCls()}
         >
             {renderHeader()}
-            <DialogContent className={'paraui-modal-content'}>
+            <DialogContent className={'paraui-modal-content paraui-scrollbar-small'} style={getContentStyle()}>
                 {children}
             </DialogContent>
             {renderActions()}

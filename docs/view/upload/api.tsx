@@ -151,6 +151,12 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'defaultImage',
+        desc: '头像上传时默认图片，showUploadList 为 false 时有效',
+        type: `{imageUrl: string; imageName?: string;}`,
+        default: '{imageUrl: ""}'
+    },
+    {
         name: 'onRemove',
         desc: '点击移除文件时的回调',
         type: 'function(file): boolean | Promise'
