@@ -282,6 +282,11 @@ export const apiHeadData: RowsData = [
         type: '(item: any) => ReactNode'
     },
     {
+        name: 'operateBtnRender',
+        desc: '渲染操作列按钮',
+        type: '(item: any) => OperateBtnProps'
+    },
+    {
         name: 'align',
         desc: '对齐方式',
         type: 'left | center | right',

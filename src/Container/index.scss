@@ -63,18 +63,22 @@
   // test
   &-top {
     //background-color: chocolate;
+    transition: width .3s, height .3s;
   }
 
   &-left {
     //background-color: #5500e7;
+    transition: width .3s, height .3s;
   }
 
   &-right {
     //background-color: #d21e39;
+    transition: width .3s, height .3s;
     overflow: auto;
   }
 
   &-bottom {
+    transition: width .3s, height .3s;
     //background-color: #39d21e;
   }
 }

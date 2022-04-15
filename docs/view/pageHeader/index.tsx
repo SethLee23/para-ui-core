@@ -9,6 +9,7 @@ import LanguageChinese from "@para-ui/icons/Chinese";
 import LanguageEnglish from "@para-ui/icons/English";
 import Voice from "@para-ui/icons/Remind";
 import Quit from "@para-ui/icons/Off";
+import Application from "@para-ui/icons/Application";
 import {basicPageHeader} from './codeString';
 import apiData, {
     apiDataFooterProps,
@@ -21,6 +22,8 @@ import apiData, {
 } from './api';
 import './index.scss';
 
+const img = require('../../assets/1.jpeg');
+
 const ParaPageHeader: FunctionComponent = () => {
     const [menuId, setMenuId] = useState<string>('');
     const [selectLang, setSelectLang] = useState<string>('zh');
@@ -30,7 +33,7 @@ const ParaPageHeader: FunctionComponent = () => {
             label: "默认跳转",
             type: "redirect",
             path: "/",
-            icon: "Application"
+            icon: <Application />
         },
         {
             label: "按钮",
@@ -250,7 +253,7 @@ const ParaPageHeader: FunctionComponent = () => {
                                     onClick: clickBtn
                                 },
                                 userProps: {
-                                    img: './logo.png',
+                                    img: img,
                                     label: '林海东',
                                     list: [
                                         {

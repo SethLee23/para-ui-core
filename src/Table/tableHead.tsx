@@ -19,9 +19,7 @@ import {DeepClone} from '@paraview/lib';
 import Screen from '@para-ui/icons/ScreenF';
 import SolidArrowUp from '@para-ui/icons/UpTriangleF';
 import SolidArrowDown from '@para-ui/icons/DownTriangleF';
-import Complete from '@para-ui/icons/CheckCircleF';
 import Panel from '@para-ui/icons/Panel';
-import Reset from '@para-ui/icons/RefreshLeftF';
 import localeJson from './lang';
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 
@@ -331,11 +329,16 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     // 操作栏memo
     const TableOperateMemo = useMemo(() => {
         if (operate) {
+            const handOperate = () => {
+                let str:string = 'table-operate';
+                if(operate.operateBtnRender) str += ' table-operate-small'
+                return str;
+            }
             return (
                 <TableCell
                     align={operate.align || align}
                     style={{width: operate.width, ...(operate.style || {})}}
-                    className="table-operate"
+                    className={handOperate()}
                 >
                     <div className="table-header-box">
                         <div className="table-header-title">
@@ -377,7 +380,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     vertical: 'top',
                     horizontal: 'right',
                 }}
-                className={'paraui-table-show-colums-popover'}
+                className={'paraui-table-show-colums-popover paraui-scrollbar-small'}
             >
                 <div className="show-colums-select">
                     <div className="show-colums-select-box">
@@ -402,12 +405,11 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         }
                     </div>
                     <div className="show-colums-select-footer">
-                        {/* 重置 */}
+                        {/* 恢复默认 */}
                         <Button
                             variant="outlined"
-                            startIcon={<Reset />}
                             onClick={resetShowList}
-                        >{intl({id: 'reset'})}</Button>
+                        >{intl({id: 'restoreDefault'})}</Button>
                     </div>
                 </div>
             </Popover>
@@ -429,7 +431,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     vertical: 'top',
                     horizontal: 'right',
                 }}
-                className={'paraui-filter-popover'}
+                className={'paraui-filter-popover paraui-scrollbar-small'}
             >
                 <div className="filter-select">
                     <div className="filter-select-box">
@@ -459,11 +461,11 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         }
                     </div>
                     <div className="filter-select-footer">
-                        {/* 重置 */}
-                        <Button startIcon={<Reset />} onClick={filterFunc('reset')}
-                            variant="outlined">{intl({id: 'reset'})}</Button>
+                        {/* 清空 */}
+                        <Button onClick={filterFunc('reset')}
+                            variant="outlined">{intl({id: 'empty'})}</Button>
                         {/* 确定 */}
-                        <Button startIcon={<Complete />} onClick={filterFunc('confirm')}
+                        <Button onClick={filterFunc('confirm')}
                             variant="outlined">{intl({id: 'determine'})}</Button>
                     </div>
                 </div>

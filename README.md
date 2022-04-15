@@ -11,6 +11,13 @@
         【Modal】对话框内文字颜色默认为$D1
         【Modal】增加contentWidth,contentHeight,contentStyle 内容属性
         【Upload】增加上传头像功能，增加defaultImage默认头像属性
+        【Radio】修改单选框样式
+        【Checkbox】修改复选框样式
+        【OperateBtn】新增表格操作列按钮
+        【Table】修改表格操作列,增加按钮组操作
+        【Table】自动分页计算的条数,排序插入数组里面
+        【Select】修改单选框内容文字色
+        【PageHeader】头像增加50%圆角
 
 ## 版本: 2.1.22
 

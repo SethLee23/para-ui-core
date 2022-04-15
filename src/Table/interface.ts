@@ -5,6 +5,7 @@
  */
 import React, {ReactNode} from 'react';
 import {EmptyProps} from "../Empty";
+import {OperateBtnProps} from "../OperateBtn";
 
 /** 任意类型 */
 export interface Anyjson {
@@ -36,6 +37,8 @@ export interface HeadDataProps {
     sort?: boolean;
     /** 渲染函数 (跟表格tableCell参数互斥) */
     render?: (item: any) => ReactNode;
+    /** 渲染操作列按钮 */
+    operateBtnRender?: (item: any) => OperateBtnProps;
     /** 对齐方式 */
     align?: any;
     /** 是否过滤 */
