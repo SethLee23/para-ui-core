@@ -13,6 +13,7 @@ import Checkbox from '../Checkbox';
 import Radio from '../Radio';
 import AutoTips from '../AutoTips';
 import Empty from '../Empty';
+import OperateBtn, {OperateBtnProps} from '../OperateBtn';
 import Down from '@para-ui/icons/Down';
 import {Anyjson, ExpandableRow, ExpandableStatus, ExpandableRowItem} from './interface';
 import {TableBodyProps} from './tableBodyInterface';
@@ -335,34 +336,55 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         return (
             tableCell ? tableCell(row, params) : headData.map((item: any, index: number) => {
                 let text: any = row[item.name];
+                let colSpan = 1;
                 if (item.render) text = item.render(row);
                 if (formatter) text = formatter(row, item, row[item.name], index);
+                // 存在显示列,最后一列占两格
+                if (showColumns === 'inside' && !operate && index === headData.length - 1) {
+                    colSpan = 2;
+                }
                 return <TableCell
                     align={item.align || align}
                     key={item.name || index}
                     className={handContentClass(item)}
+                    colSpan={colSpan}
                 >
                     <AutoTips>{text}</AutoTips>
                 </TableCell>;
             })
         )
-    }, [tableCell, headData, align, formatter, orderFieldArr, orderTypeArr, sortTable])
+    }, [tableCell, headData, align, formatter, orderFieldArr, orderTypeArr, sortTable, showColumns, operate])
 
     // 操作栏useCallback
     const TableOperateUseCallback = useCallback((row: any) => {
         if (operate) {
-            return <TableCell align={operate.align || align} className="table-operate">
-                {operate.render && operate.render(row)}
+            let colSpan = 1;
+            if (showColumns === "inside") colSpan = 2;
+
+            const handOperate = () => {
+                if (operate.render) return operate.render(row);
+                if (operate.operateBtnRender) {
+                    const operateConfig: OperateBtnProps = operate.operateBtnRender(row);
+                    return <OperateBtn {...operateConfig} />
+                }
+            }
+
+            return <TableCell
+                align={operate.align || align}
+                className="table-operate"
+                colSpan={colSpan}
+            >
+                {handOperate()}
             </TableCell>
         }
-    }, [operate, align])
+    }, [operate, align, showColumns])
 
     // 显示列memo
-    const TableShowListMemo = useMemo(() => {
+    /*const TableShowListMemo = useMemo(() => {
         return (
             showColumns === 'inside' && <TableCell align="center"></TableCell>
         )
-    }, [showColumns])
+    }, [showColumns])*/
 
     // 嵌套表格useCallback
     const TableExpandableContentUseCallback = useCallback((row: any) => {
@@ -421,7 +443,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                                 {/* 操作栏 */}
                                 {TableOperateUseCallback(row)}
                                 {/* 显示列 */}
-                                {TableShowListMemo}
+                                {/*{TableShowListMemo}*/}
                             </TableRow>
                             {/*嵌套表格*/}
                             {TableExpandableContentUseCallback(row)}
@@ -431,7 +453,8 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
             </>
         )
     }, [rowData, rowKey, disabledJson, checkJson, radio, radioValue, expandable, expandableRow, tableCell,
-        headData, align, operate, expandableColSpan, selectCheck, selectRadio, disabledExpandJson, onExpand, disabledArrStatus])
+        headData, align, operate, expandableColSpan, selectCheck, selectRadio, disabledExpandJson,
+        onExpand, disabledArrStatus, showColumns])
 
     // 内容memo
     const TableBodyContentMemo = useMemo(() => {
@@ -445,7 +468,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         )
     }, [rowData, rowKey, disabledJson, checkJson, radio, radioValue, expandable, expandableRow, tableCell, headData, align,
         operate, expandableColSpan, selectCheck, selectRadio, loadMore, loadMoreRender, onClickMore, changePage, loadMoreUrl,
-        disabledExpandJson, onExpand, showMoreBtn, disabledArrStatus])
+        disabledExpandJson, onExpand, showMoreBtn, disabledArrStatus, showColumns])
 
     // 处理内容
     const handContent = () => {

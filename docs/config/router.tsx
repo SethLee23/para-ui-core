@@ -125,6 +125,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         // 数据展示
         {label: '数据展示', type: 'router', path: '/dataDisplay',},
         {label: '表格', type: 'router', path: '/dataDisplay/table', component: lazy(() => import('../view/table'))},
+        {label: '表格操作按钮', type: 'router', path: '/dataDisplay/operateBtn', component: lazy(() => import('../view/operateBtn'))},
         {label: '树形控件', type: 'router', path: '/dataDisplay/tree', component: lazy(() => import('../view/tree'))},
         {label: '标签页', type: 'router', path: '/dataDisplay/tabs', component: lazy(() => import('../view/tabs'))},
         {label: '标签', type: 'router', path: '/dataDisplay/tag', component: lazy(() => import('../view/tag'))},

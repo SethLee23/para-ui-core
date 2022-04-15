@@ -67,6 +67,7 @@
       padding-left: 12px;
       font-size: $small;
       line-height: 1.43;
+      color: $D1;
     }
 
     // 单选输入框
@@ -472,11 +473,10 @@
 
             // 禁用
             &.select-popover-list-item-disabled {
-              background-color: $B8 !important;
               cursor: not-allowed;
 
               & > .select-popover-list-item-label {
-                color: $D1 !important;
+                color: $D3 !important;
               }
             }
           }

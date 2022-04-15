@@ -130,7 +130,7 @@ export const Container = (props: Props = {}) => {
                                 {left}
                             </div>
                             <div className={"para-body-right"}
-                                style={{width: "auto", height: "100%"}}>
+                                 style={{width: "auto", height: "100%"}}>
                                 <div className={"para-container-right"} style={rightSty}>
                                     {right}
                                 </div>
@@ -260,7 +260,18 @@ export const Container = (props: Props = {}) => {
                 );
         }
         return <div>Error Position</div>;
-    }, [type, className]);
+    }, [
+        type,
+        className,
+        top,
+        topStyle,
+        left,
+        leftStyle,
+        right,
+        rightStyle,
+        bottom,
+        bottomStyle
+    ]);
 
     return position;
 };

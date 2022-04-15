@@ -5,6 +5,10 @@ import Tag from 'src/Tag';
 import {HeadDataProps} from 'src/Table/interface';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
+import Delete from "@para-ui/icons/Delete";
+import EditOutline from "@para-ui/icons/EditOutline";
+import BlacklistAudit from "@para-ui/icons/BlacklistAudit";
+import {OperateBtnListProps} from 'src/OperateBtn';
 import {
     basicTable,
     customTable,
@@ -15,10 +19,37 @@ import {
     filterSortTable,
     loadMoreTable,
     reqAllTable,
-    nullTable
+    nullTable,
+    operateTable
 } from './codeString';
 import apiData, {apiHeadData} from './api';
 import './index.scss';
+
+const list: OperateBtnListProps[] = [
+    {
+        label: '编辑',
+        icon: <EditOutline />,
+        onClick: (item: OperateBtnListProps) => {
+            console.log(item)
+        }
+    },
+    {
+        label: '查看',
+        disabled: true,
+        icon: <BlacklistAudit />
+    },
+    {
+        label: '删除',
+        icon: <Delete />,
+        danger: true
+    },
+    {
+        label: '清理'
+    },
+    {
+        label: '清理清理'
+    }
+]
 
 const ParaTable: FunctionComponent = () => {
     const [dataSource, setDataSource] = useState<any[]>([]);
@@ -232,6 +263,30 @@ const ParaTable: FunctionComponent = () => {
                         data={dataSource}
                         headData={headData}
                         operate={operate}
+                    />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={operateTable}
+                title={'操作列'}
+                description={<div>
+                    <p>1. operateBtnRender 按钮配置。存在这个参数,操作列宽度将会设置168px</p>
+                    <p>2. 如果operate里面存在render参数, operateBtnRender失效。</p>
+                </div>}
+            >
+                <div style={{width: '100%', height: '600px'}}>
+                    <Table
+                        ctx={'demo'}
+                        url={'/list'}
+                        headData={headData4}
+                        operate={{
+                            label: '操作',
+                            operateBtnRender: (row: any) => {
+                                return {
+                                    list: list
+                                };
+                            }
+                        }}
                     />
                 </div>
             </CodeBox>
