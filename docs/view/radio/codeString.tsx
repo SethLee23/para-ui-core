@@ -23,6 +23,10 @@ import Radio from '@para-ui/core/Radio';
 <Radio label={'禁用'} disabled={true} labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}} />
 <Radio label={'选中禁用'} disabled={true} checked={true}
     labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}} />
+<br />
+<br />
+<Radio label={'超出换行设置宽度'} style={{width: '100px'}} />
+<Radio label={'超出换行设置宽度'} />
 `;
 
 export const basicRadioGroup = `

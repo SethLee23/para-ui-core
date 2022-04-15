@@ -191,6 +191,10 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 const columnsNUmber: number = num < 1 ? size : num;
                 if (sizeArr.indexOf(columnsNUmber) === -1) {
                     sizeArr.unshift(columnsNUmber);
+                    // 数组排序
+                    sizeArr.sort((a: number, b: number) => {
+                        return a - b;
+                    })
                     setSizeArrCom(sizeArr);
                 }
                 setSizeCom(columnsNUmber);

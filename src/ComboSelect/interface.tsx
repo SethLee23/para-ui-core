@@ -131,4 +131,6 @@ export interface ComboSelectProps {
     required?: boolean;
     /** 空状态属性 */
     emptyProps?: EmptyProps;
+    /** 单选时可切换选中值 checkable 为 false 时有效 */
+    toggleSelectedOnSingle?: boolean;
 }

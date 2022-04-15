@@ -49,6 +49,30 @@ const onChange = (files: UploadFile[]) => {
 </ImageUpload>
 `;
 
+export const updateAvatar = `
+import Upload from '@para-ui/core/Upload';
+import {UploadFile} from '@para-ui/core/Upload/interface';
+
+const {ImageUpload} = Upload;
+
+const onChange = (files: UploadFile[]) => {
+    console.log('onChange:::', files);
+};
+
+<ImageUpload
+    defaultImage={{
+        imageUrl: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+        imageName: 'avatar'
+    }}
+    showUploadList={false}
+    stash={true}
+    beforeUpload={(file) => false}
+    onChange={onChange}
+>
+    更换头像
+</ImageUpload>
+`;
+
 export const alreadyUploadList = `
 import Upload from '@para-ui/core/Upload';
 import {UploadFile} from '@para-ui/core/Upload/interface';

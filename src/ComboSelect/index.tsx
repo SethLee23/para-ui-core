@@ -10,7 +10,7 @@ import Tooltip from "../Tooltip";
 import {ComboSelectProps, SelectedOptions, TreeNodeProps, SelectOpt} from './interface';
 import clsx from "clsx";
 import TabsComboSelect, {TabsComboSelectProps} from "./WithTabsCombo";
-import {getReplaceField, toArray, isRemoteLoad} from './utils';
+import {getReplaceField, toArray, isRemoteLoad, getOverlaySize} from './utils';
 import {DeepClone} from '@paraview/lib';
 import GlobalContext from "@para-ui/core/GlobalContext";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
@@ -30,7 +30,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         allowClear = false,
         className,
         style,
-        maxHeight = 360,
+        maxHeight,
         popoverClassName,
         size = 'medium',
         popoverActions = null,
@@ -67,7 +67,8 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         label = '',
         labelTooltip,
         required = false,
-        emptyProps
+        emptyProps,
+        toggleSelectedOnSingle = false
     } = props;
 
     const {
@@ -193,25 +194,14 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     };
 
     //设置容器宽高
-    const setPopoverWH = () => {
-        let w = 'auto', h = 360;
+    const setPopoverWH = (): React.CSSProperties => {
+        let w = 'auto';
         if (selectRef.current) w = selectRef.current.offsetWidth + 'px';
-        if (maxHeight) h = maxHeight;
-        let helpTextNode: any = selectRef.current?.nextSibling;
-        let helpTextStyle: React.CSSProperties = {};
-        if (helpTextNode) {
-            // helpTextStyle.marginTop = -helpTextNode.offsetHeight + 'px';
-        }
-        // let tmp = {};
-        // if (mode !== 'table') {
-        //     tmp = {minHeight: showSearch ? '236px' : '196px'};
-        // }
+        let overlayStyle = getOverlaySize(mode, isRemoteLoadRef.current, maxHeight);
         return {
             width: w,
-            [mode === 'table' ? 'height' : 'maxHeight']: `${h}px`,
             overflow: 'auto',
-            ...helpTextStyle,
-            // ...tmp
+            ...overlayStyle
         };
     };
 
@@ -259,7 +249,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         }
         setCheckList(opts);
         let cloneList = DeepClone(checkList);
-        if (checkable === false)  //单选
+        if (!checkable)  //单选
             onChange?.(opts[0], cloneList[0]);
         else
             onChange?.(opts, cloneList);
@@ -533,6 +523,10 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         };
         //处理table radio
         const handleTableRadio = (keys: any, values: any) => {
+            if (!checkable) { //单选时关闭下拉框，点击自己不取消
+                handlePopoverClose(null);
+                if (checkKeys.includes(keys)) return;
+            }
             handleChecked([keys], [values]);
         };
 
@@ -567,9 +561,13 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         };
         //处理tree nodes
         const handleTreeCheck = (checkedKeys: any, info: any) => {
-            if (mode === 'list' && !checkable) { //list模式单选时关闭先下拉框
+            if (!checkable) { //单选时
                 handlePopoverClose(null);
+                if (!toggleSelectedOnSingle) {
+                    if (checkKeys.includes(info.node?.key)) return;
+                }
             }
+
             let nodes: any = info.checkedNodes;
             if (!checkable) { //单选
                 if (checkedKeys?.length)
@@ -589,12 +587,13 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 <Tree
                     {...reqOpts}
                     {...TreeProps}
+                    style={{position: 'static', ...TreeProps?.style}}
                     emptyProps={{size: 'small', ...emptyProps}}
                     // requestCallback={treeRequestCallback}
                     replaceFields={mergedReplaceF}
                     checkable={checkable}
                     radioable={!checkable}
-                    showRadio={mode !== 'list'}
+                    showRadio={false}
                     selectable={mode !== 'list'}
                     checkedKeys={checkKeys}
                     onCheck={handleTreeCheck}

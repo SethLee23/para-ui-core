@@ -3,8 +3,8 @@ import DeleteIcon from '@para-ui/icons/Delete';
 import TextIcon from "@para-ui/icons/Text";
 import PhotoIcon from "@para-ui/icons/Photo";
 import {UploadListProps, UploadFile} from '../interface';
-import './index.scss';
 import clsx from "clsx";
+import './index.scss';
 
 //UploadList
 export const UploadList: FunctionComponent<UploadListProps> = (props: UploadListProps) => {

@@ -58,3 +58,29 @@ export const isRemoteLoad = (mode: string, props: any) => {
     }
     return !(props && Array.isArray(props.treeData));
 };
+
+export const getOverlaySize = (mode: string, isRemoteLoad: boolean = false, maxHeight?: number) => {
+    let screenH = 720;
+    let treeOverlay = `${maxHeight || 254}px`;
+    let listOverlay = `${maxHeight || 232}px`;
+    // let largeScreenH = 880;
+    let largeTreeOverlayH = `${maxHeight || 338}px`;
+    let largeListOverlayH = `${maxHeight || 304}px`;
+    let clientH = document.documentElement.clientHeight;
+
+    if (mode === 'tree') { //tree
+        if (clientH <= screenH) { //小屏幕
+            return isRemoteLoad ? {height: treeOverlay} : {maxHeight: treeOverlay};
+        }
+        //大屏幕
+        return isRemoteLoad ? {height: largeTreeOverlayH} : {maxHeight: largeTreeOverlayH};
+    } else if (mode === 'list') { //list
+        if (clientH <= screenH) {
+            return isRemoteLoad ? {height: listOverlay} : {maxHeight: listOverlay};
+        }
+        return isRemoteLoad ? {height: largeListOverlayH} : {maxHeight: largeListOverlayH};
+    } else { //table
+        return {height: `${maxHeight || 360}px`};
+    }
+
+};

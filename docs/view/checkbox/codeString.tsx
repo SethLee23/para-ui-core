@@ -18,6 +18,7 @@ import Checkbox from '@para-ui/core/Checkbox';
     indeterminate={true}
 />
 <br />
+<br />
 <Checkbox
     label="默认"
     disabled={true}
@@ -31,57 +32,85 @@ import Checkbox from '@para-ui/core/Checkbox';
     label="半选"
     indeterminate={true}
     disabled={true}
+/>
+<br />
+<br />
+<Checkbox
+    label="默认"
+    labelTooltip={{tooltip: '帮组提示'}}
+/>
+<Checkbox
+    label="选中"
+    checked={true}
+    labelTooltip={{tooltip: '帮组提示'}}
+/>
+<Checkbox
+    label="半选"
+    indeterminate={true}
+    labelTooltip={{tooltip: '帮组提示'}}
+/>
+<br />
+<br />
+<Checkbox
+    label="默认"
+    disabled={true}
+    labelTooltip={{tooltip: '帮组提示'}}
+/>
+<Checkbox
+    label="选中"
+    checked={true}
+    disabled={true}
+    labelTooltip={{tooltip: '帮组提示'}}
+/>
+<Checkbox
+    label="半选"
+    indeterminate={true}
+    disabled={true}
+    labelTooltip={{tooltip: '帮组提示'}}
+/>
+<br />
+<br />
+<Checkbox
+    label="默认"
+    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
+/>
+<Checkbox
+    label="选中"
+    checked={true}
+    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
+/>
+<Checkbox
+    label="半选"
+    indeterminate={true}
+    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
+/>
+<br />
+<br />
+<Checkbox
+    label="默认"
+    disabled={true}
+    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
+/>
+<Checkbox
+    label="选中"
+    checked={true}
+    disabled={true}
+    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
+/>
+<Checkbox
+    label="半选"
+    indeterminate={true}
+    disabled={true}
+    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
 />
 <br/>
+<br/>
+<Checkbox
+    label="默认默认默认默认默认"
+    style={{width: '100px'}}
+/>
 <Checkbox
     label="默认"
-    labelTooltip={{tooltip: '帮组提示'}}
-/>
-<Checkbox
-    label="选中"
-    checked={true}
-    labelTooltip={{tooltip: '帮组提示'}}
-/>
-<Checkbox
-    label="半选"
-    indeterminate={true}
-    labelTooltip={{tooltip: '帮组提示'}}
-/>
-<br />
-<Checkbox
-    label="默认"
-    disabled={true}
-    labelTooltip={{tooltip: '帮组提示'}}
-/>
-<Checkbox
-    label="选中"
-    checked={true}
-    disabled={true}
-    labelTooltip={{tooltip: '帮组提示'}}
-/>
-<Checkbox
-    label="半选"
-    indeterminate={true}
-    disabled={true}
-    labelTooltip={{tooltip: '帮组提示'}}
-/>
-<br />
-<Checkbox
-    label="默认"
-    disabled={true}
-    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
-/>
-<Checkbox
-    label="选中"
-    checked={true}
-    disabled={true}
-    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
-/>
-<Checkbox
-    label="半选"
-    indeterminate={true}
-    disabled={true}
-    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
 />
 `;
 

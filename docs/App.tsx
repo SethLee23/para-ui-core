@@ -5,7 +5,7 @@ import Router from './Router';
 import Menu from './components/layout/menu';
 import Header from './components/layout/header';
 import locales, {languages, defaultLocale, saveDefaultLocale} from './locale/index'
-import ParaUIProvider from "@para-ui/core/ParauiProvider";
+import ParaUIProvider from "src/ParauiProvider";
 import Container from "src/Container";
 import {Message} from 'src/Message';
 import {Confirm} from 'src/Modal';
@@ -65,8 +65,9 @@ function App(props: IProps) {
                                 selected: '已选中'
                             },
                             Table: {
-                                reset: '重置',
-                                determine: '确定'
+                                empty: '清空',
+                                determine: '确定',
+                                restoreDefault: '恢复默认'
                             },
                             ComboSelect: {
                                 searchPlaceholder: '请输入',
@@ -158,8 +159,9 @@ function App(props: IProps) {
                                 selected: 'Selected'
                             },
                             Table: {
-                                reset: 'Reset',
-                                determine: 'Ok'
+                                empty: 'Empty',
+                                determine: 'Ok',
+                                restoreDefault: 'Restore default'
                             },
                             ComboSelect: {
                                 searchPlaceholder: 'Please enter',

@@ -64,6 +64,12 @@ const apiData: RowsData = [
         default: 'true'
     },
     {
+        name: 'toggleSelectedOnSingle',
+        desc: '单选时可切换选中值 checkable 为 false 时有效',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
         name: 'value',
         desc: '当前选中值',
         type: `{ disabled?: boolean; closable?: boolean; [key: string]: any; }[]
