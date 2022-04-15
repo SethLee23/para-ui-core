@@ -29,6 +29,12 @@ const apiData: RowsData = [
         default: 'true'
     },
     {
+        name: 'allowClear',
+        desc: '是否显示清空按钮',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
         name: 'input',
         desc: '可输入回车',
         type: 'boolean',

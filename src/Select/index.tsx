@@ -20,6 +20,7 @@ import localeJson from './lang';
 import GlobalContext from "@para-ui/core/GlobalContext";
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 import './index.scss';
+import CloseCircle from "@para-ui/icons/CloseCircle";
 
 export interface SelectProps {
     /** 样式class */
@@ -28,6 +29,8 @@ export interface SelectProps {
     style?: React.CSSProperties;
     /** 是否显示下拉 */
     showSelect?: boolean;
+    /** 是否显示清空按钮 */
+    allowClear?: boolean;
     /** 空状态属性 */
     emptyProps?: EmptyProps;
     /** 大小 */
@@ -129,6 +132,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         className,
         style,
         showSelect = true,
+        allowClear = true,
         emptyProps,
         size = 'large',
         labelMode = 'outside',
@@ -536,6 +540,8 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         if (multiple) str += ' select-multiple';
         if (overLineCom) str += ' select-over-line'; // 可输入,换行
         if (showSelect) str += ' select-show-select';
+        if (valueCom.length > 0) str += ' paraui-select-value';
+        if (allowClear) str += ' paraui-select-allow-clear';
         return str;
     }
 
@@ -915,6 +921,41 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         )
     }, [multiple, showText, valueCom, morePos, listJson, disabled, onChange, searchValue, search, searchModel, input, searchInputProps])
 
+    const clickClean = (e: any) => {
+        e.stopPropagation();
+        let val: any = '';
+        const valCom: any = [];
+        if (multiple) {
+            val = [];
+            // 判断多选的时候,有部分数据被禁用,禁用的数据不可删除
+            if (disabled instanceof Array) {
+                for (let i = 0, l = valueCom.length; i < l; i++) {
+                    const valueComItem = valueCom[i];
+                    if (disabled.indexOf(valueComItem) !== -1) {
+                        val.push(valueComItem);
+                        valCom.push(valueComItem);
+                    }
+                }
+            }
+        }
+        if (props.value === undefined) {
+            setValueCom(valCom);
+        }
+        onChange && onChange(val, e);
+        setOpen(false);
+    }
+
+    // 清空内容
+    const clearRender = () => {
+        if (valueCom.length > 0 && disabled !== true && allowClear) {
+            return (
+                <span className="clean-up-icon" onClick={clickClean}>
+                    <CloseCircle />
+                </span>
+            )
+        }
+    }
+
     // 主体内容
     const ContentMemo = useMemo(() => {
         return (
@@ -926,14 +967,18 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 {/* 内标题 */}
                 {InsideMemo}
                 {/* 图标 */}
-                {showSelect && <span className="select-svg"><Down /></span>}
+                <span className="select-svg">
+                        <Down />
+                    {clearRender()}
+                </span>
                 {/* 单选 */}
                 {RadioMemo}
                 {/* 多选 */}
                 {CheckMemo}
             </div>
         )
-    }, [posDom, showText, labelMode, placeholder, label, labelSign, required, overLineCom, listJson, valueCom, showName, multiple, morePos, disabled, onChange, searchValue, searchModel, input, showSelect, searchInputProps])
+    }, [posDom, showText, labelMode, placeholder, label, labelSign, required, overLineCom, listJson, valueCom, showName,
+        multiple, morePos, disabled, onChange, searchValue, searchModel, input, showSelect, searchInputProps])
 
     // 下拉框popover 列表
     const SelectPopoverListMemo = useMemo(() => {

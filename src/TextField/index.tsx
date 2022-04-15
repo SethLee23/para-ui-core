@@ -11,6 +11,7 @@ import Label, {LabelTooltipProps} from '../Label';
 import HelperText from '../HelperText';
 import Visibility from '@para-ui/icons/PreviewOpen';
 import VisibilityOff from '@para-ui/icons/PreviewClose';
+import CloseCircle from "@para-ui/icons/CloseCircle";
 import {UUID} from '@paraview/lib';
 import './index.scss'
 
@@ -61,6 +62,8 @@ export interface TextFieldProps {
     rightIcon?: ReactNode;
     /** 是否显示右边图标 */
     showRightIcon?: boolean;
+    /** 是否显示清空按钮 */
+    allowClear?: boolean;
     /** 长度限制 */
     limitLength?: number;
     /** 下拉框class */
@@ -120,6 +123,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         onClickIcon,
         rightIcon,
         showRightIcon = true,
+        allowClear = false,
         limitLength,
         fetchSuggestions,
         selectPopoverClass,
@@ -334,11 +338,13 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
      * @param val 搜索值
      */
     const fetchSuggestionsCom = (val: any) => {
-        setSelectLoading(true);
-        fetchSuggestions && fetchSuggestions(val, (data: any[]) => {
-            setSelectData(data || []);
-            setSelectLoading(false);
-        })
+        if (fetchSuggestions) {
+            setSelectLoading(true);
+            fetchSuggestions(val, (data: any[]) => {
+                setSelectData(data || []);
+                setSelectLoading(false);
+            })
+        }
     }
 
     /**
@@ -491,6 +497,28 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         />
     }
 
+    // 点击清楚按钮
+    const clickClean = () => {
+        const target: any = inputDom.current;
+        target.value = '';
+        if (props.value === undefined) {
+            setValueCom('');
+        }
+        onChange && onChange({target} as any);
+        fetchSuggestionsCom('');
+    }
+
+    // 清空内容
+    const clearRender = () => {
+        if (handValue() && !disabled && allowClear) {
+            return (
+                <span className="clean-up-icon" onClick={clickClean}>
+                <CloseCircle />
+            </span>
+            )
+        }
+    }
+
     // 中间主体
     const contentMemo = useMemo(() => {
         const handPlaceholderCon = () => {
@@ -515,6 +543,8 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                         )
                     }
                 </div>
+                {/* 清空内容 */}
+                {clearRender()}
                 {/* 限制长度 */}
                 {limitMemo}
                 {/* 图标 */}
@@ -522,7 +552,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
             </div>
         )
     }, [showText, isFocus, autoFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder,
-        label, disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onClickIcon])
+        label, disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onClickIcon, allowClear])
 
     // 搜索下拉内容
     const selectContentMemo = useMemo(() => {
@@ -583,7 +613,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         )
     }, [showText, isFocus, autoFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder, label,
         disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onSelect, selectPosDom, open,
-        selectPopoverClass, size, onClickIcon, selectData])
+        selectPopoverClass, size, onClickIcon, selectData, allowClear])
 
     // 外标题
     const outSideMemo = useMemo(() => {
@@ -622,6 +652,8 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         if (props.limitLength) str += ' text-field-limit-length';
         if (props.limitLength && valueCom && ((valueCom.toString()).length > props.limitLength)) str += ' text-field-limit';
         if (resize) str += ' text-field-resize';
+        if (handValue()) str += ' text-field-value';
+        if (allowClear) str += ' text-field-allow-clear';
         return str;
     }
 

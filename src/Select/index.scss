@@ -59,6 +59,31 @@
         font-size: 20px;
         transition: all .3s;
         color: $D2;
+        opacity: 0;
+      }
+
+      & > .clean-up-icon {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+
+        & > svg {
+          font-size: 16px;
+          transition: all .3s;
+          color: $D2;
+        }
+
+        &:hover {
+          & > svg {
+            color: $B2;
+          }
+        }
       }
     }
 
@@ -68,6 +93,7 @@
       font-size: $small;
       line-height: 1.43;
       color: $D1;
+      word-break: break-all;
     }
 
     // 单选输入框
@@ -149,6 +175,32 @@
         color: $D1;
         font-size: $small;
         cursor: pointer;
+      }
+    }
+  }
+
+  // 显示清空按钮
+  &.paraui-select-allow-clear {
+    & > .select-content {
+      padding-right: 40px;
+    }
+
+    // 有值
+    &.paraui-select-value {
+      & > .select-content {
+        &:hover {
+          & > .select-svg {
+            & > svg {
+              opacity: 0;
+              transition: all 0s;
+            }
+
+            & > .clean-up-icon {
+              opacity: 1;
+              transition: all .3s;
+            }
+          }
+        }
       }
     }
   }
@@ -355,7 +407,11 @@
   // 显示下拉
   &.select-show-select {
     & > .select-content {
-      padding-right: 40px;
+      & > .select-svg {
+        & > svg {
+          opacity: 1;
+        }
+      }
     }
   }
 }

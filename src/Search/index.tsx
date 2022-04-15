@@ -37,6 +37,8 @@ export interface SearchProps {
     rightIconExist?: boolean;
     /** 是否显示输入框右侧图标 */
     showRightIcon?: boolean;
+    /** 是否显示清空按钮 */
+    allowClear?: boolean;
     /** 改变值 */
     onChange?: (val: string, event: React.ChangeEvent<HTMLInputElement>) => void;
     /** 失去焦点 */
@@ -69,6 +71,7 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
         value,
         rightIcon,
         showRightIcon = true,
+        allowClear = true,
         rightIconExist = false,
         onChange,
         onBlur,
@@ -101,7 +104,6 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
     const clearIcon = () => {
         if (!showRightIcon) return '';
         if (rightIcon) return rightIcon;
-        return <CloseCircle />;
     }
 
     /**
@@ -202,6 +204,7 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
                 onKeyUp={onKeyUp}
                 onEnter={onEnter}
                 addonAfter={buttonDom()}
+                allowClear={allowClear}
             />
             {
                 showBtn && btnType === 'outside' && <Button

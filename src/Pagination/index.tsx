@@ -292,6 +292,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
                     value={currentRowsPerPageCom}
                     list={rowsPerPageCom}
                     onChange={clickRowsPerPage}
+                    allowClear={false}
                 />
             </div>
         )
