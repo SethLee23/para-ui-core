@@ -97,6 +97,9 @@ export * from './MultiBox';
 export { default as Notification } from './Notification';
 export * from './Notification';
 
+export { default as OperateBtn } from './OperateBtn';
+export * from './OperateBtn';
+
 export { default as PageHeader } from './PageHeader';
 export * from './PageHeader';
 
