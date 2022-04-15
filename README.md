@@ -1,6 +1,12 @@
 ## 版本: 2.1.23
 
     para-ui/core@2.1.23 发布
+        【Select】新增清空按钮,单选清空返回字符串,多选返回[]
+        【Textfield】输入流新增清空按钮
+
+## 版本: 2.1.23
+
+    para-ui/core@2.1.23 发布
         【ComboSelect】增加单选时自动关闭弹框
         【ComboSelect】增加toggleSelectedOnSingle属性设置切换选中值
         【ComboSelect】解决远程加载数据时浮层闪动问题，增加loading
