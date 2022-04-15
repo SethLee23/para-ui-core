@@ -8,11 +8,17 @@ import clsx from "clsx";
 import ErrorTip from "../ErroTip";
 import useFormatMessage from '../../GlobalContext/useFormatMessage';
 import localeJson from '../lang';
+import EditOutline from "@para-ui/icons/EditOutline";
 import './index.scss';
 
 export type ImageUploadProps = Omit<UploadProps, 'type'> & {
     /** 默认图片 showUploadList为false时有效 */
-    defaultImage?: string;
+    defaultImage?: {
+        /** 图片地址 */
+        imageUrl: string;
+        /** 图片名称 */
+        imageName?: string;
+    };
 };
 
 //ImageUpload
@@ -37,14 +43,17 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         stash = false,
         uploading = true,
         showLoading: loading = true,
-        defaultImage = '',
+        defaultImage = {imageUrl: ''},
         ...restProps
     } = props;
     const intl = useFormatMessage('Upload', localeJson);
     const [uploadFileList, setUploadFileList] = useState<UploadFile[]>(defaultFileList); //文件列表
     const [showLoading, setShowLoading] = useState<boolean>(false); //upload loading
     const [errTip, setErrTip] = useState<boolean>(false); //upload error tip
-    const [imageUrl, setImageUrl] = useState<string>(!showUploadList ? defaultImage : ''); //不显示列表时上传的图片
+    const [avatar, setAvatar] = useState<{ imageUrl: string; imageName: string; }>(() => ({ //不显示列表时上传头像
+        imageUrl: defaultImage.imageUrl,
+        imageName: defaultImage.imageName ?? ''
+    }));
     const {showRemoveIcon, removeIcon} = typeof showUploadList === 'boolean' ? ({} as IShowUploadList) : showUploadList; //显示上传列表
     const {uploadErrorMsg = intl({id: 'uploadError'}), leaveDelay = 2000} = typeof showUploadError === 'boolean' ? {} : showUploadError; //错误信息提示
 
@@ -98,7 +107,9 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
             if (file) {
                 let imageUrl = await readerFileAsDataUrl(file);
                 file.dataUrl = imageUrl;
-                setImageUrl(imageUrl);
+                avatar.imageUrl = imageUrl;
+                avatar.imageName = file.name;
+                setAvatar({...avatar});
             }
             onChange?.(cloneList);
             return;
@@ -199,12 +210,13 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
 
     //渲染内容
     const renderUploadContent = () => {
-        if (imageUrl && !showLoading) {
+        if (!showUploadList && avatar.imageUrl && !showLoading) {
             return (
                 <div className={'paraui-upload-img-wrapper'}>
-                    <img src={imageUrl} alt="avatar"/>
+                    <img src={avatar.imageUrl} alt={avatar.imageName}/>
+                    <span className={"paraui-upload-img-wrapper-name"}>{avatar.imageName}</span>
                     <span className={'paraui-upload-img-wrapper-action'}>
-                         更换
+                         <EditOutline/>
                     </span>
                 </div>
             );

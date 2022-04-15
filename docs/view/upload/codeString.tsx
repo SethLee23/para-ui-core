@@ -60,7 +60,10 @@ const onChange = (files: UploadFile[]) => {
 };
 
 <ImageUpload
-    defaultImage={'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png'}
+    defaultImage={{
+        imageUrl: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+        imageName: 'avatar'
+    }}
     showUploadList={false}
     stash={true}
     beforeUpload={(file) => false}
