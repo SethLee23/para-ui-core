@@ -138,6 +138,12 @@ const apiData: RowsData = [
         default: 'true'
     },
     {
+        name: 'allowClear',
+        desc: '是否显示清空按钮',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
         name: 'limitLength',
         desc: '长度限制',
         type: 'number',

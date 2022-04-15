@@ -165,6 +165,7 @@ export const Transfer = (
                     onSearch(e, 'left')
                 }}
                 // onEnter={onEnter}
+                allowClear={false}
             />
             <div className="context">
                 {
@@ -215,6 +216,7 @@ export const Transfer = (
                 onChange={(e) => {
                     onSearch(e, 'right')
                 }}
+                allowClear={false}
                 // onEnter={onEnter}
             />
             <div className="context">

@@ -77,6 +77,12 @@ const apiData: RowsData = [
         default: 'true'
     },
     {
+        name: 'allowClear',
+        desc: '是否显示清空按钮',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
         name: 'onChange',
         desc: '改变值',
         type: '(val: string, event: React.ChangeEvent<HTMLInputElement>) => void'
