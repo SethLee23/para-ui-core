@@ -4,8 +4,8 @@
        【ComboSelect】修改为默认显示清除图标且修改样式
        【Tabs】修复滚动时新增按钮遮挡问题
        【webpack】增加 sync: true 配置
-        Select】新增清空按钮,单选清空返回字符串,多选返回[]
-        Textfield】输入流新增清空按钮
+       【Select】新增清空按钮,单选清空返回字符串,多选返回[]
+       【Textfield】输入流新增清空按钮
 
 ## 版本: 2.1.23
 
