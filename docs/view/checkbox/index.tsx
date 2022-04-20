@@ -36,7 +36,7 @@ const ParaCheckbox: FunctionComponent = () => {
     }
 
     return (
-        <div className={'paraui-checkbox-demo'}>
+        <div className={'paraui-checkbox-demo paraui-form'}>
             <Title name={'复选框'}>代码演示</Title>
             <CodeBox
                 code={basicCheckbox}

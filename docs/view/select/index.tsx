@@ -111,7 +111,7 @@ const ParaSelect: FunctionComponent = () => {
     }
 
     return (
-        <div className={'paraui-select-demo'}>
+        <div className={'paraui-select-demo paraui-form'}>
             <Title name={'下拉框'}>代码演示</Title>
             <CodeBox
                 code={basicSelect}

@@ -89,7 +89,7 @@ const ParaDatePicker: FunctionComponent = () => {
     };
 
     return (
-        <div className={'paraui-datePicker-demo'}>
+        <div className={'paraui-datePicker-demo paraui-form'}>
             <Title name={'日期选择框'}>代码演示</Title>
             <CodeBox code={basicDatePicker} title={'基本'} description={'最简单的用法，在浮层中可以选择或者输入日期。'}>
                 <section className={'datePicker-code'}>

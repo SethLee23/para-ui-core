@@ -45,7 +45,7 @@ const ParaMultiBox: FunctionComponent = () => {
     }
 
     return (
-        <div className={'paraui-multi-box-demo'}>
+        <div className={'paraui-multi-box-demo paraui-form'}>
             <Title name={'多值框'}>代码演示</Title>
             <CodeBox
                 code={basicMultiBox}
