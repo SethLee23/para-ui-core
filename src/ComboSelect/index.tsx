@@ -2,7 +2,7 @@ import React, {FunctionComponent, useState, useEffect, useRef, useMemo, useImper
 import Down from '@para-ui/icons/Down';
 import SearchIcon from '@para-ui/icons/Search';
 import CloseIcon from '@para-ui/icons/Close';
-import CloseCircleF from "@para-ui/icons/CloseCircleF";
+import CloseCircle from "@para-ui/icons/CloseCircle";
 import Table from '../Table';
 import Tree from '../Tree';
 import Button from "../Button";
@@ -27,7 +27,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         searchPlaceholder,
         maxCount,
         disabled = false,
-        allowClear = false,
+        allowClear = true,
         className,
         style,
         maxHeight,
@@ -625,7 +625,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
             {
                 hasAllClear &&
                 <span className={'paraui-comboselect-clear'} onClick={handleAllClear}>
-                                <CloseCircleF/>
+                                <CloseCircle/>
                                 </span>
             }
             {renderPlaceholder()}

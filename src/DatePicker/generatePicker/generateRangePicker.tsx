@@ -1,6 +1,5 @@
 import React from 'react';
 import clsx from 'clsx';
-import CloseCircleFilled from '@para-ui/icons/CloseCircleF';
 import CloseCircleOutlined from '@para-ui/icons/CloseCircle';
 import PickerArrowIcon from '@para-ui/icons/SortRight';
 import DateIcon from '@para-ui/icons/Calendar';
@@ -95,9 +94,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                         placeholder={getRangePlaceholder(picker, locale, placeholder)}
                         suffixIcon={picker === 'time' ? <TimeIcon/> :
                             <DateIcon className='picker-icon'/>}
-                        clearIcon={picker === 'time' ? <CloseCircleOutlined/> :
-                            <CloseCircleFilled/>
-                        }
+                        clearIcon={<CloseCircleOutlined/>}
                         allowClear
                         {...restProps}
                         {...additionalOverrideProps}

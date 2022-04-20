@@ -42,6 +42,25 @@
       display: flex;
       flex-grow: 1;
 
+      & > .clean-up-icon {
+        display: flex;
+        height: 100%;
+        align-items: center;
+        margin-right: 12px;
+        cursor: pointer;
+
+        & svg {
+          color: $D2;
+          font-size: 16px;
+        }
+
+        &:hover {
+          & svg {
+            color: $B2;
+          }
+        }
+      }
+
       & > .right-icon {
         display: flex;
         height: 100%;
@@ -157,10 +176,19 @@
     }
   }
 
+  // 存在清空按钮
+  &.text-field-clean-up {
+  }
+
   // 多行
   &.text-field-multiline {
     & > .text-field-content {
       & .text-field-content-within {
+
+        & > .clean-up-icon {
+          display: none;
+        }
+
         & > .length-limit {
           position: absolute;
           height: 22px;
@@ -451,8 +479,9 @@
       }
     }
   }
+
   // 有下拉值
-  &.paraui-text-field-select-data{
+  &.paraui-text-field-select-data {
     &.paraui-tooltip {
       padding: 8px 0;
     }

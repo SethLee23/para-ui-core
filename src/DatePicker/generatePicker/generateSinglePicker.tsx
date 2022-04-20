@@ -3,7 +3,6 @@ import clsx from 'clsx';
 import RCPicker from 'rc-picker';
 import {PickerMode} from 'rc-picker/lib/interface';
 import {GenerateConfig} from 'rc-picker/lib/generate/index';
-import CloseCircleFilled from '@para-ui/icons/CloseCircleF';
 import CloseCircleOutlined from '@para-ui/icons/CloseCircle';
 import DateIcon from '@para-ui/icons/Calendar';
 import TimeIcon from '@para-ui/icons/Time';
@@ -113,9 +112,7 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                             suffixIcon={mergedPicker === 'time' ? <TimeIcon/> :
                                 <DateIcon/>
                             }
-                            clearIcon={mergedPicker === 'time' ? <CloseCircleOutlined/> :
-                                <CloseCircleFilled/>
-                            }
+                            clearIcon={<CloseCircleOutlined/>}
                             allowClear
                             {...additionalProps}
                             {...restProps}

@@ -11,7 +11,8 @@ import {
     passwordTextField,
     lengthTextField,
     searchTextField,
-    multilineTextField
+    multilineTextField,
+    allowClearTextField
 } from './codeString';
 import apiData from './api';
 import './index.scss';
@@ -74,7 +75,7 @@ const ParaTextField: FunctionComponent = () => {
     }
 
     return (
-        <div className={'paraui-text-field-demo'}>
+        <div className={'paraui-text-field-demo paraui-form'}>
             <Title name={'输入框'}>代码演示</Title>
             <CodeBox
                 code={basicTextField}
@@ -230,6 +231,36 @@ const ParaTextField: FunctionComponent = () => {
                 />
             </CodeBox>
             <CodeBox
+                code={allowClearTextField}
+                title={'显示清空按钮'}
+                description={'显示清空按钮。'}
+            >
+                <TextField
+                    label={'输入框'}
+                    placeholder={'请输入'}
+                    allowClear={true}
+                />
+                <TextField
+                    label={'输入框'}
+                    placeholder={'请输入'}
+                    rightIcon={<Users />}
+                    allowClear={true}
+                />
+                <TextField
+                    label="请输入"
+                    placeholder={'请输入'}
+                    addonBefore={'http://'}
+                    addonAfter={'.com'}
+                    allowClear={true}
+                />
+                <TextField
+                    label={'输入框'}
+                    placeholder={'请输入'}
+                    limitLength={10}
+                    allowClear={true}
+                />
+            </CodeBox>
+            <CodeBox
                 code={searchTextField}
                 title={'模糊匹配'}
                 description={'分为本地搜索,远程搜索。'}
@@ -266,6 +297,7 @@ const ParaTextField: FunctionComponent = () => {
                     label={'多行文本'}
                     placeholder="请输入"
                     multiline={true}
+                    allowClear={false}
                 />
                 <TextField
                     label={'多行文本'}

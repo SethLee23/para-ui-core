@@ -59,6 +59,7 @@ if (isEnvDevelopment || buildDocs) {
         test: /\.(ts|tsx|js|jsc)?$/,
         loader: "swc-loader",
         options: {
+            sync: true,
             jsc: {
                 parser: {
                     syntax: 'typescript',

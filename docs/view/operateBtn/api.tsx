@@ -23,6 +23,12 @@ const apiData: RowsData = [
         default: 'bottom-start'
     },
     {
+        name: 'key',
+        desc: 'listItem索引下标',
+        type: 'string',
+        default: 'key'
+    },
+    {
         name: 'size',
         desc: '大小',
         type: '\'small\' | \'medium\' | \'large\'',
@@ -52,8 +58,8 @@ const apiData: RowsData = [
     },
     {
         name: 'onClick',
-        desc: '点击事件, 如果listItem里面存在onClick事件,则不触发改事件',
-        type: '(item: OperateBtnListProps, e: any) => void'
+        desc: '点击事件, 如果listItem里面存在onClick事件,则不触发改事件, Promise返回false,表示结束loading',
+        type: '(item: OperateBtnListProps, e: any) => void | Promise<boolean | any>'
     },
 ];
 
@@ -73,6 +79,11 @@ export const apiDataItem: RowsData = [
         desc: '定位方向',
         type: 'top-start | bottom-end | bottom-start | bottom | left-end | left-start | left | right-end | right-start | right | top-end | top',
         default: 'bottom-start'
+    },
+    {
+        name: 'key',
+        desc: '唯一值',
+        type: 'string'
     },
     {
         name: 'label',
@@ -103,8 +114,8 @@ export const apiDataItem: RowsData = [
     },
     {
         name: 'onClick',
-        desc: '点击事件, 如果listItem里面存在onClick事件,则不触发改事件',
-        type: '(item: OperateBtnListProps, e: any) => void'
+        desc: '点击事件, 如果listItem里面存在onClick事件,则不触发改事件,Promise返回false,表示结束loading',
+        type: '(item: OperateBtnListProps, e: any) => void | Promise<boolean | any>'
     },
 ];
 

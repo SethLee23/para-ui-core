@@ -37,7 +37,7 @@ const ParaRadio: FunctionComponent = () => {
     }
 
     return (
-        <div className={'paraui-radio-demo'}>
+        <div className={'paraui-radio-demo paraui-form'}>
             <Title name={'单选框'}>代码演示</Title>
             <CodeBox
                 code={basicRadio}

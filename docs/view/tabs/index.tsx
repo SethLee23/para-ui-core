@@ -107,7 +107,7 @@ const ParaTabs: FunctionComponent = () => {
                       value={value}
                       editable
                       showAdd
-                      showPopConfirm
+                      variant={'scrollable'}
                       onChange={handleChange}
                       onEdit={handleEdit}
                       onAdd={handleAdd}
@@ -115,8 +115,7 @@ const ParaTabs: FunctionComponent = () => {
             </CodeBox>
             <CodeBox code={tabsScrollable} title={'滚动'} description={'可滚动容纳更多标签。'}>
                 <section style={{width: '500px'}}>
-                    <Tabs data={dataScroll} value={value} onChange={handleChange} variant={'scrollable'}
-                          scrollButtons={'on'}/>
+                    <Tabs data={dataScroll} value={value} onChange={handleChange} variant={'scrollable'}/>
                 </section>
             </CodeBox>
             <CodeBox code={cardTabs} title={'卡片式页签'} description={'提供卡片式页签样式。'}>

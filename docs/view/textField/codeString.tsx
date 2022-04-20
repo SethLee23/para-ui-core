@@ -79,6 +79,16 @@ import TextField from '@para-ui/core/TextField';
 />
 `;
 
+export const allowClearTextField = `
+import TextField from '@para-ui/core/TextField';
+
+<TextField
+    label={'输入框'}
+    placeholder={'请输入'}
+    allowClear={true}
+/>
+`;
+
 export const addonTextField = `
 import TextField from '@para-ui/core/TextField';
 
