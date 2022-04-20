@@ -7,6 +7,9 @@
        【Select】新增清空按钮,单选清空返回字符串,多选返回[]
        【Textfield】输入流新增清空按钮
        【OperateBtn】新增loading功能
+       【form】增加className为paraui-form
+       【form组件】错误默认没有高度
+       【全局样式】新增className(paraui-form),在这个className下面的所有form组件,具有最小错误高度20px
 
 ## 版本: 2.1.23
 
