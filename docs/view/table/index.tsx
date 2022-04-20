@@ -25,36 +25,11 @@ import {
 import apiData, {apiHeadData} from './api';
 import './index.scss';
 
-const list: OperateBtnListProps[] = [
-    {
-        label: '编辑',
-        icon: <EditOutline />,
-        onClick: (item: OperateBtnListProps) => {
-            console.log(item)
-        }
-    },
-    {
-        label: '查看',
-        disabled: true,
-        icon: <BlacklistAudit />
-    },
-    {
-        label: '删除',
-        icon: <Delete />,
-        danger: true
-    },
-    {
-        label: '清理'
-    },
-    {
-        label: '清理清理'
-    }
-]
-
 const ParaTable: FunctionComponent = () => {
     const [dataSource, setDataSource] = useState<any[]>([]);
     const [radioValue, setRadioValue] = useState<any>();
     const [checkValue, setCheckValue] = useState<any>([]);
+    const [loadingMapping, setLoadingMapping] = useState<any>({});
 
     useEffect(() => {
         const arr: any[] = [];
@@ -247,6 +222,52 @@ const ParaTable: FunctionComponent = () => {
         )
     }
 
+    const handBtnList = (row: any): OperateBtnListProps[] => {
+        return [
+            {
+                label: '编辑',
+                icon: <EditOutline />,
+                onClick: async (item: OperateBtnListProps) => {
+                    console.log(row, item)
+                    const reslut: boolean = await new Promise((resolve, reject) => {
+                        setTimeout(() => {
+                            resolve(false);
+                        }, 2000)
+                    })
+                    return reslut;
+                }
+            },
+            {
+                key: 'view',
+                label: '查看',
+                icon: <BlacklistAudit />,
+                onClick: (item: OperateBtnListProps) => {
+                    console.log(row, item)
+                    const loadingJson = loadingMapping[row.key] || {};
+                    loadingJson.view = true;
+                    loadingMapping[row.key] = loadingJson;
+                    setLoadingMapping({...loadingMapping});
+                    setTimeout(() => {
+                        loadingJson.view = false;
+                        loadingMapping[row.key] = loadingJson;
+                        setLoadingMapping({...loadingMapping});
+                    }, 1000)
+                }
+            },
+            {
+                label: '删除',
+                icon: <Delete />,
+                danger: true
+            },
+            {
+                label: '清理'
+            },
+            {
+                label: '清理清理'
+            }
+        ]
+    }
+
     return (
         <div className={'paraui-table-demo'}>
             <Title name={'表格'}>代码演示</Title>
@@ -271,7 +292,8 @@ const ParaTable: FunctionComponent = () => {
                 title={'操作列'}
                 description={<div>
                     <p>1. operateBtnRender 按钮配置。存在这个参数,操作列宽度将会设置168px</p>
-                    <p>2. 如果operate里面存在render参数, operateBtnRender失效。</p>
+                    <p>2. 如果operate里面存在render参数, operateBtnRender失效</p>
+                    <p>3. 具体其他用法,可以参考表格操作按钮(OperateBtn)这个组件</p>
                 </div>}
             >
                 <div style={{width: '100%', height: '600px'}}>
@@ -283,7 +305,8 @@ const ParaTable: FunctionComponent = () => {
                             label: '操作',
                             operateBtnRender: (row: any) => {
                                 return {
-                                    list: list
+                                    list: handBtnList(row),
+                                    loadingMapping: loadingMapping[row.key]
                                 };
                             }
                         }}

@@ -98,3 +98,68 @@ const clickBtn = (item: OperateBtnListProps) => {
 
 <OperateBtn list={list} onClick={clickBtn} />
 `;
+
+export const loadingOperateBtn = `
+import OperateBtn,{OperateBtnListProps} from '@para-ui/core/OperateBtn';
+const [loadingMapping, setLoadingMapping] = useState<any>({
+    view: false
+});
+
+const list: OperateBtnListProps[] = [
+    {
+        key: 'edit',
+        label: '编辑',
+        icon: <EditOutline />,
+        onClick: async (item: OperateBtnListProps) => {
+            const reslut: boolean = await new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    resolve(false);
+                }, 2000)
+            })
+            return reslut;
+        }
+    },
+    {
+        key: 'view',
+        label: '查看',
+        icon: <BlacklistAudit />
+    },
+    {
+        key: 'del',
+        label: '删除',
+        icon: <Delete />,
+        danger: true
+    },
+    {
+        key: 'clean',
+        label: '清理',
+        icon: <Accelerate />
+    }
+]
+
+const clickBtn = async (item: OperateBtnListProps) => {
+    if (item.key === 'view') {
+        setLoadingMapping({
+            view: true
+        })
+        setTimeout(() => {
+            setLoadingMapping({
+                view: false
+            })
+        }, 1000)
+        return;
+    }
+    const reslut: boolean = await new Promise((resolve, reject) => {
+        setTimeout(() => {
+            resolve(false);
+        }, 2000)
+    })
+    return reslut;
+}
+
+<OperateBtn
+    list={list}
+    onClick={clickBtn}
+    loadingMapping={loadingMapping}
+/>
+`;
