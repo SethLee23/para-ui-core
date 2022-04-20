@@ -28,7 +28,7 @@ const ParaInputNumber: FunctionComponent = () => {
     }
 
     return (
-        <div className={'paraui-input-number-demo'}>
+        <div className={'paraui-input-number-demo paraui-form'}>
             <Title name={'数字输入框'}>代码演示</Title>
             <CodeBox
                 code={basicInputNumber}

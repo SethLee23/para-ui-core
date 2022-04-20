@@ -1,9 +1,9 @@
-import React, {FunctionComponent} from 'react';
+import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import OperateBtn, {OperateBtnListProps} from 'src/OperateBtn';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicOperateBtn,clickOperateBtn} from './codeString';
+import {basicOperateBtn, clickOperateBtn, loadingOperateBtn} from './codeString';
 import apiData, {apiDataItem} from './api';
 import Delete from "@para-ui/icons/Delete";
 import EditOutline from "@para-ui/icons/EditOutline";
@@ -49,10 +49,65 @@ const list: OperateBtnListProps[] = [
     }
 ]
 
+const list1: OperateBtnListProps[] = [
+    {
+        key: 'edit',
+        label: '编辑',
+        icon: <EditOutline />,
+        onClick: async (item: OperateBtnListProps) => {
+            const reslut: boolean = await new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    resolve(false);
+                }, 2000)
+            })
+            return reslut;
+        }
+    },
+    {
+        key: 'view',
+        label: '查看',
+        icon: <BlacklistAudit />
+    },
+    {
+        key: 'del',
+        label: '删除',
+        icon: <Delete />,
+        danger: true
+    },
+    {
+        key: 'clean',
+        label: '清理',
+        icon: <Accelerate />
+    }
+]
+
 const ParaOperateBtn: FunctionComponent = () => {
+    const [loadingMapping, setLoadingMapping] = useState<any>({
+        view: false
+    });
 
     const clickBtn = (item: OperateBtnListProps) => {
         console.log(item, 'clickBtn')
+    }
+
+    const clickBtn1 = async (item: OperateBtnListProps) => {
+        if (item.key === 'view') {
+            setLoadingMapping({
+                view: true
+            })
+            setTimeout(() => {
+                setLoadingMapping({
+                    view: false
+                })
+            }, 1000)
+            return;
+        }
+        const reslut: boolean = await new Promise((resolve, reject) => {
+            setTimeout(() => {
+                resolve(false);
+            }, 2000)
+        })
+        return reslut;
     }
 
     return (
@@ -80,8 +135,24 @@ const ParaOperateBtn: FunctionComponent = () => {
             >
                 <OperateBtn list={list} onClick={clickBtn} />
             </CodeBox>
+            <CodeBox
+                code={loadingOperateBtn}
+                title={'loading'}
+                description={
+                    <>
+                        <p>1. 通过loadingMapping来自定义loading什么时候显示</p>
+                        <p>2. loadingMapping不存在的, 组件默认会有loading状态</p>
+                    </>
+                }
+            >
+                <OperateBtn
+                    list={list1}
+                    onClick={clickBtn1}
+                    loadingMapping={loadingMapping}
+                />
+            </CodeBox>
             <APITable data={apiData} />
-            <APITable data={apiDataItem} showApi={false} subTitle={'OperateBtnListProps'}/>
+            <APITable data={apiDataItem} showApi={false} subTitle={'OperateBtnListProps'} />
         </div>
     );
 };

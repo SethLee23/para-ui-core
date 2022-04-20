@@ -1,15 +1,16 @@
 ## 版本: 2.1.24
- 
+
      para-ui/core@2.1.24 发布
        【ComboSelect】修改为默认显示清除图标且修改样式
        【Tabs】修复滚动时新增按钮遮挡问题
+       【Tabs】修复tab项为空时关闭图标错位
        【webpack】增加 sync: true 配置
-       
-## 版本: 2.1.23
-
-    para-ui/core@2.1.23 发布
-        【Select】新增清空按钮,单选清空返回字符串,多选返回[]
-        【Textfield】输入流新增清空按钮
+       【Select】新增清空按钮,单选清空返回字符串,多选返回[]
+       【Textfield】输入流新增清空按钮
+       【OperateBtn】新增loading功能
+       【form】增加className为paraui-form
+       【form组件】错误默认没有高度
+       【全局样式】新增className(paraui-form),在这个className下面的所有form组件,具有最小错误高度20px
 
 ## 版本: 2.1.23
 

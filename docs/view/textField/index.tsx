@@ -75,7 +75,7 @@ const ParaTextField: FunctionComponent = () => {
     }
 
     return (
-        <div className={'paraui-text-field-demo'}>
+        <div className={'paraui-text-field-demo paraui-form'}>
             <Title name={'输入框'}>代码演示</Title>
             <CodeBox
                 code={basicTextField}

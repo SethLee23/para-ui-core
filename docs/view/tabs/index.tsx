@@ -108,7 +108,6 @@ const ParaTabs: FunctionComponent = () => {
                       editable
                       showAdd
                       variant={'scrollable'}
-                      showPopConfirm
                       onChange={handleChange}
                       onEdit={handleEdit}
                       onAdd={handleAdd}

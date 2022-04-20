@@ -543,6 +543,7 @@ const headData: HeadDataProps[] = [
 
 export const operateTable = `
 import Table,{HeadDataProps} from '@para-ui/core/Table';
+const [loadingMapping, setLoadingMapping] = useState<any>({});
 
 const headData: HeadDataProps[] = [
     {
@@ -597,6 +598,52 @@ const headData: HeadDataProps[] = [
     }
 ];
 
+const handBtnList = (row: any): OperateBtnListProps[] => {
+    return [
+        {
+            label: '编辑',
+            icon: <EditOutline />,
+            onClick: async (item: OperateBtnListProps) => {
+                console.log(row, item)
+                const reslut: boolean = await new Promise((resolve, reject) => {
+                    setTimeout(() => {
+                        resolve(false);
+                    }, 2000)
+                })
+                return reslut;
+            }
+        },
+        {
+            key: 'view',
+            label: '查看',
+            icon: <BlacklistAudit />,
+            onClick: (item: OperateBtnListProps) => {
+                console.log(row, item)
+                const loadingJson = loadingMapping[row.key] || {};
+                loadingJson.view = true;
+                loadingMapping[row.key] = loadingJson;
+                setLoadingMapping({...loadingMapping});
+                setTimeout(() => {
+                    loadingJson.view = false;
+                    loadingMapping[row.key] = loadingJson;
+                    setLoadingMapping({...loadingMapping});
+                }, 1000)
+            }
+        },
+        {
+            label: '删除',
+            icon: <Delete />,
+            danger: true
+        },
+        {
+            label: '清理'
+        },
+        {
+            label: '清理清理'
+        }
+    ]
+}
+
 <div style={{width: '100%', height: '600px'}}>
     <Table
         ctx={'demo'}
@@ -606,7 +653,8 @@ const headData: HeadDataProps[] = [
             label: '操作',
             operateBtnRender: (row: any) => {
                 return {
-                    list: list
+                    list: handBtnList(row),
+                    loadingMapping: loadingMapping[row.key]
                 };
             }
         }}
