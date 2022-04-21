@@ -2,6 +2,7 @@
 
      para-ui/core@2.1.24 发布
        【ComboSelect】修改为默认显示清除图标且修改样式
+       【DatePicker,RangePicker】替换清除图标
        【Tabs】修复滚动时新增按钮遮挡问题
        【Tabs】修复tab项为空时关闭图标错位
        【webpack】增加 sync: true 配置
