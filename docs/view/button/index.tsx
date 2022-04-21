@@ -11,6 +11,7 @@ import './index.scss';
 
 //按钮
 const ParaButton: FunctionComponent = () => {
+    const [loading, setLoading] = React.useState(false);
 
     return (
         <div className={'paraui-button-demo'}>
@@ -83,6 +84,15 @@ const ParaButton: FunctionComponent = () => {
                     <Off/>
                 </Button.IconButton>
                 <Button.IconButton variant={'outlined'} loading>
+                    <Off/>
+                </Button.IconButton>
+                <Button.IconButton toolTipTitle={'测试'} variant={'text'} size={'small'} loading={loading}
+                                   onClick={() => {
+                                       setLoading(true)
+                                       setTimeout(() => {
+                                           setLoading(false)
+                                       }, 3000);
+                                   }}>
                     <Off/>
                 </Button.IconButton>
             </CodeBox>

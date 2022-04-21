@@ -1,13 +1,13 @@
 import React, {useState, useCallback, useMemo, useRef, forwardRef, FC, ReactNode} from 'react';
-import Modal from '../../Modal';
 import type Cropper from 'react-easy-crop';
 import type {ImgCropProps, RcFile} from './interface';
 import type {EasyCropHandle} from './EasyCrop';
 import {PREFIX, INIT_ZOOM, INIT_ROTATE} from './constants';
 import EasyCrop from './EasyCrop';
+import Modal from '../../Modal';
 import './index.scss';
 
-
+//图片裁剪组件
 export const ImgCrop: FC<ImgCropProps> = forwardRef<Cropper, ImgCropProps>((props, ref) => {
     const {
         aspect = 1,
@@ -15,19 +15,16 @@ export const ImgCrop: FC<ImgCropProps> = forwardRef<Cropper, ImgCropProps>((prop
         grid = false,
         quality = 0.4,
         fillColor = 'white',
-
         zoom = true,
         rotate = false,
         minZoom = 1,
         maxZoom = 3,
-
         modalTitle = '编辑图片',
         modalWidth,
         modalOk,
         modalCancel,
         onModalOk,
         onModalCancel,
-
         beforeCrop,
         onUploadFail,
         cropperProps,
@@ -37,7 +34,7 @@ export const ImgCrop: FC<ImgCropProps> = forwardRef<Cropper, ImgCropProps>((prop
     const [image, setImage] = useState<string>('');
     const fileRef = useRef<RcFile>();
     const beforeUploadRef = useRef<any>();
-    const resolveRef = useRef<ImgCropProps['onModalOk']>();
+    const resolveRef = useRef<any>();
     const rejectRef = useRef<(err: Error) => void>();
     //存储回调
     const cbRef = useRef<Pick<ImgCropProps, 'onModalOk' | 'onModalCancel' | 'beforeCrop' | 'onUploadFail'>>({});
@@ -66,8 +63,9 @@ export const ImgCrop: FC<ImgCropProps> = forwardRef<Cropper, ImgCropProps>((prop
                         }
 
                         fileRef.current = file;
-                        resolveRef.current = (newFile) => {
+                        resolveRef.current = (newFile: RcFile, flag: boolean = true) => {
                             cbRef.current.onModalOk?.(newFile);
+                            if (!flag) return resolve({cropFile: newFile, isUpload: flag});
                             resolve(newFile);
                         };
                         rejectRef.current = (uploadErr) => {
@@ -85,16 +83,6 @@ export const ImgCrop: FC<ImgCropProps> = forwardRef<Cropper, ImgCropProps>((prop
             }
         };
     }, [children]);
-
-
-    // Modal props
-    const modalProps = useMemo(() => {
-        const obj: Record<string, any> = {width: modalWidth, okText: modalOk, cancelText: modalCancel};
-        Object.keys(obj).forEach((key) => {
-            if (!obj[key]) delete obj[key];
-        });
-        return obj;
-    }, [modalCancel, modalOk, modalWidth]);
 
     //modal 关闭后操作
     const onClose = () => {
@@ -186,7 +174,7 @@ export const ImgCrop: FC<ImgCropProps> = forwardRef<Cropper, ImgCropProps>((prop
             }
 
             if (res === true) return resolveRef.current?.(newFile);
-            if (res === false) return rejectRef.current?.(new Error('not upload'));
+            if (res === false) return resolveRef.current?.(newFile, false);
             if (res && res instanceof Promise) {
                 try {
                     const passedFile = await res;
@@ -214,7 +202,9 @@ export const ImgCrop: FC<ImgCropProps> = forwardRef<Cropper, ImgCropProps>((prop
                     title={titleOfModal}
                     onOk={onOk}
                     onCancel={onCancel}
-                    {...modalProps}
+                    okText={modalOk}
+                    cancelText={modalCancel}
+                    contentWidth={modalWidth}
                 >
                     <EasyCrop
                         ref={easyCropRef}
@@ -243,5 +233,4 @@ export const ImgCrop: FC<ImgCropProps> = forwardRef<Cropper, ImgCropProps>((prop
 });
 
 export {ImgCropProps};
-
 export default ImgCrop;

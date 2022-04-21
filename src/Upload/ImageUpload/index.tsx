@@ -1,4 +1,4 @@
-import React, {FunctionComponent, useEffect, useState} from 'react';
+import React, {FunctionComponent, useEffect, useRef, useState} from 'react';
 import RcUpload from 'rc-upload';
 import UploadIcon from '@para-ui/icons/UploadFile';
 import LoadingIcon from '@para-ui/icons/Loading';
@@ -56,20 +56,23 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
     }));
     const {showRemoveIcon, removeIcon} = typeof showUploadList === 'boolean' ? ({} as IShowUploadList) : showUploadList; //显示上传列表
     const {uploadErrorMsg = intl({id: 'uploadError'}), leaveDelay = 2000} = typeof showUploadError === 'boolean' ? {} : showUploadError; //错误信息提示
+    const cropFileRef = useRef<RcFile>(); //裁剪文件
 
     //复写属性
     const overrideProps = {
         accept: 'image/*',
         ...restProps,
-        beforeUpload(file: RcFile, fileList: RcFile[]) {
+        beforeUpload: async (file: RcFile, fileList: RcFile[]) => {
             if (restProps.action && (loading && uploading)) setShowLoading(true);
-            let val = beforeUpload?.(file, fileList);
-            if (val === false) {
+            let result: any = await beforeUpload?.(file, fileList);
+            if (result === false) {
                 setShowLoading(false);
                 return false;
-            } else if (val instanceof Promise)
-                return val;
-            else
+            } else if (typeof result === 'object' && result) {
+                if (result instanceof File || result instanceof Blob) return result;
+                cropFileRef.current = result.cropFile;
+                return result.isUpload;
+            } else
                 return true;
         },
         onStart(file: RcFile) {
@@ -92,7 +95,13 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         },
         onBatchStart(fileList: { file: RcFile; parsedFile: Exclude<BeforeUploadFileType, boolean> }[]) {
             if (stash) {
-                const arr = fileList.map((_: any) => _.file);
+                if (cropFileRef.current) {
+                    const idx: number = fileList.findIndex((_: any) => _.file.uid === cropFileRef.current?.uid);
+                    if (idx > -1) {
+                        fileList.splice(idx, 1, {file: cropFileRef.current, parsedFile: cropFileRef.current});
+                    }
+                }
+                const arr = fileList.map((_: any) => _.parsedFile || _.file);
                 const mList = mergedFileList(arr);
                 onInternalChange(mList);
             }
@@ -111,7 +120,7 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
                 avatar.imageName = file.name;
                 setAvatar({...avatar});
             }
-            onChange?.(cloneList);
+            onChange?.([file]);
             return;
         }
         if (maxCount === 1) {

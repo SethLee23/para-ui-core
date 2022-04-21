@@ -3,6 +3,7 @@
 * @date 2022/4/20 下午4:44
 * @description
 */
+@import "../../Styles/theme";
 
 $PREFIX: paraui-img-crop;
 
@@ -53,11 +54,11 @@ $PREFIX: paraui-img-crop;
   }
 
   .#{$PREFIX}-control-zoom button {
-    font-size: 18px;
+    font-size: $large;
   }
 
   .#{$PREFIX}-control-rotate button {
-    font-size: 16px;
+    font-size: $medium;
 
     &:first-of-type {
       transform: rotate(-20deg);

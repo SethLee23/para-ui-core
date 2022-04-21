@@ -8,7 +8,6 @@ import React, {
     MutableRefObject,
 } from 'react';
 import Slider from '../../Slider';
-import Button from '../../Button';
 import Cropper from 'react-easy-crop';
 import type {Dispatch, SetStateAction, ForwardedRef} from 'react';
 import type {Point, Size, Area} from 'react-easy-crop/types';
@@ -71,13 +70,12 @@ const EasyCrop = forwardRef<EasyCropHandle, EasyCropProps>((props, ref) => {
         cropPixelsRef.current = croppedAreaPixels;
     }, []);
 
-    useImperativeHandle(ref,
-        () => ({
-            rotateVal,
-            setZoomVal,
-            setRotateVal,
-            cropPixelsRef,
-        }), [rotateVal]);
+    useImperativeHandle(ref, () => ({
+        rotateVal,
+        setZoomVal,
+        setRotateVal,
+        cropPixelsRef,
+    }), [rotateVal]);
 
     return (
         <>
