@@ -1,3 +1,8 @@
+## 版本: 2.1.25
+
+     para-ui/core@2.1.25 发布
+       【Select】修改allowClear参数默认为false,及默认不显示清空
+
 ## 版本: 2.1.24
 
      para-ui/core@2.1.24 发布
