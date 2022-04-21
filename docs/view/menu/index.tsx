@@ -27,6 +27,32 @@ const ParaMenu: FunctionComponent = () => {
             icon: <Application/>
         },
         {
+            label: "审计",
+            type: "audit",
+            path: "/audit",
+            icon: <Application/>,
+            children: [
+                {
+                    label: "审计1",
+                    type: "router",
+                    path: "/audit1",
+                    //icon: <Application/>,
+                    children: [
+                        {
+                            label: "审计1-1",
+                            type: "router",
+                            path: "/audit11",
+                        },
+                        {
+                            label: "审计1-2",
+                            type: "router",
+                            path: "/audit12",
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             label: "按钮",
             type: "router",
             path: "/button",

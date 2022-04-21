@@ -27,7 +27,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         searchPlaceholder,
         maxCount,
         disabled = false,
-        allowClear = true,
+        allowClear = false,
         className,
         style,
         maxHeight,

@@ -20,7 +20,7 @@ import apiData from './api';
 import {Post} from '@paraview/lib';
 import './index.scss';
 
-const {ImageUpload, Dragger} = Upload;
+const {ImageUpload, Dragger, ImgCrop} = Upload;
 
 //upload
 const ParaUpload: FunctionComponent = () => {
@@ -109,18 +109,20 @@ const ParaUpload: FunctionComponent = () => {
                 </ImageUpload>
             </CodeBox>
             <CodeBox code={updateAvatar} title={'更换头像'} description={'点击上传头像。'}>
-                <ImageUpload
-                    defaultImage={{
-                        imageUrl: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
-                        imageName: 'avatar'
-                    }}
-                    showUploadList={false}
-                    stash={true}
-                    beforeUpload={(file) => false}
-                    onChange={onChange}
-                >
-                    更换头像
-                </ImageUpload>
+                <ImgCrop rotate>
+                    <ImageUpload
+                        defaultImage={{
+                            imageUrl: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+                            imageName: 'avatar'
+                        }}
+                        showUploadList={false}
+                        stash={true}
+                        beforeUpload={(file) => false}
+                        onChange={onChange}
+                    >
+                        更换头像
+                    </ImageUpload>
+                </ImgCrop>
             </CodeBox>
             <CodeBox code={alreadyUploadList} title={'已上传的文件列表'} description={'使用 defaultFileList 设置已上传的内容。'}>
                 <Upload
