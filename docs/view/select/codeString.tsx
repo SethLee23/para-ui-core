@@ -8,6 +8,7 @@ import Select from '@para-ui/core/Select';
 import ButtonGroup from '@para-ui/core/ButtonGroup';
 
 const [size, setSize] = useState<any>('large');
+const [allowClear, setAllowClear] = useState<boolean>(false);
 
 const list: any[] = [
     {
@@ -81,6 +82,22 @@ const clickBtnSize = (item: any) => {
                 text: '大(large)',
                 value: 'large'
             },
+        ]}
+    />
+</div>
+<div style={{marginBottom: '20px'}}>
+    <ButtonGroup
+        mode={'text'}
+        onClick={clickBtnClean}
+        data={[
+            {
+                text: '清空',
+                value: 'true'
+            },
+            {
+                text: '无清空',
+                value: 'false'
+            }
         ]}
     />
 </div>
@@ -360,82 +377,3 @@ const fetchSuggestions = (val: string, cb: Function) => {
     />
 </div>
 `;
-
-export const inputSelect = `
-import Select from '@para-ui/core/Select';
-const [valueCheck, setValueCheck] = useState<any>([]);
-const [valueRadio, setValueRadio] = useState<any>('');
-
-const list: any[] = [
-    {
-        label: '选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1',
-        value: 1
-    },
-    {
-        label: 'casd234',
-        value: 'casd234'
-    },
-    {
-        label: 'casd434',
-        value: 'casd434'
-    },
-];
-
-const changeRadio = (val: any, e: any) => {
-    setValueRadio(val);
-}
-
-const changeCheck = (val: any, e: any) => {
-    setValueCheck(val);
-}
-
-<div className="paraui-select-demo-item">
-    <h3>单选</h3>
-    <Select
-        label="下拉框(回车输入)(超出不换行)"
-        placeholder="请选择"
-        list={list}
-        value={valueRadio}
-        onChange={changeRadio}
-        search={true}
-        input={true}
-        searchModel={"outside"}
-    />
-    <Select
-        label="下拉框(回车输入)(超出换行)"
-        placeholder="请选择"
-        list={list}
-        value={valueRadio}
-        onChange={changeRadio}
-        search={true}
-        input={true}
-        overLine={true}
-        searchModel={"inside"}
-    />
-</div>
-<div className="paraui-select-demo-item">
-    <h3>多选</h3>
-    <Select
-        label="下拉框(回车输入)(超出不换行)"
-        placeholder="请选择"
-        list={list}
-        value={valueCheck}
-        onChange={changeCheck}
-        search={true}
-        multiple={true}
-        input={true}
-        searchModel={"inside"}
-    />
-    <Select
-        label="下拉框(回车输入)(超出换行)"
-        placeholder="请选择"
-        list={list}
-        value={valueCheck}
-        onChange={changeCheck}
-        search={true}
-        multiple={true}
-        input={true}
-        searchModel={"outside"}
-    />
-</div>
-`

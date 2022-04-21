@@ -205,6 +205,43 @@
     }
   }
 
+  // 超出换行
+  &.select-over-line {
+    &.select-small {
+      & > .select-content {
+        height: inherit;
+        min-height: 28px;
+      }
+    }
+
+    &.select-medium {
+      & > .select-content {
+        height: inherit;
+        min-height: 32px;
+      }
+    }
+
+    &.select-large {
+      & > .select-content {
+        height: inherit;
+        min-height: 36px;
+      }
+    }
+  }
+
+  // 显示下拉
+  &.select-show-select {
+    & > .select-content {
+      padding-right: 40px;
+
+      & > .select-svg {
+        & > svg {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
   // 禁用
   &.select-disabled {
     & > .select-content {
@@ -375,41 +412,6 @@
         & > .check-search-outside {
           margin-top: 5px;
           height: 24px;
-        }
-      }
-    }
-  }
-
-  // 超出换行
-  &.select-over-line {
-    &.select-small {
-      & > .select-content {
-        height: inherit;
-        min-height: 28px;
-      }
-    }
-
-    &.select-medium {
-      & > .select-content {
-        height: inherit;
-        min-height: 32px;
-      }
-    }
-
-    &.select-large {
-      & > .select-content {
-        height: inherit;
-        min-height: 36px;
-      }
-    }
-  }
-
-  // 显示下拉
-  &.select-show-select {
-    & > .select-content {
-      & > .select-svg {
-        & > svg {
-          opacity: 1;
         }
       }
     }
