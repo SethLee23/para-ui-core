@@ -3,6 +3,8 @@
      para-ui/core@2.1.25 发布
        【Select】修改allowClear参数默认为false,及默认不显示清空
        【Menu】修改菜单收缩时候,只有一级的情况下,修改起交互效果,且可点击图标直接调整
+       【Upload】增加 ImgCrop 组件支持裁剪功能，结合Upload使用
+       【ComboSelect】修改allowClear属性默认值为false
 
 ## 版本: 2.1.24
 
