@@ -103,7 +103,7 @@ const VerticalMenuListItem: FunctionComponent<MenuChildrenProps> = (props: MenuC
             paddingRight: '12px'
         };
         if (level >= 0) {
-            json.paddingLeft = (level - 1) * 36 + 16 + 'px'
+            json.paddingLeft = (level - 1) * 32 + 16 + 'px'
         } else {
             json.paddingLeft = '16px';
         }
@@ -201,8 +201,13 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
             const anchorElDom: any = document.querySelector(`[data-menu-id=${anchorEl}]`);
             const reactDom: any = anchorElDom.getBoundingClientRect();
             let top = reactDom.top;
+            // 不是第一级的弹窗向上便宜8px
             if (level !== 1) {
                 top = top - 8;
+            }
+            // 第一级,且只有一级
+            if (handTooltip()) {
+                top = top + 4;
             }
             const bodyHeight: number = document.body.clientHeight;
             const selfHeight: number = boxRef.current.clientHeight;
@@ -222,6 +227,16 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
     }
 
     /**
+     * 判断是否是第一级,且没有子级
+     * */
+    const handTooltip = () => {
+        if (level === 1 && list.length === 1 && (!list[0].children || list[0].children.length === 0)) {
+            return true;
+        }
+        return false;
+    }
+
+    /**
      * 处理MenuPopover样式类名
      * @return {string}
      */
@@ -230,6 +245,10 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
         if (color) str += ' paraui-vertical-menu-item-popper-' + color;
         if (color === 'deep') str += ' paraui-scrollbar-small-deep';
         else str += ' paraui-scrollbar-small';
+        // 第一级,且只有一项
+        if (handTooltip()) {
+            str += ' paraui-vertical-menu-item-popper-tooltip';
+        }
         if (className) str += ' ' + className;
         return str;
     }
@@ -286,6 +305,7 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
      * 鼠标移入大容器
      * */
     const onMouseEnterBox = () => {
+        if (handTooltip()) return;
         if (level == 1) {
             // 关闭收缩按钮移出事件
             onMouseEnter && onMouseEnter();
@@ -298,6 +318,7 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
      * 鼠标移出大容器
      * */
     const onMouseLeaveBox = () => {
+        if (handTooltip()) return;
         clearTimeout(timerJson.leaveBox);
         timerJson.leaveBox = setTimeout(() => {
             if (level === 1) {
@@ -711,6 +732,17 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
     }
 
     /**
+     * 点击收缩菜单时候的按钮
+     * */
+    const clickShrinkMenu = (item: MenuChildrenProps) => () => {
+        if (!item.children || item.children.length === 0) {
+            const handItem = {...item};
+            delete handItem._paraui_menu_id;
+            onClickMenu && onClickMenu(handItem);
+        }
+    }
+
+    /**
      * 点击菜单
      * @param item {MenuChildrenProps | false} 当前项参数
      */
@@ -776,6 +808,7 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
                     onMouseLeave={mouseLeaveShrinkFunc(item)}
                     key={index}
                     data-menu-id={item._paraui_menu_id}
+                    onClick={clickShrinkMenu(item)}
                 >
                     <span>{handShrink(item)}</span>
                 </div>

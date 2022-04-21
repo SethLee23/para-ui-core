@@ -1,7 +1,16 @@
+## 版本: 2.1.25
+
+     para-ui/core@2.1.25 发布
+       【Select】修改allowClear参数默认为false,及默认不显示清空
+       【Menu】修改菜单收缩时候,只有一级的情况下,修改起交互效果,且可点击图标直接调整
+       【Upload】增加 ImgCrop 组件支持裁剪功能，结合Upload使用
+       【ComboSelect】修改allowClear属性默认值为false
+
 ## 版本: 2.1.24
 
      para-ui/core@2.1.24 发布
        【ComboSelect】修改为默认显示清除图标且修改样式
+       【DatePicker,RangePicker】替换清除图标
        【Tabs】修复滚动时新增按钮遮挡问题
        【Tabs】修复tab项为空时关闭图标错位
        【webpack】增加 sync: true 配置

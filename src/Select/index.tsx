@@ -132,7 +132,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         className,
         style,
         showSelect = true,
-        allowClear = true,
+        allowClear = false,
         emptyProps,
         size = 'large',
         labelMode = 'outside',
@@ -978,7 +978,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             </div>
         )
     }, [posDom, showText, labelMode, placeholder, label, labelSign, required, overLineCom, listJson, valueCom, showName,
-        multiple, morePos, disabled, onChange, searchValue, searchModel, input, showSelect, searchInputProps])
+        multiple, morePos, disabled, onChange, searchValue, searchModel, input, showSelect, searchInputProps, allowClear])
 
     // 下拉框popover 列表
     const SelectPopoverListMemo = useMemo(() => {

@@ -32,7 +32,7 @@ const apiData: RowsData = [
         name: 'allowClear',
         desc: '是否显示清空按钮',
         type: 'boolean',
-        default: 'true'
+        default: 'false'
     },
     {
         name: 'input',

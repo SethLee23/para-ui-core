@@ -119,7 +119,7 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
             disableRipple
             disableElevation
             className={makeCls()}
-            classes={{label:'paraui-button-label'}}
+            classes={{label: 'paraui-button-label'}}
             startIcon={renderBtnIcon('start')}
             endIcon={renderBtnIcon('end')}
         >
@@ -197,12 +197,12 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
 
     useEffect(() => {
         setHasLoading(!!loading);
-
     }, [loading]);
 
     return (
         !!toolTipTitle ?
             <Tooltip
+                key={+hasLoading}
                 {...TooltipProps}
                 title={generateTooltipTitle()}>
                 {disabled ? <span className={'paraui-button--disabled'}>{renderIconButton}</span> : renderIconButton}
