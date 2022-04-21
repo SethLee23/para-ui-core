@@ -163,7 +163,7 @@ const ParaComboSelect: FunctionComponent = () => {
     };
 
     return (
-        <div className={'paraui-comboSelect-demo'}>
+        <div className={'paraui-comboSelect-demo paraui-form'}>
             <Title name={'组合选择器'}>代码演示</Title>
             <CodeBox code={tableCombo} title={'表格用法'} description={'数据以表格形式展示。'}>
                 <ComboSelect

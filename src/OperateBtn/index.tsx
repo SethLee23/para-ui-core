@@ -16,6 +16,8 @@ export interface OperateBtnListProps {
     className?: string;
     /** style */
     style?: React.CSSProperties;
+    /** key 表示唯一值 */
+    key?: string;
     /** 显示名 */
     label?: React.ReactNode;
     /** 鼠标移上去显示的内容 */
@@ -26,12 +28,10 @@ export interface OperateBtnListProps {
     placement?: "top-start" | "bottom-end" | "bottom-start" | "bottom" | "left-end" | "left-start" | "left" | "right-end" | "right-start" | "right" | "top-end" | "top";
     /** 是否禁用 */
     disabled?: boolean;
-    /**
-     * 设置危险按钮
-     */
+    /** 设置危险按钮 */
     danger?: boolean;
     /** 点击事件 */
-    onClick?: (item: OperateBtnListProps, e: any) => void;
+    onClick?: (item: OperateBtnListProps, e: any) => void | Promise<boolean | any>;
 
     [name: string]: any
 }
@@ -41,10 +41,16 @@ export interface OperateBtnProps {
     className?: string;
     /** style */
     style?: React.CSSProperties;
+    /** listItem索引下标 */
+    key?: string;
     /** 大小 */
     size?: 'small' | 'medium' | 'large';
     /** 按钮列表配置 */
     list?: OperateBtnListProps[];
+    /** 加载对象映射 */
+    loadingMapping?: {
+        [name: string]: true | false
+    };
     /** 显示几个, 多余的放到更多里面 */
     showNum?: number;
     /** 下拉框样式 */
@@ -54,7 +60,7 @@ export interface OperateBtnProps {
     /** 点击是否关闭更多 */
     clickCloseMore?: boolean;
     /** 点击事件, 如果listItem里面存在onClick事件,则不触发改事件 */
-    onClick?: (item: OperateBtnListProps, e: any) => void;
+    onClick?: (item: OperateBtnListProps, e: any) => void | Promise<boolean | any>;
 }
 
 const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) => {
@@ -67,20 +73,38 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
         popoverClassName,
         placement = 'bottom-end',
         clickCloseMore = true,
-        onClick
+        onClick,
+        loadingMapping,
+        key = 'key'
     } = props;
     const [openMoreCom, setOpenMoreCom] = useState<boolean>(false); // 显示更多
+    const [loadingInside, setLoadingInside] = useState<{ [name: string | number]: boolean }>({}); // 内部loading
     const boxDom: any = useRef<any>();
 
     // 点击选项
-    const clickItem = (item: OperateBtnListProps) => (e: any) => {
-        if (item.disabled) return;
-        if (item.onClick) {
-            item.onClick(item, e);
-        } else {
-            onClick && onClick(item, e);
-        }
+    const clickItem = (item: OperateBtnListProps, index: number) => async (e: any) => {
+        if (item.disabled || handLoadStatus(item, index)) return;
         if (clickCloseMore) closeMore();
+        const handKey = item[key];
+        const loading = loadingMapping && loadingMapping[handKey];
+        // 不存在外部loading
+        if (loading === undefined) {
+            loadingInside[index] = true;
+            setLoadingInside({...loadingInside});
+        }
+        let result;
+        if (item.onClick) {
+            result = await item.onClick(item, e);
+        } else {
+            if (onClick) {
+                result = await onClick(item, e);
+            }
+        }
+        // 不存在外部loading
+        if (loading === undefined) {
+            loadingInside[index] = result as any;
+            setLoadingInside({...loadingInside});
+        }
     }
 
     // 点击更多
@@ -91,6 +115,18 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
     // 关闭显示更多
     const closeMore = () => {
         setOpenMoreCom(false);
+    }
+
+    // 处理loading
+    const handLoadStatus = (item: OperateBtnListProps, index: number) => {
+        let loading;
+        const handKey = item[key];
+        loading = loadingMapping && loadingMapping[handKey];
+        // 外部没有传laoding
+        if (loading === undefined) {
+            loading = loadingInside[index];
+        }
+        return loading;
     }
 
     // 处理handClassPopover
@@ -104,7 +140,6 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
         if (!boxDom.current) return null;
         const posDom = boxDom.current.querySelector('.paraui-operate-btn-more');
         const arr: OperateBtnListProps[] = list?.slice(showNum, list?.length) || [];
-
         const handPopoverClass = (item: OperateBtnListProps) => {
             let str: string = 'paraui-operate-btn-list-item';
             if (item.disabled) str += ' paraui-operate-btn-list-item-disabled';
@@ -112,7 +147,6 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
             if (item.className) str += ' ' + className;
             return str;
         }
-
         return (
             openMoreCom && (
                 <Popover
@@ -136,7 +170,7 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                                     <div
                                         className={handPopoverClass(item)}
                                         key={index}
-                                        onClick={clickItem(item)}
+                                        onClick={clickItem(item, index + showNum)}
                                         style={style}
                                     >
                                         <AutoTips>{item.label || item.toolTipTitle}</AutoTips>
@@ -150,6 +184,7 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
         )
     }, [openMoreCom, boxDom, list])
 
+    // 更多按钮
     const moreRender = () => {
         return <>
             {
@@ -208,9 +243,10 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                                         placement: item.placement || placement
                                     }
                                 }
+                                loading={handLoadStatus(item, index)}
                                 disabled={item.disabled}
                                 danger={item.danger}
-                                onClick={clickItem(item)}
+                                onClick={clickItem(item, index)}
                             >
                                 {item.icon}
                             </ Button.IconButton>
