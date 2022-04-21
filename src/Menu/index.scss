@@ -226,9 +226,9 @@
             }
 
             & > span {
-              width: 44px;
-              height: 44px;
-              line-height: 44px;
+              width: 40px;
+              height: 40px;
+              line-height: 40px;
               display: flex;
               justify-content: center;
               align-items: center;
@@ -248,6 +248,31 @@
 
 // 竖向 弹出菜单
 .paraui-vertical-menu-item-popper {
+  &.paraui-vertical-menu-item-popper-tooltip {
+    & .vertical-menu-item-popper, &.vertical-menu-item-popper {
+      & > .menu-item-popper-content {
+        padding: 0;
+        box-shadow: none;
+
+        & > .menu-item-popper-content-item {
+          & > .menu-item-popper-content-item-content {
+            width: auto;
+            height: 32px;
+            line-height: 32px;
+
+            & > .menu-item-icon {
+              display: none;
+            }
+
+            & > .menu-item-arrow {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+  }
+
   & .vertical-menu-item-popper, &.vertical-menu-item-popper {
     padding-left: 8px;
     z-index: 10;
@@ -648,9 +673,46 @@
   }
 }
 
+// 收缩起来只有一级
+@mixin paraui-vertical-menu-item-popper-tooltip {
+  &.paraui-vertical-menu-item-popper-tooltip {
+    &.paraui-vertical-menu-item-popper {
+      & .vertical-menu-item-popper, &.vertical-menu-item-popper {
+        & > .menu-item-popper-content {
+          background-color: $D2;
+
+          & > .menu-item-popper-content-item {
+            & > .menu-item-popper-content-item-content {
+              &:hover {
+                background-color: transparent;
+
+                & > .menu-item-label {
+                  color: white;
+                }
+              }
+
+              & > .menu-item-label {
+                color: white;
+              }
+
+              // 移上去
+              &.menu-item-popper-content-item-hover {
+                background-color: transparent;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
 // 竖向 弹出菜单 深色
 .paraui-vertical-menu-item-popper-deep {
+  @include paraui-vertical-menu-item-popper-tooltip;
+
   &.paraui-vertical-menu-item-popper {
+
     & .vertical-menu-item-popper, &.vertical-menu-item-popper {
       & > .menu-item-popper-content {
         background-color: $A1;
@@ -659,7 +721,7 @@
         & > .menu-item-popper-content-item {
           & > .menu-item-popper-content-item-content {
             &:hover {
-              //background-color: $A2;
+              background-color: $B8;
             }
 
             & > .menu-item-icon {
@@ -700,6 +762,8 @@
 
 // 竖向 弹出菜单 浅色
 .paraui-vertical-menu-item-popper-light {
+  @include paraui-vertical-menu-item-popper-tooltip;
+
   &.paraui-vertical-menu-item-popper {
     & .vertical-menu-item-popper, &.vertical-menu-item-popper {
       & > .menu-item-popper-content {

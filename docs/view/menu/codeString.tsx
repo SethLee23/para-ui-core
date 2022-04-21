@@ -14,7 +14,32 @@ const menu: any = [
         label: "默认跳转",
         type: "redirect",
         path: "/",
-        icon: "Application"
+        icon: <Application/>
+    },
+    {
+        label: "审计",
+        type: "audit",
+        path: "/audit",
+        icon: <Application/>,
+        children: [
+            {
+                label: "审计1",
+                type: "router",
+                path: "/audit1",
+                children: [
+                    {
+                        label: "审计1-1",
+                        type: "router",
+                        path: "/audit11",
+                    },
+                    {
+                        label: "审计1-2",
+                        type: "router",
+                        path: "/audit12",
+                    }
+                ]
+            }
+        ]
     },
     {
         label: "按钮",
@@ -179,7 +204,7 @@ const menu: any = [
             },
         ]
     },
-];
+]
 
 const clickExpansion = (bol: boolean) => {
     setExpansion(bol);
