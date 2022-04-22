@@ -56,13 +56,13 @@ export const ParauiProvider = (props: Props) => {
     }
 
     React.useEffect(() => {
-        //Confirm 国际化
+        // Confirm 国际化
         const lang = props.language || GetLanguage();
         const locale = props.locale || {};
         let i18nData = locale[lang] || {};
         changeConfirmLocale?.(i18nData);
 
-    }, [props]);
+    }, [props.language, props.locale]);
 
     return (
         <StylesProvider generateClassName={generateClassName} injectFirst={true}>
