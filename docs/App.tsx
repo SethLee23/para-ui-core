@@ -243,6 +243,11 @@ function App(props: IProps) {
                 <ParaUIProvider
                     language={locale}
                     locale={localeUI}
+                    componentsProps={{
+                        Select: {
+                           allowClear: true
+                        }
+                    }}
                 >
                     <Container
                         className="para-react"

@@ -2,6 +2,7 @@ import React from "react";
 import {I18nData, i18nIntl} from "./intl";
 import {GetLanguage} from '@paraview/lib';
 import {changeConfirmLocale, getConfirmLocale} from './confirmLocale';
+import ComponentsProps from "./componentsProps";
 
 /** 国际化props */
 export interface localeProps {
@@ -22,6 +23,8 @@ export interface GlobalContextProps {
     locale?: localeProps;
     /** intlFormat, 国际化语言 */
     intlFormat?: Function;
+    /** 每个组件的默认props */
+    componentsProps?: ComponentsProps;
 
     [name: string]: any;
 }
@@ -38,9 +41,12 @@ const GlobalContext = React.createContext<GlobalContextProps>({
             params,
             defI18nData
         })
-    }
+    },
+    // 每个组件的默认props
+    componentsProps: {}
 })
 
+// confirm国际化,应为打包只打包index东西,所以放在这里面
 export {changeConfirmLocale, getConfirmLocale};
 
 export default GlobalContext;
