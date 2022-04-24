@@ -89,6 +89,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     const popUpNodeRef = useRef<HTMLDivElement>(); //popup dom
     const popperRef = useRef<any>(); //popper instance
     const isEmptyRef = useRef<boolean>(false); //是否空数据
+    const emptyParamsRef = useRef<any>({}); //空参数常量
     const [refreshToolTip, setRefreshToolTip] = useState(0); //仅刷新tooltip
     const mergedReplaceF = getReplaceField(mode, replaceFields, TableProps, TreeProps); //替换字段
     const {key: fieldKey = '', title: fieldTitle = ''} = mergedReplaceF;
@@ -470,7 +471,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
 
     //处理参数
     const getParams = () => {
-        const P: any = params || {};
+        const P: any = params || emptyParamsRef.current;
         if (showSearch && !onSearch && searchKey !== undefined)
             P.searchKey = searchKey;
         return paramsCallback?.(P) || P;
