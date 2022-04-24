@@ -83,6 +83,7 @@ function App(props: IProps) {
                 edit: '编辑',
                 disabled: '禁用',
                 delete: '删除',
+                editImage: '编辑图片'
             },
             DatePicker: {
                 lang: {
@@ -177,6 +178,7 @@ function App(props: IProps) {
                 edit: 'Edit',
                 disabled: 'Disabled',
                 delete: 'Delete',
+                editImage: 'Edit image'
             },
             DatePicker: {
                 lang: {

@@ -5,6 +5,8 @@ import type {EasyCropHandle} from './EasyCrop';
 import {PREFIX, INIT_ZOOM, INIT_ROTATE} from './constants';
 import EasyCrop from './EasyCrop';
 import Modal from '../../Modal';
+import useFormatMessage from '../../GlobalContext/useFormatMessage';
+import localeJson from '../lang';
 import './index.scss';
 
 //图片裁剪组件
@@ -19,7 +21,7 @@ export const ImgCrop: FC<ImgCropProps> = forwardRef<Cropper, ImgCropProps>((prop
         rotate = false,
         minZoom = 1,
         maxZoom = 3,
-        modalTitle = '编辑图片',
+        modalTitle,
         modalWidth,
         modalOk,
         modalCancel,
@@ -31,6 +33,7 @@ export const ImgCrop: FC<ImgCropProps> = forwardRef<Cropper, ImgCropProps>((prop
         children,
     } = props;
 
+    const intl = useFormatMessage('Upload', localeJson);
     const [image, setImage] = useState<string>('');
     const fileRef = useRef<RcFile>();
     const beforeUploadRef = useRef<any>();
@@ -199,7 +202,7 @@ export const ImgCrop: FC<ImgCropProps> = forwardRef<Cropper, ImgCropProps>((prop
                     open={true}
                     className={`${PREFIX}-modal`}
                     size={'md'}
-                    title={titleOfModal}
+                    title={titleOfModal ?? intl({id: 'editImage'})}
                     onOk={onOk}
                     onCancel={onCancel}
                     okText={modalOk}
@@ -223,7 +226,6 @@ export const ImgCrop: FC<ImgCropProps> = forwardRef<Cropper, ImgCropProps>((prop
             )}
         </>
     );
-
 
     return (
         <>

@@ -7,4 +7,5 @@ export default {
     edit: 'Edit',
     disabled: 'Disabled',
     delete: 'Delete',
+    editImage: 'Edit image'
 }
