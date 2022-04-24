@@ -204,7 +204,8 @@ const ParaComboSelect: FunctionComponent = () => {
                     onChange={onChange}
                 />
             </CodeBox>
-            <CodeBox code={radioTreeCombo} title={'单选树用法'} description={'单选树用法。添加 checkable 属性可设置单选，toggleSelectedOnSingle 可设置切换选中值。'}>
+            <CodeBox code={radioTreeCombo} title={'单选树用法'}
+                     description={'单选树用法。添加 checkable 属性可设置单选，toggleSelectedOnSingle 可设置切换选中值。'}>
                 <ComboSelect
                     mode={'tree'}
                     checkable={false}
@@ -302,7 +303,6 @@ const ParaComboSelect: FunctionComponent = () => {
                     ctx={'demo'}
                     url={'/list/all'}
                     showSearch={true}
-                    params={{}}
                     replaceFields={{key: 'key', title: 'name'}}
                     TreeProps={{
                         pagination: true,

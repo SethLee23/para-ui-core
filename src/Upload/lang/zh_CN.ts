@@ -7,4 +7,5 @@ export default {
     edit: '编辑',
     disabled: '禁用',
     delete: '删除',
+    editImage: '编辑图片'
 };

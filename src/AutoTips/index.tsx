@@ -16,9 +16,10 @@ export interface AutoTipsProps {
     tips?: React.ReactNode;
     /** 定位方向 */
     placement?: "top-start" | "bottom-end" | "bottom-start" | "bottom" | "left-end" | "left-start" | "left" | "right-end" | "right-start" | "right" | "top-end" | "top" | undefined;
+    children?: any;
 }
 
-const AutoTips: FunctionComponent<AutoTipsProps> = (props) => {
+const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
     const {
         children,
         placement = "bottom-start",

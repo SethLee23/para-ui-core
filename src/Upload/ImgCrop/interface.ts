@@ -12,7 +12,7 @@ export interface ImgCropProps {
     rotate?: boolean;
     minZoom?: number;
     maxZoom?: number;
-    modalTitle?: string;
+    modalTitle?: React.ReactNode;
     modalWidth?: number | string;
     modalOk?: string;
     modalCancel?: string;
