@@ -14,9 +14,10 @@ import {
     directoryUpload,
     manualUpload,
     dragUpload,
-    updateAvatar
+    updateAvatar,
+    cropImage
 } from './codeString';
-import apiData from './api';
+import apiData, {imgCropApi} from './api';
 import {Post} from '@paraview/lib';
 import './index.scss';
 
@@ -109,18 +110,28 @@ const ParaUpload: FunctionComponent = () => {
                 </ImageUpload>
             </CodeBox>
             <CodeBox code={updateAvatar} title={'更换头像'} description={'点击上传头像。'}>
+                <ImageUpload
+                    defaultImage={{
+                        imageUrl: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+                        imageName: 'avatar'
+                    }}
+                    showUploadList={false}
+                    stash={true}
+                    beforeUpload={(file) => false}
+                    onChange={onChange}
+                >
+                    更换头像
+                </ImageUpload>
+            </CodeBox>
+            <CodeBox code={cropImage} title={'上传前裁切图片'} description={'配合 ImgCrop 实现上传前裁切图片。'}>
                 <ImgCrop rotate>
                     <ImageUpload
-                        defaultImage={{
-                            imageUrl: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
-                            imageName: 'avatar'
-                        }}
                         showUploadList={false}
                         stash={true}
                         beforeUpload={(file) => false}
                         onChange={onChange}
                     >
-                        更换头像
+                        裁切图片
                     </ImageUpload>
                 </ImgCrop>
             </CodeBox>
@@ -181,6 +192,7 @@ const ParaUpload: FunctionComponent = () => {
             </CodeBox>
 
             <APITable data={apiData}/>
+            <APITable data={imgCropApi} showApi={false} subTitle={'ImgCrop'}/>
         </div>
     );
 };
