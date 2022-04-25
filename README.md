@@ -1,3 +1,8 @@
+## 版本: 2.1.27
+
+     para-ui/core@2.1.27 发布
+       【OperateBtn】修改操作按钮小于showNum的时候,还显示竖线
+
 ## 版本: 2.1.26
 
      para-ui/core@2.1.26 发布
