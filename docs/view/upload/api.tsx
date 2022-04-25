@@ -192,4 +192,111 @@ const apiData: RowsData = [
         type: 'function(event: React.DragEvent)'
     }
 ];
+
+export const imgCropApi: RowsData = [
+    {
+        name: 'aspect',
+        desc: '纵横比，width / height',
+        type: 'number',
+        default: '1/1'
+    },
+    {
+        name: 'shape',
+        desc: '裁剪形状',
+        type: 'rect|round',
+        default: 'rect'
+    },
+    {
+        name: 'grid',
+        desc: '显示网格',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'quality',
+        desc: '图片质量，0-1',
+        type: 'number',
+        default: '0.4'
+    },
+    {
+        name: 'fillColor',
+        desc: '填充颜色',
+        type: 'string',
+        default: 'white'
+    },
+    {
+        name: 'zoom',
+        desc: '启用缩放图片',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'rotate',
+        desc: '启用旋转图片',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'minZoom',
+        desc: '最小缩放',
+        type: 'number',
+        default: '1'
+    },
+    {
+        name: 'maxZoom',
+        desc: '最大缩放',
+        type: 'number',
+        default: '3'
+    },
+    {
+        name: 'modalTitle',
+        desc: 'modal 标题',
+        type: 'ReactNode',
+        default: 'Edit image'
+    },
+    {
+        name: 'modalWidth',
+        desc: 'modal 宽度',
+        type: 'number|string',
+    },
+    {
+        name: 'modalOk',
+        desc: 'modal 确定按钮文字',
+        type: 'string',
+        default: '确定'
+    },
+    {
+        name: 'modalCancel',
+        desc: 'modal 取消按钮文字',
+        type: 'string',
+        default: '取消'
+    },
+    {
+        name: 'onModalOk',
+        desc: 'modal 点击确定回调',
+        type: '(file: void | boolean | string | Blob | File) => void'
+    },
+    {
+        name: 'onModalCancel',
+        desc: 'modal 点击取消回调',
+        type: '() => void',
+    },
+    {
+        name: 'beforeCrop',
+        desc: 'modal 打开之前调用，如果返回false，不打开modal',
+        type: '(file: File, fileList: File[]) => boolean | Promise<boolean>',
+    },
+    {
+        name: 'onUploadFail',
+        desc: '上传失败回调',
+        type: '(err: Error) => void',
+    },
+    {
+        name: 'cropperProps',
+        desc: 'react-easy-crop 属性',
+        type: 'object',
+    }
+];
+
+
 export default apiData;

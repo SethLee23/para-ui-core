@@ -34,7 +34,8 @@ export interface CollapseProps {
     /** 设置图标位置 */
     expandIconPosition?: ExpandIconPosition;
     /** onChange */
-    onChange?: (key: string | string[]) => void
+    onChange?: (key: string | string[]) => void;
+    children?: any;
 }
 
 interface PanelProps {

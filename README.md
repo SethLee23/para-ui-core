@@ -1,3 +1,11 @@
+## 版本: 2.1.26
+
+     para-ui/core@2.1.26 发布
+       【Select】增加全局修改组件属性
+       【TextField】增加全局修改组件属性
+       【ComboSelect】解决点击选中时刷新接口问题
+       【Upload】ImgCrop增加国际化和文档
+
 ## 版本: 2.1.25
 
      para-ui/core@2.1.25 发布
