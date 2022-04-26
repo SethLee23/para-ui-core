@@ -1,0 +1,54 @@
+/**
+* @author Hanz
+* @date 2022/4/25 下午8:09
+* @description
+*/
+
+.index-bar {
+  position: fixed;
+  top: 90px;
+  right: 20px;
+
+  ul {
+    margin: 16px 0;
+    padding-left: 0;
+    font-size: 12px;
+    list-style: none;
+    border-left: 1px solid rgba(0, 0, 0, .06);
+
+    li {
+      margin-left: 0;
+      padding-left: 0;
+      line-height: 1.5;
+      list-style: none;
+
+      &:not(:last-child) {
+        margin-bottom: 4px;
+      }
+
+      span {
+        display: block;
+        width: 130px;
+        margin-left: -1px;
+        padding-left: 16px;
+        overflow: hidden;
+        color: #000000d9;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        border-left: 1px solid transparent;
+        cursor: pointer;
+        transition: all .3s ease;
+
+        &:hover {
+          color: #3666d6;
+        }
+
+        &.current {
+          color: #3666d6;
+          border-color: #3666d6;
+        }
+      }
+    }
+  }
+
+}
