@@ -221,8 +221,8 @@ const apiData: RowsData = [
         type: '() => void'
     },
     {
-        name: '是否嵌套',
-        desc: 'expandable',
+        name: 'expandable',
+        desc: '是否嵌套',
         type: 'Function'
     },
     {

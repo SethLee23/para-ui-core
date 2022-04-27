@@ -575,14 +575,46 @@ import ComboSelect from '@para-ui/core/ComboSelect';
 
 <ComboSelect
     //mode: table、tree、list
-    mode={"tree"}
+    mode={"list"}
     url={'请求url'}
     ctx={'请求上下文'}
     method={"Get"}
     params={'请求参数'}
+    showSearch={true}
     paramsCallback={(params: { [name: string]: any }) => {
         //接口请求之前，处理参数
         return params;
+    }}
+    // TableProps={{
+    //     //表格可用属性
+    // }}
+    // TreeProps={{
+    //     //树可用属性
+    // }}
+/>
+`;
+
+
+export const customOptionLabel = `
+import ComboSelect from '@para-ui/core/ComboSelect';
+
+<ComboSelect
+    //mode: table、tree、list
+    mode={"list"}
+    url={'请求url'}
+    ctx={'请求上下文'}
+    method={"Get"}
+    params={'请求参数'}
+    showSearch={true}
+    paramsCallback={(params: { [name: string]: any }) => {
+        //接口请求之前，处理参数
+        return params;
+    }}
+    getOptionLabel={(nodeData: any) => {
+        return \`\${nodeData.key}: \${nodeData.title}\`;
+    }}
+    optionRender={(nodeData: any) => {
+        return \`\${nodeData.key}: \${nodeData.title}\`;
     }}
     // TableProps={{
     //     //表格可用属性

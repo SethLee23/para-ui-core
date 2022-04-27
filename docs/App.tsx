@@ -255,12 +255,12 @@ function App(props: IProps) {
                     }}*/
                 >
                     <Container
-                        className="para-react"
+                        className={`para-react ${['/home', '/icons'].includes(router) ? 'para-react-padding' : ''}`}
                         topStyle={{height: '60px'}}
                         type={"ltrb"}
-                        left={<Menu />}
-                        right={<Router />}
-                        top={<Header />}
+                        left={<Menu/>}
+                        right={<Router/>}
+                        top={<Header/>}
                     />
                 </ParaUIProvider>
             </IntlProvider>

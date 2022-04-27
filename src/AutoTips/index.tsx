@@ -37,7 +37,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
     // 鼠标移入事件
     const mouseHover = (e: any) => {
         if (tipsElm.current && tipsElm.current.scrollWidth > tipsElm.current.offsetWidth) {
-            setTTips(tips || tipsElm.current.innerText);
+            setTTips(tips || children);
         } else {
             setTTips('');
         }

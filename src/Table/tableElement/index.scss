@@ -1,0 +1,28 @@
+.paraui-table-element {
+  width: 100%;
+  display: table;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  &.paraui-table-element-sticky-header {
+    & > .paraui-table-head-element {
+      & > .paraui-tr-element {
+        & > .paraui-th-element {
+          position: sticky;
+          z-index: 2;
+          top: 0;
+        }
+      }
+    }
+
+    /*& > .paraui-table-body-element {
+      & > .paraui-tr-element {
+        & > .paraui-td-element {
+          position: sticky;
+          z-index: 1;
+          top: 0;
+        }
+      }
+    }*/
+  }
+}

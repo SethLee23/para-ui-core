@@ -4,6 +4,7 @@ import routeConfig, {RouterConfig} from './config/router';
 
 import Loading from "./components/loading";
 import Iframe from "./components/iframe";
+import IndexBar from "./components/indexBar";
 import Global from "./context/global";
 import ErrorPage from "./components/errorPage";
 
@@ -12,7 +13,7 @@ const SnackFrame = lazy(() => import('./components/snackFrame'));
 
 let RouterInit: boolean = false; // 路由初始化标记
 const Root: FunctionComponent = () => {
-    const {setMenu} = useContext(Global);
+    const {router: currentRouter, setMenu} = useContext(Global);
     const [router, setRouter] = React.useState<Array<RouterConfig>>([]);
 
     useEffect(() => {
@@ -68,6 +69,9 @@ const Root: FunctionComponent = () => {
                             <Route exact component={Loading}/>
                     }
                 </Switch>
+                {
+                    !['/home', '/icons'].includes(currentRouter) ? <IndexBar/> : null
+                }
             </Suspense>
         </HashRouter>
     )

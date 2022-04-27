@@ -16,7 +16,6 @@
 
     // 复选框
     & .table-checkbox {
-
       & > label {
         vertical-align: middle;
       }
@@ -49,37 +48,6 @@
           & tr {
             & th {
               max-width: 240px;
-            }
-          }
-        }
-
-        tr {
-          height: 100%;
-
-          & > th {
-            padding: 0;
-            font-weight: 700;
-            font-size: $small;
-            background-color: $Z1;
-            border-color: $B8;
-            line-height: 1.43;
-
-            &:first-child {
-              border-top-left-radius: $radius;
-            }
-
-            &:last-child {
-              border-top-right-radius: $radius;
-            }
-
-            &:hover {
-              background-color: $Z2;
-            }
-          }
-
-          & > .table-operate {
-            &.table-operate-small {
-              width: 112px;
             }
           }
         }
@@ -216,6 +184,7 @@
           width: 56px;
           cursor: pointer;
           border-left: 1px solid $B8;
+          right: 0;
 
           & > svg {
             font-size: 24px;
@@ -294,12 +263,6 @@
           }
 
           td {
-            padding: 0 8px;
-            fontWeight: 400;
-            font-size: $small;
-            white-space: nowrap;
-            border: 0;
-            line-height: 1.43;
             // 内容
             &.table-content-columms {
               &.table-content-columms-asc {

@@ -43,17 +43,14 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         stash = false,
         uploading = true,
         showLoading: loading = true,
-        defaultImage = {imageUrl: ''},
+        defaultImage,
         ...restProps
     } = props;
     const intl = useFormatMessage('Upload', localeJson);
     const [uploadFileList, setUploadFileList] = useState<UploadFile[]>(defaultFileList); //文件列表
     const [showLoading, setShowLoading] = useState<boolean>(false); //upload loading
     const [errTip, setErrTip] = useState<boolean>(false); //upload error tip
-    const [avatar, setAvatar] = useState<{ imageUrl: string; imageName: string; }>(() => ({ //不显示列表时上传头像
-        imageUrl: defaultImage.imageUrl,
-        imageName: defaultImage.imageName ?? ''
-    }));
+    const [avatar, setAvatar] = useState<{ imageUrl: string; imageName?: string; }>({imageUrl: ''}); //不显示列表时上传头像
     const {showRemoveIcon, removeIcon} = typeof showUploadList === 'boolean' ? ({} as IShowUploadList) : showUploadList; //显示上传列表
     const {uploadErrorMsg = intl({id: 'uploadError'}), leaveDelay = 2000} = typeof showUploadError === 'boolean' ? {} : showUploadError; //错误信息提示
     const cropFileRef = useRef<RcFile>(); //裁剪文件
@@ -205,6 +202,12 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         }
     }, [fileList]);
 
+    useEffect(() => {
+        if (defaultImage) {
+            setAvatar({...defaultImage});
+        }
+    }, [defaultImage]);
+
     //渲染上传列表
     const renderUploadList = () => (
         showUploadList && <UploadList
@@ -222,8 +225,8 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         if (!showUploadList && avatar.imageUrl && !showLoading) {
             return (
                 <div className={'paraui-upload-img-wrapper'}>
-                    <img src={avatar.imageUrl} alt={avatar.imageName}/>
-                    <span className={"paraui-upload-img-wrapper-name"}>{avatar.imageName}</span>
+                    <img src={avatar.imageUrl} alt={avatar.imageName ?? ''}/>
+                    {avatar.imageName && <span className={"paraui-upload-img-wrapper-name"}>{avatar.imageName}</span>}
                     <span className={'paraui-upload-img-wrapper-action'}>
                          <EditOutline/>
                     </span>

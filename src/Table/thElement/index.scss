@@ -1,0 +1,30 @@
+@import "../../Styles/theme";
+
+.paraui-th-element {
+  letter-spacing: 0.01071em;
+  line-height: 1.43;
+  padding: 0;
+  font-weight: 700;
+  font-size: $small;
+  background-color: $Z1;
+  border-bottom: 1px solid $B8;
+  height: 100%;
+
+  &:first-child {
+    border-top-left-radius: $radius;
+  }
+
+  &:last-child {
+    border-top-right-radius: $radius;
+  }
+
+  &:hover {
+    background-color: $Z2;
+  }
+
+  &.table-operate {
+    &.table-operate-small {
+      width: 112px;
+    }
+  }
+}

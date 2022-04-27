@@ -55,6 +55,8 @@ export interface PopConfirmProps {
     style?: React.CSSProperties;
     /** 子节点*/
     children?: ReactNode;
+    /**显示取消按钮*/
+    showCancel?: boolean;
 }
 
 //图标
@@ -84,7 +86,8 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
         style,
         children,
         open = false,
-        controllable = false
+        controllable = false,
+        showCancel = true
     } = props;
 
     const intl = useFormatMessage('PopConfirm', localeJson);
@@ -144,13 +147,15 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
                 </div>
             </div>
             <div className={'popconfirm-btns'}>
-                <Button onClick={handleCancel}
-                        variant={'outlined'}
-                        size={'small'}
-                        {...cancelButtonProps}
-                >
-                    {cancelText ?? intl({id: 'cancel'})}
-                </Button>
+                {
+                    showCancel && <Button onClick={handleCancel}
+                                          variant={'outlined'}
+                                          size={'small'}
+                                          {...cancelButtonProps}
+                    >
+                        {cancelText ?? intl({id: 'cancel'})}
+                    </Button>
+                }
                 <Button
                     onClick={handleOk}
                     variant={'contained'}

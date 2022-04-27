@@ -4,11 +4,9 @@
  * @description 表格内容
  */
 import React, {FunctionComponent, useEffect, useState, Fragment, useMemo, useCallback} from 'react';
-import {
-    TableBody as MuiTableBody,
-    TableRow,
-    TableCell
-} from '@material-ui/core';
+import TableBodyElement from './tableBodyElement';
+import TableRow from './trElement';
+import TableCell from './tdElement';
 import Checkbox from '../Checkbox';
 import Radio from '../Radio';
 import AutoTips from '../AutoTips';
@@ -424,7 +422,6 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                     rowData.map((row: Anyjson, index: number) => (
                         <Fragment key={index}>
                             <TableRow
-                                hover
                                 key={row[rowKey]}
                                 className="table-body-row"
                             >
@@ -478,11 +475,11 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
     }
 
     return (
-        <MuiTableBody
+        <TableBodyElement
             className={handClass()}
         >
             {handContent()}
-        </MuiTableBody>
+        </TableBodyElement>
     )
 }
 

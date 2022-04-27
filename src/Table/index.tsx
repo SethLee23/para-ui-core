@@ -4,10 +4,8 @@
  * @description 表格
  */
 import React, {FunctionComponent, useEffect, useState, useMemo, useRef} from 'react';
-import {
-    Table as MuiTable,
-    TableContainer
-} from '@material-ui/core';
+import TableContainer from './tableContainer';
+import TableElement from './tableElement';
 import TableHead from './tableHead';
 import TableBody from './tableBody';
 import TablePagination from './tablePagination';
@@ -708,11 +706,12 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 hideShowColumns={hideShowColumns}
                 outsideShowColumns={outsideColumnsDom}
                 rowKey={rowKey}
+                fixedTable={fixedTable}
             />
         )
     }, [totalDataJson, outsideColumnsDom, showColumns, rowKey, rowData, checkJson, disabledJson, orderTypeArr,
         orderFieldArr, sortTable, filter, expandable, check, headSelectStatus, radio, align, showHeadList,
-        headDataCom, selectFilterCom, operate, onClickColumns, sortTableRadio])
+        headDataCom, selectFilterCom, operate, onClickColumns, sortTableRadio, fixedTable])
 
     // 表格内容memo
     const TableBodyMemo = useMemo(() => {
@@ -815,13 +814,13 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
             {/* 显示列外部 */}
             {TableShowColumns}
             {/* 表格内容 */}
-            <TableContainer className="table-contain" ref={containerRef}>
-                <MuiTable stickyHeader style={fixedTable ? {tableLayout: 'fixed'} : {}}>
+            <TableContainer className="table-contain" cRef={containerRef}>
+                <TableElement stickyHeader style={fixedTable ? {tableLayout: 'fixed'} : {}}>
                     {/* 表格头部 */}
                     {TableHeadMemo}
                     {/* 表格内容 */}
                     {TableBodyMemo}
-                </MuiTable>
+                </TableElement>
                 {/* loading */}
                 {loadState && <Loading />}
             </TableContainer>

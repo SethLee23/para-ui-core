@@ -211,6 +211,16 @@ const apiData: RowsData = [
         type: '(option) => void'
     },
     {
+        name: 'optionRender',
+        desc: '自定义渲染列表option',
+        type: '(nodeData: TreeNodeProps) => React.ReactNode'
+    },
+    {
+        name: 'getOptionLabel',
+        desc: '获得option label',
+        type: '(nodeData: TreeNodeProps) => string'
+    },
+    {
         name: 'onClose',
         desc: '选择器关闭时回调',
         type: '() => void'

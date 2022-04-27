@@ -25,7 +25,7 @@ interface CodeBoxProps {
     /**
      * 标题
      */
-    title: React.ReactNode;
+    title: string;
     /**
      * 描述
      */
@@ -55,7 +55,7 @@ const CodeBox: FC<CodeBoxProps> = (props) => {
             </section>
             {/*组件标题和行为*/}
             <section className='code-box-meta'>
-                <div className='code-box-title'>
+                <div className='code-box-title' id={title}>
                     {title}
                 </div>
                 <div className='code-box-desc'>

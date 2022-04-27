@@ -227,7 +227,7 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                         }
                     } else {
                         // 最后一个
-                        if (showNum === index + 1) {
+                        if (list.length === index + 1) {
                             bol = false;
                         }
                     }
