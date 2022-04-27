@@ -126,11 +126,21 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
 
     //内部 tree title render
     const internalTitleRender = (nodeData: DataNode) => {
+        const getTitleNode = () => {
+            if (typeof titleRender === 'function') {
+                if ((nodeData as any).moreFlag) { //过滤加载更多节点
+                    return nodeData.title;
+                }
+                return titleRender(nodeData);
+            }
+            return nodeData.title;
+        };
+
         return (
             <span className={'paraui-tree-title-wrapper'}
                   onMouseEnter={handleTreeNodeMEnter}
                   onMouseLeave={handleTreeNodeMLeave}>
-                {typeof titleRender === 'function' ? titleRender(nodeData) : nodeData.title}
+                {getTitleNode()}
                 {
                     !!showActions && (
                         <div className="sector-anchor"
@@ -291,7 +301,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     //渲染加载更多节点
     const renderLoadMoreNode = (dataNode: any): ReactNode => {
         return (
-            <span className="paraui-treenode-more-wrapper" onClick={(e: any) => {
+            <span className="paraui-tree-treenode-more-wrapper" onClick={(e: any) => {
                 e.stopPropagation();
                 onLoadData(dataNode);
             }}>

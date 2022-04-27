@@ -17,7 +17,8 @@ import {
     radioTableCombo,
     radioTreeCombo,
     radiosListCombo,
-    emptyCombo
+    emptyCombo,
+    customOptionLabel
 } from './codeString';
 import apiData from './api';
 import './index.scss';
@@ -304,6 +305,37 @@ const ParaComboSelect: FunctionComponent = () => {
                     url={'/list/all'}
                     showSearch={true}
                     replaceFields={{key: 'key', title: 'name'}}
+                    TreeProps={{
+                        pagination: true,
+                        requestCallback: (data: any) => {
+                            if (loadParams.current) return [];
+                            return data;
+                        }
+                    }}
+                    paramsCallback={(params: any) => {
+                        if (params?.searchKey !== undefined && params?.searchKey !== '') {
+                            loadParams.current = params;
+                        } else {
+                            loadParams.current = null;
+                        }
+                        return params;
+                    }}
+                />
+            </CodeBox>
+
+            <CodeBox code={customOptionLabel} title={'自定义列表和选中项label'} description={'可以自定义列表和选中项label。'}>
+                <ComboSelect
+                    mode={'list'}
+                    ctx={'demo'}
+                    url={'/list/all'}
+                    showSearch={true}
+                    replaceFields={{key: 'key', title: 'name'}}
+                    getOptionLabel={(nodeData: any) => {
+                        return `${nodeData.key}: ${nodeData.title}`;
+                    }}
+                    optionRender={(nodeData: any) => {
+                        return `${nodeData.key}: ${nodeData.title}`;
+                    }}
                     TreeProps={{
                         pagination: true,
                         requestCallback: (data: any) => {
