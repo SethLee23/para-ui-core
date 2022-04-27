@@ -2,6 +2,8 @@
 
      para-ui/core@2.1.27 发布
        【OperateBtn】修改操作按钮小于showNum的时候,还显示竖线
+       【AutoTips】修改提示内容错误,不显示html,只显示了内容
+       【Table】表格替换mui的,改成原生元素,固定了显示列哪个按钮
 
 ## 版本: 2.1.26
 

@@ -158,15 +158,13 @@ const ParaTable: FunctionComponent = () => {
         {
             name: 'name',
             label: '姓名',
-            selected: true,
-            width: '400px'
+            selected: true
         },
         {
             name: 'age',
             label: '年龄',
             selected: true,
             filter: true,
-            width: '400px',
             enums: [
                 {
                     displayName: '18',
