@@ -49,7 +49,7 @@ const ParaTable: FunctionComponent = () => {
     const operate: HeadDataProps = {
         label: '操作栏',
         render: (row: any) => {
-            return '操作栏内容'
+            return <div style={{overflow: 'hidden'}}>操作栏内容</div>
         }
     }
 
@@ -64,11 +64,13 @@ const ParaTable: FunctionComponent = () => {
             name: 'name',
             label: '姓名',
             selected: true,
+            //width: '400px'
         },
         {
             name: 'age',
             label: '年龄',
             selected: true,
+            //width: '400px'
         },
         {
             name: 'sex',
@@ -157,12 +159,14 @@ const ParaTable: FunctionComponent = () => {
             name: 'name',
             label: '姓名',
             selected: true,
+            width: '400px'
         },
         {
             name: 'age',
             label: '年龄',
             selected: true,
             filter: true,
+            width: '400px',
             enums: [
                 {
                     displayName: '18',
@@ -284,6 +288,9 @@ const ParaTable: FunctionComponent = () => {
                         data={dataSource}
                         headData={headData}
                         operate={operate}
+                        /*check={true}
+                        radio={true}
+                        expandable={()=>{return <div>123</div>}}*/
                     />
                 </div>
             </CodeBox>

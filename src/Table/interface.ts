@@ -49,6 +49,10 @@ export interface HeadDataProps {
     enums?: any[];
     /** 是否显示字段 */
     selected?: boolean;
+    /** 滚动定位方向, 必须配合width使用 */
+    //fixed?: 'left' | 'right';
+    /** 宽度 */
+    width?: string;
 
     [name: string]: any;
 }
