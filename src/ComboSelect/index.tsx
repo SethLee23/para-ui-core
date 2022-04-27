@@ -4,7 +4,7 @@ import SearchIcon from '@para-ui/icons/Search';
 import CloseIcon from '@para-ui/icons/Close';
 import CloseCircle from "@para-ui/icons/CloseCircle";
 import Table from '../Table';
-import Tree from '../Tree';
+import Tree, {DataNode} from '../Tree';
 import Button from "../Button";
 import Tooltip from "../Tooltip";
 import {ComboSelectProps, SelectedOptions, TreeNodeProps, SelectOpt} from './interface';
@@ -68,7 +68,9 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         labelTooltip,
         required = false,
         emptyProps,
-        toggleSelectedOnSingle = false
+        toggleSelectedOnSingle = false,
+        optionRender,
+        getOptionLabel
     } = props;
 
     const {
@@ -230,7 +232,10 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
             opts = values.map((item: any) => {
                 let temp: any = {};
                 temp[outputKey] = item[fieldKey] || '';
-                temp[outputTitle] = item[fieldTitle] || '';
+                if (getOptionLabel)
+                    temp[outputTitle] = getOptionLabel(item) || '';
+                else
+                    temp[outputTitle] = item[fieldTitle] || '';
                 let oValue = originValueRef.current?.find((v: SelectOpt) => v[outputKey] === temp[outputKey]);
                 if (oValue) {
                     if (oValue.disabled !== undefined) {
@@ -250,10 +255,11 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         }
         setCheckList(opts);
         let cloneList = DeepClone(checkList);
+        let vals = DeepClone(values || []);
         if (!checkable)  //单选
-            onChange?.(opts[0], cloneList[0]);
+            onChange?.(opts[0], cloneList[0], vals[0]);
         else
-            onChange?.(opts, cloneList);
+            onChange?.(opts, cloneList, vals);
     };
 
     //外部数据转换为内部状态
@@ -576,6 +582,15 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
             }
             handleChecked(checkedKeys, nodes);
         };
+        const _titleRender = (dataNode: DataNode) => {
+            if (TreeProps?.titleRender) {
+                return TreeProps.titleRender(dataNode);
+            }
+            if (optionRender) {
+                return optionRender(dataNode);
+            }
+            return dataNode.title;
+        };
         const treeCls = clsx('paraui-comboselect-tree',
             {
                 'paraui-comboselect-list': mode === 'list',
@@ -599,6 +614,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                     checkedKeys={checkKeys}
                     onCheck={handleTreeCheck}
                     onSelect={handleSelect}
+                    titleRender={_titleRender}
                     refresh={refresh ?? inRefresh}
                     onMounted={() => {
                         if (isRemoteLoadRef.current) {

@@ -42,6 +42,7 @@ const ParaPopConfirm: FunctionComponent = () => {
                                     onCancel={handleCancel}
                                     placement={'top'}
                                     type={'success'}
+                                    showCancel={false}
                         >
                             <Button variant="outlined">top</Button>
                         </PopConfirm>

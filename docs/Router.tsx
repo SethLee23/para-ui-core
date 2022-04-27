@@ -4,6 +4,7 @@ import routeConfig, {RouterConfig} from './config/router';
 
 import Loading from "./components/loading";
 import Iframe from "./components/iframe";
+import IndexBar from "./components/indexBar";
 import Global from "./context/global";
 import ErrorPage from "./components/errorPage";
 
@@ -68,6 +69,7 @@ const Root: FunctionComponent = () => {
                             <Route exact component={Loading}/>
                     }
                 </Switch>
+                <IndexBar/>
             </Suspense>
         </HashRouter>
     )

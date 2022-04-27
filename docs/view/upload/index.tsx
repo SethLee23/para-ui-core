@@ -28,10 +28,20 @@ const ParaUpload: FunctionComponent = () => {
 
     const [uploading, setUploading] = React.useState<boolean>(false);
     const [manualFileList, setManualFileList] = React.useState<UploadFile[]>([]);
+    const [image, setImage] = React.useState<any>({
+        imageUrl: '',
+        imageName: ''
+    });
+
 
     const onChange = (files: UploadFile[]) => {
         console.log('onChange:::', files);
         setManualFileList(files);
+        // setImage(
+        //     {
+        //         imageUrl: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+        //     }
+        // )
     };
 
     const defaultImageList: UploadFile[] = [{
@@ -111,10 +121,7 @@ const ParaUpload: FunctionComponent = () => {
             </CodeBox>
             <CodeBox code={updateAvatar} title={'更换头像'} description={'点击上传头像。'}>
                 <ImageUpload
-                    defaultImage={{
-                        imageUrl: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
-                        imageName: 'avatar'
-                    }}
+                    defaultImage={image}
                     showUploadList={false}
                     stash={true}
                     beforeUpload={(file) => false}
