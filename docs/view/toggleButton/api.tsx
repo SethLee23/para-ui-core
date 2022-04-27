@@ -34,6 +34,12 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'width',
+        desc: '宽度',
+        type: 'number|string',
+        default: '120'
+    },
+    {
         name: 'style',
         desc: 'css样式',
         type: 'CSSProperties'

@@ -8,6 +8,7 @@ import Title from '../../components/title';
 import {basicDrawer, drawerPlace, drawerWithTitle} from './codeString';
 import apiData from './api';
 import './index.scss';
+import ComboSelect from "../../../src/ComboSelect";
 
 //drawer
 const ParaDrawer: FunctionComponent = () => {
@@ -15,6 +16,8 @@ const ParaDrawer: FunctionComponent = () => {
     const [visible, setVisible] = React.useState<boolean>(false);
     const [vTitle, setVtitle] = React.useState<boolean>(false);
     const [place, setPlace] = React.useState<any>('right');
+    const [R, setR] = React.useState<any>(0);
+    const cRef = React.useRef<any>();
 
     const showDrawer = () => {
         setOpen(true);
@@ -53,10 +56,83 @@ const ParaDrawer: FunctionComponent = () => {
                 <Drawer onClose={onClose}
                         open={open}
                 >
-                    <section style={{padding: 24}}>
-                        <p>Some contents...</p>
-                        <p>Some contents...</p>
-                        <p>Some contents...</p>
+                    <section style={{
+                        width: 300,
+                        padding: 24,
+                        overflow: 'auto',
+                        display: 'inline-block',
+                        whiteSpace: 'nowrap'
+                    }}
+                             onScroll={() => {
+                                 console.log(cRef.current)
+                                 cRef.current?.closePopup?.()
+                             }}>
+                        {/*<p>Some contents...</p>*/}
+                        {/*<p>Some contents...</p>*/}
+                        {/*<p>Some contents...</p>*/}
+                        Some contents...
+                        Some contents...
+                        Some contents...
+                        Some contents...
+                        Some contents...
+                        Some contents...
+                        <div style={{width: 200}}>
+                            <ComboSelect
+                                refresh={R}
+                                action={cRef}
+                                mode={'tree'}
+                                allowClear={true}
+                                checkable={true}
+                                TreeProps={{
+                                    treeData: [
+                                        {
+                                            title: '0-0',
+                                            key: '0-0',
+                                            children: [
+                                                {
+                                                    title: '0-0-0',
+                                                    key: '0-0-0',
+                                                    children: [
+                                                        {title: '0-0-0-0', key: '0-0-0-0'},
+                                                        {title: '0-0-0-1', key: '0-0-0-1'},
+                                                        {title: '0-0-0-2', key: '0-0-0-2'},
+                                                    ],
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            title: '0-1',
+                                            key: '0-1',
+                                            children: [
+                                                {title: '0-1-0-0', key: '0-1-0-0'},
+                                                {title: '0-1-0-1', key: '0-1-0-1'},
+                                                {title: '0-1-0-2', key: '0-1-0-2'},
+                                            ],
+                                        },
+                                        {
+                                            title: '0-2',
+                                            key: '0-2',
+                                        }
+                                    ],
+                                    checkStrictly: true,
+                                    onExpand: () => {
+                                        console.log('expand')
+                                        setR(Math.random())
+                                    }
+                                }}
+                            />
+                            {/*<ComboSelect*/}
+                            {/*    action={cRef}*/}
+                            {/*    mode={'tree'}*/}
+                            {/*    ctx={'demo'}*/}
+                            {/*    url={'/list/all'}*/}
+                            {/*    showSearch={true}*/}
+                            {/*    replaceFields={{key: 'key', title: 'name'}}*/}
+                            {/*    TreeProps={{*/}
+                            {/*        pagination: true,*/}
+                            {/*    }}*/}
+                            {/*/>*/}
+                        </div>
                     </section>
                 </Drawer>
             </CodeBox>

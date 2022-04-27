@@ -38,6 +38,10 @@ export interface ToggleButtonProps {
      */
     value?: any;
     /**
+     * width
+     */
+    width?: number | string;
+    /**
      * 点击回调
      * @param event
      * @param value
@@ -57,6 +61,7 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
         selected = false,
         value,
         autoToolTipOverflow = true,
+        width = 120,
         onClick,
         ...restProps
     } = props;
@@ -96,7 +101,7 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
                 variant={'outlined'}
                 size={'medium'}
                 {...restProps}
-                style={style}
+                style={{width, ...style}}
                 className={cls}
                 disabled={disabled}
                 value={value}

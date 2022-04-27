@@ -1,3 +1,18 @@
+## 版本: 2.1.27
+
+     para-ui/core@2.1.27 发布
+       【ComboSelect】修改helperText为ReactNode类型
+       【ComboSelect】增加onChange回调可选出参
+       【ComboSelect】增加optionRender自定义渲染列表，增加getOptionLabel自定义label
+       【Tree】优化titleRender代码，修改加载更多节点样式
+       【Upload】ImageUpload增加defaultImage可控逻辑，头像图片删除object-fit
+       【PopConfirm】增加showCancel属性
+       【ToggleButton】增加width属性，修改按钮样式
+       【OperateBtn】修改操作按钮小于showNum的时候,还显示竖线
+       【AutoTips】修改提示内容错误,不显示html,只显示了内容
+       【Table】表格替换mui的,改成原生元素,固定了显示列哪个按钮
+       【文档】增加IndexBar组件，文档页面增加滚动定位导航
+
 ## 版本: 2.1.26
 
      para-ui/core@2.1.26 发布
