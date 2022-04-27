@@ -40,6 +40,11 @@ const apiData: RowsData = [
         type: 'OperateBtnListProps[]'
     },
     {
+        name: 'loadingMapping',
+        desc: '加载对象映射,true加载中,false正常状态',
+        type: '{[name: string]: true | false}'
+    },
+    {
         name: 'showNum',
         desc: '显示几个, 多余的放到更多里面',
         type: 'number',

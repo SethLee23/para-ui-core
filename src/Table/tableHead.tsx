@@ -4,11 +4,9 @@
  * @description 表格头部
  */
 import React, {FunctionComponent, useEffect, useState, useMemo} from 'react';
-import {
-    TableHead as MuiTableHead,
-    TableRow,
-    TableCell,
-} from '@material-ui/core';
+import TableHeadElement from './tableHeadElement';
+import TableRow from './trElement';
+import TableCell from './thElement';
 import Popover from '../Popover';
 import Checkbox from '../Checkbox';
 import Button from '../Button';
@@ -330,8 +328,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     const TableOperateMemo = useMemo(() => {
         if (operate) {
             const handOperate = () => {
-                let str:string = 'table-operate';
-                if(operate.operateBtnRender) str += ' table-operate-small'
+                let str: string = 'table-operate';
+                if (operate.operateBtnRender) str += ' table-operate-small'
                 return str;
             }
             return (
@@ -481,11 +479,12 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         if (!fixedTable) str += ' table-head-scroll';
         // 没有 复选框,单选框,展开 按钮
         if (!check && !radio && !expandable) str += ' table-head-no-btn';
+
         return str;
     }
 
     return (
-        <MuiTableHead
+        <TableHeadElement
             className={handClass()}
         >
             <TableRow>
@@ -506,7 +505,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 {/* 过滤弹框 */}
                 {FilterPopover}
             </TableRow>
-        </MuiTableHead>
+        </TableHeadElement>
     )
 }
 
