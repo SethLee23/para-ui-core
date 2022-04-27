@@ -7,6 +7,7 @@
        【Tree】优化titleRender代码，修改加载更多节点样式
        【Upload】ImageUpload增加defaultImage可控逻辑，头像图片删除object-fit
        【PopConfirm】增加showCancel属性
+       【ToggleButton】增加width属性，修改按钮样式
        【文档】增加IndexBar组件，文档页面增加滚动定位导航
 
 ## 版本: 2.1.26

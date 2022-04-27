@@ -5,12 +5,14 @@
 */
 @import "../Styles/theme";
 
-.paraui-toggle-button.paraui-button {
-  height: 30px;
-  padding: 0 20px;
-  line-height: 30px;
-  border-radius: 4px;
+.paraui-toggle-button {
   color: $D1;
+
+  &.paraui-button {
+    height: 30px;
+    padding: 0 20px;
+    line-height: 30px;
+  }
 
   &-text {
     display: inline-block;
