@@ -254,8 +254,10 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
             temp = checkedKeys.checked;
             halfChecked = checkedKeys.halfChecked;
             halfCheckedKeys.current = halfChecked;
-        } else
+        } else {
             temp = checkedKeys;
+            halfChecked = e.halfCheckedKeys;
+        }
         let mKeys = [...temp, ...unMatchKeys];
         setInCheckedKeys(mKeys);
         onCheck?.(mKeys, e, halfChecked);

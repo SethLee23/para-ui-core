@@ -28,6 +28,7 @@ export interface TimePickerLocale {
 }
 
 export type NullableDateType<DateType> = DateType | null | undefined | string;
+export type Value<DateType> = NullableDateType<DateType>;
 export type RangeValue<DateType> = [NullableDateType<DateType>, NullableDateType<DateType>] | null;
 
 export const Components = {button: PickerButton, rangeItem: PickerTag};
