@@ -325,6 +325,12 @@ const headData: HeadDataProps[] = [
     }
 ];
 
+const expandable = (row: any) => {
+    return (
+        <div>{row.key}---嵌套内容</div>
+    )
+}
+
 <div style={{width: '100%', height: '600px'}}>
     <Table
         data={dataSource}

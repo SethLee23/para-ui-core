@@ -1,3 +1,8 @@
+## 版本: 2.1.28
+
+     para-ui/core@2.1.28 发布
+       【Table】修改defaultExpandAllRows失效
+
 ## 版本: 2.1.27
 
      para-ui/core@2.1.27 发布

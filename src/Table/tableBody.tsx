@@ -81,8 +81,9 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
     }, [defaultExpandAllRows, rowData, rowKey])
 
     // 监听展开表格
-    // 如果直接写expandMultiple, expandValue回死循环
+    // 如果直接写expandMultiple, expandValue会死循环
     useEffect(() => {
+        if (props.expandValue === undefined) return;
         const json: any = {};
         let expandValueHand: string[] = expandValue;
         // 只展开一个,去第一个值
