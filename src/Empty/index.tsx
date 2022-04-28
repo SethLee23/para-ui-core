@@ -19,6 +19,7 @@ export interface EmptyProps {
     description?: React.ReactNode;
     showRefresh?: boolean;
     onRefresh?: (event: React.MouseEvent) => void;
+    customEmpty?: React.ReactNode;
 }
 
 const imageMap: Record<string, any> = {
@@ -36,7 +37,8 @@ const Empty: FC<EmptyProps> = (props) => {
         image = imageMap[size],
         description,
         showRefresh = false,
-        onRefresh
+        onRefresh,
+        customEmpty
     } = props;
 
     const intl = useFormatMessage('Empty', localeJson);
@@ -61,15 +63,18 @@ const Empty: FC<EmptyProps> = (props) => {
     }
 
     return (
-        <div className={clsx('paraui-empty', className, `paraui-empty-${size}`)}
-             style={style}>
-            <div className={'paraui-empty-image'} style={imageStyle}>
-                {imageNode}
-            </div>
-            {des && <div className={'paraui-empty-description'}>
-                {des}
-                {refreshNode}
-            </div>}
+        <div className={clsx('paraui-empty', className, `paraui-empty-${size}`)} style={style}>
+            {
+                customEmpty ? customEmpty : <>
+                    <div className={'paraui-empty-image'} style={imageStyle}>
+                        {imageNode}
+                    </div>
+                    {des && <div className={'paraui-empty-description'}>
+                        {des}
+                        {refreshNode}
+                    </div>}
+                </>
+            }
         </div>
     );
 };

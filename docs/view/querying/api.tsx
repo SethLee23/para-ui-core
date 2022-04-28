@@ -36,6 +36,11 @@ const apiData: RowsData = [
         name: 'description',
         desc: '描述',
         type: 'ReactNode'
+    },
+    {
+        name: 'customEmpty',
+        desc: '自定义节点',
+        type: 'ReactNode'
     }
 ];
 export default apiData;
