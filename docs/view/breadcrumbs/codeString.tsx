@@ -18,7 +18,9 @@ const list: listOptions[] = [
     }
 ];
 
-<Breadcrumbs list={list} />
+<div style={{width: '100%'}}>
+    <Breadcrumbs list={list} />
+</div>
 `;
 
 export const iconBreadcrumbs = `
@@ -46,7 +48,9 @@ const list: listOptions[] = [
     }
 ];
 
-<Breadcrumbs list={list} />
+<div style={{width: '100%'}}>
+    <Breadcrumbs list={list} />
+</div>
 `;
 
 export const separatorBreadcrumbs = `
@@ -75,7 +79,9 @@ const list: listOptions[] = [
     <Button variant="outlined" onClick={clickBtn('>')}>{'>'}</Button>
     <Button variant="outlined" onClick={clickBtn('-')}>-</Button>
 </div>
-<Breadcrumbs list={list} separator={separator} />
+<div style={{width: '100%'}}>
+    <Breadcrumbs list={list} separator={separator} />
+</div>
 `;
 
 export const maxWidtnBreadcrumbs = `
@@ -148,6 +154,7 @@ const list: listOptions[] = [
         label: '新建新建'
     }
 ];
-
-<Breadcrumbs list={list} />
+<div style={{width: '100%'}}>
+   <Breadcrumbs list={list} />
+</div>
 `;

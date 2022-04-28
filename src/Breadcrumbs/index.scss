@@ -13,6 +13,10 @@
   line-height: 0;
   height: 17px;
 
+  &.paraui-breadcrumbs-shrink {
+    white-space: nowrap;
+  }
+
   & > div {
     display: inline-block;
     line-height: 17px;

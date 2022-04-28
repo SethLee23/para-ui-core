@@ -112,14 +112,18 @@ const ParaBreadcrumbs: FunctionComponent = () => {
                 title={'基本'}
                 description={'基本。'}
             >
-                <Breadcrumbs list={list} />
+                <div style={{width: '100%'}}>
+                    <Breadcrumbs list={list} />
+                </div>
             </CodeBox>
             <CodeBox
                 code={iconBreadcrumbs}
                 title={'带图标'}
                 description={'带图标。'}
             >
-                <Breadcrumbs list={list1} />
+                <div style={{width: '100%'}}>
+                    <Breadcrumbs list={list1} />
+                </div>
             </CodeBox>
             <CodeBox
                 code={separatorBreadcrumbs}
@@ -131,7 +135,9 @@ const ParaBreadcrumbs: FunctionComponent = () => {
                     <Button variant="outlined" onClick={clickBtn('>')}>{'>'}</Button>
                     <Button variant="outlined" onClick={clickBtn('-')}>-</Button>
                 </div>
-                <Breadcrumbs list={list} separator={separator} />
+                <div style={{width: '100%'}}>
+                    <Breadcrumbs list={list} separator={separator} />
+                </div>
             </CodeBox>
             <CodeBox
                 code={maxWidtnBreadcrumbs}
@@ -154,7 +160,9 @@ const ParaBreadcrumbs: FunctionComponent = () => {
                 title={'禁用某一项'}
                 description={'默认都可点击,item增加disabled属性,变成不可点击。'}
             >
-                <Breadcrumbs list={list4} />
+                <div style={{width: '100%'}}>
+                    <Breadcrumbs list={list4} />
+                </div>
             </CodeBox>
             <APITable data={apiData} />
             <APITable data={apiDataList} showApi={false} subTitle={'listOptions'} />

@@ -2,6 +2,7 @@
 
      para-ui/core@2.1.28 发布
        【Table】修改defaultExpandAllRows失效
+       【Breadcrumbs】面包屑只有两项的时候,不支持收缩
 
 ## 版本: 2.1.27
 
