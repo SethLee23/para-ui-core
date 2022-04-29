@@ -3,6 +3,15 @@
 * @date 2021/12/2 下午8:14
 * @description
 */
+@import "../Styles/theme";
+
 .paraui-help {
-  display: inline-block;
+  display: inline-flex;
+  font-size: $medium;
+  color: $A5;
+
+  .paraui-icon {
+    font-size: inherit;
+    color: inherit;
+  }
 }

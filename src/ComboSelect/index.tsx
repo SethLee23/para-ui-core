@@ -101,7 +101,6 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
 
     //选择框点击
     const handleSelectorClick = (event: React.ChangeEvent<{}>) => {
-        event.stopPropagation();
         if (disablePopup) return;
         if (disabled) return;
         if (hasPopup.current) {
@@ -186,7 +185,6 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
 
     //popover 完成
     const handlePopoverDone = (evt: React.MouseEvent, flag: boolean) => {
-        evt.stopPropagation();
         if (flag) {
             onOk?.(checkList);
             handlePopoverClose(null, 'ok');

@@ -5,6 +5,7 @@ import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicHelp, helpNotArrow, helpPlacement, anchorHelp, interactiveHelp} from './codeString';
 import apiData from './api';
+import FeiShu from "@para-ui/icons/FeiShu";
 import './index.scss';
 
 //help
@@ -24,7 +25,7 @@ const ParaHelp: FunctionComponent = () => {
             </CodeBox>
             <CodeBox code={anchorHelp} title={'自定义锚点'} description={'可自定义提示锚点。'}>
                 <Help title={'帮助提示'} placement={'right'}>
-                    <span>锚点</span>
+                    <FeiShu/>
                 </Help>
             </CodeBox>
             <CodeBox code={interactiveHelp} title={'交互性'}

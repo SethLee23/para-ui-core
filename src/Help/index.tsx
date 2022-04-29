@@ -4,15 +4,14 @@
  * @description help
  */
 import React, {FunctionComponent} from 'react';
-import Tooltip from '../Tooltip';
+import Tooltip, {TooltipProps} from '../Tooltip';
 import HelpIcon from "@para-ui/icons/Help";
 import clsx from "clsx";
 import './index.scss';
 
 //help 属性
-export interface HelpProps {
+export interface HelpProps extends Omit<TooltipProps, 'children'> {
     title: NonNullable<React.ReactNode>;
-    children?: React.ReactNode;
     arrow?: boolean;
     interactive?: boolean;
     leaveDelay?: number;
@@ -30,11 +29,12 @@ export interface HelpProps {
         | 'top';
     className?: string;
     style?: React.CSSProperties;
+    children?: React.ReactNode;
 }
 
 //help
 const Help: FunctionComponent<HelpProps> = (props: HelpProps) => {
-    const {title = '', children, arrow = true, interactive = true, className, ...restProps} = props;
+    const {title = '', children, arrow = false, interactive = true, className, ...restProps} = props;
     return (
         <Tooltip title={title} arrow={arrow} interactive={interactive} {...restProps}>
             <span className={clsx('paraui-help', className)}>
