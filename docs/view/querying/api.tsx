@@ -38,7 +38,7 @@ const apiData: RowsData = [
         type: 'ReactNode'
     },
     {
-        name: 'customEmpty',
+        name: 'customQuerying',
         desc: '自定义节点',
         type: 'ReactNode'
     }
