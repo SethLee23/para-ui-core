@@ -9,8 +9,8 @@ import './index.scss';
 export interface TableElementProps {
     className?: string;
     style?: React.CSSProperties;
-    /** 是否固定头部 */
-    stickyHeader?: boolean;
+    /** 是否固定表格 */
+    sticky?: boolean;
     children?: any;
 
     [name: string]: any;
@@ -20,14 +20,14 @@ export const TableElement: FunctionComponent<TableElementProps> = (props: TableE
     const {
         className,
         style,
-        stickyHeader,
+        sticky,
         children,
         ...otherProps
     } = props;
 
     const handClass = () => {
         let str: string = 'paraui-table-element';
-        if (stickyHeader) str += ' paraui-table-element-sticky-header';
+        if (sticky) str += ' paraui-table-element-sticky';
         if (className) str += ' ' + className;
         return str;
     }
