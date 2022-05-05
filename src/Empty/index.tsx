@@ -11,14 +11,23 @@ import localeJson from './lang';
 import './index.scss';
 
 export interface EmptyProps {
+    /** cls */
     className?: string;
+    /** style */
     style?: React.CSSProperties;
+    /** 尺寸 */
     size?: 'large' | 'small';
+    /** 图片样式 */
     imageStyle?: React.CSSProperties;
+    /** 图片 */
     image?: React.ReactNode;
+    /** 描述 */
     description?: React.ReactNode;
+    /** 显示刷新按钮 */
     showRefresh?: boolean;
+    /** 刷新回调 */
     onRefresh?: (event: React.MouseEvent) => void;
+    /** 自定义空节点 */
     customEmpty?: React.ReactNode;
 }
 

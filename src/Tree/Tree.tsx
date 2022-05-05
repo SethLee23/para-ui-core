@@ -562,7 +562,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     //渲染空状态
     const renderEmpty = (
         <div className={clsx('paraui-tree paraui-tree-empty', className)} style={props.style}>
-            {notFoundContent ?? <Empty {...emptyProps}/>}
+            {notFoundContent ?? <Empty size={'small'} {...emptyProps}/>}
         </div>
     );
 
