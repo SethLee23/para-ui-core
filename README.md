@@ -1,3 +1,20 @@
+## 版本: 2.1.28
+
+     para-ui/core@2.1.28 发布
+       【Table】修改defaultExpandAllRows失效
+       【Table】表格增加固定列
+       【Breadcrumbs】面包屑只有两项的时候,不支持收缩
+       【Empty】增加customEmpty属性
+       【Querying】增加customEmpty属性
+       【ComboSelect】打开浮层时支持事件冒泡
+       【ComboSelect,Select】修复浮层不跟随滚动问题
+       【Button】修改提示文字为默认左上方对齐，默认显示箭头
+       【Help】文字提示为默认左上方对齐，默认显示箭头
+       【Tooltip】修改placement默认为top-start，默认显示箭头；涉及组件即默认显示箭头和位置为top-start
+       【componentsProps】增加全局的Table属性更改
+       【ToggleButton,Tabs】修改Tooltip位置
+       【Tree】修改空状态尺寸默认为small
+
 ## 版本: 2.1.27
 
      para-ui/core@2.1.27 发布

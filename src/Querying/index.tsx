@@ -11,12 +11,20 @@ import localeJson from './lang';
 import './index.scss';
 
 export interface QueryingProps {
+    /** cls */
     className?: string;
+    /** style */
     style?: React.CSSProperties;
+    /** 尺寸 */
     size?: 'large' | 'small';
+    /** 图片样式 */
     imageStyle?: React.CSSProperties;
+    /** 图片 */
     image?: React.ReactNode;
+    /** 描述 */
     description?: React.ReactNode;
+    /** 自定义空节点 */
+    customEmpty?: React.ReactNode;
 }
 
 const imageMap: Record<string, any> = {
@@ -33,6 +41,7 @@ const Querying: FC<QueryingProps> = (props) => {
         imageStyle,
         image = imageMap[size],
         description,
+        customEmpty
     } = props;
 
     const intl = useFormatMessage('Querying', localeJson);
@@ -48,14 +57,17 @@ const Querying: FC<QueryingProps> = (props) => {
     }
 
     return (
-        <div className={clsx('paraui-querying', className, `paraui-querying-${size}`)}
-             style={style}>
-            <div className={'paraui-querying-image'} style={imageStyle}>
-                {imageNode}
-            </div>
-            {des && <div className={'paraui-querying-description'}>
-                {des}
-            </div>}
+        <div className={clsx('paraui-querying', className, `paraui-querying-${size}`)} style={style}>
+            {
+                customEmpty ? customEmpty : <>
+                    <div className={'paraui-querying-image'} style={imageStyle}>
+                        {imageNode}
+                    </div>
+                    {des && <div className={'paraui-querying-description'}>
+                        {des}
+                    </div>}
+                </>
+            }
         </div>
     );
 };

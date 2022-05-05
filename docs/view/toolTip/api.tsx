@@ -25,7 +25,7 @@ const apiData: RowsData = [
         name: 'arrow',
         desc: '是否显示箭头',
         type: 'boolean',
-        default: 'false'
+        default: 'true'
     },
     {
         name: 'disableFocusListener',
@@ -89,7 +89,8 @@ const apiData: RowsData = [
                     | 'right'
                     | 'top-end'
                     | 'top-start'
-                    | 'top'`
+                    | 'top'`,
+        default: 'top-start'
     }
 ];
 export default apiData;

@@ -57,8 +57,11 @@ $Z7: rgba(245, 251, 242, 1);
 $Z8: rgba(254, 249, 245, 1);
 $Z9: rgba(236, 238, 240, 1);
 $Z10: rgba(79, 89, 105, 1);
+$Z11: rgba(249, 250, 251, 1);
 
 //阴影
 $boxShadow: 0px 2px 8px 0px rgba(171, 176, 185, 0.40);
+$boxShadowLeft: inset -10px 0 10px -8px rgba(0, 0, 0, 0.1); // 表格固定列
+$boxShadowRight: inset 10px 0 10px -8px rgba(0, 0, 0, 0.1); // 表格固定列
 $radius: 4px;
 

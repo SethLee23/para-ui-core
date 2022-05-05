@@ -100,8 +100,8 @@ const ParaTree: FunctionComponent = () => {
         setExpandedKeys(expandedKeysValue);
     };
 
-    const onCheckControl = (checkedKeysValue: React.Key[]) => {
-        console.log('onCheckControl', checkedKeysValue);
+    const onCheckControl = (checkedKeysValue: React.Key[], info: any) => {
+        console.log('onCheckControl', checkedKeysValue, info);
         setCheckedKeys(checkedKeysValue);
     };
 
