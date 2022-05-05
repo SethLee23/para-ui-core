@@ -97,7 +97,7 @@ export const Tabs: FunctionComponent<TabsProps> = (props: TabsProps) => {
         );
 
         let labelNode = (
-            showToolTip ? <Tooltip title={label!} placement={orientation === 'horizontal' ? 'bottom' : 'right'}>
+            showToolTip ? <Tooltip title={label!} placement={orientation === 'horizontal' ? 'top-start' : 'right'}>
                     <span className={contentCls}>{label}</span>
                 </Tooltip>
                 : <span className={contentCls}>{label}</span>

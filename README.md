@@ -12,6 +12,8 @@
        【Help】文字提示为默认左上方对齐，默认显示箭头
        【Tooltip】修改placement默认为top-start，默认显示箭头；涉及组件即默认显示箭头和位置为top-start
        【componentsProps】增加全局的Table属性更改
+       【ToggleButton,Tabs】修改Tooltip位置
+       【Tree】修改空状态尺寸默认为small
 
 ## 版本: 2.1.27
 
