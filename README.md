@@ -2,7 +2,9 @@
 
      para-ui/core@2.1.28 发布
        【Table】修改defaultExpandAllRows失效
+       【Table】表格增加固定列
        【Breadcrumbs】面包屑只有两项的时候,不支持收缩
+       【componentsProps】增加全局的Table属性更改
 
 ## 版本: 2.1.27
 
