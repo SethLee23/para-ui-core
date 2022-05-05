@@ -34,7 +34,7 @@ export interface HelpProps extends Omit<TooltipProps, 'children'> {
 
 //help
 const Help: FunctionComponent<HelpProps> = (props: HelpProps) => {
-    const {title = '', children, arrow = false, interactive = true, className, ...restProps} = props;
+    const {title = '', children, arrow = true, interactive = true, className, ...restProps} = props;
     return (
         <Tooltip title={title} arrow={arrow} interactive={interactive} {...restProps}>
             <span className={clsx('paraui-help', className)}>

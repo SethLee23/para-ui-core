@@ -134,7 +134,7 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
 
     return (
         (disabled && toolTipTitle) ?
-            <Tooltip placement={'bottom-end'} {...TooltipProps} title={generateTooltipTitle()}>
+            <Tooltip {...TooltipProps} title={generateTooltipTitle()}>
                 <span className={'paraui-button--disabled'}>{renderButton}</span>
             </Tooltip>
             : renderButton
@@ -203,7 +203,6 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
         !!toolTipTitle ?
             <Tooltip
                 key={+hasLoading}
-                placement={'bottom-end'}
                 {...TooltipProps}
                 title={generateTooltipTitle()}>
                 {disabled ? <span className={'paraui-button--disabled'}>{renderIconButton}</span> : renderIconButton}

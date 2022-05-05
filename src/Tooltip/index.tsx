@@ -16,7 +16,7 @@ export type TooltipProps = MuiTooltipProps;
 
 //Tooltip
 export const Tooltip: FunctionComponent<TooltipProps> = (props: TooltipProps) => {
-    const {placement = 'bottom'} = props;
+    const {placement = 'top-start', PopperProps} = props;
 
     let clsObj = {
         ...props.classes,
@@ -27,7 +27,24 @@ export const Tooltip: FunctionComponent<TooltipProps> = (props: TooltipProps) =>
     };
 
     return (
-        <MuiTooltip{...props} classes={clsObj}/>
+        <MuiTooltip arrow={true}
+                    placement={placement}
+                    {...props}
+                    classes={clsObj}
+                    PopperProps={{
+                        ...PopperProps,
+                        popperOptions: {
+                            modifiers: {
+                                arrow: {
+                                    enabled: true
+                                },
+                                preventOverflow: {
+                                    boundariesElement: window
+                                }
+                            }
+                        }
+                    }}
+        />
     );
 };
 

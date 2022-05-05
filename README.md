@@ -5,6 +5,12 @@
        【Breadcrumbs】面包屑只有两项的时候,不支持收缩
        【Empty】增加customEmpty属性
        【Querying】增加customEmpty属性
+       【ComboSelect】打开浮层时支持事件冒泡
+       【ComboSelect,Select】修复浮层不跟随滚动问题
+       【Button】修改提示文字为默认左上方对齐，默认显示箭头
+       【Help】文字提示为默认左上方对齐，默认显示箭头
+       【Tooltip】修改placement默认为top-start，默认显示箭头；涉及组件即默认显示箭头和位置为top-start
+
 
 ## 版本: 2.1.27
 
