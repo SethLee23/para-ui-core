@@ -23,8 +23,8 @@ export interface QueryingProps {
     image?: React.ReactNode;
     /** 描述 */
     description?: React.ReactNode;
-    /** 自定义空节点 */
-    customEmpty?: React.ReactNode;
+    /** 自定义节点 */
+    customQuerying?: React.ReactNode;
 }
 
 const imageMap: Record<string, any> = {
@@ -41,7 +41,7 @@ const Querying: FC<QueryingProps> = (props) => {
         imageStyle,
         image = imageMap[size],
         description,
-        customEmpty
+        customQuerying
     } = props;
 
     const intl = useFormatMessage('Querying', localeJson);
@@ -59,7 +59,7 @@ const Querying: FC<QueryingProps> = (props) => {
     return (
         <div className={clsx('paraui-querying', className, `paraui-querying-${size}`)} style={style}>
             {
-                customEmpty ? customEmpty : <>
+                customQuerying ? customQuerying : <>
                     <div className={'paraui-querying-image'} style={imageStyle}>
                         {imageNode}
                     </div>

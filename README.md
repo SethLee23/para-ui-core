@@ -5,7 +5,7 @@
        【Table】表格增加固定列
        【Breadcrumbs】面包屑只有两项的时候,不支持收缩
        【Empty】增加customEmpty属性
-       【Querying】增加customEmpty属性
+       【Querying】增加customQuerying属性
        【ComboSelect】打开浮层时支持事件冒泡
        【ComboSelect,Select】修复浮层不跟随滚动问题
        【Button】修改提示文字为默认左上方对齐，默认显示箭头
