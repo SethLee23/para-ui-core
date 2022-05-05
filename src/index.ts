@@ -70,9 +70,6 @@ export * from './Help';
 export { default as HelperText } from './HelperText';
 export * from './HelperText';
 
-export { default as IconList } from './IconList';
-export * from './IconList';
-
 export { default as InputLang } from './InputLang';
 export * from './InputLang';
 

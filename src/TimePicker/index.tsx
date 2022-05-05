@@ -1,5 +1,5 @@
 import {Moment} from 'moment';
-import * as React from 'react';
+import React from 'react';
 import DatePicker from '../DatePicker';
 import {PickerTimeProps, RangePickerTimeProps} from '../DatePicker/generatePicker';
 

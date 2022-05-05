@@ -1,7 +1,7 @@
 import {Moment} from 'moment';
 import momentGenerateConfig from 'rc-picker/lib/generate/moment';
 
-export * from './generatePicker';
+export type {Value, RangeValue, NullableDateType} from './generatePicker';
 import generatePicker, {
     PickerProps,
     PickerDateProps,

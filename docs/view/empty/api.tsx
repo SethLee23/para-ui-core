@@ -50,7 +50,7 @@ const apiData: RowsData = [
     },
     {
         name: 'customEmpty',
-        desc: '自定义节点',
+        desc: '自定义空节点',
         type: 'ReactNode'
     }
 ];
