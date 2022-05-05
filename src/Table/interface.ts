@@ -50,11 +50,31 @@ export interface HeadDataProps {
     /** 是否显示字段 */
     selected?: boolean;
     /** 滚动定位方向, 必须配合width使用 */
-    //fixed?: 'left' | 'right';
+    fixed?: 'left' | 'right';
     /** 宽度 */
     width?: string;
 
     [name: string]: any;
+}
+
+/** 固定列位置信息 */
+export interface PosFixedProps {
+    /** 是否存在左边定位 */
+    leftBol?: boolean;
+    /** 是否存在右边定位 */
+    rightBol?: boolean;
+    /*left?: {
+        [name:string]: {
+            last: boolean,
+            width: number
+        }
+    },
+    right?: {
+        [name:string]: {
+            last: boolean,
+            width: number
+        }
+    }*/
 }
 
 /** 表格头部跟表格主题 文件公用参数 */
@@ -83,6 +103,8 @@ export interface TableHeadBodyPublicProps {
     orderTypeArr?: OrderType[];
     /** 是否排序 */
     sortTable?: boolean;
+    /** 定位位置 */
+    posFixed?: PosFixedProps;
 }
 
 /** 表格参数 */
@@ -147,6 +169,8 @@ export interface TableProps extends TableHeadBodyPublicProps {
     formatter?: (row: any, item: any, val: any, index: number) => ReactNode;
     /** 用来计算表格行数 */
     lineHeight?: number;
+    /** 表格每列没设置宽度的默认宽度, 默认80 */
+    lineWidth?: number;
     /** 是否自动计算表格函数 */
     autoSize?: boolean;
     /** 加载更多 */

@@ -20,6 +20,7 @@ import {
     loadMoreTable,
     reqAllTable,
     nullTable,
+    fixedTable,
     operateTable
 } from './codeString';
 import apiData, {apiHeadData} from './api';
@@ -52,6 +53,38 @@ const ParaTable: FunctionComponent = () => {
             return <div style={{overflow: 'hidden'}}>操作栏内容</div>
         }
     }
+
+    const headDataFiexd: HeadDataProps[] = [
+        {
+            name: 'key',
+            label: 'key',
+            selected: true,
+            width: '100px',
+            fixed: 'left'
+        },
+        {
+            name: 'name',
+            label: '姓名',
+            selected: true,
+        },
+        {
+            name: 'age',
+            label: '年龄',
+            selected: true,
+        },
+        {
+            name: 'sex',
+            label: '性别',
+            selected: true
+        },
+        {
+            name: 'address',
+            label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+            selected: true,
+            width: '200px',
+            fixed: 'right'
+        }
+    ];
 
     const headData: HeadDataProps[] = [
         {
@@ -286,9 +319,6 @@ const ParaTable: FunctionComponent = () => {
                         data={dataSource}
                         headData={headData}
                         operate={operate}
-                        /*check={true}
-                        radio={true}
-                        expandable={()=>{return <div>123</div>}}*/
                     />
                 </div>
             </CodeBox>
@@ -328,6 +358,22 @@ const ParaTable: FunctionComponent = () => {
                         data={dataSource}
                         headData={headData1}
                         //formatter={formatter}
+                    />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={fixedTable}
+                title={'固定列'}
+                description={<div>
+                    <p>1. 表格默认固定操作栏, 复选框, 单选框, 嵌套按钮。</p>
+                    <p>2. fixed必须要有width属性,且width必须是px单位的。</p>
+                </div>}
+            >
+                <div style={{width: '100%', height: '600px'}}>
+                    <Table
+                        data={dataSource}
+                        headData={headDataFiexd}
+                        operate={operate}
                     />
                 </div>
             </CodeBox>

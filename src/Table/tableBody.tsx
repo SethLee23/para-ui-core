@@ -13,7 +13,7 @@ import AutoTips from '../AutoTips';
 import Empty from '../Empty';
 import OperateBtn, {OperateBtnProps} from '../OperateBtn';
 import Down from '@para-ui/icons/Down';
-import {Anyjson, ExpandableRow, ExpandableStatus, ExpandableRowItem} from './interface';
+import {Anyjson, ExpandableRow, ExpandableStatus, ExpandableRowItem, HeadDataProps} from './interface';
 import {TableBodyProps} from './tableBodyInterface';
 
 export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyProps) => {
@@ -55,7 +55,8 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         disabledExpand = [],
         defaultExpandAllRows = false,
         onExpand,
-        onRefresh
+        onRefresh,
+        posFixed
     } = props;
     const [expandableColSpan, setExpandableColSpan] = useState<number>(0); // 嵌套表格合并列数
     const [expandableRow, setExpandableRow] = useState<ExpandableRow>({}); // 当前哪行展开表格嵌套
@@ -240,7 +241,16 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                     showCheck = false;
                 }
             }
-            return <TableCell align="center" className="table-checkbox table-body-btn">
+            const handCls = (): string => {
+                let str: string = 'table-checkbox table-body-btn paraui-table-fixed-dom-left';
+                // 左边没有定位,且没有单选,没有嵌套表格
+                if (!posFixed?.leftBol && !radio && !expandable) {
+                    str += ' paraui-table-fixed-dom-left-last';
+                }
+                return str;
+            }
+
+            return <TableCell align="center" className={handCls()}>
                 {
                     showCheck && (
                         <Checkbox
@@ -253,7 +263,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                 }
             </TableCell>
         }
-    }, [check, disabledJson, rowKey, checkJson, selectCheck, disabledArrStatus])
+    }, [check, disabledJson, rowKey, checkJson, selectCheck, disabledArrStatus, posFixed, expandable, radio])
 
     // 单选框useCallback
     const TableRadioCallback = useCallback((row: any) => {
@@ -276,7 +286,17 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                     showRadio = false;
                 }
             }
-            return <TableCell align="center" className="table-radio table-body-btn">
+
+            const handCls = (): string => {
+                let str: string = 'table-radio table-body-btn paraui-table-fixed-dom-left';
+                // 左边没有定位,没有嵌套表格
+                if (!posFixed?.leftBol && !expandable) {
+                    str += ' paraui-table-fixed-dom-left-last';
+                }
+                return str;
+            }
+
+            return <TableCell align="center" className={handCls()}>
                 {
                     showRadio && (
                         <Radio
@@ -290,7 +310,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                 }
             </TableCell>
         }
-    }, [radio, disabledJson, radioValue, rowKey, selectRadio, disabledArrStatus])
+    }, [radio, disabledJson, radioValue, rowKey, selectRadio, disabledArrStatus, expandable, posFixed])
 
     // 嵌套加减useCallback
     const TableExpandableMemo = useCallback((row: any) => {
@@ -298,7 +318,15 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         const expandableDemo: any = expandable(row);
         // 禁用一行表格展开 或者 展开表格返回值为false,返回空列
         if (disabledExpandJson[row[rowKey]] || expandableDemo === false) return <TableCell></TableCell>;
-        return <TableCell align="center" className="table-expandable table-body-btn">
+        const handCls = (): string => {
+            let str: string = 'table-expandable table-body-btn paraui-table-fixed-dom-left';
+            // 左边没有定位,没有嵌套表格
+            if (!posFixed?.leftBol) {
+                str += ' paraui-table-fixed-dom-left-last';
+            }
+            return str;
+        }
+        return <TableCell align="center" className={handCls()}>
             <Down
                 className={handExpandClass(row)}
                 onClick={handClickNestTable(row)}
@@ -329,7 +357,31 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                     }
                 }
             }
+            if (item.fixed) {
+                str = 'paraui-table-fixed-dom-' + item.fixed;
+                // 固定左边,判断是否是最后一个
+                if (item.fixed === 'left' && item.paraui_fixed_left_last) {
+                    str += ' paraui-table-fixed-dom-left-last';
+                }
+                // 固定右边,判断是否是第一个
+                if (item.fixed === 'right' && item.paraui_fixed_right_first) {
+                    str += ' paraui-table-fixed-dom-right-first';
+                }
+            }
             return str;
+        }
+
+        const handStyle = (item: HeadDataProps) => {
+            let json: any = {};
+            if (item.fixed && item.width) {
+                if (item.fixed === 'left') {
+                    json.left = item.paraui_left_width + 'px';
+                }
+                if (item.fixed === 'right') {
+                    json.right = item.paraui_right_width + 'px';
+                }
+            }
+            return json;
         }
 
         return (
@@ -347,6 +399,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                     key={item.name || index}
                     className={handContentClass(item)}
                     colSpan={colSpan}
+                    style={handStyle(item)}
                 >
                     <AutoTips>{text}</AutoTips>
                 </TableCell>;
@@ -368,22 +421,31 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                 }
             }
 
+            const handStyle = () => {
+                let json: any = {
+                    right: '0'
+                };
+                return json;
+            }
+
+            const handCls = (): string => {
+                let str: string = 'table-operate paraui-table-fixed-dom-right';
+                if (!posFixed?.rightBol) {
+                    str += ' paraui-table-fixed-dom-right-first';
+                }
+                return str;
+            }
+
             return <TableCell
                 align={operate.align || align}
-                className="table-operate"
+                className={handCls()}
                 colSpan={colSpan}
+                style={handStyle()}
             >
                 {handOperate()}
             </TableCell>
         }
-    }, [operate, align, showColumns])
-
-    // 显示列memo
-    /*const TableShowListMemo = useMemo(() => {
-        return (
-            showColumns === 'inside' && <TableCell align="center"></TableCell>
-        )
-    }, [showColumns])*/
+    }, [operate, align, showColumns, posFixed])
 
     // 嵌套表格useCallback
     const TableExpandableContentUseCallback = useCallback((row: any) => {
