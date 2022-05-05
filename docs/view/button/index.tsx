@@ -97,15 +97,23 @@ const ParaButton: FunctionComponent = () => {
                 </Button.IconButton>
             </CodeBox>
             <CodeBox code={btnDisabled} title={'不可用状态'} description={'添加 disabled 属性即可让按钮处于不可用状态'}>
-                <Button disabled>
-                    disabled
-                </Button>
-                <Button disabled toolTipTitle={'disabled'}>
-                    disabled tip
-                </Button>
-                <Button.IconButton disabled toolTipTitle={'disabled'}>
-                    <Off/>
-                </Button.IconButton>
+                <section className={'btn-disabled'}>
+                    <span>
+                        <Button disabled>
+                            disabled
+                        </Button>
+                    </span>
+                    <span>
+                        <Button disabled toolTipTitle={'disabled'}>
+                            disabled tip
+                        </Button>
+                    </span>
+                    <span>
+                        <Button.IconButton disabled toolTipTitle={'disabled'}>
+                            <Off/>
+                        </Button.IconButton>
+                    </span>
+                </section>
             </CodeBox>
             <CodeBox code={btnDanger} title={'危险按钮'} description={'添加 danger 属性即可让按钮处于危险状态'}>
                 <Button danger>

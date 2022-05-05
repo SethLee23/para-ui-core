@@ -254,8 +254,10 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
             temp = checkedKeys.checked;
             halfChecked = checkedKeys.halfChecked;
             halfCheckedKeys.current = halfChecked;
-        } else
+        } else {
             temp = checkedKeys;
+            halfChecked = e.halfCheckedKeys;
+        }
         let mKeys = [...temp, ...unMatchKeys];
         setInCheckedKeys(mKeys);
         onCheck?.(mKeys, e, halfChecked);
@@ -560,7 +562,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     //渲染空状态
     const renderEmpty = (
         <div className={clsx('paraui-tree paraui-tree-empty', className)} style={props.style}>
-            {notFoundContent ?? <Empty {...emptyProps}/>}
+            {notFoundContent ?? <Empty size={'small'} {...emptyProps}/>}
         </div>
     );
 

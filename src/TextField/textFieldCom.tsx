@@ -519,10 +519,12 @@ export const TextFieldCom: FunctionComponent<TextFieldProps & GlobalComProps> = 
                 open={open}
                 title={selectContentMemo}
                 onClose={onCloseSelect}
+                arrow={false}
                 interactive={true}
                 disableFocusListener={true}
                 disableHoverListener={true}
                 disableTouchListener={true}
+                placement={"bottom-start"}
                 classes={{
                     popper: handleClassPopover()
                 }}

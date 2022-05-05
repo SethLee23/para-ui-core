@@ -1,9 +1,16 @@
+/**
+* @author linhd
+* @date 2022/5/5 4:08 PM
+* @description 全局每个组件的props
+*/
 import {SelectProps} from "../Select";
 import {TextFieldProps} from "../TextField";
+import {TableProps} from "../Table/interface";
 
 interface ComponentsProps {
     Select?: Partial<SelectProps>;
     TextField?: Partial<TextFieldProps>;
+    Table?: Partial<TableProps>;
 
     [name: string]: any;
 }

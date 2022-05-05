@@ -114,7 +114,7 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
         if (hasTip) {
             return (
                 <Tooltip title={children as string}>
-                    <span>
+                    <span className={'paraui-toggle-button-wrap'}>
                         {btn}
                     </span>
                 </Tooltip>

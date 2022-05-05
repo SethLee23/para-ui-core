@@ -57,8 +57,8 @@ const Label: FunctionComponent<LabelProps> = (props: LabelProps) => {
         required = false,
         tooltip,
         tooltipType = 'icon',
-        placement = 'right-start',
-        arrow = false,
+        placement,
+        arrow,
         tooltipIcon
     } = props;
 

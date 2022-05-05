@@ -15,20 +15,16 @@ import {
 import apiData, {datePickerApiData, rangePickerApiData} from './api';
 import moment, {Moment} from 'moment';
 import './index.scss';
-import {Simulate} from "react-dom/test-utils";
-import error = Simulate.error;
 
 //datePicker
 const ParaDatePicker: FunctionComponent = () => {
     const {RangePicker} = DatePicker;
-
     const onChange = (date: Moment | null, dateString: string) => {
         console.log(date, dateString);
     };
     const dateFormat = 'YYYY/MM/DD';
     const weekFormat = 'MM/DD';
     const monthFormat = 'YYYY/MM';
-
     const dateFormatList = ['DD/MM/YYYY', 'DD/MM/YY'];
 
     const customFormat = (value: Moment) => `custom format: ${value.format(dateFormat)}`;

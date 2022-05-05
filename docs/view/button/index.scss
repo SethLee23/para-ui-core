@@ -3,5 +3,15 @@
     .paraui-button, .paraui-icon-button {
       margin-right: 10px;
     }
+
+    .btn-disabled {
+      .paraui-button, .paraui-icon-button {
+        margin-right: 0;
+      }
+
+      > span {
+        margin-right: 10px;
+      }
+    }
   }
 }

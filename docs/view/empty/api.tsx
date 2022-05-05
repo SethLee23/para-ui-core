@@ -48,5 +48,10 @@ const apiData: RowsData = [
         desc: '点击刷新回调',
         type: '(event: React.MouseEvent) => void',
     },
+    {
+        name: 'customEmpty',
+        desc: '自定义节点',
+        type: 'ReactNode'
+    }
 ];
 export default apiData;
