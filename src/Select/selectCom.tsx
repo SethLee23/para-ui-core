@@ -1097,6 +1097,7 @@ const SelectCom: FunctionComponent<SelectProps & GlobalComProps> = (props: Selec
                 open={open}
                 title={SelectPopoverMemo}
                 onClose={handleClose}
+                arrow={false}
                 interactive={true}
                 disableFocusListener={true}
                 disableHoverListener={true}

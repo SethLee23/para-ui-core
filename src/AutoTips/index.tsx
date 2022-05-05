@@ -58,6 +58,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
             style={style}
         >
             <Tooltip
+                arrow={false}
                 title={tTips!}
                 placement={placement}
             >
