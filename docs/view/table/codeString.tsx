@@ -68,6 +68,74 @@ const headData: HeadDataProps[] = [
 </div>
 `;
 
+export const fixedTable = `
+import Table from '@para-ui/core/Table';
+import {HeadDataProps} from '@para-ui/core/Table/interface';
+const [dataSource, setDataSource] = useState<any[]>([]);
+
+useEffect(() => {
+    const arr: any[] = [];
+    for (let i = 0; i < 500; i += 1) {
+        const obj: any = {
+            key: i + 'key',
+            name: '张三',
+            age: '18',
+            sex: '男',
+            address: '上海市浦东新区川沙新镇666号'
+        }
+        arr.push(obj);
+    }
+    setDataSource(arr);
+}, [])
+
+const operate: HeadDataProps = {
+    label: '操作栏',
+    render: (row: any) => {
+        return '操作栏内容'
+    }
+}
+
+const headData: HeadDataProps[] = [
+    {
+        name: 'key',
+        label: 'key',
+        selected: true,
+        width: '100px',
+        fixed: 'left'
+    },
+    {
+        name: 'name',
+        label: '姓名',
+        selected: true,
+    },
+    {
+        name: 'age',
+        label: '年龄',
+        selected: true,
+    },
+    {
+        name: 'sex',
+        label: '性别',
+        selected: true
+    },
+    {
+        name: 'address',
+        label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+        selected: true,
+        width: '200px',
+        fixed: 'right'
+    }
+];
+
+<div style={{width: '100%', height: '600px'}}>
+    <Table
+        data={dataSource}
+        headData={headData}
+        operate={operate}
+    />
+</div>
+`;
+
 export const customTable = `
 import Table from '@para-ui/core/Table';
 import Tag from '@para-ui/core/Tag';

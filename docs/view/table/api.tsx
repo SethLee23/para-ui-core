@@ -199,6 +199,12 @@ const apiData: RowsData = [
         default: '56'
     },
     {
+        name: 'lineWidth',
+        desc: '表格每列没设置宽度的默认宽度',
+        type: 'number',
+        default: '80'
+    },
+    {
         name: 'autoSize',
         desc: '是否自动计算表格函数',
         type: 'boolean',
@@ -308,6 +314,16 @@ export const apiHeadData: RowsData = [
         desc: '是否显示字段',
         type: 'boolean',
         default: 'false'
+    },
+    {
+        name: 'fixed',
+        desc: '滚动定位方向, 必须配合width使用',
+        type: 'left | right'
+    },
+    {
+        name: 'width',
+        desc: '宽度',
+        type: 'string'
     }
 ]
 
