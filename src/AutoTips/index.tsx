@@ -14,6 +14,8 @@ export interface AutoTipsProps {
     style?: React.CSSProperties;
     /** 超出显示的内容 */
     tips?: React.ReactNode;
+    /** 文字下拉提示箭头 */
+    arrow?: boolean;
     /** 定位方向 */
     placement?: "top-start" | "bottom-end" | "bottom-start" | "bottom" | "left-end" | "left-start" | "left" | "right-end" | "right-start" | "right" | "top-end" | "top" | undefined;
     children?: any;
@@ -22,6 +24,7 @@ export interface AutoTipsProps {
 const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
     const {
         children,
+        arrow = false,
         placement = "bottom-start",
         tips = '',
         className = '',
@@ -58,7 +61,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
             style={style}
         >
             <Tooltip
-                arrow={false}
+                arrow={arrow}
                 title={tTips!}
                 placement={placement}
             >

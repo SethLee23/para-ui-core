@@ -22,6 +22,12 @@ const apiData: RowsData = [
         type: 'ReactNode'
     },
     {
+        name: 'arrow',
+        desc: '文字下拉提示箭头',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
         name: 'placement',
         desc: '定位方向',
         type: 'top-start | bottom-end | bottom-start | bottom | left-end | left-start | left | right-end | right-start | right | top-end | top',
