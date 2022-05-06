@@ -28,6 +28,12 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'beyondText',
+        desc: '显示文字还是元素',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
         name: 'placement',
         desc: '定位方向',
         type: 'top-start | bottom-end | bottom-start | bottom | left-end | left-start | left | right-end | right-start | right | top-end | top',

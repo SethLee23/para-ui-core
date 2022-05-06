@@ -16,9 +16,13 @@ export interface AutoTipsProps {
     tips?: React.ReactNode;
     /** 文字下拉提示箭头 */
     arrow?: boolean;
+    /** 显示文字还是元素 */
+    beyondText?: boolean;
     /** 定位方向 */
     placement?: "top-start" | "bottom-end" | "bottom-start" | "bottom" | "left-end" | "left-start" | "left" | "right-end" | "right-start" | "right" | "top-end" | "top" | undefined;
     children?: any;
+
+    [name: string]: any;
 }
 
 const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
@@ -28,6 +32,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
         placement = "bottom-start",
         tips = '',
         className = '',
+        beyondText = true,
         style
     } = props;
     const tipsElm: any = useRef<any>();
@@ -38,12 +43,16 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
     }, [tips])
 
     // 鼠标移入事件
-    const mouseHover = (e: any) => {
+    const mouseHover = () => {
+        let val: any = '';
         if (tipsElm.current && tipsElm.current.scrollWidth > tipsElm.current.offsetWidth) {
-            setTTips(tips || children);
-        } else {
-            setTTips('');
+            if (tips) {
+                val = tips;
+            } else {
+                val = beyondText ? tipsElm.current.innerText : children;
+            }
         }
+        setTTips(val);
     }
 
     // 处理class
