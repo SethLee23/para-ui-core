@@ -14,8 +14,9 @@
     padding: 0 12px;
     border: 1px solid $B6;
     border-radius: $radius;
-    transition: .3s;
+    background-color: $B10;
     cursor: pointer;
+    transition: .3s;
 
     &:hover {
       border-color: $B2;
@@ -213,6 +214,7 @@
   &-disable-popup {
     border: 1px solid $B6;
     border-radius: $radius;
+    background-color: $B10;
 
     .paraui-comboselect-wrapper {
       border: none;
@@ -226,12 +228,14 @@
     }
 
     .paraui-comboselect-disable-popover {
+      position: relative;
       box-shadow: none;
     }
   }
 
   &-popover, &-disable-popover {
     .paraui-comboselect-popover-wrapper {
+      position: relative;
       padding: 0;
       max-width: none;
       color: initial;
@@ -241,6 +245,7 @@
       background-color: $B10;
       border-radius: $radius;
       box-shadow: $boxShadow;
+      overflow: hidden;
     }
 
     .paraui-comboselect-search {
@@ -271,6 +276,10 @@
           font-size: $small;
         }
       }
+    }
+
+    .paraui-comboselect-popover-scroll {
+      border-radius: $radius;
     }
 
     .paraui-comboselect-table {
