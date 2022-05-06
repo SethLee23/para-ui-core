@@ -53,6 +53,8 @@ export interface HeadDataProps {
     fixed?: 'left' | 'right';
     /** 宽度 */
     width?: string;
+    /** 超出内容显示文字还是dom */
+    beyondText?: boolean,
 
     [name: string]: any;
 }
@@ -105,6 +107,8 @@ export interface TableHeadBodyPublicProps {
     sortTable?: boolean;
     /** 定位位置 */
     posFixed?: PosFixedProps;
+    /** 超出内容显示文字还是dom */
+    beyondText?: boolean,
 }
 
 /** 表格参数 */
@@ -159,6 +163,8 @@ export interface TableProps extends TableHeadBodyPublicProps {
     disabledArrStatus?: {
         [name: string]: true | false | null
     };
+    /** 超出内容显示文字还是dom */
+    beyondText?: boolean,
     /** 是否过滤 */
     filter?: boolean;
     /** 排序 多个/单个 */

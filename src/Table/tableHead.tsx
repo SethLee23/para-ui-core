@@ -20,7 +20,6 @@ import SolidArrowDown from '@para-ui/icons/DownTriangleF';
 import Panel from '@para-ui/icons/Panel';
 import localeJson from './lang';
 import useFormatMessage from "../GlobalContext/useFormatMessage";
-import {getStringInNumber} from "./util";
 
 export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadProps) => {
     const {
@@ -45,7 +44,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         hideShowColumns,
         outsideShowColumns,
         fixedTable,
-        posFixed
+        posFixed,
+        beyondText
     } = props;
     const [indeterminate, setIndeterminate] = useState<boolean>(false); // 半选中
     const [checked, setChecked] = useState<boolean>(false); // 选中
@@ -358,7 +358,9 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     <div className={handCellClass(headCell)}>
                         <div className="table-header-title" onClick={createSortHandler(headCell.name, headCell)}>
                             <span className="table-header-title-label">
-                                <AutoTips>{headCell.label}</AutoTips>
+                                <AutoTips
+                                    beyondText={headCell.beyondText === undefined ? beyondText : headCell.beyondText}
+                                >{headCell.label}</AutoTips>
                             </span>
                             {
                                 sortTable && headCell.name && (headCell.sort !== false) && (
@@ -384,7 +386,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 </TableCell>
             ))
         )
-    }, [headData, sortTable, filter, orderFieldArr, orderTypeArr, align, filterHead, selectFilterCom])
+    }, [headData, sortTable, filter, orderFieldArr, orderTypeArr, align, filterHead, selectFilterCom, beyondText])
 
     // 操作栏memo
     const TableOperateMemo = useMemo(() => {
@@ -414,14 +416,16 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     <div className="table-header-box">
                         <div className="table-header-title">
                             <span className="table-header-title-label">
-                                <AutoTips>{operate.label}</AutoTips>
+                                <AutoTips
+                                    beyondText={operate.beyondText === undefined ? beyondText : operate.beyondText}
+                                >{operate.label}</AutoTips>
                             </span>
                         </div>
                     </div>
                 </TableCell>
             )
         }
-    }, [operate, align, posFixed, showColumns, posFixed])
+    }, [operate, align, posFixed, showColumns, posFixed, beyondText])
 
     // 显示列memo
     const TableShowList = useMemo(() => {
