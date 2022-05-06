@@ -56,7 +56,8 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         defaultExpandAllRows = false,
         onExpand,
         onRefresh,
-        posFixed
+        posFixed,
+        beyondText
     } = props;
     const [expandableColSpan, setExpandableColSpan] = useState<number>(0); // 嵌套表格合并列数
     const [expandableRow, setExpandableRow] = useState<ExpandableRow>({}); // 当前哪行展开表格嵌套
@@ -401,11 +402,13 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                     colSpan={colSpan}
                     style={handStyle(item)}
                 >
-                    <AutoTips>{text}</AutoTips>
+                    <AutoTips
+                        beyondText={item.beyondText === undefined ? beyondText : item.beyondText}
+                    >{text}</AutoTips>
                 </TableCell>;
             })
         )
-    }, [tableCell, headData, align, formatter, orderFieldArr, orderTypeArr, sortTable, showColumns, operate])
+    }, [tableCell, headData, align, formatter, orderFieldArr, orderTypeArr, sortTable, showColumns, operate, beyondText])
 
     // 操作栏useCallback
     const TableOperateUseCallback = useCallback((row: any) => {

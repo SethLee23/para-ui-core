@@ -83,7 +83,8 @@ const TableCom: FunctionComponent<TableProps & GlobalComProps> = (props: TablePr
         defaultExpandAllRows = false,
         onClickColumns,
         className,
-        style
+        style,
+        beyondText = true
     } = props;
     const [pageCom, setPageCom] = useState<number | null>(null); // 页数
     const [sizeCom, setSizeCom] = useState<number | null>(null); // 每页条数
@@ -800,11 +801,12 @@ const TableCom: FunctionComponent<TableProps & GlobalComProps> = (props: TablePr
                 rowKey={rowKey}
                 fixedTable={fixedTable}
                 posFixed={posFixed}
+                beyondText={beyondText}
             />
         )
     }, [totalDataJson, outsideColumnsDom, showColumns, rowKey, rowData, checkJson, disabledJson, orderTypeArr,
         orderFieldArr, sortTable, filter, expandable, check, headSelectStatus, radio, align, showHeadList,
-        headDataCom, selectFilterCom, operate, onClickColumns, sortTableRadio, fixedTable, posFixed])
+        headDataCom, selectFilterCom, operate, onClickColumns, sortTableRadio, fixedTable, posFixed, beyondText])
 
     // 表格内容memo
     const TableBodyMemo = useMemo(() => {
@@ -848,12 +850,14 @@ const TableCom: FunctionComponent<TableProps & GlobalComProps> = (props: TablePr
                 defaultExpandAllRows={defaultExpandAllRows}
                 onRefresh={() => setRefreshCom(Math.random())}
                 posFixed={posFixed}
+                beyondText={beyondText}
             />
         )
     }, [showColumns, formatter, rowKey, rowData, headDataCom, expandable, check, radio, checkJson, sortTable,
         orderTypeArr, orderFieldArr, radioValue, disabledJson, align, tableCell, operate, setRadio, setCheck,
         totalDataJson, loadMore, loadMoreRender, onClickMore, total, pageCom, sizeCom, loadMoreUrl, expandValue,
-        expandMultiple, disabledExpand, onExpand, defaultExpandAllRows, loadState, emptyProps, url, disabledArrStatus, posFixed])
+        expandMultiple, disabledExpand, onExpand, defaultExpandAllRows, loadState, emptyProps, url, disabledArrStatus,
+        posFixed, beyondText])
 
     // 表格分页memo
     const TablePaginationMemo = useMemo(() => {
