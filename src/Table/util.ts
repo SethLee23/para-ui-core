@@ -63,7 +63,8 @@ export const handGetReqParams = (obj: ReqProps): string => {
 /**
  * 提取字符串里面的数字
  * */
-export const getStringInNumber = (str: string) => {
+export const getStringInNumber = (str: string | number) => {
+    if (typeof str === 'number') return str;
     const strHand: string = str.replace(/[^0-9$]/ig, '');
     return Number(strHand);
 }
