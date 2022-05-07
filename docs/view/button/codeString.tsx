@@ -122,4 +122,28 @@ import Off from "@para-ui/icons/Off";
 </Button.IconButton>
 `;
 
+export const splitButton = `
+import Button from '@para-ui/core/Button';
+
+<Button.SplitButton
+    options={[
+        {
+            value: '1',
+            label: 'btn1'
+        },
+        {
+            value: '2',
+            label: 'btn2'
+        },
+        {
+            value: '3',
+            label: 'btn3'
+        }
+    ]}
+    onClick={(option: any, evt?: any) => {
+        console.log(option);
+    }}
+/>
+`;
+
 

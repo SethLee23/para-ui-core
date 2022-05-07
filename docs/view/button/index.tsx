@@ -3,7 +3,7 @@ import CodeBox from '../../components/codeBox';
 import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {btnType, btnWithIcon, btnSize, btnWithLoading, btnDisabled, btnDanger} from './codeString';
+import {btnType, btnWithIcon, btnSize, btnWithLoading, btnDisabled, btnDanger, splitButton} from './codeString';
 import apiData from './api';
 import Search from "@para-ui/icons/Search";
 import Off from "@para-ui/icons/Off";
@@ -128,6 +128,29 @@ const ParaButton: FunctionComponent = () => {
                 <Button.IconButton variant={'outlined'} danger>
                     <Off/>
                 </Button.IconButton>
+            </CodeBox>
+            <CodeBox code={splitButton} title={'分体式按钮'} description={'Button.SplitButton 分体式按钮'}>
+                <section className={'split-btn-code'}>
+                    <Button.SplitButton
+                        options={[
+                            {
+                                value: '1',
+                                label: 'btn1'
+                            },
+                            {
+                                value: '2',
+                                label: 'btn2'
+                            },
+                            {
+                                value: '3',
+                                label: 'btn3'
+                            }
+                        ]}
+                        onClick={(option: any, evt?: any) => {
+                            console.log(option);
+                        }}
+                    />
+                </section>
             </CodeBox>
             <APITable data={apiData}/>
         </div>
