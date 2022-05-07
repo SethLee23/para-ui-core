@@ -1,8 +1,10 @@
 ## 版本: 2.1.30
 
-     para-ui/core@2.1.29 发布
+     para-ui/core@2.1.30 发布
        【Table】width支持传入数字
-
+       【Help】修改容器为inline-block
+       【PopConfirm】增加bubble属性
+       
 ## 版本: 2.1.29
 
      para-ui/core@2.1.29 发布
