@@ -319,7 +319,6 @@ const ParaTable: FunctionComponent = () => {
                         data={dataSource}
                         headData={headData}
                         operate={operate}
-                        beyondText={false}
                     />
                 </div>
             </CodeBox>

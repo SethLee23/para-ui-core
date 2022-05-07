@@ -52,7 +52,7 @@ export interface HeadDataProps {
     /** 滚动定位方向, 必须配合width使用 */
     fixed?: 'left' | 'right';
     /** 宽度 */
-    width?: string;
+    width?: string | number;
     /** 超出内容显示文字还是dom */
     beyondText?: boolean,
 

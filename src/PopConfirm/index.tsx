@@ -57,6 +57,8 @@ export interface PopConfirmProps {
     children?: ReactNode;
     /**显示取消按钮*/
     showCancel?: boolean;
+    /** 支持冒泡，默认阻止传播*/
+    bubble?: boolean;
 }
 
 //图标
@@ -87,7 +89,8 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
         children,
         open = false,
         controllable = false,
-        showCancel = true
+        showCancel = true,
+        bubble = false
     } = props;
 
     const intl = useFormatMessage('PopConfirm', localeJson);
@@ -135,7 +138,9 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
 
     //渲染内容
     const renderOverlay = (
-        <div className={clsx('popconfirm-wrapper')} onClick={(evt: React.MouseEvent) => evt.stopPropagation()}
+        <div className={clsx('popconfirm-wrapper')} onClick={(evt: React.MouseEvent) => {
+            if (!bubble) evt.stopPropagation();
+        }}
              style={style}>
             <div className={'popconfirm-message'}>
                 <span className={'popconfirm-message-icon'}>
