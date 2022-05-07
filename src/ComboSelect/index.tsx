@@ -681,7 +681,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         return (
             <div ref={popUpNodeRef as any}>
                 {showSearch && renderSearch()}
-                <div style={setPopoverWH()} className={'paraui-scrollbar-small'}>
+                <div style={setPopoverWH()} className={'paraui-comboselect-popover-scroll paraui-scrollbar-small'}>
                     {mode === 'table' ? tableMemo : treeMemo}
                     {open && renderFullPath()}
                     {showPopoverActions && renderActions()}
@@ -718,7 +718,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
             {
                 disablePopup ? nonPopoverMemo : popoverMemo
             }
-            <HelperText error={error} helperText={helperText}/>
+            {!disablePopup ? <HelperText error={error} helperText={helperText}/> : null}
         </div>
     );
 };
