@@ -323,7 +323,7 @@ export const apiHeadData: RowsData = [
     {
         name: 'width',
         desc: '宽度',
-        type: 'string'
+        type: 'string | number'
     }
 ]
 

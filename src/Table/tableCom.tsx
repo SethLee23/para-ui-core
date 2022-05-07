@@ -164,6 +164,7 @@ const TableCom: FunctionComponent<TableProps & GlobalComProps> = (props: TablePr
             const json: any = {};
             for (let i = 0, l = headData.length; i < l; i++) {
                 const item: any = headData[i];
+                if (typeof item.width === 'number') item.width += 'px';
                 item.orderNum = i;
                 if (showColumns === false) item.selected = true; // 如果不显示选择列,全部显示
                 if (item.selected) {
