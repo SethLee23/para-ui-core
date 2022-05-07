@@ -78,6 +78,8 @@ export interface SelectProps {
     onEnter?: (val: any) => void;
     /** 搜索框输入框回车事件 */
     onEnterInput?: (val: string) => void;
+    /** 点击清空内容回调 */
+    onClear?: () => void;
 
     [name: string]: any;
 }

@@ -218,6 +218,11 @@ const apiData: RowsData = [
         name: 'onClickAddonAfter',
         desc: '点击后缀',
         type: '(event: React.MouseEvent<HTMLDivElement>) => void'
+    },
+    {
+        name: 'onClear',
+        desc: '点击清空内容回调',
+        type: '() => void'
     }
 ];
 
