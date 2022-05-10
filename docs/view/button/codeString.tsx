@@ -129,15 +129,19 @@ import Button from '@para-ui/core/Button';
     options={[
         {
             value: '1',
-            label: 'btn1'
+            label: 'btn1',
+            type: '1'
         },
         {
             value: '2',
-            label: 'btn2'
+            label: 'btn2',
+            type: '2',
+            disabled: true
         },
         {
             value: '3',
-            label: 'btn3'
+            label: 'btn3',
+            type: '3'
         }
     ]}
     onClick={(option: any, evt?: any) => {

@@ -124,6 +124,9 @@ function App(props: IProps) {
             },
             Cascader: {
                 placeholder: '请选择'
+            },
+            Button: {
+                moreActions: '更多操作'
             }
         },
         en: {
@@ -219,6 +222,9 @@ function App(props: IProps) {
             },
             Cascader: {
                 placeholder: 'Please select'
+            },
+            Button: {
+                moreActions: 'More actions'
             }
         }
     })
