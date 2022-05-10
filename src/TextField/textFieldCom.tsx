@@ -58,6 +58,7 @@ export const TextFieldCom: FunctionComponent<TextFieldProps & GlobalComProps> = 
         onClickAddonBefore,
         onClickAddonAfter,
         onSelect,
+        onClear,
         ...otherProps
     } = props;
     const [classSearchOne] = useState<string>('text-field-select-content-' + UUID()); // 唯一class
@@ -425,6 +426,7 @@ export const TextFieldCom: FunctionComponent<TextFieldProps & GlobalComProps> = 
         }
         onChange && onChange({target} as any);
         fetchSuggestionsCom('');
+        onClear && onClear();
     }
 
     // 清空内容
@@ -471,7 +473,7 @@ export const TextFieldCom: FunctionComponent<TextFieldProps & GlobalComProps> = 
             </div>
         )
     }, [showText, isFocus, autoFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder,
-        label, disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onClickIcon, allowClear])
+        label, disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onClickIcon, allowClear, onClear])
 
     // 搜索下拉内容
     const selectContentMemo = useMemo(() => {
@@ -534,7 +536,7 @@ export const TextFieldCom: FunctionComponent<TextFieldProps & GlobalComProps> = 
         )
     }, [showText, isFocus, autoFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder, label,
         disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onSelect, selectPosDom, open,
-        selectPopoverClass, size, onClickIcon, selectData, allowClear])
+        selectPopoverClass, size, onClickIcon, selectData, allowClear, onClear])
 
     // 外标题
     const outSideMemo = useMemo(() => {

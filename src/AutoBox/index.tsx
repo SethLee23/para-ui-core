@@ -16,6 +16,8 @@ export interface AutoBoxProps {
     style?: React.CSSProperties;
     /** list选项 */
     list?: any[];
+    /** 指定渲染几项,存在这个参数,则不自适应 */
+    showNum?: number;
     /** 下拉框样式 */
     popoverClassName?: string;
     /** 自定义更多内容 */
@@ -30,6 +32,8 @@ export interface AutoBoxProps {
     onCloseMore?: () => void;
     /** 显示更多 */
     onShowMore?: (bol: boolean) => void;
+
+    [name: string]: any;
 }
 
 export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) => {
@@ -40,6 +44,7 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
         moreCustomize,
         anchorEl,
         hideMore = false,
+        showNum,
         onCloseMore,
         onShowMore,
         style
@@ -64,6 +69,7 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
     }, [anchorEl])
 
     useEffect(() => {
+        if (props.showNum !== undefined) return;
         changeSize();
         window.addEventListener("resize", changeSize);
         return () => {
@@ -71,6 +77,13 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
             clearTimeout(timer.timer);
         }
     }, [list])
+
+    useEffect(() => {
+        if (showNum !== undefined) {
+            setMorePos(showNum);
+            window.removeEventListener("resize", changeSize);
+        }
+    }, [showNum])
 
     useEffect(() => {
         if (morePos !== null && list.length > morePos) {

@@ -62,4 +62,70 @@ const apiData: RowsData = [
         type: `TooltipProps`
     }
 ];
+
+export const splitApiData: RowsData = [
+    {
+        name: 'className',
+        desc: '类名',
+        type: 'string'
+    },
+    {
+        name: 'style',
+        desc: '样式',
+        type: 'React.CSSProperties'
+    },
+    {
+        name: 'popperClassName',
+        desc: 'popperClassName',
+        type: 'string',
+    },
+    {
+        name: 'popperStyle',
+        desc: 'popperStyle',
+        type: 'React.CSSProperties',
+    },
+    {
+        name: 'buttonText',
+        desc: '分体式按钮文本',
+        type: 'ReactNode'
+    },
+    {
+        name: 'options',
+        desc: '按钮选项数组',
+        type: 'Option[] | GroupOption[]',
+    },
+    {
+        name: 'disabled',
+        desc: '禁用按钮组',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'placement',
+        desc: '浮层位置',
+        type: `'bottom-end'
+              | 'bottom-start'
+              | 'bottom'
+              | 'left-end'
+              | 'left-start'
+              | 'left'
+              | 'right-end'
+              | 'right-start'
+              | 'right'
+              | 'top-end'
+              | 'top-start'
+              | 'top'`,
+        default: 'bottom-end'
+    },
+    {
+        name: 'optionRender',
+        desc: `自定义选项渲染`,
+        type: '(option: Option) => React.ReactNode',
+    },
+    {
+        name: 'onClick',
+        desc: '点击回调',
+        type: `(option: Option, evt?: React.MouseEvent<HTMLElement>) => void;`
+    }
+];
 export default apiData;

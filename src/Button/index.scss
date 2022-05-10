@@ -337,7 +337,7 @@
 
   &-list {
     padding: 8px 0;
-    margin-top: 8px;
+    margin: 8px 0;
     border-radius: $radius;
     box-shadow: $boxShadow;
     background-color: $B10;
@@ -361,6 +361,15 @@
 
           &:hover {
             background-color: $B8;
+          }
+        }
+
+        &.split-li--disabled {
+          color: $D3;
+          cursor: not-allowed;
+
+          &:hover {
+            background-color: $B10;
           }
         }
       }

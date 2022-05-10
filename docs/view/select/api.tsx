@@ -185,6 +185,11 @@ const apiData: RowsData = [
         name: 'onEnterInput',
         desc: '搜索框输入框回车事件',
         type: '(val: string) => void'
+    },
+    {
+        name: 'onClear',
+        desc: '点击清空内容回调',
+        type: '() => void'
     }
 ];
 export default apiData;
