@@ -86,6 +86,8 @@ export interface TextFieldProps {
     onClickAddonBefore?: (event: React.MouseEvent<HTMLDivElement>) => void;
     /** 点击后缀 */
     onClickAddonAfter?: (event: React.MouseEvent<HTMLDivElement>) => void;
+    /** 点击清空内容回调 */
+    onClear?: () => void;
     /** 选着下拉框 */
     onSelect?: (item: any) => void;
 

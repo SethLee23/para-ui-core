@@ -1,3 +1,11 @@
+## 版本: 2.1.31
+
+     para-ui/core@2.1.31 发布
+       【TextField】输入框增加清空事件
+       【Select】下拉框增加清空事件
+       【Search】搜索框增加清空事件
+       【AutoBox】指定渲染个数
+
 ## 版本: 2.1.30
 
      para-ui/core@2.1.30 发布
