@@ -22,6 +22,11 @@ const apiData: RowsData = [
         type: 'any[]'
     },
     {
+        name: 'showNum',
+        desc: '指定渲染几项,存在这个参数,则不自适应',
+        type: 'number'
+    },
+    {
         name: 'popoverClassName',
         desc: '下拉框样式',
         type: 'string'

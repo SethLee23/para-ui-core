@@ -53,6 +53,8 @@ export interface SearchProps {
     onClickBtn?: (val: string) => void;
     /** 点击输入框右侧按钮 */
     onClickRightIcon?: (val: string) => void;
+    /** 点击清空内容回调 */
+    onClear?: () => void;
     /** 回车事件 */
     onEnter?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
 }
@@ -80,7 +82,8 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
         onKeyUp,
         onClickBtn,
         onClickRightIcon,
-        onEnter
+        onEnter,
+        onClear
     } = props;
     const [valueCom, setValueCom] = useState<string>('');
 
@@ -205,6 +208,7 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
                 onEnter={onEnter}
                 addonAfter={buttonDom()}
                 allowClear={allowClear}
+                onClear={onClear}
             />
             {
                 showBtn && btnType === 'outside' && <Button

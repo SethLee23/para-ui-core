@@ -1,7 +1,7 @@
 {
   "name": "@para-ui/core",
   "private": false,
-  "version": "2.1.30",
+  "version": "2.1.31",
   "main": "./index.js",
   "typings": "./index.d.ts",
   "description": "Powered by Para FED",
@@ -15,7 +15,7 @@
     "build:js": "webpack --mode=production --config=webpack.config.js && node ./scripts/extract-css.js",
     "build:css": "webpack --config=webpack.extract.css.js",
     "build:cdn": "webpack --config=webpack.cdn.config.js",
-    "npm:publish": "npm run build && cd dist && npm publish --access public"
+    "npm:publish": "./publish.sh"
   },
   "dependencies": {
     "@material-ui/core": "4.11.4",

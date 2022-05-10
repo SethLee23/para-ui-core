@@ -90,7 +90,8 @@ const SelectCom: FunctionComponent<SelectProps & GlobalComProps> = (props: Selec
         fetchSuggestions,
         searchInputProps,
         onEnter,
-        onEnterInput
+        onEnterInput,
+        onClear
     } = props;
     const posDom: any = useRef(null);
     const [classOne] = useState<string>('select-' + UUID()); // 唯一class
@@ -871,6 +872,7 @@ const SelectCom: FunctionComponent<SelectProps & GlobalComProps> = (props: Selec
         }
         onChange && onChange(val, e);
         setOpen(false);
+        onClear && onClear();
     }
 
     // 清空内容
@@ -906,7 +908,7 @@ const SelectCom: FunctionComponent<SelectProps & GlobalComProps> = (props: Selec
             </div>
         )
     }, [posDom, showText, labelMode, placeholder, label, labelSign, required, overLineCom, listJson, valueCom, showName,
-        multiple, morePos, disabled, onChange, searchValue, searchModel, input, showSelect, searchInputProps, allowClear])
+        multiple, morePos, disabled, onChange, searchValue, searchModel, input, showSelect, searchInputProps, allowClear, onClear])
 
     // 下拉框popover 列表
     const SelectPopoverListMemo = useMemo(() => {

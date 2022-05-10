@@ -1,3 +1,13 @@
+## 版本: 2.1.31
+
+     para-ui/core@2.1.31 发布
+       【TextField】输入框增加清空事件
+       【Select】下拉框增加清空事件
+       【Search】搜索框增加清空事件
+       【AutoBox】指定渲染个数
+       【PopConfirm】删除bubble属性，支持冒泡传播
+       【Button.SplitButton】支持选项额外入参，组件增加placement,popperClassName,popperStyle属性，增加选项禁用样式，默认文字国际化
+
 ## 版本: 2.1.30
 
      para-ui/core@2.1.30 发布
