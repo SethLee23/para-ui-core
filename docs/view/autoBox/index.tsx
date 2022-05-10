@@ -4,7 +4,7 @@ import AutoBox from 'src/AutoBox';
 import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicAutoBox, customContentAutoBox, customMoreAutoBox} from './codeString';
+import {basicAutoBox, showNumAutoBox, customContentAutoBox, customMoreAutoBox} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -52,6 +52,13 @@ const ParaAutoBox: FunctionComponent = () => {
                 description={'基本。'}
             >
                 <AutoBox list={list} />
+            </CodeBox>
+            <CodeBox
+                code={showNumAutoBox}
+                title={'指定渲染个数'}
+                description={'指定渲染个数,将不触发自适应。'}
+            >
+                <AutoBox list={list} showNum={3}/>
             </CodeBox>
             <CodeBox
                 code={customContentAutoBox}
