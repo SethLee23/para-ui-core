@@ -3,6 +3,7 @@
      para-ui/core@2.1.33 发布
        【Help】修复移动端点击失效问题
        【Drawer】修改动画效果，解决windows闪屏问题
+       【docs】解决windows上面无法运行问题
 
 ## 版本: 2.1.32
 

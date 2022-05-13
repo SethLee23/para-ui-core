@@ -13,7 +13,7 @@ const isEnvDevelopment = argv.mode === 'development';
 const buildDocs = argv.mode === undefined;
 // 动态修改tsconfig.json输出地址
 const tsconfig = require('./tsconfig.json');
-// tsconfig.compilerOptions.emitDeclarationOnly = isEnvProduction ? false : true;
+tsconfig.compilerOptions.emitDeclarationOnly = isEnvProduction ? false : true;
 // 输出目录绝对路径
 const outPath = path.join(__dirname, tsconfig.compilerOptions.outDir);
 
@@ -55,34 +55,30 @@ if (isEnvDevelopment || buildDocs) {
             ]
         })
     );
-    rules.push({
-        test: /\.(ts|tsx)?$/,
-        use: 'ts-loader',
-        exclude: /node_modules/
-    });
     // 文档模式 swc-loader
-    // rules.push({
-    //     test: /\.(ts|tsx|js|jsc)?$/,
-    //     loader: "swc-loader",
-    //     options: {
-    //         sync: true,
-    //         jsc: {
-    //             parser: {
-    //                 syntax: 'typescript',
-    //                 tsx: true,
-    //                 dynamicImport: true
-    //             },
-    //             target: "es5",
-    //             keepClassNames: true,
-    //             transform: {
-    //                 react: {
-    //                     development: isEnvDevelopment,
-    //                     refresh: isEnvDevelopment
-    //                 }
-    //             }
-    //         }
-    //     }
-    // });
+    rules.push({
+        test: /\.(ts|tsx|js|jsc)?$/,
+        exclude: /(node_modules)/,
+        loader: "swc-loader",
+        options: {
+            sync: true,
+            jsc: {
+                parser: {
+                    syntax: 'typescript',
+                    tsx: true,
+                    dynamicImport: true
+                },
+                target: "es5",
+                keepClassNames: true,
+                transform: {
+                    react: {
+                        development: isEnvDevelopment,
+                        refresh: isEnvDevelopment
+                    }
+                }
+            }
+        }
+    });
     if (isEnvDevelopment) {
         optimization.splitChunks = {
             chunks: 'all'
