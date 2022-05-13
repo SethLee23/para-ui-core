@@ -31,7 +31,8 @@
     "rootDirs": [
       "./docs",
       "./src"
-    ]
+    ],
+    "emitDeclarationOnly": true
   },
   "include": [
     "docs",
