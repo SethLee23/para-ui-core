@@ -28,6 +28,7 @@ export const Tooltip: FunctionComponent<TooltipProps> = (props: TooltipProps) =>
 
     return (
         <MuiTooltip
+            enterTouchDelay={0}
             {...props}
             arrow={arrow}
             placement={placement}

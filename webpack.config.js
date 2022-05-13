@@ -45,10 +45,11 @@ if (isEnvDevelopment || buildDocs) {
         {
             patterns: [
                 {
-                    from: path.resolve(__dirname, 'public'),
+                    from: path.posix.join(path.resolve(__dirname, "public").replace(/\\/g, "/")),
                     to: outPath,
                     globOptions: {
-                        ignore: [path.resolve(__dirname, 'public/index.html')]
+                        // ignore: [path.resolve(__dirname, 'public/index.html')]
+                        ignore: [path.posix.join(path.resolve(__dirname, "public/index.html").replace(/\\/g, "/"))]
                     }
                 }
             ]
@@ -57,6 +58,7 @@ if (isEnvDevelopment || buildDocs) {
     // 文档模式 swc-loader
     rules.push({
         test: /\.(ts|tsx|js|jsc)?$/,
+        exclude: /(node_modules)/,
         loader: "swc-loader",
         options: {
             sync: true,
