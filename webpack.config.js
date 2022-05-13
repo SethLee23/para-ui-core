@@ -48,6 +48,7 @@ if (isEnvDevelopment || buildDocs) {
                     from: path.posix.join(path.resolve(__dirname, "public").replace(/\\/g, "/")),
                     to: outPath,
                     globOptions: {
+                        // ignore: [path.resolve(__dirname, 'public/index.html')]
                         ignore: [path.posix.join(path.resolve(__dirname, "public/index.html").replace(/\\/g, "/"))]
                     }
                 }
@@ -57,8 +58,8 @@ if (isEnvDevelopment || buildDocs) {
     // 文档模式 swc-loader
     rules.push({
         test: /\.(ts|tsx|js|jsc)?$/,
+        exclude: /(node_modules)/,
         loader: "swc-loader",
-        exclude: /node_modules/,
         options: {
             sync: true,
             jsc: {
