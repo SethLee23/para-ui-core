@@ -196,6 +196,15 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
                     tooltip: 'paraui-popconfirm-tooltip',
                     arrow: 'paraui-popconfirm-arrow'
                 }}
+                PopperProps={{
+                    popperOptions: {
+                        modifiers: {
+                            preventOverflow: {
+                                boundariesElement: 'scrollParent'
+                            }
+                        }
+                    }
+                }}
             >
                 <span className={'paraui-popconfirm-anchor-wrapper'}>{child}</span>
             </Tooltip>

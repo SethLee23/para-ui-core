@@ -43,7 +43,8 @@ export const Tooltip: FunctionComponent<TooltipProps> = (props: TooltipProps) =>
                         preventOverflow: {
                             boundariesElement: window
                         }
-                    }
+                    },
+                    ...PopperProps?.popperOptions
                 }
             }}
         />
