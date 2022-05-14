@@ -31,11 +31,11 @@ export * from './Collapse';
 export { default as ColorPicker } from './ColorPicker';
 export * from './ColorPicker';
 
-export { default as ComboSelect } from './ComboSelect';
-export * from './ComboSelect';
-
 export { default as ComBox } from './ComBox';
 export * from './ComBox';
+
+export { default as ComboSelect } from './ComboSelect';
+export * from './ComboSelect';
 
 export { default as Container } from './Container';
 export * from './Container';
@@ -163,11 +163,11 @@ export * from './Tag';
 export { default as TextField } from './TextField';
 export * from './TextField';
 
-export { default as Timeline } from './Timeline';
-export * from './Timeline';
-
 export { default as TimePicker } from './TimePicker';
 export * from './TimePicker';
+
+export { default as Timeline } from './Timeline';
+export * from './Timeline';
 
 export { default as ToggleButton } from './ToggleButton';
 export * from './ToggleButton';
