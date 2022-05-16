@@ -1104,6 +1104,7 @@ const SelectCom: FunctionComponent<SelectProps & GlobalComProps> = (props: Selec
                 disableFocusListener={true}
                 disableHoverListener={true}
                 disableTouchListener={true}
+                boundariesElement={window}
                 classes={{
                     popper: handleClassPopover()
                 }}

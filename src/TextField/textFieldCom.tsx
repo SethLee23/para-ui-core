@@ -527,6 +527,7 @@ export const TextFieldCom: FunctionComponent<TextFieldProps & GlobalComProps> = 
                 disableHoverListener={true}
                 disableTouchListener={true}
                 placement={"bottom-start"}
+                boundariesElement={window}
                 classes={{
                     popper: handleClassPopover()
                 }}

@@ -20,6 +20,8 @@ export interface AutoTipsProps {
     beyondText?: boolean;
     /** 定位方向 */
     placement?: "top-start" | "bottom-end" | "bottom-start" | "bottom" | "left-end" | "left-start" | "left" | "right-end" | "right-start" | "right" | "top-end" | "top" | undefined;
+    /** interactive */
+    interactive?: boolean;
     children?: any;
 
     [name: string]: any;
@@ -33,6 +35,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
         tips = '',
         className = '',
         beyondText = true,
+        interactive = true,
         style
     } = props;
     const tipsElm: any = useRef<any>();
@@ -73,9 +76,9 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
                 arrow={arrow}
                 title={tTips!}
                 placement={placement}
-                //open={true}
-                //interactive={true}
-                //className={'paraui-auto-tips-tooltip'}
+                interactive={interactive}
+                boundariesElement={'viewport'}
+                className={'paraui-auto-tips-tooltip'}
             >
                 <div className="auto-tips-content">
                     {children}

@@ -14,7 +14,7 @@ import './index.scss';
 //tooltip props
 export type TooltipProps = MuiTooltipProps & {
     className?: string;
-    boundariesElement?: 'scrollParent' | typeof window;
+    boundariesElement?: 'scrollParent' | typeof window | 'viewport';
 };
 
 //Tooltip
