@@ -39,9 +39,39 @@ const ParaModal: FunctionComponent = () => {
     const handleActionsBtn = () => {
         setOpenBtn(false);
     };
+    const Actions: FunctionComponent = () => {
+        const [test, setTest] = React.useState<string>('我知道了5s');
+        let time = 5;
+        React.useEffect(() => {
+            let timer = setInterval(() => {
+                if (time === 1) {
+                    clearInterval(timer);
+                    Confirm.destroyAll?.('test123');
+                    return;
+                }
+                setTest('我知道了' + --time + 's');
+            }, 1000);
+
+            return () => {
+                clearInterval(timer);
+            }
+        }, []);
+
+        return (
+            <Button variant={'contained'}
+                    size={'small'}
+                    onClick={() => {
+                        Confirm.destroyAll?.('test123')
+                    }}
+            >
+                {test}
+            </Button>
+        );
+    }
     const info = () => {
         Confirm.info({
             title: 'This is a info message',
+            uuid: 'test123',
             content: (
                 <div>
                     <p>some messages...some messages...</p>
@@ -51,7 +81,10 @@ const ParaModal: FunctionComponent = () => {
             onOk() {
             },
             onCancel() {
-            }
+            },
+            showActions: true,
+            actions: <Actions/>
+
         });
     };
     const success = () => {

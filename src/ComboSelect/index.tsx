@@ -82,7 +82,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     const [checkKeys, setCheckKeys] = useState<any>([]); //选中key
     const [checkList, setCheckList] = useState<SelectedOptions>([]); //tag显示选中项
     const [inputValue, setInputValue] = useState<string>(''); //input value
-    const [searchKey, setSearchKey] = useState<string | undefined>(undefined); //搜索参数
+    const searchKeyRef = useRef<string | undefined>(undefined); //搜索参数
     const [fullPath, setFullPath] = useState<TreeNodeProps | null>(null); //路径
     const [hasAllClear, setHasAllClear] = useState<boolean>(false); //显示清除按钮
     const [inRefresh, setInRefresh] = useState<number>(0); //内部刷新组件
@@ -114,11 +114,11 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     //关闭popover
     const handlePopoverClose = (event: React.ChangeEvent<{}> | null, reason?: 'ok' | 'cancel') => {
         hasPopup.current = false;
+        searchKeyRef.current = undefined;
+        emptyParamsRef.current = {};
         setOpen(false);
         setFullPath(null);
         setInputValue('');
-        setSearchKey(undefined);
-        emptyParamsRef.current = {};
         onClose?.();
         if (reason === 'cancel') {
             clearSelectorData();
@@ -166,21 +166,19 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
 
     //输入框回车搜索
     const handleEnterSearch = (evt: React.KeyboardEvent<HTMLInputElement> | null, type?: 'enter' | 'click') => {
-        if (type === 'click') {
+        const searchFn = () => {
             if (!onSearch) {
-                setSearchKey(inputValue);
+                searchKeyRef.current = inputValue;
                 setInRefresh(Math.random());
+            } else {
+                onSearch(inputValue);
             }
-            onSearch?.(inputValue);
+        };
+        if (type === 'click') {
+            searchFn();
         } else if (evt) {
             let keyCode = evt.which || evt.keyCode;
-            if (keyCode === 13) {
-                if (!onSearch) {
-                    setSearchKey(inputValue);
-                    setInRefresh(Math.random());
-                }
-                onSearch?.(inputValue);
-            }
+            if (keyCode === 13) searchFn();
         }
     };
 
@@ -475,12 +473,20 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     }, [checkList]);
 
     //处理参数
-    const getParams = () => {
-        const P: any = params || emptyParamsRef.current;
-        if (showSearch && !onSearch && searchKey !== undefined)
-            P.searchKey = searchKey;
+    // const getParams = () => {
+    //     let P: any = params || emptyParamsRef.current;
+    //     if (showSearch && !onSearch && searchKeyRef.current !== undefined) {
+    //         P = {...P, searchKey: searchKeyRef.current};
+    //     }
+    //     return paramsCallback?.(P) || P;
+    // };
+    const getParams = useMemo(() => {
+        let P: any = params || emptyParamsRef.current;
+        if (showSearch && !onSearch && searchKeyRef.current !== undefined) {
+            P = {...P, searchKey: searchKeyRef.current};
+        }
         return paramsCallback?.(P) || P;
-    };
+    }, [params, inRefresh, refresh, open]);
 
     //table request callback 暂时保留
     const tableRequestCallback = (data: any, callback: Function) => {
@@ -520,11 +526,11 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
 
     //表格组件
     const tableMemo = useMemo(() => {
-        if (mode !== 'table') return null;
+        if (!open || mode !== 'table') return null;
         let reqOpts = {
             url,
             ctx,
-            search: getParams(),
+            search: getParams,
             method
         };
         //处理table radio
@@ -554,15 +560,15 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 />
             </div>
         );
-    }, [checkKeys, refresh, params, searchKey, inRefresh, open]);
+    }, [checkKeys, refresh, params, inRefresh, open]);
 
     //树组件
     const treeMemo = useMemo(() => {
-        if (!['tree', 'list'].includes(mode)) return null;
+        if (!open || !['tree', 'list'].includes(mode)) return null;
         let reqOpts = {
             url,
             ctx,
-            params: getParams(),
+            params: getParams,
             method
         };
         //处理tree nodes
@@ -625,7 +631,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 />
             </div>
         );
-    }, [checkKeys, refresh, params, searchKey, inRefresh, open]);
+    }, [checkKeys, refresh, params, inRefresh, open]);
 
     //组合选择器输入框
     const comboSelectorInput = (
@@ -675,7 +681,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 </div>
             </>
         );
-    }, [checkKeys, inputValue, searchKey, refresh, params, fullPath, hasAllClear, helperText, language, locale]);
+    }, [checkKeys, inputValue, refresh, params, fullPath, hasAllClear, helperText, language, locale]);
 
     //popover 浮层
     const renderOverlay = () => {
@@ -704,6 +710,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 disableTouchListener={true}
                 title={renderOverlay()}
                 PopperProps={{popperRef}}
+                boundariesElement={window}
                 classes={{
                     popper: clsx('paraui-comboselect-popover', popoverClassName),
                     tooltip: 'paraui-comboselect-popover-wrapper'
@@ -711,7 +718,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 {comboSelectorInput}
             </Tooltip>
         );
-    }, [open, checkKeys, inputValue, searchKey, refresh, params, fullPath, inRefresh, hasAllClear, helperText, language, locale, refreshToolTip]);
+    }, [open, checkKeys, inputValue, refresh, params, fullPath, inRefresh, hasAllClear, helperText, language, locale, refreshToolTip]);
 
     return (
         <div className={makeSelectCls()} style={style}>

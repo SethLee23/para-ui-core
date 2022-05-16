@@ -31,6 +31,10 @@ interface InternalConfirmProps {
     okText?: string; //ok 文本
     /**cancel文本*/
     cancelText?: string; //cancel 文本
+    /**底部操作栏*/
+    actions?: ReactNode;
+    /**是否显示actions*/
+    showActions?: boolean; //显actions
     /**确定回调*/
     onOk?: Function; //确定回调
     /**取消回调*/
@@ -89,7 +93,9 @@ export const InternalConfirm: FunctionComponent<InternalConfirmProps> = (props: 
         cancelButtonProps,
         resolveFn,
         callback,
-        destroy
+        destroy,
+        actions = null,
+        showActions = true
     } = props;
 
     //取消
@@ -112,6 +118,14 @@ export const InternalConfirm: FunctionComponent<InternalConfirmProps> = (props: 
 
     //render actions
     const renderActions = () => {
+        if (!showActions) return null;
+        if (actions) {
+            return (
+                <div className={'paraui-confirm-content-actions'}>
+                    {actions}
+                </div>
+            );
+        }
         return (
             <div className={'paraui-confirm-content-actions'}>
                 {
