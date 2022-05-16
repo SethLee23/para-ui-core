@@ -17,6 +17,11 @@ import CloseCircle from "@para-ui/icons/CloseCircle";
 import {UUID} from '@paraview/lib';
 import './index.scss'
 
+// true:数值型的，false：非数值型
+const IsNaN = (value: any): boolean => {
+    return typeof value === 'number' && !isNaN(value);
+}
+
 export const TextFieldCom: FunctionComponent<TextFieldProps & GlobalComProps> = (props: TextFieldProps & GlobalComProps) => {
     const {
         className,
@@ -136,7 +141,7 @@ export const TextFieldCom: FunctionComponent<TextFieldProps & GlobalComProps> = 
      * */
     const handValueLimit = (val: any) => {
         let valHand = val;
-        if (props.limitLength && val.toString().length > props.limitLength) {
+        if (IsNaN(props.limitLength) && val.toString().length > Number(props.limitLength)) {
             valHand = valHand.toString().substr(0, props.limitLength)
         }
         return valHand;
@@ -355,7 +360,7 @@ export const TextFieldCom: FunctionComponent<TextFieldProps & GlobalComProps> = 
     const limitMemo = useMemo(() => {
         return <>
             {
-                limitLength !== undefined &&
+                IsNaN(limitLength) &&
                 <span
                     className="length-limit">{(valueCom ? valueCom.toString().length : 0) + '/' + limitLength}</span>
             }
@@ -573,8 +578,8 @@ export const TextFieldCom: FunctionComponent<TextFieldProps & GlobalComProps> = 
         if (isFocus) str += ' text-field-focus';
         if (disabled) str += ' text-field-disabled';
         if (multiline) str += ' text-field-multiline';
-        if (props.limitLength) str += ' text-field-limit-length';
-        if (props.limitLength && valueCom && ((valueCom.toString()).length > props.limitLength)) str += ' text-field-limit';
+        if (IsNaN(props.limitLength)) str += ' text-field-limit-length';
+        if (IsNaN(props.limitLength) && valueCom && ((valueCom.toString()).length > Number(props.limitLength))) str += ' text-field-limit';
         if (resize) str += ' text-field-resize';
         if (handValue()) str += ' text-field-value';
         if (allowClear) str += ' text-field-allow-clear';
