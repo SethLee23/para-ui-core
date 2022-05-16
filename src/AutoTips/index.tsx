@@ -73,6 +73,9 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
                 arrow={arrow}
                 title={tTips!}
                 placement={placement}
+                //open={true}
+                //interactive={true}
+                //className={'paraui-auto-tips-tooltip'}
             >
                 <div className="auto-tips-content">
                     {children}

@@ -20,3 +20,10 @@
     white-space: nowrap;
   }
 }
+
+.paraui-tooltip {
+  & > div {
+    max-height: calc(100vh - 25px);
+    overflow: auto;
+  }
+}
