@@ -195,17 +195,7 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
                     popper: clsx('paraui-popconfirm', className),
                     tooltip: 'paraui-popconfirm-tooltip',
                     arrow: 'paraui-popconfirm-arrow'
-                }}
-                PopperProps={{
-                    popperOptions: {
-                        modifiers: {
-                            preventOverflow: {
-                                boundariesElement: 'scrollParent'
-                            }
-                        }
-                    }
-                }}
-            >
+                }}>
                 <span className={'paraui-popconfirm-anchor-wrapper'}>{child}</span>
             </Tooltip>
         );
