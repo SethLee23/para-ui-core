@@ -82,7 +82,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     const [checkKeys, setCheckKeys] = useState<any>([]); //选中key
     const [checkList, setCheckList] = useState<SelectedOptions>([]); //tag显示选中项
     const [inputValue, setInputValue] = useState<string>(''); //input value
-    const [searchKey, setSearchKey] = useState<string | undefined>(''); //搜索参数
+    const [searchKey, setSearchKey] = useState<string | undefined>(undefined); //搜索参数
     const [fullPath, setFullPath] = useState<TreeNodeProps | null>(null); //路径
     const [hasAllClear, setHasAllClear] = useState<boolean>(false); //显示清除按钮
     const [inRefresh, setInRefresh] = useState<number>(0); //内部刷新组件
@@ -118,6 +118,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         setFullPath(null);
         setInputValue('');
         setSearchKey(undefined);
+        emptyParamsRef.current = {};
         onClose?.();
         if (reason === 'cancel') {
             clearSelectorData();
@@ -553,7 +554,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 />
             </div>
         );
-    }, [checkKeys, refresh, params, searchKey, inRefresh]);
+    }, [checkKeys, refresh, params, searchKey, inRefresh, open]);
 
     //树组件
     const treeMemo = useMemo(() => {
@@ -624,7 +625,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 />
             </div>
         );
-    }, [checkKeys, refresh, params, searchKey, inRefresh]);
+    }, [checkKeys, refresh, params, searchKey, inRefresh, open]);
 
     //组合选择器输入框
     const comboSelectorInput = (

@@ -6,7 +6,7 @@
 import React, {useState, useRef} from 'react';
 import {ClickAwayListener, Grow, Popper, PopperPlacementType} from '@material-ui/core';
 import DownIcon from "@para-ui/icons/Down";
-import Button from '../Button';
+import Button, {ButtonProps} from '../Button';
 import clsx from "clsx";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
@@ -52,6 +52,8 @@ export interface SplitButtonProps {
     disabled?: boolean;
     /** 浮层位置 */
     placement?: PopperPlacementType;
+    /** button props */
+    buttonProps?: ButtonProps;
     /**
      * click callback
      * @param option
@@ -77,7 +79,8 @@ export default function SplitButton(props: SplitButtonProps) {
         disabled = false,
         onClick,
         optionRender,
-        placement = 'bottom-end'
+        placement = 'bottom-end',
+        buttonProps
     } = props;
 
     const intl = useFormatMessage('Button', localeJson);
@@ -181,9 +184,11 @@ export default function SplitButton(props: SplitButtonProps) {
              onMouseLeave={handleMouseLeave}>
             <Button
                 variant={'outlined'}
-                onMouseEnter={handleMouseEnter}
+                size={'large'}
                 startIcon={<DownIcon/>}
                 disabled={disabled}
+                {...buttonProps}
+                onMouseEnter={handleMouseEnter}
             >
                 {buttonText ?? intl({id: 'moreActions'})}
             </Button>
