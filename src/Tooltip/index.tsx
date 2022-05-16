@@ -19,7 +19,14 @@ export type TooltipProps = MuiTooltipProps & {
 
 //Tooltip
 export const Tooltip: FunctionComponent<TooltipProps> = (props: TooltipProps) => {
-    const {placement = 'top-start', className, arrow = true, PopperProps, boundariesElement = 'scrollParent'} = props;
+    const {
+        placement = 'top-start',
+        className,
+        arrow = true,
+        PopperProps,
+        boundariesElement = 'scrollParent',
+        ...restProps
+    } = props;
 
     let clsObj = {
         ...props.classes,
@@ -31,8 +38,8 @@ export const Tooltip: FunctionComponent<TooltipProps> = (props: TooltipProps) =>
 
     return (
         <MuiTooltip
+            {...restProps}
             enterTouchDelay={0}
-            {...props}
             arrow={arrow}
             placement={placement}
             classes={clsObj}
