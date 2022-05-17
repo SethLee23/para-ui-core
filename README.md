@@ -1,3 +1,13 @@
+## 版本: 2.1.34
+
+     para-ui/core@2.1.34 发布
+       【Tooltip】增加boundariesElement属性，默认值为scrollParent
+       【PopConfirm】修复自适应问题
+       【ComboSelect】浮层关闭时内置searchKey清空
+       【Confirm】增加actions和showActions属性
+       【AutoTips】设置提示内容的最大高度100vh,超出滚动
+       【TextField】修复字符串长度为0,或者null,显示错误
+
 ## 版本: 2.1.33
 
      para-ui/core@2.1.33 发布

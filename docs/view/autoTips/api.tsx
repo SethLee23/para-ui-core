@@ -38,6 +38,12 @@ const apiData: RowsData = [
         desc: '定位方向',
         type: 'top-start | bottom-end | bottom-start | bottom | left-end | left-start | left | right-end | right-start | right | top-end | top',
         default: 'bottom-start'
-    }
+    },
+    {
+        name: 'interactive',
+        desc: '移入悬浮内容,不关闭',
+        type: 'boolean',
+        default: 'true'
+    },
 ];
 export default apiData;
