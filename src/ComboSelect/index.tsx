@@ -548,6 +548,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                     {...reqOpts}
                     {...TableProps}
                     // requestCallback={tableRequestCallback}
+                    emptyProps={emptyProps}
                     check={checkable}
                     radio={!checkable}
                     rowKey={fieldKey}
