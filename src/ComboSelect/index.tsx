@@ -70,7 +70,8 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         emptyProps,
         toggleSelectedOnSingle = false,
         optionRender,
-        getOptionLabel
+        getOptionLabel,
+        dropdownMatchSelectWidth = true
     } = props;
 
     const {
@@ -90,7 +91,6 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     const hasPopup = useRef<boolean>(false); //显示弹框标识
     const popUpNodeRef = useRef<HTMLDivElement>(); //popup dom
     const popperRef = useRef<any>(); //popper instance
-    const isEmptyRef = useRef<boolean>(false); //是否空数据
     const emptyParamsRef = useRef<any>({}); //空参数常量
     const [refreshToolTip, setRefreshToolTip] = useState(0); //仅刷新tooltip
     const mergedReplaceF = getReplaceField(mode, replaceFields, TableProps, TreeProps); //替换字段
@@ -198,9 +198,15 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         let w = 'auto';
         if (selectRef.current) w = selectRef.current.offsetWidth + 'px';
         let overlayStyle = getOverlaySize(mode, isRemoteLoadRef.current, maxHeight);
+        let wObj: React.CSSProperties = {minWidth: w, maxWidth: 960};
+        if (typeof dropdownMatchSelectWidth === 'number') {
+            wObj.width = dropdownMatchSelectWidth;
+        } else if (dropdownMatchSelectWidth) {
+            wObj.width = w;
+        }
         return {
-            width: w,
             overflow: 'auto',
+            ...wObj,
             ...overlayStyle
         };
     };
@@ -473,13 +479,6 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     }, [checkList]);
 
     //处理参数
-    // const getParams = () => {
-    //     let P: any = params || emptyParamsRef.current;
-    //     if (showSearch && !onSearch && searchKeyRef.current !== undefined) {
-    //         P = {...P, searchKey: searchKeyRef.current};
-    //     }
-    //     return paramsCallback?.(P) || P;
-    // };
     const getParams = useMemo(() => {
         let P: any = params || emptyParamsRef.current;
         if (showSearch && !onSearch && searchKeyRef.current !== undefined) {
@@ -487,42 +486,6 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         }
         return paramsCallback?.(P) || P;
     }, [params, inRefresh, refresh, open]);
-
-    //table request callback 暂时保留
-    const tableRequestCallback = (data: any, callback: Function) => {
-        let tData = data;
-        let {requestCallback, pagination} = TableProps ?? {};
-        if (requestCallback) {
-            requestCallback(tData, (t: any) => {
-                tData = t;
-            });
-        }
-        if (pagination) {
-            isEmptyRef.current = !tData?.data?.list?.length;
-        } else {
-            isEmptyRef.current = !tData?.data?.length;
-        }
-        if (isEmptyRef.current) setInRefresh(Math.random());
-        callback(tData);
-    };
-
-    //tree request callback
-    const treeRequestCallback = async (data: any) => {
-        let tData = data;
-        let {requestCallback, pagination} = TreeProps ?? {};
-        if (requestCallback) {
-            tData = await requestCallback(tData);
-        }
-        if (pagination) {
-            isEmptyRef.current = !tData?.list?.length;
-        } else {
-            isEmptyRef.current = !tData?.length;
-        }
-        if (isEmptyRef.current) {
-            setRefreshToolTip(Math.random());
-        }
-        return tData || [];
-    };
 
     //表格组件
     const tableMemo = useMemo(() => {
@@ -547,7 +510,6 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 <Table
                     {...reqOpts}
                     {...TableProps}
-                    // requestCallback={tableRequestCallback}
                     emptyProps={emptyProps}
                     check={checkable}
                     radio={!checkable}
@@ -611,7 +573,6 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                     {...TreeProps}
                     style={{position: 'static', ...TreeProps?.style}}
                     emptyProps={{size: 'small', ...emptyProps}}
-                    // requestCallback={treeRequestCallback}
                     replaceFields={mergedReplaceF}
                     checkable={checkable}
                     radioable={!checkable}
