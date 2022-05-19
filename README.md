@@ -1,3 +1,10 @@
+## 版本: 2.1.35
+
+     para-ui/core@2.1.35 发布
+       【Message】修改遮罩可点击
+       【ComboSelect】增加dropdownMatchSelectWidth属性支持下拉宽度和自适应设置
+       【ToggleButtonGroup】增加toggleable属性，控制选中项是否可切换
+
 ## 版本: 2.1.34
 
      para-ui/core@2.1.34 发布
