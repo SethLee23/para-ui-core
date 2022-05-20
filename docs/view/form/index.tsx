@@ -1,12 +1,13 @@
-import React, {FunctionComponent} from 'react';
+import React, { FunctionComponent } from 'react';
 import CodeBox from '../../components/codeBox';
-import Form, {configListProps} from 'src/Form';
+import Form, { configListProps } from 'src/Form';
 import Button from 'src/Button';
 import TextField from 'src/TextField';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicForm} from './codeString';
-import apiData, {apiDataRefObject, apiDataRefDataProps, apiDataFormItemProps, apiDataFormItemTypeProps} from './api';
+import { basicForm } from './codeString';
+import apiData, { apiDataRefObject, apiDataRefDataProps, apiDataFormItemProps, apiDataFormItemTypeProps } from './api';
+
 import './index.scss';
 
 const configList: configListProps = [
@@ -32,6 +33,7 @@ const configList: configListProps = [
         label: '单选组',
         name: 'type',
         InputType: 'radioGroup',
+        defaultValue: 'r1',
         list: [
             {
                 label: 'radio1',
@@ -125,6 +127,7 @@ const configList: configListProps = [
         label: '文本域',
         name: 'desc',
         InputType: 'textarea',
+        defaultValue: 'defaultValue',
         rules: {
             validate: {
                 diy1: (item, val) => {
@@ -144,7 +147,7 @@ const configList: configListProps = [
         label: '自定义类型',
         name: 'diy',
         InputType: (props) => {
-            const {setValue, setError} = props
+            const { setValue, setError } = props
             const [error, setTError] = React.useState<boolean>(false);
             return (
                 <TextField

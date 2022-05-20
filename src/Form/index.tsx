@@ -1,6 +1,8 @@
-import React, {FC, FormHTMLAttributes, ReactElement} from 'react';
-import FormItem, {FormItemProps} from '../FormItem';
-import {ItemTypeProps} from '../FormItem/itemType';
+import { HelperTextProps } from '@para-ui/core/HelperText';
+import { LabelProps } from '@para-ui/core/Label';
+import React, { FC, FormHTMLAttributes, ReactElement } from 'react';
+import FormItem, { FormItemProps } from '../FormItem';
+import { ItemTypeProps } from '../FormItem/itemType';
 import validate from '../FormItem/validateFunction';
 
 /**
@@ -49,6 +51,10 @@ export interface FormProps {
          * 对象数据集合
          */
         refData?: RefDataProps
+        /**
+        * 获取生效项目的值对象，会过滤掉不显示或是不启用的项目的值，
+        */
+        getValidValues?: Function
     }>
     /**
      * from 表单的默认属性
@@ -63,7 +69,7 @@ export interface FormProps {
      */
     getCheckForm?: (checkFrom: Function) => {} //检查整个表单的方法，校验通过会返回，表单的值集合
     /**
-     * 输入框内容改变穿出
+     * 输入框内容改变传出
      * @param {string} name 表单项的name
      * @param {any} value 当前表单输入项修改的值
      */
@@ -101,6 +107,18 @@ export interface FormProps {
      * className
      */
     className?: string
+    /**
+    * 标题其他配置
+    */
+    labelProps?: LabelProps
+    /**
+    * 报错提示其他配置
+    */
+    helperTextProps?: HelperTextProps
+    /**
+     * 文字宽度， 只对 type === vertical，状态下生效
+     */
+    labelWidth?: number // label宽度，只在  type === vertical 情况下生效，就是横
 }
 
 /**
@@ -152,7 +170,10 @@ const Form: FC<FormProps> = (props) => {
         disabled,
         onChange,
         getForcedRefresh,
+        labelProps,
+        helperTextProps,
         form,
+        labelWidth = 60,
         disOnlySpace
     } = props;
     /**
@@ -243,6 +264,19 @@ const Form: FC<FormProps> = (props) => {
         return !errorCount && refData.current.allValues;
     }
     /**
+    * 过滤有效值
+    */
+    const getValidValues = () => {
+        const tObj: { [key: string]: any } = {};
+        for (let i = 0; i < refData.current.configList.length; i++) {
+            const item = refData.current.configList[i];
+            if (!item.hide && refData.current.allValues[item.name]) {
+                tObj[item.name] = refData.current.allValues[item.name];
+            }
+        }
+        return tObj
+    }
+    /**
      * 传出校验方法
      */
     React.useEffect(() => {
@@ -292,6 +326,9 @@ const Form: FC<FormProps> = (props) => {
                 },
                 get refData() {
                     return refData.current
+                },
+                get getValidValues() {
+                    return getValidValues
                 }
             }
         }
@@ -311,6 +348,9 @@ const Form: FC<FormProps> = (props) => {
                             errorMessage={refData.current.itemsCheckMessage[item.name]}
                             requiredElement={requiredElement}
                             disRequiredElement={disRequiredElement}
+                            labelProps={labelProps}
+                            helperTextProps={helperTextProps}
+                            llabelWidth={labelWidth}
                             {...item}
                             backData={refData.current.allValues}
                             setValue={setValue}
