@@ -177,11 +177,29 @@ const ParaComboSelect: FunctionComponent = () => {
                                 selected: true
                             },
                             {
+                                name: 'sex',
+                                label: '性别',
+                                selected: true,
+                                filter: true,
+                                enums: [
+                                    {
+                                        displayName: '男',
+                                        value: 1
+                                    },
+                                    {
+                                        displayName: '女',
+                                        value: 0
+                                    }
+                                ]
+                            },
+                            {
                                 name: 'address',
                                 label: '地址',
                                 selected: true
                             }
-                        ]
+                        ],
+                        sortTable: true,
+                        filter: true,
                     }}
                     allowClear={true}
                     value={value}

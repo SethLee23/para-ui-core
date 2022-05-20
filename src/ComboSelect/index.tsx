@@ -386,11 +386,11 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
             const target = evt.target as HTMLElement;
             let insideDOM: boolean = !doc.documentElement.contains(target)
                 || (popUpNodeRef.current?.contains(target) || selectRef.current?.contains(target) || false);
-            if (mode === 'table') { //表格模式时，切换页行数
+            if (mode === 'table') { //表格模式时，显示点击popover时阻止关闭弹框
                 let tablePageSelectDom = document.querySelector('.paraui-select-popover .select-popover-content');
-                if (tablePageSelectDom && tablePageSelectDom.contains(target)) {
-                    return;
-                }
+                let tablePopover = document.querySelector('.paraui-popover');
+                if (tablePageSelectDom && tablePageSelectDom.contains(target)) return;
+                if (tablePopover && tablePopover.contains(target)) return;
             }
             if (hasPopup.current && !insideDOM) {
                 handlePopoverClose(null);
