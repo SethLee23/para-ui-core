@@ -1,3 +1,8 @@
+## 版本: 2.1.36
+
+     para-ui/core@2.1.36 发布
+       【ComboSelect】增加disablePopup属性显示平铺模式 
+            
 ## 版本: 2.1.35
 
      para-ui/core@2.1.35 发布
