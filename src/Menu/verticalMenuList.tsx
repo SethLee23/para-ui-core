@@ -130,7 +130,7 @@ const VerticalMenuListItem: FunctionComponent<MenuChildrenProps> = (props: MenuC
 
     // Collapse
     const CollapseMemo = useMemo(() => {
-        return <Collapse in={openCom} className="li-collapse" timeout="auto">
+        return <Collapse in={openCom} className="li-collapse" timeout="auto" unmountOnExit>
             {
                 children && children.length > 0 && children.map((item: MenuChildrenProps, index: number) => {
                     return <VerticalMenuListItem
