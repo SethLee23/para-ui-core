@@ -86,8 +86,6 @@ const IndexBar: FC<Props> = (props) => {
             getDataByDom();
         }, 500);
 
-        console.log(router)
-
     }, [router]);
 
     React.useEffect(() => {

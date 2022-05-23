@@ -75,6 +75,12 @@ export const toggleButtonGroupApi: RowsData = [
         default: 'false'
     },
     {
+        name: 'toggleable',
+        desc: '是否可切换选中项',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
         name: 'value',
         desc: '按钮组选中值',
         type: 'any',

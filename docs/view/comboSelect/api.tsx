@@ -221,6 +221,12 @@ const apiData: RowsData = [
         type: '(nodeData: TreeNodeProps) => string'
     },
     {
+        name: 'dropdownMatchSelectWidth',
+        desc: '下拉匹配选择框宽度',
+        type: 'boolean | number',
+        default: 'true'
+    },
+    {
         name: 'onClose',
         desc: '选择器关闭时回调',
         type: '() => void'

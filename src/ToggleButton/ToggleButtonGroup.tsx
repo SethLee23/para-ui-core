@@ -26,6 +26,10 @@ export interface ToggleButtonGroupProps {
      */
     exclusive?: boolean;
     /**
+     * 是否可切换选中项
+     */
+    toggleable?: boolean;
+    /**
      * 按钮组value
      */
     value?: any;
@@ -43,7 +47,7 @@ export interface ToggleButtonGroupProps {
 
 //切换按钮组
 const ToggleButtonGroup: FunctionComponent<ToggleButtonGroupProps> = (props) => {
-    let {type = 'outlined', className, style, exclusive = false, data, value, onChange} = props;
+    let {type = 'outlined', className, style, exclusive = false, toggleable = true, data, value, onChange} = props;
 
     if (type === 'text' && !('exclusive' in props)) {
         exclusive = true;
@@ -69,6 +73,11 @@ const ToggleButtonGroup: FunctionComponent<ToggleButtonGroupProps> = (props) => 
     //单选
     const handleExclusiveChange = (evt: React.MouseEvent, buttonValue: any) => {
         if (!onChange) return;
+        if (!toggleable) {
+            if (value === buttonValue) return;
+            onChange(evt, buttonValue);
+            return;
+        }
         onChange(evt, value === buttonValue ? null : buttonValue);
     };
 

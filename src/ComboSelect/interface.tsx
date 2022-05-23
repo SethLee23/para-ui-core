@@ -137,4 +137,6 @@ export interface ComboSelectProps {
     optionRender?: (nodeData: TreeNodeProps) => React.ReactNode;
     /** 获得option label */
     getOptionLabel?: (nodeData: TreeNodeProps) => string;
+    /** 下拉匹配选择框宽度 */
+    dropdownMatchSelectWidth?: boolean | number;
 }
