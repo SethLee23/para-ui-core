@@ -6,59 +6,7 @@
   font-weight: $normal;
 
   & .para-form-label {
-    height: 20px;
-    line-height: 20px;
-    font-size: 14px;
-    text-align: left;
     display: inline-block;
-    margin-bottom: 8px;
-    vertical-align: top;
-    width: 100%;
-
-    &-vertical {
-      margin-top: 6px;
-      text-align: right;
-      padding-right: 3px;
-      position: relative;
-
-      & .para-form-labe-tips {
-        position: absolute;
-        left: 0;
-        top: 1px;
-      }
-    }
-
-    & .para-form-labe-text {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      display: inline-block;
-      max-width: 100%;
-      vertical-align: middle;
-      color: rgba(46,55,67,0.7);
-
-      .para-form-labe-required {
-        margin-left: 2px;
-        color: $C1;
-      }
-
-      &-hastips {
-        max-width: calc(100% - 25px);
-      }
-    }
-
-    & .para-form-labe-tips {
-      height: 20px;
-      cursor: pointer;
-      display: inline-block;
-      vertical-align: middle;
-      line-height: 27px;
-      margin-left: 5px;
-      .paraui-icon-small {
-        font-size: 16px;
-        color: rgba(46,55,67,0.4);
-      }
-    }
   }
 
   & .para-form-edit {
@@ -94,13 +42,6 @@
       }
     }
   }
-
-  & .para-form-error {
-    height: 17px;
-    line-height: 17px;
-    color: $C1;
-  }
-
   & .para-form-content-vertical {
     display: inline-block;
     width: 100%;

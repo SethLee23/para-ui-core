@@ -169,10 +169,50 @@ const ParaComboSelect: FunctionComponent = () => {
             <CodeBox code={tableCombo} title={'表格用法'} description={'数据以表格形式展示。'}>
                 <ComboSelect
                     mode={'table'}
+                    TableProps={{
+                        headData: [
+                            {
+                                name: 'name',
+                                label: '名称',
+                                selected: true
+                            },
+                            {
+                                name: 'sex',
+                                label: '性别',
+                                selected: true,
+                                filter: true,
+                                enums: [
+                                    {
+                                        displayName: '男',
+                                        value: 1
+                                    },
+                                    {
+                                        displayName: '女',
+                                        value: 0
+                                    }
+                                ]
+                            },
+                            {
+                                name: 'address',
+                                label: '地址',
+                                selected: true
+                            }
+                        ],
+                        sortTable: true,
+                        filter: true,
+                    }}
                     allowClear={true}
-                    TableProps={tableProps}
                     value={value}
                     onChange={onChange}
+                    ctx={'demo'}
+                    url={'/list/all'}
+                    showSearch={true}
+                    replaceFields={{key: 'key', title: 'name'}}
+                    paramsCallback={(params: any) => {
+                        params.keyword = params.searchKey ?? '';
+                        delete params.searchKey;
+                        return params;
+                    }}
                 />
             </CodeBox>
             <CodeBox code={treeCombo} title={'树用法'} description={'数据以树形式展示。（严格模式）checkStrictly 设置为 true'}>
