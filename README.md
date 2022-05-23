@@ -5,6 +5,10 @@
        【ComboSelect】增加dropdownMatchSelectWidth属性支持下拉宽度和自适应设置
        【ComboSelect】修复表格模式时无法筛选和隐藏列
        【ToggleButtonGroup】增加toggleable属性，控制选中项是否可切换
+       【Form】表单组件
+            1.表单标题改为para-ui/core/Label组件，报错改为para-ui/core/HelperText组件，并增加项目配置项
+            2.表单项增加defaultValue默认值配置，会被backData回填数据替换.
+            3.表单对象增加getValidValues方法，返回当前最新的显示配置的值
 
 ## 版本: 2.1.34
 
