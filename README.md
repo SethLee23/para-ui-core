@@ -3,6 +3,7 @@
      para-ui/core@2.1.37 发布
        【CollapseBox】新增折叠容器
        【Menu】替换Mui折叠面板 -> CollapseBox
+       【Table】接口请求回来,requestCallback回来在去除loading
 
 ## 版本: 2.1.36
 
