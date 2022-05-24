@@ -141,6 +141,12 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             path: '/dataDisplay/collapse',
             component: lazy(() => import('../view/collapse'))
         },
+        {
+            label: '折叠容器',
+            type: 'router',
+            path: '/dataDisplay/collapseBox',
+            component: lazy(() => import('../view/collapseBox'))
+        },
         {label: '文字提示', type: 'router', path: '/dataDisplay/toolTip', component: lazy(() => import('../view/toolTip'))},
         {
             label: '时间轴',

@@ -158,7 +158,8 @@ if (isEnvDevelopment || buildDocs) {
         'rc-collapse': 'rc-collapse',
         'rc-input-number': 'rc-input-number',
         'react-easy-crop': 'react-easy-crop',
-        'react-slick': 'react-slick'
+        'react-slick': 'react-slick',
+        'react-transition-group': 'react-transition-group',
     };
     // tsconfig复写
     delete tsconfig.compilerOptions.rootDirs;
