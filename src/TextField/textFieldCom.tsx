@@ -374,7 +374,7 @@ export const TextFieldCom: FunctionComponent<TextFieldProps & GlobalComProps> = 
                 rightIcon ? rightIcon : (
                     // 只有密码模式有默认图标
                     type === 'password' ? (typeCom === 'password'
-                        ? <VisibilityOff /> : <Visibility />) : null
+                        ? <VisibilityOff/> : <Visibility/>) : null
                 )
             )
         }
@@ -383,7 +383,7 @@ export const TextFieldCom: FunctionComponent<TextFieldProps & GlobalComProps> = 
             {
                 showRightIcon && rightIconContent && (
                     <span className={type === 'password' ? 'right-icon right-icon-password' : 'right-icon'}
-                        onClick={onClickRightIcon}>
+                          onClick={onClickRightIcon}>
                        {rightIconContent}
                     </span>
                 )
@@ -439,7 +439,7 @@ export const TextFieldCom: FunctionComponent<TextFieldProps & GlobalComProps> = 
         if (handValue() && !disabled && allowClear) {
             return (
                 <span className="clean-up-icon" onClick={clickClean}>
-                <CloseCircle />
+                <CloseCircle/>
             </span>
             )
         }
@@ -496,7 +496,7 @@ export const TextFieldCom: FunctionComponent<TextFieldProps & GlobalComProps> = 
         }
         return (
             <div className={handSelectContentClass()}
-                style={{width: (selectPosDom && selectPosDom.current ? selectPosDom.current.offsetWidth : 0) + 'px'}}
+                 style={{width: (selectPosDom && selectPosDom.current ? selectPosDom.current.offsetWidth : 0) + 'px'}}
             >
                 {
                     selectData && selectData.map((item: any, index: number) => {
@@ -513,7 +513,7 @@ export const TextFieldCom: FunctionComponent<TextFieldProps & GlobalComProps> = 
                         )
                     })
                 }
-                {selectLoading && <Loading />}
+                {selectLoading && <Loading/>}
             </div>
         )
     }, [selectPosDom, open, selectData, renderSelectItem,
@@ -532,7 +532,6 @@ export const TextFieldCom: FunctionComponent<TextFieldProps & GlobalComProps> = 
                 disableHoverListener={true}
                 disableTouchListener={true}
                 placement={"bottom-start"}
-                boundariesElement={window}
                 classes={{
                     popper: handleClassPopover()
                 }}
@@ -613,7 +612,7 @@ export const TextFieldCom: FunctionComponent<TextFieldProps & GlobalComProps> = 
                 }
             </div>
             {/* 错误提示 */}
-            <HelperText className="text-field-error-text" error={error} helperText={helperText} />
+            <HelperText className="text-field-error-text" error={error} helperText={helperText}/>
         </div>
     );
 }

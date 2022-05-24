@@ -672,7 +672,6 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 disableTouchListener={true}
                 title={renderOverlay()}
                 PopperProps={{popperRef}}
-                boundariesElement={window}
                 classes={{
                     popper: clsx('paraui-comboselect-popover', popoverClassName),
                     tooltip: 'paraui-comboselect-popover-wrapper'
