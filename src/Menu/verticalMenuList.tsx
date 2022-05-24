@@ -5,9 +5,7 @@
  */
 import React, {FunctionComponent, useState, useEffect, useMemo, useRef} from 'react';
 import {createPortal} from 'react-dom';
-import {
-    Collapse
-} from '@material-ui/core';
+import CollapseBox from '../CollapseBox';
 import Down from '@para-ui/icons/Down';
 import * as iconList from "@para-ui/icons";
 import {MenuListProps, MenuChildrenProps, MenuItemPopoverProps} from './interface';
@@ -130,7 +128,7 @@ const VerticalMenuListItem: FunctionComponent<MenuChildrenProps> = (props: MenuC
 
     // Collapse
     const CollapseMemo = useMemo(() => {
-        return <Collapse in={openCom} className="li-collapse" timeout="auto" unmountOnExit>
+        return <CollapseBox in={openCom} className="li-collapse" timeout="auto" unmountOnExit>
             {
                 children && children.length > 0 && children.map((item: MenuChildrenProps, index: number) => {
                     return <VerticalMenuListItem
@@ -144,7 +142,7 @@ const VerticalMenuListItem: FunctionComponent<MenuChildrenProps> = (props: MenuC
                     />
                 })
             }
-        </Collapse>
+        </CollapseBox>
     }, [openCom, children, level, idMenuLast, selectMenu, onClickMenu, shrinkOthers])
 
     return (

@@ -2,6 +2,7 @@
 
      para-ui/core@2.1.37 发布
        【CollapseBox】新增折叠容器
+       【Menu】替换Mui折叠面板 -> CollapseBox
 
 ## 版本: 2.1.36
 

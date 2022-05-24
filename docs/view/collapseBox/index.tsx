@@ -5,7 +5,7 @@ import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {
-    basicCollapse,
+    basicCollapseBox,
 } from './codeString';
 import apiData from './api';
 import './index.scss';
@@ -21,7 +21,7 @@ const ParaCollapseBox: FunctionComponent = () => {
         <div className={'paraui-collapse-box-demo'}>
             <Title name={'折叠容器'}>代码演示</Title>
             <CodeBox
-                code={basicCollapse}
+                code={basicCollapseBox}
                 title={'折叠容器'}
                 description={'折叠容器,具有下拉收起过度动画的容器'}
             >
