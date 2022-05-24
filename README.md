@@ -1,3 +1,17 @@
+## 版本: 2.1.37
+
+     para-ui/core@2.1.37 发布
+       【CollapseBox】新增折叠容器
+       【Menu】替换Mui折叠面板 -> CollapseBox
+       【Table】接口请求回来,requestCallback回来在去除loading
+       【打包】更换 node-sass 为 sass
+       【Tooltip】弹出内容跟随父组件移动
+
+## 版本: 2.1.36
+
+     para-ui/core@2.1.36 解决2.1.35包的问题
+
+
 ## 版本: 2.1.35
 
      para-ui/core@2.1.35 发布

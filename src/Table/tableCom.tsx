@@ -497,8 +497,8 @@ const TableCom: FunctionComponent<TableProps & GlobalComProps> = (props: TablePr
         Cancel(reqId);
         obj.uuid = reqId;
         let {data, err}: any = await requestFunc(obj);
-        setLoadState(false);
         if (err) {
+            setLoadState(false);
             setRowData([]);
             setTotal(0);
             setRowDataJson({});
@@ -509,11 +509,13 @@ const TableCom: FunctionComponent<TableProps & GlobalComProps> = (props: TablePr
                 if (handData) {
                     if (handData.data) handData = handData.data;
                     handReqData(handData);
+                    setLoadState(false);
                 }
             })
         } else {
             if (data.data) data = data.data;
             handReqData(data);
+            setLoadState(false);
         }
     }
 
