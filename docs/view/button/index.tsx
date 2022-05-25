@@ -31,6 +31,9 @@ const ParaButton: FunctionComponent = () => {
                 <Button variant="contained" startIcon={<Search/>}>
                     contained
                 </Button>
+                <Button variant="contained" endIcon={<Search/>}>
+                    contained
+                </Button>
                 <Button variant="outlined" startIcon={<Search/>}>
                     outlined
                 </Button>

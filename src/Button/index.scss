@@ -27,30 +27,6 @@
   }
 }
 
-@mixin btn-icon {
-  & .btn-icon {
-    display: inline-flex;
-    color: inherit;
-
-    svg {
-      color: inherit;
-      font-size: $medium;
-    }
-
-    &.start-icon {
-      margin-left: 3px;
-    }
-
-    &.end-icon {
-      margin-right: 3px;
-    }
-
-    &.loading-icon {
-      margin-left: 3px;
-      animation: loadingSpin 1s infinite linear;
-    }
-  }
-}
 
 @mixin disableBtn {
   &[disabled] {
@@ -58,6 +34,8 @@
     background-color: $B8;
     border: 1px solid $B6;
     box-shadow: none;
+    cursor: default;
+    pointer-events: none;
 
     &:hover {
       background-color: $B8;
@@ -66,18 +44,48 @@
 }
 
 .paraui-button {
-  min-width: auto;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  outline: 0;
+  position: relative;
+  align-items: center;
+  user-select: none;
+  vertical-align: middle;
+  justify-content: center;
+  text-decoration: none;
+  background-color: transparent;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
   padding: 0 16px;
-  line-height: 0;
-  text-transform: none;
+  line-height: 1.5715;
   border-radius: $radius;
   font-family: $font-family;
   font-size: $small;
   font-weight: $normal;
   white-space: nowrap;
+  color: $B10;
+  box-sizing: border-box;
+  letter-spacing: 0.02857em;
+  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, border 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
 
-  &-label {
-    height: 100%;
+  &-icon {
+    display: inherit;
+    margin-right: 8px;
+
+    svg {
+      color: inherit;
+      font-size: $medium;
+    }
+
+    &-end {
+      margin-right: 0;
+      margin-left: 8px;
+    }
+
+    &-loading {
+      animation: loadingSpin 1s infinite linear;
+    }
   }
 
   &-loading {
@@ -93,7 +101,6 @@
     }
 
     @include disableBtn;
-    @include btn-icon;
 
     &.paraui-button-dangerous {
       background-color: $C1;
@@ -115,7 +122,6 @@
     }
 
     @include disableBtn;
-    @include btn-icon;
 
     &.paraui-button-dangerous {
       color: $C1;
@@ -150,8 +156,6 @@
       }
     }
 
-    @include btn-icon;
-
     &.paraui-button-dangerous {
       color: $C1;
 
@@ -180,16 +184,25 @@
 
 //图标按钮
 .paraui-icon-button {
+  flex: 0 0 auto;
+  overflow: visible;
+  text-align: center;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
   padding: 0;
   border-radius: $radius;
 
   &-loading {
     pointer-events: none;
 
-    & .loading-icon {
+    .loading-icon {
       display: inline-flex;
       animation: loadingSpin 1s infinite linear;
     }
+  }
+
+  .paraui-icon {
+    color: inherit;
+    font-size: $medium;
   }
 
   &-contained {
@@ -201,11 +214,6 @@
     }
 
     @include disableBtn;
-
-    & svg {
-      color: inherit;
-      font-size: $medium;
-    }
 
     &.paraui-icon-button-dangerous {
       background-color: $C1;
@@ -227,11 +235,6 @@
     }
 
     @include disableBtn;
-
-    & svg {
-      color: inherit;
-      font-size: $medium;
-    }
 
     &.paraui-icon-button-dangerous {
       color: $C1;
@@ -258,10 +261,6 @@
       &:hover {
         background-color: transparent;
       }
-    }
-
-    & svg {
-      color: inherit;
     }
 
     &.paraui-icon-button-dangerous {

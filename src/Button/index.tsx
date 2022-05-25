@@ -4,12 +4,6 @@
  * @description 按钮
  */
 import React, {FunctionComponent, useEffect, useState} from 'react';
-import {
-    Button as MuiButton,
-    ButtonProps as MuiButtonProps,
-    IconButton as MuiIconButton,
-    IconButtonProps as MuiIconButtonProps,
-} from "@material-ui/core";
 import clsx from "clsx";
 import LoadingOutlined from '@para-ui/icons/LoadingF';
 import Forbid from "@para-ui/icons/Forbid";
@@ -18,7 +12,7 @@ import SplitButton from "./SplitButton";
 import './index.scss';
 
 //button props
-export interface ButtonProps extends Omit<MuiButtonProps, 'variant'> {
+export interface ButtonProps extends React.ButtonHTMLAttributes<any> {
     variant?: 'contained' | 'outlined' | 'text';
     /** 设置按钮载入状态 */
     loading?: boolean | { delay: number };
@@ -34,10 +28,20 @@ export interface ButtonProps extends Omit<MuiButtonProps, 'variant'> {
      * 设置危险按钮
      */
     danger?: boolean;
+    /** content */
+    children?: React.ReactNode;
+    /** 禁用 */
+    disabled?: boolean;
+    /** 大小 */
+    size?: 'small' | 'medium' | 'large';
+    /** 后置图标 */
+    endIcon?: React.ReactNode;
+    /** 前置图标 */
+    startIcon?: React.ReactNode;
 }
 
 //icon button props
-export interface IconButtonProps extends Omit<MuiIconButtonProps, 'size'> {
+export interface IconButtonProps extends React.ButtonHTMLAttributes<any> {
     /** 按钮形状 */
     variant?: 'contained' | 'outlined' | 'text';
     size?: 'small' | 'medium' | 'large';
@@ -53,6 +57,10 @@ export interface IconButtonProps extends Omit<MuiIconButtonProps, 'size'> {
      * 设置危险按钮
      */
     danger?: boolean;
+    /** 禁用 */
+    disabled?: boolean;
+    /** content */
+    children?: React.ReactNode;
 }
 
 //按钮
@@ -87,9 +95,9 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
     const renderBtnIcon = (pos: string) => {
         if (!hasLoading) {
             if (pos === 'start' && startIcon)
-                return <span className={clsx('btn-icon', 'start-icon')}>{startIcon}</span>;
+                return <span className={'paraui-button-icon'}>{startIcon}</span>;
             if (pos === 'end' && endIcon)
-                return <span className={clsx('btn-icon', 'end-icon')}>{endIcon}</span>;
+                return <span className={'paraui-button-icon paraui-button-icon-end'}>{endIcon}</span>;
             return null;
         }
         if (typeof loading === 'object') {
@@ -97,7 +105,7 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
             setTimeout(() => setHasLoading(false), delay);
         }
         if (pos === 'start')
-            return <span className={'btn-icon loading-icon'}><LoadingOutlined/></span>;
+            return <span className={'paraui-button-icon paraui-button-icon-loading'}><LoadingOutlined/></span>;
         return null;
     };
     //tooltip title
@@ -108,23 +116,13 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
         }
         return toolTipTitle;
     };
-
     //按钮
     const renderButton = (
-        <MuiButton
-            {...restProps}
-            color={'default'}
-            variant={'contained'}
-            disabled={disabled}
-            disableRipple
-            disableElevation
-            className={makeCls()}
-            classes={{label: 'paraui-button-label'}}
-            startIcon={renderBtnIcon('start')}
-            endIcon={renderBtnIcon('end')}
-        >
-            {children}
-        </MuiButton>
+        <button {...restProps} disabled={disabled} type="button" className={makeCls()}>
+            {renderBtnIcon('start')}
+            <span>{children}</span>
+            {renderBtnIcon('end')}
+        </button>
     );
 
     useEffect(() => {
@@ -165,7 +163,6 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
         }
         return toolTipTitle;
     };
-
     //渲染图标
     const renderIcon = () => {
         if (!hasLoading) return children;
@@ -175,24 +172,20 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
         }
         return <span className={'loading-icon'}><LoadingOutlined/></span>;
     };
-
     //icon button
     const renderIconButton = (
-        <MuiIconButton
-            {...restProps}
-            disabled={disabled}
-            disableRipple
-            className={clsx(
-                'paraui-icon-button',
-                className,
-                `paraui-icon-button-${variant}`,
-                `paraui-icon-button-${size}`,
-                hasLoading && 'paraui-icon-button-loading',
-                (danger && !disabled) && 'paraui-icon-button-dangerous'
-            )}
-        >
+        <button {...restProps} disabled={disabled} type="button"
+                className={
+                    clsx(
+                        'paraui-button paraui-icon-button',
+                        className,
+                        `paraui-icon-button-${variant}`,
+                        `paraui-icon-button-${size}`,
+                        hasLoading && 'paraui-icon-button-loading',
+                        (danger && !disabled) && 'paraui-icon-button-dangerous'
+                    )}>
             {renderIcon()}
-        </MuiIconButton>
+        </button>
     );
 
     useEffect(() => {
