@@ -219,7 +219,8 @@
     .paraui-comboselect-wrapper {
       border: none;
       border-bottom: 1px solid $B6;
-      border-radius: 0;
+      border-bottom-right-radius: 0;
+      border-bottom-left-radius: 0;
       cursor: default;
 
       &:hover {

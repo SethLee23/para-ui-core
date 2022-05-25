@@ -489,7 +489,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
 
     //表格组件
     const tableMemo = useMemo(() => {
-        if (!open || mode !== 'table') return null;
+        if ((!disablePopup && !open) || mode !== 'table') return null;
         let reqOpts = {
             url,
             ctx,
@@ -527,7 +527,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
 
     //树组件
     const treeMemo = useMemo(() => {
-        if (!open || !['tree', 'list'].includes(mode)) return null;
+        if ((!disablePopup && !open) || !['tree', 'list'].includes(mode)) return null;
         let reqOpts = {
             url,
             ctx,
@@ -672,7 +672,6 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 disableTouchListener={true}
                 title={renderOverlay()}
                 PopperProps={{popperRef}}
-                boundariesElement={window}
                 classes={{
                     popper: clsx('paraui-comboselect-popover', popoverClassName),
                     tooltip: 'paraui-comboselect-popover-wrapper'
