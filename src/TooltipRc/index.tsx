@@ -7,10 +7,17 @@ import React from 'react';
 import RcTooltip from 'rc-tooltip';
 import {TooltipProps} from './interface';
 import getPlacements, {getDisabledCompatibleChildren} from './utils';
+import './index.scss';
 
 //tooltip
 export const Tooltip = React.forwardRef<unknown, TooltipProps>((props, ref) => {
     const [visible, setVisible] = React.useState<boolean>(props.defaultVisible!);
+
+    React.useEffect(() => {
+        if ('visible' in props) {
+            setVisible(props.visible!);
+        }
+    }, [props.visible]);
 
     const isUntitled = () => {
         const {title} = props;
@@ -92,9 +99,9 @@ export const Tooltip = React.forwardRef<unknown, TooltipProps>((props, ref) => {
             onVisibleChange={onVisibleChange}
             onPopupAlign={onPopupAlign}
             overlayInnerStyle={overlayInnerStyle}
-            arrowContent={<span className={'paraui-tooltip-arrow-content'}/>}
+            arrowContent={props.arrow ? <span className={'paraui-tooltip-arrow-content'}/> : null}
             motion={{
-                motionName: 'paraui-zoom-big-fast',
+                motionName: 'paraui-tooltip-zoom-big-fast',
                 motionDeadline: 1000,
             }}
         >
@@ -109,6 +116,8 @@ Tooltip.defaultProps = {
     mouseLeaveDelay: 0.1,
     arrowPointAtCenter: false,
     autoAdjustOverflow: true,
+    arrow: true,
+    defaultVisible: false
 };
 
 export default Tooltip;

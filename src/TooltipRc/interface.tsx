@@ -1,8 +1,8 @@
 /**
-* @author Hanz
-* @date 2022/5/25 下午7:16
-* @description
-*/
+ * @author Hanz
+ * @date 2022/5/25 下午7:16
+ * @description
+ */
 import React from "react";
 import {TooltipProps as RcTooltipProps} from "rc-tooltip/lib/Tooltip";
 import {placements as Placements} from "rc-tooltip/lib/placements";
@@ -22,7 +22,8 @@ export type TooltipPlacement =
     | 'rightTop'
     | 'rightBottom';
 
-export interface AbstractTooltipProps extends Partial<Omit<RcTooltipProps, 'children'>> {
+export interface TooltipProps extends Partial<Omit<RcTooltipProps, 'children'>> {
+    title?: React.ReactNode;
     style?: React.CSSProperties;
     className?: string;
     placement?: TooltipPlacement;
@@ -31,16 +32,6 @@ export interface AbstractTooltipProps extends Partial<Omit<RcTooltipProps, 'chil
     autoAdjustOverflow?: boolean | AdjustOverflow;
     getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
     children?: React.ReactNode;
+    arrow?: boolean;
 }
 
-export interface TooltipPropsWithOverlay extends AbstractTooltipProps {
-    title?: React.ReactNode;
-    overlay: React.ReactNode;
-}
-
-export interface TooltipPropsWithTitle extends AbstractTooltipProps {
-    title: React.ReactNode;
-    overlay?: React.ReactNode;
-}
-
-export declare type TooltipProps = TooltipPropsWithTitle | TooltipPropsWithOverlay;

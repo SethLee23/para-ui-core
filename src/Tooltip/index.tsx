@@ -9,7 +9,7 @@ import {
     TooltipProps as MuiTooltipProps
 } from '@material-ui/core';
 import clsx from "clsx";
-import './index.scss';
+// import './index.scss';
 
 //tooltip props
 export type TooltipProps = MuiTooltipProps & {
