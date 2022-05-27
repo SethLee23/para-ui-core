@@ -30,6 +30,8 @@ export interface EmptyProps {
     onRefresh?: (event: React.MouseEvent) => void;
     /** 自定义空节点 */
     customEmpty?: React.ReactNode;
+
+    [name: string]: any;
 }
 
 const imageMap: Record<string, any> = {
