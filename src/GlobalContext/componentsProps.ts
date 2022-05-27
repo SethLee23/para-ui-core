@@ -6,11 +6,13 @@
 import {SelectProps} from "../Select";
 import {TextFieldProps} from "../TextField";
 import {TableProps} from "../Table/interface";
+import {EmptyProps} from "../Empty";
 
 interface ComponentsProps {
     Select?: Partial<SelectProps>;
     TextField?: Partial<TextFieldProps>;
     Table?: Partial<TableProps>;
+    Empty?: Partial<EmptyProps>
 
     [name: string]: any;
 }

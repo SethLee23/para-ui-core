@@ -11,6 +11,7 @@
       & > .text-field-content-within {
         & > .right-icon {
           display: none;
+          margin-right: 8px;
 
           & > svg {
             font-size: 16px;
@@ -21,6 +22,10 @@
               color: $B2;
             }
           }
+        }
+
+        & > .clean-up-icon {
+          margin-right: 8px;
         }
       }
 
@@ -90,7 +95,9 @@
 
   // 内置按钮
   &.search-inside {
-
+    & .paraui-button {
+      padding: 0 8px;
+    }
   }
 
   // 存在按钮
@@ -134,7 +141,7 @@
       & .paraui-button {
         & > span {
           & > span {
-            margin-right: 8px;
+            margin-right: 4px;
 
             & > span {
               & > svg {
@@ -177,7 +184,7 @@
         & > span {
 
           & > span {
-            margin-right: 8px;
+            margin-right: 4px;
 
             & > span {
               & > svg {
@@ -220,7 +227,7 @@
         & > span {
 
           & > span {
-            margin-right: 8px;
+            margin-right: 4px;
 
             & > span {
               & > svg {

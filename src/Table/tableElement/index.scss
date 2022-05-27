@@ -1,8 +1,8 @@
 @import "../../Styles/theme";
 
 @mixin leftBoxshadow {
+  height: 100%;
   width: 30px;
-  bottom: -1px;
   position: absolute;
   top: 0;
   right: 0;
@@ -14,8 +14,8 @@
 }
 
 @mixin rightBoxshadow {
+  height: 100%;
   width: 30px;
-  bottom: -1px;
   position: absolute;
   top: 0;
   left: 0;

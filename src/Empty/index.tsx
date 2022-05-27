@@ -9,6 +9,7 @@ import {LargeNull, SmallNull} from './images';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import './index.scss';
+import useGlobalProps from "../Hooks/useGlobalProps";
 
 export interface EmptyProps {
     /** cls */
@@ -32,12 +33,12 @@ export interface EmptyProps {
 }
 
 const imageMap: Record<string, any> = {
-    'large': <LargeNull/>,
-    'small': <SmallNull/>
+    'large': <LargeNull />,
+    'small': <SmallNull />
 };
 
 //empty空状态
-const Empty: FC<EmptyProps> = (props) => {
+const Empty: FC<EmptyProps> = (props: EmptyProps) => {
     const {
         className,
         style,
@@ -48,7 +49,7 @@ const Empty: FC<EmptyProps> = (props) => {
         showRefresh = false,
         onRefresh,
         customEmpty
-    } = props;
+    } = useGlobalProps<EmptyProps>(props, 'Empty');
 
     const intl = useFormatMessage('Empty', localeJson);
 
@@ -66,7 +67,7 @@ const Empty: FC<EmptyProps> = (props) => {
         </span> : null;
 
     if (typeof image === 'string') {
-        imageNode = <img src={image} alt={alt}/>;
+        imageNode = <img src={image} alt={alt} />;
     } else {
         imageNode = image;
     }
