@@ -4,9 +4,9 @@
  * @description 分体式按钮组
  */
 import React, {useState, useRef} from 'react';
-import {ClickAwayListener, Grow, Popper, PopperPlacementType} from '@material-ui/core';
 import DownIcon from "@para-ui/icons/Down";
 import Button, {ButtonProps} from '../Button';
+import Dropdown, {Placement} from '../Dropdown';
 import clsx from "clsx";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
@@ -51,7 +51,7 @@ export interface SplitButtonProps {
     /** 禁用按钮组 */
     disabled?: boolean;
     /** 浮层位置 */
-    placement?: PopperPlacementType;
+    placement?: Placement;
     /** button props */
     buttonProps?: ButtonProps;
     /**
@@ -73,13 +73,11 @@ export default function SplitButton(props: SplitButtonProps) {
         buttonText,
         options = [],
         className,
-        popperClassName,
         style,
-        popperStyle,
         disabled = false,
         onClick,
         optionRender,
-        placement = 'bottom-end',
+        placement = 'bottomRight',
         buttonProps
     } = props;
 
@@ -178,39 +176,18 @@ export default function SplitButton(props: SplitButtonProps) {
     };
 
     return (
-        <div className={clsx('paraui-button-split', className)}
-             ref={anchorRef}
-             style={style}
-             onMouseLeave={handleMouseLeave}>
-            <Button
-                variant={'outlined'}
-                size={'large'}
-                startIcon={<DownIcon/>}
-                disabled={disabled}
-                {...buttonProps}
-                onMouseEnter={handleMouseEnter}
-            >
-                {buttonText ?? intl({id: 'moreActions'})}
-            </Button>
-            <Popper open={open}
-                    anchorEl={anchorRef.current}
-                    transition
-                    placement={placement}
-                    style={{zIndex: 1500, ...popperStyle}}
-                    className={clsx('paraui-button-split-popper', popperClassName)}
-            >
-                {
-                    ({TransitionProps, placement}) => (
-                        <Grow {...TransitionProps}>
-                            <>
-                                <ClickAwayListener onClickAway={handleClose}>
-                                    {renderButtonList()}
-                                </ClickAwayListener>
-                            </>
-                        </Grow>
-                    )
-                }
-            </Popper>
+        <div className={clsx('paraui-button-split', className)} style={style}>
+            <Dropdown overlay={renderButtonList()} placement={placement}>
+                <Button
+                    variant={'outlined'}
+                    size={'large'}
+                    startIcon={<DownIcon/>}
+                    disabled={disabled}
+                    {...buttonProps}
+                >
+                    {buttonText ?? intl({id: 'moreActions'})}
+                </Button>
+            </Dropdown>
         </div>
     );
 };

@@ -161,6 +161,7 @@ if (isEnvDevelopment || buildDocs) {
         'react-slick': 'react-slick',
         'react-transition-group': 'react-transition-group',
         'rc-tooltip': 'rc-tooltip',
+        'rc-dropdown': 'rc-dropdown',
     };
     // tsconfig复写
     delete tsconfig.compilerOptions.rootDirs;
