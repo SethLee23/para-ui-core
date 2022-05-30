@@ -37,6 +37,61 @@ const ParaTabs: FunctionComponent = () => {
             value: 2
         }
     ]);
+    const initialPanes = [
+        {title: 'Tab 1', content: 'Content of Tab 1', key: '1'},
+        {title: 'Tab 2', content: 'Content of Tab 2', key: '2'},
+        {
+            title: 'Tab 3',
+            content: 'Content of Tab 3',
+            key: '3',
+            closable: false,
+        },
+    ];
+
+    const [activeKey, setActiveKey] = React.useState(initialPanes[0].key);
+    const [panes, setPanes] = React.useState(initialPanes);
+    const newTabIndex = React.useRef(0);
+
+    const onChange = (newActiveKey: string) => {
+        console.log('onChange:::', newActiveKey)
+        setActiveKey(newActiveKey);
+    };
+
+    const add = () => {
+        const newActiveKey = `newTab${newTabIndex.current++}`;
+        const newPanes = [...panes];
+        newPanes.push({title: 'New Tab', content: 'Content of new Tab', key: newActiveKey});
+        setPanes(newPanes);
+        setActiveKey(newActiveKey);
+    };
+
+    const remove = (targetKey: string) => {
+        let newActiveKey = activeKey;
+        let lastIndex = -1;
+        panes.forEach((pane, i) => {
+            if (pane.key === targetKey) {
+                lastIndex = i - 1;
+            }
+        });
+        const newPanes = panes.filter(pane => pane.key !== targetKey);
+        if (newPanes.length && newActiveKey === targetKey) {
+            if (lastIndex >= 0) {
+                newActiveKey = newPanes[lastIndex].key;
+            } else {
+                newActiveKey = newPanes[0].key;
+            }
+        }
+        setPanes(newPanes);
+        setActiveKey(newActiveKey);
+    };
+
+    const onEdit = (targetKey: any, action: 'add' | 'remove') => {
+        if (action === 'add') {
+            add();
+        } else {
+            remove(targetKey);
+        }
+    };
 
     const tabsData = [
         {
@@ -132,7 +187,8 @@ const ParaTabs: FunctionComponent = () => {
                     </TabPane>
                 ))}
             </TabsRc>
-            <TabsRc tabPosition={'top'} tabBarExtraContent={<Button variant={'outlined'} size={'small'}>Extra Action</Button>}>
+            <TabsRc tabPosition={'top'}
+                    tabBarExtraContent={<Button variant={'outlined'} size={'small'}>Extra Action</Button>}>
                 <TabPane tab="Tab 1" key="1">
                     Content of tab 1
                 </TabPane>
@@ -142,6 +198,24 @@ const ParaTabs: FunctionComponent = () => {
                 <TabPane tab="Tab 3" key="3">
                     Content of tab 3
                 </TabPane>
+            </TabsRc>
+            <TabsRc type="card">
+                <TabPane tab="Tab 1" key="1">
+                    Content of Tab Pane 1
+                </TabPane>
+                <TabPane tab="Tab 2" key="2">
+                    Content of Tab Pane 2
+                </TabPane>
+                <TabPane tab="Tab 3" key="3">
+                    Content of Tab Pane 3
+                </TabPane>
+            </TabsRc>
+            <TabsRc type="editable-card" onChange={onChange} activeKey={activeKey} onEdit={onEdit}>
+                {panes.map(pane => (
+                    <TabPane tab={pane.title} key={pane.key} closable={pane.closable}>
+                        {pane.content}
+                    </TabPane>
+                ))}
             </TabsRc>
         </CodeBox>
     )

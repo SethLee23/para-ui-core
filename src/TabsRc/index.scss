@@ -32,7 +32,6 @@
 .paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-wrap,
 .paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-wrap {
   position: relative;
-  display: inline-block;
   display: flex;
   flex: auto;
   align-self: stretch;
@@ -102,24 +101,28 @@
   min-width: 40px;
   margin-left: 2px;
   padding: 0 8px;
-  background: #fafafa;
-  border: 1px solid #f0f0f0;
-  border-radius: 2px 2px 0 0;
+  background: $B10;
+  border: 1px solid $B6;
+  //border-radius: 2px 2px 0 0;
   outline: none;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+
+  .paraui-icon {
+    color: inherit;
+  }
 }
 
 .paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-add:hover,
 .paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-add:hover {
-  color: #40a9ff;
+  color: $B2;
 }
 
 .paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-add:active,
 .paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-add:active,
 .paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-add:focus,
 .paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-add:focus {
-  color: #096dd9;
+  color: $A5;
 }
 
 .paraui-tabs-extra-content {
@@ -162,20 +165,25 @@
 }
 
 .paraui-tabs-tab-remove {
+  display: inline-flex;
   flex: none;
   margin-right: -4px;
   margin-left: 8px;
-  color: rgba(0, 0, 0, 0.45);
+  color: $D1;
   font-size: 12px;
   background: transparent;
   border: none;
   outline: none;
   cursor: pointer;
   transition: all 0.3s;
+
+  .paraui-icon {
+    color: inherit;
+  }
 }
 
 .paraui-tabs-tab-remove:hover {
-  color: rgba(0, 0, 0, 0.85);
+  color: $B2;
 }
 
 .paraui-tabs-tab:hover {
@@ -238,15 +246,20 @@
 .paraui-tabs-card > div > .paraui-tabs-nav .paraui-tabs-tab {
   margin: 0;
   padding: 8px 16px;
-  background: #fafafa;
-  border: 1px solid #f0f0f0;
-  transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+  background: $B10;
+  border: 1px solid $B6;
+  //transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+  &:hover {
+    .paraui-tabs-tab-remove {
+      color: inherit;
+    }
+  }
 }
 
 .paraui-tabs-card > .paraui-tabs-nav .paraui-tabs-tab-active,
 .paraui-tabs-card > div > .paraui-tabs-nav .paraui-tabs-tab-active {
-  color: #1890ff;
-  background: #fff;
+  color: $A5;
+  background: $B10;
 }
 
 .paraui-tabs-card > .paraui-tabs-nav .paraui-tabs-ink-bar,
@@ -258,52 +271,54 @@
 .paraui-tabs-card.paraui-tabs-bottom > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab,
 .paraui-tabs-card.paraui-tabs-top > div > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab,
 .paraui-tabs-card.paraui-tabs-bottom > div > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab {
-  margin-left: 2px;
+  margin-left: 0;
+  border-left: 0;
 }
 
 .paraui-tabs-card.paraui-tabs-top > .paraui-tabs-nav .paraui-tabs-tab,
 .paraui-tabs-card.paraui-tabs-top > div > .paraui-tabs-nav .paraui-tabs-tab {
-  border-radius: 2px 2px 0 0;
+  //border-radius: 2px 2px 0 0;
 }
 
 .paraui-tabs-card.paraui-tabs-top > .paraui-tabs-nav .paraui-tabs-tab-active,
 .paraui-tabs-card.paraui-tabs-top > div > .paraui-tabs-nav .paraui-tabs-tab-active {
-  border-bottom-color: #fff;
+  border-bottom-color: $B10;
 }
 
 .paraui-tabs-card.paraui-tabs-bottom > .paraui-tabs-nav .paraui-tabs-tab,
 .paraui-tabs-card.paraui-tabs-bottom > div > .paraui-tabs-nav .paraui-tabs-tab {
-  border-radius: 0 0 2px 2px;
+  //border-radius: 0 0 2px 2px;
 }
 
 .paraui-tabs-card.paraui-tabs-bottom > .paraui-tabs-nav .paraui-tabs-tab-active,
 .paraui-tabs-card.paraui-tabs-bottom > div > .paraui-tabs-nav .paraui-tabs-tab-active {
-  border-top-color: #fff;
+  border-top-color: $B10;
 }
 
 .paraui-tabs-card.paraui-tabs-left > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab,
 .paraui-tabs-card.paraui-tabs-right > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab,
 .paraui-tabs-card.paraui-tabs-left > div > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab,
 .paraui-tabs-card.paraui-tabs-right > div > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab {
-  margin-top: 2px;
+  margin-top: 0;
+  border-top: 0;
 }
 
 .paraui-tabs-card.paraui-tabs-left > .paraui-tabs-nav .paraui-tabs-tab,
 .paraui-tabs-card.paraui-tabs-left > div > .paraui-tabs-nav .paraui-tabs-tab {
-  border-radius: 2px 0 0 2px;
+  //border-radius: 2px 0 0 2px;
 }
 
 .paraui-tabs-card.paraui-tabs-left > .paraui-tabs-nav .paraui-tabs-tab-active,
 .paraui-tabs-card.paraui-tabs-left > div > .paraui-tabs-nav .paraui-tabs-tab-active {
-  border-right-color: #fff;
+  border-right-color: $B10;
 }
 
 .paraui-tabs-card.paraui-tabs-right > .paraui-tabs-nav .paraui-tabs-tab,
 .paraui-tabs-card.paraui-tabs-right > div > .paraui-tabs-nav .paraui-tabs-tab {
-  border-radius: 0 2px 2px 0;
+  //border-radius: 0 2px 2px 0;
 }
 
 .paraui-tabs-card.paraui-tabs-right > .paraui-tabs-nav .paraui-tabs-tab-active,
 .paraui-tabs-card.paraui-tabs-right > div > .paraui-tabs-nav .paraui-tabs-tab-active {
-  border-left-color: #fff;
+  border-left-color: $B10;
 }
