@@ -3,7 +3,7 @@
  * @date 2022/5/23 2:19 PM
  * @description 折叠容器
  */
-import React, {FunctionComponent, useRef} from 'react';
+import React, {FunctionComponent, useRef, useEffect} from 'react';
 import {Transition} from 'react-transition-group';
 import {getTransitionProps, getAutoHeightDuration} from './util';
 import './index.scss';
@@ -35,6 +35,8 @@ const CollapseBox: FunctionComponent<CollapseBoxProps> = (props: CollapseBoxProp
         unmountOnExit,
         children
     } = props;
+    // timer
+    const timer: any = useRef(null);
     // 动画节点
     const nodeRef: any = useRef(null);
     // 内置容器
@@ -44,6 +46,12 @@ const CollapseBox: FunctionComponent<CollapseBoxProps> = (props: CollapseBoxProp
     // 下拉收起的高度
     const collapsedHeight =
         typeof collapsedHeightProp === 'number' ? `${collapsedHeightProp}px` : collapsedHeightProp;
+
+    useEffect(() => {
+        return () => {
+            clearTimeout(timer.current);
+        }
+    }, [])
 
     // 处理节点
     const normalizedTransitionCallback = (callback: any) => (nodeOrAppearing: any) => {
@@ -112,7 +120,8 @@ const CollapseBox: FunctionComponent<CollapseBoxProps> = (props: CollapseBoxProp
     });
 
     // 完成下拉/收起回调
-    const addEndListener = () => {
+    const addEndListener = (nodeOrNext: any, maybeNext: any) => {
+        timer.current = setTimeout(maybeNext, autoTransitionDuration.current || 0);
     }
 
     // 处理className
