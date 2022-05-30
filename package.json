@@ -1,7 +1,7 @@
 {
   "name": "@para-ui/core",
   "private": false,
-  "version": "2.1.37",
+  "version": "2.1.38",
   "main": "./index.js",
   "typings": "./index.d.ts",
   "description": "Powered by Para FED",
@@ -120,7 +120,7 @@
       "http://192.168.3.1:10000",
       "http://192.168.2.83:10000",
       "http://10.10.2.48:10000",
-      "http://10.10.2.252:5554"
+      "http://10.10.2.252:80"
     ]
   }
 }
