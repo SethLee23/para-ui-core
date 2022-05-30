@@ -69,6 +69,7 @@ const ParaSearch: FunctionComponent = () => {
                     size={size}
                     value={value}
                     onChange={change}
+                    btnText="搜索"
                     placeholder="请输入搜索内容"
                     onClickRightIcon={onClickRightIcon}
                     onClickBtn={onClickBtn}
