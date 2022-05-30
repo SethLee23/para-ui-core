@@ -34,9 +34,6 @@ export * from './CollapseBox';
 export { default as ColorPicker } from './ColorPicker';
 export * from './ColorPicker';
 
-export { default as ComBox } from './ComBox';
-export * from './ComBox';
-
 export { default as ComboSelect } from './ComboSelect';
 export * from './ComboSelect';
 

@@ -9,6 +9,7 @@ import {LargeSearch, SmallSearch} from './images';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import './index.scss';
+import useGlobalProps from "../Hooks/useGlobalProps";
 
 export interface QueryingProps {
     /** cls */
@@ -25,11 +26,13 @@ export interface QueryingProps {
     description?: React.ReactNode;
     /** 自定义节点 */
     customQuerying?: React.ReactNode;
+
+    [name: string]: any;
 }
 
 const imageMap: Record<string, any> = {
-    'large': <LargeSearch/>,
-    'small': <SmallSearch/>
+    'large': <LargeSearch />,
+    'small': <SmallSearch />
 };
 
 //Querying 查询中
@@ -42,7 +45,7 @@ const Querying: FC<QueryingProps> = (props) => {
         image = imageMap[size],
         description,
         customQuerying
-    } = props;
+    } = useGlobalProps<QueryingProps>(props, 'Querying');
 
     const intl = useFormatMessage('Querying', localeJson);
 
@@ -51,7 +54,7 @@ const Querying: FC<QueryingProps> = (props) => {
     let imageNode: React.ReactNode = null;
 
     if (typeof image === 'string') {
-        imageNode = <img src={image} alt={alt}/>;
+        imageNode = <img src={image} alt={alt} />;
     } else {
         imageNode = image;
     }

@@ -257,6 +257,9 @@ function App(props: IProps) {
                         },
                         TextField: {
                             allowClear: true
+                        },
+                        Empty: {
+                            className: 'linhaidong'
                         }
                     }}*/
                 >
