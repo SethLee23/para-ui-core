@@ -11,7 +11,7 @@ import Button from '../Button';
 import PopConfirm, {PopConfirmProps} from '../PopConfirm';
 import clsx from "clsx";
 import Plus from "@para-ui/icons/Plus";
-import './index.scss';
+// import './index.scss';
 
 //tab属性接口
 export interface TabProps {

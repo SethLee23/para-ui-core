@@ -1,0 +1,309 @@
+/**
+* @author Hanz
+* @date 2022/5/30 上午10:29
+* @description
+*/
+@import "../Styles/theme";
+@import "./size";
+@import "./position";
+
+.paraui-tabs {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: $D1;
+  font-size: 14px;
+  font-variant: tabular-nums;
+  line-height: 1.5715;
+  list-style: none;
+  font-feature-settings: 'tnum';
+  display: flex;
+  background-color: $B10;
+}
+
+.paraui-tabs > .paraui-tabs-nav,
+.paraui-tabs > div > .paraui-tabs-nav {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-wrap,
+.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-wrap {
+  position: relative;
+  display: inline-block;
+  display: flex;
+  flex: auto;
+  align-self: stretch;
+  overflow: hidden;
+  white-space: nowrap;
+  transform: translate(0);
+}
+
+.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-wrap::before,
+.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-wrap::before,
+.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-wrap::after,
+.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-wrap::after {
+  position: absolute;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s;
+  content: '';
+  pointer-events: none;
+}
+
+.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-list,
+.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-list {
+  position: relative;
+  display: flex;
+  transition: transform 0.3s;
+}
+
+.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-operations,
+.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-operations {
+  display: flex;
+  align-self: stretch;
+}
+
+.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-operations-hidden,
+.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-operations-hidden {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-more,
+.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-more {
+  position: relative;
+  padding: 8px 16px;
+  background: transparent;
+  border: 0;
+
+  .paraui-icon {
+    color: inherit;
+    font-size: $medium;
+  }
+}
+
+.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-more::after,
+.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-more::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 5px;
+  transform: translateY(100%);
+  content: '';
+}
+
+.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-add,
+.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-add {
+  min-width: 40px;
+  margin-left: 2px;
+  padding: 0 8px;
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
+  border-radius: 2px 2px 0 0;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-add:hover,
+.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-add:hover {
+  color: #40a9ff;
+}
+
+.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-add:active,
+.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-add:active,
+.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-add:focus,
+.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-add:focus {
+  color: #096dd9;
+}
+
+.paraui-tabs-extra-content {
+  flex: none;
+}
+
+.paraui-tabs-centered > .paraui-tabs-nav .paraui-tabs-nav-wrap:not([class*='ant-tabs-nav-wrap-ping']),
+.paraui-tabs-centered > div > .paraui-tabs-nav .paraui-tabs-nav-wrap:not([class*='ant-tabs-nav-wrap-ping']) {
+  justify-content: center;
+}
+
+.paraui-tabs-ink-bar {
+  position: absolute;
+  background: $A5;
+  pointer-events: none;
+}
+
+.paraui-tabs-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 0;
+  font-size: 14px;
+  background: transparent;
+  border: 0;
+  outline: none;
+  cursor: pointer;
+}
+
+.paraui-tabs-tab-btn:focus,
+.paraui-tabs-tab-remove:focus,
+.paraui-tabs-tab-btn:active,
+.paraui-tabs-tab-remove:active {
+  color: $A5;
+}
+
+.paraui-tabs-tab-btn {
+  outline: none;
+  transition: all 0.3s;
+}
+
+.paraui-tabs-tab-remove {
+  flex: none;
+  margin-right: -4px;
+  margin-left: 8px;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 12px;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.paraui-tabs-tab-remove:hover {
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.paraui-tabs-tab:hover {
+  color: $B2;
+}
+
+.paraui-tabs-tab.paraui-tabs-tab-active .paraui-tabs-tab-btn {
+  color: $A5;
+  font-weight: $bold;
+  text-shadow: 0 0 0.25px currentcolor;
+}
+
+.paraui-tabs-tab.paraui-tabs-tab-disabled {
+  color: $D3;;
+  cursor: not-allowed;
+}
+
+.paraui-tabs-tab.paraui-tabs-tab-disabled .paraui-tabs-tab-btn:focus,
+.paraui-tabs-tab.paraui-tabs-tab-disabled .paraui-tabs-tab-remove:focus,
+.paraui-tabs-tab.paraui-tabs-tab-disabled .paraui-tabs-tab-btn:active,
+.paraui-tabs-tab.paraui-tabs-tab-disabled .paraui-tabs-tab-remove:active {
+  color: $D3;;
+}
+
+.paraui-tabs-tab .paraui-tabs-tab-remove .paraui-icon {
+  margin: 0;
+}
+
+.paraui-tabs-tab .paraui-icon {
+  margin-right: 12px;
+}
+
+.paraui-tabs-tab + .paraui-tabs-tab {
+  margin: 0 0 0 32px;
+}
+
+.paraui-tabs-content {
+  display: flex;
+  width: 100%;
+}
+
+.paraui-tabs-content-holder {
+  flex: auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.paraui-tabs-content-animated {
+  transition: margin 0.3s;
+}
+
+.paraui-tabs-tabpane {
+  flex: none;
+  width: 100%;
+  outline: none;
+}
+
+//card
+.paraui-tabs-card > .paraui-tabs-nav .paraui-tabs-tab,
+.paraui-tabs-card > div > .paraui-tabs-nav .paraui-tabs-tab {
+  margin: 0;
+  padding: 8px 16px;
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
+  transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.paraui-tabs-card > .paraui-tabs-nav .paraui-tabs-tab-active,
+.paraui-tabs-card > div > .paraui-tabs-nav .paraui-tabs-tab-active {
+  color: #1890ff;
+  background: #fff;
+}
+
+.paraui-tabs-card > .paraui-tabs-nav .paraui-tabs-ink-bar,
+.paraui-tabs-card > div > .paraui-tabs-nav .paraui-tabs-ink-bar {
+  visibility: hidden;
+}
+
+.paraui-tabs-card.paraui-tabs-top > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab,
+.paraui-tabs-card.paraui-tabs-bottom > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab,
+.paraui-tabs-card.paraui-tabs-top > div > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab,
+.paraui-tabs-card.paraui-tabs-bottom > div > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab {
+  margin-left: 2px;
+}
+
+.paraui-tabs-card.paraui-tabs-top > .paraui-tabs-nav .paraui-tabs-tab,
+.paraui-tabs-card.paraui-tabs-top > div > .paraui-tabs-nav .paraui-tabs-tab {
+  border-radius: 2px 2px 0 0;
+}
+
+.paraui-tabs-card.paraui-tabs-top > .paraui-tabs-nav .paraui-tabs-tab-active,
+.paraui-tabs-card.paraui-tabs-top > div > .paraui-tabs-nav .paraui-tabs-tab-active {
+  border-bottom-color: #fff;
+}
+
+.paraui-tabs-card.paraui-tabs-bottom > .paraui-tabs-nav .paraui-tabs-tab,
+.paraui-tabs-card.paraui-tabs-bottom > div > .paraui-tabs-nav .paraui-tabs-tab {
+  border-radius: 0 0 2px 2px;
+}
+
+.paraui-tabs-card.paraui-tabs-bottom > .paraui-tabs-nav .paraui-tabs-tab-active,
+.paraui-tabs-card.paraui-tabs-bottom > div > .paraui-tabs-nav .paraui-tabs-tab-active {
+  border-top-color: #fff;
+}
+
+.paraui-tabs-card.paraui-tabs-left > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab,
+.paraui-tabs-card.paraui-tabs-right > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab,
+.paraui-tabs-card.paraui-tabs-left > div > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab,
+.paraui-tabs-card.paraui-tabs-right > div > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab {
+  margin-top: 2px;
+}
+
+.paraui-tabs-card.paraui-tabs-left > .paraui-tabs-nav .paraui-tabs-tab,
+.paraui-tabs-card.paraui-tabs-left > div > .paraui-tabs-nav .paraui-tabs-tab {
+  border-radius: 2px 0 0 2px;
+}
+
+.paraui-tabs-card.paraui-tabs-left > .paraui-tabs-nav .paraui-tabs-tab-active,
+.paraui-tabs-card.paraui-tabs-left > div > .paraui-tabs-nav .paraui-tabs-tab-active {
+  border-right-color: #fff;
+}
+
+.paraui-tabs-card.paraui-tabs-right > .paraui-tabs-nav .paraui-tabs-tab,
+.paraui-tabs-card.paraui-tabs-right > div > .paraui-tabs-nav .paraui-tabs-tab {
+  border-radius: 0 2px 2px 0;
+}
+
+.paraui-tabs-card.paraui-tabs-right > .paraui-tabs-nav .paraui-tabs-tab-active,
+.paraui-tabs-card.paraui-tabs-right > div > .paraui-tabs-nav .paraui-tabs-tab-active {
+  border-left-color: #fff;
+}
