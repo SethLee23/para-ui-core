@@ -152,7 +152,7 @@ export const Tabs: FunctionComponent<TabsProps> = (props: TabsProps) => {
     };
 
     //点击关闭按钮
-    const handleEdit = (data: TabsProps, evt: React.MouseEvent) => {
+    const handleEdit = (data: TabProps, evt: React.MouseEvent) => {
         evt.stopPropagation();
         onEdit?.(data, evt);
     }

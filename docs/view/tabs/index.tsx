@@ -26,7 +26,7 @@ const ParaTabs: FunctionComponent = () => {
     const [data, setData] = React.useState<any>([
         {
             label: 'Tab1',
-            value: 0
+            value: 0,
         },
         {
             label: 'Tab2',
@@ -140,6 +140,7 @@ const ParaTabs: FunctionComponent = () => {
     };
 
     const handleAdd = () => {
+        console.log('add:::')
         data.push({
             label: 'New Tab',
             value: Math.ceil(Math.random() * 100)
@@ -224,6 +225,7 @@ const ParaTabs: FunctionComponent = () => {
                     showAdd={true}
                     onEdit={onEdit}
                     onAdd={handleAdd}
+                    showPopConfirm
             />
         </CodeBox>
     )
