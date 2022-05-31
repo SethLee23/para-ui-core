@@ -53,8 +53,8 @@ const ParaTabs: FunctionComponent = () => {
     const newTabIndex = React.useRef(0);
 
     const onChange = (newActiveKey: string) => {
-        console.log('onChange:::', newActiveKey)
         setActiveKey(newActiveKey);
+        setValue(newActiveKey)
     };
 
     const add = () => {
@@ -85,7 +85,8 @@ const ParaTabs: FunctionComponent = () => {
         setActiveKey(newActiveKey);
     };
 
-    const onEdit = (targetKey: any, action: 'add' | 'remove') => {
+    const onEdit = (item: any, targetKey: any, action?: 'add' | 'remove') => {
+        console.log('onedit:::', item, targetKey, action)
         if (action === 'add') {
             add();
         } else {
@@ -111,7 +112,7 @@ const ParaTabs: FunctionComponent = () => {
     const tabsDataWithDisabled = [
         {
             label: 'Tab1',
-            value: 0
+            value: '0',
         },
         {
             label: 'Tab2',
@@ -132,10 +133,10 @@ const ParaTabs: FunctionComponent = () => {
     };
 
     const handleEdit = (tab: any) => {
-        let idx = data.findIndex((_: any) => _.value === tab.value);
-        data.splice(idx, 1);
-        setData([...data]);
-        setValue(0);
+        // let idx = data.findIndex((_: any) => _.value === tab.value);
+        // data.splice(idx, 1);
+        // setData([...data]);
+        // setValue(0);
     };
 
     const handleAdd = () => {
@@ -199,7 +200,7 @@ const ParaTabs: FunctionComponent = () => {
                     Content of tab 3
                 </TabPane>
             </TabsRc>
-            <TabsRc type="card">
+            <TabsRc type={'card-container'}>
                 <TabPane tab="Tab 1" key="1">
                     Content of Tab Pane 1
                 </TabPane>
@@ -210,13 +211,20 @@ const ParaTabs: FunctionComponent = () => {
                     Content of Tab Pane 3
                 </TabPane>
             </TabsRc>
-            <TabsRc type="editable-card" onChange={onChange} activeKey={activeKey} onEdit={onEdit}>
+            <TabsRc mode={'editable-card'} onChange={onChange} activeKey={activeKey} onEdit={onEdit}>
                 {panes.map(pane => (
                     <TabPane tab={pane.title} key={pane.key} closable={pane.closable}>
-                        {pane.content}
+                        {/*{pane.content}*/}
                     </TabPane>
                 ))}
             </TabsRc>
+            <TabsRc data={data}
+                    defaultActiveKey={value}
+                    editable={true}
+                    showAdd={true}
+                    onEdit={onEdit}
+                    onAdd={handleAdd}
+            />
         </CodeBox>
     )
 
