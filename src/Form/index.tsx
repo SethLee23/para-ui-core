@@ -55,6 +55,10 @@ export interface FormProps {
         * 获取生效项目的值对象，会过滤掉不显示或是不启用的项目的值，
         */
         getValidValues?: Function
+        /**
+        * 重置表单
+        */
+        reset?: Function
     }>
     /**
      * from 表单的默认属性
@@ -176,6 +180,8 @@ const Form: FC<FormProps> = (props) => {
         labelWidth = 60,
         disOnlySpace
     } = props;
+    const frstBackData = React.useRef(backData || {});
+    const firstConfigList = React.useRef(configList);
     /**
      * item配置项目
      */
@@ -277,6 +283,23 @@ const Form: FC<FormProps> = (props) => {
         return tObj
     }
     /**
+    * 重置表单
+    */
+    const resetForm = () => {
+        refData.current = {
+            allItems: {},
+            itemsCheckStatus: {},
+            itemsCheckMessage: {},
+            configList: firstConfigList.current || [],
+            allValues: {}
+        }
+        if (frstBackData.current) for (const key in frstBackData.current) {
+            refData.current.allValues[key] = frstBackData.current[key];
+        };
+        setItemsConfig(firstConfigList.current)
+        setRefresh(Math.random());
+    }
+    /**
      * 传出校验方法
      */
     React.useEffect(() => {
@@ -290,8 +313,7 @@ const Form: FC<FormProps> = (props) => {
     React.useEffect(() => {
         if (backData) for (const key in backData) {
             refData.current.allValues[key] = backData[key];
-        }
-        ;
+        };
         setRefresh(Math.random());
     }, [backData]);
     /**
@@ -329,6 +351,9 @@ const Form: FC<FormProps> = (props) => {
                 },
                 get getValidValues() {
                     return getValidValues
+                },
+                get reset() {
+                    return resetForm
                 }
             }
         }
