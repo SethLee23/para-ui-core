@@ -32,27 +32,27 @@ export const LargeNull = () => {
                                 <rect id="矩形_20286-4" data-name="矩形 20286" width="9.042" height="1.507" rx="0.754"
                                     transform="translate(0 82.511)" fill="#99b6f8" />
                                 <g id="椭圆_10195" data-name="椭圆 10195" transform="translate(29.011 34.662)" fill="none"
-                                    stroke="#99b6f8" stroke-width="2" opacity="0.999">
+                                    stroke="#99b6f8" strokeWidth="2" opacity="0.999">
                                     <circle cx="5.275" cy="5.275" r="5.275" stroke="none" />
                                     <circle cx="5.275" cy="5.275" r="4.275" fill="none" />
                                 </g>
                                 <g id="矩形_20287" data-name="矩形 20287" transform="translate(225.566 54.265) rotate(-45)"
-                                    fill="none" stroke="#99b6f8" stroke-width="2">
+                                    fill="none" stroke="#99b6f8" strokeWidth="2">
                                     <rect width="9.042" height="9.042" rx="1" stroke="none" />
                                     <rect x="1" y="1" width="7.042" height="7.042" fill="none" />
                                 </g>
                                 <g id="矩形_20288" data-name="矩形 20288" transform="translate(53.198 116.371) rotate(-45)"
-                                    fill="none" stroke="#99b6f8" stroke-width="2">
+                                    fill="none" stroke="#99b6f8" strokeWidth="2">
                                     <rect width="6.028" height="6.028" rx="1" stroke="none" />
                                     <rect x="1" y="1" width="4.028" height="4.028" fill="none" />
                                 </g>
                                 <g id="椭圆_10196" data-name="椭圆 10196" transform="translate(194.786)" fill="none"
-                                    stroke="#99b6f8" stroke-width="2" opacity="0.999">
+                                    stroke="#99b6f8" strokeWidth="2" opacity="0.999">
                                     <circle cx="3.768" cy="3.768" r="3.768" stroke="none" />
                                     <circle cx="3.768" cy="3.768" r="2.768" fill="none" />
                                 </g>
                                 <g id="椭圆_10197" data-name="椭圆 10197" transform="translate(29.011 165.775)" fill="none"
-                                    stroke="#99b6f8" stroke-width="2" opacity="0.999">
+                                    stroke="#99b6f8" strokeWidth="2" opacity="0.999">
                                     <circle cx="3.768" cy="3.768" r="3.768" stroke="none" />
                                     <circle cx="3.768" cy="3.768" r="2.768" fill="none" />
                                 </g>
