@@ -86,6 +86,7 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         beyondText = true
     } = props;
     const [pageCom, setPageCom] = useState<number | null>(null); // 页数
+    const [pagePagination, setPagePagination] = useState<number | null>(null); // 分页显示的页数
     const [sizeCom, setSizeCom] = useState<number | null>(null); // 每页条数
     const [sizeArrCom, setSizeArrCom] = useState<number[]>(sizeArr); // 每页条数数组
     const [total, setTotal] = useState<number>(0); // 总数
@@ -131,6 +132,11 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
     useEffect(() => {
         setPageCom(page);
     }, [page])
+
+    // 监听page
+    useEffect(() => {
+        setPagePagination(pageCom);
+    }, [pageCom])
 
     // 自动计算表格一页展示条数
     useEffect(() => {
@@ -562,6 +568,7 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
             // 分页 data是对象
             setNowPageData(data.list || []);
             setTotal(data.total);
+            if (data.page !== undefined && data.page !== null) setPagePagination(Number(data.page));
         } else {
             let handData1: any[] = [];
             if (data instanceof Array) {
@@ -870,14 +877,14 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
 
     // 表格分页memo
     const TablePaginationMemo = useMemo(() => {
-        if (pageCom === null || sizeCom === null || loadMore) return;
+        if (pagePagination === null || sizeCom === null || loadMore) return;
         return (
             pagination && (
                 <TablePagination
                     paginationType={paginationType}
                     autoPagination={autoPagination}
                     total={total}
-                    page={pageCom}
+                    page={pagePagination}
                     currentRowsPerPage={sizeCom}
                     rowsPerPage={sizeArrCom}
                     changePage={changePage}
@@ -885,7 +892,7 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 />
             )
         )
-    }, [total, pageCom, sizeCom, sizeArrCom, pagination, loadMore, autoPagination, paginationType])
+    }, [total, pagePagination, sizeCom, sizeArrCom, pagination, loadMore, autoPagination, paginationType])
 
     const TableShowColumns = useMemo(() => {
         return (
