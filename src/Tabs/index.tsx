@@ -11,7 +11,7 @@ import Button from '../Button';
 import PopConfirm, {PopConfirmProps} from '../PopConfirm';
 import clsx from "clsx";
 import Plus from "@para-ui/icons/Plus";
-import './index.scss';
+// import './index.scss';
 
 //tab属性接口
 export interface TabProps {
@@ -152,7 +152,7 @@ export const Tabs: FunctionComponent<TabsProps> = (props: TabsProps) => {
     };
 
     //点击关闭按钮
-    const handleEdit = (data: TabsProps, evt: React.MouseEvent) => {
+    const handleEdit = (data: TabProps, evt: React.MouseEvent) => {
         evt.stopPropagation();
         onEdit?.(data, evt);
     }
