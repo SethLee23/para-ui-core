@@ -2,6 +2,9 @@
 
      para-ui/core@2.1.39 发布
        【Table】修改分页页数显示,从接口获取
+       【Form】表单组件新增 comboSelect 输入类型 
+       【Form】表单组件新增通用组件类型引用方法 
+       【Form】表单配置项新增 itemType配置项 和 InputType,功能相同
 
 ## 版本: 2.1.38
 
