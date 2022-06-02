@@ -5,6 +5,8 @@
        【Form】表单组件新增 comboSelect 输入类型 
        【Form】表单组件新增通用组件类型引用方法 
        【Form】表单配置项新增 itemType配置项 和 InputType,功能相同
+       【Help】修复placement无效
+       【Drawer】destroyOnClose支持关闭时销毁组件
 
 ## 版本: 2.1.38
 
