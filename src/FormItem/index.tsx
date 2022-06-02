@@ -8,7 +8,7 @@ import { HelperTextProps } from '@para-ui/core/HelperText';
 
 import './index.scss';
 
-export type formInputType = 'checkGroup' | 'select' | 'radioGroup' | 'textarea' | 'default' | 'switch' | 'number' | 'file' | 'comboSelect' | string | FC<ItemTypeProps> | ((props: ItemTypeProps) => React.ReactNode)
+export type formInputType = 'checkGroup' | 'select' | 'radioGroup' | 'textarea' | 'default' | 'switch' | 'number' | 'file' | 'comboSelect' | string | FC<ItemTypeProps>
 
 /**
  * 表单操作项的其他配置
