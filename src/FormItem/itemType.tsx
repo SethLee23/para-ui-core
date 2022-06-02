@@ -10,6 +10,7 @@ import { formInputType, FormItemProps } from './index';
 import InputNumber from '../InputNumber';
 import ComboSelect from '@para-ui/core/ComboSelect';
 import * as paraUi from '@para-ui/core';
+import DefaultCompoments from './compoments/defaultCompoments';
 
 export interface ItemTypeProps extends FormItemProps {
     /**
@@ -176,34 +177,23 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                         {...inputProps}
                     />
                 )
-            case 'comboSelect':
-                return (
-                    <ComboSelect
-                        error={errorStatus}
-                        placeholder={tipsStr}
-                        defaultValue={backData[name]}
-                        disabled={disabled}
-                        onChange={(options) => {
-                            validateFunction(options);
-                        }}
-                        {...inputProps}
-                    />
-                )
             default:
                 if (ItemType) {
                     const moduleName = ItemType[0].toUpperCase() + ItemType.substring(1);
                     const moudle = (paraUi as any)[moduleName] || (paraUi as any)[ItemType];
-                    if (moudle) return moudle({
-                        error: errorStatus,
-                        placeholder: tipsStr,
-                        defaultValue: backData[name],
-                        disabled: disabled,
-                        onChange: (e: any) => {
-                            const tVal = e?.target?.value || e;
-                            validateFunction(tVal);
-                        },
-                        ...inputProps
-                    });
+                    if (moudle) return (
+                        <DefaultCompoments
+                            type={ItemType}
+                            error={errorStatus}
+                            placeholder={tipsStr}
+                            defaultValue={backData[name]}
+                            disabled={disabled}
+                            onChange={(val: any) => {
+                                validateFunction(val);
+                            }}
+                            inputProps={inputProps}
+                        />
+                    )
                 }
                 return <ParaInput
                     defaultValue={backData[name]}
