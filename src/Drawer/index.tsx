@@ -25,11 +25,13 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
         children,
         onOk,
         onCancel,
+        afterVisibleChange,
         ...restProps
     } = props;
 
     const [DKey, setDKey] = React.useState(UUID());
     const intl = useFormatMessage('Drawer', localeJson);
+    const destroyCloseRef = React.useRef<boolean>(false);
 
     //设置drawer width、height
     const getOffsetStyle = () => {
@@ -54,11 +56,6 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
     //关闭回调
     const handleClose = (e: React.MouseEvent | React.KeyboardEvent) => {
         onClose?.(e);
-        if (destroyOnClose) {
-            setTimeout(() => {
-                setDKey(UUID());
-            }, 500);
-        }
     };
 
     const handleOk = () => {
@@ -109,6 +106,15 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
             prefixCls={'paraui-drawer'}
             className={clsx('paraui-drawer', props.className)}
             onClose={handleClose}
+            afterVisibleChange={(open: boolean) => {
+                if (open) {
+                    destroyCloseRef.current = false;
+                } else if (destroyOnClose) {
+                    destroyCloseRef.current = true;
+                    setDKey(UUID());
+                }
+                afterVisibleChange?.(open);
+            }}
         >
             {renderContent()}
         </RcDrawer>
