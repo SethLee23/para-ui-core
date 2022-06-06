@@ -160,6 +160,7 @@ if (isEnvDevelopment || buildDocs) {
         'react-easy-crop': 'react-easy-crop',
         'react-slick': 'react-slick',
         'react-transition-group': 'react-transition-group',
+        'rc-tabs': 'rc-tabs',
     };
     // tsconfig复写
     delete tsconfig.compilerOptions.rootDirs;

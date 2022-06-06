@@ -1,7 +1,7 @@
 {
   "name": "@para-ui/core",
   "private": false,
-  "version": "2.1.38",
+  "version": "2.1.39",
   "main": "./index.js",
   "typings": "./index.d.ts",
   "description": "Powered by Para FED",
@@ -36,6 +36,7 @@
     "rc-picker": "2.5.14",
     "rc-slider": "9.7.4",
     "rc-switch": "3.2.2",
+    "rc-tabs": "11.14.2",
     "rc-tree": "4.2.2",
     "rc-upload": "4.3.1",
     "react": "^17.0.2",
@@ -45,7 +46,7 @@
     "react-intl-hooks": "^1.0.11",
     "react-router-dom": "^5.3.0",
     "react-slick": "0.28.1",
-    "react-transition-group": "4.4.2"
+    "react-transition-group": "^4.4.2"
   },
   "devDependencies": {
     "@babel/core": "^7.13.13",

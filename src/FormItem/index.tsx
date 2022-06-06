@@ -6,7 +6,9 @@ import { validateFunctionType } from './validateFunction'
 import Label, { LabelProps } from '@para-ui/core/Label';
 import { HelperTextProps } from '@para-ui/core/HelperText';
 
-import './index.scss'
+import './index.scss';
+
+export type formInputType = 'checkGroup' | 'select' | 'radioGroup' | 'textarea' | 'default' | 'switch' | 'number' | 'file' | 'comboSelect' | string | FC<ItemTypeProps>
 
 /**
  * 表单操作项的其他配置
@@ -45,9 +47,15 @@ export interface FormItemProps {
      */
     type?: 'vertical' | 'horizontal' // 默认 horizontal
     /**
-     * 输入框类型
+     * 输入框类型 
+     * 仅支持para-ui/code/里面有的数据组件
      */
-    InputType?: 'checkGroup' | 'select' | 'radioGroup' | 'textarea' | 'default' | 'switch' | 'number' | 'file' | FC<ItemTypeProps>
+    itemType?: formInputType
+    /**
+     * 输入框类型
+     * 仅支持para-ui/code/里面有的数据组件
+     */
+    InputType?: formInputType
     /**
      * 输入框其他属性配置
      */

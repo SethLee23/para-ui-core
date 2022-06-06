@@ -30,27 +30,27 @@ export const LargeSearch = () => {
                         <rect id="矩形_20286-4" data-name="矩形 20286" width="9.041" height="1.507" rx="0.753"
                             transform="translate(0 82.501)" fill="#99b6f8" />
                         <g id="椭圆_10195" data-name="椭圆 10195" transform="translate(29.007 34.658)" fill="none"
-                            stroke="#99b6f8" stroke-width="2" opacity="0.999">
+                            stroke="#99b6f8" strokeWidth="2" opacity="0.999">
                             <circle cx="5.274" cy="5.274" r="5.274" stroke="none" />
                             <circle cx="5.274" cy="5.274" r="4.274" fill="none" />
                         </g>
                         <g id="矩形_20287" data-name="矩形 20287" transform="translate(225.538 54.258) rotate(-45)"
-                            fill="none" stroke="#99b6f8" stroke-width="2">
+                            fill="none" stroke="#99b6f8" strokeWidth="2">
                             <rect width="9.041" height="9.041" rx="1" stroke="none" />
                             <rect x="1" y="1" width="7.041" height="7.041" fill="none" />
                         </g>
                         <g id="矩形_20288" data-name="矩形 20288" transform="translate(53.192 116.356) rotate(-45)"
-                            fill="none" stroke="#99b6f8" stroke-width="2">
+                            fill="none" stroke="#99b6f8" strokeWidth="2">
                             <rect width="6.027" height="6.027" rx="1" stroke="none" />
                             <rect x="1" y="1" width="4.027" height="4.027" fill="none" />
                         </g>
                         <g id="椭圆_10196" data-name="椭圆 10196" transform="translate(194.762)" fill="none"
-                            stroke="#99b6f8" stroke-width="2" opacity="0.999">
+                            stroke="#99b6f8" strokeWidth="2" opacity="0.999">
                             <circle cx="3.767" cy="3.767" r="3.767" stroke="none" />
                             <circle cx="3.767" cy="3.767" r="2.767" fill="none" />
                         </g>
                         <g id="椭圆_10197" data-name="椭圆 10197" transform="translate(29.007 165.755)" fill="none"
-                            stroke="#99b6f8" stroke-width="2" opacity="0.999">
+                            stroke="#99b6f8" strokeWidth="2" opacity="0.999">
                             <circle cx="3.767" cy="3.767" r="3.767" stroke="none" />
                             <circle cx="3.767" cy="3.767" r="2.767" fill="none" />
                         </g>
@@ -118,7 +118,7 @@ export const LargeSearch = () => {
                         <path id="路径_17675" data-name="路径 17675"
                             d="M1.625,0A10.484,10.484,0,0,0,.642,9.4c1.97,4.34,4.6,5.151,4.6,5.151"
                             transform="matrix(0.848, 0.53, -0.53, 0.848, 11.766, 8.135)" fill="none" stroke="#fff"
-                            stroke-linecap="round" stroke-width="3" />
+                            strokeLinecap="round" strokeWidth="3" />
                         <rect id="矩形_19827" data-name="矩形 19827" width="5.729" height="23.053" rx="2.865"
                             transform="translate(15.55 47.196)" fill="#3666d6" />
                         <rect id="矩形_19828" data-name="矩形 19828" width="5.729" height="1.091"
@@ -199,7 +199,7 @@ export const SmallSearch = () => {
                         <path id="路径_17675" data-name="路径 17675"
                             d="M.906,0A5.849,5.849,0,0,0,.358,5.243c1.1,2.421,2.566,2.874,2.566,2.874"
                             transform="matrix(0.848, 0.53, -0.53, 0.848, 6.564, 4.538)" fill="none" stroke="#fff"
-                            stroke-linecap="round" stroke-width="3" />
+                            strokeLinecap="round" strokeWidth="3" />
                         <rect id="矩形_19827" data-name="矩形 19827" width="3.196" height="12.86" rx="1.598"
                             transform="translate(8.675 26.329)" fill="#3666d6" />
                         <rect id="矩形_19828" data-name="矩形 19828" width="3.196" height="0.609"
