@@ -1,5 +1,6 @@
 import { HelperTextProps } from '@para-ui/core/HelperText';
 import { LabelProps } from '@para-ui/core/Label';
+import { DeepClone } from '@paraview/lib';
 import React, { FC, FormHTMLAttributes, ReactElement } from 'react';
 import FormItem, { FormItemProps } from '../FormItem';
 import { ItemTypeProps } from '../FormItem/itemType';
@@ -59,6 +60,11 @@ export interface FormProps {
         * 重置表单
         */
         reset?: Function
+        /**
+        * 清空表单数据
+        * 允许清空单个
+        */
+        clear?: (name?: string | string[]) => void
     }>
     /**
      * from 表单的默认属性
@@ -180,7 +186,7 @@ const Form: FC<FormProps> = (props) => {
         labelWidth = 60,
         disOnlySpace
     } = props;
-    const frstBackData = React.useRef(backData || {});
+    const frstBackData = React.useRef(backData && DeepClone(backData) || {});
     const firstConfigList = React.useRef(configList);
     /**
      * item配置项目
@@ -199,7 +205,7 @@ const Form: FC<FormProps> = (props) => {
             itemsCheckStatus: {},
             itemsCheckMessage: {},
             configList: configList || [],
-            allValues: backData || {}
+            allValues: backData && DeepClone(backData) || {}
         }
     )
     /**
@@ -285,17 +291,31 @@ const Form: FC<FormProps> = (props) => {
     /**
     * 重置表单
     */
-    const resetForm = () => {
-        refData.current = {
-            allItems: {},
-            itemsCheckStatus: {},
-            itemsCheckMessage: {},
-            configList: firstConfigList.current || [],
-            allValues: {}
+    const resetForm = (isClear = false, name?: string | string[]) => {
+        if (!isClear || !name) {
+            refData.current = {
+                allItems: {},
+                itemsCheckStatus: {},
+                itemsCheckMessage: {},
+                configList: firstConfigList.current || [],
+                allValues: {}
+            }
+            if (frstBackData.current && !isClear) for (const key in frstBackData.current) {
+                refData.current.allValues[key] = frstBackData.current[key];
+            };
+        } else {
+            if (typeof name === 'string') {
+                setValue(name, 'status', undefined);
+                setValue(name, 'message', '');
+                setValue(name, 'initValue', undefined);
+            } else {
+                name.forEach((key) => {
+                    setValue(key, 'status', undefined);
+                    setValue(key, 'message', '');
+                    setValue(key, 'initValue', undefined);
+                })
+            }
         }
-        if (frstBackData.current) for (const key in frstBackData.current) {
-            refData.current.allValues[key] = frstBackData.current[key];
-        };
         setItemsConfig(firstConfigList.current)
         setRefresh(Math.random());
     }
@@ -354,6 +374,11 @@ const Form: FC<FormProps> = (props) => {
                 },
                 get reset() {
                     return resetForm
+                },
+                get clear() {
+                    return (name?: string) => {
+                        resetForm(true, name)
+                    }
                 }
             }
         }
