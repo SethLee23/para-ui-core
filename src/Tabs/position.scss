@@ -129,7 +129,7 @@
 .paraui-tabs-right > .paraui-tabs-nav .paraui-tabs-tab,
 .paraui-tabs-left > div > .paraui-tabs-nav .paraui-tabs-tab,
 .paraui-tabs-right > div > .paraui-tabs-nav .paraui-tabs-tab {
-  padding: 8px 24px;
+  padding: 0 12px;
   text-align: center;
 }
 
@@ -137,7 +137,7 @@
 .paraui-tabs-right > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab,
 .paraui-tabs-left > div > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab,
 .paraui-tabs-right > div > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab {
-  margin: 16px 0 0 0;
+  margin: 8px 0 0 0;
 }
 
 .paraui-tabs-left > .paraui-tabs-nav .paraui-tabs-nav-wrap,

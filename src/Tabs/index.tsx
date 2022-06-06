@@ -1,227 +1,221 @@
 /**
  * @author Hanz
- * @date 2021/8/5 下午3:10
- * @description 标签页
+ * @date 2022/5/30 上午9:59
+ * @description tabs
  */
-import React, {FunctionComponent, ReactNode} from 'react';
-import {Tabs as MuiTabs, Tab, TabsProps as MuiTabsProps} from "@material-ui/core";
-import CloseIcon from "@para-ui/icons/Close";
-import Tooltip from '../Tooltip';
-import Button from '../Button';
+import React, {FC, ReactNode} from 'react';
+import RcTabs, {TabPane, TabsProps as RcTabsProps, TabPaneProps} from 'rc-tabs';
+import {EditableConfig} from 'rc-tabs/lib/interface';
+import More from "@para-ui/icons/More";
+import Plus from "@para-ui/icons/Plus";
+import Close from "@para-ui/icons/Close";
 import PopConfirm, {PopConfirmProps} from '../PopConfirm';
 import clsx from "clsx";
-import Plus from "@para-ui/icons/Plus";
-// import './index.scss';
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
+import './index.scss';
 
-//tab属性接口
+export type TabsType = 'line' | 'card' | 'editable-card' | 'track' | 'card-container';
+export type TabsPosition = 'top' | 'right' | 'bottom' | 'left';
+export type {TabPaneProps};
+
 export interface TabProps {
-    /** 标签*/
+    /** tab text */
     label?: ReactNode;
-    /** 选中value*/
+    /** tab panel */
+    content?: ReactNode;
+    /** tab key */
     value?: any;
-    /** 禁用*/
+    /** 禁用 */
     disabled?: boolean;
-    /** cls*/
-    className?: string;
-    /** 可关闭标签*/
+    /** 可关闭标签 */
     closable?: boolean;
-    /** 鼠标悬浮显示关闭图标 */
-    interactive?: boolean;
 
     [name: string]: any;
 }
 
-//tabs属性
-export interface TabsProps extends Omit<MuiTabsProps, 'onChange'> {
+export interface TabsProps extends Omit<RcTabsProps, 'editable'> {
+    /** tabs 类型 */
+    type?: TabsType;
     /** 模式:线性、卡片*/
-    mode?: 'line' | 'card' | 'track';
-    /**可编辑标签页*/
+    mode?: TabsType;
+    /** 大小 */
+    size?: 'small' | 'medium' | 'large';
+    /** 隐藏添加图标 */
+    hideAdd?: boolean;
+    /** 标签居中展示 */
+    centered?: boolean;
+    /** 添加图标 */
+    addIcon?: ReactNode;
+    /** 编辑标签 */
     editable?: boolean;
-    /**显示新增按钮*/
-    showAdd?: boolean | React.ReactNode;
+    /** 显示添加图标 */
+    showAdd?: boolean;
     /**显示 popconfirm，editable 为true 有效*/
     showPopConfirm?: boolean;
     /** popConfirm props*/
     popConfirmProps?: PopConfirmProps;
     /** 数据列表*/
-    data?: Array<TabProps>;
+    data?: TabProps[];
+    /** 选中的 value*/
+    value?: any;
     /** 显示tooltip*/
     showToolTip?: boolean;
     /** 新增按钮回调 showAdd 为 true 时有效*/
-    onAdd?: (event?: React.MouseEvent) => void;
+    onAdd?: (e?: React.MouseEvent) => void;
     /** 切换标签页的回调 */
-    onChange?: (value: any, tabData?: TabProps, event?: React.ChangeEvent) => void;
-    /** 关闭标签页的回调*/
-    onEdit?: (tabData: TabProps, event?: React.MouseEvent) => void;
+    onChange?: (activeKey: any, item?: TabProps) => void;
+    /** 新增和删除页签的回调 */
+    onEdit?: (item: TabProps, e?: React.MouseEvent | React.KeyboardEvent | string, action?: 'add' | 'remove') => void;
+
+    [name: string]: any;
 }
 
-//选项卡
-export const Tabs: FunctionComponent<TabsProps> = (props: TabsProps) => {
+//tabs
+export const Tabs: FC<TabsProps> = (props) => {
     const {
-        mode = 'line',
-        editable = false,
-        showAdd = false,
-        showPopConfirm = false,
-        popConfirmProps,
-        data = [],
-        showToolTip = false,
-        orientation = 'horizontal',
+        type,
         className,
-        onChange,
+        size,
         onEdit,
+        hideAdd,
+        centered,
+        addIcon,
+        moreIcon = <More/>,
+        editable,
+        mode,
+        showAdd,
+        showPopConfirm,
+        popConfirmProps,
+        data,
+        showToolTip,
+        onChange,
         onAdd,
+        children,
+        value,
+        activeKey,
         ...restProps
     } = props;
+    const intl = useFormatMessage('Tabs', localeJson);
+    const prefixCls = 'paraui-tabs';
+    const inType = type ?? mode;
 
-    //cls
-    const makeCls = () => {
-        return clsx('paraui-tabs',
-            className,
-            `paraui-tabs-${orientation}`,
-            {
-                'paraui-tabs-card': mode === 'card',
-                'paraui-tabs-card--editable': mode === 'card' && editable,
-                'paraui-tabs-track': mode === 'track',
-            }
-        );
-    };
-    //生成label
-    const generateLabel = (item: TabProps): ReactNode => {
-        let {label = '', closable, interactive} = item;
-        let contentCls = clsx('paraui-tabs-tab-content', {
-            'paraui-tabs-tab-content--interactive': editable && interactive
-        });
-        let editableIcon = clsx(
-            'paraui-tabs-tab-editable-icon',
-            interactive && 'paraui-tabs-tab-editable-icon--interactive'
-        );
+    let inEditable: EditableConfig | undefined;
 
-        let labelNode = (
-            showToolTip ? <Tooltip title={label!} placement={orientation === 'horizontal' ? 'top-start' : 'right'}>
-                    <span className={contentCls}>{label}</span>
-                </Tooltip>
-                : <span className={contentCls}>{label}</span>
-        );
-        //关闭图标
-        let renderCloseIcon = () => {
-            if (closable === false) return null;
-            if (showPopConfirm) {
-                let e: React.MouseEvent;
-                return (
-                    <span onClick={(evt: React.MouseEvent) => evt.stopPropagation()}>
-                            <PopConfirm content={'确认删除吗？'}
-                                        placement={'top'}
-                                        {...popConfirmProps}
-                                        onOk={() => handleEdit(item, e)}>
-                                    <span className={editableIcon} onClick={(evt: React.MouseEvent) => e = evt}>
-                                        <CloseIcon/>
-                                    </span>
-                            </PopConfirm>
-                        </span>
-                );
-            }
-
-            return (
-                <span
-                    className={editableIcon}
-                    onClick={(evt: React.MouseEvent) => handleEdit(item, evt)}>
-                        <CloseIcon/>
-                    </span>
-            );
+    if (inType === 'editable-card' || editable) {
+        inEditable = {
+            onEdit: (editType, {key, event}) => {
+                let currItem: TabProps = {};
+                if (editType === 'add') {
+                    if (onAdd)
+                        onAdd(event as React.MouseEvent);
+                    else
+                        onEdit?.(currItem, event, editType);
+                } else {
+                    let tKey = key;
+                    if (data) {
+                        currItem = data.find((_: TabProps) => String(_.value) === key) || {};
+                        if (currItem?.value !== undefined) tKey = currItem.value;
+                    }
+                    onEdit?.(currItem, tKey, editType);
+                }
+            },
+            removeIcon: <Close/>,
+            addIcon: addIcon || <Plus/>,
+            showAdd: hideAdd !== true && showAdd !== false
         };
-
-        if (editable) { //可编辑
-            return (
-                <span className={'paraui-tabs-tab-editable'}>
-                        {labelNode}
-                    {renderCloseIcon()}
-                    </span>
-            );
-        }
-        return labelNode;
-    };
-
-    //处理change
-    const handleChange = (event: React.ChangeEvent<any>, value: any): void => {
-        let selectItem: TabProps = {};
-        if (typeof value === 'number')
-            selectItem = data[value];
-        else
-            selectItem = data.find((_: TabProps) => _.value === value) || {};
-        onChange?.(value, selectItem, event);
-    };
-
-    //点击关闭按钮
-    const handleEdit = (data: TabProps, evt: React.MouseEvent) => {
-        evt.stopPropagation();
-        onEdit?.(data, evt);
     }
 
-    //新增tab
-    const handleAddTab = (e: React.MouseEvent) => {
-        onAdd?.(e);
+    //onchange
+    const handleChange = (newActiveKey: string) => {
+        let tKey = newActiveKey;
+        let currItem: TabProps = {};
+        if (data) {
+            currItem = data.find((_: TabProps) => String(_.value) === newActiveKey) || {};
+            if (currItem?.value !== undefined) tKey = currItem.value;
+        }
+        onChange?.(tKey, currItem);
     };
-
-    //渲染新增按钮
-    const renderAddBtn = () => {
-        if (!showAdd) return null;
-        if (typeof showAdd !== 'boolean') {
-            return <span className={'paraui-tabs-tab-add'}>
-                    {showAdd}
-                </span>
+    //渲染closeIcon
+    const renderCloseIcon = (item: TabProps) => {
+        const {closable, closeIcon} = item;
+        if (closable === false) return null;
+        if (!showPopConfirm) {
+            return closeIcon || <Close/>;
         }
         return (
-            <Button.IconButton variant={'outlined'}
-                               size={'small'}
-                               onClick={handleAddTab}
-                               className={'paraui-tabs-tab-add'}>
-                <Plus/>
-            </Button.IconButton>
+            <span onClick={(ev: React.MouseEvent) => ev.stopPropagation()}>
+                <PopConfirm content={intl({id: 'confirmDelete'})}
+                            placement={'top'}
+                            {...popConfirmProps}
+                            onOk={() => onEdit?.(item, item.value, 'remove')}
+                >
+                    {closeIcon || <Close/>}
+                </PopConfirm>
+            </span>
         );
     };
-
     //渲染tab
     const renderTab = () => {
-        if (!data?.length) return null;
-        return data.map((item: TabProps, index: number) => {
-            let {value, disabled, className} = item;
+        if (!data?.length) return children;
+        return data.map((item: TabProps) => {
+            let {label, content, value, ...restTabProps} = item;
             return (
-                <Tab
-                    value={value}
-                    disabled={disabled}
-                    key={index}
-                    disableRipple
-                    label={generateLabel(item)}
-                    className={clsx('paraui-tabs-tab', className)}
-                    classes={{selected: 'paraui-tabs-tab--selected'}}
-                />
+                <TabPane {...restTabProps} tab={label} key={value} closeIcon={renderCloseIcon(item)}>
+                    {content}
+                </TabPane>
             );
         });
     };
+    //active key
+    const getActiveKey = () => {
+        const inActiveKey = activeKey ?? value;
+        if (inActiveKey !== undefined) return String(inActiveKey);
+        return undefined;
+    };
 
-    const rootTabs = (
-        <MuiTabs className={makeCls()}
-                 indicatorColor="primary"
-                 textColor="inherit"
-                 orientation={orientation}
-                 TabIndicatorProps={{children: <span/>, datatype: 'indicator', className: 'paraui-tabs-indicator'}}
-                 TabScrollButtonProps={{className: 'paraui-tabs-scrollbtn'}}
-                 onChange={handleChange}
-                 {...restProps}>
+    //
+    const hasChildNode = () => {
+        let hasChild: boolean;
+        if (data?.length) {
+            hasChild = data.some((_: any) => _.content);
+        } else {
+            hasChild = React.Children.toArray(children).some((_: any) => _.props.children);
+        }
+        return !hasChild;
+    };
+
+    return (
+        <RcTabs
+            activeKey={getActiveKey()}
+            moreTransitionName={'paraui-tabs-slide-up'}
+            {...restProps}
+            className={clsx(
+                {
+                    [`${prefixCls}-${size}`]: size,
+                    [`${prefixCls}-card`]: ['card', 'editable-card'].includes(inType as string),
+                    [`${prefixCls}-editable-line`]: (!inType || inType === 'line') && editable,
+                    [`${prefixCls}-editable-card`]: inType === 'editable-card',
+                    [`${prefixCls}-track`]: inType === 'track',
+                    [`${prefixCls}-card-container ${prefixCls}-card`]: inType === 'card-container',
+                    [`${prefixCls}-centered`]: centered,
+                    [`${prefixCls}-no-child`]: hasChildNode(),
+                },
+                className
+            )}
+            editable={inEditable}
+            moreIcon={moreIcon}
+            prefixCls={prefixCls}
+            onChange={handleChange}>
             {renderTab()}
-        </MuiTabs>
+        </RcTabs>
     );
-
-    if (showAdd) {
-        return (
-            <div className={'paraui-tabs-with-add'}>
-                {rootTabs}
-                {renderAddBtn()}
-            </div>
-        );
-    }
-
-    return rootTabs;
 };
 
-export default Tabs;
+type mergedTabs = typeof Tabs & {
+    TabPane: typeof TabPane;
+};
+
+(Tabs as mergedTabs).TabPane = TabPane;
+
+export default (Tabs as mergedTabs);

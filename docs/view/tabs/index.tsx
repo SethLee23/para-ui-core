@@ -1,7 +1,6 @@
 import React, {FunctionComponent} from 'react';
 import CodeBox from '../../components/codeBox';
 import Tabs from 'src/Tabs';
-import TabsRc from 'src/TabsRc';
 import Button from "src/Button";
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
@@ -18,7 +17,7 @@ import {
 import apiData from './api';
 import './index.scss';
 
-const {TabPane} = TabsRc;
+const {TabPane} = Tabs;
 
 //tabs
 const ParaTabs: FunctionComponent = () => {
@@ -147,105 +146,12 @@ const ParaTabs: FunctionComponent = () => {
         });
         setData([...data]);
     };
-    return (
-        <CodeBox code={basicTabs} title={'基本'} description={'默认选中第一项。'}>
-            <TabsRc defaultActiveKey="1">
-                <TabPane tab="Tab 1" key="1">
-                    Content of Tab Pane 1
-                </TabPane>
-                <TabPane tab="Tab 2" key="2">
-                    Content of Tab Pane 2
-                </TabPane>
-                <TabPane tab="Tab 3" key="3">
-                    Content of Tab Pane 3
-                </TabPane>
-            </TabsRc>
-            <TabsRc defaultActiveKey="1">
-                <TabPane tab="Tab 1" key="1">
-                    Tab 1
-                </TabPane>
-                <TabPane tab="Tab 2" disabled key="2">
-                    Tab 2
-                </TabPane>
-                <TabPane tab="Tab 3" key="3">
-                    Tab 3
-                </TabPane>
-            </TabsRc>
-            <TabsRc defaultActiveKey="1" centered>
-                <TabPane tab="Tab 1" key="1">
-                    Content of Tab Pane 1
-                </TabPane>
-                <TabPane tab="Tab 2" key="2">
-                    Content of Tab Pane 2
-                </TabPane>
-                <TabPane tab="Tab 3" key="3">
-                    Content of Tab Pane 3
-                </TabPane>
-            </TabsRc>
-            <TabsRc defaultActiveKey="1" style={{height: 220}}>
-                {[...Array.from({length: 20}, (_, i) => i)].map(i => (
-                    <TabPane tab={`Tab-${i}`} key={i} disabled={i === 15}>
-                        Content of tab {i}
-                    </TabPane>
-                ))}
-            </TabsRc>
-            <TabsRc tabPosition={'top'}
-                    tabBarExtraContent={<Button variant={'outlined'} size={'small'}>Extra Action</Button>}>
-                <TabPane tab="Tab 1" key="1">
-                    Content of tab 1
-                </TabPane>
-                <TabPane tab="Tab 2" key="2">
-                    Content of tab 2
-                </TabPane>
-                <TabPane tab="Tab 3" key="3">
-                    Content of tab 3
-                </TabPane>
-            </TabsRc>
-            <TabsRc type={'card-container'}>
-                <TabPane tab="Tab 1" key="1">
-                    Content of Tab Pane 1
-                </TabPane>
-                <TabPane tab="Tab 2" key="2">
-                    Content of Tab Pane 2
-                </TabPane>
-                <TabPane tab="Tab 3" key="3">
-                    Content of Tab Pane 3
-                </TabPane>
-            </TabsRc>
-            <TabsRc mode={'editable-card'} onChange={onChange} activeKey={activeKey} onEdit={onEdit}>
-                {panes.map(pane => (
-                    <TabPane tab={pane.title} key={pane.key} closable={pane.closable}>
-                        {/*{pane.content}*/}
-                    </TabPane>
-                ))}
-            </TabsRc>
-            <TabsRc data={data}
-                    defaultActiveKey={value}
-                    editable={true}
-                    showAdd={true}
-                    onEdit={onEdit}
-                    onAdd={handleAdd}
-                    showPopConfirm
-            />
-        </CodeBox>
-    )
 
     return (
         <div className={'paraui-tabs-demo'}>
             <Title name={'标签页'}>代码演示</Title>
             <CodeBox code={basicTabs} title={'基本'} description={'默认选中第一项。'}>
-                {/*<Tabs data={tabsData} value={value} onChange={handleChange}/>*/}
-                <TabsRc defaultActiveKey="1">
-                    <TabPane tab="Tab 1" key="1">
-                        Content of Tab Pane 1
-                    </TabPane>
-                    <TabPane tab="Tab 2" key="2">
-                        Content of Tab Pane 2
-                    </TabPane>
-                    <TabPane tab="Tab 3" key="3">
-                        Content of Tab Pane 3
-                    </TabPane>
-                </TabsRc>
+                <Tabs data={tabsData} value={value} onChange={handleChange}/>
             </CodeBox>
             <CodeBox code={disabledTabsItem} title={'禁用'} description={'禁用某一项。'}>
                 <Tabs data={tabsDataWithDisabled} value={value} onChange={handleChange}/>
