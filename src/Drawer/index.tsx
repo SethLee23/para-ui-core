@@ -7,7 +7,6 @@ import React, {FunctionComponent} from 'react';
 import RcDrawer from 'rc-drawer';
 import {DrawerProps} from './interface';
 import clsx from "clsx";
-import {UUID} from "@paraview/lib";
 import Button from "../Button";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
@@ -29,8 +28,8 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
         ...restProps
     } = props;
 
-    const [DKey, setDKey] = React.useState(UUID());
     const intl = useFormatMessage('Drawer', localeJson);
+    const [, setRefresh] = React.useState<number>(0);
     const destroyCloseRef = React.useRef<boolean>(false);
 
     //设置drawer width、height
@@ -96,10 +95,13 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
             </div>
         );
     };
+    if (destroyCloseRef.current) {
+        destroyCloseRef.current = false;
+        return null;
+    }
 
     return (
         <RcDrawer
-            key={DKey}
             {...restProps}
             {...getOffsetStyle()}
             style={style}
@@ -111,7 +113,7 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
                     destroyCloseRef.current = false;
                 } else if (destroyOnClose) {
                     destroyCloseRef.current = true;
-                    setDKey(UUID());
+                    setRefresh(Math.random());
                 }
                 afterVisibleChange?.(open);
             }}
