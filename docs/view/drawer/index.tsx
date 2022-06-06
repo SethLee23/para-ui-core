@@ -5,7 +5,7 @@ import Button from 'src/Button';
 import RadioGroup from 'src/RadioGroup';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicDrawer, drawerPlace, drawerWithTitle} from './codeString';
+import {basicDrawer, drawerPlace, drawerWithTitle, drawerRenderDom} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -81,7 +81,7 @@ const ParaDrawer: FunctionComponent = () => {
                     </section>
                 </Drawer>
             </CodeBox>
-            <CodeBox code={drawerWithTitle} title={'渲染在当前 DOM'}
+            <CodeBox code={drawerRenderDom} title={'渲染在当前 DOM'}
                      description={'渲染在当前 dom 里。自定义容器，查看 getContainer。'}>
                 <section className="drawer-render-current-wrapper">
                     <Button onClick={() => setVdom(true)}>
