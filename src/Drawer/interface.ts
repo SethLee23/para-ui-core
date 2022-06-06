@@ -5,7 +5,7 @@ import React from "react";
  * @date 2021/11/8 下午3:07
  * @description
  */
-type GetContainer = string | HTMLElement | (() => HTMLElement);
+type GetContainer = string | HTMLElement | (() => HTMLElement) | false;
 type ILevelMove = number | [number, number];
 type IPlacement = 'left' | 'top' | 'right' | 'bottom';
 
