@@ -376,7 +376,7 @@ const Form: FC<FormProps> = (props) => {
                     return resetForm
                 },
                 get clear() {
-                    return (name?: string) => {
+                    return (name?: string | string[]) => {
                         resetForm(true, name)
                     }
                 }
