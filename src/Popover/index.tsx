@@ -1,49 +1,54 @@
 /**
- * @author linhd
- * @date 2021/8/12 18:25
- * @description 弹出框
+ * @author Hanz
+ * @date 2022/6/7 上午10:54
+ * @description popover
  */
-import React, {FunctionComponent} from 'react';
-import {
-    Popover as MuiPopover,
-    PopoverProps as MuiPopoverProps
-} from '@material-ui/core';
-import './index.scss';
+import React, {FC} from 'react';
+import Tooltip from '../TooltipRc';
+import {TooltipProps} from '../TooltipRc/interface';
+import './index.scss'
 
-export interface PopoverProps extends MuiPopoverProps {
-    /** 样式class */
-    className?: string;
+export interface PopoverProps extends TooltipProps {
+    title?: React.ReactNode;
+    content?: React.ReactNode;
 }
 
-export const Popover: FunctionComponent<PopoverProps> = (props: PopoverProps) => {
-    const {
-        className,
-        children,
-        classes,
-        style,
-        ...otherProps
-    } = props;
+//popover
+export const Popover: FC<PopoverProps> = React.forwardRef<unknown, PopoverProps>((props, ref) => {
+        const {title, content, ...restProps} = props;
 
-    /**
-     * 处理class
-     * @return {string}
-     */
-    const handClass = (): string => {
-        let str: string = 'paraui-popover';
-        if (className) str += ' ' + className;
-        return str;
-    }
+        //浮层
+        const getOverlay = (prefixCls: string) => {
+            if (!title && !content) return null;
+            return (
+                <>
+                    {title && <div className={`${prefixCls}-title`}>{title}</div>}
+                    <div className={`${prefixCls}-inner-content`}>{content}</div>
+                </>
+            );
+        };
+        const prefixCls = 'paraui-popover';
 
-    return (
-        <MuiPopover
-            style={{zIndex: 1500, ...style}}
-            className={handClass()}
-            classes={{paper: classes ? `paraui-popover-paper ${classes}` : 'paraui-popover-paper'}}
-            {...otherProps}
-        >
-            {children}
-        </MuiPopover>
-    );
-}
+        return (
+            <Tooltip
+                {...restProps}
+                prefixCls={prefixCls}
+                ref={ref}
+                title={getOverlay(prefixCls)}
+                transitionName={'paraui-popover-zoom-big'}
+            />
+        );
+    },
+);
+
+Popover.displayName = 'Popover';
+
+Popover.defaultProps = {
+    placement: 'bottom',
+    trigger: 'click',
+    mouseEnterDelay: 0.1,
+    mouseLeaveDelay: 0.1,
+    arrow: false
+};
 
 export default Popover;

@@ -1,12 +1,293 @@
 /**
 * @author Hanz
-* @date 2022/3/22 下午2:26
+* @date 2022/6/7 上午11:06
 * @description
 */
+
 @import "../Styles/theme";
 
 .paraui-popover {
-  &-paper {
+  color: $D1;
+  font-size: $small;
+  font-variant: tabular-nums;
+  line-height: 1.5715;
+  list-style: none;
+  font-feature-settings: 'tnum';
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1500;
+  font-weight: $normal;
+  white-space: normal;
+  text-align: left;
+  cursor: auto;
+  user-select: text;
+
+  &::after {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.01);
+    content: '';
+  }
+
+  &-hidden {
+    display: none;
+  }
+
+  &-placement-top,
+  &-placement-topLeft,
+  &-placement-topRight {
+    padding-bottom: 8px;
+  }
+
+  &-placement-right,
+  &-placement-rightTop,
+  &-placement-rightBottom {
+    padding-left: 8px;
+  }
+
+  &-placement-bottom,
+  &-placement-bottomLeft,
+  &-placement-bottomRight {
+    padding-top: 8px;
+  }
+
+  &-placement-left,
+  &-placement-leftTop,
+  &-placement-leftBottom {
+    padding-right: 8px;
+  }
+
+  &-inner {
+    background-color: $B10;
+    background-clip: padding-box;
+    border-radius: $radius;
     box-shadow: $boxShadow;
+  }
+
+  &-title {
+    min-width: 177px;
+    min-height: 32px;
+    margin: 0;
+    padding: 5px 16px 4px;
+    color: $D1;
+    font-weight: $normal;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  &-inner-content {
+    padding: 12px 16px;
+    color: $D1;
+  }
+
+  &-buttons {
+    margin-bottom: 4px;
+    text-align: right;
+  }
+
+  &-buttons button {
+    margin-left: 8px;
+  }
+
+  &-arrow {
+    position: absolute;
+    display: block;
+    width: 16px;
+    height: 16px;
+    overflow: hidden;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  &-arrow-content {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: block;
+    width: 11.3137085px;
+    height: 11.3137085px;
+    margin: auto;
+    background-color: $B10;
+    content: '';
+    border-radius: 0 0 $radius;
+    pointer-events: none;
+  }
+
+  &-arrow-content::before {
+    position: absolute;
+    top: -11.3137085px;
+    left: -11.3137085px;
+    width: 33.9411255px;
+    height: 33.9411255px;
+    background: $B10 -10px -10px no-repeat;
+    content: '';
+    -webkit-clip-path: path('M 9.849242404917499 24.091883092036785 A 5 5 0 0 1 13.384776310850237 22.627416997969522 L 20.627416997969522 22.627416997969522 A 2 2 0 0 0 22.627416997969522 20.627416997969522 L 22.627416997969522 13.384776310850237 A 5 5 0 0 1 24.091883092036785 9.849242404917499 L 23.091883092036785 9.849242404917499 L 9.849242404917499 23.091883092036785 Z');
+  }
+
+  &-placement-top &-arrow,
+  &-placement-topLeft &-arrow,
+  &-placement-topRight &-arrow {
+    bottom: -0.6862915px;
+  }
+
+  &-placement-top &-arrow-content,
+  &-placement-topLeft &-arrow-content,
+  &-placement-topRight &-arrow-content {
+    box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.07);
+    transform: translateY(-1px) rotate(45deg);
+  }
+
+  &-placement-top &-arrow {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  &-placement-topLeft &-arrow {
+    left: 16px;
+  }
+
+  &-placement-topRight &-arrow {
+    right: 16px;
+  }
+
+  &-placement-right &-arrow,
+  &-placement-rightTop &-arrow,
+  &-placement-rightBottom &-arrow {
+    left: -0.6862915px;
+  }
+
+  &-placement-right &-arrow-content,
+  &-placement-rightTop &-arrow-content,
+  &-placement-rightBottom &-arrow-content {
+    box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.07);
+    transform: translateX(1px) rotate(135deg);
+  }
+
+  &-placement-right &-arrow {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  &-placement-rightTop &-arrow {
+    top: 12px;
+  }
+
+  &-placement-rightBottom &-arrow {
+    bottom: 12px;
+  }
+
+  &-placement-bottom &-arrow,
+  &-placement-bottomLeft &-arrow,
+  &-placement-bottomRight &-arrow {
+    top: -0.6862915px;
+  }
+
+  &-placement-bottom &-arrow-content,
+  &-placement-bottomLeft &-arrow-content,
+  &-placement-bottomRight &-arrow-content {
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.06);
+    transform: translateY(1px) rotate(-135deg);
+  }
+
+  &-placement-bottom &-arrow {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  &-placement-bottomLeft &-arrow {
+    left: 16px;
+  }
+
+  &-placement-bottomRight &-arrow {
+    right: 16px;
+  }
+
+  &-placement-left &-arrow,
+  &-placement-leftTop &-arrow,
+  &-placement-leftBottom &-arrow {
+    right: -0.6862915px;
+  }
+
+  &-placement-left &-arrow-content,
+  &-placement-leftTop &-arrow-content,
+  &-placement-leftBottom &-arrow-content {
+    box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.07);
+    transform: translateX(-1px) rotate(-45deg);
+  }
+
+  &-placement-left &-arrow {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  &-placement-leftTop &-arrow {
+    top: 12px;
+  }
+
+  &-placement-leftBottom &-arrow {
+    bottom: 12px;
+  }
+}
+
+.paraui-popover-zoom-big-enter,
+.paraui-popover-zoom-big-appear {
+  animation-duration: 0.2s;
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+
+.paraui-popover-zoom-big-leave {
+  animation-duration: 0.2s;
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+
+.paraui-popover-zoom-big-enter.paraui-popover-zoom-big-enter-active,
+.paraui-popover-zoom-big-appear.paraui-popover-zoom-big-appear-active {
+  animation-name: parauiPopoverZoomBigIn;
+  animation-play-state: running;
+}
+
+.paraui-popover-zoom-big-leave.paraui-popover-zoom-big-leave-active {
+  animation-name: parauiPopoverZoomBigOut;
+  animation-play-state: running;
+  pointer-events: none;
+}
+
+.paraui-popover-zoom-big-enter,
+.paraui-popover-zoom-big-appear {
+  transform: scale(0);
+  opacity: 0;
+  animation-timing-function: cubic-bezier(0.08, 0.82, 0.17, 1);
+}
+
+.paraui-popover-zoom-big-enter-prepare,
+.paraui-popover-zoom-big-appear-prepare {
+  transform: none;
+}
+
+.paraui-popover-zoom-big-leave {
+  animation-timing-function: cubic-bezier(0.78, 0.14, 0.15, 0.86);
+}
+
+@keyframes parauiPopoverZoomBigIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes parauiPopoverZoomBigOut {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0;
   }
 }

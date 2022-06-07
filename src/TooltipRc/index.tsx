@@ -3,21 +3,21 @@
  * @date 2022/5/25 下午6:02
  * @description tooltip
  */
-import React from 'react';
+import React, {FC} from 'react';
 import RcTooltip from 'rc-tooltip';
 import {TooltipProps} from './interface';
-import getPlacements, {getDisabledCompatibleChildren} from './utils';
+import getPlacements, {getDisabledCompatibleChildren, mapLegacyPlacement} from './utils';
 import './index.scss';
 
 //tooltip
-export const Tooltip = React.forwardRef<unknown, TooltipProps>((props, ref) => {
+export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>((props, ref) => {
     const [visible, setVisible] = React.useState<boolean>(props.defaultVisible!);
 
     React.useEffect(() => {
-        if ('visible' in props) {
-            setVisible(props.visible!);
+        if ('visible' in props || 'open' in props) {
+            setVisible(!!(props.visible ?? props.open));
         }
-    }, [props.visible]);
+    }, [props.visible ?? props.open]);
 
     const isUntitled = () => {
         const {title} = props;
@@ -72,24 +72,27 @@ export const Tooltip = React.forwardRef<unknown, TooltipProps>((props, ref) => {
     };
 
     const {
+        prefixCls = 'paraui-tooltip',
         getTooltipContainer,
         getPopupContainer,
         overlayClassName,
         overlayInnerStyle,
         children,
         title,
+        placement,
         ...restProps
     } = props;
 
     let tempVisible: boolean = visible;
-    if (!('visible' in props) && isUntitled()) {
+    if (!('visible' in props || 'open' in props) && isUntitled()) {
         tempVisible = false;
     }
 
     return (
         <RcTooltip
             {...restProps}
-            prefixCls={'paraui-tooltip'}
+            placement={mapLegacyPlacement(placement!)}
+            prefixCls={prefixCls}
             overlayClassName={overlayClassName}
             getTooltipContainer={getPopupContainer || getTooltipContainer}
             ref={ref}
@@ -99,7 +102,7 @@ export const Tooltip = React.forwardRef<unknown, TooltipProps>((props, ref) => {
             onVisibleChange={onVisibleChange}
             onPopupAlign={onPopupAlign}
             overlayInnerStyle={overlayInnerStyle}
-            arrowContent={props.arrow ? <span className={'paraui-tooltip-arrow-content'}/> : null}
+            arrowContent={props.arrow ? <span className={`${prefixCls}-arrow-content`}/> : null}
             motion={{
                 motionName: 'paraui-tooltip-zoom-big-fast',
                 motionDeadline: 1000,
@@ -109,6 +112,8 @@ export const Tooltip = React.forwardRef<unknown, TooltipProps>((props, ref) => {
         </RcTooltip>
     );
 });
+
+Tooltip.displayName = 'Tooltip';
 
 Tooltip.defaultProps = {
     placement: 'top',

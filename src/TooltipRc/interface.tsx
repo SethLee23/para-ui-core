@@ -20,7 +20,16 @@ export type TooltipPlacement =
     | 'leftTop'
     | 'leftBottom'
     | 'rightTop'
-    | 'rightBottom';
+    | 'rightBottom'
+    //遗留写法
+    | 'bottom-end'
+    | 'bottom-start'
+    | 'left-end'
+    | 'left-start'
+    | 'right-end'
+    | 'right-start'
+    | 'top-end'
+    | 'top-start';
 
 export interface TooltipProps extends Partial<Omit<RcTooltipProps, 'children'>> {
     title?: React.ReactNode;
@@ -33,5 +42,8 @@ export interface TooltipProps extends Partial<Omit<RcTooltipProps, 'children'>> 
     getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
     children?: React.ReactNode;
     arrow?: boolean;
+    open?: boolean;
+
+    [name: string]: any;
 }
 

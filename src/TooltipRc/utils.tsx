@@ -2,6 +2,7 @@ import {placements} from 'rc-tooltip/lib/placements';
 import {BuildInPlacements} from 'rc-trigger';
 import React from "react";
 import clsx from "clsx";
+import {TooltipPlacement} from './interface';
 
 const autoAdjustOverflowEnabled = {
     adjustX: 1,
@@ -163,4 +164,18 @@ export function getDisabledCompatibleChildren(child: React.ReactNode) {
         );
     }
     return element;
+}
+
+export function mapLegacyPlacement(place: TooltipPlacement) {
+    const legacyPlacement: Record<string, string> = {
+        'bottom-end': 'bottomRight',
+        'bottom-start': 'bottomLeft',
+        'left-end': 'leftBottom',
+        'left-start': 'leftTop',
+        'right-end': 'rightBottom',
+        'right-start': 'rightTop',
+        'top-end': 'topRight',
+        'top-start': 'topLeft',
+    };
+    return legacyPlacement[place] || place;
 }
