@@ -9,7 +9,6 @@ import FormFile from './compoments/formFile';
 import { formInputType, FormItemProps } from './index';
 import InputNumber from '../InputNumber';
 import ComboSelect from '@para-ui/core/ComboSelect';
-import * as paraUi from '@para-ui/core';
 import DefaultCompoments from './compoments/defaultCompoments';
 
 export interface ItemTypeProps extends FormItemProps {
@@ -93,11 +92,10 @@ const ItemType: FC<ItemTypeProps> = (props) => {
      * 判断显示那个
      */
     const selectType = () => {
-        if (ItemType && typeof ItemType !== 'string') {
+        if (ItemType && typeof ItemType !== 'string' && !(ItemType as any).name) {
             const item = { ...props, setErrorMsg, setAndValidateValue }
-            return ItemType(item);
+            return (ItemType as any)(item);
         }
-
         switch (ItemType) {
             case 'file':
                 return <FormFile
@@ -177,13 +175,24 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                         {...inputProps}
                     />
                 )
+            case 'comboSelect':
+                return (
+                    <ComboSelect
+                        error={errorStatus}
+                        placeholder={tipsStr}
+                        defaultValue={backData[name]}
+                        disabled={disabled}
+                        onChange={(options) => {
+                            validateFunction(options);
+                        }}
+                        {...inputProps}
+                    />
+                )
             default:
-                if (ItemType) {
-                    const moduleName = ItemType[0].toUpperCase() + ItemType.substring(1);
-                    const moudle = (paraUi as any)[moduleName] || (paraUi as any)[ItemType];
-                    if (moudle) return (
+                if (ItemType && ItemType !== 'string') {
+                    return (
                         <DefaultCompoments
-                            type={ItemType}
+                            moudle={ItemType}
                             error={errorStatus}
                             placeholder={tipsStr}
                             defaultValue={backData[name]}
