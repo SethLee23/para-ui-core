@@ -32,10 +32,10 @@ const ParaStepper: FunctionComponent = () => {
         <div className={'paraui-stepper-demo'}>
             <Title name={'步骤条'}>代码演示</Title>
             <CodeBox code={basicStepper} title={'基本'} description={'数字步骤条'}>
-                <Stepper steps={steps}/>
+                <Stepper steps={steps} activeStep={0}/>
             </CodeBox>
             <CodeBox code={stepperWithIcon} title={'带图标的步骤条'} description={'图标步骤条'}>
-                <Stepper mode={'icon'} steps={stepsWithIcon} activeStep={1}/>
+                <Stepper mode={'icon'} steps={stepsWithIcon} current={1}/>
             </CodeBox>
             <CodeBox code={changeStepper} title={'步骤切换'} description={'通常配合内容及按钮使用，表示一个流程的处理进度。'}>
                 <Stepper steps={steps} activeStep={activeStep}/>
@@ -44,7 +44,8 @@ const ParaStepper: FunctionComponent = () => {
                     <Button disabled={activeStep === 0} onClick={handleBack} variant="outlined">
                         Back
                     </Button>
-                    <Button onClick={handleNext} style={{marginLeft: '15px'}}>
+                    <Button onClick={handleNext} disabled={activeStep === steps.length - 1}
+                            style={{marginLeft: '15px'}}>
                         {activeStep === steps.length - 1 ? 'Finish' : 'Next'}
                     </Button>
                 </div>

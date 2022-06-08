@@ -6,82 +6,501 @@
 @import "../Styles/theme";
 
 .paraui-stepper {
-  &-step {
-    & + div {
-      .paraui-stepper-connector {
-        > span {
-          border: 0;
-          height: 1px;
-          background: $B1;
-        }
-      }
-    }
-  }
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 14px;
+  font-variant: tabular-nums;
+  line-height: 1.5715;
+  list-style: none;
+  font-feature-settings: 'tnum';
+  display: flex;
+  width: 100%;
+  text-align: initial;
+}
 
-  & &-step-label {
-    margin-top: 8px;
-    color: $D2;
-    font-size: $small;
-    font-weight: $normal;
+.paraui-stepper-item {
+  position: relative;
+  display: inline-block;
+  flex: 1;
+  vertical-align: top;
+}
 
-    &--active {
-      color: $A5;
-    }
+.paraui-stepper-item-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  outline: none;
+}
 
-    &--completed {
-      color: $D1;
-    }
-  }
+.paraui-stepper-item:last-child {
+  //flex: none;
+}
 
-  &-step-icon {
-    display: inline-flex;
-    width: 30px;
-    height: 30px;
-    align-items: center;
-    justify-content: center;
-    background-color: $B8;
-    border-radius: 50%;
+.paraui-stepper-item:last-child > .paraui-stepper-item-container > .paraui-stepper-item-tail,
+.paraui-stepper-item:last-child > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-title::after {
+  display: none;
+}
 
-    > svg {
-      color: $D2;
-    }
+.paraui-stepper-item-icon,
+.paraui-stepper-item-content {
+  display: block;
+  vertical-align: top;
+}
 
-    &--active {
-      background-color: $A5;
+.paraui-stepper-item-icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+  line-height: 30px;
+  text-align: center;
+  border-radius: 50%;
+  background-color: $B8;
+  transition: background-color 0.3s, border-color 0.3s;
+}
 
-      > svg {
-        color: $B10;
-      }
-    }
+.paraui-stepper-item-icon .paraui-stepper-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: $D2;
+  vertical-align: middle;
 
-    &--completed {
-      background-color: $B2;
-
-      > svg {
-        color: $B10;
-      }
-    }
-
-    &--one {
-      > svg {
-        margin-left: -2px;
-      }
-    }
-  }
-
-  & &-connector {
-    top: 15px;
-    left: calc(-50% + 27px);
-    right: calc(50% + 27px);
-
-    > span {
-      border-top: 1px dashed $B6;
-    }
-
-    &--active, &--completed {
-      > span {
-        border-top: 1px solid $B6;
-      }
-    }
+  svg {
+    color: inherit;
   }
 }
+
+.paraui-stepper-item-tail {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 100%;
+  padding: 0 10px;
+}
+
+.paraui-stepper-item-tail::after {
+  display: inline-block;
+  width: 100%;
+  height: 1px;
+  border-radius: 1px;
+  transition: background 0.3s;
+  content: '';
+}
+
+.paraui-stepper-item-title {
+  //position: relative;
+  display: inline-block;
+  color: $D2;
+  font-size: $small;
+  font-weight: $normal;
+  line-height: 30px;
+}
+
+.paraui-stepper-item-title::after {
+  position: absolute;
+  //top: -15px;
+  //left: 100%;
+  display: block;
+  //width: 9999px;
+  height: 1px;
+  content: '';
+  top: 15px;
+  left: calc(50% + 30px);
+  right: calc(-50% + 30px);
+}
+
+.paraui-stepper-item-subtitle {
+  display: inline;
+  margin-left: 8px;
+  color: rgba(0, 0, 0, 0.45);
+  font-weight: normal;
+  font-size: 14px;
+}
+
+.paraui-stepper-item-description {
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 14px;
+}
+
+.paraui-stepper-item-wait .paraui-stepper-item-icon {
+  background-color: $B8;
+}
+
+.paraui-stepper-item-wait .paraui-stepper-item-icon > .paraui-stepper-icon {
+  color: $D2;
+}
+
+.paraui-stepper-item-wait .paraui-stepper-item-icon > .paraui-stepper-icon .paraui-stepper-icon-dot {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.paraui-stepper-item-wait > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-title {
+  color: $D2;
+}
+
+.paraui-stepper-item-wait > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-title::after {
+  border-top: 1px dashed $B6;
+  height: 0;
+  background: transparent;
+
+}
+
+.paraui-stepper-item-wait > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-description {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.paraui-stepper-item-wait > .paraui-stepper-item-container > .paraui-stepper-item-tail::after {
+  border-left: 1px dashed $B6;
+}
+
+.paraui-stepper-item-process .paraui-stepper-item-icon {
+  background-color: #fff;
+}
+
+.paraui-stepper-item-process .paraui-stepper-item-icon > .paraui-stepper-icon {
+  color: #1890ff;
+}
+
+.paraui-stepper-item-process .paraui-stepper-item-icon > .paraui-stepper-icon .paraui-stepper-icon-dot {
+  background: #1890ff;
+}
+
+.paraui-stepper-item-process > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-title {
+  color: $A5;
+}
+
+.paraui-stepper-item-process > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-title::after {
+  background: $B1;
+}
+
+.paraui-stepper-item-process > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-description {
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.paraui-stepper-item-process > .paraui-stepper-item-container > .paraui-stepper-item-tail::after {
+  background: linear-gradient(180deg, rgba(61, 102, 248, 1), rgba(119, 147, 249, 1) 74%, rgba(216, 223, 250, 1));;
+}
+
+.paraui-stepper-item-process > .paraui-stepper-item-container > .paraui-stepper-item-icon {
+  background: $A5;
+}
+
+.paraui-stepper-item-process > .paraui-stepper-item-container > .paraui-stepper-item-icon .paraui-stepper-icon {
+  color: #fff;
+}
+
+.paraui-stepper-item-process > .paraui-stepper-item-container > .paraui-stepper-item-title {
+  font-weight: 500;
+}
+
+.paraui-stepper-item-finish .paraui-stepper-item-icon {
+  background-color: $B2;
+}
+
+.paraui-stepper-item-finish .paraui-stepper-item-icon > .paraui-stepper-icon {
+  color: $B10;
+}
+
+.paraui-stepper-item-finish .paraui-stepper-item-icon > .paraui-stepper-icon .paraui-stepper-icon-dot {
+  background: #1890ff;
+}
+
+.paraui-stepper-item-finish > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-title {
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.paraui-stepper-item-finish > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-title::after {
+  background-color: $B6;
+}
+
+.paraui-stepper-item-finish > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-description {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.paraui-stepper-item-finish > .paraui-stepper-item-container > .paraui-stepper-item-tail::after {
+  border-left: 1px solid $B6;
+}
+
+.paraui-stepper-item-error .paraui-stepper-item-icon {
+  background-color: #fff;
+  border-color: #ff4d4f;
+}
+
+.paraui-stepper-item-error .paraui-stepper-item-icon > .paraui-stepper-icon {
+  color: #ff4d4f;
+}
+
+.paraui-stepper-item-error .paraui-stepper-item-icon > .paraui-stepper-icon .paraui-stepper-icon-dot {
+  background: #ff4d4f;
+}
+
+.paraui-stepper-item-error > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-title {
+  color: #ff4d4f;
+}
+
+.paraui-stepper-item-error > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-title::after {
+  background-color: #f0f0f0;
+}
+
+.paraui-stepper-item-error > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-description {
+  color: #ff4d4f;
+}
+
+.paraui-stepper-item-error > .paraui-stepper-item-container > .paraui-stepper-item-tail::after {
+  background-color: #f0f0f0;
+}
+
+.paraui-stepper-item.paraui-stepper-next-error .paraui-stepper-item-title::after {
+  background: #ff4d4f;
+}
+
+.paraui-stepper-item-disabled {
+  cursor: not-allowed;
+}
+
+.paraui-stepper .paraui-stepper-item:not(.paraui-stepper-item-active) > .paraui-stepper-item-container[role='button'] {
+  cursor: pointer;
+}
+
+.paraui-stepper .paraui-stepper-item:not(.paraui-stepper-item-active) > .paraui-stepper-item-container[role='button'] .paraui-stepper-item-title,
+.paraui-stepper .paraui-stepper-item:not(.paraui-stepper-item-active) > .paraui-stepper-item-container[role='button'] .paraui-stepper-item-subtitle,
+.paraui-stepper .paraui-stepper-item:not(.paraui-stepper-item-active) > .paraui-stepper-item-container[role='button'] .paraui-stepper-item-description,
+.paraui-stepper .paraui-stepper-item:not(.paraui-stepper-item-active) > .paraui-stepper-item-container[role='button'] .paraui-stepper-item-icon .paraui-stepper-icon {
+  transition: color 0.3s;
+}
+
+.paraui-stepper .paraui-stepper-item:not(.paraui-stepper-item-active) > .paraui-stepper-item-container[role='button']:hover .paraui-stepper-item-title,
+.paraui-stepper .paraui-stepper-item:not(.paraui-stepper-item-active) > .paraui-stepper-item-container[role='button']:hover .paraui-stepper-item-subtitle,
+.paraui-stepper .paraui-stepper-item:not(.paraui-stepper-item-active) > .paraui-stepper-item-container[role='button']:hover .paraui-stepper-item-description {
+  color: #1890ff;
+}
+
+.paraui-stepper .paraui-stepper-item:not(.paraui-stepper-item-active):not(.paraui-stepper-item-process) > .paraui-stepper-item-container[role='button']:hover .paraui-stepper-item-icon {
+  border-color: #1890ff;
+}
+
+.paraui-stepper .paraui-stepper-item:not(.paraui-stepper-item-active):not(.paraui-stepper-item-process) > .paraui-stepper-item-container[role='button']:hover .paraui-stepper-item-icon .paraui-stepper-icon {
+  color: #1890ff;
+}
+
+.paraui-stepper-horizontal:not(.paraui-stepper-label-vertical) .paraui-stepper-item {
+  white-space: nowrap;
+}
+
+.paraui-stepper-horizontal:not(.paraui-stepper-label-vertical) .paraui-stepper-item:first-child {
+  padding-left: 0;
+}
+
+.paraui-stepper-horizontal:not(.paraui-stepper-label-vertical) .paraui-stepper-item:last-child .paraui-stepper-item-title {
+  padding-right: 0;
+}
+
+.paraui-stepper-horizontal:not(.paraui-stepper-label-vertical) .paraui-stepper-item-tail {
+  display: none;
+}
+
+.paraui-stepper-horizontal:not(.paraui-stepper-label-vertical) .paraui-stepper-item-description {
+  max-width: 140px;
+  white-space: normal;
+}
+
+.paraui-stepper-item-custom > .paraui-stepper-item-container > .paraui-stepper-item-icon {
+  height: auto;
+  //background: none;
+  border: 0;
+}
+
+.paraui-stepper-item-custom > .paraui-stepper-item-container > .paraui-stepper-item-icon > .paraui-stepper-icon {
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  background-color: $B8;
+  border-radius: 50%;
+}
+
+.paraui-stepper-item-custom.paraui-stepper-item-process .paraui-stepper-item-icon > .paraui-stepper-icon {
+  background: $A5
+}
+
+.paraui-stepper:not(.paraui-stepper-vertical) .paraui-stepper-item-custom .paraui-stepper-item-icon {
+  width: auto;
+  background: none;
+}
+
+.paraui-stepper:not(.paraui-stepper-vertical) .paraui-stepper-item-custom.paraui-stepper-item-process .paraui-stepper-item-icon {
+  background: $A5;
+}
+
+.paraui-stepper:not(.paraui-stepper-vertical) .paraui-stepper-item-custom.paraui-stepper-item-finish .paraui-stepper-item-icon {
+  background: $B2;
+}
+
+.paraui-stepper-small.paraui-stepper-horizontal:not(.paraui-stepper-label-vertical) .paraui-stepper-item {
+  padding-left: 12px;
+}
+
+.paraui-stepper-small.paraui-stepper-horizontal:not(.paraui-stepper-label-vertical) .paraui-stepper-item:first-child {
+  padding-left: 0;
+}
+
+.paraui-stepper-small .paraui-stepper-item-icon {
+  width: 24px;
+  height: 24px;
+  margin: 0 8px 0 0;
+  font-size: 12px;
+  line-height: 24px;
+  text-align: center;
+  border-radius: 24px;
+}
+
+.paraui-stepper-small .paraui-stepper-item-title {
+  padding-right: 12px;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.paraui-stepper-small .paraui-stepper-item-title::after {
+  top: 12px;
+}
+
+.paraui-stepper-small .paraui-stepper-item-description {
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 14px;
+}
+
+.paraui-stepper-small .paraui-stepper-item-tail {
+  top: 8px;
+}
+
+.paraui-stepper-small .paraui-stepper-item-custom .paraui-stepper-item-icon {
+  width: inherit;
+  height: inherit;
+  line-height: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.paraui-stepper-small .paraui-stepper-item-custom .paraui-stepper-item-icon > .paraui-stepper-icon {
+  font-size: 24px;
+  line-height: 24px;
+  transform: none;
+}
+
+.paraui-stepper-vertical {
+  display: flex;
+  flex-direction: column;
+}
+
+.paraui-stepper-vertical > .paraui-stepper-item {
+  display: block;
+  flex: 1 0 auto;
+  padding-left: 0;
+  overflow: visible;
+
+}
+
+.paraui-stepper-vertical > .paraui-stepper-item .paraui-stepper-item-icon {
+  float: left;
+  margin-right: 16px;
+}
+
+.paraui-stepper-vertical > .paraui-stepper-item .paraui-stepper-item-content {
+  display: block;
+  min-height: 68px;
+  overflow: hidden;
+}
+
+.paraui-stepper-vertical > .paraui-stepper-item .paraui-stepper-item-title {
+  line-height: 32px;
+}
+
+.paraui-stepper-vertical > .paraui-stepper-item .paraui-stepper-item-description {
+  padding-bottom: 12px;
+}
+
+.paraui-stepper-vertical > .paraui-stepper-item > .paraui-stepper-item-container {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.paraui-stepper-vertical > .paraui-stepper-item > .paraui-stepper-item-container > .paraui-stepper-item-tail {
+  position: absolute;
+  top: 0;
+  left: 15px;
+  width: 1px;
+  height: 100%;
+  padding: 36px 0 6px;
+}
+
+.paraui-stepper-vertical > .paraui-stepper-item > .paraui-stepper-item-container > .paraui-stepper-item-tail::after {
+  width: 1px;
+  height: 100%;
+}
+
+.paraui-stepper-vertical > .paraui-stepper-item:not(:last-child) > .paraui-stepper-item-container > .paraui-stepper-item-tail {
+  display: block;
+}
+
+.paraui-stepper-vertical > .paraui-stepper-item > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-title::after {
+  display: none;
+}
+
+.paraui-stepper-vertical.paraui-stepper-small .paraui-stepper-item-container .paraui-stepper-item-tail {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  padding: 30px 0 6px;
+}
+
+.paraui-stepper-vertical.paraui-stepper-small .paraui-stepper-item-container .paraui-stepper-item-title {
+  line-height: 24px;
+}
+
+.paraui-stepper-label-vertical .paraui-stepper-item {
+  overflow: visible;
+}
+
+.paraui-stepper-label-vertical .paraui-stepper-item-tail {
+  margin-left: 58px;
+  padding: 3.5px 24px;
+}
+
+.paraui-stepper-label-vertical .paraui-stepper-item-content {
+  display: block;
+  width: 116px;
+  margin-top: 8px;
+  text-align: center;
+}
+
+.paraui-stepper-label-vertical .paraui-stepper-item-icon {
+  display: inline-block;
+  margin-left: 42px;
+}
+
+.paraui-stepper-label-vertical .paraui-stepper-item-title {
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.paraui-stepper-label-vertical .paraui-stepper-item-title::after {
+  display: none;
+}
+
+.paraui-stepper-label-vertical .paraui-stepper-item-subtitle {
+  display: block;
+  margin-bottom: 4px;
+  margin-left: 0;
+  line-height: 1.5715;
+}
+
+.paraui-stepper-label-vertical.paraui-stepper-small:not(.paraui-stepper-dot) .paraui-stepper-item-icon {
+  margin-left: 46px;
+}
+

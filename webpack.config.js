@@ -162,6 +162,7 @@ if (isEnvDevelopment || buildDocs) {
         'react-transition-group': 'react-transition-group',
         'rc-tooltip': 'rc-tooltip',
         'rc-dropdown': 'rc-dropdown',
+        'rc-steps': 'rc-steps',
     };
     // tsconfig复写
     delete tsconfig.compilerOptions.rootDirs;
