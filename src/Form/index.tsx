@@ -1,5 +1,5 @@
-import { HelperTextProps } from '@para-ui/core/HelperText';
-import { LabelProps } from '@para-ui/core/Label';
+import { HelperTextProps } from '../HelperText';
+import { LabelProps } from '../Label';
 import { DeepClone } from '@paraview/lib';
 import React, { FC, FormHTMLAttributes, ReactElement } from 'react';
 import FormItem, { FormItemProps } from '../FormItem';
