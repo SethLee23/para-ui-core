@@ -4,6 +4,8 @@
        【Form】修复form组件，重置组件方法逻辑bug
        【Form】form对象新增，清空方法 clear
        【Table】修改表格在火狐浏览器,暂无数据状态下,表头高度不正确
+       【Button.SplitButton】悬浮时修改边框色
+       【Help】增加默认色和悬浮色
        【Pagination】修改表格分页指定分页显示不正确
 
 ## 版本: 2.1.39
