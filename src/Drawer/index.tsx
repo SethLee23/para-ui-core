@@ -21,6 +21,8 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
         style,
         title,
         extra,
+        showExtra = true,
+        footer,
         children,
         onOk,
         onCancel,
@@ -65,17 +67,15 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
         onCancel?.();
     };
 
-    //渲染内容
-    const renderContent = () => {
-        if (!title) return children;
-        return (
-            <div className={'paraui-drawer-content-body'}>
-                <div className={'paraui-drawer-body-header'}>
-                    <div className={'paraui-drawer-header-title'}>{title}</div>
-                    {
-                        extra ?
-                            <div className={'paraui-drawer-header-extra'}>{extra}</div> :
-                            <div className={'paraui-drawer-header-extra'}>
+    //标题节点
+    const titleNode = (
+        <div className={'paraui-drawer-body-header'}>
+            <div className={'paraui-drawer-header-title'}>{title}</div>
+            {
+                showExtra && <>
+                    <div className={'paraui-drawer-header-extra'}>
+                        {
+                            extra || <>
                                 <Button variant="outlined"
                                         size="medium"
                                         onClick={handleCancel}
@@ -88,10 +88,22 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
                                 >
                                     {intl({id: 'ok'})}
                                 </Button>
-                            </div>
-                    }
-                </div>
+                            </>
+                        }
+                    </div>
+                </>
+            }
+        </div>
+    );
+
+    //渲染内容
+    const renderContent = () => {
+        if (!title && !footer) return children;
+        return (
+            <div className={'paraui-drawer-content-body'}>
+                {title && titleNode}
                 <div className={'paraui-drawer-body-content'}>{children}</div>
+                {footer && <div className={'paraui-drawer-body-footer'}>{footer}</div>}
             </div>
         );
     };

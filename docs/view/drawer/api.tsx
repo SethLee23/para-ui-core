@@ -17,6 +17,32 @@ const apiData: RowsData = [
         type: 'React.CSSProperties'
     },
     {
+        name: 'title',
+        desc: '标题',
+        type: 'React.ReactNode'
+    },
+    {
+        name: 'extra',
+        desc: '抽屉右上角的操作区域',
+        type: 'React.ReactNode'
+    },
+    {
+        name: 'showExtra',
+        desc: '是否显示抽屉右上角的操作区域',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'footer',
+        desc: '抽屉底部区域',
+        type: 'React.ReactNode',
+    },
+    {
+        name: 'style',
+        desc: '样式',
+        type: 'React.CSSProperties'
+    },
+    {
         name: 'open',
         desc: 'Drawer是否可见',
         type: `boolean`,
@@ -118,6 +144,16 @@ const apiData: RowsData = [
         name: 'onClose',
         desc: '关闭时回调',
         type: '(event: React.MouseEvent | React.KeyboardEvent) => void'
+    },
+    {
+        name: 'onOk',
+        desc: '确定回调',
+        type: '() => void'
+    },
+    {
+        name: 'onCancel',
+        desc: '取消回调',
+        type: '() => void'
     }
 ];
 export default apiData;
