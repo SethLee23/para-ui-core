@@ -1,4 +1,4 @@
-import HelperText, { HelperTextProps } from '@para-ui/core/HelperText';
+import HelperText, { HelperTextProps } from '../HelperText';
 import React, { FC } from 'react';
 /**
 * 报错信息组件
