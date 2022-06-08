@@ -3,8 +3,8 @@ import ItemType, { ItemTypeProps } from './itemType';
 import ErrorTips from './errorTips';
 import clsx from 'clsx';
 import { validateFunctionType } from './validateFunction'
-import Label, { LabelProps } from '@para-ui/core/Label';
-import { HelperTextProps } from '@para-ui/core/HelperText';
+import Label, { LabelProps } from '../Label';
+import { HelperTextProps } from '../HelperText';
 
 import './index.scss';
 
