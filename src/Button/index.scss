@@ -322,12 +322,12 @@
 
   .paraui-button {
     &:hover {
-      border-color: $B2;
+      //border-color: $B2;
     }
 
     &-split--active {
       color: $A5;
-      border-color: $B2;
+      //border-color: $B2;
       box-shadow: none;
       background-color: $B10;
     }
