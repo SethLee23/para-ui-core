@@ -7,6 +7,7 @@
        【Button.SplitButton】悬浮时修改边框色
        【Help】增加默认色和悬浮色
        【Pagination】修改表格分页指定分页显示不正确
+       【Drawer】增加showExtra,footer属性
 
 ## 版本: 2.1.39
 
