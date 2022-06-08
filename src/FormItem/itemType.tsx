@@ -8,7 +8,7 @@ import Switch from '../Switch';
 import FormFile from './compoments/formFile';
 import { formInputType, FormItemProps } from './index';
 import InputNumber from '../InputNumber';
-import ComboSelect from '@para-ui/core/ComboSelect';
+import ComboSelect from '../ComboSelect';
 import DefaultCompoments from './compoments/defaultCompoments';
 
 export interface ItemTypeProps extends FormItemProps {
