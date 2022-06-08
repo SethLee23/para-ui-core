@@ -80,8 +80,13 @@
 
       & > .table-head {
         width: 100%;
-        height: 50px;
         white-space: nowrap;
+
+        & > tr {
+          th {
+            height: 50px;
+          }
+        }
 
         &.table-head-scroll {
           & tr {
@@ -369,6 +374,8 @@
 
         // 暂无数据
         & > .table-no-data {
+          height: calc(100% - 50px);
+
           &:hover {
             td {
               background-color: white;

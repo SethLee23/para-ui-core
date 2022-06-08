@@ -70,6 +70,7 @@ const ParaDrawer: FunctionComponent = () => {
                 <Drawer onClose={onCloseWithTitle}
                         open={vTitle}
                         title={'标题'}
+                        footer={123}
                         onOk={onCloseWithTitle}
                         onCancel={onCloseWithTitle}
                     // extra={<>操作栏</>}
