@@ -10,6 +10,7 @@ import More from "@para-ui/icons/More";
 import Plus from "@para-ui/icons/Plus";
 import Close from "@para-ui/icons/Close";
 import PopConfirm, {PopConfirmProps} from '../PopConfirm';
+import Help, {HelpProps} from '../Help';
 import clsx from "clsx";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
@@ -30,6 +31,10 @@ export interface TabProps {
     disabled?: boolean;
     /** 可关闭标签 */
     closable?: boolean;
+    /** 显示帮助提示 Help */
+    showHelp?: boolean;
+    /** help props */
+    helpProps?: HelpProps;
 
     [name: string]: any;
 }
@@ -59,8 +64,6 @@ export interface TabsProps extends Omit<RcTabsProps, 'editable'> {
     data?: TabProps[];
     /** 选中的 value*/
     value?: any;
-    /** 显示tooltip*/
-    showToolTip?: boolean;
     /** 新增按钮回调 showAdd 为 true 时有效*/
     onAdd?: (e?: React.MouseEvent) => void;
     /** 切换标签页的回调 */
@@ -88,7 +91,6 @@ export const Tabs: FC<TabsProps> = (props) => {
         showPopConfirm,
         popConfirmProps,
         data,
-        showToolTip,
         onChange,
         onAdd,
         children,
@@ -159,9 +161,16 @@ export const Tabs: FC<TabsProps> = (props) => {
     const renderTab = () => {
         if (!data?.length) return children;
         return data.map((item: TabProps) => {
-            let {label, content, value, ...restTabProps} = item;
+            let {label, content, value, showHelp, helpProps, ...restTabProps} = item;
+            const labelNode = showHelp ? (
+                <span className="paraui-tabs-tab-help">
+                    <Help {...helpProps} title={helpProps?.title ?? ''}/>
+                    {label}
+                </span>
+            ) : label;
+
             return (
-                <TabPane {...restTabProps} tab={label} key={value} closeIcon={renderCloseIcon(item)}>
+                <TabPane {...restTabProps} tab={labelNode} key={value} closeIcon={renderCloseIcon(item)}>
                     {content}
                 </TabPane>
             );

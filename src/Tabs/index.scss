@@ -12,7 +12,7 @@
   margin: 0;
   padding: 0;
   color: $D1;
-  font-size: 14px;
+  font-size: $small;
   font-variant: tabular-nums;
   line-height: 1.5715;
   list-style: none;
@@ -75,7 +75,7 @@
 .paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-more,
 .paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-more {
   position: relative;
-  padding: 8px 16px;
+  padding: 8px 12px;
   background: transparent;
   border: 0;
 
@@ -162,8 +162,32 @@
 }
 
 .paraui-tabs-tab-btn {
+  //display: flex;
   outline: none;
   transition: all 0.3s;
+
+  .paraui-tabs-tab-help {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+
+    .paraui-help {
+      display: inline-flex;
+      margin-left: 4px;
+      font-size: 14px;
+      color: $D2;
+
+      .paraui-icon {
+        margin-right: 0;
+        color: inherit;
+        font-size: inherit;
+      }
+
+      &:hover {
+        color: $A5;
+      }
+    }
+  }
 }
 
 .paraui-tabs-tab-remove {
@@ -172,7 +196,7 @@
   margin-right: -4px;
   margin-left: 4px;
   color: $D1;
-  font-size: 16px;
+  font-size: 14px;
   background: transparent;
   border: none;
   outline: none;
@@ -195,6 +219,10 @@
 
 .paraui-tabs-tab:hover {
   color: $B2;
+
+  .paraui-help {
+    color: $A5;
+  }
 
   .paraui-tabs-tab-remove {
     color: inherit;
@@ -261,23 +289,21 @@
 }
 
 //editable line
-.paraui-tabs-editable-line {
-  .paraui-tabs-tab-remove {
-    //position: absolute;
-    //right: -12px;
-  }
+.paraui-tabs-editable-line, .paraui-tabs-track {
 
   .paraui-tabs-nav .paraui-tabs-nav-add {
     min-width: initial;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
     align-self: center;
-    margin-left: 28px;
+    margin-left: 12px;
     padding: 0;
-    border-radius: $radius;
+    background-color: $B9;
+    border-color: $B7;
+    border-radius: 2px;
   }
 }
 
@@ -289,6 +315,10 @@
     height: 40px;
     background-color: $B8;
     border-radius: $radius;
+
+    .paraui-tabs-nav-add {
+      margin-right: 4px;
+    }
 
     &:before {
       display: none;
@@ -457,20 +487,15 @@
   }
 
   .paraui-tabs-content {
-    min-width: 380px;
-    min-height: 120px;
     margin-top: -16px;
     padding: 16px;
     background-color: $Z1;
     border-radius: 0 0 4px 4px;
-
-    .paraui-tabs-tabpane {
-    }
   }
 }
 
-.paraui-tabs.paraui-tabs-no-child {
-  > .paraui-tabs-nav {
-    margin: 0;
+.paraui-tabs.paraui-tabs-no-child:not(.paraui-tabs-card-container) {
+  .paraui-tabs-nav {
+    margin-bottom: 0;
   }
 }

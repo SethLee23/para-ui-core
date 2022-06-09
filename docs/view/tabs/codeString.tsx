@@ -68,15 +68,19 @@ const [value, setValue] = React.useState<any>(0);
 const tabsData = [
     {
         label: 'Tab1',
-        value: 0
+        value: 0,
+        showHelp: true,
+        helpProps: {title: '提示1'}
     },
     {
         label: 'Tab2',
-        value: 1
+        value: 1,
+        showHelp: true,
+        helpProps: {title: '提示2'}
     },
     {
         label: 'Tab3',
-        value: 2
+        value: 2,
     }
 ];
 
@@ -211,7 +215,6 @@ const handleChange = (value: any, selectItem: any): void => {
 <Tabs mode={'card'} data={tabsData} value={value} onChange={handleChange}/>
 `;
 
-
 export const trackTabs = `
 import Tabs from '@para-ui/core/Tabs';
 
@@ -238,6 +241,85 @@ const handleChange = (value: any, selectItem: any): void => {
 };
 
 <Tabs mode={'track'} data={tabsData} value={value} onChange={handleChange}/>
+`;
+
+export const tabsContainer = `
+import Tabs from '@para-ui/core/Tabs';
+
+const tabsData = [
+    {
+        label: 'Tab1',
+        value: 1,
+        content: 'Content of Tab Pane 1'
+    },
+    {
+        label: 'Tab2',
+        value: 2,
+        content: 'Content of Tab Pane 2'
+    },
+    {
+        label: 'Tab3',
+        value: 3,
+        content: 'Content of Tab Pane 3'
+    }
+];
+<p>usage1</p>
+<Tabs mode={'card-container'} data={tabsData}/>
+<br/>
+<br/>
+<p>usage2</p>
+<Tabs type={'card-container'}>
+    <Tabs.TabPane tab="Tab1" key="1">
+        Content of Tab Pane 1
+    </Tabs.TabPane>
+    <Tabs.TabPane tab="Tab2" key="2">
+        Content of Tab Pane 2
+    </Tabs.TabPane>
+    <Tabs.TabPane tab="Tab3" key="3">
+        Content of Tab Pane 3
+    </Tabs.TabPane>
+</Tabs>
+`;
+
+
+export const tabsWithConfirm = `
+import Tabs from '@para-ui/core/Tabs';
+
+const [data, setData] = React.useState<any>([
+    {
+        label: 'Tab1',
+        value: 0
+    },
+    {
+        label: 'Tab2',
+        value: 1
+    },
+    {
+        label: 'Tab3',
+        value: 2
+    }
+]);
+
+const handleEdit = (tab: any) => {
+    let idx = data.findIndex((_: any) => _.key === tab.key);
+    data.splice(idx, 1);
+    setData([...data]);
+};
+
+const handleAdd = () => {
+    data.push({
+        label: 'New Tab',
+        value: Math.ceil(Math.random() * 100)
+    });
+    setData([...data]);
+};
+
+<Tabs data={data}
+      editable
+      onEdit={handleEdit}
+      onAdd={handleAdd}
+      showPopConfirm
+/>
 `;
 
 
