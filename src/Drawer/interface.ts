@@ -80,4 +80,6 @@ export interface DrawerProps {
     onOk?: () => void;
     /** 取消回调 */
     onCancel?: () => void;
+
+    [name: string]: any;
 }
