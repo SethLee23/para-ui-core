@@ -228,7 +228,9 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
      * 判断是否是第一级,且没有子级
      * */
     const handTooltip = () => {
-        if (level === 1 && list.length === 1 && (!list[0].children || list[0].children.length === 0)) {
+        // 第一层,长度为1,且没有父级,,子级也没有
+        if (level === 1 && list.length === 1 && list[0]._paraui_menu_first
+            && (!list[0].children || list[0].children.length === 0)) {
             return true;
         }
         return false;
@@ -634,6 +636,7 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
                 } else {
                     // 不存在parent,第一级
                     idMap[path] = [path];
+                    item._paraui_menu_first = true;
                 }
                 if (item.children && item.children.length > 0) {
                     recurrenceFunc(item.children, item);

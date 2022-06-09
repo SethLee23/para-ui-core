@@ -10,6 +10,15 @@
   font-size: $small;
   font-weight: $normal;
 
+  // 暂无数据
+  &.paraui-table-no-data {
+    & > .paraui-table-container {
+      & > table {
+        height: 100%;
+      }
+    }
+  }
+
   // 存在单选表格
   &.paraui-table-radio {
     // 有复选
@@ -339,7 +348,7 @@
           // 暂无数据
           & > .table-no-data {
             & > td:first-child {
-              padding: 56px 0 0 0;
+              padding: 0;
             }
 
             &.table-no-data-small {

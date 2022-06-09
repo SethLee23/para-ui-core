@@ -1,3 +1,29 @@
+## 版本: 2.1.39
+
+     para-ui/core@2.1.39 发布
+       【Table】修改分页页数显示,从接口获取
+       【Form】表单组件新增 comboSelect 输入类型 
+       【Form】表单组件新增通用组件类型引用方法 
+       【Form】表单配置项新增 itemType配置项 和 InputType,功能相同
+       【Form】表单对象新增reset方法，重置表单为最初状态
+       【Help】修复placement无效
+       【Drawer】destroyOnClose支持关闭时销毁组件
+
+## 版本: 2.1.38
+
+     para-ui/core@2.1.38 发布
+       【Search】修改按钮间距
+       【Table】表格checkDefaultValue不传,里面做默认选中逻辑. 修改表格勾选显示异常
+       【Table】修改固定列阴影高度超出,导致滚动问题
+       【Table】空状态居中显示
+       【Empty】修改空状态组件,替换插画,容器不设置高度,由插画撑开
+       【Querying】修改查询中组件,替换插画,容器不设置高度,由插画撑开
+       【Hooks】新增useGlobalProps方法,用来处理全局props覆盖内部
+       【Select】修改空状态组件样式
+       【ComSelect】修改空状态组件样式
+       【Menu】修改菜单存在两级,且第二级只有一项的时候,收缩时可点击弹窗菜单
+       【CollapseBox】修复高度固定问题,导致第三级菜单显示不出
+
 ## 版本: 2.1.37
 
      para-ui/core@2.1.37 发布
@@ -10,7 +36,6 @@
 ## 版本: 2.1.36
 
      para-ui/core@2.1.36 解决2.1.35包的问题
-
 
 ## 版本: 2.1.35
 
@@ -65,7 +90,7 @@
        【Table】width支持传入数字
        【Help】修改容器为inline-block
        【PopConfirm】增加bubble属性
-       
+
 ## 版本: 2.1.29
 
      para-ui/core@2.1.29 发布
