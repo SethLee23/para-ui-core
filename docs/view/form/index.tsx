@@ -3,6 +3,7 @@ import CodeBox from '../../components/codeBox';
 import Form, { configListProps } from 'src/Form';
 import Button from 'src/Button';
 import TextField from 'src/TextField';
+import SingleBox from 'src/SingleBox';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import { basicForm } from './codeString';
@@ -146,6 +147,17 @@ const configList: configListProps = [
     {
         label: '自定义类型',
         name: 'diy',
+        InputType: SingleBox,
+        rules: {
+            validate: {
+                required: true,
+
+            },
+        }
+    },
+    {
+        label: '自定义类型1',
+        name: 'diy1',
         InputType: (props) => {
             const { setValue, setError } = props
             const [error, setTError] = React.useState<boolean>(false);
@@ -168,6 +180,7 @@ const configList: configListProps = [
                 />
             )
         }
+
     }
 ]
 

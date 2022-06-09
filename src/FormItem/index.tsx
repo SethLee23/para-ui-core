@@ -3,12 +3,12 @@ import ItemType, { ItemTypeProps } from './itemType';
 import ErrorTips from './errorTips';
 import clsx from 'clsx';
 import { validateFunctionType } from './validateFunction'
-import Label, { LabelProps } from '@para-ui/core/Label';
-import { HelperTextProps } from '@para-ui/core/HelperText';
+import Label, { LabelProps } from '../Label';
+import { HelperTextProps } from '../HelperText';
 
 import './index.scss';
 
-export type formInputType = 'checkGroup' | 'select' | 'radioGroup' | 'textarea' | 'default' | 'switch' | 'number' | 'file' | 'comboSelect' | string | FC<ItemTypeProps>
+export type formInputType = 'checkGroup' | 'select' | 'radioGroup' | 'textarea' | 'default' | 'switch' | 'number' | 'file' | 'comboSelect' | ReactNode | string | FC<ItemTypeProps>
 
 /**
  * 表单操作项的其他配置

@@ -79,6 +79,15 @@
         overflow: auto;
         word-wrap: break-word;
       }
+
+      .paraui-drawer-body-footer {
+        display: flex;
+        align-items: center;
+        padding: 16px 24px;
+        font-size: $medium;
+        color: $D1;
+        border-top: 1px solid $B7;
+      }
     }
   }
 
