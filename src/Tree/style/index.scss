@@ -22,11 +22,6 @@ $select-tree-prefix-cls: 'paraui-select-tree';
     justify-content: center;
   }
 
-  //loading
-  &-loading {
-    position: relative;
-  }
-
   &-node-content-wrapper {
 
     &:hover {
