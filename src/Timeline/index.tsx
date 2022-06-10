@@ -1,83 +1,135 @@
-import React, {FunctionComponent, ReactNode, isValidElement} from 'react';
-import {
-    Timeline as MuiTimeline,
-    TimelineItem,
-    TimelineSeparator,
-    TimelineConnector,
-    TimelineContent,
-    TimelineDot
-} from '@material-ui/lab';
-import clsx from "clsx";
+/**
+ * @author Hanz
+ * @date 2022/6/9 下午7:21
+ * @description Timeline
+ */
+import React from 'react';
+import clsx from 'clsx';
+import TimelineItem, {TimelineItemProps} from './TimelineItem';
 import './index.scss';
 
-//数据项
-interface DataItem {
-    /** 时间轴点图标 */
-    dotIcon?: ReactNode;
-    /** 时间轴内容 */
-    content: ReactNode;
-    /** 是否禁用 */
-    disabled?: boolean;
-}
-
-//时间轴接口
 export interface TimelineProps {
-    /** 排列方向 */
-    align?: 'alternate' | 'left' | 'right';
-    /** 数据列表 */
-    data: DataItem[];
-    /** 类名 */
+    /** cls */
     className?: string;
+    /** 指定最后一个幽灵节点是否存在或内容 */
+    pending?: React.ReactNode;
+    /** 当最后一个幽灵节点存在時，指定其时间图点 */
+    pendingDot?: React.ReactNode;
     /** style */
     style?: React.CSSProperties;
+    /** 节点排序 */
+    reverse?: boolean;
+    /** 改变时间轴和内容的相对位置 */
+    mode?: 'left' | 'alternate' | 'right';
+    align?: 'left' | 'alternate' | 'right';
+    /** timeline item */
+    data?: TimelineItemProps[];
+
+    [name: string]: any;
 }
 
-//时间线
-export const Timeline: FunctionComponent<TimelineProps> = (props: TimelineProps) => {
-    const {align = 'left', data, className, style} = props;
+interface TimelineType extends React.FC<TimelineProps> {
+    Item: React.FC<TimelineItemProps>;
+}
 
-    //dot cls
-    const makeDotCls = ({dotIcon, disabled}: DataItem) => {
-        return clsx({
-            'paraui-timeline-dot': !dotIcon,
-            'paraui-timeline-dot-custom': isValidElement(dotIcon),
-            'paraui-timeline-dot--disabled': disabled
-        });
+//Timeline
+export const Timeline: TimelineType = (props) => {
+    const {
+        pending = null,
+        pendingDot,
+        children,
+        className,
+        reverse = false,
+        mode = 'left',
+        align,
+        data,
+        ...restProps
+    } = props;
+    const prefixCls = 'paraui-timeline';
+    const innerMode = align ?? mode;
+    const pendingNode = typeof pending === 'boolean' ? null : pending;
+
+    const pendingItem = pending ? (
+        <TimelineItem pending={!!pending} dot={pendingDot}>
+            {pendingNode}
+        </TimelineItem>
+    ) : null;
+
+    const timeLineItems = React.Children.toArray(children);
+    timeLineItems.push(pendingItem as any);
+    if (reverse) {
+        timeLineItems.reverse();
+    }
+    //position cls
+    const getPositionCls = (ele: React.ReactElement<any> | null, idx: number) => {
+        if (innerMode === 'alternate') {
+            if (ele?.props?.position === 'right') return `${prefixCls}-item-right`;
+            if (ele?.props?.position === 'left') return `${prefixCls}-item-left`;
+            return idx % 2 === 0 ? `${prefixCls}-item-left` : `${prefixCls}-item-right`;
+        }
+        if (innerMode === 'left') return `${prefixCls}-item-left`;
+        if (innerMode === 'right') return `${prefixCls}-item-right`;
+        if (ele?.props?.position === 'right') return `${prefixCls}-item-right`;
+        return '';
     };
 
-    //渲染时间线item
+    const truthyItems = timeLineItems.filter(item => !!item);
+    const itemsCount = React.Children.count(truthyItems);
+    const lastCls = `${prefixCls}-item-last`;
+    const items = React.Children.map(truthyItems as any, (ele: React.ReactElement<any>, idx) => {
+        const pendingClass = idx === itemsCount - 2 ? lastCls : '';
+        const readyClass = idx === itemsCount - 1 ? lastCls : '';
+        return React.cloneElement(ele, {
+            className: clsx([
+                ele.props.className,
+                !reverse && !!pending ? pendingClass : readyClass,
+                getPositionCls(ele, idx),
+            ]),
+        });
+    });
+    //label
+    const hasLabelItem = timeLineItems.some((item: any) => !!item?.props?.label);
+
+    const makeCls = clsx(
+        prefixCls,
+        {
+            [`${prefixCls}-pending`]: !!pending,
+            [`${prefixCls}-reverse`]: !!reverse,
+            [`${prefixCls}-${innerMode}`]: !!innerMode && !hasLabelItem,
+            [`${prefixCls}-label`]: hasLabelItem,
+        },
+        className
+    );
+
+    //渲染items
     const renderItems = () => {
-        if (!data?.length) return null;
-        return data.map((item: DataItem, index: number) => {
-            const {dotIcon, content, disabled = false} = item;
-            let dotCls = makeDotCls(item);
-            //最后一个
-            const lastIdx: boolean = index === data.length - 1;
+        if (!data?.length) return items;
+        const itemsCount = data.length;
+        const lastCls = `${prefixCls}-item-last`;
+        return data.map((item: TimelineItemProps, idx: number) => {
+            const {dotIcon, content, disabled = false, className} = item;
+            const pendingClass = idx === itemsCount - 2 ? lastCls : '';
+            const readyClass = idx === itemsCount - 1 ? lastCls : '';
             return (
-                <TimelineItem key={index} classes={{alignAlternate: 'paraui-timeline-alternate'}}>
-                    <TimelineSeparator>
-                        <TimelineDot className={dotCls}>
-                            {dotIcon}
-                        </TimelineDot>
-                        {!lastIdx ? <TimelineConnector className={'paraui-timeline-connector'}/> : null}
-                    </TimelineSeparator>
-                    <TimelineContent
-                        className={clsx('paraui-timeline-content', {
-                            'paraui-timeline-content--disabled': disabled,
-                            'paraui-timeline-content-dot': !dotIcon
-                        })}>
-                        {content}
-                    </TimelineContent>
+                <TimelineItem dot={dotIcon} className={clsx([
+                    className,
+                    {[`${prefixCls}-item-disabled`]: disabled},
+                    !reverse && !!pending ? pendingClass : readyClass,
+                    getPositionCls(null, idx)
+                ])}>
+                    {content}
                 </TimelineItem>
             );
         });
     };
 
     return (
-        <MuiTimeline align={align} className={clsx('paraui-timeline', className)} style={style}>
+        <ul {...restProps} className={makeCls}>
             {renderItems()}
-        </MuiTimeline>
+        </ul>
     );
 };
+
+Timeline.Item = TimelineItem;
 
 export default Timeline;

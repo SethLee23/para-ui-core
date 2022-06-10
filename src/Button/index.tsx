@@ -38,6 +38,8 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<any> {
     endIcon?: React.ReactNode;
     /** 前置图标 */
     startIcon?: React.ReactNode;
+
+    [name: string]: any;
 }
 
 //icon button props
@@ -61,6 +63,8 @@ export interface IconButtonProps extends React.ButtonHTMLAttributes<any> {
     disabled?: boolean;
     /** content */
     children?: React.ReactNode;
+
+    [name: string]: any;
 }
 
 //按钮
