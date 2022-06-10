@@ -65,7 +65,9 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         paramsCallback,
         titleRender,
         emptyProps,
-        notFoundContent
+        notFoundContent,
+        wrapperClassName,
+        wrapperStyle
     } = props;
 
     const [treeData, setTreeData] = useState<DataNode[]>([]); //树数据
@@ -630,14 +632,10 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
 
     return (
         <>
-            {
-                !loading ?
-                    treeMemo :
-                    <div className={clsx('paraui-tree paraui-tree-loading', className)} style={props.style}>
-                        {treeMemo}
-                        <Loading/>
-                    </div>
-            }
+            <div className={clsx('paraui-tree-wrapper', wrapperClassName)} style={wrapperStyle}>
+                {treeMemo}
+                {loading && <Loading/>}
+            </div>
             {renderOperateBar()}
         </>
     );
