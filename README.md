@@ -4,6 +4,7 @@
        【Tree】修复loading时接口重复调用
        【Message】修改为内容过多时高度自适应
        【Form】修复自定义渲染和自定义组件判断错误
+       【Button.SplitButton】增加iconButton属性
        
 ## 版本: 2.1.40
 
