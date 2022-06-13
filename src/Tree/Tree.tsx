@@ -67,7 +67,8 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         emptyProps,
         notFoundContent,
         wrapperClassName,
-        wrapperStyle
+        wrapperStyle,
+        showLoading = true
     } = props;
 
     const [treeData, setTreeData] = useState<DataNode[]>([]); //树数据
@@ -273,7 +274,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     //请求树数据
     const requestTreeData = async (params: any = {}) => {
         if (!url) return [];
-        setLoading(true);
+        showLoading && setLoading(true);
         const tParams = paramsCallback?.(params) || params;
         let m = method?.toUpperCase() as any;
         const opts: RequestConfig = {
@@ -283,7 +284,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
             [m === 'GET' ? 'params' : 'data']: tParams || {}
         };
         const {data, err} = await Request(opts); //分页数据格式 {list,page,size,total}，否则 []
-        setLoading(false);
+        showLoading && setLoading(false);
         if (err) return pagination ? {} : [];
         return pagination ? (data.data || {}) : (data.data || []);
     };
