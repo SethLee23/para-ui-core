@@ -20,8 +20,8 @@
       position: relative;
       display: inline-block;
       margin: 10px auto;
-      height: 44px;
-      padding: 0 16px;
+      min-height: 44px;
+      padding: 12px 16px;
       border-radius: $radius;
       font-size: $small;
       //box-shadow: $boxShadow;
@@ -47,7 +47,7 @@
       word-wrap: break-word;
       margin-right: 32px;
       margin-left: 22px;
-      line-height: 44px;
+      line-height: 20px;
 
       &--title {
         font-weight: $bold;
