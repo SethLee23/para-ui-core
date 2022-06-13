@@ -1,7 +1,8 @@
 ## 版本: 2.1.41
 
      para-ui/core@2.1.41 发布
-       【Tree】修复loading时接口重复调用
+       【Tree】修复loading时接口重复调用，增加showLoading属性
+       【Tree】增加paraui-tree-wrapper类名容器，增加wrapperStyle、wrapperClassName属性
        【Message】修改为内容过多时高度自适应
        【Form】修复自定义渲染和自定义组件判断错误
        【Button.SplitButton】增加iconButton属性

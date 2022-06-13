@@ -156,6 +156,8 @@ export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 
     wrapperClassName?: string;
     /** wrapperStyle */
     wrapperStyle?: React.CSSProperties;
+    /** 接口请求时显示loading */
+    showLoading?: boolean;
 
     [key: string]: any;
 }
