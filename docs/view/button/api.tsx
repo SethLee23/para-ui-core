@@ -90,6 +90,12 @@ export const splitApiData: RowsData = [
         type: 'ReactNode'
     },
     {
+        name: 'iconButton',
+        desc: '图标按钮',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
         name: 'options',
         desc: '按钮选项数组',
         type: 'Option[] | GroupOption[]',

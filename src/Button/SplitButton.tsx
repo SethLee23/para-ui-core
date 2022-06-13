@@ -65,6 +65,8 @@ export interface SplitButtonProps {
      * @param option
      */
     optionRender?: (option: Option) => React.ReactNode;
+    /** 图标按钮 */
+    iconButton?: boolean;
 }
 
 //分体式按钮
@@ -80,7 +82,8 @@ export default function SplitButton(props: SplitButtonProps) {
         onClick,
         optionRender,
         placement = 'bottom-end',
-        buttonProps
+        buttonProps,
+        iconButton = false
     } = props;
 
     const intl = useFormatMessage('Button', localeJson);
@@ -176,12 +179,22 @@ export default function SplitButton(props: SplitButtonProps) {
             </div>
         );
     };
-
-    return (
-        <div className={clsx('paraui-button-split', className)}
-             ref={anchorRef}
-             style={style}
-             onMouseLeave={handleMouseLeave}>
+    //渲染button
+    const renderButton = () => {
+        if (iconButton) {
+            return (
+                <Button.IconButton
+                    variant={'text'}
+                    size={"small"}
+                    disabled={disabled}
+                    {...buttonProps}
+                    onMouseEnter={handleMouseEnter}
+                >
+                    {buttonText ?? intl({id: 'moreActions'})}
+                </Button.IconButton>
+            );
+        }
+        return (
             <Button
                 variant={'outlined'}
                 size={'large'}
@@ -192,6 +205,15 @@ export default function SplitButton(props: SplitButtonProps) {
             >
                 {buttonText ?? intl({id: 'moreActions'})}
             </Button>
+        );
+    };
+
+    return (
+        <div className={clsx('paraui-button-split', className)}
+             ref={anchorRef}
+             style={style}
+             onMouseLeave={handleMouseLeave}>
+            {renderButton()}
             <Popper open={open}
                     anchorEl={anchorRef.current}
                     transition
