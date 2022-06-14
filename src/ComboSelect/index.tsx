@@ -571,7 +571,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                 <Tree
                     {...reqOpts}
                     {...TreeProps}
-                    style={{position: 'static', ...TreeProps?.style}}
+                    wrapperStyle={{position: 'static'}}
                     emptyProps={{size: 'small', ...emptyProps}}
                     replaceFields={mergedReplaceF}
                     checkable={checkable}

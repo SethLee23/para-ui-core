@@ -92,7 +92,8 @@ const ItemType: FC<ItemTypeProps> = (props) => {
      * 判断显示那个
      */
     const selectType = () => {
-        if (ItemType && typeof ItemType !== 'string' && !(ItemType as any).name) {
+
+        if (ItemType && typeof ItemType !== 'string' && (!(ItemType as any).name || (ItemType as any).name === 'InputType')) {
             const item = { ...props, setErrorMsg, setAndValidateValue }
             return (ItemType as any)(item);
         }

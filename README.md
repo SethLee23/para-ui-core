@@ -1,3 +1,12 @@
+## 版本: 2.1.41
+
+     para-ui/core@2.1.41 发布
+       【Tree】修复loading时接口重复调用，增加showLoading属性
+       【Tree】增加paraui-tree-wrapper类名容器，增加wrapperStyle、wrapperClassName属性
+       【Message】修改为内容过多时高度自适应
+       【Form】修复自定义渲染和自定义组件判断错误
+       【Button.SplitButton】增加iconButton属性
+       
 ## 版本: 2.1.40
 
      para-ui/core@2.1.40 发布
@@ -7,6 +16,7 @@
        【Button.SplitButton】悬浮时修改边框色
        【Help】增加默认色和悬浮色
        【Pagination】修改表格分页指定分页显示不正确
+       【Drawer】增加showExtra,footer属性
 
 ## 版本: 2.1.39
 
