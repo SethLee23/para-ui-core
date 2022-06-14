@@ -190,7 +190,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                     />
                 )
             default:
-                if (ItemType && ItemType !== 'string') {
+                if (ItemType && typeof ItemType !== 'string') {
                     return (
                         <DefaultCompoments
                             moudle={ItemType}
