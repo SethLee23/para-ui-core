@@ -164,6 +164,7 @@ if (isEnvDevelopment || buildDocs) {
         'rc-dropdown': 'rc-dropdown',
         'rc-steps': 'rc-steps',
         'rc-tabs': 'rc-tabs',
+        'rc-dialog': 'rc-dialog'
     };
     // tsconfig复写
     delete tsconfig.compilerOptions.rootDirs;

@@ -146,11 +146,12 @@ const ParaModal: FunctionComponent = () => {
                 <Button onClick={showModal}>
                     Open Modal
                 </Button>
-                <Modal open={open} title={'基本对话框'}
-                       onCancel={handleActions} onOk={handleActions}>
+                <Modal visible={open} title={'基本对话框'}
+                         onCancel={handleActions} onOk={handleActions}>
                     <p>Some contents...</p>
                     <p>Some contents...</p>
                     <p>Some contents...</p>
+
                 </Modal>
             </CodeBox>
             <CodeBox code={customHeader} title={'自定义页头'} description={'header 属性可以自定义页头。hideHeader=true 属性可以隐藏页头。'}>

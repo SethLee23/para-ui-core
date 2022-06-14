@@ -1,6 +1,6 @@
-import React, {FunctionComponent, ReactNode} from "react";
+import React, {ReactNode} from "react";
 import ReactDOM from 'react-dom';
-import {Modal, Fade} from "@material-ui/core";
+import Modal from "../index";
 import CloseIcon from '@para-ui/icons/Close';
 import SuccessOutlined from '@para-ui/icons/CheckCircleF';
 import ErrorOutlined from '@para-ui/icons/CloseCircleF';
@@ -15,8 +15,7 @@ import './index.scss';
 //confirm type
 type ConfirmType = "success" | "info" | "error" | "warn" | "warning";
 
-//confirm 内部属性
-interface InternalConfirmProps {
+interface ConfirmDialogProps {
     /**图标类型*/
     type?: ConfirmType; //图标类型
     /**打开*/
@@ -64,7 +63,7 @@ interface InternalConfirmProps {
 }
 
 //图标
-const iconMapping: Record<ConfirmType, ReactNode> = {
+const iconMap: Record<ConfirmType, ReactNode> = {
     "success": <SuccessOutlined/>,
     "warn": <WarningCircleF/>,
     "warning": <WarningCircleF/>,
@@ -72,14 +71,13 @@ const iconMapping: Record<ConfirmType, ReactNode> = {
     "info": <InfoOutlined/>
 };
 
-//Confirm
-export const InternalConfirm: FunctionComponent<InternalConfirmProps> = (props: InternalConfirmProps) => {
+//confirm modal
+const ConfirmDialog: React.FC<ConfirmDialogProps> = (props) => {
     const {
         type = 'warning',
-        open = false,
         title,
         content,
-        icon = null,
+        icon,
         okText,
         cancelText,
         onOk,
@@ -87,15 +85,14 @@ export const InternalConfirm: FunctionComponent<InternalConfirmProps> = (props: 
         className,
         showCancel = true,
         closable = false,
-        disableBackdropClick = true,
-        disableEscapeKeyDown = true,
         okButtonProps,
         cancelButtonProps,
         resolveFn,
         callback,
         destroy,
-        actions = null,
-        showActions = true
+        actions,
+        showActions = true,
+        ...restProps
     } = props;
 
     //取消
@@ -111,11 +108,6 @@ export const InternalConfirm: FunctionComponent<InternalConfirmProps> = (props: 
         callback?.();
         destroy?.();
     };
-    //onClose callback
-    const handleOnClose = (event?: object, reason?: string) => {
-        if (!disableBackdropClick) handleCancel();
-    };
-
     //render actions
     const renderActions = () => {
         if (!showActions) return null;
@@ -148,43 +140,45 @@ export const InternalConfirm: FunctionComponent<InternalConfirmProps> = (props: 
     };
 
     return (
-        <Modal open={open}
-               onClose={handleOnClose}
-               closeAfterTransition
-               BackdropProps={{timeout: 500}}
-               disableEscapeKeyDown={disableEscapeKeyDown}
-               disableAutoFocus={true}
-               className={clsx('paraui-confirm', className)}
+        <Modal
+            {...restProps}
+            onOk={handleOk}
+            onCancel={handleCancel}
+            title=""
+            footer=""
+            size={'auto'}
+            hideHeader={true}
+            showActions={false}
+            className={clsx('paraui-confirm', className)}
         >
-            <Fade in={open}>
-                <div className={'paraui-confirm-wrapper'}>
-                    <div className={'paraui-confirm-content'}>
-                        {
-                            closable && <Button.IconButton
-                                variant={'outlined'}
-                                size={'small'}
-                                className={'paraui-confirm-content-close'}
-                                onClick={handleCancel}>
-                                <CloseIcon/>
-                            </Button.IconButton>
-                        }
-                        <span className={clsx('paraui-confirm-content-icon', `paraui-confirm-content-icon--${type}`)}>
-                            {icon || iconMapping[type]}
-                        </span>
-                        <div className={'paraui-confirm-content-body'}>
-                            {title && <span className={'paraui-confirm-body-title'}>{title}</span>}
-                            <div className={'paraui-confirm-body-desc'}>{content}</div>
-                        </div>
-                        {renderActions()}
+            <div className={'paraui-confirm-wrapper'}>
+                <div className={'paraui-confirm-content'}>
+                    {
+                        closable && <Button.IconButton
+                            variant={'outlined'}
+                            size={'small'}
+                            className={'paraui-confirm-content-close'}
+                            onClick={handleCancel}
+                        >
+                            <CloseIcon/>
+                        </Button.IconButton>
+                    }
+                    <span className={clsx('paraui-confirm-content-icon', `paraui-confirm-content-icon--${type}`)}>
+                            {icon || iconMap[type]}
+                    </span>
+                    <div className={'paraui-confirm-content-body'}>
+                        {title && <span className={'paraui-confirm-body-title'}>{title}</span>}
+                        <div className={'paraui-confirm-body-desc'}>{content}</div>
                     </div>
+                    {renderActions()}
                 </div>
-            </Fade>
+            </div>
         </Modal>
     );
 };
 
 //confirm 属性
-type ConfirmProps = Omit<InternalConfirmProps, 'open' | 'resolveFn' | 'destroy' | 'callback'> & { uuid?: string };
+type ConfirmProps = Omit<ConfirmDialogProps, 'open' | 'resolveFn' | 'destroy' | 'callback'> & { uuid?: string };
 
 interface ConfirmFn {
     (config: ConfirmProps | string, callback?: Function): void | Promise<any>;
@@ -224,17 +218,18 @@ const confirm = (props: ConfirmProps, resolveFn?: Function, callback?: Function)
         const runtimeLocale = getConfirmLocale();
 
         ReactDOM.render(
-            <InternalConfirm {...props}
-                             okText={props.okText ?? runtimeLocale.ok}
-                             cancelText={props.cancelText ?? runtimeLocale.cancel}
-                             open={true}
-                             resolveFn={resolveFn}
-                             callback={callback}
-                             destroy={destroy}/>,
+            <ConfirmDialog
+                {...props}
+                okText={props.okText ?? runtimeLocale.ok}
+                cancelText={props.cancelText ?? runtimeLocale.cancel}
+                open={true}
+                resolveFn={resolveFn}
+                callback={callback}
+                destroy={destroy}
+            />,
             box
         );
     });
-
 };
 
 //promise factory
