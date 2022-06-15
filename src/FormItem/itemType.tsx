@@ -8,8 +8,7 @@ import Switch from '../Switch';
 import FormFile from './compoments/formFile';
 import { formInputType, FormItemProps } from './index';
 import InputNumber from '../InputNumber';
-import ComboSelect from '@para-ui/core/ComboSelect';
-import * as paraUi from '@para-ui/core';
+import ComboSelect from '../ComboSelect';
 import DefaultCompoments from './compoments/defaultCompoments';
 
 export interface ItemTypeProps extends FormItemProps {
@@ -93,11 +92,11 @@ const ItemType: FC<ItemTypeProps> = (props) => {
      * 判断显示那个
      */
     const selectType = () => {
-        if (ItemType && typeof ItemType !== 'string') {
-            const item = { ...props, setErrorMsg, setAndValidateValue }
-            return ItemType(item);
-        }
 
+        if (ItemType && typeof ItemType !== 'string' && (!(ItemType as any).name || (ItemType as any).name === 'InputType')) {
+            const item = { ...props, setErrorMsg, setAndValidateValue }
+            return (ItemType as any)(item);
+        }
         switch (ItemType) {
             case 'file':
                 return <FormFile
@@ -153,7 +152,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                 return <ParaInput
                     error={errorStatus}
                     placeholder={tipsStr}
-                    defaultValue={backData[name]}
+                    defaultValue={backData[name] || ''}
                     disabled={disabled}
                     multiline={true}
                     rows={3}
@@ -177,13 +176,24 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                         {...inputProps}
                     />
                 )
+            case 'comboSelect':
+                return (
+                    <ComboSelect
+                        error={errorStatus}
+                        placeholder={tipsStr}
+                        defaultValue={backData[name]}
+                        disabled={disabled}
+                        onChange={(options) => {
+                            validateFunction(options);
+                        }}
+                        {...inputProps}
+                    />
+                )
             default:
-                if (ItemType) {
-                    const moduleName = ItemType[0].toUpperCase() + ItemType.substring(1);
-                    const moudle = (paraUi as any)[moduleName] || (paraUi as any)[ItemType];
-                    if (moudle) return (
+                if (ItemType && typeof ItemType !== 'string') {
+                    return (
                         <DefaultCompoments
-                            type={ItemType}
+                            moudle={ItemType}
                             error={errorStatus}
                             placeholder={tipsStr}
                             defaultValue={backData[name]}
@@ -196,7 +206,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                     )
                 }
                 return <ParaInput
-                    defaultValue={backData[name]}
+                    defaultValue={backData[name] || ''}
                     error={errorStatus}
                     placeholder={tipsStr}
                     onChange={(e: any) => {

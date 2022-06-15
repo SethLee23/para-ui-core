@@ -1,3 +1,30 @@
+## 版本: 2.1.42
+
+     para-ui/core@2.1.42 发布
+       【Form】from文本框回填null变为空字符串
+       【Form】form配置项普通文本框，如果有配置导致页面出错的bug
+       【DatePicker,RangePicker】修复中文国际化错乱
+
+## 版本: 2.1.41
+
+     para-ui/core@2.1.41 发布
+       【Tree】修复loading时接口重复调用，增加showLoading属性
+       【Tree】增加paraui-tree-wrapper类名容器，增加wrapperStyle、wrapperClassName属性
+       【Message】修改为内容过多时高度自适应
+       【Form】修复自定义渲染和自定义组件判断错误
+       【Button.SplitButton】增加iconButton属性
+       
+## 版本: 2.1.40
+
+     para-ui/core@2.1.40 发布
+       【Form】修复form组件，重置组件方法逻辑bug
+       【Form】form对象新增，清空方法 clear
+       【Table】修改表格在火狐浏览器,暂无数据状态下,表头高度不正确
+       【Button.SplitButton】悬浮时修改边框色
+       【Help】增加默认色和悬浮色
+       【Pagination】修改表格分页指定分页显示不正确
+       【Drawer】增加showExtra,footer属性
+
 ## 版本: 2.1.39
 
      para-ui/core@2.1.39 发布

@@ -17,6 +17,22 @@ const apiData: RowsData = [
         type: 'React.CSSProperties'
     },
     {
+        name: 'wrapperClassName',
+        desc: '包裹容器类名',
+        type: 'string'
+    },
+    {
+        name: 'wrapperStyle',
+        desc: '包裹容器样式',
+        type: 'React.CSSProperties'
+    },
+    {
+        name: 'showLoading',
+        desc: '接口请求时显示loading',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
         name: 'allowDrop',
         desc: '是否允许拖拽时放置在该节点',
         type: '({ dropNode, dropPosition }) => boolean'

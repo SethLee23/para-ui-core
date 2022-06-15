@@ -65,6 +65,8 @@ export interface SplitButtonProps {
      * @param option
      */
     optionRender?: (option: Option) => React.ReactNode;
+    /** 图标按钮 */
+    iconButton?: boolean;
 }
 
 //分体式按钮
@@ -78,7 +80,8 @@ export default function SplitButton(props: SplitButtonProps) {
         onClick,
         optionRender,
         placement = 'bottomRight',
-        buttonProps
+        buttonProps,
+        iconButton = false
     } = props;
 
     const intl = useFormatMessage('Button', localeJson);
@@ -174,19 +177,37 @@ export default function SplitButton(props: SplitButtonProps) {
             </div>
         );
     };
-
-    return (
-        <div className={clsx('paraui-button-split', className)} style={style}>
-            <Dropdown overlay={renderButtonList()} placement={placement}>
-                <Button
-                    variant={'outlined'}
-                    size={'large'}
-                    startIcon={<DownIcon/>}
+    //渲染button
+    const renderButton = () => {
+        if (iconButton) {
+            return (
+                <Button.IconButton
+                    variant={'text'}
+                    size={"small"}
                     disabled={disabled}
                     {...buttonProps}
                 >
                     {buttonText ?? intl({id: 'moreActions'})}
-                </Button>
+                </Button.IconButton>
+            );
+        }
+        return (
+            <Button
+                variant={'outlined'}
+                size={'large'}
+                startIcon={<DownIcon/>}
+                disabled={disabled}
+                {...buttonProps}
+            >
+                {buttonText ?? intl({id: 'moreActions'})}
+            </Button>
+        );
+    };
+
+    return (
+        <div className={clsx('paraui-button-split', className)} style={style}>
+            <Dropdown overlay={renderButtonList()} placement={placement}>
+                {renderButton()}
             </Dropdown>
         </div>
     );
