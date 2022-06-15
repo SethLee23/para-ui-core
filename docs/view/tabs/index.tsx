@@ -22,7 +22,7 @@ const ParaTabs: FunctionComponent = () => {
     const [data, setData] = React.useState<any>([
         {
             label: 'Tab1',
-            value: 0,
+            value: 0
         },
         {
             label: 'Tab2',
@@ -33,62 +33,6 @@ const ParaTabs: FunctionComponent = () => {
             value: 2
         }
     ]);
-    const initialPanes = [
-        {title: 'Tab 1', content: 'Content of Tab 1', key: '1'},
-        {title: 'Tab 2', content: 'Content of Tab 2', key: '2'},
-        {
-            title: 'Tab 3',
-            content: 'Content of Tab 3',
-            key: '3',
-            closable: false,
-        },
-    ];
-
-    const [activeKey, setActiveKey] = React.useState(initialPanes[0].key);
-    const [panes, setPanes] = React.useState(initialPanes);
-    const newTabIndex = React.useRef(0);
-
-    const onChange = (newActiveKey: string) => {
-        setActiveKey(newActiveKey);
-        setValue(newActiveKey)
-    };
-
-    const add = () => {
-        const newActiveKey = `newTab${newTabIndex.current++}`;
-        const newPanes = [...panes];
-        newPanes.push({title: 'New Tab', content: 'Content of new Tab', key: newActiveKey});
-        setPanes(newPanes);
-        setActiveKey(newActiveKey);
-    };
-
-    const remove = (targetKey: string) => {
-        let newActiveKey = activeKey;
-        let lastIndex = -1;
-        panes.forEach((pane, i) => {
-            if (pane.key === targetKey) {
-                lastIndex = i - 1;
-            }
-        });
-        const newPanes = panes.filter(pane => pane.key !== targetKey);
-        if (newPanes.length && newActiveKey === targetKey) {
-            if (lastIndex >= 0) {
-                newActiveKey = newPanes[lastIndex].key;
-            } else {
-                newActiveKey = newPanes[0].key;
-            }
-        }
-        setPanes(newPanes);
-        setActiveKey(newActiveKey);
-    };
-
-    const onEdit = (item: any, targetKey: any, action?: 'add' | 'remove') => {
-        console.log('onedit:::', item, targetKey, action)
-        if (action === 'add') {
-            add();
-        } else {
-            remove(targetKey);
-        }
-    };
 
     const tabsData = [
         {
@@ -108,7 +52,7 @@ const ParaTabs: FunctionComponent = () => {
     const tabsDataWithDisabled = [
         {
             label: 'Tab1',
-            value: '0',
+            value: 0
         },
         {
             label: 'Tab2',
@@ -129,14 +73,13 @@ const ParaTabs: FunctionComponent = () => {
     };
 
     const handleEdit = (tab: any) => {
-        // let idx = data.findIndex((_: any) => _.value === tab.value);
-        // data.splice(idx, 1);
-        // setData([...data]);
-        // setValue(0);
+        let idx = data.findIndex((_: any) => _.value === tab.value);
+        data.splice(idx, 1);
+        setData([...data]);
+        setValue(0);
     };
 
     const handleAdd = () => {
-        console.log('add:::')
         data.push({
             label: 'New Tab',
             value: Math.ceil(Math.random() * 100)
