@@ -152,7 +152,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                 return <ParaInput
                     error={errorStatus}
                     placeholder={tipsStr}
-                    defaultValue={backData[name]}
+                    defaultValue={backData[name] || ''}
                     disabled={disabled}
                     multiline={true}
                     rows={3}
@@ -190,7 +190,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                     />
                 )
             default:
-                if (ItemType && ItemType !== 'string') {
+                if (ItemType && typeof ItemType !== 'string') {
                     return (
                         <DefaultCompoments
                             moudle={ItemType}
@@ -206,7 +206,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                     )
                 }
                 return <ParaInput
-                    defaultValue={backData[name]}
+                    defaultValue={backData[name] || ''}
                     error={errorStatus}
                     placeholder={tipsStr}
                     onChange={(e: any) => {
