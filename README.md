@@ -1,6 +1,6 @@
 ## 版本: 2.1.42
 
-     para-ui/core@2.1.41 发布
+     para-ui/core@2.1.42 发布
        【Form】from文本框回填null变为空字符串
        【Form】form配置项普通文本框，如果有配置导致页面出错的bug
        【DatePicker,RangePicker】修复中文国际化错乱
