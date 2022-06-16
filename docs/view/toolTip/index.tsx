@@ -1,6 +1,6 @@
 import React, {FunctionComponent} from 'react';
 import CodeBox from '../../components/codeBox';
-import Tooltip from 'src/TooltipRc';
+import Tooltip from 'src/Tooltip';
 import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';

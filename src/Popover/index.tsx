@@ -4,8 +4,8 @@
  * @description popover
  */
 import React, {FC} from 'react';
-import Tooltip from '../TooltipRc';
-import {TooltipProps} from '../TooltipRc/interface';
+import Tooltip from '../Tooltip';
+import {TooltipProps} from '../Tooltip/interface';
 import './index.scss'
 
 export interface PopoverProps extends TooltipProps {
