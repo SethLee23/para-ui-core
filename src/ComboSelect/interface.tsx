@@ -6,7 +6,7 @@
 import React, {ReactNode} from 'react';
 import {TableProps as ITableProps} from '../Table/interface';
 import {TreeProps, TreeNodeProps} from '../Tree/interface';
-import {TooltipProps} from "../Tooltip";
+import {Placement as DropdownPlacement} from "../Dropdown";
 import {LabelTooltipProps} from "../Label";
 import {EmptyProps} from '../Empty';
 
@@ -78,7 +78,7 @@ export interface ComboSelectProps {
     /**刷新标识*/
     refresh?: number; //刷新标识
     /**位置*/
-    placement?: TooltipProps['placement'];
+    placement?: DropdownPlacement;
     /**搜索回调*/
     onSearch?: (searchKey: string) => void; //搜索事件
     /**footer actions 取消回调*/

@@ -6,7 +6,7 @@ import CloseCircle from "@para-ui/icons/CloseCircle";
 import Table from '../Table';
 import Tree, {DataNode} from '../Tree';
 import Button from "../Button";
-import Tooltip from "../Tooltip";
+import Dropdown from '../Dropdown';
 import {ComboSelectProps, SelectedOptions, TreeNodeProps, SelectOpt} from './interface';
 import clsx from "clsx";
 import TabsComboSelect, {TabsComboSelectProps} from "./WithTabsCombo";
@@ -46,7 +46,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         onChange,
         onSearch,
         refresh,
-        placement = 'bottom-start',
+        placement = 'bottomLeft',
         TableProps,
         TreeProps,
         checkable = true,
@@ -90,7 +90,6 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     const originValueRef = useRef<SelectedOptions>([]); // 保存value
     const hasPopup = useRef<boolean>(false); //显示弹框标识
     const popUpNodeRef = useRef<HTMLDivElement>(); //popup dom
-    const popperRef = useRef<any>(); //popper instance
     const emptyParamsRef = useRef<any>({}); //空参数常量
     const [refreshToolTip, setRefreshToolTip] = useState(0); //仅刷新tooltip
     const mergedReplaceF = getReplaceField(mode, replaceFields, TableProps, TreeProps); //替换字段
@@ -648,7 +647,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     //popover 浮层
     const renderOverlay = () => {
         return (
-            <div ref={popUpNodeRef as any}>
+            <div ref={popUpNodeRef as any} className={'paraui-comboselect-popover-wrapper'}>
                 {showSearch && renderSearch()}
                 <div style={setPopoverWH()} className={'paraui-comboselect-popover-scroll paraui-scrollbar-small'}>
                     {mode === 'table' ? tableMemo : treeMemo}
@@ -662,22 +661,16 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     //popover 模式
     const popoverMemo = useMemo(() => {
         return (
-            <Tooltip
-                open={open}
-                placement={placement}
-                interactive={true}
-                arrow={false}
-                disableFocusListener={true}
-                disableHoverListener={true}
-                disableTouchListener={true}
-                title={renderOverlay()}
-                PopperProps={{popperRef}}
-                classes={{
-                    popper: clsx('paraui-comboselect-popover', popoverClassName),
-                    tooltip: 'paraui-comboselect-popover-wrapper'
-                }}>
+            <Dropdown overlay={renderOverlay()}
+                      visible={open}
+                      placement={placement}
+                      trigger={['click']}
+                      overlayClassName={clsx('paraui-comboselect-popover', popoverClassName)}
+                      //todo
+                      getPopupContainer={() => document.querySelector('.para-container-right') as any}
+            >
                 {comboSelectorInput}
-            </Tooltip>
+            </Dropdown>
         );
     }, [open, checkKeys, inputValue, refresh, params, fullPath, inRefresh, hasAllClear, helperText, language, locale, refreshToolTip]);
 
