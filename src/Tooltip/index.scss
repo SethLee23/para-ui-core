@@ -1,31 +1,277 @@
 /**
 * @author Hanz
-* @date 2021/10/21 下午5:03
+* @date 2022/5/25 下午7:17
 * @description
 */
 @import "../Styles/theme";
 
 .paraui-tooltip {
+  color: $B10;
+  font-size: $small;
+  font-variant: tabular-nums;
+  line-height: 1.5715;
+  list-style: none;
+  font-feature-settings: 'tnum';
+  position: absolute;
+  z-index: 1070;
+  display: block;
+  width: max-content;
+  max-width: 250px;
+  visibility: visible;
 
-  > div {
-    padding-left: 12px;
-    padding-right: 12px;
-    font-size: $small;
-    font-weight: $normal;
+  &-content {
+    position: relative;
+  }
+
+  &-hidden {
+    display: none;
+  }
+
+  &-placement-top,
+  &-placement-topLeft,
+  &-placement-topRight {
+    padding-bottom: 8px;
+    //padding-bottom: 14.3137085px;
+  }
+
+  &-placement-right,
+  &-placement-rightTop,
+  &-placement-rightBottom {
+    padding-left: 14.3137085px;
+  }
+
+  &-placement-bottom,
+  &-placement-bottomLeft,
+  &-placement-bottomRight {
+    padding-top: 14.3137085px;
+  }
+
+  &-placement-left,
+  &-placement-leftTop,
+  &-placement-leftBottom {
+    padding-right: 14.3137085px;
+  }
+
+  &-inner {
+    //display: flex;
+    //align-items: center;
+    //justify-content: center;
+    min-width: 30px;
+    min-height: 32px;
+    padding: 6px 12px;
     color: $B10;
+    text-align: left;
+    text-decoration: none;
+    word-wrap: break-word;
     background-color: $D2;
+    border-radius: $radius;
   }
 
-  &-left-right {
-    > div {
-      margin: 0 8px;
-    }
+  &-arrow {
+    position: absolute;
+    z-index: 2;
+    display: block;
+    width: 22px;
+    height: 22px;
+    overflow: hidden;
+    background: transparent;
+    pointer-events: none;
   }
 
-  &-top-bottom {
-    > div {
-      margin: 8px 0;
-    }
+  &-arrow-content {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: block;
+    width: 11.3137085px;
+    height: 11.3137085px;
+    margin: auto;
+    background-color: transparent;
+    content: '';
+    border-radius: 0 0 $radius;
+    pointer-events: none;
   }
 
+  &-arrow-content::before {
+    position: absolute;
+    top: -11.3137085px;
+    left: -11.3137085px;
+    width: 33.9411255px;
+    height: 33.9411255px;
+    background: $D2 -10px -10px no-repeat;
+    content: '';
+    -webkit-clip-path: path('M 9.849242404917499 24.091883092036785 A 5 5 0 0 1 13.384776310850237 22.627416997969522 L 20.627416997969522 22.627416997969522 A 2 2 0 0 0 22.627416997969522 20.627416997969522 L 22.627416997969522 13.384776310850237 A 5 5 0 0 1 24.091883092036785 9.849242404917499 L 23.091883092036785 9.849242404917499 L 9.849242404917499 23.091883092036785 Z');
+  }
+
+  &-placement-top &-arrow,
+  &-placement-topLeft &-arrow,
+  &-placement-topRight &-arrow {
+    bottom: 0;
+    transform: translateY(100%);
+  }
+
+  &-placement-top &-arrow-content,
+  &-placement-topLeft &-arrow-content,
+  &-placement-topRight &-arrow-content {
+    box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.07);
+    transform: translateY(-11px) rotate(45deg);
+  }
+
+  &-placement-top &-arrow {
+    left: 50%;
+    transform: translateY(100%) translateX(-50%);
+  }
+
+  &-placement-topLeft &-arrow {
+    left: 13px;
+  }
+
+  &-placement-topRight &-arrow {
+    right: 13px;
+  }
+
+  &-placement-right &-arrow,
+  &-placement-rightTop &-arrow,
+  &-placement-rightBottom &-arrow {
+    left: 0;
+    transform: translateX(-100%);
+  }
+
+  &-placement-right &-arrow-content,
+  &-placement-rightTop &-arrow-content,
+  &-placement-rightBottom &-arrow-content {
+    box-shadow: -3px 3px 7px rgba(0, 0, 0, 0.07);
+    transform: translateX(11px) rotate(135deg);
+  }
+
+  &-placement-right &-arrow {
+    top: 50%;
+    transform: translateX(-100%) translateY(-50%);
+  }
+
+  &-placement-rightTop &-arrow {
+    top: 5px;
+  }
+
+  &-placement-rightBottom &-arrow {
+    bottom: 5px;
+  }
+
+  &-placement-left &-arrow,
+  &-placement-leftTop &-arrow,
+  &-placement-leftBottom &-arrow {
+    right: 0;
+    transform: translateX(100%);
+  }
+
+  &-placement-left &-arrow-content,
+  &-placement-leftTop &-arrow-content,
+  &-placement-leftBottom &-arrow-content {
+    box-shadow: 3px -3px 7px rgba(0, 0, 0, 0.07);
+    transform: translateX(-11px) rotate(315deg);
+  }
+
+  &-placement-left &-arrow {
+    top: 50%;
+    transform: translateX(100%) translateY(-50%);
+  }
+
+  &-placement-leftTop &-arrow {
+    top: 5px;
+  }
+
+  &-placement-leftBottom &-arrow {
+    bottom: 5px;
+  }
+
+  &-placement-bottom &-arrow,
+  &-placement-bottomLeft &-arrow,
+  &-placement-bottomRight &-arrow {
+    top: 0;
+    transform: translateY(-100%);
+  }
+
+  &-placement-bottom &-arrow-content,
+  &-placement-bottomLeft &-arrow-content,
+  &-placement-bottomRight &-arrow-content {
+    box-shadow: -3px -3px 7px rgba(0, 0, 0, 0.07);
+    transform: translateY(11px) rotate(225deg);
+  }
+
+  &-placement-bottom &-arrow {
+    left: 50%;
+    transform: translateY(-100%) translateX(-50%);
+  }
+
+  &-placement-bottomLeft &-arrow {
+    left: 13px;
+  }
+
+  &-placement-bottomRight &-arrow {
+    right: 13px;
+  }
+}
+
+.paraui-tooltip-zoom-big-fast-enter,
+.paraui-tooltip-zoom-big-fast-appear {
+  animation-duration: 0.1s;
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+
+.paraui-tooltip-zoom-big-fast-leave {
+  animation-duration: 0.1s;
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+
+.paraui-tooltip-zoom-big-fast-enter.paraui-tooltip-zoom-big-fast-enter-active,
+.paraui-tooltip-zoom-big-fast-appear.paraui-tooltip-zoom-big-fast-appear-active {
+  animation-name: parauiTooltipZoomBigIn;
+  animation-play-state: running;
+}
+
+.paraui-tooltip-zoom-big-fast-leave.paraui-tooltip-zoom-big-fast-leave-active {
+  animation-name: parauiTooltipZoomBigOut;
+  animation-play-state: running;
+  pointer-events: none;
+}
+
+.paraui-tooltip-zoom-big-fast-enter,
+.paraui-tooltip-zoom-big-fast-appear {
+  transform: scale(0);
+  opacity: 0;
+  animation-timing-function: cubic-bezier(0.08, 0.82, 0.17, 1);
+}
+
+.paraui-tooltip-zoom-big-fast-enter-prepare,
+.paraui-tooltip-zoom-big-fast-appear-prepare {
+  transform: none;
+}
+
+.paraui-tooltip-zoom-big-fast-leave {
+  animation-timing-function: cubic-bezier(0.78, 0.14, 0.15, 0.86);
+}
+
+@keyframes parauiTooltipZoomBigIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes parauiTooltipZoomBigOut {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
 }

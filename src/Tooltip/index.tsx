@@ -1,58 +1,130 @@
 /**
  * @author Hanz
- * @date 2021/8/9 下午3:47
+ * @date 2022/5/25 下午6:02
  * @description tooltip
  */
-import React, {FunctionComponent} from 'react';
-import {
-    Tooltip as MuiTooltip,
-    TooltipProps as MuiTooltipProps
-} from '@material-ui/core';
-import clsx from "clsx";
-// import './index.scss';
+import React, {FC} from 'react';
+import RcTooltip from 'rc-tooltip';
+import {TooltipProps} from './interface';
+import getPlacements, {getDisabledCompatibleChildren, mapLegacyPlacement} from './utils';
+import './index.scss';
 
-//tooltip props
-export type TooltipProps = MuiTooltipProps & {
-    className?: string;
-    boundariesElement?: 'scrollParent' | typeof window | 'viewport';
-};
+//tooltip
+export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>((props, ref) => {
+    const [visible, setVisible] = React.useState<boolean>(props.defaultVisible!);
 
-//Tooltip
-export const Tooltip: FunctionComponent<TooltipProps> = (props: TooltipProps) => {
+    React.useEffect(() => {
+        if ('visible' in props || 'open' in props) {
+            setVisible(!!(props.visible ?? props.open));
+        }
+    }, [props.visible ?? props.open]);
+
+    const isUntitled = () => {
+        const {title} = props;
+        return !title && title !== 0;
+    };
+
+    const onVisibleChange = (vis: boolean) => {
+        setVisible(isUntitled() ? false : vis);
+
+        if (!isUntitled()) {
+            props.onVisibleChange?.(vis);
+        }
+    };
+
+    const getTooltipPlacements = () => {
+        const {builtinPlacements, arrowPointAtCenter, autoAdjustOverflow} = props;
+        return (
+            builtinPlacements ||
+            getPlacements({
+                arrowPointAtCenter,
+                autoAdjustOverflow,
+            })
+        );
+    };
+
+    // 动态设置动画点
+    const onPopupAlign = (domNode: HTMLElement, align: any) => {
+        const placements: any = getTooltipPlacements();
+        // 当前返回的位置
+        const placement = Object.keys(placements).find((key: string) =>
+            placements[key].points[0] === align.points[0] && placements[key].points[1] === align.points[1]);
+        if (!placement) {
+            return;
+        }
+        // 根据当前坐标设置动画点
+        const rect = domNode.getBoundingClientRect();
+        const transformOrigin = {
+            top: '50%',
+            left: '50%',
+        };
+        if (placement.indexOf('top') >= 0 || placement.indexOf('Bottom') >= 0) {
+            transformOrigin.top = `${rect.height - align.offset[1]}px`;
+        } else if (placement.indexOf('Top') >= 0 || placement.indexOf('bottom') >= 0) {
+            transformOrigin.top = `${-align.offset[1]}px`;
+        }
+        if (placement.indexOf('left') >= 0 || placement.indexOf('Right') >= 0) {
+            transformOrigin.left = `${rect.width - align.offset[0]}px`;
+        } else if (placement.indexOf('right') >= 0 || placement.indexOf('Left') >= 0) {
+            transformOrigin.left = `${-align.offset[0]}px`;
+        }
+        domNode.style.transformOrigin = `${transformOrigin.left} ${transformOrigin.top}`;
+    };
+
     const {
-        placement = 'top-start',
-        className,
-        arrow = true,
-        PopperProps,
-        boundariesElement = 'scrollParent',
+        prefixCls = 'paraui-tooltip',
+        getTooltipContainer,
+        getPopupContainer,
+        overlayClassName,
+        overlayInnerStyle,
+        children,
+        title,
+        placement,
         ...restProps
     } = props;
 
-    let clsObj = {
-        ...props.classes,
-        popper: clsx('paraui-tooltip', className, props.classes?.popper, {
-            'paraui-tooltip-left-right': placement?.includes('left') || placement?.includes('right'),
-            'paraui-tooltip-top-bottom': placement?.includes('top') || placement?.includes('bottom')
-        })
-    };
+    let tempVisible: boolean = visible;
+    if (!('visible' in props || 'open' in props) && isUntitled()) {
+        tempVisible = false;
+    }
 
     return (
-        <MuiTooltip
+        <RcTooltip
             {...restProps}
-            enterTouchDelay={0}
-            arrow={arrow}
-            placement={placement}
-            classes={clsObj}
-            PopperProps={{
-                ...PopperProps,
-                modifiers: {
-                    preventOverflow: {
-                        boundariesElement
-                    }
-                }
+            placement={mapLegacyPlacement(placement!)}
+            prefixCls={prefixCls}
+            overlayClassName={overlayClassName}
+            getTooltipContainer={getPopupContainer || getTooltipContainer}
+            ref={ref}
+            builtinPlacements={getTooltipPlacements()}
+            overlay={title}
+            visible={tempVisible}
+            onVisibleChange={onVisibleChange}
+            onPopupAlign={onPopupAlign}
+            overlayInnerStyle={overlayInnerStyle}
+            arrowContent={props.arrow ? <span className={`${prefixCls}-arrow-content`}/> : null}
+            motion={{
+                motionName: 'paraui-tooltip-zoom-big-fast',
+                motionDeadline: 1000,
             }}
-        />
+        >
+            {getDisabledCompatibleChildren(children)}
+        </RcTooltip>
     );
+});
+
+Tooltip.displayName = 'Tooltip';
+
+Tooltip.defaultProps = {
+    placement: 'top',
+    mouseEnterDelay: 0.1,
+    mouseLeaveDelay: 0.1,
+    arrowPointAtCenter: false,
+    autoAdjustOverflow: true,
+    arrow: true,
+    defaultVisible: false
 };
+
+export type {TooltipProps};
 
 export default Tooltip;

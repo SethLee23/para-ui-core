@@ -8,7 +8,7 @@ import Title from '../../components/title';
 import {basicPopover} from './codeString';
 import apiData from './api';
 import './index.scss';
-import Tooltip from "src/TooltipRc";
+import Tooltip from "src/Tooltip";
 
 //popover
 const ParaPopover: FunctionComponent = () => {

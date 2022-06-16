@@ -11,7 +11,7 @@ import CloseCircleF from "@para-ui/icons/CloseCircleF";
 import Table from '../../Table';
 import Tree from '../../Tree';
 import Popover from '../../Popover';
-import Tabs from "../../Tabs1";
+import Tabs from "../../Tabs";
 import Button from "../../Button";
 import {
     TabsComboSelectProps,
