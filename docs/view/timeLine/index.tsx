@@ -24,40 +24,26 @@ const ParaTimeLine: FunctionComponent = () => {
             content: Date()
         }
     ];
-    const numData = [
-        {
-            content: 'one',
-        },
-        {
-            content: 'two'
-        },
-        {
-            content: 'three',
-            disabled: true
-        }
-    ];
-
     const data = [
         {
-            content: 'one',
+            content: Date(),
         },
         {
-            content: 'two'
+            content: Date()
         },
         {
-            content: 'three',
-            disabled: true
+            content: Date(),
         }
     ];
 
     return (
         <div className={'paraui-timeLine-demo'}>
             <Title name={'时间轴'}>代码演示</Title>
-            <CodeBox code={iconTimeLine} title={'图标模式'} description={'图标时间轴'}>
-                <Timeline data={iconData}/>
+            <CodeBox code={numTimeLine} title={'基本用法'} description={'最基本的用法'}>
+                <Timeline data={data}/>
             </CodeBox>
-            <CodeBox code={numTimeLine} title={'数字模式'} description={'数字时间轴，包含设置禁用状态'}>
-                <Timeline data={numData}/>
+            <CodeBox code={iconTimeLine} title={'图标用法'} description={'带有图标的时间轴'}>
+                <Timeline data={iconData}/>
             </CodeBox>
             <CodeBox code={alignTimeline} title={'内容排列方向'} description={'align 可以设置内容位于时间轴的位置'}>
                 <Timeline data={data} align={'right'}/>

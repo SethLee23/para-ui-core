@@ -32,21 +32,19 @@
     }
   }
 
+  & > .paraui-empty-image {
+    line-height: 0;
+  }
+
   &-large {
-    .paraui-empty-image {
-      width: 320px;
-      height: 228px;
+    .paraui-empty-description {
+      margin-top: 24px;
     }
   }
 
   &-small {
-    .paraui-empty-image {
-      width: 90px;
-      height: 90px;
-    }
-
     .paraui-empty-description {
-      margin-top: 8px;
+      margin-top: 12px;
       font-size: $smallest;
     }
   }

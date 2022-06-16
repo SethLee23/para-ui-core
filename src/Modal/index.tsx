@@ -1,181 +1,207 @@
-import React, {FunctionComponent, ReactNode, useEffect, useState} from "react";
-import {
-    Dialog,
-    DialogTitle,
-    DialogContent,
-    DialogActions
-} from "@material-ui/core";
-import Button, {ButtonProps} from "../Button";
+import React, {ReactNode} from 'react';
+import Dialog from 'rc-dialog';
+import Button, {ButtonProps} from '../Button';
 import CloseIcon from "@para-ui/icons/Close";
-import clsx from "clsx";
+import useFormatMessage from "../GlobalContext/useFormatMessage";
+import localeJson from "../Modal/lang";
 import {Confirm, ConfirmObject} from "./Confirm";
-import useFormatMessage from '../GlobalContext/useFormatMessage';
-import localeJson from './lang';
+import clsx from 'clsx';
 import './index.scss';
 
-//modal size
-type ModalSize = 'sm' | 'md' | 'lg' | 'auto' | 'fullScreen';
+let mousePosition: { x: number; y: number } | null;
 
-//modal属性
-export interface ModalProps {
-    /**打开*/
-    open?: boolean; //显示modal
-    /**标题*/
-    title?: ReactNode; //modal标题
-    /**子节点*/
-    children?: ReactNode; //modal内容
-    /**对话框头部*/
-    header?: ReactNode;
-    /**隐藏对话框头部*/
-    hideHeader?: boolean;
-    /**底部操作栏*/
-    actions?: ((buttons: ReactNode[]) => ReactNode[]) | ReactNode; //modal actions 底部操作
-    /**是否显示actions*/
-    showActions?: boolean; //显actions
-    /**确定回调*/
-    onOk?: Function; //确定回调
-    /**取消回调 return false 不关闭*/
-    onCancel?: () => boolean | void; //取消回调
-    /**OK文本*/
-    okText?: string; //ok 文本
-    /**取消文本*/
-    cancelText?: string; //cancel 文本
-    /**确定按钮属性*/
-    okButtonProps?: ButtonProps; //确定按钮属性
-    /**取消按钮属性*/
-    cancelButtonProps?: ButtonProps; //取消按钮属性
-    /**显示取消按钮*/
-    showCancel?: boolean; //显示取消按钮
-    /**cls*/
-    className?: string; //cls
-    /**大小*/
-    size?: ModalSize; //modal大小
-    /**禁用backdrop点击*/
-    disableBackdropClick?: boolean; //禁用backdrop点击
-    /**禁用esc键*/
-    disableEscapeKeyDown?: boolean; //禁用esc键
-    /**禁用强制焦点*/
-    disableEnforceFocus?: boolean; //禁用强制焦点
-    /**是否全屏*/
-    fullScreen?: boolean; //全屏
-    /**自定义大小*/
-    customizeSize?: React.CSSProperties; //自定义大小
-    /**自定义大小 兼容customizeSize*/
-    style?: React.CSSProperties;
-    /**内容宽度*/
-    contentWidth?: number | string;
-    /**内容高度*/
-    contentHeight?: number | string;
-    /**内容样式*/
-    contentStyle?: React.CSSProperties;
+const getClickPosition = (e: MouseEvent) => {
+    mousePosition = {
+        x: e.pageX,
+        y: e.pageY,
+    };
+    setTimeout(() => {
+        mousePosition = null;
+    }, 100);
+};
+
+// 只有点击事件支持从鼠标位置动画展开
+if (window.document.documentElement) {
+    document.documentElement.addEventListener('click', getClickPosition, true);
 }
 
-//Modal 对话框
-export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
+type ModalSize = 'sm' | 'md' | 'lg' | 'auto' | 'fullScreen';
+
+export interface ModalProps {
+    /** 对话框是否可见 */
+    visible?: boolean;
+    /** 打开 */
+    open?: boolean;
+    /** 确定按钮 loading */
+    confirmLoading?: boolean;
+    /** 标题 */
+    title?: ReactNode;
+    /** 内容 */
+    children?: ReactNode;
+    /** 对话框头部 */
+    header?: ReactNode;
+    /** 隐藏对话框头部 */
+    hideHeader?: boolean;
+    /** 底部操作栏 */
+    actions?: ((buttons: ReactNode[]) => ReactNode[]) | ReactNode;
+    /** 底部内容 */
+    footer?: ((buttons: ReactNode[]) => ReactNode[]) | ReactNode;
+    /** 是否显示actions */
+    showActions?: boolean;
+    /** 显示取消按钮 */
+    showCancel?: boolean; //显示取消按钮
+    /** 是否显示右上角的关闭按钮 */
+    closable?: boolean;
+    /** 点击确定回调 */
+    onOk?: (e?: React.MouseEvent<HTMLElement>) => void;
+    /** 点击模态框右上角叉、取消按钮,return false 不关闭 */
+    onCancel?: (e?: React.MouseEvent<HTMLElement>) => boolean | void;
+    afterClose?: () => void;
+    /** 大小 */
+    size?: ModalSize;
+    /** 垂直居中 */
+    centered?: boolean;
+    /** 宽度 */
+    width?: string | number;
+    /** 确认按钮文字 */
+    okText?: ReactNode;
+    /** 确认按钮类型 */
+    okType?: string;
+    /** 取消按钮文字 */
+    cancelText?: ReactNode;
+    /** 点击蒙层是否允许关闭 */
+    maskClosable?: boolean;
+    disableBackdropClick?: boolean;
+    /** 强制渲染 Modal */
+    forceRender?: boolean;
+    /** 确定按钮属性 */
+    okButtonProps?: ButtonProps;
+    /** 取消按钮属性 */
+    cancelButtonProps?: ButtonProps;
+    destroyOnClose?: boolean;
+    style?: React.CSSProperties;
+    wrapClassName?: string;
+    maskTransitionName?: string;
+    transitionName?: string;
+    className?: string;
+    getContainer?: string | HTMLElement | (() => HTMLElement) | false;
+    zIndex?: number;
+    bodyStyle?: React.CSSProperties;
+    maskStyle?: React.CSSProperties;
+    mask?: boolean;
+    /** 是否支持键盘esc关闭 */
+    keyboard?: boolean;
+    disableEscapeKeyDown?: boolean;
+    wrapProps?: any;
+    closeIcon?: ReactNode;
+    modalRender?: (node: ReactNode) => ReactNode;
+    focusTriggerAfterClose?: boolean;
+    /** 是否全屏 */
+    fullScreen?: boolean;
+    /** 自定义大小 */
+    customizeSize?: React.CSSProperties;
+    /** 内容宽度 */
+    contentWidth?: number | string;
+    /** 内容高度 */
+    contentHeight?: number | string;
+    /** 内容样式 */
+    contentStyle?: React.CSSProperties;
+
+    [name: string]: any;
+}
+
+//Modal
+export const Modal: React.FC<ModalProps> = (props) => {
     const {
-        open = false,
-        title = '',
-        children = null,
-        actions = null,
+        open,
+        visible = false,
+        closeIcon,
+        centered = true,
+        focusTriggerAfterClose = true,
+        title,
+        footer,
         showActions = true,
-        header = null,
+        actions,
+        header,
         hideHeader = false,
-        onOk,
-        onCancel,
-        okText,
-        cancelText,
-        okButtonProps,
-        cancelButtonProps,
         showCancel = true,
-        className,
-        size = 'md',
+        maskClosable = false,
         disableBackdropClick = true,
+        keyboard = false,
         disableEscapeKeyDown = true,
-        disableEnforceFocus = true,
-        fullScreen = false,
+        fullScreen,
         customizeSize,
         style,
+        bodyStyle,
         contentWidth,
         contentHeight,
         contentStyle,
+        size = 'md',
+        children,
+        closable = true,
         ...restProps
     } = props;
 
-    const [openIn, setOpenIn] = useState<boolean>(false); //open modal
     const isFullScreen: boolean = fullScreen || size === 'fullScreen'; //是否全屏
     const intl = useFormatMessage('Modal', localeJson);
 
-    //处理cancel
-    const handleCancel = () => {
-        let isClose = onCancel?.();
-        if (isClose === false) return;
-        setOpenIn(false);
+    const handleCancel = (e: React.SyntheticEvent) => {
+        props.onCancel?.(e as any);
     };
-    //处理ok
-    const handleOk = () => {
-        onOk?.();
+
+    const handleOk = (e: React.MouseEvent<HTMLElement>) => {
+        props.onOk?.(e);
     };
-    //onClose callback
-    const handleOnClose = (event?: object, reason?: string) => {
-        if (!disableBackdropClick) handleCancel();
-    };
-    //modal size cls
-    const getPaperCls = () => {
+    //modal size class
+    const makeSizeCls = () => {
         const sizeMap: Record<ModalSize, string> = {
-            sm: 'paraui-modal-paper-sm',
-            md: 'paraui-modal-paper-md',
-            lg: 'paraui-modal-paper-lg',
-            auto: 'paraui-modal-paper-auto',
-            fullScreen: 'paraui-modal-paper-fullscreen'
+            sm: 'paraui-modal-sm',
+            md: 'paraui-modal-md',
+            lg: 'paraui-modal-lg',
+            auto: 'paraui-modal-auto',
+            fullScreen: 'paraui-modal-fullscreen'
         };
-        if (contentWidth || contentHeight || contentStyle)
-            return {paper: 'paraui-modal-paper-auto paraui-modal-paper'};
-        if (customizeSize || style)
-            return {paper: 'paraui-modal-paper-customizesize'};
-        if (isFullScreen)
-            return {paper: sizeMap['fullScreen']};
-        return {paper: sizeMap[size] + ' paraui-modal-paper'};
+        if (contentWidth || contentHeight || contentStyle) return;
+        if (isFullScreen) return sizeMap['fullScreen'];
+        return sizeMap[size];
     };
+
     //自定义样式
     const getCStyle = () => {
         return {...customizeSize, ...style};
     };
     //自定义内容样式
     const getContentStyle = () => {
-        return {width: contentWidth, height: contentHeight, ...contentStyle};
+        return {...bodyStyle, width: contentWidth, height: contentHeight, ...contentStyle};
     };
-
-    useEffect(() => {
-        setOpenIn(open);
-    }, [open]);
-
-    //dialog header
+    //header
     const renderHeader = () => {
         if (hideHeader) return null;
-        if (header) return (
-            <DialogTitle classes={{root: 'paraui-modal-title'}} disableTypography>
-                {header}
-            </DialogTitle>
+        if (header) return header;
+        //
+        const closeNode = closable && (
+            <Button.IconButton onClick={handleCancel}
+                               className={'paraui-modal-close'}
+                               variant={'outlined'}
+                               size={'small'}>
+                {closeIcon || <CloseIcon/>}
+            </Button.IconButton>
         );
         return (
-            <DialogTitle classes={{root: 'paraui-modal-title'}} disableTypography>
-                <h3>{title}</h3>
-                <Button.IconButton onClick={handleCancel}
-                                   className={'paraui-modal-title-close'}
-                                   variant={'outlined'}
-                                   size={'small'}>
-                    <CloseIcon/>
-                </Button.IconButton>
-            </DialogTitle>
+            <>
+                {title}
+                {closeNode}
+            </>
         );
     };
-
-    //dialog action
-    const renderActions = () => {
+    //footer
+    const renderFooter = () => {
         if (!showActions) return null;
+        const {okText, cancelText, okButtonProps, cancelButtonProps, confirmLoading = false} = props;
         const okBtn = (
             <Button variant="contained"
                     size="medium"
+                    loading={confirmLoading}
                     onClick={handleOk}
                     {...okButtonProps}
             >
@@ -192,50 +218,58 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
         );
 
         const buttons: ReactNode[] = [cancelBtn, okBtn];
-        if (typeof actions === 'function') {
-            let btns = actions(buttons);
+        let tActions = actions ?? footer;
+        if (typeof tActions === 'function') {
+            let btns = tActions(buttons);
             return (
-                <DialogActions className={'paraui-modal-actions'}>
+                <>
                     {
                         Array.isArray(btns) ?
                             btns.map((btn: ReactNode, idx: number) =>
                                 <React.Fragment key={idx}>{btn}</React.Fragment>)
                             : btns
                     }
-                </DialogActions>
+                </>
             );
-        } else if (actions) {
-            return (
-                <DialogActions className={'paraui-modal-actions'}>
-                    {actions}
-                </DialogActions>
-            );
+        } else if (tActions) {
+            return tActions;
         }
         return (
-            <DialogActions className={'paraui-modal-actions'}>
+            <>
                 {buttons.map((btn: ReactNode, idx: number) => <React.Fragment key={idx}>{btn}</React.Fragment>)}
-            </DialogActions>
+            </>
         );
     };
 
+    const prefixCls = 'paraui-modal';
+
+    const makeWrapClassName = clsx(props.wrapClassName, {
+        [`${prefixCls}-centered`]: centered
+    });
+    const makeModalClassName = clsx(props.className, 'paraui-scrollbar-small', makeSizeCls())
+
     return (
-        <Dialog className={clsx('paraui-modal', className)}
-                scroll={'paper'}
-                onClose={handleOnClose}
-                open={openIn}
-                maxWidth={false}
-                disableEscapeKeyDown={disableEscapeKeyDown}
-                disableEnforceFocus={disableEnforceFocus}
-                fullScreen={isFullScreen}
-                {...restProps}
-                PaperProps={{style: getCStyle(), elevation: 0}}
-                classes={getPaperCls()}
+        <Dialog
+            {...restProps}
+            visible={open ?? visible}
+            title={renderHeader()}
+            footer={renderFooter()}
+            style={getCStyle()}
+            bodyStyle={getContentStyle()}
+            prefixCls={prefixCls}
+            className={makeModalClassName}
+            wrapClassName={makeWrapClassName}
+            mousePosition={mousePosition}
+            onClose={handleCancel}
+            closable={false}
+            closeIcon={null}
+            maskClosable={!disableBackdropClick || maskClosable}
+            keyboard={!disableEscapeKeyDown || keyboard}
+            focusTriggerAfterClose={focusTriggerAfterClose}
+            transitionName={'paraui-modal-zoom'}
+            maskTransitionName={'paraui-modal-fade'}
         >
-            {renderHeader()}
-            <DialogContent className={'paraui-modal-content paraui-scrollbar-small'} style={getContentStyle()}>
-                {children}
-            </DialogContent>
-            {renderActions()}
+            {children}
         </Dialog>
     );
 };

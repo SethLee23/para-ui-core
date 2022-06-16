@@ -2,181 +2,135 @@ import React from "react";
 
 export const LargeNull = () => {
     return (
-        <svg xmlns="http://www.w3.org/2000/svg" width="320" height="228" viewBox="0 0 320 228">
-            <defs>
-                <clipPath id="clip-path">
-                    <rect id="矩形_20298" data-name="矩形 20298" width="320" height="228" transform="translate(920 570)"
-                          fill="#3666d6"/>
-                </clipPath>
-                <linearGradient id="linear-gradient" y1="0.608" x2="1" y2="0.66" gradientUnits="objectBoundingBox">
-                    <stop offset="0" stopColor="#3666d6"/>
-                    <stop offset="1" stopColor="#99b6f8"/>
-                </linearGradient>
-                <linearGradient id="linear-gradient-2" x1="1" y1="0.5" x2="0" y2="0.5"
-                                gradientUnits="objectBoundingBox">
-                    <stop offset="0" stopColor="#dde7ff"/>
-                    <stop offset="1" stopColor="#99b6f8"/>
-                </linearGradient>
-                <linearGradient id="linear-gradient-7" x1="1" y1="0.5" x2="0.08" y2="0.646"
-                                xlinkHref="#linear-gradient-2"/>
-                <linearGradient id="linear-gradient-8" x1="0.978" y1="0.613" x2="0" y2="0.481"
-                                gradientUnits="objectBoundingBox">
-                    <stop offset="0" stopColor="#f0f5ff"/>
-                    <stop offset="1" stopColor="#dde7ff"/>
-                </linearGradient>
-                <radialGradient id="radial-gradient" cx="0.468" cy="0" r="0.5" gradientUnits="objectBoundingBox">
-                    <stop offset="0" stopColor="#99b6f8"/>
-                    <stop offset="1" stopColor="#3666d6"/>
-                </radialGradient>
-                <linearGradient id="linear-gradient-9" x1="0.467" y1="0.258" x2="0.654" y2="0.709"
-                                gradientUnits="objectBoundingBox">
-                    <stop offset="0" stopColor="#c6d7ff"/>
-                    <stop offset="1" stopColor="#dde7ff"/>
-                </linearGradient>
-            </defs>
-            <g id="组_16" data-name="组 16" transform="translate(-920 -570)" clipPath="url(#clip-path)">
-                <g id="组_20019" data-name="组 20019" transform="translate(23.056 15.898)">
-                    <path id="背景"
-                          d="M4636.385,986.355c3.478-4.456,12.221-23.706,49.635-23.863,19.569,1.9,35.745,20.288,45.222,37.722s44.577,20.051,57.407,23.337,36.62,20.445,28.905,51.3-44.542,26.024-73.514,42.667-40.553,23.705-75.491,19.506c-18.39-3.884-30.814-16.323-27.893-34.624,1.388-9.285,10.518-26.3,12.227-38.776s-17.8-40.005-20.535-46.345C4628.28,1008.675,4632.908,990.812,4636.385,986.355Z"
-                          transform="translate(-3658.547 -379.718)" fill="#edf2fd"/>
-                    <rect id="矩形_20289" data-name="矩形 20289" width="53.907" height="9.412" rx="4.706"
-                          transform="translate(941.222 619.876)" fill="#edf2fd"/>
-                    <rect id="矩形_20290" data-name="矩形 20290" width="53.907" height="9.412" rx="4.706"
-                          transform="translate(968.603 640.492)" fill="#edf2fd"/>
-                    <rect id="矩形_20291" data-name="矩形 20291" width="53.907" height="9.412" rx="4.706"
-                          transform="translate(1096.082 713.644)" fill="#edf2fd"/>
-                    <rect id="矩形_20292" data-name="矩形 20292" width="53.907" height="9.412" rx="4.706"
-                          transform="translate(1139.721 693.693)" fill="#edf2fd"/>
-                    <g id="组_20015" data-name="组 20015" transform="translate(1166.22 650.536) rotate(-90)">
-                        <rect id="矩形_20286" data-name="矩形 20286" width="6.225" height="1.037" rx="0.519"
-                              transform="translate(6.225 3.631) rotate(180)" fill="#99b6f8"/>
-                        <rect id="矩形_20286-2" data-name="矩形 20286" width="6.225" height="1.037" rx="0.519"
-                              transform="translate(3.631) rotate(90)" fill="#99b6f8"/>
-                    </g>
-                    <rect id="矩形_20286-3" data-name="矩形 20286" width="8.07" height="1.345" rx="0.672"
-                          transform="translate(924.966 640.276) rotate(90)" fill="#99b6f8"/>
-                    <rect id="矩形_20286-4" data-name="矩形 20286" width="8.07" height="1.345" rx="0.672"
-                          transform="translate(920.258 643.639)" fill="#99b6f8"/>
-                    <path id="椭圆_10195" data-name="椭圆 10195"
-                          d="M4.707,2A2.707,2.707,0,1,0,7.415,4.707,2.711,2.711,0,0,0,4.707,2m0-2A4.707,4.707,0,1,1,0,4.707,4.707,4.707,0,0,1,4.707,0Z"
-                          transform="translate(946.148 600.935)" fill="#f2f6fe" opacity="0.999"/>
-                    <path id="矩形_20287" data-name="矩形 20287"
-                          d="M2,2V6.07H6.07V2H2M1,0H7.07a1,1,0,0,1,1,1V7.07a1,1,0,0,1-1,1H1a1,1,0,0,1-1-1V1A1,1,0,0,1,1,0Z"
-                          transform="translate(1121.57 618.43) rotate(-45)" fill="#f2f6fe"/>
-                    <path id="矩形_20288" data-name="矩形 20288"
-                          d="M2,2V3.38H3.38V2H2M1,0H4.38a1,1,0,0,1,1,1V4.38a1,1,0,0,1-1,1H1a1,1,0,0,1-1-1V1A1,1,0,0,1,1,0Z"
-                          transform="translate(967.736 673.857) rotate(-45)" fill="#f2f6fe"/>
-                    <path id="椭圆_10196" data-name="椭圆 10196"
-                          d="M3.362,2A1.362,1.362,0,1,0,4.725,3.362,1.364,1.364,0,0,0,3.362,2m0-2A3.362,3.362,0,1,1,0,3.362,3.362,3.362,0,0,1,3.362,0Z"
-                          transform="translate(1094.098 570)" fill="#f2f6fe" opacity="0.999"/>
-                    <path id="椭圆_10197" data-name="椭圆 10197"
-                          d="M3.362,2A1.362,1.362,0,1,0,4.725,3.362,1.364,1.364,0,0,0,3.362,2m0-2A3.362,3.362,0,1,1,0,3.362,3.362,3.362,0,0,1,3.362,0Z"
-                          transform="translate(946.148 717.95)" fill="#f2f6fe" opacity="0.999"/>
-                    <g id="组_20016" data-name="组 20016" transform="translate(1110.575 749.893) rotate(-90)">
-                        <rect id="矩形_20286-5" data-name="矩形 20286" width="6.225" height="1.037" rx="0.519"
-                              transform="translate(6.225 3.631) rotate(180)" fill="#99b6f8"/>
-                        <rect id="矩形_20286-6" data-name="矩形 20286" width="6.225" height="1.037" rx="0.519"
-                              transform="translate(3.631) rotate(90)" fill="#99b6f8"/>
-                    </g>
-                    <g id="组_20018" data-name="组 20018" transform="translate(977.3 616.411)">
-                        <g id="记录" transform="translate(8.956 7.176)">
-                            <path id="路径_18121" data-name="路径 18121"
-                                  d="M11.021,0H154.293a11.021,11.021,0,0,1,11.021,11.021V92.3a11.021,11.021,0,0,1-11.021,11.021H11.021A11.021,11.021,0,0,1,0,92.3V11.021A11.021,11.021,0,0,1,11.021,0Z"
-                                  transform="translate(0 0)" fill="#dde7ff"/>
-                            <path id="矩形_131" data-name="矩形 131"
-                                  d="M6,0H159.314a6,6,0,0,1,6,6v5.6a0,0,0,0,1,0,0H0a0,0,0,0,1,0,0V6A6,6,0,0,1,6,0Z"
-                                  transform="translate(0 0)" fill="#94b2f6"/>
-                            <rect id="矩形_139" data-name="矩形 139" width="3.444" height="3.444" rx="1.722"
-                                  transform="translate(2.955 2.703)" fill="#fff"/>
-                            <rect id="矩形_20046" data-name="矩形 20046" width="3.444" height="3.444" rx="1.722"
-                                  transform="translate(9.154 2.703)" fill="#fff"/>
-                            <rect id="矩形_20047" data-name="矩形 20047" width="3.444" height="3.444" rx="1.722"
-                                  transform="translate(15.353 2.703)" fill="#fff"/>
-                        </g>
-                        <g id="记录-2" data-name="记录">
-                            <rect id="矩形_20062" data-name="矩形 20062" width="165.314" height="103.321" rx="16"
-                                  fill="#f7f9ff"/>
-                            <path id="矩形_131-2" data-name="矩形 131"
-                                  d="M6,0H159.314a6,6,0,0,1,6,6v5.6a0,0,0,0,1,0,0H0a0,0,0,0,1,0,0V6A6,6,0,0,1,6,0Z"
-                                  fill="url(#linear-gradient)"/>
-                            <rect id="矩形_139-2" data-name="矩形 139" width="3.444" height="3.444" rx="1.722"
-                                  transform="translate(4.333 4.08)" fill="#fff"/>
-                            <rect id="矩形_20046-2" data-name="矩形 20046" width="3.444" height="3.444" rx="1.722"
-                                  transform="translate(10.532 4.08)" fill="#fff"/>
-                            <rect id="矩形_20047-2" data-name="矩形 20047" width="3.444" height="3.444" rx="1.722"
-                                  transform="translate(16.731 4.08)" fill="#fff"/>
-                        </g>
-                        <rect id="矩形_130" data-name="矩形 130" width="33.799" height="82.469" rx="6"
-                              transform="translate(6.414 15.821)" fill="#fff"/>
-                        <rect id="矩形_20294" data-name="矩形 20294" width="110.86" height="82.469" rx="6"
-                              transform="translate(46.973 15.821)" fill="#fff"/>
-                        <rect id="矩形_20293" data-name="矩形 20293" width="128.435" height="3.38" rx="1.69"
-                              transform="translate(32.315 4.173)" fill="#fff" opacity="0.4"/>
-                        <rect id="矩形_19933" data-name="矩形 19933" width="24.335" height="22.983" rx="2"
-                              transform="translate(11.359 21.072)" fill="url(#linear-gradient-2)"/>
-                        <rect id="矩形_19935" data-name="矩形 19935" width="24.335" height="5.408" rx="2.704"
-                              transform="translate(11.359 52.124)" fill="url(#linear-gradient-2)"/>
-                        <rect id="矩形_20295" data-name="矩形 20295" width="24.335" height="5.408" rx="2.704"
-                              transform="translate(11.359 62.392)" fill="url(#linear-gradient-2)"/>
-                        <rect id="矩形_20296" data-name="矩形 20296" width="24.335" height="5.408" rx="2.704"
-                              transform="translate(11.359 72.66)" fill="url(#linear-gradient-2)"/>
-                        <rect id="矩形_20297" data-name="矩形 20297" width="14.923" height="5.408" rx="2.704"
-                              transform="translate(11.359 82.928)" fill="url(#linear-gradient-2)"/>
-                        <g id="组_20017" data-name="组 20017" transform="translate(66.808 25.465)">
-                            <rect id="矩形_19860" data-name="矩形 19860" width="65" height="65"
-                                  transform="translate(-0.164 0.226)" fill="#fff"/>
-                            <ellipse id="椭圆_10133" data-name="椭圆 10133" cx="25" cy="6" rx="25" ry="6"
-                                     transform="translate(7.836 50.226)" fill="#a6bff9" opacity="0.143"/>
-                            <g id="组_19258" data-name="组 19258" transform="translate(3.844 3.126)">
-                                <g id="组_19254" data-name="组 19254" transform="translate(0 0)">
-                                    <path id="路径_18525" data-name="路径 18525"
-                                          d="M8.79,5.109,29.152,0a1.422,1.422,0,0,1,1.422,1.422v18.49a1.422,1.422,0,0,1-1.422,1.422L8.79,26.443a1.422,1.422,0,0,1-1.422-1.422V6.531A1.422,1.422,0,0,1,8.79,5.109Z"
-                                          transform="translate(20.071 26.002)" fill="url(#linear-gradient-7)"/>
-                                    <path id="路径_18526" data-name="路径 18526"
-                                          d="M29.152,5.109,8.79,0A1.422,1.422,0,0,0,7.367,1.422v18.49A1.422,1.422,0,0,0,8.79,21.334l20.362,5.109a1.422,1.422,0,0,0,1.422-1.422V6.531A1.422,1.422,0,0,0,29.152,5.109Z"
-                                          transform="translate(-0.701 26.002)" fill="url(#linear-gradient-8)"/>
-                                    <path id="路径_18532" data-name="路径 18532"
-                                          d="M24.579,4.036,8.491,0A1.124,1.124,0,0,0,7.367,1.124V15.732a1.124,1.124,0,0,0,1.124,1.124l16.088,4.036A1.124,1.124,0,0,0,25.7,19.769V5.16A1.124,1.124,0,0,0,24.579,4.036Z"
-                                          transform="translate(1.735 28.778)" fill="#fff"/>
-                                    <path id="路径_18527" data-name="路径 18527"
-                                          d="M377.279,192.543l-20.848,5.544-22.92-5.544,20.421-4.807Z"
-                                          transform="translate(-326.635 -166.541)" fill="url(#radial-gradient)"/>
-                                    <path id="路径_18528" data-name="路径 18528"
-                                          d="M330.818,194.355l-6.976,5.2,23.072,6.722,6.9-6.3Z"
-                                          transform="translate(-323.842 -168.453)" fill="#dde7ff"/>
-                                    <path id="路径_18529" data-name="路径 18529"
-                                          d="M344.3,194.492l7.027,5.52-19.26,5.235-8.228-5.235Z"
-                                          transform="translate(-293.875 -168.492)" fill="url(#linear-gradient-9)"/>
-                                    <path id="路径_18530" data-name="路径 18530"
-                                          d="M364.381,176.965a.5.5,0,0,1-.068-1c.2-.028.42-.066.649-.114a.5.5,0,1,1,.2.979c-.252.052-.492.095-.715.126A.5.5,0,0,1,364.381,176.965Zm3.182-.832a.5.5,0,0,1-.162-.973c.709-.243,1.487-.537,2.311-.873a.5.5,0,1,1,.378.926c-.843.344-1.638.645-2.365.894A.5.5,0,0,1,367.562,176.133Zm4.725-1.917a.5.5,0,0,1-.208-.955c.772-.352,1.567-.732,2.238-1.07a.5.5,0,1,1,.45.893c-.682.343-1.489.729-2.273,1.087A.5.5,0,0,1,372.287,174.217Zm4.035-2.873a.4.4,0,0,0-.388-.089,4.718,4.718,0,0,1-2.741-.345.5.5,0,1,1,.48-.877,3.855,3.855,0,0,0,2.154.228.5.5,0,0,1,.121,0,5.688,5.688,0,0,0-.107-1.8.5.5,0,1,1,.984-.178A5.563,5.563,0,0,1,376.8,171,.5.5,0,0,1,376.322,171.344Zm1.982-.968a.5.5,0,0,1-.261-.927,11.329,11.329,0,0,0,1.878-1.476.5.5,0,0,1,.69.724,12.323,12.323,0,0,1-2.047,1.606A.5.5,0,0,1,378.3,170.376Zm-5.538-1.674a.5.5,0,0,1-.468-.677,2.673,2.673,0,0,1,.151-.332,3.229,3.229,0,0,1,2.185-1.388.5.5,0,0,1,.143.99,2.265,2.265,0,0,0-1.45.877,1.671,1.671,0,0,0-.094.207A.5.5,0,0,1,372.766,168.7Zm9.25-1.787a.5.5,0,0,1-.389-.813,21.581,21.581,0,0,0,1.422-1.977.5.5,0,0,1,.852.523,22.139,22.139,0,0,1-1.5,2.08A.5.5,0,0,1,382.016,166.915Z"
-                                          transform="translate(-335.622 -152.674)" fill="#99b6f8"/>
-                                    <rect id="矩形_19856" data-name="矩形 19856" width="14.336" height="1.434" rx="0.717"
-                                          transform="translate(11.314 42.488) rotate(13)" fill="#dde7fe"/>
-                                    <rect id="矩形_19857" data-name="矩形 19857" width="14.336" height="1.434" rx="0.717"
-                                          transform="translate(11.314 39.621) rotate(13)" fill="#dde7fe"/>
-                                    <rect id="矩形_19858" data-name="矩形 19858" width="14.336" height="1.434" rx="0.717"
-                                          transform="translate(11.314 36.754) rotate(13)" fill="#dde7fe"/>
-                                    <path id="路径_18533" data-name="路径 18533"
-                                          d="M71.678,68.529,74.6,69.792l1.42-9.458L66.088,66.17l2.6,1.23,6.294-5.724-5.053,6.305-.067,2.683Z"
-                                          transform="translate(-21.02 -60.334)" fill="#99b6f8"/>
+        <svg xmlns="http://www.w3.org/2000/svg" width="334" height="238" viewBox="0 0 334 238">
+            <g id="暂无内容-大" transform="translate(-294 -691)">
+                <g id="组_20031" data-name="组 20031" transform="translate(-10)">
+                    <rect id="矩形_20295" data-name="矩形 20295" width="334" height="238" transform="translate(304 691)"
+                        fill="rgba(255,255,255,0)" />
+                    <g id="组_20030" data-name="组 20030" transform="translate(-214.846 2.602)">
+                        <g id="插画" transform="translate(389.281 667.799)">
+                            <g id="底" transform="translate(142.565 33.598)">
+                                <path id="背景"
+                                    d="M4637.062,989.23c3.9-4.993,13.694-26.562,55.615-26.738,21.926,2.128,40.051,22.732,50.669,42.267s49.948,22.466,64.323,26.149,41.032,22.908,32.388,57.483-49.909,29.16-82.371,47.808-45.439,26.561-84.586,21.856c-20.6-4.352-34.527-18.29-31.253-38.8,1.556-10.4,11.786-29.471,13.7-43.448s-19.941-44.825-23.009-51.928C4627.98,1014.239,4633.166,994.224,4637.062,989.23Z"
+                                    transform="translate(-4572.545 -948.179)" fill="#edf2fd" />
+                                <rect id="矩形_20289" data-name="矩形 20289" width="47.472" height="8.289" rx="4.144"
+                                    transform="translate(18.461 56.514)" fill="#edf2fd" />
+                                <rect id="矩形_20290" data-name="矩形 20290" width="47.472" height="8.289" rx="4.144"
+                                    transform="translate(42.574 79.873)" fill="#edf2fd" />
+                                <rect id="矩形_20291" data-name="矩形 20291" width="47.472" height="8.289" rx="4.144"
+                                    transform="translate(220.405 162.761)" fill="#edf2fd" />
+                                <rect id="矩形_20292" data-name="矩形 20292" width="47.472" height="8.289" rx="4.144"
+                                    transform="translate(258.835 140.155)" fill="#edf2fd" />
+                                <g id="组_20015" data-name="组 20015" transform="translate(275.597 90.239) rotate(-90)">
+                                    <rect id="矩形_20286" data-name="矩形 20286" width="6.975" height="1.162" rx="0.581"
+                                        transform="translate(6.975 4.069) rotate(180)" fill="#99b6f8" />
+                                    <rect id="矩形_20286-2" data-name="矩形 20286" width="6.975" height="1.162" rx="0.581"
+                                        transform="translate(4.069) rotate(90)" fill="#99b6f8" />
                                 </g>
-                                <circle id="椭圆_10131" data-name="椭圆 10131" cx="1.792" cy="1.792" r="1.792"
-                                        transform="translate(15.269 17.928)" fill="#fff"/>
-                                <path id="椭圆_10131_-_轮廓" data-name="椭圆 10131 - 轮廓"
-                                      d="M1.792,1a.792.792,0,1,0,.792.792A.793.793,0,0,0,1.792,1m0-1A1.792,1.792,0,1,1,0,1.792,1.792,1.792,0,0,1,1.792,0Z"
-                                      transform="translate(15.269 17.928)" fill="#99b6f8"/>
-                                <circle id="椭圆_10132" data-name="椭圆 10132" cx="1.075" cy="1.075" r="1.075"
-                                        transform="translate(9.535 16.495)" fill="#fff"/>
-                                <path id="椭圆_10132_-_轮廓" data-name="椭圆 10132 - 轮廓"
-                                      d="M1.075,0A1.075,1.075,0,1,1,0,1.075,1.075,1.075,0,0,1,1.075,0Z"
-                                      transform="translate(9.535 16.495)" fill="#99b6f8"/>
-                                <g id="组_19257" data-name="组 19257" transform="translate(13.119 9.327)">
-                                    <path id="直线_188" data-name="直线 188"
-                                          d="M3.584.7H0A.7.7,0,0,1-.7,0,.7.7,0,0,1,0-.7H3.584a.7.7,0,0,1,.7.7A.7.7,0,0,1,3.584.7Z"
-                                          transform="translate(0 1.792)" fill="#99b6f8"/>
-                                    <path id="直线_189" data-name="直线 189"
-                                          d="M3.584.7H0A.7.7,0,0,1-.7,0,.7.7,0,0,1,0-.7H3.584a.7.7,0,0,1,.7.7A.7.7,0,0,1,3.584.7Z"
-                                          transform="translate(1.792 0) rotate(90)" fill="#99b6f8"/>
+                                <rect id="矩形_20286-3" data-name="矩形 20286" width="9.042" height="1.507" rx="0.754"
+                                    transform="translate(5.275 78.743) rotate(90)" fill="#99b6f8" />
+                                <rect id="矩形_20286-4" data-name="矩形 20286" width="9.042" height="1.507" rx="0.754"
+                                    transform="translate(0 82.511)" fill="#99b6f8" />
+                                <g id="椭圆_10195" data-name="椭圆 10195" transform="translate(29.011 34.662)" fill="none"
+                                    stroke="#99b6f8" strokeWidth="2" opacity="0.999">
+                                    <circle cx="5.275" cy="5.275" r="5.275" stroke="none" />
+                                    <circle cx="5.275" cy="5.275" r="4.275" fill="none" />
+                                </g>
+                                <g id="矩形_20287" data-name="矩形 20287" transform="translate(225.566 54.265) rotate(-45)"
+                                    fill="none" stroke="#99b6f8" strokeWidth="2">
+                                    <rect width="9.042" height="9.042" rx="1" stroke="none" />
+                                    <rect x="1" y="1" width="7.042" height="7.042" fill="none" />
+                                </g>
+                                <g id="矩形_20288" data-name="矩形 20288" transform="translate(53.198 116.371) rotate(-45)"
+                                    fill="none" stroke="#99b6f8" strokeWidth="2">
+                                    <rect width="6.028" height="6.028" rx="1" stroke="none" />
+                                    <rect x="1" y="1" width="4.028" height="4.028" fill="none" />
+                                </g>
+                                <g id="椭圆_10196" data-name="椭圆 10196" transform="translate(194.786)" fill="none"
+                                    stroke="#99b6f8" strokeWidth="2" opacity="0.999">
+                                    <circle cx="3.768" cy="3.768" r="3.768" stroke="none" />
+                                    <circle cx="3.768" cy="3.768" r="2.768" fill="none" />
+                                </g>
+                                <g id="椭圆_10197" data-name="椭圆 10197" transform="translate(29.011 165.775)" fill="none"
+                                    stroke="#99b6f8" strokeWidth="2" opacity="0.999">
+                                    <circle cx="3.768" cy="3.768" r="3.768" stroke="none" />
+                                    <circle cx="3.768" cy="3.768" r="2.768" fill="none" />
+                                </g>
+                                <g id="组_20016" data-name="组 20016" transform="translate(213.247 201.567) rotate(-90)">
+                                    <rect id="矩形_20286-5" data-name="矩形 20286" width="6.975" height="1.162" rx="0.581"
+                                        transform="translate(6.975 4.069) rotate(180)" fill="#99b6f8" />
+                                    <rect id="矩形_20286-6" data-name="矩形 20286" width="6.975" height="1.162" rx="0.581"
+                                        transform="translate(4.069) rotate(90)" fill="#99b6f8" />
+                                </g>
+                            </g>
+                            <g id="记录" transform="translate(217.875 94.967)">
+                                <path id="路径_18121" data-name="路径 18121"
+                                    d="M12.285,0H171.993a12.285,12.285,0,0,1,12.285,12.285v90.6a12.285,12.285,0,0,1-12.285,12.285H12.285A12.285,12.285,0,0,1,0,102.889v-90.6A12.285,12.285,0,0,1,12.285,0Z"
+                                    transform="translate(0 0)" fill="#dde7ff" />
+                                <path id="矩形_131" data-name="矩形 131"
+                                    d="M6,0H178.279a6,6,0,0,1,6,6v6.935a0,0,0,0,1,0,0H0a0,0,0,0,1,0,0V6A6,6,0,0,1,6,0Z"
+                                    transform="translate(0 0)" fill="#6487d9" />
+                                <rect id="矩形_139" data-name="矩形 139" width="3.839" height="3.839" rx="1.92"
+                                    transform="translate(3.294 3.013)" fill="#fff" />
+                                <rect id="矩形_20046" data-name="矩形 20046" width="3.839" height="3.839" rx="1.92"
+                                    transform="translate(10.204 3.013)" fill="#fff" />
+                                <rect id="矩形_20047" data-name="矩形 20047" width="3.839" height="3.839" rx="1.92"
+                                    transform="translate(17.115 3.013)" fill="#fff" />
+                            </g>
+                            <g id="记录-2" data-name="记录" transform="translate(207.893 86.968)">
+                                <rect id="矩形_20062" data-name="矩形 20062" width="184.279" height="115.174" rx="16"
+                                    fill="#f7f9ff" />
+                                <path id="矩形_131-2" data-name="矩形 131"
+                                    d="M6,0H178.279a6,6,0,0,1,6,6v6.935a0,0,0,0,1,0,0H0a0,0,0,0,1,0,0V6A6,6,0,0,1,6,0Z"
+                                    fill="#3666d6" />
+                                <rect id="矩形_139-2" data-name="矩形 139" width="3.839" height="3.839" rx="1.92"
+                                    transform="translate(4.83 4.548)" fill="#fff" />
+                                <rect id="矩形_20046-2" data-name="矩形 20046" width="3.839" height="3.839" rx="1.92"
+                                    transform="translate(11.74 4.548)" fill="#fff" />
+                                <rect id="矩形_20047-2" data-name="矩形 20047" width="3.839" height="3.839" rx="1.92"
+                                    transform="translate(18.65 4.548)" fill="#fff" />
+                            </g>
+                            <rect id="矩形_130" data-name="矩形 130" width="37.676" height="91.93" rx="6"
+                                transform="translate(215.042 104.604)" fill="#fff" />
+                            <rect id="矩形_20294" data-name="矩形 20294" width="123.578" height="91.93" rx="6"
+                                transform="translate(260.253 104.604)" fill="#fff" />
+                            <rect id="矩形_20293" data-name="矩形 20293" width="143.169" height="3.768" rx="1.884"
+                                transform="translate(243.914 91.62)" fill="#fff" opacity="0.4" />
+                            <rect id="矩形_19933" data-name="矩形 19933" width="27.127" height="25.62" rx="2"
+                                transform="translate(220.555 110.458)" fill="#dde7ff" />
+                            <rect id="矩形_19935" data-name="矩形 19935" width="27.127" height="6.028" rx="3.014"
+                                transform="translate(220.555 148.887)" fill="#dde7ff" />
+                            <rect id="矩形_19936" data-name="矩形 19936" width="27.127" height="6.028" rx="3.014"
+                                transform="translate(220.555 159.437)" fill="#dde7ff" />
+                            <rect id="矩形_19938" data-name="矩形 19938" width="27.127" height="6.028" rx="3.014"
+                                transform="translate(220.555 169.986)" fill="#dde7ff" />
+                            <rect id="矩形_19939" data-name="矩形 19939" width="13.563" height="6.028" rx="3.014"
+                                transform="translate(220.555 180.535)" fill="#dde7ff" />
+                            <path id="路径_17905" data-name="路径 17905"
+                                d="M20.358,21.966l-9.43-10.172v2.289H9.107V9.83H20.241a3.922,3.922,0,1,1,0,7.843h-.65L17.9,15.846h2.328a2.088,2.088,0,0,0,0-4.175H13.288L21.2,20.184l1.613,1.782Zm-4.774-4.3h-4.65v4.305H9.1V15.859h4.767l1.7,1.834Z"
+                                transform="translate(217.487 107.367)" fill="#3666d6" />
+                            <g id="组_20029" data-name="组 20029" transform="translate(288.281 117.197)">
+                                <g id="组_19489" data-name="组 19489" transform="translate(0 21.504)">
+                                    <path id="路径_17624" data-name="路径 17624"
+                                        d="M1.678,0h21.4a2,2,0,0,1,1.952,1.676l1.3,4.407H0V1.678A1.678,1.678,0,0,1,1.678,0Z"
+                                        transform="translate(0 0)" fill="#3666d6" />
+                                    <path id="路径_18530" data-name="路径 18530"
+                                        d="M0,0H52.232A1.678,1.678,0,0,1,53.91,1.678V32.3a1.678,1.678,0,0,1-1.678,1.678H1.678A1.678,1.678,0,0,1,0,32.3Z"
+                                        transform="translate(0 6.083)" fill="#f0f4ff" />
+                                </g>
+                                <g id="组_20021" data-name="组 20021" transform="translate(29.143)">
+                                    <path id="路径_17649" data-name="路径 17649"
+                                        d="M4.784,9.237a.147.147,0,0,1,0-.294c.1,0,.195,0,.29,0h0a.147.147,0,0,1,0,.294c-.1,0-.2,0-.3,0ZM3.9,9.211H3.894L3.6,9.19A.147.147,0,0,1,3.609,8.9h.012c.1.008.195.014.29.02a.147.147,0,0,1-.009.294Zm2.054-.034a.147.147,0,0,1-.015-.293c.1-.01.193-.022.288-.034a.147.147,0,1,1,.039.291c-.1.013-.2.025-.3.036ZM2.733,9.1l-.02,0c-.1-.013-.2-.027-.293-.041a.147.147,0,0,1,.022-.292l.022,0,.289.041a.147.147,0,0,1-.019.293Zm4.383-.115a.147.147,0,0,1-.034-.29c.094-.022.188-.047.279-.072A.147.147,0,0,1,7.44,8.9c-.095.026-.192.051-.29.074A.142.142,0,0,1,7.116,8.983ZM1.574,8.9a.123.123,0,0,1-.029,0l-.29-.06a.147.147,0,1,1,.062-.287l.285.059a.147.147,0,0,1-.029.291ZM.429,8.637a.144.144,0,0,1-.039-.005C.208,8.582.107,8.55.1,8.549a.147.147,0,0,1,.088-.281h0s.1.032.277.08a.147.147,0,0,1-.039.289Zm7.8-.016a.147.147,0,0,1-.057-.283c.088-.037.176-.077.261-.118a.147.147,0,1,1,.127.265c-.089.043-.182.084-.274.124A.145.145,0,0,1,8.233,8.621Zm1.03-.563a.147.147,0,0,1-.084-.268c.078-.055.155-.112.229-.17a.147.147,0,1,1,.181.231c-.079.062-.16.122-.243.18A.145.145,0,0,1,9.263,8.059Zm.877-.778a.147.147,0,0,1-.11-.244c.063-.071.124-.144.182-.219A.147.147,0,0,1,10.444,7c-.062.08-.127.158-.194.233A.146.146,0,0,1,10.14,7.281Zm.667-.965a.145.145,0,0,1-.069-.017.147.147,0,0,1-.072-.089l-.182.018h-.012a.147.147,0,0,1-.012-.293c.1-.008.191-.018.287-.03a.131.131,0,0,1,.03,0l.028-.06a.147.147,0,1,1,.267.124c-.042.091-.088.182-.134.27A.147.147,0,0,1,10.807,6.316ZM9.591,6.249H9.586c-.1,0-.2-.009-.3-.017a.147.147,0,0,1,.023-.293c.095.008.192.013.287.016a.147.147,0,0,1-.005.294Zm-1.166-.14a.154.154,0,0,1-.03,0c-.1-.021-.2-.044-.293-.069a.147.147,0,1,1,.074-.284c.091.024.185.046.279.066a.147.147,0,0,1-.03.291Zm3.206-.067a.147.147,0,0,1-.034-.29c.093-.022.187-.046.28-.071a.147.147,0,1,1,.078.283c-.1.027-.194.051-.29.074A.14.14,0,0,1,11.631,6.042ZM7.309,5.748a.15.15,0,0,1-.063-.014,2.142,2.142,0,0,1-.216-.117l-.062-.043a.147.147,0,1,1,.174-.237l.047.032a1.758,1.758,0,0,0,.183.1.147.147,0,0,1-.063.28Zm5.444-.055a.147.147,0,0,1-.053-.284c.089-.034.179-.071.268-.108a.147.147,0,1,1,.114.27c-.092.039-.185.076-.277.112A.153.153,0,0,1,12.753,5.694Zm-1.505-.465a.157.157,0,0,1-.042-.006.147.147,0,0,1-.1-.183c.027-.09.052-.184.076-.277a.147.147,0,0,1,.285.071c-.024.1-.051.2-.079.289A.147.147,0,0,1,11.248,5.228ZM13.821,5.2a.147.147,0,0,1-.069-.277c.084-.045.17-.092.254-.139a.147.147,0,1,1,.145.255c-.087.049-.174.1-.261.144A.15.15,0,0,1,13.821,5.2ZM6.506,4.921a.148.148,0,0,1-.13-.078c-.047-.089-.091-.184-.13-.28a.147.147,0,1,1,.272-.111,2.746,2.746,0,0,0,.118.253.147.147,0,0,1-.061.2A.143.143,0,0,1,6.506,4.921Zm8.32-.325a.147.147,0,0,1-.083-.268c.079-.054.159-.11.238-.166a.147.147,0,1,1,.171.239c-.081.058-.163.115-.244.17A.145.145,0,0,1,14.827,4.6Zm-3.339-.518h-.019a.147.147,0,0,1-.127-.165c.012-.094.023-.191.033-.287a.147.147,0,1,1,.292.029c-.01.1-.021.2-.034.3A.147.147,0,0,1,11.488,4.079Zm4.28-.186a.147.147,0,0,1-.093-.261c.074-.061.149-.124.223-.187a.147.147,0,1,1,.191.223c-.075.065-.152.129-.228.191A.144.144,0,0,1,15.767,3.893Zm-9.6-.09a.147.147,0,0,1-.146-.132C6.011,3.569,6,3.466,6,3.364a.147.147,0,0,1,.145-.149h0A.147.147,0,0,1,6.3,3.36c0,.093.007.187.017.279a.147.147,0,0,1-.13.162Zm10.477-.692a.147.147,0,0,1-.1-.253c.069-.066.139-.135.208-.2a.147.147,0,1,1,.208.207c-.07.07-.141.14-.212.208A.146.146,0,0,1,16.645,3.111Zm-5.1-.2a.148.148,0,0,1-.146-.132,2.34,2.34,0,0,0-.046-.273.147.147,0,1,1,.286-.066,2.658,2.658,0,0,1,.051.307.147.147,0,0,1-.13.162ZM6.267,2.639a.159.159,0,0,1-.041-.005.148.148,0,0,1-.1-.182c.028-.1.062-.2.1-.292a.147.147,0,0,1,.273.108c-.034.087-.065.176-.09.265A.147.147,0,0,1,6.267,2.639Zm11.195-.372a.147.147,0,0,1-.109-.246c.065-.071.13-.144.194-.217A.147.147,0,1,1,17.768,2c-.065.074-.131.149-.2.221A.146.146,0,0,1,17.462,2.266Zm-6.316-.45a.147.147,0,0,1-.121-.063,2.157,2.157,0,0,0-.171-.215.147.147,0,0,1,.218-.2,2.531,2.531,0,0,1,.194.244.147.147,0,0,1-.036.2A.145.145,0,0,1,11.146,1.816ZM6.794,1.595a.145.145,0,0,1-.088-.03.147.147,0,0,1-.029-.206l.011-.014a2.3,2.3,0,0,1,.194-.224.147.147,0,0,1,.209.207,1.914,1.914,0,0,0-.169.194l-.01.013A.148.148,0,0,1,6.794,1.595Zm11.43-.224a.144.144,0,0,1-.092-.032.147.147,0,0,1-.023-.206c.06-.075.121-.152.181-.229a.147.147,0,0,1,.232.181c-.061.077-.122.156-.184.232A.145.145,0,0,1,18.224,1.371Zm-7.953-.325a.144.144,0,0,1-.07-.018A2.778,2.778,0,0,0,9.95.907a.147.147,0,0,1,.114-.271c.1.04.189.085.278.134a.147.147,0,0,1-.07.276ZM7.715.887A.147.147,0,0,1,7.658.6,2.8,2.8,0,0,1,7.951.5a.147.147,0,0,1,.082.282,2.355,2.355,0,0,0-.261.093A.158.158,0,0,1,7.715.887ZM9.156.7H9.139C9.047.686,8.953.68,8.86.677a.147.147,0,0,1,0-.294h0c.1,0,.205.01.307.021A.147.147,0,0,1,9.156.7ZM18.935.435A.146.146,0,0,1,18.816.2l.1-.141a.147.147,0,1,1,.24.17l-.1.143A.147.147,0,0,1,18.935.435Z"
+                                        transform="translate(0 18.168) rotate(-19)" fill="#97aee3" />
+                                    <g id="组_20023" data-name="组 20023" transform="translate(11.647 4.066) rotate(-22)">
+                                        <path id="路径_17650" data-name="路径 17650" d="M5.736,0,4.141,9.428,0,7.648Z"
+                                            transform="translate(5.083 0.013)" fill="#f5c05d" />
+                                        <path id="路径_17651" data-name="路径 17651"
+                                            d="M1.937,7.654l-.7,1.906L0,6.873,7.709,0Z" transform="translate(3.146 0)"
+                                            fill="#c69438" />
+                                        <path id="路径_17652" data-name="路径 17652" d="M3.146,6.82,0,5.712,10.8,0Z"
+                                            transform="translate(0 0.05)" fill="#f5c05d" />
+                                    </g>
                                 </g>
                             </g>
                         </g>
@@ -189,83 +143,34 @@ export const LargeNull = () => {
 
 export const SmallNull = () => {
     return (
-        <svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90">
-            <defs>
-                <linearGradient id="linear-gradient" x1="1" y1="0.5" x2="0.08" y2="0.646"
-                                gradientUnits="objectBoundingBox">
-                    <stop offset="0" stopColor="#dde7ff"/>
-                    <stop offset="1" stopColor="#99b6f8"/>
-                </linearGradient>
-                <linearGradient id="linear-gradient-2" x1="0.978" y1="0.613" x2="0" y2="0.481"
-                                gradientUnits="objectBoundingBox">
-                    <stop offset="0" stopColor="#f0f5ff"/>
-                    <stop offset="1" stopColor="#dde7ff"/>
-                </linearGradient>
-                <radialGradient id="radial-gradient" cx="0.468" cy="0" r="0.5" gradientUnits="objectBoundingBox">
-                    <stop offset="0" stopColor="#99b6f8"/>
-                    <stop offset="1" stopColor="#3666d6"/>
-                </radialGradient>
-                <linearGradient id="linear-gradient-3" x1="0.467" y1="0.258" x2="0.654" y2="0.709"
-                                gradientUnits="objectBoundingBox">
-                    <stop offset="0" stopColor="#c6d7ff"/>
-                    <stop offset="1" stopColor="#dde7ff"/>
-                </linearGradient>
-            </defs>
-            <g id="组_19260" data-name="组 19260" transform="translate(-518 -370)">
-                <rect id="矩形_19860" data-name="矩形 19860" width="90" height="90" transform="translate(518 370)"
-                      fill="#fff"/>
-                <ellipse id="椭圆_10133" data-name="椭圆 10133" cx="35.5" cy="7.5" rx="35.5" ry="7.5"
-                         transform="translate(528 441)" fill="#a6bff9" opacity="0.143"/>
-                <g id="组_19258" data-name="组 19258" transform="translate(-0.697 -3.988)">
-                    <g id="组_19254" data-name="组 19254" transform="translate(161.355 215.476)">
-                        <path id="路径_18525" data-name="路径 18525"
-                              d="M9.352,7.127,37.758,0a1.984,1.984,0,0,1,1.984,1.984V27.779a1.984,1.984,0,0,1-1.984,1.984L9.352,36.89a1.984,1.984,0,0,1-1.984-1.984V9.111A1.984,1.984,0,0,1,9.352,7.127Z"
-                              transform="translate(393.253 198.788)" fill="url(#linear-gradient)"/>
-                        <path id="路径_18526" data-name="路径 18526"
-                              d="M37.758,7.127,9.352,0A1.984,1.984,0,0,0,7.367,1.984V27.779a1.984,1.984,0,0,0,1.984,1.984L37.758,36.89a1.984,1.984,0,0,0,1.984-1.984V9.111A1.984,1.984,0,0,0,37.758,7.127Z"
-                              transform="translate(364.275 198.788)" fill="url(#linear-gradient-2)"/>
-                        <path id="路径_18532" data-name="路径 18532"
-                              d="M31.379,5.631,8.935,0A1.568,1.568,0,0,0,7.367,1.568v20.38a1.568,1.568,0,0,0,1.568,1.568l22.444,5.631a1.568,1.568,0,0,0,1.568-1.568V7.2A1.568,1.568,0,0,0,31.379,5.631Z"
-                              transform="translate(367.673 202.659)" fill="#fff"/>
-                        <path id="路径_18527" data-name="路径 18527"
-                              d="M394.572,194.443l-29.085,7.734-31.976-7.734L362,187.736Z"
-                              transform="translate(38.424 4.345)" fill="url(#radial-gradient)"/>
-                        <path id="路径_18528" data-name="路径 18528"
-                              d="M333.575,194.354l-9.732,7.248,32.188,9.378,9.62-8.79Z"
-                              transform="translate(38.5 4.293)" fill="#dde7ff"/>
-                        <path id="路径_18529" data-name="路径 18529" d="M352.388,194.492l9.8,7.7-26.869,7.3-11.479-7.3Z"
-                              transform="translate(80.307 4.292)" fill="url(#linear-gradient-3)"/>
+        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+            <g id="暂无内容-小" transform="translate(-508 -232)">
+                <g id="组_19491" data-name="组 19491" transform="translate(132.212 -3057.667)">
+                    <g id="组_19489" data-name="组 19489" transform="translate(389 3333.349)">
+                        <path id="路径_17624" data-name="路径 17624"
+                            d="M2.885,0h36.78c1.593,0,2.787.937,3.355,2.882l2.234,7.575H0V2.885A2.885,2.885,0,0,1,2.885,0Z"
+                            transform="translate(0 0)" fill="#3666d6" />
                         <path id="路径_18530" data-name="路径 18530"
-                              d="M366.7,181.238a.5.5,0,0,1-.132-.982c.715-.2,1.506-.446,2.352-.741a.5.5,0,1,1,.33.944c-.867.3-1.68.559-2.416.761A.5.5,0,0,1,366.7,181.238Zm4.819-1.665a.5.5,0,0,1-.185-.965c.735-.293,1.506-.615,2.293-.957a.5.5,0,0,1,.4.917c-.8.346-1.577.672-2.322.969A.5.5,0,0,1,371.516,179.573Zm4.678-2.031a.5.5,0,0,1-.212-.953c.779-.363,1.553-.737,2.239-1.081a.5.5,0,0,1,.448.894c-.694.348-1.477.726-2.264,1.093A.5.5,0,0,1,376.194,177.542Zm4.31-2.632a.5.5,0,0,1-.4-.8,3.4,3.4,0,0,0,.653-2.052.5.5,0,0,1,1,.029q-.006.2-.024.4l.02-.007a9.449,9.449,0,0,0,2.116-1.062.5.5,0,0,1,.548.836,10.443,10.443,0,0,1-2.342,1.173.5.5,0,0,1-.492-.1,4.041,4.041,0,0,1-.68,1.39A.5.5,0,0,1,380.5,174.91Zm-1.221-1.069a5.122,5.122,0,0,1-2.6-.575.5.5,0,0,1,.507-.862,4.237,4.237,0,0,0,2.161.437h0a.5.5,0,0,1,0,1Zm-3.414-2.713-.043,0a.5.5,0,0,1-.455-.541,3.936,3.936,0,0,1,.44-1.491,3.191,3.191,0,0,1,.919-.988.5.5,0,1,1,.594.8,2.278,2.278,0,0,0-.635.662,2.9,2.9,0,0,0-.323,1.1A.5.5,0,0,1,375.869,171.127Zm10.319-.4a.5.5,0,0,1-.337-.87,24.035,24.035,0,0,0,1.718-1.743.5.5,0,1,1,.745.667,25.044,25.044,0,0,1-1.79,1.816A.5.5,0,0,1,386.187,170.726Zm-5.219-.734a.5.5,0,0,1-.49-.4l-.032-.156c-.148-.725-.5-1.115-1.064-1.193a.5.5,0,0,1,.136-.991,2.231,2.231,0,0,1,1.908,1.983l.033.161a.5.5,0,0,1-.491.6Zm8.622-3.055a.5.5,0,0,1-.4-.8c.871-1.152,1.4-2,1.4-2.011a.5.5,0,0,1,.852.523c-.022.036-.552.9-1.455,2.091A.5.5,0,0,1,389.59,166.937Z"
-                              transform="translate(38.083 14.466)" fill="#99b6f8"/>
-                        <rect id="矩形_19856" data-name="矩形 19856" width="20" height="2" rx="1"
-                              transform="translate(378.126 221.787) rotate(13)" fill="#dde7fe"/>
-                        <rect id="矩形_19857" data-name="矩形 19857" width="20" height="2" rx="1"
-                              transform="translate(378.126 217.787) rotate(13)" fill="#dde7fe"/>
-                        <rect id="矩形_19858" data-name="矩形 19858" width="20" height="2" rx="1"
-                              transform="translate(378.126 213.787) rotate(13)" fill="#dde7fe"/>
-                        <path id="路径_18533" data-name="路径 18533"
-                              d="M73.886,71.767l4.071,1.762,1.981-13.195-13.85,8.141,3.634,1.716L78.5,62.206,71.453,71l-.094,3.743Z"
-                              transform="translate(359.128 102.178)" fill="#99b6f8"/>
+                            d="M0,0H89.787a2.885,2.885,0,0,1,2.885,2.885V55.531a2.885,2.885,0,0,1-2.885,2.885H2.885A2.885,2.885,0,0,1,0,55.531Z"
+                            transform="translate(0 10.457)" fill="#f0f4ff" />
                     </g>
-                    <circle id="椭圆_10131" data-name="椭圆 10131" cx="2.5" cy="2.5" r="2.5" transform="translate(545 403)"
-                            fill="#fff"/>
-                    <path id="椭圆_10131_-_轮廓" data-name="椭圆 10131 - 轮廓"
-                          d="M2.5,1A1.5,1.5,0,1,0,4,2.5,1.5,1.5,0,0,0,2.5,1m0-1A2.5,2.5,0,1,1,0,2.5,2.5,2.5,0,0,1,2.5,0Z"
-                          transform="translate(545 403)" fill="#99b6f8"/>
-                    <circle id="椭圆_10132" data-name="椭圆 10132" cx="1.5" cy="1.5" r="1.5" transform="translate(537 401)"
-                            fill="#fff"/>
-                    <path id="椭圆_10132_-_轮廓" data-name="椭圆 10132 - 轮廓"
-                          d="M1.5,1a.5.5,0,1,0,.5.5A.5.5,0,0,0,1.5,1m0-1A1.5,1.5,0,1,1,0,1.5,1.5,1.5,0,0,1,1.5,0Z"
-                          transform="translate(537 401)" fill="#99b6f8"/>
-                    <g id="组_19257" data-name="组 19257" transform="translate(8.5 10)">
-                        <path id="直线_188" data-name="直线 188"
-                              d="M5,.7H0A.7.7,0,0,1-.7,0,.7.7,0,0,1,0-.7H5a.7.7,0,0,1,.7.7A.7.7,0,0,1,5,.7Z"
-                              transform="translate(533.5 383.5)" fill="#99b6f8"/>
-                        <path id="直线_189" data-name="直线 189"
-                              d="M5,.7H0A.7.7,0,0,1-.7,0,.7.7,0,0,1,0-.7H5a.7.7,0,0,1,.7.7A.7.7,0,0,1,5,.7Z"
-                              transform="translate(536 381) rotate(90)" fill="#99b6f8"/>
+                    <g id="组_20021" data-name="组 20021" transform="translate(-9.211 112.379)">
+                        <path id="路径_17649" data-name="路径 17649"
+                            d="M565.233,6346.651a.253.253,0,0,1,0-.506c.167,0,.335,0,.5-.007h.007a.252.252,0,0,1,.006.5c-.168,0-.34.007-.511.008Zm-1.514-.044H563.7c-.168-.01-.339-.022-.509-.036a.253.253,0,0,1,.02-.5h.02c.167.014.335.025.5.035a.253.253,0,0,1-.015.5Zm3.531-.06a.253.253,0,0,1-.026-.5c.166-.018.332-.037.494-.059a.252.252,0,1,1,.067.5c-.167.022-.338.043-.509.061Zm-5.542-.136-.034,0c-.167-.022-.337-.046-.5-.071a.253.253,0,0,1,.037-.5l.038,0c.165.025.332.048.5.07a.253.253,0,0,1-.033.5Zm7.534-.2a.253.253,0,0,1-.058-.5c.162-.039.323-.08.48-.124a.253.253,0,0,1,.135.487c-.163.045-.331.088-.5.128A.243.243,0,0,1,569.242,6346.214Zm-9.527-.134a.216.216,0,0,1-.05-.005c-.166-.033-.334-.068-.5-.1a.253.253,0,1,1,.107-.494c.162.035.327.069.491.1a.253.253,0,0,1-.049.5Zm-1.967-.46a.243.243,0,0,1-.067-.009c-.314-.085-.488-.14-.495-.142a.253.253,0,0,1,.152-.482h0s.173.055.476.138a.252.252,0,0,1-.066.5Zm13.415-.027a.253.253,0,0,1-.1-.486c.152-.064.3-.132.449-.2a.253.253,0,1,1,.219.456c-.153.074-.312.145-.472.212A.25.25,0,0,1,571.163,6345.593Zm1.77-.967a.253.253,0,0,1-.144-.46c.134-.094.267-.192.394-.292a.252.252,0,1,1,.312.4c-.135.106-.276.21-.418.309A.251.251,0,0,1,572.932,6344.625Zm1.507-1.338a.253.253,0,0,1-.189-.42c.108-.122.213-.248.313-.376a.252.252,0,0,1,.4.311c-.107.137-.219.271-.333.4A.251.251,0,0,1,574.44,6343.288Zm1.147-1.659a.251.251,0,0,1-.242-.183c-.1.012-.209.021-.313.03h-.021a.252.252,0,0,1-.021-.5c.163-.014.329-.031.493-.051a.23.23,0,0,1,.052,0l.049-.1a.253.253,0,1,1,.458.213c-.073.157-.151.313-.231.464A.253.253,0,0,1,575.586,6341.629Zm-2.09-.114h-.009c-.171-.006-.345-.016-.515-.029a.253.253,0,0,1,.039-.5c.163.013.329.022.494.028a.253.253,0,0,1-.009.5Zm-2-.241a.274.274,0,0,1-.052,0c-.17-.036-.339-.076-.5-.119a.253.253,0,1,1,.127-.489c.157.041.318.079.48.113a.252.252,0,0,1-.052.5Zm5.511-.116a.252.252,0,0,1-.058-.5c.16-.038.322-.079.481-.123a.252.252,0,1,1,.133.487c-.165.046-.333.088-.5.127A.238.238,0,0,1,577,6341.158Zm-7.43-.5a.262.262,0,0,1-.109-.024,3.755,3.755,0,0,1-.371-.2c-.035-.023-.071-.048-.107-.074a.252.252,0,1,1,.3-.407l.081.056a3.025,3.025,0,0,0,.315.17.253.253,0,0,1-.109.481Zm9.358-.094a.253.253,0,0,1-.091-.489c.153-.059.308-.122.461-.186a.252.252,0,1,1,.2.465c-.158.066-.318.131-.476.192A.259.259,0,0,1,578.932,6340.56Zm-2.588-.8a.262.262,0,0,1-.072-.01.252.252,0,0,1-.17-.314c.046-.155.09-.316.13-.477a.253.253,0,0,1,.49.123c-.042.168-.088.335-.136.5A.252.252,0,0,1,576.344,6339.76Zm4.423-.042a.253.253,0,0,1-.119-.476c.145-.077.292-.158.437-.24a.253.253,0,1,1,.25.439c-.149.084-.3.168-.449.248A.258.258,0,0,1,580.768,6339.718Zm-12.574-.486a.253.253,0,0,1-.224-.135c-.081-.154-.157-.315-.224-.48a.253.253,0,1,1,.468-.191,4.751,4.751,0,0,0,.2.435.253.253,0,0,1-.105.342A.25.25,0,0,1,568.194,6339.232Zm14.3-.558a.252.252,0,0,1-.142-.461c.136-.092.274-.188.41-.285a.253.253,0,0,1,.293.412c-.139.1-.28.2-.42.292A.248.248,0,0,1,582.5,6338.674Zm-5.739-.89-.033,0a.253.253,0,0,1-.218-.284c.021-.162.04-.328.057-.494a.253.253,0,1,1,.5.049c-.017.171-.036.344-.058.511A.252.252,0,0,1,576.757,6337.784Zm7.357-.32a.253.253,0,0,1-.16-.448c.128-.1.256-.213.383-.321a.252.252,0,1,1,.329.383c-.13.111-.261.222-.391.328A.249.249,0,0,1,584.114,6337.464Zm-16.5-.155a.253.253,0,0,1-.251-.226c-.019-.175-.029-.353-.031-.527a.253.253,0,0,1,.25-.256h0a.253.253,0,0,1,.252.25c0,.159.011.321.029.48a.253.253,0,0,1-.224.278Zm18.01-1.189a.253.253,0,0,1-.175-.435c.119-.114.239-.232.357-.35a.252.252,0,1,1,.357.357c-.12.121-.243.241-.364.357A.251.251,0,0,1,585.622,6336.12Zm-8.761-.351a.254.254,0,0,1-.251-.226,4.007,4.007,0,0,0-.078-.469.253.253,0,1,1,.492-.113,4.543,4.543,0,0,1,.088.527.253.253,0,0,1-.224.278Zm-9.078-.461a.266.266,0,0,1-.07-.009.254.254,0,0,1-.173-.313c.048-.169.106-.337.171-.5a.253.253,0,0,1,.47.186c-.059.149-.111.3-.155.455A.253.253,0,0,1,567.783,6335.308Zm19.243-.64a.252.252,0,0,1-.187-.422c.111-.122.223-.248.333-.374a.253.253,0,1,1,.38.333c-.112.127-.226.256-.339.38A.252.252,0,0,1,587.027,6334.668Zm-10.857-.774a.252.252,0,0,1-.207-.108,3.737,3.737,0,0,0-.295-.37.253.253,0,0,1,.375-.339,4.313,4.313,0,0,1,.334.42.253.253,0,0,1-.207.4Zm-7.481-.379a.253.253,0,0,1-.2-.4l.018-.025a3.938,3.938,0,0,1,.334-.384.253.253,0,0,1,.359.356,3.308,3.308,0,0,0-.29.333l-.017.023A.254.254,0,0,1,568.688,6333.514Zm19.648-.385a.248.248,0,0,1-.158-.056.252.252,0,0,1-.039-.354c.1-.129.208-.262.311-.394a.253.253,0,0,1,.4.311c-.1.133-.211.268-.315.4A.251.251,0,0,1,588.336,6333.129Zm-13.67-.559a.25.25,0,0,1-.121-.031,4.791,4.791,0,0,0-.432-.208.253.253,0,0,1,.2-.466c.164.069.325.146.478.229a.253.253,0,0,1-.121.475Zm-4.394-.273a.253.253,0,0,1-.1-.486,4.842,4.842,0,0,1,.5-.178.252.252,0,0,1,.141.485,4.1,4.1,0,0,0-.449.159A.265.265,0,0,1,570.271,6332.3Zm2.478-.326-.029,0c-.159-.018-.321-.028-.48-.032a.253.253,0,0,1,.005-.505h.005c.175,0,.352.017.527.036a.253.253,0,0,1-.028.5Zm16.809-.451a.252.252,0,0,1-.2-.4l.173-.242a.252.252,0,1,1,.412.292l-.175.245A.252.252,0,0,1,589.558,6331.521Z"
+                            transform="translate(-2139.453 -2589.283) rotate(-19)" fill="#97aee3" />
+                        <g id="组_20023" data-name="组 20023" transform="translate(-1183.834 422.407) rotate(-22)">
+                            <path id="路径_17650" data-name="路径 17650" d="M726.438,6272.966l-2.742,16.207-7.118-3.061Z"
+                                transform="translate(-213.113 -3087.042)" fill="#f5c05d" />
+                            <path id="路径_17651" data-name="路径 17651"
+                                d="M710.3,6286.059l-1.206,3.276-2.124-4.619,13.252-11.814Z"
+                                transform="translate(-206.835 -3087)" fill="#c69438" />
+                            <path id="路径_17652" data-name="路径 17652" d="M696.773,6284.875l-5.408-1.905,18.573-9.819Z"
+                                transform="translate(-196.637 -3087.163)" fill="#f5c05d" />
+                        </g>
                     </g>
+                </g>
+                <g id="边缘框" transform="translate(508 232)">
+                    <rect id="边缘框-2" data-name="边缘框" width="120" height="120" fill="none" />
                 </g>
             </g>
         </svg>

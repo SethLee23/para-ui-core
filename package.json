@@ -1,7 +1,7 @@
 {
   "name": "@para-ui/core",
   "private": false,
-  "version": "2.1.37",
+  "version": "2.1.42",
   "main": "./index.js",
   "typings": "./index.d.ts",
   "description": "Powered by Para FED",
@@ -28,6 +28,7 @@
     "rc-cascader": "2.1.2",
     "rc-collapse": "3.1.2",
     "rc-cropping": "1.0.1",
+    "rc-dialog": "8.9.0",
     "rc-drawer": "4.4.2",
     "rc-dropdown": "3.6.2",
     "rc-input-number": "7.3.4",
@@ -36,7 +37,7 @@
     "rc-pagination": "3.1.9",
     "rc-picker": "2.5.14",
     "rc-slider": "9.7.4",
-    "rc-steps": "4.1.4",
+    "rc-steps": "^4.1.4",
     "rc-switch": "3.2.2",
     "rc-tooltip": "5.1.1",
     "rc-tree": "4.2.2",
@@ -124,7 +125,7 @@
       "http://192.168.3.1:10000",
       "http://192.168.2.83:10000",
       "http://10.10.2.48:10000",
-      "http://10.10.2.252:5554"
+      "http://10.10.2.252:80"
     ]
   }
 }

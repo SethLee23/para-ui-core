@@ -40,6 +40,8 @@ const ParaStepper: FunctionComponent = () => {
             <CodeBox code={changeStepper} title={'步骤切换'} description={'通常配合内容及按钮使用，表示一个流程的处理进度。'}>
                 <Stepper steps={steps} activeStep={activeStep}/>
                 <Stepper mode={'icon'} steps={stepsWithIcon} activeStep={activeStep}/>
+                <br/>
+                <br/>
                 <div style={{textAlign: 'center'}}>
                     <Button disabled={activeStep === 0} onClick={handleBack} variant="outlined">
                         Back

@@ -8,7 +8,11 @@
 .paraui-help {
   display: inline-block;
   font-size: $medium;
-  color: $A5;
+  color: $D2;
+
+  &:hover {
+    color: $A5;
+  }
 
   .paraui-icon {
     font-size: inherit;

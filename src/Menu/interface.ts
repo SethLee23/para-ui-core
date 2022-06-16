@@ -47,6 +47,8 @@ export interface MenuChildrenProps {
     shrinkOthers?: boolean;
     /** 唯一值,内部属性,自动生成 */
     _paraui_menu_id?: string;
+    /** 是否第一级 */
+    _paraui_menu_first?: boolean;
 
     [name: string]: any;
 }

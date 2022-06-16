@@ -6,15 +6,13 @@
 @import "../../Styles/theme";
 
 .paraui-confirm {
+
+  .paraui-modal-body {
+    padding: 0;
+  }
+
   &-wrapper {
-    position: absolute;
-    top: 50%;
-    left: 50%;
     width: 416px;
-    transform: translate(-50%, -50%);
-    background-color: $B10;
-    box-shadow: $boxShadow;
-    border-radius: $radius;
     outline: none;
   }
 

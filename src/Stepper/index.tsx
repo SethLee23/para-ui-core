@@ -39,6 +39,8 @@ export interface StepperProps {
      * icon : Array<{ label: string, icon: ReactNode }>
      */
     steps?: StepItem[];
+
+    [name: string]: any;
 }
 
 export interface StepProps {

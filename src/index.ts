@@ -34,9 +34,6 @@ export * from './CollapseBox';
 export { default as ColorPicker } from './ColorPicker';
 export * from './ColorPicker';
 
-export { default as ComBox } from './ComBox';
-export * from './ComBox';
-
 export { default as ComboSelect } from './ComboSelect';
 export * from './ComboSelect';
 
@@ -157,8 +154,8 @@ export * from './Switch';
 export { default as Table } from './Table';
 export * from './Table';
 
-export { default as Tabs } from './Tabs';
-export * from './Tabs';
+export { default as Tabs } from './Tabs1';
+export * from './Tabs1';
 
 export { default as Tag } from './Tag';
 export * from './Tag';

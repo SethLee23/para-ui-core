@@ -152,6 +152,12 @@ export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 
     emptyProps?: EmptyProps;
     /** 自定义空数据节点 */
     notFoundContent?: ReactNode;
+    /** wrapperClassName */
+    wrapperClassName?: string;
+    /** wrapperStyle */
+    wrapperStyle?: React.CSSProperties;
+    /** 接口请求时显示loading */
+    showLoading?: boolean;
 
     [key: string]: any;
 }

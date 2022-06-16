@@ -23,21 +23,19 @@
     color: $D2;
   }
 
+  & > .paraui-querying-image {
+    line-height: 0;
+  }
+
   &-large {
-    .paraui-querying-image {
-      width: 320px;
-      height: 228px;
+    .paraui-querying-description {
+      margin-top: 24px;
     }
   }
 
   &-small {
-    .paraui-querying-image {
-      width: 90px;
-      height: 90px;
-    }
-
     .paraui-querying-description {
-      margin-top: 8px;
+      margin-top: 12px;
       font-size: $smallest;
     }
   }
