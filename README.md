@@ -1,3 +1,9 @@
+## 版本: 2.1.43
+
+     para-ui/core@2.1.43 发布
+       【Tree】修复内置操作按钮在抽屉上层级问题
+       【Button.SplitButton】下拉浮层防抖处理
+
 ## 版本: 2.1.42
 
      para-ui/core@2.1.42 发布
