@@ -31,6 +31,70 @@ const onClose = () => {
 </Drawer>
 `;
 
+export const drawerWithTitle = `
+import Drawer from '@para-ui/core/Drawer';
+import Button from '@para-ui/core/Button';
+
+const [open, setOpen] = React.useState<boolean>(false);
+
+const showDrawer = () => {
+    setOpen(true);
+};
+
+const onClose = () => {
+    setOpen(false);
+};
+
+<Button onClick={showDrawer}>
+    Open
+</Button>
+<Drawer onClose={onClose}
+        open={open}
+        title={'标题'}
+        onOk={onClose}
+        onCancel={onClose}
+        // extra={<>操作栏</>}
+>
+    <section style={{padding: 24}}>
+        <p>Some contents...</p>
+        <p>Some contents...</p>
+        <p>Some contents...</p>
+    </section>
+</Drawer>
+`;
+
+export const drawerRenderDom = `
+import Drawer from '@para-ui/core/Drawer';
+import Button from '@para-ui/core/Button';
+
+const [open, setOpen] = React.useState<boolean>(false);
+
+const showDrawer = () => {
+    setOpen(true);
+};
+
+const onClose = () => {
+    setOpen(false);
+};
+
+<Button onClick={showDrawer}>
+    Open
+</Button>
+<Drawer
+    open={open}
+    onClose={onClose}
+    getContainer={false}
+    style={{position: 'absolute'}}
+    destroyOnClose={true}
+>
+    <section style={{padding: 24}}>
+        <p>Some contents...</p>
+        <p>Some contents...</p>
+        <p>Some contents...</p>
+    </section>
+</Drawer>
+`;
+
 export const drawerPlace = `
 import Drawer from '@para-ui/core/Drawer';
 import RadioGroup from '@para-ui/core/RadioGroup';

@@ -5,7 +5,7 @@ import React from "react";
  * @date 2021/11/8 下午3:07
  * @description
  */
-type GetContainer = string | HTMLElement | (() => HTMLElement);
+type GetContainer = string | HTMLElement | (() => HTMLElement) | false;
 type ILevelMove = number | [number, number];
 type IPlacement = 'left' | 'top' | 'right' | 'bottom';
 
@@ -66,4 +66,20 @@ export interface DrawerProps {
     getContainer?: GetContainer;
     /** 关闭时销毁 */
     destroyOnClose?: boolean;
+    /** 标题 */
+    title?: React.ReactNode;
+    /** 抽屉右上角的操作区域 */
+    extra?: React.ReactNode;
+    /** 抽屉底部区域 */
+    footer?: React.ReactNode;
+    /** 是否显示右上角的操作区域 默认true */
+    showExtra?: boolean;
+    /** 内容节点 */
+    children?: React.ReactNode;
+    /** 确定回调 */
+    onOk?: () => void;
+    /** 取消回调 */
+    onCancel?: () => void;
+
+    [name: string]: any;
 }

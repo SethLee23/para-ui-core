@@ -12,6 +12,7 @@ type Item = { label: string, value: any, selected?: boolean; disabled?: boolean;
 
 //切换按钮组属性
 export interface ToggleButtonGroupProps {
+    type?: 'text' | 'outlined',
     /**
      * 类名
      */
@@ -24,6 +25,10 @@ export interface ToggleButtonGroupProps {
      * 是否互斥
      */
     exclusive?: boolean;
+    /**
+     * 是否可切换选中项
+     */
+    toggleable?: boolean;
     /**
      * 按钮组value
      */
@@ -42,8 +47,14 @@ export interface ToggleButtonGroupProps {
 
 //切换按钮组
 const ToggleButtonGroup: FunctionComponent<ToggleButtonGroupProps> = (props) => {
-    const {className, style, exclusive = false, data, value, onChange} = props;
-    const cls = clsx('paraui-togglebutton-group', className);
+    let {type = 'outlined', className, style, exclusive = false, toggleable = true, data, value, onChange} = props;
+
+    if (type === 'text' && !('exclusive' in props)) {
+        exclusive = true;
+    }
+    const cls = clsx('paraui-togglebutton-group', className, {
+        'paraui-togglebutton-group--text': type === 'text'
+    });
 
     //多选
     const handleChange = (evt: React.MouseEvent, buttonValue: any) => {
@@ -62,6 +73,11 @@ const ToggleButtonGroup: FunctionComponent<ToggleButtonGroupProps> = (props) => 
     //单选
     const handleExclusiveChange = (evt: React.MouseEvent, buttonValue: any) => {
         if (!onChange) return;
+        if (!toggleable) {
+            if (value === buttonValue) return;
+            onChange(evt, buttonValue);
+            return;
+        }
         onChange(evt, value === buttonValue ? null : buttonValue);
     };
 
@@ -85,6 +101,8 @@ const ToggleButtonGroup: FunctionComponent<ToggleButtonGroupProps> = (props) => 
                               {...rest}
                               style={style}
                               selected={hasSelected}
+                              autoToolTipOverflow={type !== 'text'}
+                              variant={type === 'text' ? 'text' : 'outlined'}
                               onClick={exclusive ? handleExclusiveChange : handleChange}>
                     {label}
                 </ToggleButton>

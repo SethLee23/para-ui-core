@@ -27,6 +27,30 @@ return (
 </style>
 `;
 
+export const showNumAutoBox = `
+import AutoBox from '@para-ui/core/AutoBox';
+
+const list = [
+    <Button variant={"outlined"}>按钮1</Button>,
+    <Button variant={"outlined"}>按钮2</Button>,
+    <Button variant={"outlined"}>按钮3</Button>,
+    <Button variant={"outlined"}>按钮4</Button>,
+    <Button variant={"outlined"}>按钮5</Button>,
+]
+
+return (
+    <AutoBox list={list} showNum={3}/>
+)
+
+<style>
+    .paraui-auto-box {
+        & > button {
+          margin-right: 10px;
+        }
+    }
+</style>
+`;
+
 export const customContentAutoBox = `
 import AutoBox from '@para-ui/core/AutoBox';
 

@@ -8,6 +8,9 @@
 
 .paraui-modal {
   & &-paper {
+    color: $D1;
+    box-shadow: $boxShadow;
+
     &-sm {
       width: 430px;
       max-height: 250px;
@@ -41,7 +44,7 @@
     &-close {
       position: absolute;
       top: 8px;
-      right: 12px;
+      right: 14px;
       border: none;
     }
   }

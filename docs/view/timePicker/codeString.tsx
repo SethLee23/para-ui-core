@@ -11,7 +11,18 @@ const onChange = (time: Moment | null, timeString: string) => {
     console.log(time, timeString);
 };
 
-<TimePicker onChange={onChange} defaultOpenValue={moment('00:00:00', 'HH:mm:ss')}/>
+<TimePicker onChange={onChange} defaultValue={moment('00:00:00', 'HH:mm:ss')}/>
+<TimePicker defaultValue={moment('00:00:00', 'HH:mm:ss')}
+            label={'必填'}
+            required={true}
+            labelTooltip={{tooltip: '帮助提示'}}
+            error={true}
+            helperText={'请选择'}
+/>
+<TimePicker defaultValue={moment('00:00:00', 'HH:mm:ss')}
+            label={'必填'}
+            labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
+/>
 `;
 
 export const stepTimePicker = `

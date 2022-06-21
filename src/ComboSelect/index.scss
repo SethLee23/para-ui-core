@@ -14,8 +14,9 @@
     padding: 0 12px;
     border: 1px solid $B6;
     border-radius: $radius;
-    transition: .3s;
+    background-color: $B10;
     cursor: pointer;
+    transition: .3s;
 
     &:hover {
       border-color: $B2;
@@ -34,21 +35,20 @@
 
     .paraui-comboselect-arrow {
       position: absolute;
-      top: 8px;
+      top: 7px;
       right: 12px;
       line-height: 0;
       transition: .3s;
-      color: $D2;
 
       svg {
-        color: inherit;
+        color: $D2;
         font-size: 20px;
       }
     }
 
     .paraui-comboselect-clear {
       position: absolute;
-      top: 8px;
+      top: 9px;
       right: 12px;
       opacity: 0;
       line-height: 0;
@@ -57,7 +57,7 @@
 
       svg {
         color: $D2;
-        font-size: $large;
+        font-size: $medium;
       }
     }
 
@@ -186,13 +186,6 @@
     }
   }
 
-  &-helpText {
-    padding: 8px 0 0 12px;
-    line-height: 1;
-    font-size: $small;
-    color: $C1;
-  }
-
   &-error {
     .paraui-comboselect-wrapper {
       border-color: $C1;
@@ -221,11 +214,13 @@
   &-disable-popup {
     border: 1px solid $B6;
     border-radius: $radius;
+    background-color: $B10;
 
     .paraui-comboselect-wrapper {
       border: none;
       border-bottom: 1px solid $B6;
-      border-radius: 0;
+      border-bottom-right-radius: 0;
+      border-bottom-left-radius: 0;
       cursor: default;
 
       &:hover {
@@ -234,14 +229,15 @@
     }
 
     .paraui-comboselect-disable-popover {
+      position: relative;
       box-shadow: none;
     }
   }
 
   &-popover, &-disable-popover {
     .paraui-comboselect-popover-wrapper {
+      position: relative;
       padding: 0;
-      margin: 0;
       max-width: none;
       color: initial;
       font-size: $small;
@@ -250,6 +246,7 @@
       background-color: $B10;
       border-radius: $radius;
       box-shadow: $boxShadow;
+      overflow: hidden;
     }
 
     .paraui-comboselect-search {
@@ -282,6 +279,10 @@
       }
     }
 
+    .paraui-comboselect-popover-scroll {
+      border-radius: $radius;
+    }
+
     .paraui-comboselect-table {
       height: 100%;
       padding-bottom: 10px;
@@ -292,7 +293,13 @@
     }
 
     .paraui-comboselect-tree {
-      padding: 8px 0;
+      height: 100%;
+      padding: 6px 7px;
+
+      .paraui-tree-empty {
+        height: 100%;
+        padding: 52px 0 73px 0;
+      }
     }
 
     .paraui-comboselect-actions {
@@ -323,73 +330,79 @@
       }
     }
 
-    .paraui-comboselect-popover-empty {
-      text-align: center;
-      font-size: $small;
-      color: $D1;
-      padding: 10px;
-    }
-  }
+    //.paraui-comboselect-popover-empty {
+    //  text-align: center;
+    //  font-size: $small;
+    //  color: $D1;
+    //  padding: 10px;
+    //}
 
-  //列表形式
-  &-list {
-    .paraui-tree-treenode {
-      width: 100%;
+    //列表形式
+    .paraui-comboselect-list {
+      padding: 8px 0;
 
-      .paraui-tree-switcher {
-        display: none;
+      .paraui-tree-empty {
+        padding: 50px 0 72px 0;
       }
 
-      .paraui-tree-checkbox {
-        display: none;
-      }
-
-      .paraui-tree-node-content-wrapper {
+      .paraui-tree-treenode {
         width: 100%;
-        margin: 0;
-        padding: 6px 28px 6px 12px;
 
-        &:hover {
-          background-color: $B8;
-          border-radius: 0;
+        .paraui-tree-switcher {
+          display: none;
         }
-      }
 
-      &-checkbox-checked {
-        .paraui-tree-node-content-wrapper {
-          position: relative;
-          color: $A5;
-
-          &::after {
-            position: absolute;
-            content: ' ';
-            width: 5px;
-            height: 10px;
-            right: 12px;
-            top: 50%;
-            transform: translateY(-50%) rotate(45deg);
-            border: 2px solid $A5;
-            border-top: 0;
-            border-left: 0;
-            border-bottom-right-radius: 2px;
-          }
+        .paraui-tree-checkbox {
+          display: none;
         }
-      }
 
-      &-disabled {
         .paraui-tree-node-content-wrapper {
+          width: 100%;
+          margin: 0;
+          padding: 6px 28px 6px 12px;
+
           &:hover {
-            background-color: transparent;
+            background-color: $B8;
+            border-radius: 0;
+          }
+        }
+
+        &-checkbox-checked {
+          .paraui-tree-node-content-wrapper {
+            position: relative;
+            color: $A5;
+
+            &::after {
+              position: absolute;
+              content: ' ';
+              width: 5px;
+              height: 10px;
+              right: 12px;
+              top: 50%;
+              transform: translateY(-50%) rotate(45deg);
+              border: 2px solid $A5;
+              border-top: 0;
+              border-left: 0;
+              border-bottom-right-radius: 2px;
+            }
+          }
+        }
+
+        &-disabled {
+          .paraui-tree-node-content-wrapper {
+            &:hover {
+              background-color: transparent;
+            }
           }
         }
       }
-    }
 
-    &-single {
-      .paraui-tree-treenode-checkbox-checked {
-        .paraui-tree-node-content-wrapper {
-          &::after {
-            display: none;
+      &-single {
+        .paraui-tree-treenode-checkbox-checked {
+          .paraui-tree-node-content-wrapper {
+            &::after {
+              display: none;
+            }
           }
         }
       }

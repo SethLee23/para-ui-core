@@ -31,4 +31,18 @@ import Switch from '@para-ui/core/Switch';
 <Switch loading defaultChecked/>
 `;
 
+export const switchWithText = `
+import Switch from '@para-ui/core/Switch';
+
+<Switch defaultChecked label={'启用'}/>
+<Switch label={'禁用'}/>
+`;
+
+export const switchWithHelp = `
+import Switch from '@para-ui/core/Switch';
+
+<Switch defaultChecked label={'启用'} labelTooltip={{tooltip: '帮助提示'}}/>
+<Switch label={'禁用'} labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
+`;
+
 

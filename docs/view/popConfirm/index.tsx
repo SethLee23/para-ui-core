@@ -7,6 +7,7 @@ import Title from '../../components/title';
 import {popConfirmCode} from './codeString';
 import apiData from './api';
 import './index.scss';
+import SelectInput from '@para-ui/core/SelectInput';
 
 //popConfirm
 const ParaPopConfirm: FunctionComponent = () => {
@@ -18,6 +19,20 @@ const ParaPopConfirm: FunctionComponent = () => {
     const handleCancel = () => {
         console.log(':::cancel');
     };
+    const list1: any[] = [
+        {
+            label: '选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1',
+            value: 1
+        },
+        {
+            label: 'casd234',
+            value: 'casd234'
+        },
+        {
+            label: 'casd434',
+            value: 'casd434'
+        },
+    ];
 
     return (
         <div className={'paraui-popConfirm-demo'}>
@@ -26,7 +41,15 @@ const ParaPopConfirm: FunctionComponent = () => {
                 <section className={'popConfirm-code'}>
                     <div>
                         <PopConfirm title={'are you sure to delete this task？'}
-                                    content={'Are you sure to delete this task?'}
+                                    content={<span>
+                                        <SelectInput
+                                            label="下拉输入"
+                                            placeholder="请选择"
+                                            list={list1}
+                                            multiple={true}
+                                            showSelect={false}
+                                        />
+                                    </span>}
                                     onOk={handleOk}
                                     onCancel={handleCancel}
                                     placement={'top-start'}
@@ -42,6 +65,7 @@ const ParaPopConfirm: FunctionComponent = () => {
                                     onCancel={handleCancel}
                                     placement={'top'}
                                     type={'success'}
+                                    showCancel={false}
                         >
                             <Button variant="outlined">top</Button>
                         </PopConfirm>

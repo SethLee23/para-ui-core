@@ -48,13 +48,22 @@ import Search from "@para-ui/icons/Search";
 <Button variant="contained" size={'medium'}>
     medium
 </Button>
-<Button variant="outlined" size={'small'}>
+<Button variant="contained" size={'small'}>
     small
 </Button>
 <Button.IconButton toolTipTitle={'search'} size={'large'}>
     <Search/>
 </Button.IconButton>
-<Button.IconButton variant={'outlined'} toolTipTitle={'search'} size={'medium'}>
+<Button.IconButton toolTipTitle={'search'} size={'medium'}>
+    <Search/>
+</Button.IconButton>
+<Button.IconButton toolTipTitle={'search'} size={'small'}>
+    <Search/>
+</Button.IconButton>
+<Button.IconButton variant={'text'} toolTipTitle={'search'} size={'large'}>
+    <Search/>
+</Button.IconButton>
+<Button.IconButton variant={'text'} toolTipTitle={'search'} size={'medium'}>
     <Search/>
 </Button.IconButton>
 <Button.IconButton variant={'text'} toolTipTitle={'search'} size={'small'}>
@@ -111,6 +120,34 @@ import Off from "@para-ui/icons/Off";
 <Button.IconButton variant={'outlined'} danger>
     <Off/>
 </Button.IconButton>
+`;
+
+export const splitButton = `
+import Button from '@para-ui/core/Button';
+
+<Button.SplitButton
+    options={[
+        {
+            value: '1',
+            label: 'btn1',
+            type: '1'
+        },
+        {
+            value: '2',
+            label: 'btn2',
+            type: '2',
+            disabled: true
+        },
+        {
+            value: '3',
+            label: 'btn3',
+            type: '3'
+        }
+    ]}
+    onClick={(option: any, evt?: any) => {
+        console.log(option);
+    }}
+/>
 `;
 
 

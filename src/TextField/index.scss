@@ -6,18 +6,6 @@
   font-weight: $normal;
   display: inline-block;
   width: 100%;
-  padding-bottom: 20px;
-
-  & > .text-field-label {
-    color: $D2;
-    margin-bottom: 8px;
-    display: inline-block;
-
-    & > .text-field-required {
-      margin-left: 2px;
-      color: $C1;
-    }
-  }
 
   & > .text-field-content {
     border: 1px solid;
@@ -50,8 +38,28 @@
 
     & > .text-field-content-within {
       position: relative;
-      width: 100%;
+      //width: 100%;
       display: flex;
+      flex-grow: 1;
+
+      & > .clean-up-icon {
+        display: flex;
+        height: 100%;
+        align-items: center;
+        margin-right: 12px;
+        cursor: pointer;
+
+        & svg {
+          color: $D2;
+          font-size: 16px;
+        }
+
+        &:hover {
+          & svg {
+            color: $B2;
+          }
+        }
+      }
 
       & > .right-icon {
         display: flex;
@@ -62,6 +70,14 @@
         color: $D2;
         position: relative;
         z-index: 1;
+
+        &.right-icon-password {
+          &:hover {
+            & svg {
+              color: $B2;
+            }
+          }
+        }
 
         & svg {
           color: $D2;
@@ -160,16 +176,19 @@
     }
   }
 
-  & > .text-field-error-text {
-    margin: 8px 0 0 0;
-    padding-left: 12px;
-    line-height: 1;
+  // 存在清空按钮
+  &.text-field-clean-up {
   }
 
   // 多行
   &.text-field-multiline {
     & > .text-field-content {
       & .text-field-content-within {
+
+        & > .clean-up-icon {
+          display: none;
+        }
+
         & > .length-limit {
           position: absolute;
           height: 22px;
@@ -238,10 +257,6 @@
 
   // 错误样式
   &.text-field-error {
-    & > .text-field-error-text {
-      color: $C1;
-    }
-
     & > .text-field-content {
       border-color: $C1 !important;
 
@@ -462,6 +477,13 @@
           }
         }
       }
+    }
+  }
+
+  // 有下拉值
+  &.paraui-text-field-select-data {
+    &.paraui-tooltip {
+      padding: 8px 0;
     }
   }
 }

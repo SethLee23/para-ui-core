@@ -3,7 +3,7 @@
 * @param {number | undefined} progress 方法入参说明
 * @return {numner} 百分比值
 */
-export function validProgress(progress: number | undefined) {
+export function validProgress(progress: number | number[] | undefined) {
   if (!progress || progress < 0) {
     return 0;
   }

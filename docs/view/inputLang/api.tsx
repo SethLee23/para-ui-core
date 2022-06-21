@@ -33,6 +33,11 @@ const apiData: RowsData = [
         type: 'ReactNode'
     },
     {
+        name: 'labelTooltip',
+        desc: '提示语配置,看表单label组件用法',
+        type: 'LabelTooltipProps'
+    },
+    {
         name: 'placeholder',
         desc: '提示语',
         type: 'string'

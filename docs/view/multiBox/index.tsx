@@ -45,7 +45,7 @@ const ParaMultiBox: FunctionComponent = () => {
     }
 
     return (
-        <div className={'paraui-multi-box-demo'}>
+        <div className={'paraui-multi-box-demo paraui-form'}>
             <Title name={'多值框'}>代码演示</Title>
             <CodeBox
                 code={basicMultiBox}
@@ -74,6 +74,14 @@ const ParaMultiBox: FunctionComponent = () => {
                     label={'多值框'}
                     error={true}
                     helperText={'请输入'}
+                />
+                <MultiBox
+                    label={'多值框'}
+                    labelTooltip={{tooltip: '帮助提示'}}
+                />
+                <MultiBox
+                    label={'多值框'}
+                    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
                 />
             </CodeBox>
             <CodeBox

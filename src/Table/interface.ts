@@ -4,6 +4,8 @@
  * @description 表格
  */
 import React, {ReactNode} from 'react';
+import {EmptyProps} from "../Empty";
+import {OperateBtnProps} from "../OperateBtn";
 
 /** 任意类型 */
 export interface Anyjson {
@@ -35,6 +37,8 @@ export interface HeadDataProps {
     sort?: boolean;
     /** 渲染函数 (跟表格tableCell参数互斥) */
     render?: (item: any) => ReactNode;
+    /** 渲染操作列按钮 */
+    operateBtnRender?: (item: any) => OperateBtnProps;
     /** 对齐方式 */
     align?: any;
     /** 是否过滤 */
@@ -45,8 +49,34 @@ export interface HeadDataProps {
     enums?: any[];
     /** 是否显示字段 */
     selected?: boolean;
+    /** 滚动定位方向, 必须配合width使用 */
+    fixed?: 'left' | 'right';
+    /** 宽度 */
+    width?: string | number;
+    /** 超出内容显示文字还是dom */
+    beyondText?: boolean,
 
     [name: string]: any;
+}
+
+/** 固定列位置信息 */
+export interface PosFixedProps {
+    /** 是否存在左边定位 */
+    leftBol?: boolean;
+    /** 是否存在右边定位 */
+    rightBol?: boolean;
+    /*left?: {
+        [name:string]: {
+            last: boolean,
+            width: number
+        }
+    },
+    right?: {
+        [name:string]: {
+            last: boolean,
+            width: number
+        }
+    }*/
 }
 
 /** 表格头部跟表格主题 文件公用参数 */
@@ -75,6 +105,10 @@ export interface TableHeadBodyPublicProps {
     orderTypeArr?: OrderType[];
     /** 是否排序 */
     sortTable?: boolean;
+    /** 定位位置 */
+    posFixed?: PosFixedProps;
+    /** 超出内容显示文字还是dom */
+    beyondText?: boolean,
 }
 
 /** 表格参数 */
@@ -83,6 +117,8 @@ export interface TableProps extends TableHeadBodyPublicProps {
     className?: string;
     /** style */
     style?: React.CSSProperties;
+    /** 空状态属性 */
+    emptyProps?: EmptyProps;
     /** 刷新表格 */
     refresh?: any;
     /** 请求地址 */
@@ -123,6 +159,12 @@ export interface TableProps extends TableHeadBodyPublicProps {
     checkRememberPage?: boolean;
     /** 选择框禁用 */
     disabledArr?: Array<string | number>;
+    /** 选择框禁用时的状态 true 选中, false不选中, null 不显示 */
+    disabledArrStatus?: {
+        [name: string]: true | false | null
+    };
+    /** 超出内容显示文字还是dom */
+    beyondText?: boolean,
     /** 是否过滤 */
     filter?: boolean;
     /** 排序 多个/单个 */
@@ -133,6 +175,8 @@ export interface TableProps extends TableHeadBodyPublicProps {
     formatter?: (row: any, item: any, val: any, index: number) => ReactNode;
     /** 用来计算表格行数 */
     lineHeight?: number;
+    /** 表格每列没设置宽度的默认宽度, 默认80 */
+    lineWidth?: number;
     /** 是否自动计算表格函数 */
     autoSize?: boolean;
     /** 加载更多 */

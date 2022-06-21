@@ -1,0 +1,19 @@
+/**
+* @author linhd
+* @date 2021/11/1 20:28
+* @description 表单错误提示
+*/
+@import "../Styles/theme";
+
+.paraui-helper-text {
+  font-family: $font-family;
+  font-size: 12px;
+  font-weight: $normal;
+  padding-left: 12px;
+  line-height: 20px;
+  color: $D2;
+
+  &.paraui-helper-text-error {
+    color: $C1;
+  }
+}

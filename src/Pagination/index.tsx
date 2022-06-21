@@ -106,7 +106,9 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
     }, [currentRowsPerPage])
 
     useEffect(() => {
-        if (page !== pageCom) setPageCom(page);
+        if (page !== pageCom) {
+            setPageCom(page);
+        }
     }, [page])
 
     useEffect(() => {
@@ -118,7 +120,8 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
 
     useEffect(() => {
         const num: number = Math.ceil(total / currentRowsPerPageCom);
-        setTotalPage(num || 1);
+        // props.page 防止外部传入自定义页面,设置无效(表格分页)
+        setTotalPage(num || (props.page || 1));
     }, [currentRowsPerPageCom, total])
 
     useEffect(() => {
@@ -292,6 +295,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
                     value={currentRowsPerPageCom}
                     list={rowsPerPageCom}
                     onChange={clickRowsPerPage}
+                    allowClear={false}
                 />
             </div>
         )

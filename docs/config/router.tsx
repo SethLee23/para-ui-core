@@ -42,13 +42,24 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         // 数据录入
         {label: '数据录入', type: 'router', path: '/dataEntry',},
         {
+            label: '表单',
+            type: 'router',
+            path: '/dataEntry/form',
+            component: lazy(() => import('../view/form'))
+        },
+        {
             label: '输入框',
             type: 'router',
             path: '/dataEntry/textField',
             component: lazy(() => import('../view/textField'))
         },
         {label: '下拉框', type: 'router', path: '/dataEntry/select', component: lazy(() => import('../view/select'))},
-        {label: '下拉输入', type: 'router', path: '/dataEntry/selectInput', component: lazy(() => import('../view/selectInput'))},
+        {
+            label: '下拉输入',
+            type: 'router',
+            path: '/dataEntry/selectInput',
+            component: lazy(() => import('../view/selectInput'))
+        },
         {label: '单选框', type: 'router', path: '/dataEntry/radio', component: lazy(() => import('../view/radio'))},
         {label: '多选框', type: 'router', path: '/dataEntry/checkbox', component: lazy(() => import('../view/checkbox'))},
         {
@@ -88,6 +99,18 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             path: '/dataEntry/comboSelect',
             component: lazy(() => import('../view/comboSelect'))
         },
+        {
+            label: '穿梭框',
+            type: 'router',
+            path: '/dataEntry/transfer',
+            component: lazy(() => import('../view/transfer'))
+        },
+        {
+            label: '级联选择器',
+            type: 'router',
+            path: '/dataEntry/cascader',
+            component: lazy(() => import('../view/cascader'))
+        },
         {label: '开关', type: 'router', path: '/dataEntry/switch', component: lazy(() => import('../view/switch'))},
         {label: '滑动输入条', type: 'router', path: '/dataEntry/slider', component: lazy(() => import('../view/slider'))},
         {label: '上传', type: 'router', path: '/dataEntry/upload', component: lazy(() => import('../view/upload'))},
@@ -102,6 +125,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         // 数据展示
         {label: '数据展示', type: 'router', path: '/dataDisplay',},
         {label: '表格', type: 'router', path: '/dataDisplay/table', component: lazy(() => import('../view/table'))},
+        {label: '表格操作按钮', type: 'router', path: '/dataDisplay/operateBtn', component: lazy(() => import('../view/operateBtn'))},
         {label: '树形控件', type: 'router', path: '/dataDisplay/tree', component: lazy(() => import('../view/tree'))},
         {label: '标签页', type: 'router', path: '/dataDisplay/tabs', component: lazy(() => import('../view/tabs'))},
         {label: '标签', type: 'router', path: '/dataDisplay/tag', component: lazy(() => import('../view/tag'))},
@@ -116,6 +140,12 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             type: 'router',
             path: '/dataDisplay/collapse',
             component: lazy(() => import('../view/collapse'))
+        },
+        {
+            label: '折叠容器',
+            type: 'router',
+            path: '/dataDisplay/collapseBox',
+            component: lazy(() => import('../view/collapseBox'))
         },
         {label: '文字提示', type: 'router', path: '/dataDisplay/toolTip', component: lazy(() => import('../view/toolTip'))},
         {
@@ -137,7 +167,30 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             component: lazy(() => import('../view/autoBox'))
         },
         {label: '弹出框', type: 'router', path: '/dataDisplay/popover', component: lazy(() => import('../view/popover'))},
-        {label: '进度条', type: 'router', path: '/progress', component: lazy(() => import('../view/progress'))},
+        {
+            label: '表单组件标题',
+            type: 'router',
+            path: '/dataDisplay/label',
+            component: lazy(() => import('../view/label'))
+        },
+        {
+            label: '表单组件错误提示',
+            type: 'router',
+            path: '/dataDisplay/helperText',
+            component: lazy(() => import('../view/helperText'))
+        },
+        {
+            label: '空状态',
+            type: 'router',
+            path: '/dataDisplay/empty',
+            component: lazy(() => import('../view/empty'))
+        },
+        {
+            label: '查询中',
+            type: 'router',
+            path: '/dataDisplay/querying',
+            component: lazy(() => import('../view/querying'))
+        },
         // 反馈
         {label: '反馈', type: 'router', path: '/feedback',},
         {label: '全局提示', type: 'router', path: '/feedback/message', component: lazy(() => import('../view/message'))},
@@ -156,6 +209,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             path: '/feedback/notification',
             component: lazy(() => import('../view/notification'))
         },
+        {label: '进度条', type: 'router', path: '/feedback/progress', component: lazy(() => import('../view/progress'))},
         // 其它
         {label: '其它', type: 'router', path: '/other',},
         {label: 'loading', type: 'router', path: '/other/loading', component: lazy(() => import('../view/loading'))}

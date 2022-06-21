@@ -33,8 +33,12 @@ export interface SearchProps {
     btnIcon?: ReactNode;
     /** 输入框右侧图标 */
     rightIcon?: ReactNode;
+    /** 一直存在右侧图标 */
+    rightIconExist?: boolean;
     /** 是否显示输入框右侧图标 */
     showRightIcon?: boolean;
+    /** 是否显示清空按钮 */
+    allowClear?: boolean;
     /** 改变值 */
     onChange?: (val: string, event: React.ChangeEvent<HTMLInputElement>) => void;
     /** 失去焦点 */
@@ -49,6 +53,8 @@ export interface SearchProps {
     onClickBtn?: (val: string) => void;
     /** 点击输入框右侧按钮 */
     onClickRightIcon?: (val: string) => void;
+    /** 点击清空内容回调 */
+    onClear?: () => void;
     /** 回车事件 */
     onEnter?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
 }
@@ -67,6 +73,8 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
         value,
         rightIcon,
         showRightIcon = true,
+        allowClear = true,
+        rightIconExist = false,
         onChange,
         onBlur,
         onFocus,
@@ -74,7 +82,8 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
         onKeyUp,
         onClickBtn,
         onClickRightIcon,
-        onEnter
+        onEnter,
+        onClear
     } = props;
     const [valueCom, setValueCom] = useState<string>('');
 
@@ -83,6 +92,7 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
             setValueCom(props.defaultValue);
         }
     }, [])
+
     // 监听value
     useEffect(() => {
         if (value !== undefined) {
@@ -97,7 +107,6 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
     const clearIcon = () => {
         if (!showRightIcon) return '';
         if (rightIcon) return rightIcon;
-        return <CloseCircle />;
     }
 
     /**
@@ -113,7 +122,15 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
      * 点击输入框右侧按钮
      */
     const clickRightIcon = () => {
-        onClickRightIcon && onClickRightIcon(valueCom);
+        let val: string = valueCom;
+        // 显示右侧图标 且 没有自定义右侧图标 为清空按钮
+        if (showRightIcon && !rightIcon) {
+            if (props.value === undefined) {
+                val = '';
+                setValueCom('');
+            }
+        }
+        onClickRightIcon && onClickRightIcon(val);
     }
 
     /**
@@ -163,6 +180,8 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
         if (btnType) str += ' search-' + btnType;
         if (showBtn) str += ' search-showbtn';
         if (btnText) str += ' search-btntext';
+        if (valueCom) str += ' paraui-search-value';
+        if (rightIconExist) str += ' paraui-search-right-icon-exist';
         return str;
     }
 
@@ -188,6 +207,8 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
                 onKeyUp={onKeyUp}
                 onEnter={onEnter}
                 addonAfter={buttonDom()}
+                allowClear={allowClear}
+                onClear={onClear}
             />
             {
                 showBtn && btnType === 'outside' && <Button

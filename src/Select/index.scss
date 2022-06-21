@@ -4,21 +4,9 @@
   font-family: $font-family;
   font-size: $small;
   font-weight: $normal;
-  padding-bottom: 20px;
   display: inline-block;
   vertical-align: top;
   width: 100%;
-
-  & > .select-label {
-    display: inline-block;
-    margin-bottom: 8px;
-    color: $D2;
-
-    & > .select-required {
-      margin-left: 2px;
-      color: $C1;
-    }
-  }
 
   & > .select-content {
     line-height: 0;
@@ -71,6 +59,31 @@
         font-size: 20px;
         transition: all .3s;
         color: $D2;
+        opacity: 0;
+      }
+
+      & > .clean-up-icon {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+
+        & > svg {
+          font-size: 16px;
+          transition: all .3s;
+          color: $D2;
+        }
+
+        &:hover {
+          & > svg {
+            color: $B2;
+          }
+        }
       }
     }
 
@@ -78,7 +91,9 @@
     & > .radio-select-content {
       padding-left: 12px;
       font-size: $small;
-      line-height: 16px;
+      line-height: 1.43;
+      color: $D1;
+      word-break: break-all;
     }
 
     // 单选输入框
@@ -164,11 +179,67 @@
     }
   }
 
-  // 错误提示语
-  & > .select-error-text {
-    margin: 8px 0 0 0;
-    padding-left: 12px;
-    line-height: 1;
+  // 显示清空按钮
+  &.paraui-select-allow-clear {
+    & > .select-content {
+      padding-right: 40px;
+    }
+
+    // 有值
+    &.paraui-select-value {
+      & > .select-content {
+        &:hover {
+          & > .select-svg {
+            & > svg {
+              opacity: 0;
+              transition: all 0s;
+            }
+
+            & > .clean-up-icon {
+              opacity: 1;
+              transition: all .3s;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 超出换行
+  &.select-over-line {
+    &.select-small {
+      & > .select-content {
+        height: inherit;
+        min-height: 28px;
+      }
+    }
+
+    &.select-medium {
+      & > .select-content {
+        height: inherit;
+        min-height: 32px;
+      }
+    }
+
+    &.select-large {
+      & > .select-content {
+        height: inherit;
+        min-height: 36px;
+      }
+    }
+  }
+
+  // 显示下拉
+  &.select-show-select {
+    & > .select-content {
+      padding-right: 40px;
+
+      & > .select-svg {
+        & > svg {
+          opacity: 1;
+        }
+      }
+    }
   }
 
   // 禁用
@@ -201,10 +272,6 @@
   &.select-error {
     & > .select-content {
       border-color: $C1 !important;
-    }
-
-    & > .select-error-text {
-      color: $C1;
     }
   }
 
@@ -247,8 +314,8 @@
       }
 
       & > .radio-select-content {
-        padding-bottom: 5px;
-        padding-top: 5px;
+        padding-bottom: 3px;
+        padding-top: 3px;
       }
 
       & > .check-select-content {
@@ -286,8 +353,8 @@
       }
 
       & > .radio-select-content {
-        padding-bottom: 7px;
-        padding-top: 7px;
+        padding-bottom: 5px;
+        padding-top: 5px;
       }
 
       & > .check-select-content {
@@ -325,8 +392,8 @@
       }
 
       & > .radio-select-content {
-        padding-bottom: 9px;
-        padding-top: 9px;
+        padding-bottom: 7px;
+        padding-top: 7px;
       }
 
       & > .check-select-content {
@@ -349,53 +416,35 @@
       }
     }
   }
-
-  // 超出换行
-  &.select-over-line {
-    &.select-small {
-      & > .select-content {
-        height: inherit;
-        min-height: 28px;
-      }
-    }
-
-    &.select-medium {
-      & > .select-content {
-        height: inherit;
-        min-height: 32px;
-      }
-    }
-
-    &.select-large {
-      & > .select-content {
-        height: inherit;
-        min-height: 36px;
-      }
-    }
-  }
-
-  // 显示下拉
-  &.select-show-select {
-    & > .select-content {
-      padding-right: 40px;
-    }
-  }
 }
 
 .paraui-select-popover {
-  &.paraui-tooltip{
+  &.paraui-tooltip {
     & > div {
       max-width: none;
       padding: 0;
       background-color: white;
       box-shadow: $boxShadow;
       border-radius: $radius;
+      font-family: $font-family;
+      font-size: $small;
+      font-weight: $normal;
 
       & > span {
         color: white;
       }
 
       & .select-popover-content {
+        &.select-popover-content-search {
+          & > .select-popover-list {
+            padding-top: 0px;
+
+            & > .select-nodata {
+              margin-top: 58px;
+            }
+          }
+        }
+
         & > .select-popover-search {
           display: flex;
           align-items: center;
@@ -425,6 +474,7 @@
         }
 
         & > .select-popover-list {
+          padding: 8px 0;
           max-height: 300px;
           overflow: auto;
 
@@ -485,11 +535,10 @@
 
             // 禁用
             &.select-popover-list-item-disabled {
-              background-color: $B8 !important;
               cursor: not-allowed;
 
               & > .select-popover-list-item-label {
-                color: $D1 !important;
+                color: $D3 !important;
               }
             }
           }
@@ -512,7 +561,8 @@
             text-align: center;
             font-size: $small;
             color: $D1;
-            padding: 10px;
+            margin-top: 50px;
+            margin-bottom: 72px;
           }
         }
       }
@@ -610,7 +660,7 @@
 }
 
 .paraui-select-more-popover {
-  & > div:nth-of-type(3), & > div:nth-of-type(2) {
+  & > .paraui-popover-paper {
     margin-left: 20px;
   }
 

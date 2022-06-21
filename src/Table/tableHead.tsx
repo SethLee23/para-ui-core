@@ -4,26 +4,21 @@
  * @description 表格头部
  */
 import React, {FunctionComponent, useEffect, useState, useMemo} from 'react';
-import {
-    TableHead as MuiTableHead,
-    TableRow,
-    TableCell,
-    Popover
-} from '@material-ui/core';
+import TableHeadElement from './tableHeadElement';
+import TableRow from './trElement';
+import TableCell from './thElement';
+import Popover from '../Popover';
 import Checkbox from '../Checkbox';
 import Button from '../Button';
-import Screen from '@para-ui/icons/ScreenF';
-import SolidArrowUp from '@para-ui/icons/UpTriangleF';
-import SolidArrowDown from '@para-ui/icons/DownTriangleF';
-import Complete from '@para-ui/icons/CheckCircleF';
-import Panel from '@para-ui/icons/Panel';
-import Reset from '@para-ui/icons/RefreshLeftF';
 import AutoTips from '../AutoTips';
 import {TableHeadProps} from './tableHeadInterface';
 import {HeadDataProps} from './interface';
 import {DeepClone} from '@paraview/lib';
+import Screen from '@para-ui/icons/ScreenF';
+import SolidArrowUp from '@para-ui/icons/UpTriangleF';
+import SolidArrowDown from '@para-ui/icons/DownTriangleF';
+import Panel from '@para-ui/icons/Panel';
 import localeJson from './lang';
-import GlobalContext from "@para-ui/core/GlobalContext";
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 
 export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadProps) => {
@@ -48,12 +43,10 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         showColumns,
         hideShowColumns,
         outsideShowColumns,
-        fixedTable
+        fixedTable,
+        posFixed,
+        beyondText
     } = props;
-    const {
-        language,
-        locale
-    } = React.useContext(GlobalContext);
     const [indeterminate, setIndeterminate] = useState<boolean>(false); // 半选中
     const [checked, setChecked] = useState<boolean>(false); // 选中
     const [anchorElColums, setAnchorElColums] = useState<HTMLTableCellElement | HTMLButtonElement | null>(null); // 显示列定位元素
@@ -258,8 +251,20 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     // 复选框memo
     const TableCheckMemo = useMemo(() => {
         if (check) {
+            const handCls = (): string => {
+                let str: string = 'table-checkbox table-head-btn paraui-table-fixed-dom-left';
+                // 左边没有定位,且没有单选,没有嵌套表格
+                if (!posFixed?.leftBol && !radio && !expandable) {
+                    str += ' paraui-table-fixed-dom-left-last';
+                }
+                return str;
+            }
+
             return (
-                <TableCell align="center" className="table-checkbox">
+                <TableCell
+                    align="center"
+                    className={handCls()}
+                >
                     <Checkbox
                         indeterminate={indeterminate}
                         checked={checked}
@@ -267,25 +272,43 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 </TableCell>
             )
         }
-    }, [check, indeterminate, checked, selectAll])
+    }, [check, indeterminate, checked, selectAll, posFixed, radio, expandable])
 
     // 单选框memo
     const TableRadioMemo = useMemo(() => {
         if (radio) {
+            const handCls = (): string => {
+                let str: string = 'table-radio table-head-btn paraui-table-fixed-dom-left';
+                // 左边没有定位,没有嵌套表格
+                if (!posFixed?.leftBol && !expandable) {
+                    str += ' paraui-table-fixed-dom-left-last';
+                }
+                return str;
+            }
+
             return (
-                <TableCell align="center" className="table-radio"></TableCell>
+                <TableCell align="center" className={handCls()}></TableCell>
             )
         }
-    }, [radio])
+    }, [radio, posFixed, expandable])
 
     // 嵌套表格memo
     const TableExpandableMemo = useMemo(() => {
         if (expandable) {
+            const handCls = (): string => {
+                let str: string = 'table-expandable table-head-btn paraui-table-fixed-dom-left';
+                // 左边没有定位,没有嵌套表格
+                if (!posFixed?.leftBol) {
+                    str += ' paraui-table-fixed-dom-left-last';
+                }
+                return str;
+            }
             return (
-                <TableCell align="center" className="table-expandable"></TableCell>
+                <TableCell align="center"
+                    className={handCls()}></TableCell>
             )
         }
-    }, [expandable])
+    }, [expandable, posFixed])
 
     // 内容列memo
     const TableContentMemo = useMemo(() => {
@@ -296,16 +319,48 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             if (item.name && selectFilterCom[item.name] && selectFilterCom[item.name].length > 0) str += ' table-header-filter-select';
             return str;
         }
+        const handCls = (item: HeadDataProps): string => {
+            let str: string = '';
+            if (item.fixed) {
+                str = 'paraui-table-fixed-dom-' + item.fixed;
+                // 固定左边,判断是否是最后一个
+                if (item.fixed === 'left' && item.paraui_fixed_left_last) {
+                    str += ' paraui-table-fixed-dom-left-last';
+                }
+                // 固定右边,判断是否是第一个
+                if (item.fixed === 'right' && item.paraui_fixed_right_first) {
+                    str += ' paraui-table-fixed-dom-right-first';
+                }
+            }
+            return str;
+        }
+        const handStyle = (item: HeadDataProps) => {
+            let json: any = {
+                width: item.width
+            };
+            if (item.fixed && item.width) {
+                if (item.fixed === 'left') {
+                    json.left = item.paraui_left_width + 'px';
+                }
+                if (item.fixed === 'right') {
+                    json.right = item.paraui_right_width + 'px';
+                }
+            }
+            return {...json, ...item.style};
+        }
         return (
             headData.map((headCell: HeadDataProps, index: number) => (
                 <TableCell
+                    className={handCls(headCell)}
                     key={headCell.name || index}
                     align={headCell.align || align}
-                    style={{width: headCell.width, ...(headCell.style || {})}}>
+                    style={handStyle(headCell)}>
                     <div className={handCellClass(headCell)}>
                         <div className="table-header-title" onClick={createSortHandler(headCell.name, headCell)}>
                             <span className="table-header-title-label">
-                                <AutoTips>{headCell.label}</AutoTips>
+                                <AutoTips
+                                    beyondText={headCell.beyondText === undefined ? beyondText : headCell.beyondText}
+                                >{headCell.label}</AutoTips>
                             </span>
                             {
                                 sortTable && headCell.name && (headCell.sort !== false) && (
@@ -331,41 +386,66 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 </TableCell>
             ))
         )
-    }, [headData, sortTable, filter, orderFieldArr, orderTypeArr, align, filterHead, selectFilterCom])
+    }, [headData, sortTable, filter, orderFieldArr, orderTypeArr, align, filterHead, selectFilterCom, beyondText])
 
     // 操作栏memo
     const TableOperateMemo = useMemo(() => {
         if (operate) {
+            const handCls = (): string => {
+                let str: string = 'table-operate paraui-table-fixed-dom-right';
+                if (operate.operateBtnRender) str += ' table-operate-small';
+                if (!posFixed?.rightBol) {
+                    str += ' paraui-table-fixed-dom-right-first';
+                }
+                return str;
+            }
+            const handStyle = () => {
+                let json: any = {
+                    width: operate.width,
+                    right: showColumns === "inside" ? '56px' : '0px'
+                };
+                return {...json, ...operate.style};
+            }
+
             return (
                 <TableCell
                     align={operate.align || align}
-                    style={{width: operate.width, ...(operate.style || {})}}
-                    className="table-operate"
+                    style={handStyle()}
+                    className={handCls()}
                 >
                     <div className="table-header-box">
                         <div className="table-header-title">
                             <span className="table-header-title-label">
-                                <AutoTips>{operate.label}</AutoTips>
+                                <AutoTips
+                                    beyondText={operate.beyondText === undefined ? beyondText : operate.beyondText}
+                                >{operate.label}</AutoTips>
                             </span>
                         </div>
                     </div>
                 </TableCell>
             )
         }
-    }, [operate, align])
+    }, [operate, align, posFixed, showColumns, posFixed, beyondText])
 
     // 显示列memo
     const TableShowList = useMemo(() => {
+        const handCls = (): string => {
+            let str: string = 'show-colums paraui-table-fixed-dom-right';
+            if (!operate && !posFixed?.rightBol) {
+                str += ' paraui-table-fixed-dom-right-first';
+            }
+            return str;
+        }
         return (
             showColumns === 'inside' && <TableCell
                 align="center"
-                className="show-colums"
+                className={handCls()}
                 onClick={clickShowColums}
             >
                 <Panel />
             </TableCell>
         )
-    }, [showColumns])
+    }, [showColumns, posFixed, operate])
 
     // 显示列弹窗
     const ShowListPopover = useMemo(() => {
@@ -382,7 +462,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     vertical: 'top',
                     horizontal: 'right',
                 }}
-                className={'paraui-table-show-colums-popover'}
+                className={'paraui-table-show-colums-popover paraui-scrollbar-small'}
             >
                 <div className="show-colums-select">
                     <div className="show-colums-select-box">
@@ -407,12 +487,11 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         }
                     </div>
                     <div className="show-colums-select-footer">
-                        {/* 重置 */}
+                        {/* 恢复默认 */}
                         <Button
                             variant="outlined"
-                            startIcon={<Reset />}
                             onClick={resetShowList}
-                        >{intl({id: 'reset'})}</Button>
+                        >{intl({id: 'restoreDefault'})}</Button>
                     </div>
                 </div>
             </Popover>
@@ -434,7 +513,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     vertical: 'top',
                     horizontal: 'right',
                 }}
-                className={'paraui-filter-popover'}
+                className={'paraui-filter-popover paraui-scrollbar-small'}
             >
                 <div className="filter-select">
                     <div className="filter-select-box">
@@ -464,11 +543,11 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         }
                     </div>
                     <div className="filter-select-footer">
-                        {/* 重置 */}
-                        <Button startIcon={<Reset />} onClick={filterFunc('reset')}
-                            variant="outlined">{intl({id: 'reset'})}</Button>
+                        {/* 清空 */}
+                        <Button onClick={filterFunc('reset')}
+                            variant="outlined">{intl({id: 'empty'})}</Button>
                         {/* 确定 */}
-                        <Button startIcon={<Complete />} onClick={filterFunc('confirm')}
+                        <Button onClick={filterFunc('confirm')}
                             variant="outlined">{intl({id: 'determine'})}</Button>
                     </div>
                 </div>
@@ -482,11 +561,13 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         if (showColumns === 'inside') str += ' table-head-inside';
         if (showColumns === 'outside') str += ' table-head-outside';
         if (!fixedTable) str += ' table-head-scroll';
+        // 没有 复选框,单选框,展开 按钮
+        if (!check && !radio && !expandable) str += ' table-head-no-btn';
         return str;
     }
 
     return (
-        <MuiTableHead
+        <TableHeadElement
             className={handClass()}
         >
             <TableRow>
@@ -507,7 +588,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 {/* 过滤弹框 */}
                 {FilterPopover}
             </TableRow>
-        </MuiTableHead>
+        </TableHeadElement>
     )
 }
 

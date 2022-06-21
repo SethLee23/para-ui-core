@@ -6,6 +6,7 @@
 import {ReactNode} from "react";
 import {TreeProps as RcTreeProps} from 'rc-tree';
 import {DataNode, EventDataNode, Key} from "rc-tree/lib/interface";
+import {EmptyProps} from "../Empty";
 
 type HasAction = (nodeData: DataNode) => boolean;
 type ActionItem = boolean | { text: string; icon?: ReactNode; show?: HasAction } | HasAction;
@@ -77,8 +78,6 @@ export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 
     icon?: ((nodeProps: TreeNodeProps) => ReactNode) | ReactNode;
     /** 自定义树节点的展开/折叠图标 */
     switcherIcon?: React.ReactElement<any>;
-    /** cls 前缀 */
-    prefixCls?: string;
     /** 子元素 */
     children?: ReactNode;
     /** 是否节点占据一行 */
@@ -147,6 +146,18 @@ export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 
     loadMoreNode?: ReactNode;
     /** 请求之前参数的回调 */
     paramsCallback?: (params: { [name: string]: any }) => any;
+    /** 非空渲染完成时回调 */
+    onMounted?: () => void;
+    /** 空状态属性 */
+    emptyProps?: EmptyProps;
+    /** 自定义空数据节点 */
+    notFoundContent?: ReactNode;
+    /** wrapperClassName */
+    wrapperClassName?: string;
+    /** wrapperStyle */
+    wrapperStyle?: React.CSSProperties;
+    /** 接口请求时显示loading */
+    showLoading?: boolean;
 
     [key: string]: any;
 }

@@ -10,7 +10,8 @@ import {
     centerTabs,
     tabsWithEdit,
     tabsScrollable,
-    cardTabs
+    cardTabs,
+    trackTabs
 } from './codeString';
 import apiData from './api';
 import './index.scss';
@@ -72,10 +73,18 @@ const ParaTabs: FunctionComponent = () => {
     };
 
     const handleEdit = (tab: any) => {
-        let idx = data.findIndex((_: any) => _.key === tab.key);
+        let idx = data.findIndex((_: any) => _.value === tab.value);
         data.splice(idx, 1);
         setData([...data]);
         setValue(0);
+    };
+
+    const handleAdd = () => {
+        data.push({
+            label: 'New Tab',
+            value: Math.ceil(Math.random() * 100)
+        });
+        setData([...data]);
     };
 
     return (
@@ -93,8 +102,16 @@ const ParaTabs: FunctionComponent = () => {
             <CodeBox code={centerTabs} title={'居中'} description={'标签居中展示。'}>
                 <Tabs data={tabsData} value={value} onChange={handleChange} centered/>
             </CodeBox>
-            <CodeBox code={tabsWithEdit} title={'带有关闭'} description={'标签页支持关闭选项。'}>
-                <Tabs data={data} value={value} onChange={handleChange} editable onEdit={handleEdit}/>
+            <CodeBox code={tabsWithEdit} title={'带有关闭和新增'} description={'标签页支持关闭、新增选项。'}>
+                <Tabs data={data}
+                      value={value}
+                      editable
+                      showAdd
+                      variant={'scrollable'}
+                      onChange={handleChange}
+                      onEdit={handleEdit}
+                      onAdd={handleAdd}
+                />
             </CodeBox>
             <CodeBox code={tabsScrollable} title={'滚动'} description={'可滚动容纳更多标签。'}>
                 <section style={{width: '500px'}}>
@@ -103,6 +120,9 @@ const ParaTabs: FunctionComponent = () => {
             </CodeBox>
             <CodeBox code={cardTabs} title={'卡片式页签'} description={'提供卡片式页签样式。'}>
                 <Tabs mode={'card'} data={tabsData} value={value} onChange={handleChange}/>
+            </CodeBox>
+            <CodeBox code={trackTabs} title={'轨道式页签'} description={'提供轨道式页签样式。'}>
+                <Tabs mode={'track'} data={tabsData} value={value} onChange={handleChange}/>
             </CodeBox>
             <APITable data={apiData}/>
         </div>

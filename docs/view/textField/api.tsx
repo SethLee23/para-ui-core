@@ -39,6 +39,11 @@ const apiData: RowsData = [
         type: 'ReactNode'
     },
     {
+        name: 'labelTooltip',
+        desc: '提示语配置,看表单label组件用法',
+        type: 'LabelTooltipProps'
+    },
+    {
         name: 'disabled',
         desc: '是否禁用',
         type: 'boolean',
@@ -133,6 +138,12 @@ const apiData: RowsData = [
         default: 'true'
     },
     {
+        name: 'allowClear',
+        desc: '是否显示清空按钮',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
         name: 'limitLength',
         desc: '长度限制',
         type: 'number',
@@ -207,6 +218,11 @@ const apiData: RowsData = [
         name: 'onClickAddonAfter',
         desc: '点击后缀',
         type: '(event: React.MouseEvent<HTMLDivElement>) => void'
+    },
+    {
+        name: 'onClear',
+        desc: '点击清空内容回调',
+        type: '() => void'
     }
 ];
 

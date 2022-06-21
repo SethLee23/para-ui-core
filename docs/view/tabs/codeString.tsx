@@ -147,7 +147,23 @@ const handleEdit = (tab: any) => {
     setValue(0);
 };
 
-<Tabs data={data} value={value} onChange={handleChange} editable onEdit={handleEdit}/>
+const handleAdd = () => {
+    data.push({
+        label: 'New Tab',
+        value: Math.ceil(Math.random() * 100)
+    });
+    setData([...data]);
+};
+
+<Tabs data={data}
+      value={value}
+      editable
+      showAdd
+      showPopConfirm
+      onChange={handleChange}
+      onEdit={handleEdit}
+      onAdd={handleAdd}
+/>
 `;
 
 export const tabsScrollable = `
@@ -193,6 +209,35 @@ const handleChange = (value: any, selectItem: any): void => {
 };
 
 <Tabs mode={'card'} data={tabsData} value={value} onChange={handleChange}/>
+`;
+
+
+export const trackTabs = `
+import Tabs from '@para-ui/core/Tabs';
+
+const [value, setValue] = React.useState<any>(0);
+
+const tabsData = [
+    {
+        label: 'Tab1',
+        value: 0
+    },
+    {
+        label: 'Tab2',
+        value: 1
+    },
+    {
+        label: 'Tab3',
+        value: 2
+    }
+];
+
+const handleChange = (value: any, selectItem: any): void => {
+    setValue(value);
+    console.log('::::onchange', value, selectItem);
+};
+
+<Tabs mode={'track'} data={tabsData} value={value} onChange={handleChange}/>
 `;
 
 

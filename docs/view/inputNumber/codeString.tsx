@@ -52,6 +52,16 @@ const change = (val: any) => {
     error={true}
     helperText={'请输入'}
 />
+<InputNumber
+    label={'数字输入框'}
+    onChange={change}
+    labelTooltip={{tooltip: '帮助提示'}}
+/>
+<InputNumber
+    label={'数字输入框'}
+    onChange={change}
+    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
+/>
 `;
 
 export const sizeInputNumber = `

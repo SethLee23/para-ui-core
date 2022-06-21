@@ -7,6 +7,16 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
+        name: 'className',
+        desc: '类名',
+        type: 'string'
+    },
+    {
+        name: 'style',
+        desc: '样式',
+        type: 'React.CSSProperties'
+    },
+    {
         name: 'title',
         desc: 'tooltip title,长度为0的字符串不显示',
         type: `ReactNode`
@@ -15,7 +25,7 @@ const apiData: RowsData = [
         name: 'arrow',
         desc: '是否显示箭头',
         type: 'boolean',
-        default: 'false'
+        default: 'true'
     },
     {
         name: 'disableFocusListener',
@@ -79,7 +89,8 @@ const apiData: RowsData = [
                     | 'right'
                     | 'top-end'
                     | 'top-start'
-                    | 'top'`
+                    | 'top'`,
+        default: 'top-start'
     }
 ];
 export default apiData;

@@ -34,7 +34,7 @@ const ParaSingleBox: FunctionComponent = () => {
     }
 
     return (
-        <div className={'paraui-single-box-demo'}>
+        <div className={'paraui-single-box-demo paraui-form'}>
             <Title name={'单值框'}>代码演示</Title>
             <CodeBox
                 code={basicSingleBox}
@@ -63,6 +63,14 @@ const ParaSingleBox: FunctionComponent = () => {
                     label={'单值框'}
                     error={true}
                     helperText={'请输入'}
+                />
+                <SingleBox
+                    label={'单值框'}
+                    labelTooltip={{tooltip: '帮助提示'}}
+                />
+                <SingleBox
+                    label={'单值框'}
+                    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
                 />
             </CodeBox>
             <CodeBox

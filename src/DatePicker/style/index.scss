@@ -201,7 +201,7 @@ $picker-prefix-cls: 'paraui-picker';
       bottom: -1px;
       height: 2px;
       margin-left: 11px;
-      background: #3D66F8;
+      background: $A5;
       opacity: 0;
       transition: all 0.3s ease-out;
       pointer-events: none;
@@ -352,7 +352,7 @@ $picker-prefix-cls: 'paraui-picker';
     overflow: hidden;
     vertical-align: top;
     background: #fff;
-    border-radius: 2px;
+    border-radius: $radius;
     box-shadow: $boxShadow;
     transition: margin 0.3s;
 

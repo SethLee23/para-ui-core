@@ -7,13 +7,32 @@ import React, {FunctionComponent} from 'react';
 import RcDrawer from 'rc-drawer';
 import {DrawerProps} from './interface';
 import clsx from "clsx";
-import {UUID} from "@paraview/lib";
+import Button from "../Button";
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
 import './index.scss';
 
 //drawer 抽屉
 export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
-    const {className, onClose, destroyOnClose = false, style, ...restProps} = props;
-    const [DKey, setDKey] = React.useState(UUID());
+    const {
+        className,
+        onClose,
+        destroyOnClose = false,
+        style,
+        title,
+        extra,
+        showExtra = true,
+        footer,
+        children,
+        onOk,
+        onCancel,
+        afterVisibleChange,
+        ...restProps
+    } = props;
+
+    const intl = useFormatMessage('Drawer', localeJson);
+    const [, setRefresh] = React.useState<number>(0);
+    const destroyCloseRef = React.useRef<boolean>(false);
 
     //设置drawer width、height
     const getOffsetStyle = () => {
@@ -38,23 +57,81 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
     //关闭回调
     const handleClose = (e: React.MouseEvent | React.KeyboardEvent) => {
         onClose?.(e);
-        if (destroyOnClose) {
-            setTimeout(() => {
-                setDKey(UUID());
-            }, 500);
-        }
     };
+
+    const handleOk = () => {
+        onOk?.();
+    };
+
+    const handleCancel = () => {
+        onCancel?.();
+    };
+
+    //标题节点
+    const titleNode = (
+        <div className={'paraui-drawer-body-header'}>
+            <div className={'paraui-drawer-header-title'}>{title}</div>
+            {
+                showExtra && <>
+                    <div className={'paraui-drawer-header-extra'}>
+                        {
+                            extra || <>
+                                <Button variant="outlined"
+                                        size="medium"
+                                        onClick={handleCancel}
+                                >
+                                    {intl({id: 'cancel'})}
+                                </Button>
+                                <Button variant="contained"
+                                        size="medium"
+                                        onClick={handleOk}
+                                >
+                                    {intl({id: 'ok'})}
+                                </Button>
+                            </>
+                        }
+                    </div>
+                </>
+            }
+        </div>
+    );
+
+    //渲染内容
+    const renderContent = () => {
+        if (!title && !footer) return children;
+        return (
+            <div className={'paraui-drawer-content-body'}>
+                {title && titleNode}
+                <div className={'paraui-drawer-body-content'}>{children}</div>
+                {footer && <div className={'paraui-drawer-body-footer'}>{footer}</div>}
+            </div>
+        );
+    };
+    if (destroyCloseRef.current) {
+        destroyCloseRef.current = false;
+        return null;
+    }
 
     return (
         <RcDrawer
-            key={DKey}
             {...restProps}
             {...getOffsetStyle()}
             style={style}
             prefixCls={'paraui-drawer'}
             className={clsx('paraui-drawer', props.className)}
             onClose={handleClose}
-        />
+            afterVisibleChange={(open: boolean) => {
+                if (open) {
+                    destroyCloseRef.current = false;
+                } else if (destroyOnClose) {
+                    destroyCloseRef.current = true;
+                    setRefresh(Math.random());
+                }
+                afterVisibleChange?.(open);
+            }}
+        >
+            {renderContent()}
+        </RcDrawer>
     );
 };
 

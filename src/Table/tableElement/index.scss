@@ -1,0 +1,221 @@
+@import "../../Styles/theme";
+
+@mixin leftBoxshadow {
+  height: 100%;
+  width: 30px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(100%);
+  content: '';
+  transition: box-shadow .3s;
+  pointer-events: none;
+  //box-shadow: inset 10px 0 8px -8px #00000026;
+}
+
+@mixin rightBoxshadow {
+  height: 100%;
+  width: 30px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-100%);
+  content: '';
+  transition: box-shadow .3s;
+  pointer-events: none;
+  //box-shadow: inset -10px 0 8px -8px #00000026;
+}
+
+.paraui-table-element {
+  width: 100%;
+  display: table;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  &.paraui-table-element-sticky {
+    & > .paraui-table-head-element {
+      & > .paraui-tr-element {
+        & > .paraui-th-element {
+          position: sticky;
+          z-index: 10;
+          top: 0;
+
+          // 固定的元素
+          &.paraui-table-fixed-dom-left {
+            z-index: 11;
+
+            &.paraui-table-fixed-dom-left-last {
+              &::after {
+                @include leftBoxshadow;
+              }
+            }
+          }
+
+          &.paraui-table-fixed-dom-right {
+            z-index: 11;
+
+            &.paraui-table-fixed-dom-right-first {
+              &::after {
+                @include rightBoxshadow;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    & > .paraui-table-body-element {
+      & > .paraui-tr-element {
+        & > .paraui-td-element {
+          position: sticky;
+          z-index: 1;
+          top: 0;
+
+          // 固定的元素
+          &.paraui-table-fixed-dom-left {
+            z-index: 2;
+
+            &.paraui-table-fixed-dom-left-last {
+              &::after {
+                @include leftBoxshadow;
+              }
+            }
+          }
+
+          &.paraui-table-fixed-dom-right {
+            z-index: 2;
+
+            &.paraui-table-fixed-dom-right-first {
+              &::after {
+                @include rightBoxshadow;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.paraui-table-scroll-left {
+  .paraui-table-element {
+    &.paraui-table-element-sticky {
+      & > .paraui-table-head-element {
+        & > .paraui-tr-element {
+          & > .paraui-th-element {
+            &.paraui-table-fixed-dom-right {
+              &.paraui-table-fixed-dom-right-first {
+                &::after {
+                  box-shadow: $boxShadowLeft;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      & > .paraui-table-body-element {
+        & > .paraui-tr-element {
+          & > .paraui-td-element {
+            &.paraui-table-fixed-dom-right {
+              &.paraui-table-fixed-dom-right-first {
+                &::after {
+                  box-shadow: $boxShadowLeft;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.paraui-table-scroll-right {
+  .paraui-table-element {
+    &.paraui-table-element-sticky {
+      & > .paraui-table-head-element {
+        & > .paraui-tr-element {
+          & > .paraui-th-element {
+            // 固定的元素
+            &.paraui-table-fixed-dom-left {
+              &.paraui-table-fixed-dom-left-last {
+                &::after {
+                  box-shadow: $boxShadowRight;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      & > .paraui-table-body-element {
+        & > .paraui-tr-element {
+          & > .paraui-td-element {
+            // 固定的元素
+            &.paraui-table-fixed-dom-left {
+              &.paraui-table-fixed-dom-left-last {
+                &::after {
+                  box-shadow: $boxShadowRight;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.paraui-table-scroll-middle {
+  .paraui-table-element {
+    &.paraui-table-element-sticky {
+      & > .paraui-table-head-element {
+        & > .paraui-tr-element {
+          & > .paraui-th-element {
+
+            // 固定的元素
+            &.paraui-table-fixed-dom-left {
+              &.paraui-table-fixed-dom-left-last {
+                &::after {
+                  box-shadow: $boxShadowRight;
+                }
+              }
+            }
+
+            &.paraui-table-fixed-dom-right {
+              &.paraui-table-fixed-dom-right-first {
+                &::after {
+                  box-shadow: $boxShadowLeft;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      & > .paraui-table-body-element {
+        & > .paraui-tr-element {
+          & > .paraui-td-element {
+            // 固定的元素
+            &.paraui-table-fixed-dom-left {
+              &.paraui-table-fixed-dom-left-last {
+                &::after {
+                  box-shadow: $boxShadowRight;
+                }
+              }
+            }
+
+            &.paraui-table-fixed-dom-right {
+              &.paraui-table-fixed-dom-right-first {
+                &::after {
+                  box-shadow: $boxShadowLeft;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -42,6 +42,21 @@ const changeValue = (event: React.ChangeEvent<HTMLInputElement>) => {
     error={true}
     helperText="请输入"
 />
+<TextField
+    label="输入框"
+    placeholder="请输入用户名"
+    labelTooltip={{
+        tooltip: '帮助提示'
+    }}
+/>
+<TextField
+    label="输入框"
+    placeholder="请输入用户名"
+    labelTooltip={{
+        tooltip: '帮助提示',
+        tooltipType: 'line'
+    }}
+/>
 `;
 
 export const sizeTextField = `
@@ -61,6 +76,16 @@ import TextField from '@para-ui/core/TextField';
     label={'输入框'}
     placeholder={'请输入'}
     size={"small"}
+/>
+`;
+
+export const allowClearTextField = `
+import TextField from '@para-ui/core/TextField';
+
+<TextField
+    label={'输入框'}
+    placeholder={'请输入'}
+    allowClear={true}
 />
 `;
 

@@ -1,81 +1,21 @@
 /**
  * @author linhd
- * @date 2021/8/6 11:05
+ * @date 2022/5/5 3:13 PM
  * @description 表格
  */
-import React, {FunctionComponent, useEffect, useState, useMemo, useRef} from 'react';
-import {
-    Table as MuiTable,
-    TableContainer
-} from '@material-ui/core';
-import TableHead from './tableHead';
-import TableBody from './tableBody';
-import TablePagination from './tablePagination';
-import Button from '../Button';
-import Loading from '../Loading';
-import SolidArrowDown from '@para-ui/icons/DownTriangleF';
-import {TableProps, OrderType, SelectStatus, Anyjson, HeadDataProps, ReqProps} from './interface';
-import {ArrayToObject, Get, Post, DeepClone, Cancel} from '@paraview/lib';
+import React, {FunctionComponent, useEffect, useMemo, useRef, useState} from 'react';
+import {Anyjson, HeadDataProps, OrderType, PosFixedProps, ReqProps, SelectStatus, TableProps} from './interface';
+import {ArrayToObject, Cancel, DeepClone} from "@paraview/lib";
+import {getStringInNumber, handGetReqParams, requestFunc} from "./util";
+import TableHead from "./tableHead";
+import TableBody from "./tableBody";
+import TablePagination from "./tablePagination";
+import Button from "../Button";
+import SolidArrowDown from "@para-ui/icons/DownTriangleF";
+import TableContainer from "./tableContainer";
+import TableElement from "./tableElement";
+import Loading from "../Loading";
 import './index.scss';
-
-/**
- * 发送请求
- * @param obj {ReqProps} 请求信息
- */
-const requestFunc = (obj: ReqProps) => {
-    const {
-        method,
-        url,
-        ctx,
-        data,
-        ...otherProps
-    } = obj;
-    if (method === 'Get') {
-        return Get({
-            url: url,
-            ctx,
-            ...otherProps
-        })
-    }
-    if (method === 'Post') {
-        return Post({
-            url: url,
-            ctx,
-            data,
-            ...otherProps
-        })
-    }
-}
-
-/**
- * 处理get请求地址
- * @param obj {ReqProps} 请求信息
- * @return string get请求地址参数
- */
-const handGetReqParams = (obj: ReqProps): string => {
-    let str: string = obj.url;
-    const params: any = obj.data || {};
-    const arrKey: any = Object.keys(params);
-    const paramsArr: string[] = [];
-    for (let i = 0, l = arrKey.length; i < l; i++) {
-        const key: string = arrKey[i];
-        let val: any = params[key];
-        if (typeof val === 'object') {
-            val = encodeURIComponent(JSON.stringify(val));
-        } else {
-            val = encodeURIComponent(val);
-        }
-        paramsArr.push(key + '=' + val);
-    }
-    const paramsStr: string = paramsArr.join('&');
-    const pos: number = str.indexOf('?');
-    if (pos !== -1) {
-        str += (pos === str.length - 1 ? '' : '&') + paramsStr;
-    } else {
-        str += '?' + paramsStr;
-    }
-    return str;
-}
 
 // 常量配置
 interface TableConstDataProps {
@@ -91,10 +31,11 @@ interface TableConstDataProps {
     headDataJson?: any
 }
 
-export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
+const Table: FunctionComponent<TableProps> = (props: TableProps) => {
     const {
         url,
         ctx,
+        emptyProps,
         method = 'Get',
         data,
         page = 1,
@@ -112,6 +53,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         setRadio,
         refresh,
         disabledArr,
+        disabledArrStatus,
         headData = [],
         sortTableRadio,
         sortTable = false,
@@ -128,6 +70,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         fixedTable = true,
         formatter,
         lineHeight = 56,
+        lineWidth = 80,
         autoSize = true,
         loadMore = false,
         loadMoreRender,
@@ -139,9 +82,11 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         defaultExpandAllRows = false,
         onClickColumns,
         className,
-        style
+        style,
+        beyondText = true
     } = props;
     const [pageCom, setPageCom] = useState<number | null>(null); // 页数
+    const [pagePagination, setPagePagination] = useState<number | null>(null); // 分页显示的页数
     const [sizeCom, setSizeCom] = useState<number | null>(null); // 每页条数
     const [sizeArrCom, setSizeArrCom] = useState<number[]>(sizeArr); // 每页条数数组
     const [total, setTotal] = useState<number>(0); // 总数
@@ -162,10 +107,22 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
     const [loadState, setLoadState] = useState<boolean>(true); // 加载进度条状态
     const [loadMoreUrl, setLoadMoreUrl] = useState<boolean>(false);
     const [reqId] = useState<string>(Math.random().toString());
+    const [refreshCom, setRefreshCom] = useState<any>();
+    const [tableMinWidth, setTableMinWidth] = useState<number>(0); // 表格最小width
+    const [posFixed, setPosFixed] = useState<PosFixedProps>({});
     const containerRef: any = useRef(); // 表格内容高度
+    const tableRef: any = useRef(); // 表格
     const [constData] = useState<TableConstDataProps>({}); // 存储常量
 
     constData.loadMoreUrl = loadMore && url; // 用来判断加载更多请求是否放在表格里面
+
+    useEffect(() => {
+        window.addEventListener('resize', changeResize);
+        return () => {
+            clearTimeout(constData.reqTimer);
+            window.removeEventListener('resize', changeResize);
+        }
+    }, [])
 
     useEffect(() => {
         setLoadMoreUrl(Boolean(loadMore && url));
@@ -176,6 +133,11 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         setPageCom(page);
     }, [page])
 
+    // 监听page
+    useEffect(() => {
+        setPagePagination(pageCom);
+    }, [pageCom])
+
     // 自动计算表格一页展示条数
     useEffect(() => {
         if (!autoSize) return setSizeCom(size);
@@ -184,9 +146,14 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         } else {
             if (containerRef && containerRef.current) {
                 const height: number = containerRef.current.clientHeight - 50;
-                const columnsNUmber: number = Math.floor(height / lineHeight) || size;
+                const num: number = Math.floor(height / lineHeight);
+                const columnsNUmber: number = num < 1 ? size : num;
                 if (sizeArr.indexOf(columnsNUmber) === -1) {
                     sizeArr.unshift(columnsNUmber);
+                    // 数组排序
+                    sizeArr.sort((a: number, b: number) => {
+                        return a - b;
+                    })
                     setSizeArrCom(sizeArr);
                 }
                 setSizeCom(columnsNUmber);
@@ -202,6 +169,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
             const json: any = {};
             for (let i = 0, l = headData.length; i < l; i++) {
                 const item: any = headData[i];
+                if (typeof item.width === 'number') item.width += 'px';
                 item.orderNum = i;
                 if (showColumns === false) item.selected = true; // 如果不显示选择列,全部显示
                 if (item.selected) {
@@ -210,6 +178,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 headArr.push(item);
                 json[item.name] = item;
             }
+            handHeadDataCom(headShowArr);
             setHeadDataCom(headShowArr);
             setShowHeadList(headArr);
             constData.headDataJson = json;
@@ -304,7 +273,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 setLoadState(false);
             }
         }, 50)
-    }, [pageCom, sizeCom, orderTypeArr, orderFieldArr, refresh, data, selectFilterCom, search, url])
+    }, [pageCom, sizeCom, orderTypeArr, orderFieldArr, refresh, data, selectFilterCom, search, url, refreshCom])
 
     // 单选赋值默认值
     useEffect(() => {
@@ -371,6 +340,139 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         }
     }, [checkJson, rowData, disabledJson])
 
+    // 表格更新计算是否有滚动条
+    useEffect(() => {
+        tableBoxScroll({target: containerRef.current})
+    })
+
+    // 计算左边的差量
+    const handLeftWidth = (): number => {
+        let leftNum: number = 0;
+        // 复选
+        if (props.check) {
+            leftNum += 48;
+        }
+        // 单选
+        if (props.radio) {
+            if (props.check) {
+                leftNum += 32;
+            } else {
+                leftNum += 48;
+            }
+        }
+        // 嵌套
+        if (props.expandable) {
+            if (props.check || props.radio) {
+                leftNum += 32;
+            } else {
+                leftNum += 48;
+            }
+        }
+        return leftNum;
+    }
+
+    // 计算右边的差量
+    const handRightWidth = (): number => {
+        let rightNum: number = 0;
+        // 显示列宽度
+        if (props.showColumns === 'inside' || props.showColumns === undefined) {
+            rightNum += 56;
+        }
+        // 操作列
+        if (props.operate) {
+            if (props.operate.width) {
+                rightNum += getStringInNumber(props.operate.width);
+            } else {
+                if (props.operate.operateBtnRender) { // 操作按钮组
+                    rightNum += 112;
+                } else {
+                    rightNum += lineWidth; // 自定义操作
+                }
+            }
+        }
+        return rightNum;
+    }
+
+    /**
+     * 处理显示列宽度
+     * */
+    const handHeadDataCom = (arr: HeadDataProps[]) => {
+        // 左侧定位数组
+        const leftArr: HeadDataProps[] = [];
+        // 右侧定位数组
+        const rightArr: HeadDataProps[] = [];
+        // 表格最小宽度
+        let tableMinWidth: number = 0;
+        // 左边差量
+        let leftWidth: number = handLeftWidth();
+        tableMinWidth += leftWidth;
+        // 右边差量
+        let rightWidth: number = handRightWidth();
+        tableMinWidth += rightWidth;
+        const posJson: PosFixedProps = {
+            leftBol: false,
+            rightBol: false
+        };
+        // 显示列
+        for (let i = 0, l = arr.length; i < l; i++) {
+            const item: HeadDataProps = arr[i];
+            let itemWidth: number = 0;
+            if (item.width) {
+                itemWidth = getStringInNumber(item.width);
+                tableMinWidth += itemWidth;
+            } else {
+                tableMinWidth += lineWidth;
+            }
+            if (item.fixed === 'left' && item.width) {
+                leftArr.push(item);
+            }
+            if (item.fixed === 'right' && item.width) {
+                rightArr.push(item);
+            }
+        }
+        if (leftArr.length > 0) {
+            posJson.leftBol = true;
+            // 左边定位位置
+            let leftOps: number = leftWidth;
+            for (let i = 0, l = leftArr.length; i < l; i++) {
+                const item: HeadDataProps = leftArr[i];
+                if (item.width) {
+                    const itemWidth = getStringInNumber(item.width);
+                    item.paraui_left_width = leftOps;
+                    leftOps += itemWidth;
+                    // 最后一个
+                    if (i === leftArr.length - 1) {
+                        item.paraui_fixed_left_last = true;
+                    } else {
+                        item.paraui_fixed_left_last = false;
+                    }
+                }
+
+            }
+        }
+        if (rightArr.length > 0) {
+            posJson.rightBol = true;
+            // 右边定位位置
+            let rightOps: number = rightWidth;
+            for (let i = rightArr.length - 1; i >= 0; i--) {
+                const item: HeadDataProps = rightArr[i];
+                if (item.width) {
+                    const itemWidth = getStringInNumber(item.width);
+                    item.paraui_right_width = rightOps;
+                    rightOps += itemWidth;
+                    // 最后一个
+                    if (i === rightArr.length - 1) {
+                        item.paraui_fixed_right_first = true;
+                    } else {
+                        item.paraui_fixed_right_first = false;
+                    }
+                }
+            }
+        }
+        setTableMinWidth(tableMinWidth);
+        setPosFixed(posJson);
+    }
+
     /**
      * 处理过滤请求数据
      * */
@@ -400,8 +502,8 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         Cancel(reqId);
         obj.uuid = reqId;
         let {data, err}: any = await requestFunc(obj);
-        setLoadState(false);
         if (err) {
+            setLoadState(false);
             setRowData([]);
             setTotal(0);
             setRowDataJson({});
@@ -412,11 +514,13 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 if (handData) {
                     if (handData.data) handData = handData.data;
                     handReqData(handData);
+                    setLoadState(false);
                 }
             })
         } else {
             if (data.data) data = data.data;
             handReqData(data);
+            setLoadState(false);
         }
     }
 
@@ -454,6 +558,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 headArr.sort((a: any, b: any) => {
                     return a.orderNum - b.orderNum;
                 })
+                handHeadDataCom(headShowArr);
                 setHeadDataCom(headShowArr);
                 setShowHeadList(headArr);
                 constData.headDataJson = json;
@@ -463,6 +568,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
             // 分页 data是对象
             setNowPageData(data.list || []);
             setTotal(data.total);
+            if (data.page !== undefined && data.page !== null) setPagePagination(Number(data.page));
         } else {
             let handData1: any[] = [];
             if (data instanceof Array) {
@@ -560,6 +666,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
      * @param json 当前选中值
      */
     const handCheckValue = (json: any) => {
+        if (props.checkDefaultValue === undefined) setCheckJson({...json});
         const arr = Object.keys(json);
         if (setCheck) {
             const selectData = [];
@@ -576,17 +683,20 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
      * @param bol 全选 / 全不选
      */
     const setAllCheck = (event: React.ChangeEvent<HTMLInputElement>, bol: boolean) => {
+        // 存在checkDefaultValue, {...checkJson}解决直接使用checkJson, 复选框会一闪
+        // 不存在checkDefaultValue,内部直接记录状态
+        const checkJsonDeep = props.checkDefaultValue !== undefined ? {...checkJson} : checkJson;
         for (let i = 0, l = rowData.length; i < l; i++) {
             const key = rowData[i][rowKey];
             if (!disabledJson[key]) {
                 if (bol) {
-                    checkJson[key] = true;
+                    checkJsonDeep[key] = true;
                 } else {
-                    if (checkJson[key]) delete checkJson[key];
+                    if (checkJsonDeep[key]) delete checkJsonDeep[key];
                 }
             }
         }
-        handCheckValue(checkJson);
+        handCheckValue(checkJsonDeep);
     }
 
     /**
@@ -596,9 +706,12 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
      * @param key 当前行key
      */
     const selectCheck = (event: React.ChangeEvent<HTMLInputElement>, bol: boolean, key: any) => {
-        checkJson[key] = bol;
-        if (checkJson[key] === false) delete checkJson[key]; // 确保json里面的数据都是选中的
-        handCheckValue(checkJson);
+        // 存在checkDefaultValue, {...checkJson}解决直接使用checkJson, 复选框会一闪
+        // 不存在checkDefaultValue,内部直接记录状态
+        const checkJsonDeep = props.checkDefaultValue !== undefined ? {...checkJson} : checkJson;
+        checkJsonDeep[key] = bol;
+        if (checkJsonDeep[key] === false) delete checkJsonDeep[key]; // 确保json里面的数据都是选中的
+        handCheckValue(checkJsonDeep);
     }
 
     /**
@@ -615,6 +728,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
      */
     const clearCheckValue = () => {
         if (!checkRememberPage) {
+            setCheckJson({});
             handCheckValue({});
         }
     }
@@ -634,6 +748,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                     arr.push(item);
                 }
             }
+            handHeadDataCom(arr);
             setHeadDataCom(arr);
             onClickColumns && onClickColumns(arr, item);
             return;
@@ -642,6 +757,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
             return a.orderNum - b.orderNum;
         })
         const headShowArrHand: any[] = [...headShowArr];
+        handHeadDataCom(headShowArrHand);
         setHeadDataCom(headShowArrHand);
         onClickColumns && onClickColumns(headShowArrHand, item);
     }
@@ -699,16 +815,21 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 hideShowColumns={hideShowColumns}
                 outsideShowColumns={outsideColumnsDom}
                 rowKey={rowKey}
+                fixedTable={fixedTable}
+                posFixed={posFixed}
+                beyondText={beyondText}
             />
         )
     }, [totalDataJson, outsideColumnsDom, showColumns, rowKey, rowData, checkJson, disabledJson, orderTypeArr,
         orderFieldArr, sortTable, filter, expandable, check, headSelectStatus, radio, align, showHeadList,
-        headDataCom, selectFilterCom, operate, onClickColumns, sortTableRadio])
+        headDataCom, selectFilterCom, operate, onClickColumns, sortTableRadio, fixedTable, posFixed, beyondText])
 
     // 表格内容memo
     const TableBodyMemo = useMemo(() => {
         return (
             <TableBody
+                url={url}
+                emptyProps={emptyProps}
                 changePage={changePageMore}
                 loadMoreUrl={loadMoreUrl}
                 total={total}
@@ -726,6 +847,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 checkJson={checkJson}
                 radioValue={radioValue}
                 disabledJson={disabledJson}
+                disabledArrStatus={disabledArrStatus}
                 align={align}
                 tableCell={tableCell}
                 operate={operate}
@@ -742,23 +864,27 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 disabledExpand={disabledExpand}
                 onExpand={onExpand}
                 defaultExpandAllRows={defaultExpandAllRows}
+                onRefresh={() => setRefreshCom(Math.random())}
+                posFixed={posFixed}
+                beyondText={beyondText}
             />
         )
     }, [showColumns, formatter, rowKey, rowData, headDataCom, expandable, check, radio, checkJson, sortTable,
         orderTypeArr, orderFieldArr, radioValue, disabledJson, align, tableCell, operate, setRadio, setCheck,
         totalDataJson, loadMore, loadMoreRender, onClickMore, total, pageCom, sizeCom, loadMoreUrl, expandValue,
-        expandMultiple, disabledExpand, onExpand, defaultExpandAllRows, loadState])
+        expandMultiple, disabledExpand, onExpand, defaultExpandAllRows, loadState, emptyProps, url, disabledArrStatus,
+        posFixed, beyondText])
 
     // 表格分页memo
     const TablePaginationMemo = useMemo(() => {
-        if (pageCom === null || sizeCom === null || loadMore) return;
+        if (pagePagination === null || sizeCom === null || loadMore) return;
         return (
             pagination && (
                 <TablePagination
                     paginationType={paginationType}
                     autoPagination={autoPagination}
                     total={total}
-                    page={pageCom}
+                    page={pagePagination}
                     currentRowsPerPage={sizeCom}
                     rowsPerPage={sizeArrCom}
                     changePage={changePage}
@@ -766,7 +892,7 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 />
             )
         )
-    }, [total, pageCom, sizeCom, sizeArrCom, pagination, loadMore, autoPagination, paginationType])
+    }, [total, pagePagination, sizeCom, sizeArrCom, pagination, loadMore, autoPagination, paginationType])
 
     const TableShowColumns = useMemo(() => {
         return (
@@ -783,6 +909,26 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         )
     }, [showColumns])
 
+    // 表格内容滚动
+    const tableBoxScroll = (e: any) => {
+        const dom: any = tableRef.current;
+        const scrollDom: any = e.target;
+        if (!dom || !scrollDom) return;
+        dom.classList.remove('paraui-table-scroll-left', 'paraui-table-scroll-right', 'paraui-table-scroll-middle');
+        if (scrollDom.scrollWidth <= scrollDom.clientWidth) return;
+        // 最左边
+        if (scrollDom.scrollLeft === 0) {
+            dom.classList.add('paraui-table-scroll-left');
+            return;
+        }
+        // 最右边
+        if (scrollDom.scrollLeft + scrollDom.clientWidth === scrollDom.scrollWidth) {
+            dom.classList.add('paraui-table-scroll-right');
+            return;
+        }
+        dom.classList.add('paraui-table-scroll-middle');
+    }
+
     // 处理class
     const handClass = (): string => {
         let str: string = 'table paraui-table';
@@ -790,25 +936,44 @@ export const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         if (showColumns === 'outside') str += ' table-columns-outside';
         if (pagination) str += ' table-pagination';
         if (fixedTable) str += ' fixed-table';
+        if (check) str += ' paraui-table-check';
+        if (radio) str += ' paraui-table-radio';
+        if (expandable) str += ' paraui-table-expandable';
+        if (rowData.length === 0) str += ' paraui-table-no-data';
         if (className) str += ' ' + className;
         return str;
+    }
+
+    // 改变屏幕大小
+    const changeResize = () => {
+        tableBoxScroll({target: containerRef.current})
     }
 
     return (
         <div
             className={handClass()}
             style={style}
+            ref={tableRef}
         >
             {/* 显示列外部 */}
             {TableShowColumns}
             {/* 表格内容 */}
-            <TableContainer className="table-contain" ref={containerRef}>
-                <MuiTable stickyHeader style={fixedTable ? {tableLayout: 'fixed'} : {}}>
+            <TableContainer
+                className="table-contain"
+                cRef={containerRef}
+                onScroll={tableBoxScroll}
+            >
+                <TableElement
+                    sticky
+                    style={fixedTable ? {
+                        tableLayout: 'fixed',
+                        minWidth: tableMinWidth + 'px'
+                    } : {minWidth: tableMinWidth + 'px'}}>
                     {/* 表格头部 */}
                     {TableHeadMemo}
                     {/* 表格内容 */}
                     {TableBodyMemo}
-                </MuiTable>
+                </TableElement>
                 {/* loading */}
                 {loadState && <Loading />}
             </TableContainer>

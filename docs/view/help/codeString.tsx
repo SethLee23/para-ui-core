@@ -23,9 +23,10 @@ import Help from '@para-ui/core/Help';
 
 export const anchorHelp = `
 import Help from '@para-ui/core/Help';
+import FeiShu from "@para-ui/icons/FeiShu";
 
 <Help title={'帮助提示'} placement={'right'}>
-    <span>锚点</span>
+    <FeiShu/>
 </Help>
 `;
 

@@ -34,6 +34,12 @@ const apiData: RowsData = [
         type: 'any'
     },
     {
+        name: 'emptyProps',
+        desc: '空状态属性',
+        type: 'EmptyProps',
+        default: '具体可以查看空状态组件用法'
+    },
+    {
         name: 'rowKey',
         desc: '指定每行key',
         type: 'string',
@@ -118,7 +124,7 @@ const apiData: RowsData = [
     },
     {
         name: 'check',
-        desc: '是否开启复选宽',
+        desc: '是否开启复选框',
         type: 'boolean',
         default: 'false'
     },
@@ -160,6 +166,11 @@ const apiData: RowsData = [
         type: 'Array<string | number>'
     },
     {
+        name: 'disabledArrStatus',
+        desc: '选择框禁用时的状态, true选中/false不选中/null不显示',
+        type: '{[name: string]: true | false | null}'
+    },
+    {
         name: 'sortTable',
         desc: '是否开启排序',
         type: 'boolean',
@@ -188,6 +199,12 @@ const apiData: RowsData = [
         default: '56'
     },
     {
+        name: 'lineWidth',
+        desc: '表格每列没设置宽度的默认宽度',
+        type: 'number',
+        default: '80'
+    },
+    {
         name: 'autoSize',
         desc: '是否自动计算表格函数',
         type: 'boolean',
@@ -210,8 +227,8 @@ const apiData: RowsData = [
         type: '() => void'
     },
     {
-        name: '是否嵌套',
-        desc: 'expandable',
+        name: 'expandable',
+        desc: '是否嵌套',
         type: 'Function'
     },
     {
@@ -271,6 +288,11 @@ export const apiHeadData: RowsData = [
         type: '(item: any) => ReactNode'
     },
     {
+        name: 'operateBtnRender',
+        desc: '渲染操作列按钮',
+        type: '(item: any) => OperateBtnProps'
+    },
+    {
         name: 'align',
         desc: '对齐方式',
         type: 'left | center | right',
@@ -292,6 +314,16 @@ export const apiHeadData: RowsData = [
         desc: '是否显示字段',
         type: 'boolean',
         default: 'false'
+    },
+    {
+        name: 'fixed',
+        desc: '滚动定位方向, 必须配合width使用',
+        type: 'left | right'
+    },
+    {
+        name: 'width',
+        desc: '宽度',
+        type: 'string | number'
     }
 ]
 

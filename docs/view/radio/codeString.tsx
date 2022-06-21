@@ -10,6 +10,23 @@ import Radio from '@para-ui/core/Radio';
 <Radio label={'选中'} checked={true} />
 <Radio label={'禁用'} disabled={true} />
 <Radio label={'选中禁用'} disabled={true} checked={true} />
+<br />
+<br />
+<Radio label={'默认'} labelTooltip={{tooltip: '帮助提示'}} />
+<Radio label={'选中'} checked={true} labelTooltip={{tooltip: '帮助提示'}} />
+<Radio label={'禁用'} disabled={true} labelTooltip={{tooltip: '帮助提示'}} />
+<Radio label={'选中禁用'} disabled={true} checked={true} labelTooltip={{tooltip: '帮助提示'}} />
+<br />
+<br />
+<Radio label={'默认'} labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}} />
+<Radio label={'选中'} checked={true} labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}} />
+<Radio label={'禁用'} disabled={true} labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}} />
+<Radio label={'选中禁用'} disabled={true} checked={true}
+    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}} />
+<br />
+<br />
+<Radio label={'超出换行设置宽度'} style={{width: '100px'}} />
+<Radio label={'超出换行设置宽度'} />
 `;
 
 export const basicRadioGroup = `
@@ -94,5 +111,26 @@ const onChange = (val: any) => {
     list={list}
     onChange={onChange}
     value={value}
+/>
+<RadioGroup
+    size={size}
+    label={'单选框组'}
+    list={list}
+    onChange={onChange}
+    value={value}
+    labelTooltip={{
+        tooltip: '帮组提示'
+    }}
+/>
+<RadioGroup
+    size={size}
+    label={'单选框组'}
+    list={list}
+    onChange={onChange}
+    value={value}
+    labelTooltip={{
+        tooltip: '帮组提示',
+        tooltipType: 'line'
+    }}
 />
 `;

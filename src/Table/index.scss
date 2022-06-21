@@ -10,46 +10,83 @@
   font-size: $small;
   font-weight: $normal;
 
+  // 暂无数据
+  &.paraui-table-no-data {
+    & > .paraui-table-container {
+      & > table {
+        height: 100%;
+      }
+    }
+  }
+
+  // 存在单选表格
+  &.paraui-table-radio {
+    // 有复选
+    &.paraui-table-check {
+      & .table-radio {
+        left: 48px;
+      }
+    }
+  }
+
+  // 存在嵌套表格
+  &.paraui-table-expandable {
+    // 有复选
+    &.paraui-table-check {
+      & .table-expandable {
+        left: 48px;
+      }
+
+      // 有单选
+      &.paraui-table-radio {
+        & .table-expandable {
+          left: 80px;
+        }
+      }
+    }
+  }
+
   & > .table-contain {
     height: 100%;
     position: relative;
 
-    // 复选框
-    & .table-checkbox {
-      width: 52px;
-      padding: 0px;
-
-      & > label {
-        vertical-align: middle;
-      }
-    }
-
-    // 单选框
-    & .table-radio {
-      width: 40px;
-      padding: 0;
-      vertical-align: middle;
-
-      & > label {
-        vertical-align: middle;
-      }
-    }
-
-    // 展开
-    & .table-expandable {
-      width: 40px;
-      padding: 0;
-
-      & > svg {
-        vertical-align: middle;
-      }
-    }
-
     & > table {
+      // 复选框
+      & .table-checkbox {
+        left: 0;
+
+        & > label {
+          vertical-align: middle;
+        }
+      }
+
+      // 单选框
+      & .table-radio {
+        left: 0;
+
+        & > label {
+          vertical-align: middle;
+        }
+      }
+
+      // 展开
+      & .table-expandable {
+        left: 0;
+
+        & > svg {
+          vertical-align: middle;
+        }
+      }
+
       & > .table-head {
         width: 100%;
-        height: 50px;
         white-space: nowrap;
+
+        & > tr {
+          th {
+            height: 50px;
+          }
+        }
 
         &.table-head-scroll {
           & tr {
@@ -59,27 +96,11 @@
           }
         }
 
-        tr {
-          height: 100%;
-
-          th {
-            padding: 0;
-            font-weight: 700;
-            font-size: $small;
-            background-color: $Z1;
-            border-color: $B8;
-
-            &:hover {
-              background-color: $Z2;
-            }
-          }
-        }
-
         & .table-header-box {
           height: 49px;
           line-height: 49px;
           position: relative;
-          padding: 0 10px;
+          padding: 0 8px;
 
           & > .table-header-title {
             height: 100%;
@@ -207,6 +228,7 @@
           width: 56px;
           cursor: pointer;
           border-left: 1px solid $B8;
+          right: 0;
 
           & > svg {
             font-size: 24px;
@@ -238,6 +260,27 @@
             }
           }
         }
+
+        // 没有 复选框,单选框,展开 按钮
+        &.table-head-no-btn {
+          tr {
+            th:first-child {
+              & .table-header-box {
+                padding-left: 16px;
+              }
+            }
+          }
+        }
+
+        // 复选框,单选框,展开 按钮
+        & .table-head-btn {
+          width: 32px;
+          padding: 0;
+
+          &:first-child {
+            width: 48px;
+          }
+        }
       }
 
       & > .table-body {
@@ -247,42 +290,27 @@
           tr {
             td {
               max-width: 240px;
+              color: $D2;
             }
           }
         }
 
-        /*.table-body-row {
-          &:nth-of-type(2n) {
-            background-color: $B9;
-          }
-        }*/
-
         tr {
           height: 56px;
 
+          td {
+            background-color: white;
+          }
+
           &:nth-of-type(2n) {
-            background-color: $B9;
+            td {
+              background-color: $Z11;
+            }
           }
 
           &:hover {
-            background-color: $B5;
-          }
-
-          td {
-            padding: 0 10px;
-            fontWeight: 400;
-            font-size: $small;
-            white-space: nowrap;
-            border: 0;
-            // 内容
-            &.table-content-columms {
-              &.table-content-columms-asc {
-
-              }
-
-              &.table-content-columms-desc {
-
-              }
+            td {
+              background-color: $Z2;
             }
           }
 
@@ -290,7 +318,7 @@
             & > svg {
               transition: all .3s;
               cursor: pointer;
-              font-size: $small;
+              font-size: 16px;
               color: $D2;
 
               &:hover {
@@ -311,6 +339,55 @@
           .more-btn {
             color: $A5;
             font-size: $small;
+          }
+        }
+
+        // 没有 复选框,单选框,展开 按钮
+        &.table-body-no-btn {
+          tr {
+            td:first-child {
+              padding-left: 16px;
+            }
+          }
+
+          // 暂无数据
+          & > .table-no-data {
+            & > td:first-child {
+              padding: 0;
+            }
+
+            &.table-no-data-small {
+
+            }
+          }
+        }
+
+        // 复选框,单选框,展开 按钮
+        & .table-body-btn {
+          width: 32px;
+          padding: 0;
+
+          &:first-child {
+            width: 48px;
+          }
+        }
+
+        // 暂无数据
+        & > .table-no-data {
+          height: calc(100% - 50px);
+
+          &:hover {
+            td {
+              background-color: white;
+            }
+          }
+
+          & > td {
+            padding: 56px 0 0 0;
+          }
+
+          &.table-no-data-small {
+
           }
         }
       }
@@ -354,12 +431,16 @@
   font-size: $small;
   font-weight: $normal;
 
-  & > div:nth-of-type(3), & > div:nth-of-type(2) {
-    margin-top: 5px;
+  & > .paraui-popover-paper {
+    margin-top: 8px;
     width: 200px;
 
     & > .show-colums-select {
       & > .show-colums-select-box {
+        padding-top: 8px;
+        max-height: 224px;
+        overflow-y: auto;
+
         & > .show-colums-select-item {
           height: 36px;
           line-height: 36px;
@@ -370,11 +451,12 @@
           & > label {
             width: 32px;
             display: flex;
-            justify-content: center
+            justify-content: center;
+            align-items: center;
           }
 
           & > span {
-            color: $D2;
+            color: $D1;
             font-size: $small;
             display: inline-block;
             width: calc(100% - 32px);
@@ -386,7 +468,7 @@
             }
 
             & > label {
-              .rc-checkbox-inner {
+              .paraui-checkbox-box-inner {
                 border-color: $A5;
               }
             }
@@ -398,7 +480,7 @@
             }
 
             & > label {
-              .rc-checkbox-inner {
+              .paraui-checkbox-box-inner {
                 border-color: $A5;
               }
             }
@@ -421,10 +503,11 @@
 
             & > span {
               margin-right: 5px;
+              color: $D1;
 
               svg {
                 font-size: $small;
-                color: $D2;
+                color: $D1;
               }
             }
           }
@@ -450,12 +533,16 @@
   font-size: $small;
   font-weight: $normal;
 
-  & > div:nth-of-type(3), & > div:nth-of-type(2) {
-    margin-top: 5px;
+  & > .paraui-popover-paper {
+    margin-top: 8px;
     width: 200px;
 
     & > .filter-select {
       & > .filter-select-box {
+        padding-top: 8px;
+        max-height: 224px;
+        overflow-y: auto;
+
         & > .filter-select-item {
           height: 36px;
           line-height: 36px;
@@ -466,11 +553,12 @@
           & > label {
             width: 32px;
             display: flex;
-            justify-content: center
+            justify-content: center;
+            align-items: center;
           }
 
           & > span {
-            color: $D2;
+            color: $D1;
             font-size: $small;
             display: inline-block;
             width: calc(100% - 32px);
@@ -517,10 +605,11 @@
 
             & > span {
               margin-right: 5px;
+              color: $D1;
 
               svg {
                 font-size: $small;
-                color: $D2;
+                color: $D1;
               }
             }
           }

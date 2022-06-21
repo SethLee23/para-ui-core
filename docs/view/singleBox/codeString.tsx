@@ -36,6 +36,14 @@ const change = (str: any) => {
     error={true}
     helperText={'请输入'}
 />
+<SingleBox
+    label={'单值框'}
+    labelTooltip={{tooltip: '帮助提示'}}
+/>
+<SingleBox
+    label={'单值框'}
+    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
+/>
 `;
 
 export const sizeSingleBox = `

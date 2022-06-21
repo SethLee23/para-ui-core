@@ -7,6 +7,16 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
+        name: 'className',
+        desc: '类名',
+        type: 'string'
+    },
+    {
+        name: 'style',
+        desc: '样式',
+        type: 'React.CSSProperties'
+    },
+    {
         name: 'open',
         desc: '对话框是否可见',
         type: 'boolean',
@@ -46,8 +56,8 @@ const apiData: RowsData = [
     },
     {
         name: 'onCancel',
-        desc: '点击遮罩层或右上角叉或取消按钮的回调',
-        type: '() => void'
+        desc: '点击遮罩层或右上角叉或取消按钮的回调，返回 false 不关闭',
+        type: '() => boolean | void;'
     },
     {
         name: 'okText',
@@ -73,7 +83,7 @@ const apiData: RowsData = [
     },
     {
         name: 'showCancel',
-        desc: '是否显示取消按钮',
+        desc: '是否显示取消按钮，showCancel 为 true 时，onCancel 为必填',
         type: 'boolean',
         default: 'true'
     },
@@ -82,6 +92,21 @@ const apiData: RowsData = [
         desc: '对话框尺寸',
         type: `'sm' | 'md' | 'lg' | 'auto' | 'fullScreen'`,
         default: 'md'
+    },
+    {
+        name: 'contentWidth',
+        desc: '内容宽度',
+        type: 'string | number'
+    },
+    {
+        name: 'contentHeight',
+        desc: '内容高度',
+        type: 'string | number'
+    },
+    {
+        name: 'contentStyle',
+        desc: '内容样式',
+        type: 'React.CSSProperties'
     },
     {
         name: 'disableBackdropClick',

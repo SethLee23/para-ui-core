@@ -7,6 +7,11 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
+        name: 'className',
+        desc: '类名',
+        type: 'string'
+    },
+    {
         name: 'color',
         desc: '控制颜色选择器上的活动颜色',
         type: `string | HSLColor | RGBColor`

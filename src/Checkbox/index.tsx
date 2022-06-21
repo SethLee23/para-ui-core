@@ -4,7 +4,8 @@
  * @description 复选框
  */
 import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
-import './index.scss'
+import Label, {LabelTooltipProps} from '../Label';
+import './index.scss';
 
 export interface CheckboxProps {
     /** 样式class */
@@ -13,6 +14,8 @@ export interface CheckboxProps {
     style?: React.CSSProperties;
     /** 标题 */
     label?: ReactNode;
+    /** 帮组提示信息 */
+    labelTooltip?: LabelTooltipProps;
     /** 大小 */
     size?: 'small' | 'medium' | 'large';
     /** 默认值  有值不受控组件 初始化第一次 */
@@ -40,6 +43,7 @@ export const Checkbox: FunctionComponent<CheckboxProps> = (props: CheckboxProps)
     const {
         className = '',
         label = '',
+        labelTooltip,
         size = 'large',
         disabled = false,
         indeterminate = false,
@@ -84,17 +88,33 @@ export const Checkbox: FunctionComponent<CheckboxProps> = (props: CheckboxProps)
         return str;
     }
 
+    const handLabelClass = () => {
+        let str = 'paraui-check-box-label';
+        if (labelTooltip && labelTooltip.className) {
+            str += ' ' + labelTooltip.className
+        }
+        return str;
+    }
+
     return (
         <label
             className={handClass()}
             onClick={clickCheck}
             style={style}
         >
-            <span className='paraui-checkbox-box'>
+            <span className="paraui-checkbox-box">
                 <input type="checkbox" value={checkedCom} {...props.inputProps} />
-                <span className='paraui-checkbox-box-inner'></span>
+                <span className="paraui-checkbox-box-inner"></span>
             </span>
-            {label && <span className='paraui-check-box-label'>{label}</span>}
+            {
+                label && (
+                    <Label
+                        label={label}
+                        {...labelTooltip}
+                        className={handLabelClass()}
+                    />
+                )
+            }
         </label>
     );
 }

@@ -13,23 +13,35 @@ import {
     controlUpload,
     directoryUpload,
     manualUpload,
-    dragUpload
+    dragUpload,
+    updateAvatar,
+    cropImage
 } from './codeString';
-import apiData from './api';
+import apiData, {imgCropApi} from './api';
 import {Post} from '@paraview/lib';
 import './index.scss';
 
-const {ImageUpload, Dragger} = Upload;
+const {ImageUpload, Dragger, ImgCrop} = Upload;
 
 //upload
 const ParaUpload: FunctionComponent = () => {
 
     const [uploading, setUploading] = React.useState<boolean>(false);
     const [manualFileList, setManualFileList] = React.useState<UploadFile[]>([]);
+    const [image, setImage] = React.useState<any>({
+        imageUrl: '',
+        imageName: ''
+    });
+
 
     const onChange = (files: UploadFile[]) => {
         console.log('onChange:::', files);
         setManualFileList(files);
+        // setImage(
+        //     {
+        //         imageUrl: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+        //     }
+        // )
     };
 
     const defaultImageList: UploadFile[] = [{
@@ -101,11 +113,34 @@ const ParaUpload: FunctionComponent = () => {
             <CodeBox code={imageUpload} title={'照片墙'} description={'用户可以上传图片并在列表中显示缩略图。'}>
                 <ImageUpload
                     action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
-                    defaultFileList={defaultImageList}
                     onChange={onChange}
+                    defaultFileList={defaultImageList}
                 >
                     上传图片
                 </ImageUpload>
+            </CodeBox>
+            <CodeBox code={updateAvatar} title={'更换头像'} description={'点击上传头像。'}>
+                <ImageUpload
+                    defaultImage={image}
+                    showUploadList={false}
+                    stash={true}
+                    beforeUpload={(file) => false}
+                    onChange={onChange}
+                >
+                    更换头像
+                </ImageUpload>
+            </CodeBox>
+            <CodeBox code={cropImage} title={'上传前裁切图片'} description={'配合 ImgCrop 实现上传前裁切图片。'}>
+                <ImgCrop rotate>
+                    <ImageUpload
+                        showUploadList={false}
+                        stash={true}
+                        beforeUpload={(file) => false}
+                        onChange={onChange}
+                    >
+                        裁切图片
+                    </ImageUpload>
+                </ImgCrop>
             </CodeBox>
             <CodeBox code={alreadyUploadList} title={'已上传的文件列表'} description={'使用 defaultFileList 设置已上传的内容。'}>
                 <Upload
@@ -138,7 +173,7 @@ const ParaUpload: FunctionComponent = () => {
                 <Upload
                     stash={true}
                     fileList={manualFileList}
-                    beforeUpload={(file: any) => false}
+                    beforeUpload={(file) => false}
                     onChange={onChange}
                 >
                     手动上传
@@ -164,6 +199,7 @@ const ParaUpload: FunctionComponent = () => {
             </CodeBox>
 
             <APITable data={apiData}/>
+            <APITable data={imgCropApi} showApi={false} subTitle={'ImgCrop'}/>
         </div>
     );
 };

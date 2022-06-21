@@ -17,10 +17,22 @@ const apiData: RowsData = [
         type: 'CSSProperties'
     },
     {
+        name: 'emptyProps',
+        desc: '空状态属性',
+        type: 'EmptyProps',
+        default: '具体可以查看空状态组件用法'
+    },
+    {
         name: 'showSelect',
         desc: '是否显示下拉',
         type: 'boolean',
         default: 'true'
+    },
+    {
+        name: 'allowClear',
+        desc: '是否显示清空按钮',
+        type: 'boolean',
+        default: 'false'
     },
     {
         name: 'input',
@@ -49,6 +61,11 @@ const apiData: RowsData = [
         name: 'labelSign',
         desc: '标题提示',
         type: 'ReactNode'
+    },
+    {
+        name: 'labelTooltip',
+        desc: '提示语配置,看表单label组件用法',
+        type: 'LabelTooltipProps'
     },
     {
         name: 'placeholder',
@@ -168,6 +185,11 @@ const apiData: RowsData = [
         name: 'onEnterInput',
         desc: '搜索框输入框回车事件',
         type: '(val: string) => void'
+    },
+    {
+        name: 'onClear',
+        desc: '点击清空内容回调',
+        type: '() => void'
     }
 ];
 export default apiData;

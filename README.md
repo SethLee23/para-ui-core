@@ -1,3 +1,315 @@
+## 版本: 2.1.42
+
+     para-ui/core@2.1.42 发布
+       【Form】from文本框回填null变为空字符串
+       【Form】form配置项普通文本框，如果有配置导致页面出错的bug
+       【DatePicker,RangePicker】修复中文国际化错乱
+
+## 版本: 2.1.41
+
+     para-ui/core@2.1.41 发布
+       【Tree】修复loading时接口重复调用，增加showLoading属性
+       【Tree】增加paraui-tree-wrapper类名容器，增加wrapperStyle、wrapperClassName属性
+       【Message】修改为内容过多时高度自适应
+       【Form】修复自定义渲染和自定义组件判断错误
+       【Button.SplitButton】增加iconButton属性
+       
+## 版本: 2.1.40
+
+     para-ui/core@2.1.40 发布
+       【Form】修复form组件，重置组件方法逻辑bug
+       【Form】form对象新增，清空方法 clear
+       【Table】修改表格在火狐浏览器,暂无数据状态下,表头高度不正确
+       【Button.SplitButton】悬浮时修改边框色
+       【Help】增加默认色和悬浮色
+       【Pagination】修改表格分页指定分页显示不正确
+       【Drawer】增加showExtra,footer属性
+
+## 版本: 2.1.39
+
+     para-ui/core@2.1.39 发布
+       【Table】修改分页页数显示,从接口获取
+       【Form】表单组件新增 comboSelect 输入类型 
+       【Form】表单组件新增通用组件类型引用方法 
+       【Form】表单配置项新增 itemType配置项 和 InputType,功能相同
+       【Form】表单对象新增reset方法，重置表单为最初状态
+       【Help】修复placement无效
+       【Drawer】destroyOnClose支持关闭时销毁组件
+
+## 版本: 2.1.38
+
+     para-ui/core@2.1.38 发布
+       【Search】修改按钮间距
+       【Table】表格checkDefaultValue不传,里面做默认选中逻辑. 修改表格勾选显示异常
+       【Table】修改固定列阴影高度超出,导致滚动问题
+       【Table】空状态居中显示
+       【Empty】修改空状态组件,替换插画,容器不设置高度,由插画撑开
+       【Querying】修改查询中组件,替换插画,容器不设置高度,由插画撑开
+       【Hooks】新增useGlobalProps方法,用来处理全局props覆盖内部
+       【Select】修改空状态组件样式
+       【ComSelect】修改空状态组件样式
+       【Menu】修改菜单存在两级,且第二级只有一项的时候,收缩时可点击弹窗菜单
+       【CollapseBox】修复高度固定问题,导致第三级菜单显示不出
+
+## 版本: 2.1.37
+
+     para-ui/core@2.1.37 发布
+       【CollapseBox】新增折叠容器
+       【Menu】替换Mui折叠面板 -> CollapseBox
+       【Table】接口请求回来,requestCallback回来在去除loading
+       【打包】更换 node-sass 为 sass
+       【Tooltip】弹出内容跟随父组件移动
+
+## 版本: 2.1.36
+
+     para-ui/core@2.1.36 解决2.1.35包的问题
+
+## 版本: 2.1.35
+
+     para-ui/core@2.1.35 发布
+       【Message】修改遮罩可点击
+       【ComboSelect】增加dropdownMatchSelectWidth属性支持下拉宽度和自适应设置
+       【ComboSelect】修复表格模式时无法筛选和隐藏列
+       【ToggleButtonGroup】增加toggleable属性，控制选中项是否可切换
+       【Form】表单组件
+            1.表单标题改为para-ui/core/Label组件，报错改为para-ui/core/HelperText组件，并增加项目配置项
+            2.表单项增加defaultValue默认值配置，会被backData回填数据替换.
+            3.表单对象增加getValidValues方法，返回当前最新的显示配置的值
+
+## 版本: 2.1.34
+
+     para-ui/core@2.1.34 发布
+       【Tooltip】增加boundariesElement属性，默认值为scrollParent
+       【PopConfirm】修复自适应问题
+       【ComboSelect】浮层关闭时内置searchKey清空
+       【Confirm】增加actions和showActions属性
+       【AutoTips】设置提示内容的最大高度100vh,超出滚动
+       【TextField】修复字符串长度为0,或者null,显示错误
+
+## 版本: 2.1.33
+
+     para-ui/core@2.1.33 发布
+       【Help】修复移动端点击失效问题
+       【Drawer】修改动画效果，解决windows闪屏问题
+       【ComboSelect】浮层关闭时内置searchKey清空
+       【Button.SplitButton】增加buttonProps属性，去掉复写高度
+       【docs】解决windows上面无法运行问题
+
+## 版本: 2.1.32
+
+     para-ui/core@2.1.32 发布
+       【Table】修改固定列阴影遮挡元素
+       【Menu】修改菜单弹出来层级1500
+
+## 版本: 2.1.31
+
+     para-ui/core@2.1.31 发布
+       【TextField】输入框增加清空事件
+       【Select】下拉框增加清空事件
+       【Search】搜索框增加清空事件
+       【AutoBox】指定渲染个数
+       【PopConfirm】删除bubble属性，支持冒泡传播
+       【Button.SplitButton】支持选项额外入参，组件增加placement,popperClassName,popperStyle属性，增加选项禁用样式，默认文字国际化
+
+## 版本: 2.1.30
+
+     para-ui/core@2.1.30 发布
+       【Table】width支持传入数字
+       【Help】修改容器为inline-block
+       【PopConfirm】增加bubble属性
+
+## 版本: 2.1.29
+
+     para-ui/core@2.1.29 发布
+       【Table】表格增加参数超出内容是显示文字,还是显示元素
+       【ComboSelect】修改背景色为白色，优化loading时遮罩问题
+
+## 版本: 2.1.28
+
+     para-ui/core@2.1.28 发布
+       【Table】修改defaultExpandAllRows失效
+       【Table】表格增加固定列
+       【Breadcrumbs】面包屑只有两项的时候,不支持收缩
+       【Empty】增加customEmpty属性
+       【Querying】增加customQuerying属性
+       【ComboSelect】打开浮层时支持事件冒泡
+       【ComboSelect,Select】修复浮层不跟随滚动问题
+       【Button】修改提示文字为默认左上方对齐，默认显示箭头
+       【Help】文字提示为默认左上方对齐，默认显示箭头
+       【Tooltip】修改placement默认为top-start，默认显示箭头；涉及组件即默认显示箭头和位置为top-start
+       【componentsProps】增加全局的Table属性更改
+       【ToggleButton,Tabs】修改Tooltip位置
+       【Tree】修改空状态尺寸默认为small
+
+## 版本: 2.1.27
+
+     para-ui/core@2.1.27 发布
+       【ComboSelect】修改helperText为ReactNode类型
+       【ComboSelect】增加onChange回调可选出参
+       【ComboSelect】增加optionRender自定义渲染列表，增加getOptionLabel自定义label
+       【Tree】优化titleRender代码，修改加载更多节点样式
+       【Upload】ImageUpload增加defaultImage可控逻辑，头像图片删除object-fit
+       【PopConfirm】增加showCancel属性
+       【ToggleButton】增加width属性，修改按钮样式
+       【OperateBtn】修改操作按钮小于showNum的时候,还显示竖线
+       【AutoTips】修改提示内容错误,不显示html,只显示了内容
+       【Table】表格替换mui的,改成原生元素,固定了显示列哪个按钮
+       【文档】增加IndexBar组件，文档页面增加滚动定位导航
+
+## 版本: 2.1.26
+
+     para-ui/core@2.1.26 发布
+       【Select】增加全局修改组件属性
+       【TextField】增加全局修改组件属性
+       【ComboSelect】解决点击选中时刷新接口问题
+       【Upload】ImgCrop增加国际化和文档
+
+## 版本: 2.1.25
+
+     para-ui/core@2.1.25 发布
+       【Select】修改allowClear参数默认为false,及默认不显示清空
+       【Menu】修改菜单收缩时候,只有一级的情况下,修改起交互效果,且可点击图标直接调整
+       【Upload】增加 ImgCrop 组件支持裁剪功能，结合Upload使用
+       【ComboSelect】修改allowClear属性默认值为false
+
+## 版本: 2.1.24
+
+     para-ui/core@2.1.24 发布
+       【ComboSelect】修改为默认显示清除图标且修改样式
+       【DatePicker,RangePicker】替换清除图标
+       【Tabs】修复滚动时新增按钮遮挡问题
+       【Tabs】修复tab项为空时关闭图标错位
+       【webpack】增加 sync: true 配置
+       【Select】新增清空按钮,单选清空返回字符串,多选返回[]
+       【Textfield】输入流新增清空按钮
+       【OperateBtn】新增loading功能
+       【form】增加className为paraui-form
+       【form组件】错误默认没有高度
+       【全局样式】新增className(paraui-form),在这个className下面的所有form组件,具有最小错误高度20px
+
+## 版本: 2.1.23
+
+    para-ui/core@2.1.23 发布
+        【ComboSelect】增加单选时自动关闭弹框
+        【ComboSelect】增加toggleSelectedOnSingle属性设置切换选中值
+        【ComboSelect】解决远程加载数据时浮层闪动问题，增加loading
+        【Confirm】解决国际化问题
+        【npm包】增加 @types/react-transition-group 解决ts警告
+        【npm包】增加 react-easy-crop
+        【button】纯文字按钮增加移入状态色
+        【Modal】对话框内文字颜色默认为$D1
+        【Modal】增加contentWidth,contentHeight,contentStyle 内容属性
+        【Upload】增加上传头像功能，增加defaultImage默认头像属性
+        【Radio】修改单选框样式
+        【Checkbox】修改复选框样式
+        【OperateBtn】新增表格操作列按钮
+        【Table】修改表格操作列,增加按钮组操作
+        【Table】自动分页计算的条数,排序插入数组里面
+        【Select】修改单选框内容文字色
+        【PageHeader】头像增加50%圆角
+
+## 版本: 2.1.22
+
+    para-ui/core@2.1.22 发布
+        【Table】表格增加禁用时候的状态,修复表格全选的时候(里面先选中,在抛给外部)
+        【Cascader】级联选择器编写文档,国际化
+        【Transfer】穿梭框编写文档,国际化
+        【ParauiProvider】增加confirm切换语言方法
+        【Drawer,Empty,Querying】国际化
+        【ComboSelect】修复点击分页时自动关闭，单选时placeholder消失问题
+        【TextField】修复ie上面前后内容超出
+        【文档】增加react-app-polyfill, core-js插件,让文档能在ie上打开
+
+## 版本: 2.1.21
+
+    para-ui/core@2.1.21 发布
+        【Empty】空状态组件
+        【Querying】数据查询中组件
+        【ComboSelect】增加空状态和查询中状态
+        【全局】增加全局滚动条样式,提供3个尺寸的滚动条className: paraui-scrollbar-small,paraui-scrollbar-medium,paraui-scrollbar-large
+        【全局】全局滚动条样式深色,浅色,默认浅色
+        【TextField,Select】下拉滚动为小尺寸
+        【DatePicker,RangePicker】修复safari年月日不显示问题
+        【ComboSelect】开启表格分页自动模式
+        【ComboSelect】增加loading交互，修改滚动问题
+        【Tree】增加loading 和 空状态, 增加 notFoundContent属性
+        【Table,Select】增加空状态
+        【Menu】修复菜单数据里面有dom元素,页面崩溃问题
+        【Table】修复表格外面高度设置过小,导致出现负数的参数
+
+## 版本: 2.1.20
+
+    para-ui/core@2.1.20 发布
+        【TextField】修复输入模糊匹配,没数据显示下拉白边
+        【Accordion】删除该组件
+        【Menu】菜单修改收缩起来,菜单显示不全问题
+        【ComboSelect】解决超出屏幕时，上下闪动问题
+        【ComboSelect】解决数据为空时，频繁刷新问题
+        【ComboSelect】解决表格搜索模式时，多个滚动条问题
+        【Tree】增加onMounted属性，非空挂载完成回调
+        【ToggleButtonGroup】增加文字类型和样式
+        【MultiBox】修改下边距过大
+        【SingleBox】修改下边距过大
+        【Form】修改下边距过大
+
+## 版本: 2.1.19
+
+    para-ui/core@2.1.19 发布
+        【HelperText】表单错误提示样式修改
+        【表单组件】去除所有下padding
+
+## 版本: 2.1.18
+
+    para-ui/core@2.1.18 发布
+        【表单组件】修复提示图标未居中对齐,文档展示下划线帮组模式
+        【ComboSelect】支持列表模式单选时，自动关闭下拉框
+        【ComboSelect】修改表格模式出现多个滚动条问题
+        【Message】取消阴影
+        【Switch】替换Label组件
+
+## 版本: 2.1.17
+
+    para-ui/core@2.1.17 发布
+        【表单组件】标题,错误替换成组件Label,HelperText, 标题增加提示功能
+        【公共】Popover引入全部改为引用自己组件
+        【Select】下拉框搜索,不区分大小写
+        【Table, Select】修复表格显示不全问题(因为line-height导致了不全)
+        【ComboSelect】更换Label 和 HelperText 组件
+        【DatePicker,TimerPicker,RangePicker】更换Label 和 HelperText 组件
+        【Drawer】增加title 属性，extra 操作栏属性
+        【Tabs】调整默认字体和禁用时字体色值
+
+## 版本: 2.1.16
+
+    para-ui/core@2.1.16 发布
+        【Search】修改清空图标显示条件,有值显示。增加鼠标移入效果
+        【Modal】onCancel支持返回值
+        【组件走查】组件走查问题已全部处理
+
+## 版本: 2.1.15
+
+    para-ui/core@2.1.15 发布
+        【全局】全局圆角修改为4px
+        【TextField】搜索下拉去除下拉小三角
+        【TextField】搜索下拉增加上下8px间距
+        【TextField】密码框小眼睛图标,增加移入效果
+        【Breadcrumbs】面包屑更改禁用文字色为D3
+        【Breadcrumbs】修复面包屑超出隐藏,折叠面包的样式
+        【InputNumber】defalutValue,value支持传入null
+        【Select】修改下拉框间距,去除小三角,修改下拉弹窗里面的字体粗细为400
+        【Pagination】修改文字图标为居中对齐
+        【Table】表格修改弹窗阴影,修改每一个之间的间距,保持第一列间距为16px
+        【Tabs】支持新增 tab 属性
+        【Tabs】支持删除时弹框 popConfirm 确认
+        【Tabs】scroll button 移入色为B2
+        【Tabs】修改 scroll button 移入色为B2，外框20px去掉，关闭按钮和文字不在同一水平线
+
+## 版本: 2.1.14
+
+    para-ui/core@2.1.14 发布
+        【Tabs】增加 mode='track'形态
+        【Tabs】解决透传属性报错
+
 ## 版本: 2.1.13
 
     para-ui/core@2.1.13 发布

@@ -7,7 +7,7 @@ import {
     StylesProvider,
     createGenerateClassName
 } from '@material-ui/core/styles';
-import GlobalContext, {GlobalContextProps} from '@para-ui/core/GlobalContext';
+import GlobalContext, {GlobalContextProps, changeConfirmLocale} from '@para-ui/core/GlobalContext';
 import {GetLanguage} from '@paraview/lib';
 import {I18nData, i18nIntl} from "../GlobalContext/intl";
 import '../Styles/index.scss';
@@ -54,6 +54,14 @@ export const ParauiProvider = (props: Props) => {
             defI18nData
         })
     }
+
+    React.useEffect(() => {
+        // Confirm 国际化
+        const lang = props.language || GetLanguage();
+        const locale = props.locale || {};
+        let i18nData = locale[lang] || {};
+        changeConfirmLocale?.(i18nData);
+    }, [props.language, props.locale]);
 
     return (
         <StylesProvider generateClassName={generateClassName} injectFirst={true}>

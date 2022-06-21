@@ -16,10 +16,20 @@ import {validProgress} from "./utils";
 import "./index.scss";
 
 /** 进度条类型 **/
-const ProgressTypes = "line" | "circle" | "dashboard";
+enum ProgressTypes  {
+    "line",
+    "circle" ,
+    "dashboard"
+}
+
 export type ProgressType = typeof ProgressTypes[number];
 /** 进度条状态 **/
-const ProgressStatuses = "normal" | "exception" | "active" | "success";
+enum ProgressStatuses {
+    "normal",
+    "exception" ,
+    "active" ,
+    "success"
+}
 /** 渐变进度条入参格式 两种 **/
 export type StringGradients = { [percentage: string]: string };
 type FromToGradients = { from: string; to: string };
@@ -42,9 +52,9 @@ export interface ProgressProps {
     /** 类型，可选 line circle dashboard **/
     type?: ProgressType;
     /** 百分比 **/
-    percent?: number;
+    percent?: number | number[];
     /** 内容的模板函数 **/
-    format?: (percent?: number, successPercent?: number) => React.ReactNode;
+    format?: (percent?: number | number[], successPercent?: number) => React.ReactNode;
     /** 状态，可选：success exception normal active(仅限 line) **/
     status?: typeof ProgressStatuses[number];
     /** 是否显示进度数值或状态图标 **/
@@ -69,10 +79,11 @@ export interface ProgressProps {
     steps?: number;
     /** 渐变颜色的方向 **/
     direction?: DirectionType;
+    children?: React.ReactNode;
 }
 
 /** 每个类型对应的进度条默认颜色 **/
-const strokeColorMap = {
+const strokeColorMap:Record< typeof ProgressStatuses[number], string>= {
     success: "#41D658",
     exception: "#F46B53",
     normal: "#3D66F8",
@@ -117,7 +128,7 @@ export const Progress: FunctionComponent<ProgressProps> = (props: ProgressProps)
      * 处理进度条颜色
      * @return {string}
      */
-    const strokeColorVal = () => {
+    const strokeColorVal = (): string  => {
         // 如果传了成功进度条的配置
         if (strokeColor) return strokeColor;
         if (success && success.percent < percent) {
@@ -130,8 +141,8 @@ export const Progress: FunctionComponent<ProgressProps> = (props: ProgressProps)
      * 处理进度条的值
      * @return {string}
      */
-    const renderPercent = () => {
-        if (success && success.percent < percent) {
+    const renderPercent = (): number | number[]=> {
+        if (success && success.percent < percent && typeof percent === "number") {
             return [success.percent, percent - success.percent];
         }
         return percent;
@@ -176,7 +187,7 @@ export const Progress: FunctionComponent<ProgressProps> = (props: ProgressProps)
             percent={renderPercent()}
             direction={direction}
             {...otherProps}
-        />
+        > </Line>
     );
 
     /** 圆形进度条 **/

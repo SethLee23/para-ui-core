@@ -1,12 +1,12 @@
-import React, {FunctionComponent, useState} from 'react';
+import React, {FunctionComponent, useEffect, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import Select from 'src/Select';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicSelect, searchSelect} from './codeString';
 import apiData from './api';
-import './index.scss';
 import ButtonGroup from "../../../src/ButtonGroup";
+import './index.scss';
 
 const list: any[] = [
     {
@@ -14,8 +14,8 @@ const list: any[] = [
         value: 1
     },
     {
-        label: 'casd234',
-        value: 'casd234'
+        label: 'casd234gg___gg',
+        value: 'casd234gg___gg'
     },
     {
         label: 'casd434',
@@ -78,6 +78,18 @@ const ParaSelect: FunctionComponent = () => {
     const [valueCheck, setValueCheck] = useState<any>([]);
     const [valueRadio, setValueRadio] = useState<any>('');
     const [size, setSize] = useState<any>('large');
+    const [allowClear, setAllowClear] = useState<boolean>(false);
+    const [constData] = useState<any>({});
+
+    useEffect(() => {
+        return () => {
+            clearTimeout(constData.timer);
+        }
+    }, [])
+
+    const clickBtnClean = (item: any) => {
+        setAllowClear(item.value === 'true' ? true : false);
+    }
 
     const clickBtnSize = (item: any) => {
         setSize(item.value)
@@ -92,18 +104,19 @@ const ParaSelect: FunctionComponent = () => {
     }
 
     const fetchSuggestions = (val: string, cb: Function) => {
+        clearTimeout(constData.timer);
         const data: any[] = [];
         for (let i = 0, l = list1.length; i < l; i++) {
             const item = list1[i];
             if ((item.value.toString()).indexOf(val) !== -1) data.push(item);
         }
-        setTimeout(() => {
+        constData.timer = setTimeout(() => {
             cb(data);
         }, 1000)
     }
 
     return (
-        <div className={'paraui-select-demo'}>
+        <div className={'paraui-select-demo paraui-form'}>
             <Title name={'下拉框'}>代码演示</Title>
             <CodeBox
                 code={basicSelect}
@@ -130,6 +143,22 @@ const ParaSelect: FunctionComponent = () => {
                         ]}
                     />
                 </div>
+                <div style={{marginBottom: '20px'}}>
+                    <ButtonGroup
+                        mode={'text'}
+                        onClick={clickBtnClean}
+                        data={[
+                            {
+                                text: '清空',
+                                value: 'true'
+                            },
+                            {
+                                text: '无清空',
+                                value: 'false'
+                            }
+                        ]}
+                    />
+                </div>
                 <div className="paraui-select-demo-item">
                     <h3>单选</h3>
                     <Select
@@ -137,6 +166,7 @@ const ParaSelect: FunctionComponent = () => {
                         placeholder={'请选择'}
                         list={list}
                         size={size}
+                        allowClear={allowClear}
                     />
                     <Select
                         label={'下拉框(超出换行)'}
@@ -144,6 +174,7 @@ const ParaSelect: FunctionComponent = () => {
                         list={list}
                         overLine={true}
                         size={size}
+                        allowClear={allowClear}
                     />
                     <Select
                         label={'下拉框(必填)'}
@@ -151,6 +182,7 @@ const ParaSelect: FunctionComponent = () => {
                         list={list}
                         required={true}
                         size={size}
+                        allowClear={allowClear}
                     />
                     <Select
                         label={'下拉框(禁用)'}
@@ -158,6 +190,7 @@ const ParaSelect: FunctionComponent = () => {
                         list={list}
                         disabled={true}
                         size={size}
+                        allowClear={allowClear}
                     />
                     <Select
                         label={'下拉框(错误)'}
@@ -166,6 +199,28 @@ const ParaSelect: FunctionComponent = () => {
                         error={true}
                         helperText={'请选择'}
                         size={size}
+                        allowClear={allowClear}
+                    />
+                    <Select
+                        label={'下拉框'}
+                        placeholder={'请选择'}
+                        list={list}
+                        size={size}
+                        labelTooltip={{
+                            tooltip: '帮助提示'
+                        }}
+                        allowClear={allowClear}
+                    />
+                    <Select
+                        label={'下拉框'}
+                        placeholder={'请选择'}
+                        list={list}
+                        size={size}
+                        labelTooltip={{
+                            tooltip: '帮助提示',
+                            tooltipType: 'line'
+                        }}
+                        allowClear={allowClear}
                     />
                 </div>
                 <div className="paraui-select-demo-item">
@@ -176,6 +231,7 @@ const ParaSelect: FunctionComponent = () => {
                         list={list}
                         multiple={true}
                         size={size}
+                        allowClear={allowClear}
                     />
                     <Select
                         label={'下拉框(超出换行)'}
@@ -184,6 +240,7 @@ const ParaSelect: FunctionComponent = () => {
                         overLine={true}
                         multiple={true}
                         size={size}
+                        allowClear={allowClear}
                     />
                     <Select
                         label={'下拉框(必填)'}
@@ -192,6 +249,7 @@ const ParaSelect: FunctionComponent = () => {
                         required={true}
                         multiple={true}
                         size={size}
+                        allowClear={allowClear}
                     />
                     <Select
                         label={'下拉框(禁用)'}
@@ -200,6 +258,7 @@ const ParaSelect: FunctionComponent = () => {
                         disabled={true}
                         multiple={true}
                         size={size}
+                        allowClear={allowClear}
                     />
                     <Select
                         label={'下拉框(错误)'}
@@ -209,6 +268,30 @@ const ParaSelect: FunctionComponent = () => {
                         helperText={'请选择'}
                         multiple={true}
                         size={size}
+                        allowClear={allowClear}
+                    />
+                    <Select
+                        label={'下拉框'}
+                        placeholder={'请选择'}
+                        list={list}
+                        multiple={true}
+                        size={size}
+                        labelTooltip={{
+                            tooltip: '帮助提示'
+                        }}
+                        allowClear={allowClear}
+                    />
+                    <Select
+                        label={'下拉框'}
+                        placeholder={'请选择'}
+                        list={list}
+                        multiple={true}
+                        size={size}
+                        labelTooltip={{
+                            tooltip: '帮助提示',
+                            tooltipType: 'line'
+                        }}
+                        allowClear={allowClear}
                     />
                 </div>
             </CodeBox>

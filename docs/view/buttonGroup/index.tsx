@@ -3,7 +3,7 @@ import CodeBox from '../../components/codeBox';
 import ButtonGroup from 'src/ButtonGroup';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {iconBtnGroup, splitBtnGroup, textBtnGroup, disabledGroup} from './codeString';
+import {iconBtnGroup, splitBtnGroup, textBtnGroup, disabledGroup, btnGroupSize} from './codeString';
 import apiData from './api';
 import Search from "@para-ui/icons/Search";
 import Off from "@para-ui/icons/Off";
@@ -28,6 +28,34 @@ const ParaButtonGroup: FunctionComponent = () => {
                              ]}
                              onClick={handleClick}
                 />
+            </CodeBox>
+            <CodeBox code={btnGroupSize} title={'按钮尺寸'} description={'按钮有大、中、小三种尺寸'}>
+                <section className={'btn-size'}>
+                    <ButtonGroup showToolTip={true}
+                                 data={[
+                                     {icon: <Search/>, text: '搜索'},
+                                     {icon: <Off/>, text: '退出'},
+                                     {icon: <Delete/>, text: '删除'}
+                                 ]}
+                                 onClick={handleClick}
+                    />
+                    <ButtonGroup showToolTip={true}
+                                 data={[
+                                     {icon: <Search/>, text: '搜索', size: 'medium'},
+                                     {icon: <Off/>, text: '退出', size: 'medium'},
+                                     {icon: <Delete/>, text: '删除', size: 'medium'}
+                                 ]}
+                                 onClick={handleClick}
+                    />
+                    <ButtonGroup showToolTip={true}
+                                 data={[
+                                     {icon: <Search/>, text: '搜索', size: 'small'},
+                                     {icon: <Off/>, text: '退出', size: 'small'},
+                                     {icon: <Delete/>, text: '删除', size: 'small'}
+                                 ]}
+                                 onClick={handleClick}
+                    />
+                </section>
             </CodeBox>
             <CodeBox code={splitBtnGroup} title={'按钮分离'} description={'按钮分离式的按钮组'}>
                 <ButtonGroup mode={'iconSplit'}

@@ -111,4 +111,42 @@ const handleExclusiveChange = (evt: React.MouseEvent, value: any) => {
 />
 `;
 
+export const exclusiveTextBtnGroup = `
+import {ToggleButtonGroup} from '@para-ui/core/ToggleButton';
+
+const [valueE, setValueE] = React.useState([]);
+   
+const data = [
+    {
+        value: '1',
+        label: 'toggle1'
+    },
+    {
+        value: '2',
+        label: 'toggle2',
+        disabled: true
+    },
+    {
+        value: '3',
+        label: 'toggle3'
+    },
+    {
+        value: '4',
+        label: 'toggle4'
+    }
+];
+
+const handleExclusiveChange = (evt: React.MouseEvent, value: any) => {
+    setValueE(value);
+    console.log(':::handleExclusiveChange', value);
+};
+
+<ToggleButtonGroup
+    data={data}
+    value={valueE}
+    type={'text'}
+    onChange={handleExclusiveChange}
+/>
+`;
+
 

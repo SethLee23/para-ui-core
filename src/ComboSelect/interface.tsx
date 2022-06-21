@@ -3,10 +3,12 @@
  * @date 2021/8/19 下午1:47
  * @description 接口
  */
-import React from 'react';
+import React, {ReactNode} from 'react';
 import {TableProps as ITableProps} from '../Table/interface';
 import {TreeProps, TreeNodeProps} from '../Tree/interface';
 import {TooltipProps} from "../Tooltip";
+import {LabelTooltipProps} from "../Label";
+import {EmptyProps} from '../Empty';
 
 type TableProps = ITableProps & {
     /** table 参数 */
@@ -86,7 +88,7 @@ export interface ComboSelectProps {
     /** 关闭选择器回调 */
     onClose?: () => void; //关闭选择器
     /**value发生变化时回调*/
-    onChange?: (options: SelectOpt[] | SelectOpt, prevOptions?: SelectOpt[] | SelectOpt) => void; //value onchange 事件
+    onChange?: (options: SelectOpt[] | SelectOpt, prevOptions?: SelectOpt[] | SelectOpt, originData?: TreeNodeProps[] | TreeNodeProps) => void; //value onchange 事件
     /**table组件属性*/
     TableProps?: TableProps;
     /**tree组件属性*/
@@ -106,7 +108,7 @@ export interface ComboSelectProps {
     /**错误状态*/
     error?: boolean;
     /**辅助文本*/
-    helperText?: string;
+    helperText?: React.ReactNode;
     /**参数处理回调*/
     paramsCallback?: (params: { [name: string]: any }) => any;
     /**路径字段*/
@@ -121,4 +123,20 @@ export interface ComboSelectProps {
     onTagRemove?: (currentOpt?: SelectOpt) => void;
     /** 暴露给外部的行为，可扩展*/
     action?: React.Ref<{ closePopup(): void }>
+    /** 标题 */
+    label?: ReactNode;
+    /** 帮助提示信息 */
+    labelTooltip?: LabelTooltipProps;
+    /** 是否必填 */
+    required?: boolean;
+    /** 空状态属性 */
+    emptyProps?: EmptyProps;
+    /** 单选时可切换选中值 checkable 为 false 时有效 */
+    toggleSelectedOnSingle?: boolean;
+    /** 自定义渲染列表option */
+    optionRender?: (nodeData: TreeNodeProps) => React.ReactNode;
+    /** 获得option label */
+    getOptionLabel?: (nodeData: TreeNodeProps) => string;
+    /** 下拉匹配选择框宽度 */
+    dropdownMatchSelectWidth?: boolean | number;
 }

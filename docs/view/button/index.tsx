@@ -3,14 +3,15 @@ import CodeBox from '../../components/codeBox';
 import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {btnType, btnWithIcon, btnSize, btnWithLoading, btnDisabled, btnDanger} from './codeString';
-import apiData from './api';
+import {btnType, btnWithIcon, btnSize, btnWithLoading, btnDisabled, btnDanger, splitButton} from './codeString';
+import apiData, {splitApiData} from './api';
 import Search from "@para-ui/icons/Search";
 import Off from "@para-ui/icons/Off";
 import './index.scss';
 
 //按钮
 const ParaButton: FunctionComponent = () => {
+    const [loading, setLoading] = React.useState(false);
 
     return (
         <div className={'paraui-button-demo'}>
@@ -50,13 +51,22 @@ const ParaButton: FunctionComponent = () => {
                 <Button variant="contained" size={'medium'}>
                     medium
                 </Button>
-                <Button variant="outlined" size={'small'}>
+                <Button variant="contained" size={'small'}>
                     small
                 </Button>
                 <Button.IconButton toolTipTitle={'search'} size={'large'}>
                     <Search/>
                 </Button.IconButton>
-                <Button.IconButton variant={'outlined'} toolTipTitle={'search'} size={'medium'}>
+                <Button.IconButton toolTipTitle={'search'} size={'medium'}>
+                    <Search/>
+                </Button.IconButton>
+                <Button.IconButton toolTipTitle={'search'} size={'small'}>
+                    <Search/>
+                </Button.IconButton>
+                <Button.IconButton variant={'text'} toolTipTitle={'search'} size={'large'}>
+                    <Search/>
+                </Button.IconButton>
+                <Button.IconButton variant={'text'} toolTipTitle={'search'} size={'medium'}>
                     <Search/>
                 </Button.IconButton>
                 <Button.IconButton variant={'text'} toolTipTitle={'search'} size={'small'}>
@@ -76,17 +86,34 @@ const ParaButton: FunctionComponent = () => {
                 <Button.IconButton variant={'outlined'} loading>
                     <Off/>
                 </Button.IconButton>
-            </CodeBox>
-            <CodeBox code={btnDisabled} title={'不可用状态'} description={'添加 disabled 属性即可让按钮处于不可用状态'}>
-                <Button disabled>
-                    disabled
-                </Button>
-                <Button disabled toolTipTitle={'disabled'}>
-                    disabled tip
-                </Button>
-                <Button.IconButton disabled toolTipTitle={'disabled'}>
+                <Button.IconButton toolTipTitle={'测试'} variant={'text'} size={'small'} loading={loading}
+                                   onClick={() => {
+                                       setLoading(true)
+                                       setTimeout(() => {
+                                           setLoading(false)
+                                       }, 3000);
+                                   }}>
                     <Off/>
                 </Button.IconButton>
+            </CodeBox>
+            <CodeBox code={btnDisabled} title={'不可用状态'} description={'添加 disabled 属性即可让按钮处于不可用状态'}>
+                <section className={'btn-disabled'}>
+                    <span>
+                        <Button disabled>
+                            disabled
+                        </Button>
+                    </span>
+                    <span>
+                        <Button disabled toolTipTitle={'disabled'}>
+                            disabled tip
+                        </Button>
+                    </span>
+                    <span>
+                        <Button.IconButton disabled toolTipTitle={'disabled'}>
+                            <Off/>
+                        </Button.IconButton>
+                    </span>
+                </section>
             </CodeBox>
             <CodeBox code={btnDanger} title={'危险按钮'} description={'添加 danger 属性即可让按钮处于危险状态'}>
                 <Button danger>
@@ -102,7 +129,35 @@ const ParaButton: FunctionComponent = () => {
                     <Off/>
                 </Button.IconButton>
             </CodeBox>
+            <CodeBox code={splitButton} title={'分体式按钮'} description={'Button.SplitButton 分体式按钮'}>
+                <section className={'split-btn-code'}>
+                    <Button.SplitButton
+                        options={[
+                            {
+                                value: '1',
+                                label: 'btn1',
+                                type: '1'
+                            },
+                            {
+                                value: '2',
+                                label: 'btn2',
+                                type: '2',
+                                disabled: true
+                            },
+                            {
+                                value: '3',
+                                label: 'btn3',
+                                type: '3'
+                            }
+                        ]}
+                        onClick={(option: any, evt?: any) => {
+                            console.log(option);
+                        }}
+                    />
+                </section>
+            </CodeBox>
             <APITable data={apiData}/>
+            <APITable data={splitApiData} showApi={false} subTitle={'分体式按钮'}/>
         </div>
     );
 };

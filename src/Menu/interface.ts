@@ -45,6 +45,10 @@ export interface MenuChildrenProps {
     onClickMenu?: (item: MenuChildrenProps | false) => void;
     /** 选中菜单,是否收起其他展开项 */
     shrinkOthers?: boolean;
+    /** 唯一值,内部属性,自动生成 */
+    _paraui_menu_id?: string;
+    /** 是否第一级 */
+    _paraui_menu_first?: boolean;
 
     [name: string]: any;
 }
@@ -73,8 +77,8 @@ export interface MenuListProps {
 export interface MenuItemPopoverProps {
     /** 打开 */
     open?: boolean;
-    /** 定位元素 */
-    anchorEl?: any;
+    /** 定位元素, 自定义属性 paraui-menu-id */
+    anchorEl?: string;
     /** 菜单列表 */
     list?: MenuChildrenProps[];
     /** 菜单最后一层所有上下级 一条线 */
@@ -89,6 +93,10 @@ export interface MenuItemPopoverProps {
     onMouseEnter?: Function;
     /** 鼠标移出 */
     onMouseLeave: Function;
+    onMouseEnterBus?: Function;
+    onMouseLeaveBus?: Function;
+    /** 主题色 */
+    color?: ColorType;
     className?: string;
 
     [name: string]: any;

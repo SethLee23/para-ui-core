@@ -5,15 +5,24 @@
  */
 import React, {ReactNode} from "react";
 import {TableHeadBodyPublicProps, Anyjson, ExpandableStatus} from './interface';
+import {EmptyProps} from "../Empty";
 
 /** 表格头部参数 */
 export interface TableBodyProps extends TableHeadBodyPublicProps {
+    /** 请求地址 */
+    url?: string;
+    /** 空状态属性 */
+    emptyProps?: EmptyProps;
     /** 当前表格页数据 */
     rowData?: any[];
     /** 渲染表格一行数据 (跟表格头部head里面的render参数互斥) */
     tableCell?: (row: any, params: any) => ReactNode;
     /** 禁用key的map */
     disabledJson?: Anyjson;
+    /** 选择框禁用时的状态 true 选中, false不选中, null 不显示 */
+    disabledArrStatus?: {
+        [name: string]: true | false | null
+    };
     /** 数据总数对象--用来分页记录数据的 */
     totalDataJson?: Anyjson;
     /** 多选 选中的数据 */
@@ -54,4 +63,6 @@ export interface TableBodyProps extends TableHeadBodyPublicProps {
     onExpand?: (row: any, status: ExpandableStatus) => void;
     /** 是否展开所有行 */
     defaultExpandAllRows?: boolean;
+    /** 刷新表格 */
+    onRefresh?: () => void;
 }

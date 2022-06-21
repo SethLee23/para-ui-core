@@ -1,4 +1,4 @@
-import React, {FunctionComponent} from 'react';
+import React, {FunctionComponent, useRef} from 'react';
 import CodeBox from '../../components/codeBox';
 import ComboSelect from 'src/ComboSelect';
 import {TableProps, TreeProps, SelectedOptions} from 'src/ComboSelect/interface';
@@ -15,7 +15,10 @@ import {
     disablePopupCombo,
     remoteLoadCombo,
     radioTableCombo,
-    radioTreeCombo
+    radioTreeCombo,
+    radiosListCombo,
+    emptyCombo,
+    customOptionLabel
 } from './codeString';
 import apiData from './api';
 import './index.scss';
@@ -25,6 +28,7 @@ const ParaComboSelect: FunctionComponent = () => {
     const [value, setValue] = React.useState<SelectedOptions>([]);
     const [treeValue, setTreeValue] = React.useState<SelectedOptions>([]);
     const [listValue, setListValue] = React.useState<SelectedOptions>([]);
+    const loadParams = useRef<any>();
 
     const onChange = (opts: any) => {
         console.log('onChange:::', opts);
@@ -138,14 +142,12 @@ const ParaComboSelect: FunctionComponent = () => {
             {
                 name: 'title',
                 label: '名称',
-                selected: true,
-                width: '200px'
+                selected: true
             },
             {
                 name: 'address',
                 label: '地址',
-                selected: true,
-                width: '200px'
+                selected: true
             }
         ],
         data: getTableData()
@@ -162,15 +164,55 @@ const ParaComboSelect: FunctionComponent = () => {
     };
 
     return (
-        <div className={'paraui-comboSelect-demo'}>
+        <div className={'paraui-comboSelect-demo paraui-form'}>
             <Title name={'组合选择器'}>代码演示</Title>
             <CodeBox code={tableCombo} title={'表格用法'} description={'数据以表格形式展示。'}>
                 <ComboSelect
                     mode={'table'}
+                    TableProps={{
+                        headData: [
+                            {
+                                name: 'name',
+                                label: '名称',
+                                selected: true
+                            },
+                            {
+                                name: 'sex',
+                                label: '性别',
+                                selected: true,
+                                filter: true,
+                                enums: [
+                                    {
+                                        displayName: '男',
+                                        value: 1
+                                    },
+                                    {
+                                        displayName: '女',
+                                        value: 0
+                                    }
+                                ]
+                            },
+                            {
+                                name: 'address',
+                                label: '地址',
+                                selected: true
+                            }
+                        ],
+                        sortTable: true,
+                        filter: true,
+                    }}
                     allowClear={true}
-                    TableProps={tableProps}
                     value={value}
                     onChange={onChange}
+                    ctx={'demo'}
+                    url={'/list/all'}
+                    showSearch={true}
+                    replaceFields={{key: 'key', title: 'name'}}
+                    paramsCallback={(params: any) => {
+                        params.keyword = params.searchKey ?? '';
+                        delete params.searchKey;
+                        return params;
+                    }}
                 />
             </CodeBox>
             <CodeBox code={treeCombo} title={'树用法'} description={'数据以树形式展示。（严格模式）checkStrictly 设置为 true'}>
@@ -185,7 +227,7 @@ const ParaComboSelect: FunctionComponent = () => {
             <CodeBox code={listCombo} title={'列表用法'} description={'数据以列表形式展示。'}>
                 <ComboSelect
                     mode={'list'}
-                    checkable={false}
+                    allowClear={true}
                     TreeProps={{
                         treeData: listData
                     }}
@@ -203,14 +245,28 @@ const ParaComboSelect: FunctionComponent = () => {
                     onChange={onChange}
                 />
             </CodeBox>
-            <CodeBox code={radioTreeCombo} title={'单选树用法'} description={'单选树用法。添加 checkable 属性可设置单选'}>
+            <CodeBox code={radioTreeCombo} title={'单选树用法'}
+                     description={'单选树用法。添加 checkable 属性可设置单选，toggleSelectedOnSingle 可设置切换选中值。'}>
                 <ComboSelect
                     mode={'tree'}
                     checkable={false}
+                    toggleSelectedOnSingle={true}
                     allowClear={true}
                     TreeProps={treeProps}
                     value={treeValue}
                     onChange={onTreeChange}
+                />
+            </CodeBox>
+            <CodeBox code={radiosListCombo} title={'单选列表用法'} description={'单选列表用法。添加 checkable 属性可设置单选。'}>
+                <ComboSelect
+                    mode={'list'}
+                    checkable={false}
+                    allowClear={true}
+                    TreeProps={{
+                        treeData: listData
+                    }}
+                    value={listValue}
+                    onChange={onListChange}
                 />
             </CodeBox>
             <CodeBox code={defaultValueCombo} title={'默认选中项'} description={'使用 defaultValue 设置默认选中项。'}>
@@ -243,8 +299,7 @@ const ParaComboSelect: FunctionComponent = () => {
                     onSearch={onSearch}
                 />
             </CodeBox>
-
-            <CodeBox code={comboWithError} title={'错误提示'} description={'带有错误提示。'}>
+            <CodeBox code={comboWithError} title={'错误提示、帮助提示'} description={'带有错误提示和帮助提示。'}>
                 <ComboSelect
                     mode={'tree'}
                     TreeProps={{
@@ -253,6 +308,19 @@ const ParaComboSelect: FunctionComponent = () => {
                     }}
                     error={true}
                     helperText={'请选择'}
+                    label={'必填'}
+                    required={true}
+                    labelTooltip={{tooltip: '帮助提示'}}
+                />
+                <br/>
+                <ComboSelect
+                    mode={'tree'}
+                    TreeProps={{
+                        treeData,
+                        checkStrictly: true
+                    }}
+                    label={'选填'}
+                    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
                 />
             </CodeBox>
             <CodeBox code={disablePopupCombo} title={'非弹框模式'} description={'非弹框模式，添加 disablePopup 即内容直接平铺展示。'}>
@@ -261,6 +329,13 @@ const ParaComboSelect: FunctionComponent = () => {
                     TableProps={tableProps}
                     allowClear={true}
                     disablePopup={true}
+                    showSearch={true}
+                />
+            </CodeBox>
+            <CodeBox code={emptyCombo} title={'数据为空'} description={'数据为空时状态。'}>
+                <ComboSelect
+                    mode={'list'}
+                    TreeProps={{treeData: []}}
                 />
             </CodeBox>
             <CodeBox code={remoteLoadCombo} title={'远程加载数据'} description={'提供快捷简单的远程加载数据。'}>
@@ -268,9 +343,53 @@ const ParaComboSelect: FunctionComponent = () => {
                     mode={'list'}
                     ctx={'demo'}
                     url={'/list/all'}
+                    showSearch={true}
                     replaceFields={{key: 'key', title: 'name'}}
                     TreeProps={{
-                        pagination: true
+                        pagination: true,
+                        requestCallback: (data: any) => {
+                            if (loadParams.current) return [];
+                            return data;
+                        }
+                    }}
+                    paramsCallback={(params: any) => {
+                        if (params?.searchKey !== undefined && params?.searchKey !== '') {
+                            loadParams.current = params;
+                        } else {
+                            loadParams.current = null;
+                        }
+                        return params;
+                    }}
+                />
+            </CodeBox>
+
+            <CodeBox code={customOptionLabel} title={'自定义列表和选中项label'} description={'可以自定义列表和选中项label。'}>
+                <ComboSelect
+                    mode={'list'}
+                    ctx={'demo'}
+                    url={'/list/all'}
+                    showSearch={true}
+                    replaceFields={{key: 'key', title: 'name'}}
+                    getOptionLabel={(nodeData: any) => {
+                        return `${nodeData.key}: ${nodeData.title}`;
+                    }}
+                    optionRender={(nodeData: any) => {
+                        return `${nodeData.key}: ${nodeData.title}`;
+                    }}
+                    TreeProps={{
+                        pagination: true,
+                        requestCallback: (data: any) => {
+                            if (loadParams.current) return [];
+                            return data;
+                        }
+                    }}
+                    paramsCallback={(params: any) => {
+                        if (params?.searchKey !== undefined && params?.searchKey !== '') {
+                            loadParams.current = params;
+                        } else {
+                            loadParams.current = null;
+                        }
+                        return params;
                     }}
                 />
             </CodeBox>

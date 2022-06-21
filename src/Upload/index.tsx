@@ -7,6 +7,7 @@ import ImageUpload, {ImageUploadProps} from './ImageUpload';
 import UploadList from "./UploadList";
 import Button from "../Button";
 import Dragger, {DraggerProps} from "./Dragger";
+import ImgCrop, {ImgCropProps} from "./ImgCrop";
 import clsx from "clsx";
 import ErrorTip from "./ErroTip";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
@@ -282,10 +283,12 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
 type MergedUploadType = typeof InternalUpload & {
     ImageUpload: typeof ImageUpload;
     Dragger: typeof Dragger;
+    ImgCrop: typeof ImgCrop;
 }
 const Upload = InternalUpload as MergedUploadType;
 Upload.ImageUpload = ImageUpload;
 Upload.Dragger = Dragger;
+Upload.ImgCrop = ImgCrop;
 
-export type {UploadProps, ImageUploadProps, DraggerProps};
+export type {UploadProps, ImageUploadProps, DraggerProps, ImgCropProps};
 export default Upload;

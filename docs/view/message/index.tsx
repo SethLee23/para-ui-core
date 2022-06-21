@@ -4,7 +4,7 @@ import {Message} from 'src/Message';
 import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicMsg, configMsg, destroyMsg} from './codeString';
+import {basicMsg, configMsg, destroyMsg,notAutoClose} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -43,6 +43,12 @@ const ParaMessage: FunctionComponent = () => {
                 <Button variant={'outlined'} onClick={showMsg('warn', 3000)}>warn</Button>
                 <Button variant={'outlined'} onClick={showMsg('error')}>error</Button>
                 <Button variant={'outlined'} onClick={showMsg('info')}>info</Button>
+            </CodeBox>
+            <CodeBox code={notAutoClose} title={'手动关闭'} description={'除非手动关闭，否则一直显示'}>
+                <Button variant={'outlined'} onClick={showMsg('success', -1)}>success</Button>
+                <Button variant={'outlined'} onClick={showMsg('warn', -1)}>warn</Button>
+                <Button variant={'outlined'} onClick={showMsg('error', -1)}>error</Button>
+                <Button variant={'outlined'} onClick={showMsg('info', -1)}>info</Button>
             </CodeBox>
             <CodeBox code={configMsg} title={'config用法'} description={'通过对象的形式传递参数'}>
                 <Button variant={'outlined'} onClick={showMsgByConfig}>config用法</Button>

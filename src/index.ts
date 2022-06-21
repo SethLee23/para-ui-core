@@ -1,6 +1,3 @@
-export { default as Accordion } from './Accordion';
-export * from './Accordion';
-
 export { default as AutoBox } from './AutoBox';
 export * from './AutoBox';
 
@@ -31,6 +28,9 @@ export * from './CheckboxGroup';
 export { default as Collapse } from './Collapse';
 export * from './Collapse';
 
+export { default as CollapseBox } from './CollapseBox';
+export * from './CollapseBox';
+
 export { default as ColorPicker } from './ColorPicker';
 export * from './ColorPicker';
 
@@ -49,6 +49,9 @@ export * from './Desktop';
 export { default as Drawer } from './Drawer';
 export * from './Drawer';
 
+export { default as Empty } from './Empty';
+export * from './Empty';
+
 export { default as Form } from './Form';
 export * from './Form';
 
@@ -64,14 +67,17 @@ export * from './GlobalContext';
 export { default as Help } from './Help';
 export * from './Help';
 
-export { default as IconList } from './IconList';
-export * from './IconList';
+export { default as HelperText } from './HelperText';
+export * from './HelperText';
 
 export { default as InputLang } from './InputLang';
 export * from './InputLang';
 
 export { default as InputNumber } from './InputNumber';
 export * from './InputNumber';
+
+export { default as Label } from './Label';
+export * from './Label';
 
 export { default as Loading } from './Loading';
 export * from './Loading';
@@ -91,6 +97,9 @@ export * from './MultiBox';
 export { default as Notification } from './Notification';
 export * from './Notification';
 
+export { default as OperateBtn } from './OperateBtn';
+export * from './OperateBtn';
+
 export { default as PageHeader } from './PageHeader';
 export * from './PageHeader';
 
@@ -108,6 +117,9 @@ export * from './Popover';
 
 export { default as Popper } from './Popper';
 export * from './Popper';
+
+export { default as Querying } from './Querying';
+export * from './Querying';
 
 export { default as Radio } from './Radio';
 export * from './Radio';

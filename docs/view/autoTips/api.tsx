@@ -22,10 +22,28 @@ const apiData: RowsData = [
         type: 'ReactNode'
     },
     {
+        name: 'arrow',
+        desc: '文字下拉提示箭头',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'beyondText',
+        desc: '显示文字还是元素',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
         name: 'placement',
         desc: '定位方向',
         type: 'top-start | bottom-end | bottom-start | bottom | left-end | left-start | left | right-end | right-start | right | top-end | top',
         default: 'bottom-start'
-    }
+    },
+    {
+        name: 'interactive',
+        desc: '移入悬浮内容,不关闭',
+        type: 'boolean',
+        default: 'true'
+    },
 ];
 export default apiData;

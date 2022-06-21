@@ -6,13 +6,14 @@
  * @Description: 穿梭框
  * @FilePath: \para-ui-core\src\Transfer\index.tsx
  */
-import React, { useState, useEffect, useCallback } from 'react';
-import { Checkbox } from '../Checkbox';
-import { Search } from '../Search';
+import React, {useState, useEffect, useCallback} from 'react';
+import {Checkbox} from '../Checkbox';
+import {Search} from '../Search';
 import SearchIcon from '@para-ui/icons/Search';
 import Left from "@para-ui/icons/Left";
 import Right from "@para-ui/icons/Right";
-
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
 import './style/index.scss'
 
 /**
@@ -21,212 +22,221 @@ import './style/index.scss'
  * @param value{Array} 当前选中的值
  * @param onChange{Function} 值改变时的回调
  * @param title{String} 标题
- * 
+ *
  */
 interface TransferProps {
-  data?: Array<any>;
-  value?: Array<any>;
-  onChange?: (data: Array<any>) => void;
-  titles?: Array<string>;
+    data?: Array<any>;
+    value?: Array<any>;
+    onChange?: (data: Array<any>) => void;
+    titles?: Array<string>;
 }
 
-export const Transfer = ({
-  data=[],
-  value=[],
-  onChange,
-  titles = ['左侧', '右侧'],
-}:TransferProps) => {
-  const [leftData, setLeftData] = useState(data);
-  const [rightData, setRightData] = useState(value);
-  const [leftChecked, setleftChecked] = useState('');
-  const [rightChecked, setrightChecked] = useState('');
-  const [leftCount, setLeftCount] = useState(0);
-  const [rightCount, setRightCount] = useState(0);
-  const [actionLeftStyle, setActionLeftStyle] = useState('');
-  const [actionRightStyle, setActionRightStyle] = useState('');
-  const onchange = useCallback((e: any, bol: boolean,index: number,direction: 'left'|'right') => {
+export const Transfer = (
+    {
+        data = [],
+        value = [],
+        onChange,
+        titles,
+    }: TransferProps
+) => {
+    const intl = useFormatMessage('Transfer', localeJson);
+    const [leftData, setLeftData] = useState(data);
+    const [rightData, setRightData] = useState(value);
+    const [leftChecked, setleftChecked] = useState('');
+    const [rightChecked, setrightChecked] = useState('');
+    const [leftCount, setLeftCount] = useState(0);
+    const [rightCount, setRightCount] = useState(0);
+    const [actionLeftStyle, setActionLeftStyle] = useState('');
+    const [actionRightStyle, setActionRightStyle] = useState('');
+    const onchange = useCallback((e: any, bol: boolean, index: number, direction: 'left' | 'right') => {
 
-    if (direction === 'left') {
-      leftData[index].checked = e.target.checked;
-      setLeftData([...leftData]);
-    }else {
-      rightData[index].checked = e.target.checked;
-      setRightData([...rightData]);
-    }
-  },[leftData, rightData])
-  const queryAll = useCallback((e,direction) => {
-      if(direction === 'left') {
-        leftData.forEach(item => {
-          item.checked = e.target.checked;
-        })
-        setLeftData([...leftData]);
-      }else {
-        rightData.forEach(item => {
-          item.checked = e.target.checked;
-        })
-        setRightData([...rightData]);
-      }
-      console.log(e.target.checked)
-      setleftChecked(e.target.checked);
-  },[leftData,rightData])
-  const onMove = useCallback((direction: 'left'|'right') => {
-    let newData = [];
-    if (direction === 'left') {
-      newData = [...rightData];
-      newData.forEach(item => {
-        if(item.checked) {
-          item.checked = false;
-          leftData.push(item);
-          rightData.splice(rightData.indexOf(item),1);
+        if (direction === 'left') {
+            leftData[index].checked = e.target.checked;
+            setLeftData([...leftData]);
+        } else {
+            rightData[index].checked = e.target.checked;
+            setRightData([...rightData]);
         }
-      })
-      
-    }else {
-      newData = [...leftData];
-      newData.forEach(item => {
-        if(item.checked) {
-          item.checked = false;
-          rightData.push(item);
-          leftData.splice(leftData.indexOf(item),1);
-        }
-      })
-    }
-    setLeftData([...leftData]);
-    setRightData([...rightData]);
-    onChange && onChange(rightData);
-  },[])
-  const onSearch = useCallback((e,direction) => {
-    const str = ['',...e,''].join('.*');
-    const reg = new RegExp(str);
-    let result = [];
-    if(direction === 'left') {
-      result = leftData.filter(item => reg.test(item.name) || reg.test(item.description));
-      setLeftData(result)
-    }else {
-      result = rightData.filter(item => reg.test(item.name) || reg.test(item.description));
-      setRightData(result)
-    }
-  },[])
-  useEffect(()=>{
-    const arr = leftData.filter((item)=> item.checked)
-    setLeftCount(arr.length);
-    if(arr.length && arr.length !== leftData.length) {
-      setleftChecked('indeterminate')
-      setActionRightStyle('on')
-    }else if(arr.length && arr.length === leftData.length) {
-      setleftChecked('checked')
-      setActionRightStyle('on')
-    }else {
-      setleftChecked('')
-      setActionRightStyle('')
-    }
-    const rArr = rightData.filter((item)=> item.checked)
-    setRightCount(rArr.length);
-    if(rArr.length && rArr.length !== rightData.length) {
-      setrightChecked('indeterminate')
-      setActionLeftStyle('on')
-    }else if(rArr.length && rArr.length === rightData.length) {
-      setrightChecked('checked')
-      setActionLeftStyle('on')
-
-    }else {
-      setrightChecked('')
-      setActionLeftStyle('')
-
-    }
-  },[leftData,rightData])
-  return <div className="transfer">
-      <div className="box">
-        <div className="box-header">
-          <Checkbox
-            key={1}
-            label={titles[0]}
-            size="medium"
-            checked={leftChecked === 'checked'}
-            indeterminate={leftChecked === 'indeterminate'}
-            onChange={(e) => {
-              queryAll(e,'left')
-            }}
-          />
-          <div className='count'>
-            {leftCount}/{leftData.length}
-          </div>
-        </div>
-        <Search
-            btnType="inside"
-            placeholder="请输入搜索内容"
-            showBtn={false}
-            rightIcon={<SearchIcon />}
-            onChange={(e) => {
-              onSearch(e,'left')
-            }}
-            // onEnter={onEnter}
-        />
-        <div className="context">
-          {
-            leftData.map((item, index) => {
-              return <div className="item" key={item.name}>
-                <Checkbox
-                  label={item.name}
-                  size="medium"
-                  checked={item.checked}
-                  disabled={item.disabled}
-                  onChange={(e,bol) => {
-                    onchange(e,bol,index,'left')
-                  }}
-                />
-              </div>
+    }, [leftData, rightData])
+    const queryAll = useCallback((e, direction) => {
+        if (direction === 'left') {
+            leftData.forEach(item => {
+                item.checked = e.target.checked;
             })
-          }
-        </div>
-      </div>
-      <div className="moveBtn" >
-        <div className={"btn " + actionLeftStyle} onClick={()=>{onMove('left')}}><Left /></div>
-        <div className={"btn " + actionRightStyle} onClick={()=>{onMove("right")}}><Right /></div>
-      </div>
-      <div className="box">
-        <div className="box-header">
-          <Checkbox
-            label={titles[1]}
-            size="medium"
-            checked={rightChecked === 'checked'}
-            indeterminate={rightChecked === 'indeterminate'}
-            onChange={(e) => {
-              queryAll(e,'right')
-            }}
-          />
-          <div className='count'>
-            {rightCount}/{rightData.length}
-          </div>
-        </div>
-        <Search
-          btnType="inside"
-          placeholder="请输入搜索内容"
-          showBtn={false}
-          rightIcon={<SearchIcon />}
-          onChange={(e) => {
-            onSearch(e,'right')
-          }}
-          // onEnter={onEnter}
-      />
-        <div className="context">
-            {
-              rightData.map((item, index) => {
-                return <div className="item" key={item.name}>
-                  <Checkbox
-                    label={item.name}
+            setLeftData([...leftData]);
+        } else {
+            rightData.forEach(item => {
+                item.checked = e.target.checked;
+            })
+            setRightData([...rightData]);
+        }
+        //console.log(e.target.checked)
+        setleftChecked(e.target.checked);
+    }, [leftData, rightData])
+    const onMove = useCallback((direction: 'left' | 'right') => {
+        let newData = [];
+        if (direction === 'left') {
+            newData = [...rightData];
+            newData.forEach(item => {
+                if (item.checked) {
+                    item.checked = false;
+                    leftData.push(item);
+                    rightData.splice(rightData.indexOf(item), 1);
+                }
+            })
+
+        } else {
+            newData = [...leftData];
+            newData.forEach(item => {
+                if (item.checked) {
+                    item.checked = false;
+                    rightData.push(item);
+                    leftData.splice(leftData.indexOf(item), 1);
+                }
+            })
+        }
+        setLeftData([...leftData]);
+        setRightData([...rightData]);
+        onChange && onChange(rightData);
+    }, [])
+    const onSearch = useCallback((e, direction) => {
+        const str = ['', ...e, ''].join('.*');
+        const reg = new RegExp(str);
+        let result = [];
+        if (direction === 'left') {
+            result = leftData.filter(item => reg.test(item.name) || reg.test(item.description));
+            setLeftData(result)
+        } else {
+            result = rightData.filter(item => reg.test(item.name) || reg.test(item.description));
+            setRightData(result)
+        }
+    }, [])
+    useEffect(() => {
+        const arr = leftData.filter((item) => item.checked)
+        setLeftCount(arr.length);
+        if (arr.length && arr.length !== leftData.length) {
+            setleftChecked('indeterminate')
+            setActionRightStyle('on')
+        } else if (arr.length && arr.length === leftData.length) {
+            setleftChecked('checked')
+            setActionRightStyle('on')
+        } else {
+            setleftChecked('')
+            setActionRightStyle('')
+        }
+        const rArr = rightData.filter((item) => item.checked)
+        setRightCount(rArr.length);
+        if (rArr.length && rArr.length !== rightData.length) {
+            setrightChecked('indeterminate')
+            setActionLeftStyle('on')
+        } else if (rArr.length && rArr.length === rightData.length) {
+            setrightChecked('checked')
+            setActionLeftStyle('on')
+
+        } else {
+            setrightChecked('')
+            setActionLeftStyle('')
+
+        }
+    }, [leftData, rightData])
+    return <div className="transfer">
+        <div className="box">
+            <div className="box-header">
+                <Checkbox
+                    key={1}
+                    label={titles !== undefined ? titles[0] : intl({id: 'left'})} // 左侧
                     size="medium"
-                    checked={item.checked}
-                    disabled={item.disabled}
-                    onChange={(e,bol) => {
-                      onchange(e,bol,index,'right')
+                    checked={leftChecked === 'checked'}
+                    indeterminate={leftChecked === 'indeterminate'}
+                    onChange={(e) => {
+                        queryAll(e, 'left')
                     }}
-                  />
+                />
+                <div className="count">
+                    {leftCount}/{leftData.length}
                 </div>
-              })
-            }
+            </div>
+            <Search
+                btnType="inside"
+                placeholder={intl({id: 'searchPlaceholder'})} // 请输入搜索内容
+                showBtn={false}
+                rightIcon={<SearchIcon />}
+                onChange={(e) => {
+                    onSearch(e, 'left')
+                }}
+                // onEnter={onEnter}
+                allowClear={false}
+            />
+            <div className="context">
+                {
+                    leftData.map((item, index) => {
+                        return <div className="item" key={item.name}>
+                            <Checkbox
+                                label={item.name}
+                                size="medium"
+                                checked={item.checked}
+                                disabled={item.disabled}
+                                onChange={(e, bol) => {
+                                    onchange(e, bol, index, 'left')
+                                }}
+                            />
+                        </div>
+                    })
+                }
+            </div>
         </div>
-      </div>
+        <div className="moveBtn">
+            <div className={"btn " + actionLeftStyle} onClick={() => {
+                onMove('left')
+            }}><Left /></div>
+            <div className={"btn " + actionRightStyle} onClick={() => {
+                onMove("right")
+            }}><Right /></div>
+        </div>
+        <div className="box">
+            <div className="box-header">
+                <Checkbox
+                    label={titles !== undefined ? titles[1] : intl({id: 'right'})} // 右侧
+                    size="medium"
+                    checked={rightChecked === 'checked'}
+                    indeterminate={rightChecked === 'indeterminate'}
+                    onChange={(e) => {
+                        queryAll(e, 'right')
+                    }}
+                />
+                <div className="count">
+                    {rightCount}/{rightData.length}
+                </div>
+            </div>
+            <Search
+                btnType="inside"
+                placeholder={intl({id: 'searchPlaceholder'})} // 请输入搜索内容
+                showBtn={false}
+                rightIcon={<SearchIcon />}
+                onChange={(e) => {
+                    onSearch(e, 'right')
+                }}
+                allowClear={false}
+                // onEnter={onEnter}
+            />
+            <div className="context">
+                {
+                    rightData.map((item, index) => {
+                        return <div className="item" key={item.name}>
+                            <Checkbox
+                                label={item.name}
+                                size="medium"
+                                checked={item.checked}
+                                disabled={item.disabled}
+                                onChange={(e, bol) => {
+                                    onchange(e, bol, index, 'right')
+                                }}
+                            />
+                        </div>
+                    })
+                }
+            </div>
+        </div>
     </div>
 }
 

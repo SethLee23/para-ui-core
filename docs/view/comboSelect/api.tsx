@@ -7,6 +7,16 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
+        name: 'className',
+        desc: '类名',
+        type: 'string'
+    },
+    {
+        name: 'style',
+        desc: '样式',
+        type: 'React.CSSProperties'
+    },
+    {
         name: 'mode',
         desc: '选择器模式',
         type: 'table | tree | list',
@@ -52,6 +62,12 @@ const apiData: RowsData = [
         desc: '选择器支持单选或多选',
         type: 'boolean',
         default: 'true'
+    },
+    {
+        name: 'toggleSelectedOnSingle',
+        desc: '单选时可切换选中值 checkable 为 false 时有效',
+        type: 'boolean',
+        default: 'false'
     },
     {
         name: 'value',
@@ -193,6 +209,22 @@ const apiData: RowsData = [
         name: 'onTagRemove',
         desc: 'tag 删除时回调',
         type: '(option) => void'
+    },
+    {
+        name: 'optionRender',
+        desc: '自定义渲染列表option',
+        type: '(nodeData: TreeNodeProps) => React.ReactNode'
+    },
+    {
+        name: 'getOptionLabel',
+        desc: '获得option label',
+        type: '(nodeData: TreeNodeProps) => string'
+    },
+    {
+        name: 'dropdownMatchSelectWidth',
+        desc: '下拉匹配选择框宽度',
+        type: 'boolean | number',
+        default: 'true'
     },
     {
         name: 'onClose',

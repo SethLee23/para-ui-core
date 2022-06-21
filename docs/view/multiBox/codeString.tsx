@@ -36,6 +36,14 @@ const change = (str: any) => {
     error={true}
     helperText={'请输入'}
 />
+<MultiBox
+    label={'多值框'}
+    labelTooltip={{tooltip: '帮助提示'}}
+/>
+<MultiBox
+    label={'多值框'}
+    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
+/>
 `;
 
 export const sizeMultiBox = `

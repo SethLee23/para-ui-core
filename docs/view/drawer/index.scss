@@ -1,5 +1,9 @@
 .paraui-drawer-demo {
   .code-box-demo {
-
+    .drawer-render-current-wrapper {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
   }
 }

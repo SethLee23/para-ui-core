@@ -3,19 +3,24 @@
  * @date 2021/8/5 15:07
  * @description 下拉框
  */
-import React, {FunctionComponent, useState, useEffect, useRef, useMemo, ReactNode} from 'react';
-import Popover from '../Popover';
-import Tooltip from '../Tooltip';
-import Down from '@para-ui/icons/Down';
-import Search from '@para-ui/icons/Search';
-import Check from '@para-ui/icons/Check';
-import CloseIcon from '@para-ui/icons/Close';
-import AutoTips from '../AutoTips';
-import Loading from '../Loading';
-import {DeepClone, UUID} from '@paraview/lib';
-import localeJson from './lang';
+import React, {FunctionComponent, ReactNode, useEffect, useMemo, useRef, useState} from 'react';
+import Empty, {EmptyProps} from "../Empty";
+import Label, {LabelTooltipProps} from "../Label";
+import {DeepClone, UUID} from "@paraview/lib";
 import GlobalContext from "@para-ui/core/GlobalContext";
 import useFormatMessage from "../GlobalContext/useFormatMessage";
+import localeJson from "./lang";
+import AutoTips from "../AutoTips";
+import CloseIcon from "@para-ui/icons/Close";
+import CloseCircle from "@para-ui/icons/CloseCircle";
+import Down from "@para-ui/icons/Down";
+import Check from "@para-ui/icons/Check";
+import Loading from "../Loading";
+import Search from "@para-ui/icons/Search";
+import Popover from "../Popover";
+import Tooltip from "../Tooltip";
+import HelperText from "../HelperText";
+import useGlobalProps from "../Hooks/useGlobalProps";
 import './index.scss';
 
 export interface SelectProps {
@@ -25,6 +30,10 @@ export interface SelectProps {
     style?: React.CSSProperties;
     /** 是否显示下拉 */
     showSelect?: boolean;
+    /** 是否显示清空按钮 */
+    allowClear?: boolean;
+    /** 空状态属性 */
+    emptyProps?: EmptyProps;
     /** 大小 */
     size?: 'small' | 'medium' | 'large';
     /** 标题模式 outside外,inside内 */
@@ -33,6 +42,8 @@ export interface SelectProps {
     label?: ReactNode;
     /** 标题提示 */
     labelSign?: ReactNode;
+    /** 帮组提示信息 */
+    labelTooltip?: LabelTooltipProps;
     /** 提示语 */
     placeholder?: ReactNode;
     /** 搜索提示语 */
@@ -81,6 +92,8 @@ export interface SelectProps {
     onEnter?: (val: any) => void;
     /** 搜索框输入框回车事件 */
     onEnterInput?: (val: string) => void;
+    /** 点击清空内容回调 */
+    onClear?: () => void;
 
     [name: string]: any;
 }
@@ -117,13 +130,16 @@ const textSize = (fontSize: string, fontFamily: string, text: string) => {
     return result;
 }
 
-export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
+const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const {
         className,
         style,
         showSelect = true,
+        allowClear = false,
+        emptyProps,
         size = 'large',
         labelMode = 'outside',
+        labelTooltip,
         placeholder = '',
         searchPlaceholder,
         label = '',
@@ -148,12 +164,9 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         fetchSuggestions,
         searchInputProps,
         onEnter,
-        onEnterInput
-    } = props;
-    const {
-        language,
-        locale
-    } = React.useContext(GlobalContext);
+        onEnterInput,
+        onClear
+    } = useGlobalProps<SelectProps>(props, 'Select');
     const posDom: any = useRef(null);
     const [classOne] = useState<string>('select-' + UUID()); // 唯一class
     const [classOneSelect] = useState<string>('select-popover-' + UUID()); // 唯一class
@@ -163,13 +176,17 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const [listCom, setListCom] = useState<any[]>([]); // 下拉框渲染
     const [listJson, setListJson] = useState<any>({}); // 下拉选项对象
     const [morePos, setMorePos] = useState<number | null>(null); // 超出在原始位置
-    const [constData] = useState<any>({}); // 不变的常量 多行 不换行定时器  搜索定时器
     const [openMore, setOpenMore] = useState<boolean>(false); // 显示更多
     const [searchValue, setSearchValue] = useState<string>(''); // 搜索值
     const [overLineCom, setOverLineCom] = useState<boolean>(false); // 超出是否换行
     const [loading, setLoading] = useState<boolean>(false); // 下拉加载loading
+    const [emptyBol, setEmptyBol] = useState<boolean>(false); // 延迟显示空状态
     const textDom: any = useRef(null);
-
+    const [constData] = useState<any>({}); // 不变的常量 多行 不换行定时器  搜索定时器
+    const {
+        language,
+        locale
+    } = React.useContext(GlobalContext);
     const intl = useFormatMessage('Select', localeJson);
 
     useEffect(() => {
@@ -179,6 +196,12 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             } else { // 单选
                 setValueCom(props.defaultValue === '' ? [] : [props.defaultValue]);
             }
+        }
+        return () => {
+            clearTimeout(constData.searchTimer);
+            clearTimeout(constData.timer);
+            clearTimeout(constData.scrollTimer);
+            clearTimeout(constData.timerEmpty);
         }
     }, [])
 
@@ -261,6 +284,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
 
     // 筛选下拉框数据
     useEffect(() => {
+        if (!open) return;
         clearTimeout(constData.searchTimer);
         constData.searchTimer = setTimeout(() => {
             setLoading(true)
@@ -273,8 +297,15 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 const listHand: any[] = handList(list);
                 handSelectList(listHand);
             }
-        }, 100)
-    }, [search, searchValue, list]);
+        }, 100);
+        // 延迟显示下拉框空状态
+        clearTimeout(constData.timerEmpty);
+        setEmptyBol(false);
+        constData.timerEmpty = setTimeout(() => {
+            constData.emptyBol = true;
+            setEmptyBol(true);
+        }, 200)
+    }, [search, searchValue, list, open]);
 
     useEffect(() => {
         if (open) {
@@ -395,7 +426,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         let bol: boolean = true;
         // 按显示名来
         const name: any = item[showName];
-        if (name && typeof name === 'string' && name.indexOf(searchValue) === -1) bol = false;
+        if (name && typeof name === 'string' && (name.toLowerCase()).indexOf(searchValue.toLowerCase()) === -1) bol = false;
         return bol;
     }
 
@@ -512,12 +543,14 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         if (multiple) str += ' select-multiple';
         if (overLineCom) str += ' select-over-line'; // 可输入,换行
         if (showSelect) str += ' select-show-select';
+        if (valueCom.length > 0) str += ' paraui-select-value';
+        if (allowClear) str += ' paraui-select-allow-clear';
         return str;
     }
 
     // 处理下拉弹框class
     const handleClassPopover = (): string => {
-        let str: string = 'paraui-select-popover';
+        let str: string = 'paraui-select-popover paraui-scrollbar-small';
         if (size) str += ' paraui-select-popover-' + size;
         if (multiple) {
             str += ' paraui-select-popover-multiple';
@@ -530,7 +563,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
 
     // 处理下拉框更多class
     const handleClassMorePopover = (): string => {
-        let str: string = 'paraui-select-more-popover';
+        let str: string = 'paraui-select-more-popover paraui-scrollbar-small';
         if (size) str += ' paraui-select-more-popover-' + size;
         if (morePopoverClassName) str += ' ' + morePopoverClassName;
         return str;
@@ -659,7 +692,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
      * @param selectDom 可见页面
      */
     const domClientTop = (currentDom: any, selectDom: any) => {
-        clearTimeout(constData.scrollTimer)
+        clearTimeout(constData.scrollTimer);
         const clientHeight: number = selectDom.clientHeight; // 可见区域的高度
         const top: number = currentDom.offsetTop + currentDom.clientHeight;
         const difference: number = top - clientHeight;
@@ -747,17 +780,27 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     // 外标题memo
     const OutLabelMemo = useMemo(() => {
         const bol: boolean = Boolean(label || required || labelSign);
+        const handLabelClass = () => {
+            let str = 'select-label';
+            if (labelTooltip && labelTooltip.className) {
+                str += ' ' + labelTooltip.className
+            }
+            return str;
+        }
         return (
             <>
                 {labelMode === 'outside' && bol &&
-                    <label className="select-label">
-                        {label}
-                        {required && <span className="select-required">*</span>}
-                        {labelSign && <span>{labelSign}</span>}
-                    </label>}
+                    <Label
+                        label={label}
+                        required={required}
+                        labelSign={labelSign}
+                        {...labelTooltip}
+                        className={handLabelClass()}
+                    />
+                }
             </>
         )
-    }, [labelMode, label, labelSign, required])
+    }, [labelMode, label, labelSign, required, labelTooltip])
 
     // 内标题memo
     const InsideMemo = useMemo(() => {
@@ -881,6 +924,42 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         )
     }, [multiple, showText, valueCom, morePos, listJson, disabled, onChange, searchValue, search, searchModel, input, searchInputProps])
 
+    const clickClean = (e: any) => {
+        e.stopPropagation();
+        let val: any = '';
+        const valCom: any = [];
+        if (multiple) {
+            val = [];
+            // 判断多选的时候,有部分数据被禁用,禁用的数据不可删除
+            if (disabled instanceof Array) {
+                for (let i = 0, l = valueCom.length; i < l; i++) {
+                    const valueComItem = valueCom[i];
+                    if (disabled.indexOf(valueComItem) !== -1) {
+                        val.push(valueComItem);
+                        valCom.push(valueComItem);
+                    }
+                }
+            }
+        }
+        if (props.value === undefined) {
+            setValueCom(valCom);
+        }
+        onChange && onChange(val, e);
+        setOpen(false);
+        onClear && onClear();
+    }
+
+    // 清空内容
+    const clearRender = () => {
+        if (valueCom.length > 0 && disabled !== true && allowClear) {
+            return (
+                <span className="clean-up-icon" onClick={clickClean}>
+                    <CloseCircle />
+                </span>
+            )
+        }
+    }
+
     // 主体内容
     const ContentMemo = useMemo(() => {
         return (
@@ -892,14 +971,18 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 {/* 内标题 */}
                 {InsideMemo}
                 {/* 图标 */}
-                {showSelect && <span className="select-svg"><Down /></span>}
+                <span className="select-svg">
+                        <Down />
+                    {clearRender()}
+                </span>
                 {/* 单选 */}
                 {RadioMemo}
                 {/* 多选 */}
                 {CheckMemo}
             </div>
         )
-    }, [posDom, showText, labelMode, placeholder, label, labelSign, required, overLineCom, listJson, valueCom, showName, multiple, morePos, disabled, onChange, searchValue, searchModel, input, showSelect, searchInputProps])
+    }, [posDom, showText, labelMode, placeholder, label, labelSign, required, overLineCom, listJson, valueCom, showName,
+        multiple, morePos, disabled, onChange, searchValue, searchModel, input, showSelect, searchInputProps, allowClear, onClear])
 
     // 下拉框popover 列表
     const SelectPopoverListMemo = useMemo(() => {
@@ -980,20 +1063,26 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                             })
                         }
                     </> : (
-                        !loading && <div className="select-nodata">暂无选项</div>
+                        !loading && emptyBol && <div className="select-nodata">
+                            <Empty
+                                {...emptyProps}
+                                size={emptyProps?.size || "small"}
+                            />
+                        </div>
                     )
                 }
                 {loading && <Loading />}
             </div>
         )
-    }, [listCom, showName, showValue, valueCom, onChange, multiple, loading, language, locale])
+    }, [listCom, showName, showValue, valueCom, onChange, multiple, loading, language, locale, emptyProps, emptyBol])
 
     // 下拉框popover memo
     const SelectPopoverMemo: ReactNode = useMemo(() => {
         if (!showSelect) return '';
 
         const handSelectPopoverMemoClass = (): string => {
-            const classStr: any = 'select-popover-content ' + classOneSelect;
+            let classStr: string = 'select-popover-content ' + classOneSelect;
+            if (search && searchModel === 'inside') classStr += ' select-popover-content-search';
             return classStr;
         }
 
@@ -1023,7 +1112,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             </div>
         )
     }, [open, posDom, listCom, childrenName, showValue, showName, valueCom, searchValue, search, classOneSelect, searchModel,
-        multiple, searchPlaceholder, showSelect, loading, searchInputProps, language, locale])
+        multiple, searchPlaceholder, showSelect, loading, searchInputProps, language, locale, emptyProps, emptyBol])
 
     // 更多popover memo
     const MorePopoverMemo = useMemo(() => {
@@ -1084,11 +1173,11 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 open={open}
                 title={SelectPopoverMemo}
                 onClose={handleClose}
+                arrow={false}
                 interactive={true}
                 disableFocusListener={true}
                 disableHoverListener={true}
                 disableTouchListener={true}
-                arrow={true}
                 classes={{
                     popper: handleClassPopover()
                 }}
@@ -1097,7 +1186,7 @@ export const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 {ContentMemo}
             </Tooltip>
             {/* 错误提示 */}
-            {helperText && <p className="select-error-text">{helperText}</p>}
+            <HelperText className="select-error-text" error={error} helperText={helperText} />
             {/* 更多 */}
             {MorePopoverMemo}
         </div>

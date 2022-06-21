@@ -149,6 +149,7 @@ const listData = [
 
 <ComboSelect
     mode={'list'}
+    allowClear={true}
     TreeProps={{
         treeData: listData
     }}
@@ -255,6 +256,61 @@ const treeProps: TreeProps = {
     checkable={false}
     allowClear={true}
     TreeProps={treeProps}
+    value={value}
+    onChange={onChange}
+/>
+`;
+
+
+export const radiosListCombo = `
+import ComboSelect from '@para-ui/core/ComboSelect';
+import {SelectedOptions} from '@para-ui/core/ComboSelect/interface';
+
+const [value, setValue] = React.useState<SelectedOptions>([]);
+
+const onChange = (opts: any) => {
+    console.log('onChange:::', opts);
+    setValue(opts);
+};
+
+const listData = [
+    {
+        title: '0-0',
+        key: '0-0',
+    },
+    {
+        title: '0-1',
+        key: '0-1'
+    },
+    {
+        title: '0-2',
+        key: '0-2',
+    },
+    {
+        title: '0-3',
+        key: '0-3',
+    },
+    {
+        title: '0-4',
+        key: '0-4',
+    },
+    {
+        title: '0-5',
+        key: '0-5',
+    },
+    {
+        title: '0-6',
+        key: '0-6',
+    }
+];
+
+<ComboSelect
+    mode={'list'}
+    checkable={false}
+    allowClear={true}
+    TreeProps={{
+        treeData: listData
+    }}
     value={value}
     onChange={onChange}
 />
@@ -450,6 +506,19 @@ const treeData = [
     }}
     error={true}
     helperText={'请选择'}
+    label={'必填'}
+    required={true}
+    labelTooltip={{tooltip: '帮助提示'}}
+/>
+
+<ComboSelect
+    mode={'tree'}
+    TreeProps={{
+        treeData,
+        checkStrictly: true
+    }}
+    label={'选填'}
+    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
 />
 `;
 
@@ -488,6 +557,16 @@ const tableProps: TableProps = {
     TableProps={tableProps}
     allowClear={true}
     disablePopup={true}
+    showSearch={true}
+/>
+`;
+
+export const emptyCombo = `
+import ComboSelect from '@para-ui/core/ComboSelect';
+
+<ComboSelect
+    mode={'list'}
+    TreeProps={{treeData: []}} //数据为空时
 />
 `;
 
@@ -496,14 +575,46 @@ import ComboSelect from '@para-ui/core/ComboSelect';
 
 <ComboSelect
     //mode: table、tree、list
-    mode={"tree"}
+    mode={"list"}
     url={'请求url'}
     ctx={'请求上下文'}
     method={"Get"}
     params={'请求参数'}
+    showSearch={true}
     paramsCallback={(params: { [name: string]: any }) => {
         //接口请求之前，处理参数
         return params;
+    }}
+    // TableProps={{
+    //     //表格可用属性
+    // }}
+    // TreeProps={{
+    //     //树可用属性
+    // }}
+/>
+`;
+
+
+export const customOptionLabel = `
+import ComboSelect from '@para-ui/core/ComboSelect';
+
+<ComboSelect
+    //mode: table、tree、list
+    mode={"list"}
+    url={'请求url'}
+    ctx={'请求上下文'}
+    method={"Get"}
+    params={'请求参数'}
+    showSearch={true}
+    paramsCallback={(params: { [name: string]: any }) => {
+        //接口请求之前，处理参数
+        return params;
+    }}
+    getOptionLabel={(nodeData: any) => {
+        return \`\${nodeData.key}: \${nodeData.title}\`;
+    }}
+    optionRender={(nodeData: any) => {
+        return \`\${nodeData.key}: \${nodeData.title}\`;
     }}
     // TableProps={{
     //     //表格可用属性

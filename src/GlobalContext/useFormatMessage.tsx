@@ -7,7 +7,7 @@ import React from 'react';
 import GlobalContext from '@para-ui/core/GlobalContext';
 import {I18nData} from "./intl";
 
-const useuseFormatMessage = (comName: string, defI18nData: I18nData) => {
+const useFormatMessage = (comName: string, defI18nData: I18nData) => {
     const {
         intlFormat
     } = React.useContext(GlobalContext);
@@ -20,4 +20,4 @@ const useuseFormatMessage = (comName: string, defI18nData: I18nData) => {
     return intl;
 }
 
-export default useuseFormatMessage;
+export default useFormatMessage;

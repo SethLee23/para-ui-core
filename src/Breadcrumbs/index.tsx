@@ -43,6 +43,10 @@ export interface BreadcrumbsProps {
     onClickItem?: (ops: listOptions) => void;
 }
 
+interface ConstDataProps {
+    scroll?: boolean;
+}
+
 export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: BreadcrumbsProps) => {
     const {
         maxWidth = '',
@@ -58,6 +62,7 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
     const [listCom, setListCom] = useState<any[]>([]);
     const [oneNum, setOneNum] = useState<number>(0);
     const [open, setOpen] = useState<boolean>(false);
+    const [constData] = useState<ConstDataProps>({});
     const ref: any = useRef();
 
     useEffect(() => {
@@ -81,14 +86,17 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
     }, [listCom, oneNum, isShrink]);
 
     const changeSize = () => {
+        if (list.length <= 2 || oneNum === 0) return;
         const refDom: any = document.querySelector('.' + classStr);
         if (refDom && oneNum) {
-            if (refDom.parentNode && refDom.parentNode.offsetWidth > oneNum) {
-                if (list.length !== listCom.length) {
-                    setListCom([...list]);
-                    setOpen(false);
-                }
+            if (refDom.parentNode && refDom.parentNode.offsetWidth >= oneNum) {
+                if (!constData.scroll) return;
+                constData.scroll = false;
+                setListCom([...list]);
+                setOpen(false);
             } else {
+                if (constData.scroll) return;
+                constData.scroll = true;
                 // 滚动
                 const arr: any = [];
                 arr.push(list[0]);
@@ -96,9 +104,7 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
                     more: 'more-breadcrumbs'
                 });
                 arr.push(list[list.length - 1]);
-                if (arr.length !== listCom.length) {
-                    setListCom([...arr]);
-                }
+                setListCom([...arr]);
             }
         }
     }
@@ -128,6 +134,7 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
     // 处理className
     const handClass = (): string => {
         let str: string = 'paraui-breadcrumbs ' + classStr;
+        if (isShrink) str += ' paraui-breadcrumbs-shrink';
         if (className) str += ' ' + className;
         return str;
     }
@@ -136,6 +143,7 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
         let str = ' breadcrumbs-item';
         if (index === (arr.length - 1)) str += ' current-breadcrumbs';
         if (!item.disabled) str += ' breadcrumbs-item-click';
+        else str += ' breadcrumbs-item-disabled';
         return str;
     }
 

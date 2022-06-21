@@ -31,11 +31,11 @@ export interface ModalProps {
     /**底部操作栏*/
     actions?: ((buttons: ReactNode[]) => ReactNode[]) | ReactNode; //modal actions 底部操作
     /**是否显示actions*/
-    showActions?: boolean; //显示actions
+    showActions?: boolean; //显actions
     /**确定回调*/
     onOk?: Function; //确定回调
-    /**取消回调*/
-    onCancel?: Function; //取消回调
+    /**取消回调 return false 不关闭*/
+    onCancel?: () => boolean | void; //取消回调
     /**OK文本*/
     okText?: string; //ok 文本
     /**取消文本*/
@@ -62,6 +62,12 @@ export interface ModalProps {
     customizeSize?: React.CSSProperties; //自定义大小
     /**自定义大小 兼容customizeSize*/
     style?: React.CSSProperties;
+    /**内容宽度*/
+    contentWidth?: number | string;
+    /**内容高度*/
+    contentHeight?: number | string;
+    /**内容样式*/
+    contentStyle?: React.CSSProperties;
 }
 
 //Modal 对话框
@@ -89,6 +95,9 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
         fullScreen = false,
         customizeSize,
         style,
+        contentWidth,
+        contentHeight,
+        contentStyle,
         ...restProps
     } = props;
 
@@ -98,8 +107,9 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
 
     //处理cancel
     const handleCancel = () => {
+        let isClose = onCancel?.();
+        if (isClose === false) return;
         setOpenIn(false);
-        onCancel?.();
     };
     //处理ok
     const handleOk = () => {
@@ -118,15 +128,21 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
             auto: 'paraui-modal-paper-auto',
             fullScreen: 'paraui-modal-paper-fullscreen'
         };
-        if (customizeSize)
+        if (contentWidth || contentHeight || contentStyle)
+            return {paper: 'paraui-modal-paper-auto paraui-modal-paper'};
+        if (customizeSize || style)
             return {paper: 'paraui-modal-paper-customizesize'};
         if (isFullScreen)
             return {paper: sizeMap['fullScreen']};
-        return {paper: sizeMap[size]};
+        return {paper: sizeMap[size] + ' paraui-modal-paper'};
     };
     //自定义样式
     const getCStyle = () => {
         return {...customizeSize, ...style};
+    };
+    //自定义内容样式
+    const getContentStyle = () => {
+        return {width: contentWidth, height: contentHeight, ...contentStyle};
     };
 
     useEffect(() => {
@@ -159,7 +175,7 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
         if (!showActions) return null;
         const okBtn = (
             <Button variant="contained"
-                    size="small"
+                    size="medium"
                     onClick={handleOk}
                     {...okButtonProps}
             >
@@ -168,7 +184,7 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
         );
         const cancelBtn = (
             showCancel && <Button variant="outlined"
-                                  size="small"
+                                  size="medium"
                                   onClick={handleCancel}
                                   {...cancelButtonProps}>
                 {cancelText ?? intl({id: 'cancel'})}
@@ -212,11 +228,11 @@ export const Modal: FunctionComponent<ModalProps> = (props: ModalProps) => {
                 disableEnforceFocus={disableEnforceFocus}
                 fullScreen={isFullScreen}
                 {...restProps}
-                PaperProps={{style: getCStyle()}}
+                PaperProps={{style: getCStyle(), elevation: 0}}
                 classes={getPaperCls()}
         >
             {renderHeader()}
-            <DialogContent className={'paraui-modal-content'}>
+            <DialogContent className={'paraui-modal-content paraui-scrollbar-small'} style={getContentStyle()}>
                 {children}
             </DialogContent>
             {renderActions()}

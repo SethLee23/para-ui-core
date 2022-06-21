@@ -46,7 +46,7 @@ const ParaTree: FunctionComponent = () => {
                 {
                     title: 'parent 1-1',
                     key: '0-0-1',
-                    children: [{title: <span style={{color: '#1890ff'}}>sss</span>, key: '0-0-1-0'}],
+                    children: [{title: <span style={{color: '#3666d6'}}>custom node</span>, key: '0-0-1-0'}],
                 },
             ],
         },
@@ -100,8 +100,8 @@ const ParaTree: FunctionComponent = () => {
         setExpandedKeys(expandedKeysValue);
     };
 
-    const onCheckControl = (checkedKeysValue: React.Key[]) => {
-        console.log('onCheckControl', checkedKeysValue);
+    const onCheckControl = (checkedKeysValue: React.Key[], info: any) => {
+        console.log('onCheckControl', checkedKeysValue, info);
         setCheckedKeys(checkedKeysValue);
     };
 
@@ -221,8 +221,13 @@ const ParaTree: FunctionComponent = () => {
     ];
 
     const [value, setValue] = React.useState<string>('');
+    const [valueR, setValueR] = React.useState<string>('');
+
     const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setValue(e.target.value);
+    };
+    const onChangeR = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setValueR(e.target.value);
     };
 
     const handleActionsCallback = (nodeData: DataNode, type: 'add' | 'edit' | 'enable' | 'del' | string) => {
@@ -233,14 +238,28 @@ const ParaTree: FunctionComponent = () => {
         <div className={'paraui-tree-demo'}>
             <Title name={'树形控件'}>代码演示</Title>
             <CodeBox code={basicTree} title={'基本'} description={'最简单的用法，展示可勾选，可选中，禁用，默认展开等功能。'}>
+                {/*<Tree*/}
+                {/*    checkable*/}
+                {/*    defaultExpandedKeys={['0-0-0', '0-0-1']}*/}
+                {/*    defaultSelectedKeys={['0-0-0', '0-0-1']}*/}
+                {/*    defaultCheckedKeys={['0-0-0', '0-0-1']}*/}
+                {/*    onSelect={onSelect}*/}
+                {/*    onCheck={onCheck}*/}
+                {/*    treeData={treeData}*/}
+                {/*/>*/}
                 <Tree
-                    checkable
-                    defaultExpandedKeys={['0-0-0', '0-0-1']}
-                    defaultSelectedKeys={['0-0-0', '0-0-1']}
-                    defaultCheckedKeys={['0-0-0', '0-0-1']}
-                    onSelect={onSelect}
-                    onCheck={onCheck}
-                    treeData={treeData}
+                    method="Post"
+                    url={'/group/tree'}
+                    ctx={'yaum'}
+                    asyncLoad={true}
+                    replaceFields={{title: "groupName", key: "id", loadKey: 'parentId'}}
+                    pagination={true}
+                    paramsCallback={(params: { [name: string]: any }) => {
+                        //接口请求之前，处理参数
+                        params.metadata = true;
+                        params.searchKey = '';
+                        return params;
+                    }}
                 />
             </CodeBox>
             <CodeBox code={controlTree} title={'受控操作示例'} description={'受控操作示例。'}>
@@ -282,7 +301,22 @@ const ParaTree: FunctionComponent = () => {
                 <Tree radioable treeData={treeDataControl}/>
             </CodeBox>
             <CodeBox code={remoteLoadTree} title={'远程加载数据'} description={'提供快捷简单的远程加载数据。'}>
-                <Tree loadData={onLoadData} treeData={loadTreeData}/>
+                <TextField
+                    value={valueR}
+                    onChange={onChangeR}
+                    placeholder="Search"
+                />
+                <Tree ctx={'demo'}
+                      url={'/list/all'}
+                      pagination={true}
+                      style={{height: '300px', overflow: 'auto'}}
+                      params={{page: 1, size: 10, searchValue: valueR}}
+                      replaceFields={{key: 'key', title: 'name'}}
+                      requestCallback={(data: any) => {
+                          if (valueR !== '') return [];
+                          return data;
+                      }}
+                />
             </CodeBox>
             <CodeBox code={localSearchTree} title={'本地搜索'} description={'可本地搜索的树。'}>
                 <TextField

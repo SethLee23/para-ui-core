@@ -13,6 +13,10 @@
   line-height: 0;
   height: 17px;
 
+  &.paraui-breadcrumbs-shrink {
+    white-space: nowrap;
+  }
+
   & > div {
     display: inline-block;
     line-height: 17px;
@@ -30,6 +34,18 @@
       line-height: 0;
       vertical-align: middle;
       color: $D2;
+    }
+
+    .paraui-auto-tips {
+      line-height: 0;
+
+      .auto-tips-content {
+        line-height: 17px;
+      }
+
+      span {
+        line-height: 17px;
+      }
     }
   }
 
@@ -54,6 +70,10 @@
     }
   }
 
+  & > .breadcrumbs-item-disabled {
+    color: $D3;
+  }
+
   & > .more-breadcrumbs {
     cursor: pointer;
   }
@@ -65,9 +85,12 @@
 }
 
 .paraui-breadcrumbs-popover {
-  margin-top: 8px;
-
-  & .paraui-breadcrumbs {
-    padding: 10px;
+  & > .paraui-popover-paper {
+    margin-top: 8px;
+    padding: 0 12px;
+    height: 36px;
+    line-height: 36px;
+    display: flex;
+    align-items: center;
   }
 }

@@ -16,24 +16,24 @@
   pointer-events: none;
 
   .msg-item {
-    pointer-events: auto;
-
     & .msg-wrapper {
       position: relative;
       display: inline-block;
       margin: 10px auto;
-      padding: 15px 16px;
+      min-height: 44px;
+      padding: 12px 16px;
       border-radius: $radius;
       font-size: $small;
-      box-shadow: $boxShadow;
+      //box-shadow: $boxShadow;
       text-align: left;
-      line-height: 1;
     }
 
     & .msg-icon {
       position: absolute;
-      top: 16px;
+      top: 50%;
+      transform: translateY(-50%);
       left: 16px;
+      line-height: 0;
 
       svg {
         font-size: $small;
@@ -47,6 +47,7 @@
       word-wrap: break-word;
       margin-right: 32px;
       margin-left: 22px;
+      line-height: 20px;
 
       &--title {
         font-weight: $bold;
@@ -67,8 +68,10 @@
     & .msg-close {
       position: absolute;
       right: 16px;
-      top: 15px;
+      top: 50%;
+      transform: translateY(-50%);
       cursor: pointer;
+      line-height: 0;
       pointer-events: auto;
 
       svg {

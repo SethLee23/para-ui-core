@@ -9,6 +9,8 @@ import ExpandLess from "@para-ui/icons/Up";
 import Down from "@para-ui/icons/Down";
 import Minus from "@para-ui/icons/Minus";
 import Plus from "@para-ui/icons/Plus";
+import Label, {LabelTooltipProps} from "../Label";
+import HelperText from "../HelperText";
 import './index.scss'
 
 export interface InputNumberProps {
@@ -30,6 +32,8 @@ export interface InputNumberProps {
     labelMode?: 'outside' | 'inside';
     /** 标题提示 */
     labelSign?: ReactNode;
+    /** 帮组提示信息 */
+    labelTooltip?: LabelTooltipProps;
     /** 提示语 */
     placeholder?: ReactNode;
     /** 按钮模式 左右/上下/无 */
@@ -60,9 +64,9 @@ export interface InputNumberProps {
     /** 指定从 formatter 里转换回数字的方式，和 formatter 搭配使用 */
     parser?: (displayValue: string) => number;
     /** 默认值 不受控 */
-    defaultValue?: number;
+    defaultValue?: number | null;
     /** 默认值 受控 */
-    value?: number;
+    value?: number | null;
     /** 改变事件 number / null */
     onChange?: (value: any) => void;
     /** 回车事件 */
@@ -85,6 +89,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         size = 'large',
         placeholder = '',
         label = '',
+        labelTooltip,
         labelMode = 'outside',
         labelSign,
         btnMode = 'tb',
@@ -107,7 +112,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         ...otherProps
     } = props;
     const [focus, setFocus] = useState<boolean>(false); // 是否获取焦点
-    const [valueCom, setValueCom] = useState<number>();
+    const [valueCom, setValueCom] = useState<number | null>();
     const inputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
@@ -168,12 +173,21 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
     const outSideMemo = useMemo(() => {
         const showTag: boolean = Boolean(required || labelSign || label);
         if (labelMode === 'outside' && showTag) {
+            const handLabelClass = () => {
+                let str = 'input-number-label';
+                if (labelTooltip && labelTooltip.className) {
+                    str += ' ' + labelTooltip.className
+                }
+                return str;
+            }
             return (
-                <label className="input-number-label">
-                    <>{label}</>
-                    {required && <span className="input-number-required">*</span>}
-                    {labelSign && <span>{labelSign}</span>}
-                </label>
+                <Label
+                    label={label}
+                    required={required}
+                    labelSign={labelSign}
+                    {...labelTooltip}
+                    className={handLabelClass()}
+                />
             )
         }
         return null;
@@ -267,7 +281,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                         max={max}
                         keyboard={keyboard}
                         disabled={disabled}
-                        value={handValue()}
+                        value={handValue() as any}
                         autoFocus={autoFocus}
                         readOnly={readOnly}
                         formatter={formatter as any}
@@ -285,7 +299,8 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                 </div>
                 {addonAfterDom()}
             </div>
-            {helperText && <p className="input-number-error-text">{helperText}</p>}
+            {/* 错误提示 */}
+            <HelperText className="input-number-error-text" error={error} helperText={helperText} />
         </div>
     )
 

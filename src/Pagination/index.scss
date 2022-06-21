@@ -52,10 +52,13 @@
     }
 
     .paraui-select {
-      padding-bottom: 0;
       min-width: 80px;
       width: inherit;
       vertical-align: middle;
+
+      & > .paraui-helper-text {
+        display: none;
+      }
     }
   }
 
@@ -74,12 +77,14 @@
       & > div {
         display: inline-block;
         line-height: 0;
-        vertical-align: middle;
+        vertical-align: top;
         cursor: pointer;
         width: 20px;
         height: 20px;
         border-radius: 2px;
         margin-right: 8px;
+        position: relative;
+        top: 5px;
 
         &.disabled-btn {
           cursor: not-allowed;
@@ -92,7 +97,7 @@
             background-color: white;
 
             & > svg {
-              color: $D2;
+              color: $D3;
             }
           }
         }
@@ -127,6 +132,8 @@
       height: 100%;
       display: inline-block;
       box-shadow: none;
+      vertical-align: top;
+      line-height: 30px;
 
       & > li {
         min-width: 20px;
@@ -134,7 +141,7 @@
         line-height: 20px;
         display: inline-block;
         text-align: center;
-        vertical-align: middle;
+        //vertical-align: middle;
         cursor: pointer;
         border-radius: 2px;
         padding: 0 5px;
@@ -177,7 +184,6 @@
 
     & > .paraui-text-field {
       width: 58px;
-      padding-bottom: 0;
 
       .right-icon {
         margin-right: 8px;
@@ -196,6 +202,10 @@
             }
           }
         }
+      }
+
+      & > .paraui-helper-text {
+        display: none;
       }
     }
   }

@@ -19,14 +19,12 @@ import './index.scss';
 //datePicker
 const ParaDatePicker: FunctionComponent = () => {
     const {RangePicker} = DatePicker;
-
     const onChange = (date: Moment | null, dateString: string) => {
         console.log(date, dateString);
     };
     const dateFormat = 'YYYY/MM/DD';
     const weekFormat = 'MM/DD';
     const monthFormat = 'YYYY/MM';
-
     const dateFormatList = ['DD/MM/YYYY', 'DD/MM/YY'];
 
     const customFormat = (value: Moment) => `custom format: ${value.format(dateFormat)}`;
@@ -87,7 +85,7 @@ const ParaDatePicker: FunctionComponent = () => {
     };
 
     return (
-        <div className={'paraui-datePicker-demo'}>
+        <div className={'paraui-datePicker-demo paraui-form'}>
             <Title name={'日期选择框'}>代码演示</Title>
             <CodeBox code={basicDatePicker} title={'基本'} description={'最简单的用法，在浮层中可以选择或者输入日期。'}>
                 <section className={'datePicker-code'}>
@@ -96,6 +94,12 @@ const ParaDatePicker: FunctionComponent = () => {
                     <DatePicker onChange={onChange} picker="month"/>
                     <DatePicker onChange={onChange} picker="quarter"/>
                     <DatePicker onChange={onChange} picker="year"/>
+                    <DatePicker label={'必填'}
+                                required={true}
+                                labelTooltip={{tooltip: '帮助提示'}}
+                                error={true}
+                                helperText={'请选择'}/>
+                    <DatePicker label={'必填'} labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
                 </section>
             </CodeBox>
             <CodeBox code={rangeDatePicker} title={'范围选择器'} description={'通过设置 picker 属性，指定范围选择器类型。'}>
@@ -105,6 +109,13 @@ const ParaDatePicker: FunctionComponent = () => {
                     <RangePicker picker="week"/>
                     <RangePicker picker="month"/>
                     <RangePicker picker="year"/>
+                    <RangePicker
+                        label={'必填'}
+                        required={true}
+                        labelTooltip={{tooltip: '帮助提示'}}
+                        error={true}
+                        helperText={'请选择'}/>
+                    <RangePicker label={'必填'} labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
                 </section>
             </CodeBox>
             <CodeBox code={formatDatePicker} title={'日期格式'} description={'使用 format 属性，可以自定义日期显示格式。'}>

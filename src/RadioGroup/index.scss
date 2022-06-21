@@ -5,27 +5,9 @@
   font-size: $small;
   font-weight: $normal;
   width: 100%;
-  padding-bottom: 20px;
-
-  & > .radio-group-label {
-    color: $D2;
-    margin-bottom: 8px;
-    display: inline-block;
-
-    & > .required-char {
-      margin-left: 2px;
-      color: $C1;
-    }
-  }
 
   & > .radio-group-content {
     line-height: 0;
-  }
-
-  & > .radio-group-error-text {
-    margin: 8px 0 0 0;
-    padding-left: 12px;
-    line-height: 1;
   }
 
   &.radio-group-column {
@@ -45,9 +27,6 @@
 
   // 错误
   &.radio-group-error {
-    & > .radio-group-error-text {
-      color: $C1;
-    }
   }
 
   // 小

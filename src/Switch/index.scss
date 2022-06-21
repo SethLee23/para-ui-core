@@ -118,7 +118,7 @@
 
   &-loading-icon {
     position: relative;
-    top: 2px;
+    top: 1px;
     color: $A5;
     vertical-align: top;
     animation: loadingCircle 1s infinite linear;
@@ -177,6 +177,7 @@
   .paraui-switch-text {
     color: $D2;
     font-size: $small;
+    font-weight: $normal;
   }
 
   &-top {
@@ -194,6 +195,7 @@
 
     .paraui-switch-text {
       margin-top: 8px;
+      margin-bottom: 0;
     }
   }
 
@@ -203,6 +205,7 @@
 
     .paraui-switch-text {
       margin-right: 8px;
+      margin-bottom: 0;
     }
   }
 
@@ -212,6 +215,7 @@
 
     .paraui-switch-text {
       margin-left: 8px;
+      margin-bottom: 0;
     }
   }
 }

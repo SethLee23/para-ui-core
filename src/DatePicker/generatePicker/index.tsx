@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {ReactNode} from 'react';
 import {GenerateConfig} from 'rc-picker/lib/generate/index';
 import {
     PickerBaseProps as RCPickerBaseProps,
@@ -18,6 +18,7 @@ import generateRangePicker from './generateRangePicker';
 // import zh_CN from "../lang/zh_CN";
 // import en_US from "../lang/en_US";
 import {Moment} from "moment";
+import {LabelTooltipProps} from "../../Label";
 
 type SizeType = 'small' | 'medium' | 'large' | undefined;
 
@@ -27,6 +28,7 @@ export interface TimePickerLocale {
 }
 
 export type NullableDateType<DateType> = DateType | null | undefined | string;
+export type Value<DateType> = NullableDateType<DateType>;
 export type RangeValue<DateType> = [NullableDateType<DateType>, NullableDateType<DateType>] | null;
 
 export const Components = {button: PickerButton, rangeItem: PickerTag};
@@ -42,6 +44,12 @@ type InjectDefaultProps<Props, Type> = Omit<Props, | 'locale' | 'generateConfig'
     helperText?: React.ReactNode;
     value?: Type extends 'range' ? RangeValue<Moment> : NullableDateType<Moment>;
     defaultValue?: Type extends 'range' ? RangeValue<Moment> : NullableDateType<Moment>;
+    /** 标题 */
+    label?: ReactNode;
+    /** 帮助提示信息 */
+    labelTooltip?: LabelTooltipProps;
+    /** 是否必填 */
+    required?: boolean;
 };
 //format map
 export const pickerFormatMap: { [index: string]: string } = {

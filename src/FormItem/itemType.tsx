@@ -1,4 +1,4 @@
-import React, {FC} from 'react';
+import React, { FC } from 'react';
 import ParaInput from '../TextField';
 import FormRadioGroup from './compoments/formRadioGroup';
 import FormSelect from './compoments/formSelect';
@@ -6,14 +6,16 @@ import FormCheckboxGroup from './compoments/formCheckboxGroup';
 import validate from './validateFunction';
 import Switch from '../Switch';
 import FormFile from './compoments/formFile';
-import {FormItemProps} from './index';
+import { formInputType, FormItemProps } from './index';
 import InputNumber from '../InputNumber';
+import ComboSelect from '../ComboSelect';
+import DefaultCompoments from './compoments/defaultCompoments';
 
 export interface ItemTypeProps extends FormItemProps {
     /**
-     * 输入框类型
+     * 输入框类型 
      */
-    ItemType?: 'checkGroup' | 'select' | 'radioGroup' | 'textarea' | 'default' | 'switch' | 'file' | 'number' | FC<ItemTypeProps>
+    ItemType?: formInputType
     /**
      * 状态
      */
@@ -48,7 +50,7 @@ export interface ItemTypeProps extends FormItemProps {
  * form 表单操作项 类型
  */
 const ItemType: FC<ItemTypeProps> = (props) => {
-    const {ItemType, error, placeholder, label, inputProps, name, rules, setValue, setError, backData, disabled, change} = props;
+    const { ItemType, error, placeholder, label, inputProps, name, rules, setValue, setError, backData, disabled, change } = props;
     const tipsStr = placeholder || `${label}`;
     /**
      * 报错信息
@@ -63,7 +65,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
         change && change(val);
         // 没有校验规则直接退出
         if (!rules) return;
-        const item = {...props, setErrorMsg, setAndValidateValue}
+        const item = { ...props, setErrorMsg, setAndValidateValue }
         const errorMessage = validate(item, val) || '';
         setErrorMsg(errorMessage);
     }
@@ -83,18 +85,18 @@ const ItemType: FC<ItemTypeProps> = (props) => {
      * 传出最后的 item 对象
      */
     React.useEffect(() => {
-        const item = {...props, setErrorMsg, setAndValidateValue}
+        const item = { ...props, setErrorMsg, setAndValidateValue }
         setValue && setValue(name, 'item', item);
     }, [name, props, setErrorMsg, setValue])
     /**
      * 判断显示那个
      */
     const selectType = () => {
-        if (ItemType && typeof ItemType !== 'string') {
-            const item = {...props, setErrorMsg, setAndValidateValue}
-            return ItemType(item);
-        }
 
+        if (ItemType && typeof ItemType !== 'string' && (!(ItemType as any).name || (ItemType as any).name === 'InputType')) {
+            const item = { ...props, setErrorMsg, setAndValidateValue }
+            return (ItemType as any)(item);
+        }
         switch (ItemType) {
             case 'file':
                 return <FormFile
@@ -113,7 +115,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                     onChange={(checked: boolean) => {
                         validateFunction(checked);
                     }}
-                    {...{...inputProps, disabled: disabled}}
+                    {...{ ...inputProps, disabled: disabled }}
                 />
             case 'checkGroup':
                 return <FormCheckboxGroup
@@ -123,7 +125,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                         validateFunction(value);
                     }}
                     list={props.list}
-                    {...{...inputProps, disabled: disabled}}
+                    {...{ ...inputProps, disabled: disabled }}
                 />
             case 'select':
                 return <FormSelect
@@ -134,7 +136,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                         validateFunction(value);
                     }}
                     list={props.list}
-                    {...{disabled: disabled, ...inputProps}}
+                    {...{ disabled: disabled, ...inputProps }}
                 />
             case 'radioGroup':
                 return <FormRadioGroup
@@ -144,13 +146,13 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                         validateFunction(value);
                     }}
                     list={props.list}
-                    {...{disabled: disabled, ...inputProps}}
+                    {...{ disabled: disabled, ...inputProps }}
                 />
             case 'textarea':
                 return <ParaInput
                     error={errorStatus}
                     placeholder={tipsStr}
-                    defaultValue={backData[name]}
+                    defaultValue={backData[name] || ''}
                     disabled={disabled}
                     multiline={true}
                     rows={3}
@@ -174,9 +176,37 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                         {...inputProps}
                     />
                 )
+            case 'comboSelect':
+                return (
+                    <ComboSelect
+                        error={errorStatus}
+                        placeholder={tipsStr}
+                        defaultValue={backData[name]}
+                        disabled={disabled}
+                        onChange={(options) => {
+                            validateFunction(options);
+                        }}
+                        {...inputProps}
+                    />
+                )
             default:
+                if (ItemType && typeof ItemType !== 'string') {
+                    return (
+                        <DefaultCompoments
+                            moudle={ItemType}
+                            error={errorStatus}
+                            placeholder={tipsStr}
+                            defaultValue={backData[name]}
+                            disabled={disabled}
+                            onChange={(val: any) => {
+                                validateFunction(val);
+                            }}
+                            inputProps={inputProps}
+                        />
+                    )
+                }
                 return <ParaInput
-                    defaultValue={backData[name]}
+                    defaultValue={backData[name] || ''}
                     error={errorStatus}
                     placeholder={tipsStr}
                     onChange={(e: any) => {

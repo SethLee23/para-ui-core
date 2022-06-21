@@ -4,20 +4,22 @@
  * @description 表格内容
  */
 import React, {FunctionComponent, useEffect, useState, Fragment, useMemo, useCallback} from 'react';
-import {
-    TableBody as MuiTableBody,
-    TableRow,
-    TableCell
-} from '@material-ui/core';
+import TableBodyElement from './tableBodyElement';
+import TableRow from './trElement';
+import TableCell from './tdElement';
 import Checkbox from '../Checkbox';
 import Radio from '../Radio';
 import AutoTips from '../AutoTips';
+import Empty from '../Empty';
+import OperateBtn, {OperateBtnProps} from '../OperateBtn';
 import Down from '@para-ui/icons/Down';
-import {Anyjson, ExpandableRow, ExpandableStatus, ExpandableRowItem} from './interface';
+import {Anyjson, ExpandableRow, ExpandableStatus, ExpandableRowItem, HeadDataProps} from './interface';
 import {TableBodyProps} from './tableBodyInterface';
 
 export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyProps) => {
     const {
+        url,
+        emptyProps,
         rowData = [],
         rowKey = 'key',
         check,
@@ -26,6 +28,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         expandable,
         headData = [],
         disabledJson = {},
+        disabledArrStatus,
         checkJson = {},
         radioValue,
         selectCheck,
@@ -51,7 +54,10 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         expandValue = [],
         disabledExpand = [],
         defaultExpandAllRows = false,
-        onExpand
+        onExpand,
+        onRefresh,
+        posFixed,
+        beyondText
     } = props;
     const [expandableColSpan, setExpandableColSpan] = useState<number>(0); // 嵌套表格合并列数
     const [expandableRow, setExpandableRow] = useState<ExpandableRow>({}); // 当前哪行展开表格嵌套
@@ -77,8 +83,9 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
     }, [defaultExpandAllRows, rowData, rowKey])
 
     // 监听展开表格
-    // 如果直接写expandMultiple, expandValue回死循环
+    // 如果直接写expandMultiple, expandValue会死循环
     useEffect(() => {
+        if (props.expandValue === undefined) return;
         const json: any = {};
         let expandValueHand: string[] = expandValue;
         // 只展开一个,去第一个值
@@ -150,6 +157,8 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
     const handClass = (): string => {
         let str: string = 'table-body';
         if (!fixedTable) str += ' table-body-scroll';
+        // 没有 复选框,单选框,展开 按钮
+        if (!check && !radio && !expandable) str += ' table-body-no-btn';
         return str;
     }
 
@@ -172,44 +181,137 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
 
     // 暂无数据memo
     const NodataMemo = useMemo(() => {
+
+        // 处理刷新按钮
+        const handRefreshBtn = () => {
+            if (emptyProps?.showRefresh !== undefined) {
+                return emptyProps?.showRefresh;
+            }
+            if (url) {
+                return true;
+            }
+            return false;
+        }
+
+        // 处理className
+        const handClassNoData = () => {
+            let str: string = 'table-no-data';
+            if (emptyProps?.size) str += ' table-no-data-' + emptyProps?.size;
+            return str;
+        }
+
         return (
-            <TableRow className='table-no-data'>
+            <TableRow className={handClassNoData()}>
                 {/* 暂无数据 */}
                 <TableCell align="center" colSpan={expandableColSpan}>
-                    暂无数据
+                    {/*暂无数据*/}
+                    <Empty
+                        {...emptyProps}
+                        showRefresh={handRefreshBtn()}
+                        onRefresh={(event: React.MouseEvent) => {
+                            if (emptyProps?.onRefresh) {
+                                emptyProps?.onRefresh(event);
+                                return;
+                            }
+                            onRefresh && onRefresh()
+                        }}
+                    />
                 </TableCell>
             </TableRow>
         )
-    }, [expandableColSpan])
+    }, [expandableColSpan, emptyProps, url, onRefresh])
 
     // 复选框useCallback
     const TableCheckCallback = useCallback((row: any) => {
         if (check) {
-            return <TableCell align="center" className="table-checkbox">
-                <Checkbox
-                    disabled={Boolean(disabledJson[row[rowKey]])}
-                    checked={checkJson[row[rowKey]] || false}
-                    onChange={(event: React.ChangeEvent<HTMLInputElement>, bol: boolean) => {
-                        selectCheck && selectCheck(event, bol, row[rowKey])
-                    }} />
+            const handId = row[rowKey];
+            const disabledHand: boolean = Boolean(disabledJson[handId]);
+            let checkHand: boolean = checkJson[handId] || false;
+            let showCheck = true;
+            if (disabledHand && disabledArrStatus) {
+                // 选中
+                if (disabledArrStatus[handId] === true) {
+                    checkHand = true;
+                }
+                // 不选中
+                if (disabledArrStatus[handId] === false) {
+                    checkHand = false;
+                }
+                // 不显示
+                if (disabledArrStatus[handId] === null) {
+                    showCheck = false;
+                }
+            }
+            const handCls = (): string => {
+                let str: string = 'table-checkbox table-body-btn paraui-table-fixed-dom-left';
+                // 左边没有定位,且没有单选,没有嵌套表格
+                if (!posFixed?.leftBol && !radio && !expandable) {
+                    str += ' paraui-table-fixed-dom-left-last';
+                }
+                return str;
+            }
+
+            return <TableCell align="center" className={handCls()}>
+                {
+                    showCheck && (
+                        <Checkbox
+                            disabled={disabledHand}
+                            checked={checkHand}
+                            onChange={(event: React.ChangeEvent<HTMLInputElement>, bol: boolean) => {
+                                selectCheck && selectCheck(event, bol, row[rowKey])
+                            }} />
+                    )
+                }
             </TableCell>
         }
-    }, [check, disabledJson, rowKey, checkJson, selectCheck])
+    }, [check, disabledJson, rowKey, checkJson, selectCheck, disabledArrStatus, posFixed, expandable, radio])
 
     // 单选框useCallback
     const TableRadioCallback = useCallback((row: any) => {
         if (radio) {
-            return <TableCell align="center" className="table-radio">
-                <Radio
-                    disabled={Boolean(disabledJson[row[rowKey]])}
-                    checked={radioValue === row[rowKey]}
-                    onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-                        selectRadio && selectRadio(event, row[rowKey])
-                    }}
-                />
+            const handId = row[rowKey];
+            const disabledHand: boolean = Boolean(disabledJson[handId]);
+            let checkHand: boolean = radioValue === row[rowKey];
+            let showRadio = true;
+            if (disabledHand && disabledArrStatus) {
+                // 选中
+                if (disabledArrStatus[handId] === true) {
+                    checkHand = true;
+                }
+                // 不选中
+                if (disabledArrStatus[handId] === false) {
+                    checkHand = false;
+                }
+                // 不显示
+                if (disabledArrStatus[handId] === null) {
+                    showRadio = false;
+                }
+            }
+
+            const handCls = (): string => {
+                let str: string = 'table-radio table-body-btn paraui-table-fixed-dom-left';
+                // 左边没有定位,没有嵌套表格
+                if (!posFixed?.leftBol && !expandable) {
+                    str += ' paraui-table-fixed-dom-left-last';
+                }
+                return str;
+            }
+
+            return <TableCell align="center" className={handCls()}>
+                {
+                    showRadio && (
+                        <Radio
+                            disabled={disabledHand}
+                            checked={checkHand}
+                            onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+                                selectRadio && selectRadio(event, row[rowKey])
+                            }}
+                        />
+                    )
+                }
             </TableCell>
         }
-    }, [radio, disabledJson, radioValue, rowKey, selectRadio])
+    }, [radio, disabledJson, radioValue, rowKey, selectRadio, disabledArrStatus, expandable, posFixed])
 
     // 嵌套加减useCallback
     const TableExpandableMemo = useCallback((row: any) => {
@@ -217,7 +319,15 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         const expandableDemo: any = expandable(row);
         // 禁用一行表格展开 或者 展开表格返回值为false,返回空列
         if (disabledExpandJson[row[rowKey]] || expandableDemo === false) return <TableCell></TableCell>;
-        return <TableCell align="center" className="table-expandable">
+        const handCls = (): string => {
+            let str: string = 'table-expandable table-body-btn paraui-table-fixed-dom-left';
+            // 左边没有定位,没有嵌套表格
+            if (!posFixed?.leftBol) {
+                str += ' paraui-table-fixed-dom-left-last';
+            }
+            return str;
+        }
+        return <TableCell align="center" className={handCls()}>
             <Down
                 className={handExpandClass(row)}
                 onClick={handClickNestTable(row)}
@@ -248,40 +358,97 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                     }
                 }
             }
+            if (item.fixed) {
+                str = 'paraui-table-fixed-dom-' + item.fixed;
+                // 固定左边,判断是否是最后一个
+                if (item.fixed === 'left' && item.paraui_fixed_left_last) {
+                    str += ' paraui-table-fixed-dom-left-last';
+                }
+                // 固定右边,判断是否是第一个
+                if (item.fixed === 'right' && item.paraui_fixed_right_first) {
+                    str += ' paraui-table-fixed-dom-right-first';
+                }
+            }
             return str;
+        }
+
+        const handStyle = (item: HeadDataProps) => {
+            let json: any = {};
+            if (item.fixed && item.width) {
+                if (item.fixed === 'left') {
+                    json.left = item.paraui_left_width + 'px';
+                }
+                if (item.fixed === 'right') {
+                    json.right = item.paraui_right_width + 'px';
+                }
+            }
+            return json;
         }
 
         return (
             tableCell ? tableCell(row, params) : headData.map((item: any, index: number) => {
                 let text: any = row[item.name];
+                let colSpan = 1;
                 if (item.render) text = item.render(row);
                 if (formatter) text = formatter(row, item, row[item.name], index);
+                // 存在显示列,最后一列占两格
+                if (showColumns === 'inside' && !operate && index === headData.length - 1) {
+                    colSpan = 2;
+                }
                 return <TableCell
                     align={item.align || align}
                     key={item.name || index}
                     className={handContentClass(item)}
+                    colSpan={colSpan}
+                    style={handStyle(item)}
                 >
-                    <AutoTips>{text}</AutoTips>
+                    <AutoTips
+                        beyondText={item.beyondText === undefined ? beyondText : item.beyondText}
+                    >{text}</AutoTips>
                 </TableCell>;
             })
         )
-    }, [tableCell, headData, align, formatter, orderFieldArr, orderTypeArr, sortTable])
+    }, [tableCell, headData, align, formatter, orderFieldArr, orderTypeArr, sortTable, showColumns, operate, beyondText])
 
     // 操作栏useCallback
     const TableOperateUseCallback = useCallback((row: any) => {
         if (operate) {
-            return <TableCell align={operate.align || align} className="table-operate">
-                {operate.render && operate.render(row)}
+            let colSpan = 1;
+            if (showColumns === "inside") colSpan = 2;
+
+            const handOperate = () => {
+                if (operate.render) return operate.render(row);
+                if (operate.operateBtnRender) {
+                    const operateConfig: OperateBtnProps = operate.operateBtnRender(row);
+                    return <OperateBtn {...operateConfig} />
+                }
+            }
+
+            const handStyle = () => {
+                let json: any = {
+                    right: '0'
+                };
+                return json;
+            }
+
+            const handCls = (): string => {
+                let str: string = 'table-operate paraui-table-fixed-dom-right';
+                if (!posFixed?.rightBol) {
+                    str += ' paraui-table-fixed-dom-right-first';
+                }
+                return str;
+            }
+
+            return <TableCell
+                align={operate.align || align}
+                className={handCls()}
+                colSpan={colSpan}
+                style={handStyle()}
+            >
+                {handOperate()}
             </TableCell>
         }
-    }, [operate, align])
-
-    // 显示列memo
-    const TableShowListMemo = useMemo(() => {
-        return (
-            showColumns === 'inside' && <TableCell align="center"></TableCell>
-        )
-    }, [showColumns])
+    }, [operate, align, showColumns, posFixed])
 
     // 嵌套表格useCallback
     const TableExpandableContentUseCallback = useCallback((row: any) => {
@@ -321,7 +488,6 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                     rowData.map((row: Anyjson, index: number) => (
                         <Fragment key={index}>
                             <TableRow
-                                hover
                                 key={row[rowKey]}
                                 className="table-body-row"
                             >
@@ -340,7 +506,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                                 {/* 操作栏 */}
                                 {TableOperateUseCallback(row)}
                                 {/* 显示列 */}
-                                {TableShowListMemo}
+                                {/*{TableShowListMemo}*/}
                             </TableRow>
                             {/*嵌套表格*/}
                             {TableExpandableContentUseCallback(row)}
@@ -350,7 +516,8 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
             </>
         )
     }, [rowData, rowKey, disabledJson, checkJson, radio, radioValue, expandable, expandableRow, tableCell,
-        headData, align, operate, expandableColSpan, selectCheck, selectRadio, disabledExpandJson, onExpand])
+        headData, align, operate, expandableColSpan, selectCheck, selectRadio, disabledExpandJson,
+        onExpand, disabledArrStatus, showColumns])
 
     // 内容memo
     const TableBodyContentMemo = useMemo(() => {
@@ -364,7 +531,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         )
     }, [rowData, rowKey, disabledJson, checkJson, radio, radioValue, expandable, expandableRow, tableCell, headData, align,
         operate, expandableColSpan, selectCheck, selectRadio, loadMore, loadMoreRender, onClickMore, changePage, loadMoreUrl,
-        disabledExpandJson, onExpand, showMoreBtn])
+        disabledExpandJson, onExpand, showMoreBtn, disabledArrStatus, showColumns])
 
     // 处理内容
     const handContent = () => {
@@ -374,11 +541,11 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
     }
 
     return (
-        <MuiTableBody
+        <TableBodyElement
             className={handClass()}
         >
             {handContent()}
-        </MuiTableBody>
+        </TableBodyElement>
     )
 }
 

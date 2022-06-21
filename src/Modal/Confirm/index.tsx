@@ -8,10 +8,8 @@ import InfoOutlined from '@para-ui/icons/WarningCircle';
 import WarningCircleF from "@para-ui/icons/WarningCircleF";
 import clsx from "clsx";
 import Button, {ButtonProps} from "../../Button";
-import ParauiProvider from "../../ParauiProvider";
 import {UUID} from '@paraview/lib';
-import useFormatMessage from '../../GlobalContext/useFormatMessage';
-import localeJson from '../lang';
+import {getConfirmLocale} from '@para-ui/core/GlobalContext';
 import './index.scss';
 
 //confirm type
@@ -33,6 +31,10 @@ interface InternalConfirmProps {
     okText?: string; //ok 文本
     /**cancel文本*/
     cancelText?: string; //cancel 文本
+    /**底部操作栏*/
+    actions?: ReactNode;
+    /**是否显示actions*/
+    showActions?: boolean; //显actions
     /**确定回调*/
     onOk?: Function; //确定回调
     /**取消回调*/
@@ -91,10 +93,10 @@ export const InternalConfirm: FunctionComponent<InternalConfirmProps> = (props: 
         cancelButtonProps,
         resolveFn,
         callback,
-        destroy
+        destroy,
+        actions = null,
+        showActions = true
     } = props;
-
-    const intl = useFormatMessage('Confirm', localeJson);
 
     //取消
     const handleCancel = () => {
@@ -116,6 +118,14 @@ export const InternalConfirm: FunctionComponent<InternalConfirmProps> = (props: 
 
     //render actions
     const renderActions = () => {
+        if (!showActions) return null;
+        if (actions) {
+            return (
+                <div className={'paraui-confirm-content-actions'}>
+                    {actions}
+                </div>
+            );
+        }
         return (
             <div className={'paraui-confirm-content-actions'}>
                 {
@@ -124,14 +134,14 @@ export const InternalConfirm: FunctionComponent<InternalConfirmProps> = (props: 
                         size={'small'}
                         onClick={handleCancel}
                         {...cancelButtonProps}>
-                        {cancelText ?? intl({id: 'cancel'})}
+                        {cancelText}
                     </Button>
                 }
                 <Button variant={'contained'}
                         size={'small'}
                         onClick={handleOk}
                         {...okButtonProps}>
-                    {okText ?? intl({id: 'ok'})}
+                    {okText}
                 </Button>
             </div>
         );
@@ -208,12 +218,19 @@ const confirm = (props: ConfirmProps, resolveFn?: Function, callback?: Function)
         $destroyFnsMap.delete(uuid);
     };
     $destroyFnsMap.set(uuid, destroy);
+
     //渲染组件
     setTimeout(() => {
+        const runtimeLocale = getConfirmLocale();
+
         ReactDOM.render(
-            <ParauiProvider>
-                <InternalConfirm {...props} open={true} resolveFn={resolveFn} callback={callback} destroy={destroy}/>
-            </ParauiProvider>,
+            <InternalConfirm {...props}
+                             okText={props.okText ?? runtimeLocale.ok}
+                             cancelText={props.cancelText ?? runtimeLocale.cancel}
+                             open={true}
+                             resolveFn={resolveFn}
+                             callback={callback}
+                             destroy={destroy}/>,
             box
         );
     });

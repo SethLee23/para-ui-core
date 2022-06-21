@@ -1,0 +1,104 @@
+/**
+* @author linhd
+* @date 2022/4/13 10:48 AM
+* @description 表格操作按钮
+*/
+@import "../Styles/theme";
+
+.paraui-operate-btn {
+  font-family: $font-family;
+  font-size: $small;
+  font-weight: $normal;
+  display: flex;
+  align-items: center;
+
+  & > .paraui-operate-btn-line {
+    display: inline-block;
+    width: 1px;
+    background-color: $B4;
+    margin: 0 12px;
+  }
+
+  // 小
+  &.paraui-operate-btn-small {
+    & > .paraui-operate-btn-line {
+      height: 12px;
+    }
+
+    button {
+
+      & > span {
+        & svg {
+          font-size: 18px;
+        }
+      }
+    }
+  }
+
+  // 中
+  &.paraui-operate-btn-medium {
+    & > .paraui-operate-btn-line {
+      height: 14px;
+    }
+
+    button {
+      & > span {
+        & svg {
+          font-size: 24px;
+        }
+      }
+    }
+  }
+
+  // 大
+  &.paraui-operate-btn-large {
+    & > .paraui-operate-btn-line {
+      height: 16px;
+    }
+
+    button {
+
+      & > span {
+        & > svg {
+          font-size: 28px;
+        }
+      }
+    }
+  }
+}
+
+.paraui-operate-btn-popover {
+  font-family: $font-family;
+  font-size: $small;
+  font-weight: $normal;
+
+  & > .paraui-popover-paper {
+    margin-top: 8px;
+
+    & > .paraui-operate-btn-list {
+      margin: 8px 0;
+
+      & > .paraui-operate-btn-list-item {
+        padding: 0 12px;
+        max-width: 120px;
+        cursor: pointer;
+        color: $D1;
+        line-height: 36px;
+        text-align: left;
+
+        &:hover {
+          background-color: $B8;
+        }
+
+        &-disabled {
+          cursor: not-allowed;
+          color: $D3;
+        }
+
+        &-danger{
+          color: $C1;
+        }
+      }
+    }
+  }
+}

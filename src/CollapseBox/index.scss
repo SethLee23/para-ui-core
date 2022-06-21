@@ -1,0 +1,23 @@
+.paraui-collapse-box {
+  transition: height 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  width: 100%;
+  overflow: hidden;
+  height: 0;
+
+  & > .paraui-collapse-box-wrapper {
+    display: flex;
+    width: 100%;
+
+    & > .paraui-collapse-box-wrapper-inner {
+      width: 100%;
+    }
+  }
+
+  &.paraui-collapse-box-entered {
+    overflow: visible;
+  }
+
+  &.paraui-collapse-box-hidden {
+    visibility: hidden;
+  }
+}

@@ -38,15 +38,15 @@
     }
 
     &.start-icon {
-      margin-right: -3px;
+      margin-left: 3px;
     }
 
     &.end-icon {
-      margin-left: -3px;
+      margin-right: 3px;
     }
 
     &.loading-icon {
-      margin-right: -3px;
+      margin-left: 3px;
       animation: loadingSpin 1s infinite linear;
     }
   }
@@ -76,6 +76,10 @@
   font-weight: $normal;
   white-space: nowrap;
 
+  &-label {
+    height: 100%;
+  }
+
   &-loading {
     pointer-events: none;
   }
@@ -93,6 +97,10 @@
 
     &.paraui-button-dangerous {
       background-color: $C1;
+
+      &:hover {
+        background-color: $C7;
+      }
     }
   }
 
@@ -114,6 +122,7 @@
       border-color: $C1;
 
       &:hover {
+        color: $C7;
         border-color: $C7;
       }
     }
@@ -126,7 +135,7 @@
     border: none;
 
     &:hover {
-      color: $A5;
+      color: $B2;
       background-color: transparent;
       box-shadow: none;
     }
@@ -135,12 +144,20 @@
       color: $D3;
       background-color: transparent;
       border: none;
+
+      &:hover {
+        background-color: transparent;
+      }
     }
 
     @include btn-icon;
 
     &.paraui-button-dangerous {
       color: $C1;
+
+      &:hover {
+        color: $C7;
+      }
     }
   }
 
@@ -192,6 +209,10 @@
 
     &.paraui-icon-button-dangerous {
       background-color: $C1;
+
+      &:hover {
+        background-color: $C7;
+      }
     }
   }
 
@@ -217,6 +238,7 @@
       border-color: $C1;
 
       &:hover {
+        color: $C7;
         border-color: $C7;
       }
     }
@@ -226,6 +248,7 @@
     color: $A5;
 
     &:hover {
+      color: $B2;
       background-color: transparent;
     }
 
@@ -243,6 +266,10 @@
 
     &.paraui-icon-button-dangerous {
       color: $C1;
+
+      &:hover {
+        color: $C7;
+      }
     }
 
     &.paraui-icon-button-large {
@@ -294,15 +321,13 @@
   display: inline-block;
 
   .paraui-button {
-    height: 34px;
-
     &:hover {
-      border-color: $B2;
+      //border-color: $B2;
     }
 
     &-split--active {
       color: $A5;
-      border-color: $B2;
+      //border-color: $B2;
       box-shadow: none;
       background-color: $B10;
     }
@@ -310,7 +335,7 @@
 
   &-list {
     padding: 8px 0;
-    margin-top: 8px;
+    margin: 8px 0;
     border-radius: $radius;
     box-shadow: $boxShadow;
     background-color: $B10;
@@ -334,6 +359,15 @@
 
           &:hover {
             background-color: $B8;
+          }
+        }
+
+        &.split-li--disabled {
+          color: $D3;
+          cursor: not-allowed;
+
+          &:hover {
+            background-color: $B10;
           }
         }
       }

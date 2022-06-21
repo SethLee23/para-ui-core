@@ -1,11 +1,14 @@
 import React, { FC, ReactElement, ReactNode } from 'react';
-import Info from '@para-ui/icons/WarningCircle';
-import { Tooltip } from '@material-ui/core';
 import ItemType, { ItemTypeProps } from './itemType';
 import ErrorTips from './errorTips';
 import clsx from 'clsx';
 import { validateFunctionType } from './validateFunction'
-import './index.scss'
+import Label, { LabelProps } from '../Label';
+import { HelperTextProps } from '../HelperText';
+
+import './index.scss';
+
+export type formInputType = 'checkGroup' | 'select' | 'radioGroup' | 'textarea' | 'default' | 'switch' | 'number' | 'file' | 'comboSelect' | ReactNode | string | FC<ItemTypeProps>
 
 /**
  * 表单操作项的其他配置
@@ -44,13 +47,27 @@ export interface FormItemProps {
      */
     type?: 'vertical' | 'horizontal' // 默认 horizontal
     /**
-     * 输入框类型
+     * 输入框类型 
+     * 仅支持para-ui/code/里面有的数据组件
      */
-    InputType?: 'checkGroup' | 'select' | 'radioGroup' | 'textarea' | 'default' | 'switch' | 'number' | 'file' | FC<ItemTypeProps>
+    itemType?: formInputType
+    /**
+     * 输入框类型
+     * 仅支持para-ui/code/里面有的数据组件
+     */
+    InputType?: formInputType
     /**
      * 输入框其他属性配置
      */
     inputProps?: inputProps
+    /**
+    * label props
+    */
+    labelProps?: LabelProps
+    /**
+    * 报错提示其他配置
+    */
+    helperTextProps?: HelperTextProps
     /**
      * 文字宽度， 只对 type === vertical，状态下生效
      */
@@ -123,6 +140,11 @@ export interface FormItemProps {
     * 自定义class
     */
     className?: string
+    /**
+    * 默认值
+    * 会被backData，回填数据替换
+    */
+    defaultValue?: any
 }
 
 /**
@@ -133,7 +155,7 @@ export interface FormItemProps {
 const FormItem: FC<FormItemProps> = (props) => {
     const {
         type = 'horizontal',
-        labelWidth = 60,
+        labelWidth,
         tips,
         label,
         InputType,
@@ -141,12 +163,18 @@ const FormItem: FC<FormItemProps> = (props) => {
         errorMessage,
         hideLabel,
         backData = {},
+        defaultValue,
         name,
         hideError = false,
         className = '',
-        requiredElement = <span className="para-form-labe-required">*</span>,
+        labelProps,
+        helperTextProps,
+        requiredElement,
         disRequiredElement = false
     } = props;
+    if (backData[name] === undefined) {
+        backData[name] = defaultValue;
+    }
     /**
      * 接受设置报错信息方法
      * @type {Function}
@@ -187,17 +215,14 @@ const FormItem: FC<FormItemProps> = (props) => {
                     className={clsx(`para-form-label para-form-label-${name}`, type === 'vertical' && 'para-form-label-vertical')}
                     style={{ width: type === 'vertical' ? `${labelWidth}px` : '' }}
                 >
-                    <span className={clsx('para-form-labe-text', tips && 'para-form-labe-text-hastips')}>
-                        {showLabel()}
-                        {!disRequiredElement && props?.rules?.validate?.required && requiredElement}
-                    </span>
-                    {tips &&
-                        <Tooltip title={tips} placement="top">
-                            <span className="para-form-labe-tips">
-                                <Info />
-                            </span>
-                        </Tooltip>
-                    }
+                    <Label
+                        className={clsx('para-form-labe-text', tips && 'para-form-labe-text-hastips')}
+                        label={showLabel()}
+                        required={!!props?.rules?.validate?.required}
+                        tooltip={tips}
+                        tooltipIcon={disRequiredElement ? '' : requiredElement}
+                        {...labelProps}
+                    />
                 </div>
             }
             <TypeLayout>
@@ -211,7 +236,11 @@ const FormItem: FC<FormItemProps> = (props) => {
                 </div>
                 {!hideError &&
                     <div className={`para-form-error para-form-error-${name}`}>
-                        <ErrorTips getSetError={(fuc: Function) => setErrorTips.current = fuc} errorMessage={errorMessage} />
+                        <ErrorTips
+                            getSetError={(fuc: Function) => setErrorTips.current = fuc}
+                            helperTextProps={helperTextProps}
+                            errorMessage={errorMessage}
+                        />
                     </div>
                 }
             </TypeLayout>

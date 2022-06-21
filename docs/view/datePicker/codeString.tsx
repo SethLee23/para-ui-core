@@ -16,6 +16,12 @@ const onChange = (date: Moment | null, dateString: string) => {
 <DatePicker onChange={onChange} picker="month"/>
 <DatePicker onChange={onChange} picker="quarter"/>
 <DatePicker onChange={onChange} picker="year"/>
+<DatePicker label={'必填'}
+            required={true}
+            labelTooltip={{tooltip: '帮助提示'}}
+            error={true}
+            helperText={'请选择'}/>
+<DatePicker label={'必填'} labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
 `;
 
 export const rangeDatePicker = `
@@ -27,6 +33,7 @@ const {RangePicker} = DatePicker;
 <RangePicker picker="week"/>
 <RangePicker picker="month"/>
 <RangePicker picker="year"/>
+<RangePicker label={'必填'} labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
 `;
 
 export const formatDatePicker = `

@@ -3,7 +3,6 @@ import clsx from 'clsx';
 import RCPicker from 'rc-picker';
 import {PickerMode} from 'rc-picker/lib/interface';
 import {GenerateConfig} from 'rc-picker/lib/generate/index';
-import CloseCircleFilled from '@para-ui/icons/CloseCircleF';
 import CloseCircleOutlined from '@para-ui/icons/CloseCircle';
 import DateIcon from '@para-ui/icons/Calendar';
 import TimeIcon from '@para-ui/icons/Time';
@@ -18,6 +17,8 @@ import {
 } from '.';
 import ELocale from '../lang';
 import GlobalContext from "@para-ui/core/GlobalContext";
+import Label from "../../Label";
+import HelperText from "../../HelperText";
 
 //picker
 export default function generatePicker<DateType>(generateConfig: GenerateConfig<DateType>) {
@@ -58,6 +59,9 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     style,
                     value,
                     defaultValue,
+                    label = '',
+                    labelTooltip,
+                    required = false,
                     ...restProps
                 } = this.props;
                 const {format, showTime, use12Hours} = this.props as any;
@@ -85,18 +89,30 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     let innerFormat = format ?? pickerFormatMap[mergedPicker as string];
                     return formatPickerValue(value, innerFormat);
                 };
+                //渲染label
+                const renderLabel = () => {
+                    if (label || required) {
+                        return (
+                            <Label
+                                label={label}
+                                required={required}
+                                {...labelTooltip}
+                            />
+                        );
+                    }
+                    return null;
+                };
 
                 return (
                     <div className={clsx('paraui-picker-wrapper', className)} style={style}>
+                        {renderLabel()}
                         <RCPicker<DateType>
                             ref={this.pickerRef}
                             placeholder={getPlaceholder(mergedPicker, locale, placeholder)}
                             suffixIcon={mergedPicker === 'time' ? <TimeIcon/> :
                                 <DateIcon/>
                             }
-                            clearIcon={mergedPicker === 'time' ? <CloseCircleOutlined/> :
-                                <CloseCircleFilled/>
-                            }
+                            clearIcon={<CloseCircleOutlined/>}
                             allowClear
                             {...additionalProps}
                             {...restProps}
@@ -118,9 +134,9 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                             superNextIcon={<span className={`${prefixCls}-super-next-icon`}/>}
                             components={Components}
                             direction={'ltr'}
-                            dropdownClassName={clsx(restProps.dropdownClassName, use12Hours && 'paraui-picker-use12Hours')}
+                            dropdownClassName={clsx(restProps.dropdownClassName, use12Hours && 'paraui-picker-use12Hours', 'paraui-scrollbar-small')}
                         />
-                        {!!helperText ? <p className={'paraui-picker-helperText'}>{helperText}</p> : null}
+                        <HelperText error={error} helperText={helperText}/>
                     </div>
                 );
             };

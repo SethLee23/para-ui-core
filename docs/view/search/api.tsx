@@ -65,8 +65,20 @@ const apiData: RowsData = [
         type: 'ReactNode'
     },
     {
+        name: 'rightIconExist',
+        desc: '一直存在右侧图标',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
         name: 'showRightIcon',
         desc: '是否显示输入框右侧图标',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'allowClear',
+        desc: '是否显示清空按钮',
         type: 'boolean',
         default: 'true'
     },
@@ -109,6 +121,11 @@ const apiData: RowsData = [
         name: 'onEnter',
         desc: '回车事件',
         type: '(event: React.KeyboardEvent<HTMLInputElement>) => void'
+    },
+    {
+        name: 'onClear',
+        desc: '点击清空内容回调',
+        type: '() => void'
     }
 ];
 

@@ -38,16 +38,33 @@ export interface ToggleButtonProps {
      */
     value?: any;
     /**
+     * width
+     */
+    width?: number | string;
+    /**
      * 点击回调
      * @param event
      * @param value
      */
     onClick?: (event: React.MouseEvent, value: any) => void;
+
+    [name: string]: any;
 }
 
 //切换按钮
 export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
-    const {className, style, children, disabled = false, selected = false, value, onClick} = props;
+    const {
+        className,
+        style,
+        children,
+        disabled = false,
+        selected = false,
+        value,
+        autoToolTipOverflow = true,
+        width = 120,
+        onClick,
+        ...restProps
+    } = props;
     const [hasTip, setHasTip] = useState<boolean>(false);
     const id = useRef<string>(UUID()).current;
 
@@ -63,6 +80,7 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
     };
 
     useLayoutEffect(() => {
+        if (!autoToolTipOverflow) return;
         let btn: HTMLButtonElement | null = document.querySelector(`[data-id="${id}"]`);
         if (!btn) return;
         let span: any = document.createElement('span');
@@ -82,7 +100,8 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
                 data-id={id}
                 variant={'outlined'}
                 size={'medium'}
-                style={style}
+                {...restProps}
+                style={{width, ...style}}
                 className={cls}
                 disabled={disabled}
                 value={value}
@@ -95,7 +114,7 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
         if (hasTip) {
             return (
                 <Tooltip title={children as string}>
-                    <span>
+                    <span className={'paraui-toggle-button-wrap'}>
                         {btn}
                     </span>
                 </Tooltip>
