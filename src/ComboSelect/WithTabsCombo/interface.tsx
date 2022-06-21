@@ -6,7 +6,7 @@
 import React from 'react';
 import {TableProps as ITableProps} from '../../Table/interface';
 import {TreeProps, TreeNodeProps} from '../../Tree/interface';
-import {TabsProps} from '../../Tabs';
+import {TabsProps} from '../../Tabs1';
 
 type TableProps = ITableProps & {
     /** 表格参数 */
