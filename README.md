@@ -10,6 +10,9 @@
        【Form】from文本框回填null变为空字符串
        【Form】form配置项普通文本框，如果有配置导致页面出错的bug
        【DatePicker,RangePicker】修复中文国际化错乱
+       【Table】修复火狐浏览器打开,首次加载表头被拉长
+       【Table】修复接口被cancel,数据变成暂无数据,cancel的接口不做清空数据处理
+       【Table】修复暂无数据出现滚动
 
 ## 版本: 2.1.41
 

@@ -1,0 +1,23 @@
+/**
+* @author Hanz
+* @date 2022/5/30 上午10:39
+* @description
+*/
+
+.paraui-tabs-small > .paraui-tabs-nav .paraui-tabs-tab {
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.paraui-tabs-large > .paraui-tabs-nav .paraui-tabs-tab {
+  padding: 16px 0;
+  font-size: 16px;
+}
+
+.paraui-tabs-card.paraui-tabs-small > .paraui-tabs-nav .paraui-tabs-tab {
+  padding: 6px 16px;
+}
+
+.paraui-tabs-card.paraui-tabs-large > .paraui-tabs-nav .paraui-tabs-tab {
+  padding: 7px 16px 6px;
+}

@@ -118,6 +118,9 @@ export * from './Popover';
 export { default as Popper } from './Popper';
 export * from './Popper';
 
+export { default as Progress } from './Progress';
+export * from './Progress';
+
 export { default as Querying } from './Querying';
 export * from './Querying';
 
@@ -156,6 +159,9 @@ export * from './Table';
 
 export { default as Tabs } from './Tabs';
 export * from './Tabs';
+
+export { default as Tabs1 } from './Tabs1';
+export * from './Tabs1';
 
 export { default as Tag } from './Tag';
 export * from './Tag';

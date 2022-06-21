@@ -39,9 +39,12 @@ const axiosFunc = (Message: MessageObject) => {
         }
         return response;
     }, function (error) {
+        if (error.__CANCEL__) {
+            return Promise.reject(error);
+        }
         const {response, config} = error;
-        if (!response && config.global !== true) return Message.error(error.message && intl('networkError'));
-        const status = String(response.status);
+        if (!response && config && config.global !== true) return Message.error(error.message && intl('networkError'));
+        const status = response && String(response.status);
         if (status === '401') {
             return toLogin();
         } else {

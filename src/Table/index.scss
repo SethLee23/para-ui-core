@@ -19,6 +19,17 @@
     }
   }
 
+  // 请求中
+  &.paraui-table-load{
+    &.paraui-table-no-data {
+      & > .paraui-table-container {
+        & > table {
+          height: auto;
+        }
+      }
+    }
+  }
+
   // 存在单选表格
   &.paraui-table-radio {
     // 有复选
@@ -51,6 +62,8 @@
     position: relative;
 
     & > table {
+      height: auto;
+
       // 复选框
       & .table-checkbox {
         left: 0;
@@ -408,6 +421,13 @@
   &.table-pagination {
     & > .table-contain {
       height: calc(100% - 60px);
+    }
+
+    // 加载更多
+    &.table-load-more {
+      & > .table-contain {
+        height: 100%;
+      }
     }
   }
 

@@ -21,19 +21,23 @@ const apiData: RowsData = [
         desc: '标签数据源',
         type: `Array<TabProps>, 
             interface TabProps {
-            /** 标签*/
-            label?: ReactNode;
-            /** 选中value*/
-            value?: any;
-            /** 禁用*/
-            disabled?: boolean;
-            /** cls*/
-            className?: string;
-            /** 可关闭标签*/
-            closable?: boolean;
-            /** 鼠标悬浮显示关闭图标 */
-            interactive?: boolean;
-        }`
+                /** tab text */
+                label?: ReactNode;
+                /** tab panel */
+                content?: ReactNode;
+                /** tab key */
+                value?: any;
+                /** 禁用 */
+                disabled?: boolean;
+                /** 可关闭标签 */
+                closable?: boolean;
+                /** 显示帮助提示 Help */
+                showHelp?: boolean;
+                /** help props */
+                helpProps?: HelpProps;
+            
+                [name: string]: any;
+            }`
     },
     {
         name: 'value',
