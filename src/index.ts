@@ -160,8 +160,8 @@ export * from './Table';
 export { default as Tabs } from './Tabs';
 export * from './Tabs';
 
-export { default as Tabs1 } from './Tabs1';
-export * from './Tabs1';
+export { default as Tabs1 } from './Tabs';
+export * from './Tabs';
 
 export { default as Tag } from './Tag';
 export * from './Tag';
