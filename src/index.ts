@@ -154,8 +154,8 @@ export * from './Switch';
 export { default as Table } from './Table';
 export * from './Table';
 
-export { default as Tabs } from './Tabs';
-export * from './Tabs';
+export { default as Tabs } from './Tabs1';
+export * from './Tabs1';
 
 export { default as Tag } from './Tag';
 export * from './Tag';
