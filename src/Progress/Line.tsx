@@ -61,7 +61,7 @@ export const sortGradient = (gradients: StringGradients) => {
 * @param {string} strokeColor 颜色值
 * @return   返回 backgroundImage 的样式值
 */
-export const handleGradient = (strokeColor: ProgressGradient, directionConfig: DirectionType) => {
+export const handleGradient = (strokeColor: any, directionConfig: DirectionType) => {
     const {
         from = "#3D66F8",
         to = "#4F93F0",

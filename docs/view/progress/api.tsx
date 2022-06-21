@@ -47,7 +47,7 @@ const apiData: RowsData = [
     {
         name: 'percent',
         desc: '进度条值',
-        type: `number`
+        type: `number | number[]`
     },
     {
         name: 'steps',

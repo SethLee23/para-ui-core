@@ -26,7 +26,7 @@ const Steps: React.FC<StepsProps> = props => {
     } = props;
 
     /** 计算出应该高亮多少步 **/
-    const current = Math.round(steps * (percent / 100));
+    const current =  typeof percent === "number" ? Math.round(steps * (percent / 100)) : 1;
 
     const styledSteps = [];
 

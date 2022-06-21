@@ -33,6 +33,7 @@ enum ProgressStatuses {
 /** 渐变进度条入参格式 两种 **/
 export type StringGradients = { [percentage: string]: string };
 type FromToGradients = { from: string; to: string };
+type ColorStringGradients = [string, StringGradients];
 export type ProgressGradient = { direction?: string } & (StringGradients | FromToGradients);
 /** 进度条渐变方向 **/
 export type DirectionType = "ltr" | "rtl" | undefined;
@@ -43,7 +44,7 @@ export interface SuccessProps {
     /** 进度条值 **/
     percent: number,
     /** 进度条颜色 **/
-    strokeColor: string
+    strokeColor?: string
 }
 
 export interface ProgressProps {
@@ -64,7 +65,7 @@ export interface ProgressProps {
     /** 进度条的样式 **/
     strokeLinecap?: "butt" | "square" | "round";
     /** 进度条的色彩 **/
-    strokeColor?: string | ProgressGradient;
+    strokeColor?: string | ({ direction?: string } & (StringGradients | FromToGradients | ColorStringGradients));
     /** 未完成的分段的颜色 **/
     trailColor?: string;
     /** 圆形进度条画布宽度，单位 px **/
@@ -128,7 +129,7 @@ export const Progress: FunctionComponent<ProgressProps> = (props: ProgressProps)
      * 处理进度条颜色
      * @return {string}
      */
-    const strokeColorVal = (): string  => {
+    const strokeColorVal = (): any  => {
         // 如果传了成功进度条的配置
         if (strokeColor) return strokeColor;
         if (success && success.percent < percent) {
