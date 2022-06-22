@@ -4,7 +4,7 @@
  * @description 线性进度条
  */
 import * as React from "react";
-import {ProgressGradient, ProgressProps, StringGradients, DirectionType} from "./index";
+import {ProgressProps, StringGradients, DirectionType} from "./index";
 import {validProgress} from "./utils";
 
 interface LineProps extends ProgressProps {
