@@ -113,7 +113,6 @@ export default function SplitButton(props: SplitButtonProps) {
             btnRef.current = el;
             el.classList.add('paraui-button-split--active');
             setOpen(true);
-            clearDelayTimer();
         }, 150);
     };
     //鼠标移出
@@ -121,11 +120,8 @@ export default function SplitButton(props: SplitButtonProps) {
         ev.stopPropagation();
         clearDelayTimer();
         let el = ev.currentTarget as HTMLElement;
-        delayTimerRef.current = window.setTimeout(() => {
-            el.firstElementChild?.classList.remove('paraui-button-split--active');
-            setOpen(false);
-            clearDelayTimer();
-        }, 100);
+        el.firstElementChild?.classList.remove('paraui-button-split--active');
+        setOpen(false);
     };
 
     const clearDelayTimer = () => {

@@ -1,3 +1,8 @@
+## 版本: 2.1.44
+
+     para-ui/core@2.1.44 发布
+       【Button.SplitButton】下拉浮层防抖处理
+
 ## 版本: 2.1.43
 
      para-ui/core@2.1.43 发布
