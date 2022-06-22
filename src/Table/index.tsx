@@ -145,7 +145,8 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
             setSizeCom(size);
         } else {
             if (containerRef && containerRef.current) {
-                const height: number = containerRef.current.clientHeight - 50;
+                let height: number = containerRef.current.clientHeight - 50;
+                if (props.loadMore) height -= 56;
                 const num: number = Math.floor(height / lineHeight);
                 const columnsNUmber: number = num < 1 ? size : num;
                 if (sizeArr.indexOf(columnsNUmber) === -1) {
@@ -504,9 +505,12 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         let {data, err}: any = await requestFunc(obj);
         if (err) {
             setLoadState(false);
-            setRowData([]);
-            setTotal(0);
-            setRowDataJson({});
+            // cancel的接口不清除上次展示的数据
+            if (!err.__CANCEL__) {
+                setRowData([]);
+                setTotal(0);
+                setRowDataJson({});
+            }
             return false;
         }
         if (requestCallback) {
@@ -935,11 +939,13 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         if (showColumns === 'inside') str += ' table-columns-inside';
         if (showColumns === 'outside') str += ' table-columns-outside';
         if (pagination) str += ' table-pagination';
+        if (loadMore) str += ' table-load-more';
         if (fixedTable) str += ' fixed-table';
         if (check) str += ' paraui-table-check';
         if (radio) str += ' paraui-table-radio';
         if (expandable) str += ' paraui-table-expandable';
         if (rowData.length === 0) str += ' paraui-table-no-data';
+        if (loadState) str += ' paraui-table-load';
         if (className) str += ' ' + className;
         return str;
     }
