@@ -88,6 +88,7 @@ export default function SplitButton(props: SplitButtonProps) {
     const [open, setOpen] = useState<boolean>(false);
     const anchorRef = useRef<HTMLDivElement>(null);
     const btnRef = useRef<HTMLElement>();
+    const delayTimerRef = useRef<number | null>();
     const [selectedIndex, setSelectedIndex] = useState<number | string>();
 
     // button click
@@ -104,17 +105,28 @@ export default function SplitButton(props: SplitButtonProps) {
     //鼠标移入
     const handleMouseEnter = (ev: React.MouseEvent<HTMLElement>) => {
         ev.stopPropagation();
+        clearDelayTimer();
         let el = ev.currentTarget as HTMLElement;
-        btnRef.current = el;
-        el.classList.add('paraui-button-split--active');
-        setOpen(true);
+        delayTimerRef.current = window.setTimeout(() => {
+            btnRef.current = el;
+            el.classList.add('paraui-button-split--active');
+            setOpen(true);
+        }, 150);
     };
     //鼠标移出
     const handleMouseLeave = (ev: React.MouseEvent<HTMLElement>) => {
         ev.stopPropagation();
+        clearDelayTimer();
         let el = ev.currentTarget as HTMLElement;
         el.firstElementChild?.classList.remove('paraui-button-split--active');
         setOpen(false);
+    };
+
+    const clearDelayTimer = () => {
+        if (delayTimerRef.current) {
+            clearTimeout(delayTimerRef.current);
+            delayTimerRef.current = null;
+        }
     };
 
     //clickAway close

@@ -209,9 +209,10 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             path: '/feedback/notification',
             component: lazy(() => import('../view/notification'))
         },
+        {label: '进度条', type: 'router', path: '/feedback/progress', component: lazy(() => import('../view/progress'))},
         // 其它
         {label: '其它', type: 'router', path: '/other',},
-        {label: 'loading', type: 'router', path: '/other/loading', component: lazy(() => import('../view/loading'))},
+        {label: 'loading', type: 'router', path: '/other/loading', component: lazy(() => import('../view/loading'))}
     ];
 }
 
