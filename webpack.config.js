@@ -163,7 +163,12 @@ if (isEnvDevelopment || buildDocs) {
         'rc-notification',
         'rc-collapse',
         'rc-input-number',
-        'rc-tabs'
+        'rc-tabs',
+        'rc-progress',
+        'rc-dropdown',
+        'rc-tooltip',
+        'rc-steps',
+        'rc-dialog'
     ];
     // tsconfig复写
     delete tsconfig.compilerOptions.rootDirs;
