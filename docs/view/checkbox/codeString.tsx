@@ -115,13 +115,13 @@ import Checkbox from '@para-ui/core/Checkbox';
 `;
 
 export const basicCheckboxGroup = `
-import CheckboxGroup, {ListProps} from '@para-ui/core/CheckboxGroup';
+import CheckboxGroup, {CheckboxListProps} from '@para-ui/core/CheckboxGroup';
 import ButtonGroup from '@para-ui/core/ButtonGroup';
 
 const [value, setValue] = useState<any>('1');
 const [size, setSize] = useState<any>('large');
 
-const list: ListProps[] = [
+const list: CheckboxListProps[] = [
     {
         label: '选项1',
         name: '1'

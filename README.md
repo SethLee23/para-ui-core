@@ -1,3 +1,18 @@
+## 版本: 2.1.44
+
+     para-ui/core@2.1.44 发布
+       【Button.SplitButton】下拉浮层防抖处理
+
+## 版本: 2.1.43
+
+     para-ui/core@2.1.43 发布
+       【Tree】修复内置操作按钮在抽屉上层级问题
+       【Button.SplitButton】下拉浮层防抖处理
+       【Table】修复火狐浏览器打开,首次加载表头被拉长
+       【Table】修复接口被cancel,数据变成暂无数据,cancel的接口不做清空数据处理
+       【Table】修复暂无数据出现滚动
+       【Progress】修复暂无数据出现滚动
+
 ## 版本: 2.1.42
 
      para-ui/core@2.1.42 发布

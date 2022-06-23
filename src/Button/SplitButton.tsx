@@ -85,8 +85,6 @@ export default function SplitButton(props: SplitButtonProps) {
     } = props;
 
     const intl = useFormatMessage('Button', localeJson);
-    const [open, setOpen] = useState<boolean>(false);
-    const anchorRef = useRef<HTMLDivElement>(null);
     const btnRef = useRef<HTMLElement>();
     const [selectedIndex, setSelectedIndex] = useState<number | string>();
 
@@ -97,31 +95,8 @@ export default function SplitButton(props: SplitButtonProps) {
             return;
         }
         setSelectedIndex(index);
-        setOpen(false);
         btnRef.current?.classList.remove('paraui-button-split--active');
         onClick?.(opt, event);
-    };
-    //鼠标移入
-    const handleMouseEnter = (ev: React.MouseEvent<HTMLElement>) => {
-        ev.stopPropagation();
-        let el = ev.currentTarget as HTMLElement;
-        btnRef.current = el;
-        el.classList.add('paraui-button-split--active');
-        setOpen(true);
-    };
-    //鼠标移出
-    const handleMouseLeave = (ev: React.MouseEvent<HTMLElement>) => {
-        ev.stopPropagation();
-        let el = ev.currentTarget as HTMLElement;
-        el.firstElementChild?.classList.remove('paraui-button-split--active');
-        setOpen(false);
-    };
-
-    //clickAway close
-    const handleClose = (event: React.MouseEvent<Document, MouseEvent>) => {
-        if (anchorRef.current?.contains(event.target as HTMLElement)) return;
-        setOpen(false);
-        btnRef.current?.classList.remove('paraui-button-split--active');
     };
 
     //渲染按钮列表

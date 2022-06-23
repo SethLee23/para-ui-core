@@ -30,13 +30,13 @@ import Radio from '@para-ui/core/Radio';
 `;
 
 export const basicRadioGroup = `
-import RadioGroup, {ListProps} from '@para-ui/core/RadioGroup';
+import RadioGroup, {RadioListProps} from '@para-ui/core/RadioGroup';
 import ButtonGroup from '@para-ui/core/ButtonGroup';
 
 const [value, setValue] = useState<any>('1');
 const [size, setSize] = useState<any>('large');
 
-const list: ListProps[] = [
+const list: RadioListProps[] = [
     {
         label: '选项1',
         name: '1'

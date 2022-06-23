@@ -253,6 +253,7 @@ const OperateBar: FunctionComponent<OperateBarProps> = (props: OperateBarProps) 
                 portal.id = uidRef.current;
                 portal.style.position = 'fixed';
                 portal.style.top = '-9999px';
+                portal.style.zIndex = 1500;
                 document.body.appendChild(portal);
                 setHasPortal(true);
             }
