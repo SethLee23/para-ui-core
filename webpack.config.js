@@ -163,6 +163,7 @@ if (isEnvDevelopment || buildDocs) {
         'rc-notification',
         'rc-collapse',
         'rc-input-number',
+        'rc-tabs'
     ];
     // tsconfig复写
     delete tsconfig.compilerOptions.rootDirs;
