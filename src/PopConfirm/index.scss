@@ -3,76 +3,70 @@
 * @date 2021/11/2 下午1:44
 * @description
 */
-
 @import "../Styles/theme";
 
 .paraui-popconfirm {
-  & &-tooltip {
-    max-width: 600px;
+  position: absolute;
+  max-width: 600px;
+  padding: 0;
+  font-size: $small;
+  color: initial;
+  background-color: $B10;
+  box-shadow: $boxShadow;
+  border-radius: $radius;
+
+  .paraui-tooltip-inner {
+    min-width: auto;
+    min-height: auto;
     padding: 0;
-    font-size: $small;
     color: initial;
-    background-color: $B10;
-    box-shadow: $boxShadow;
-    border-radius: $radius;
+    background-color: transparent;
+  }
 
-    .popconfirm-wrapper {
-      min-width: 350px;
-      padding: 24px;
+  .popconfirm-wrapper {
+    min-width: 350px;
+    padding: 24px;
 
-      .popconfirm-message {
-        position: relative;
+    .popconfirm-message {
+      position: relative;
 
-        &-icon {
-          position: absolute;
-          top: 2px;
-          color: $C5;
-          line-height: 0;
-          font-size: $medium;
+      &-icon {
+        position: absolute;
+        top: 2px;
+        color: $C5;
+        line-height: 0;
+        font-size: $medium;
 
-          svg {
-            color: inherit;
-            font-size: inherit;
-          }
-        }
-
-        &-body {
-          padding-left: 24px;
-          line-height: 20px;
-          font-size: $small;
-          color: $D1;
-        }
-
-        &-title {
-          font-weight: $bold;
-        }
-
-        &-content {
-          font-weight: $normal;
-          margin-top: 13px;
+        svg {
+          color: inherit;
+          font-size: inherit;
         }
       }
 
-      .popconfirm-btns {
-        margin-top: 32px;
-        text-align: right;
+      &-body {
+        padding-left: 24px;
+        line-height: 20px;
+        font-size: $small;
+        color: $D1;
+      }
 
-        > button + button {
-          margin-left: 16px;
-        }
+      &-title {
+        font-weight: $bold;
+      }
+
+      &-content {
+        font-weight: $normal;
+        margin-top: 13px;
       }
     }
-  }
 
-  &-arrow {
-    color: $B10;
-  }
+    .popconfirm-btns {
+      margin-top: 32px;
+      text-align: right;
 
-  &-anchor {
-    display: inline-block;
-
-    &-wrapper {
-      display: inline-block;
+      > button + button {
+        margin-left: 16px;
+      }
     }
   }
 }
