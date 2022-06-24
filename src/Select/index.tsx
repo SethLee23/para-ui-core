@@ -6,17 +6,18 @@
 import React, {FunctionComponent, ReactNode, useEffect, useMemo, useRef, useState} from 'react';
 import Empty, {EmptyProps} from "../Empty";
 import Label, {LabelTooltipProps} from "../Label";
+import Dropdown from '../Dropdown';
 import {DeepClone, UUID} from "@paraview/lib";
 import GlobalContext from "@para-ui/core/GlobalContext";
-import useFormatMessage from "../GlobalContext/useFormatMessage";
-import localeJson from "./lang";
-import AutoTips from "../AutoTips";
 import CloseIcon from "@para-ui/icons/Close";
 import CloseCircle from "@para-ui/icons/CloseCircle";
 import Down from "@para-ui/icons/Down";
 import Check from "@para-ui/icons/Check";
-import Loading from "../Loading";
 import Search from "@para-ui/icons/Search";
+import useFormatMessage from "../GlobalContext/useFormatMessage";
+import localeJson from "./lang";
+import AutoTips from "../AutoTips";
+import Loading from "../Loading";
 import Popover from "../Popover";
 import Tooltip from "../Tooltip";
 import HelperText from "../HelperText";
@@ -1077,7 +1078,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     }, [listCom, showName, showValue, valueCom, onChange, multiple, loading, language, locale, emptyProps, emptyBol])
 
     // 下拉框popover memo
-    const SelectPopoverMemo: ReactNode = useMemo(() => {
+    const SelectPopoverMemo = useMemo(() => {
         if (!showSelect) return '';
 
         const handSelectPopoverMemoClass = (): string => {
@@ -1164,12 +1165,29 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         )
     }, [openMore, valueCom, morePos, listJson, disabled, showName, morePopoverClassName, size, language, locale])
 
+    /** 处理下拉内容 */
+    const handDropdown = () => {
+        return (
+            <Dropdown
+                visible={open}
+                placement={'bottomLeft'}
+                trigger={['click']}
+                overlay={<>{SelectPopoverMemo}</>}
+                overlayClassName={handleClassPopover()}
+                //todo
+                getPopupContainer={() => document.querySelector('.para-container-right') as any}
+            >
+                {ContentMemo}
+            </Dropdown>
+        )
+    }
+
     return (
         <div className={handClass()} style={style}>
             {/* 外标题 */}
             {OutLabelMemo}
             {/* 内容 */}
-            <Tooltip
+            {/*<Tooltip
                 open={open}
                 title={SelectPopoverMemo}
                 onClose={handleClose}
@@ -1184,7 +1202,8 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 placement={'bottom-start'}
             >
                 {ContentMemo}
-            </Tooltip>
+            </Tooltip>*/}
+            {handDropdown()}
             {/* 错误提示 */}
             <HelperText className="select-error-text" error={error} helperText={helperText} />
             {/* 更多 */}

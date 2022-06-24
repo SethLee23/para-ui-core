@@ -419,10 +419,8 @@
 }
 
 .paraui-select-popover {
-  &.paraui-tooltip {
+  &.paraui-dropdown {
     & > div {
-      max-width: none;
-      padding: 0;
       background-color: white;
       box-shadow: $boxShadow;
       border-radius: $radius;
@@ -430,11 +428,7 @@
       font-size: $small;
       font-weight: $normal;
 
-      & > span {
-        color: white;
-      }
-
-      & .select-popover-content {
+      &.select-popover-content {
         &.select-popover-content-search {
           & > .select-popover-list {
             padding-top: 0px;
