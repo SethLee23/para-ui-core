@@ -19,7 +19,6 @@ import localeJson from "./lang";
 import AutoTips from "../AutoTips";
 import Loading from "../Loading";
 import Popover from "../Popover";
-import Tooltip from "../Tooltip";
 import HelperText from "../HelperText";
 import useGlobalProps from "../Hooks/useGlobalProps";
 import './index.scss';
