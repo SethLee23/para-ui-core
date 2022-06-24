@@ -77,8 +77,6 @@ export interface ComboSelectProps {
     value?: SelectOpt[] | SelectOpt; //选中值
     /**刷新标识*/
     refresh?: number; //刷新标识
-    /**位置*/
-    placement?: DropdownPlacement;
     /**搜索回调*/
     onSearch?: (searchKey: string) => void; //搜索事件
     /**footer actions 取消回调*/

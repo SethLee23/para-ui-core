@@ -230,22 +230,13 @@
 
     .paraui-comboselect-disable-popover {
       position: relative;
-      box-shadow: none;
     }
   }
 
   &-popover, &-disable-popover {
     .paraui-comboselect-popover-wrapper {
       position: relative;
-      padding: 0;
-      max-width: none;
       color: initial;
-      font-size: $small;
-      font-weight: $normal;
-      font-family: $font-family;
-      background-color: $B10;
-      border-radius: $radius;
-      box-shadow: $boxShadow;
       overflow: hidden;
     }
 
@@ -277,10 +268,6 @@
           font-size: $small;
         }
       }
-    }
-
-    .paraui-comboselect-popover-scroll {
-      border-radius: $radius;
     }
 
     .paraui-comboselect-table {
