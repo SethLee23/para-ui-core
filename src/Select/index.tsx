@@ -1187,22 +1187,6 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             {/* 外标题 */}
             {OutLabelMemo}
             {/* 内容 */}
-            {/*<Tooltip
-                open={open}
-                title={SelectPopoverMemo}
-                onClose={handleClose}
-                arrow={false}
-                interactive={true}
-                disableFocusListener={true}
-                disableHoverListener={true}
-                disableTouchListener={true}
-                classes={{
-                    popper: handleClassPopover()
-                }}
-                placement={'bottom-start'}
-            >
-                {ContentMemo}
-            </Tooltip>*/}
             {handDropdown()}
             {/* 错误提示 */}
             <HelperText className="select-error-text" error={error} helperText={helperText} />
