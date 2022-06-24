@@ -46,7 +46,6 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         onChange,
         onSearch,
         refresh,
-        placement = 'bottomLeft',
         TableProps,
         TreeProps,
         checkable = true,
@@ -649,7 +648,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         return (
             <div ref={popUpNodeRef as any} className={'paraui-comboselect-popover-wrapper'}>
                 {showSearch && renderSearch()}
-                <div style={setPopoverWH()} className={'paraui-comboselect-popover-scroll paraui-scrollbar-small'}>
+                <div style={setPopoverWH()} className={'paraui-scrollbar-small'}>
                     {mode === 'table' ? tableMemo : treeMemo}
                     {open && renderFullPath()}
                     {showPopoverActions && renderActions()}
@@ -663,10 +662,10 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         return (
             <Dropdown overlay={renderOverlay()}
                       visible={open}
-                      placement={placement}
+                      placement={'bottomLeft'}
                       trigger={['click']}
                       overlayClassName={clsx('paraui-comboselect-popover', popoverClassName)}
-                      //todo
+                //todo
                       getPopupContainer={() => document.querySelector('.para-container-right') as any}
             >
                 {comboSelectorInput}

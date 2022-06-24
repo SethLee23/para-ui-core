@@ -11,9 +11,13 @@
   top: -9999px;
   z-index: 1500;
   display: block;
+  font-family: $font-family;
   font-size: $small;
   font-weight: $normal;
   line-height: 1.5715;
+  background-color: $B10;
+  box-shadow: $boxShadow;
+  border-radius: $radius;
 }
 
 .paraui-dropdown-hidden {
