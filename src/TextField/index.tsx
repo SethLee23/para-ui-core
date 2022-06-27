@@ -14,6 +14,7 @@ import Loading from "../Loading";
 import Tooltip from "../Tooltip";
 import HelperText from "../HelperText";
 import useGlobalProps from "../Hooks/useGlobalProps";
+import Dropdown from '../Dropdown';
 import './index.scss'
 
 export interface TextFieldProps {
@@ -421,11 +422,6 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         return value;
     }
 
-    // 关闭下拉
-    const onCloseSelect = () => {
-        setOpen(false);
-    }
-
     // 处理下拉框样式
     const handleClassPopover = () => {
         let str: string = 'paraui-text-field-select paraui-scrollbar-small';
@@ -606,22 +602,17 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
     // 带有搜索的中间主体
     const searchContentMemo = useMemo(() => {
         return (
-            <Tooltip
-                open={open}
-                title={selectContentMemo}
-                onClose={onCloseSelect}
-                arrow={false}
-                interactive={true}
-                disableFocusListener={true}
-                disableHoverListener={true}
-                disableTouchListener={true}
-                placement={"bottom-start"}
-                classes={{
-                    popper: handleClassPopover()
-                }}
+            <Dropdown
+                visible={open}
+                placement={'bottomLeft'}
+                trigger={['click']}
+                overlay={<>{selectContentMemo}</>}
+                overlayClassName={handleClassPopover()}
+                //todo
+                getPopupContainer={() => document.querySelector('.para-container-right') as any}
             >
                 {contentMemo}
-            </Tooltip>
+            </Dropdown>
         )
     }, [showText, isFocus, autoFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder, label,
         disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onSelect, selectPosDom, open,
