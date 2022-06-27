@@ -60,6 +60,8 @@ export interface PopConfirmProps {
     showCancel?: boolean;
     /** 支持冒泡*/
     bubble?: boolean;
+    /**底部按钮*/
+    actions?: ReactNode;
 }
 
 //图标
@@ -92,7 +94,8 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
         open = false,
         controllable = false,
         showCancel = true,
-        bubble = true
+        bubble = true,
+        actions
     } = props;
 
     const intl = useFormatMessage('PopConfirm', localeJson);
@@ -124,21 +127,9 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
     }, [open]);
 
     //渲染内容
-    const renderOverlay = (
-        <div className={clsx('popconfirm-wrapper')} style={style}
-             onClick={(evt: React.MouseEvent) => {
-                 if (!bubble) evt.stopPropagation();
-             }}>
-            <div className={'popconfirm-message'}>
-                <span className={'popconfirm-message-icon'}>
-                    {icon || iconMapping[type]}
-                </span>
-                <div className={'popconfirm-message-body'}>
-                    {title && <div className={'popconfirm-message-title'}>{title}</div>}
-                    <div className={'popconfirm-message-content'}>{content}</div>
-                </div>
-            </div>
-            <div className={'popconfirm-btns'}>
+    const renderOverlay = () => {
+        const btns = (
+            <>
                 {
                     showCancel && <Button onClick={handleCancel}
                                           variant={'outlined'}
@@ -156,9 +147,29 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
                 >
                     {okText ?? intl({id: 'ok'})}
                 </Button>
+            </>
+        );
+
+        return (
+            <div className={clsx('popconfirm-wrapper')} style={style}
+                 onClick={(evt: React.MouseEvent) => {
+                     if (!bubble) evt.stopPropagation();
+                 }}>
+                <div className={'popconfirm-message'}>
+                <span className={'popconfirm-message-icon'}>
+                    {icon || iconMapping[type]}
+                </span>
+                    <div className={'popconfirm-message-body'}>
+                        {title && <div className={'popconfirm-message-title'}>{title}</div>}
+                        <div className={'popconfirm-message-content'}>{content}</div>
+                    </div>
+                </div>
+                <div className={'popconfirm-btns'}>
+                    {actions ?? btns}
+                </div>
             </div>
-        </div>
-    );
+        );
+    };
 
     return (
         <Tooltip
@@ -166,7 +177,7 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
             open={inOpen}
             arrow={false}
             placement={placement}
-            title={renderOverlay}
+            title={renderOverlay()}
             onVisibleChange={onVisibleChange}
             overlayClassName={clsx('paraui-popconfirm', overlayClassName, className)}
         >

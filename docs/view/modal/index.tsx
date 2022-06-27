@@ -82,7 +82,6 @@ const ParaModal: FunctionComponent = () => {
             },
             onCancel() {
             },
-            showActions: true,
             actions: <Actions/>
 
         });
