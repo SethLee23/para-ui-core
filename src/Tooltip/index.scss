@@ -36,32 +36,28 @@
   &-placement-top,
   &-placement-topLeft,
   &-placement-topRight {
-    padding-bottom: 8px;
-    //padding-bottom: 14.3137085px;
+    padding-bottom: 4px;
   }
 
   &-placement-right,
   &-placement-rightTop,
   &-placement-rightBottom {
-    padding-left: 14.3137085px;
+    padding-left: 4px;
   }
 
   &-placement-bottom,
   &-placement-bottomLeft,
   &-placement-bottomRight {
-    padding-top: 14.3137085px;
+    padding-top: 4px;
   }
 
   &-placement-left,
   &-placement-leftTop,
   &-placement-leftBottom {
-    padding-right: 14.3137085px;
+    padding-right: 4px;
   }
 
   &-inner {
-    //display: flex;
-    //align-items: center;
-    //justify-content: center;
     min-width: 30px;
     min-height: 32px;
     padding: 6px 12px;
