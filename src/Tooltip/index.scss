@@ -27,6 +27,12 @@
     display: none;
   }
 
+  &-hide-arrow {
+    .paraui-tooltip-arrow {
+      display: none;
+    }
+  }
+
   &-placement-top,
   &-placement-topLeft,
   &-placement-topRight {

@@ -7,7 +7,7 @@ import Title from '../../components/title';
 import {popConfirmCode} from './codeString';
 import apiData from './api';
 import './index.scss';
-import SelectInput from '@para-ui/core/SelectInput';
+import SelectInput from 'src/SelectInput';
 
 //popConfirm
 const ParaPopConfirm: FunctionComponent = () => {

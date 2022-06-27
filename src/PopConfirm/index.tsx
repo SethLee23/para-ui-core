@@ -4,7 +4,6 @@
  * @description popConfirm
  */
 import React, {FunctionComponent, ReactNode, useEffect, useState} from 'react';
-import {ClickAwayListener} from "@material-ui/core";
 import SuccessOutlined from "@para-ui/icons/CheckCircleF";
 import InfoOutlined from "@para-ui/icons/WarningCircle";
 import ErrorOutlined from "@para-ui/icons/CloseCircleF";
@@ -51,6 +50,8 @@ export interface PopConfirmProps {
     placement?: TooltipProps['placement'];
     /** cls*/
     className?: string;
+    /** overlayClassName */
+    overlayClassName?: string;
     /** 自定义样式*/
     style?: React.CSSProperties;
     /** 子节点*/
@@ -85,6 +86,7 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
         cancelButtonProps,
         placement = 'bottom',
         className,
+        overlayClassName,
         style,
         children,
         open = false,
@@ -94,30 +96,9 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
     } = props;
 
     const intl = useFormatMessage('PopConfirm', localeJson);
-    const wrapRef = React.useRef<HTMLElement>();
-
-    //复写属性
-    const overrideProps: Record<string, boolean> = {interactive: true, arrow: false};
-    const isClick: boolean = trigger === 'click';
-    if (isClick || controllable) {
-        overrideProps.disableFocusListener = true;
-        overrideProps.disableHoverListener = true;
-        overrideProps.disableTouchListener = true;
-    } else {
-        overrideProps.disableFocusListener = true;
-    }
 
     //打开
     const [inOpen, setInOpen] = useState(false);
-    //关闭
-    const handleClose = () => {
-        if (!controllable)
-            setInOpen(false);
-    };
-    //打开
-    const handleOpen = () => {
-        setInOpen(true);
-    };
     //取消
     const handleCancel = () => {
         onCancel?.();
@@ -128,10 +109,13 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
         onOk?.();
         handleClose();
     };
-    //click away
-    const handleClickAway = (e: React.MouseEvent<Document>) => {
-        if (wrapRef.current && wrapRef.current.contains(e.target as HTMLElement)) return;
-        handleClose();
+    //关闭
+    const handleClose = () => {
+        if (!controllable) setInOpen(false);
+    };
+    //tooltip vis
+    const onVisibleChange = (vis: boolean) => {
+        if (!controllable) setInOpen(vis)
     };
 
     useEffect(() => {
@@ -141,7 +125,7 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
 
     //渲染内容
     const renderOverlay = (
-        <div className={clsx('popconfirm-wrapper')} ref={wrapRef as any} style={style}
+        <div className={clsx('popconfirm-wrapper')} style={style}
              onClick={(evt: React.MouseEvent) => {
                  if (!bubble) evt.stopPropagation();
              }}>
@@ -176,41 +160,18 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
         </div>
     );
 
-    //渲染popConfirm
-    const renderPopConfirm = () => {
-        let child: ReactNode = <span className={'paraui-popconfirm-anchor'}>{children}</span>;
-        if (!controllable && isClick) {
-            child = (
-                <ClickAwayListener onClickAway={handleClickAway}>
-                    <span className={'paraui-popconfirm-anchor'} onClick={handleOpen}>
-                        {children}
-                    </span>
-                </ClickAwayListener>
-            );
-        }
-
-        return (
-            <Tooltip
-                open={inOpen}
-                placement={placement}
-                {...overrideProps}
-                title={renderOverlay}
-                onClose={handleClose}
-                onOpen={handleOpen}
-                classes={{
-                    popper: clsx('paraui-popconfirm', className),
-                    tooltip: 'paraui-popconfirm-tooltip',
-                    arrow: 'paraui-popconfirm-arrow'
-                }}>
-                <span className={'paraui-popconfirm-anchor-wrapper'}>{child}</span>
-            </Tooltip>
-        );
-    };
-
     return (
-        <>
-            {renderPopConfirm()}
-        </>
+        <Tooltip
+            trigger={trigger}
+            open={inOpen}
+            arrow={false}
+            placement={placement}
+            title={renderOverlay}
+            onVisibleChange={onVisibleChange}
+            overlayClassName={clsx('paraui-popconfirm', overlayClassName, className)}
+        >
+            {children}
+        </Tooltip>
     );
 };
 

@@ -281,7 +281,7 @@ const TabsComboSelect: FunctionComponent<TabsComboSelectProps> = (props: TabsCom
         setTabsValue(selectedTab.value);
         setInputValue('');
         setSearchKey(null);
-        onTabsChange?.(value, selectedTab, event);
+        onTabsChange?.(value, selectedTab);
     };
 
     //tree select

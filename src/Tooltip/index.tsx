@@ -7,6 +7,7 @@ import React, {FC} from 'react';
 import RcTooltip from 'rc-tooltip';
 import {TooltipProps} from './interface';
 import getPlacements, {getDisabledCompatibleChildren, mapLegacyPlacement} from './utils';
+import clsx from "clsx";
 import './index.scss';
 
 //tooltip
@@ -25,7 +26,9 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
     };
 
     const onVisibleChange = (vis: boolean) => {
-        setVisible(isUntitled() ? false : vis);
+        if (!('visible' in props || 'open' in props)) {
+            setVisible(isUntitled() ? false : vis);
+        }
 
         if (!isUntitled()) {
             props.onVisibleChange?.(vis);
@@ -93,7 +96,7 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
             {...restProps}
             placement={mapLegacyPlacement(placement!)}
             prefixCls={prefixCls}
-            overlayClassName={overlayClassName}
+            overlayClassName={clsx(overlayClassName, !props.arrow && 'paraui-tooltip-hide-arrow')}
             getTooltipContainer={getPopupContainer || getTooltipContainer}
             ref={ref}
             builtinPlacements={getTooltipPlacements()}
