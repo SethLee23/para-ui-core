@@ -38,7 +38,7 @@ export const Popover: FC<PopoverProps> = React.forwardRef<unknown, PopoverProps>
                 transitionName={'paraui-popover-zoom-big'}
             />
         );
-    },
+    }
 );
 
 Popover.displayName = 'Popover';
