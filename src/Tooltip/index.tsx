@@ -6,7 +6,7 @@
 import React, {FC} from 'react';
 import RcTooltip from 'rc-tooltip';
 import {TooltipProps} from './interface';
-import getPlacements, {getDisabledCompatibleChildren, mapLegacyPlacement} from './utils';
+import getPlacements, {getDisabledCompatibleChildren, mapLegacyPlacement, getAlignOffset} from './utils';
 import clsx from "clsx";
 import './index.scss';
 
@@ -102,6 +102,7 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
             builtinPlacements={getTooltipPlacements()}
             overlay={title}
             visible={tempVisible}
+            align={{offset: getAlignOffset(placement!).offset}}
             onVisibleChange={onVisibleChange}
             onPopupAlign={onPopupAlign}
             overlayInnerStyle={overlayInnerStyle}

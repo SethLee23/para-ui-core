@@ -36,25 +36,25 @@
   &-placement-top,
   &-placement-topLeft,
   &-placement-topRight {
-    padding-bottom: 8px;
+    //padding-bottom: 4px;
   }
 
   &-placement-right,
   &-placement-rightTop,
   &-placement-rightBottom {
-    padding-left: 8px;
+    //padding-left: 4px;
   }
 
   &-placement-bottom,
   &-placement-bottomLeft,
   &-placement-bottomRight {
-    padding-top: 8px;
+    //padding-top: 4px;
   }
 
   &-placement-left,
   &-placement-leftTop,
   &-placement-leftBottom {
-    padding-right: 8px;
+    //padding-right: 4px;
   }
 
   &-inner {
@@ -65,17 +65,15 @@
   }
 
   &-title {
-    min-width: 177px;
     min-height: 32px;
     margin: 0;
-    padding: 5px 16px 4px;
+    padding: 4px 16px;
     color: $D1;
     font-weight: $normal;
     border-bottom: 1px solid #f0f0f0;
   }
 
   &-inner-content {
-    padding: 12px 16px;
     color: $D1;
   }
 

@@ -15,7 +15,7 @@ const ParaPopover: FunctionComponent = () => {
         <div className={'paraui-popover-demo'}>
             <Title name={'弹出框'}>代码演示</Title>
             <CodeBox code={basicPopover} title={'基本'} description={'简单的弹出框。'}>
-                <Popover content={'The content of the Popover.'}>
+                <Popover content={<p style={{padding: 15}}>The content of the Popover.</p>}>
                     <Button variant={'outlined'}>Open Popover</Button>
                 </Popover>
             </CodeBox>

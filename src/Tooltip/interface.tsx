@@ -5,8 +5,6 @@
  */
 import React from "react";
 import {TooltipProps as RcTooltipProps} from "rc-tooltip/lib/Tooltip";
-import {placements as Placements} from "rc-tooltip/lib/placements";
-import {AdjustOverflow} from "./utils";
 
 export type TooltipPlacement =
     | 'top'
@@ -36,9 +34,8 @@ export interface TooltipProps extends Partial<Omit<RcTooltipProps, 'children'>> 
     style?: React.CSSProperties;
     className?: string;
     placement?: TooltipPlacement;
-    builtinPlacements?: typeof Placements;
     arrowPointAtCenter?: boolean;
-    autoAdjustOverflow?: boolean | AdjustOverflow;
+    autoAdjustOverflow?: boolean;
     getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
     children?: React.ReactNode;
     arrow?: boolean;
