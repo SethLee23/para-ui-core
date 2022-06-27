@@ -7,48 +7,56 @@ import React, {FC} from 'react';
 import RcDropdown from 'rc-dropdown';
 import './index.scss';
 
-type Align = {
-    points?: [string, string];
-    offset?: [number, number];
-    targetOffset?: [number, number];
-    overflow?: {
-        adjustX?: boolean;
-        adjustY?: boolean;
-    };
-    useCssRight?: boolean;
-    useCssBottom?: boolean;
-    useCssTransform?: boolean;
-};
-
-export type Placement = "topLeft" | "topCenter" | "topRight" |
-    "bottomLeft" | "bottomCenter" | "bottomRight" | "top" | "bottom";
+export type Placement = "top" | "topLeft" | "topRight" | "bottom" | "bottomLeft" | "bottomRight";
 
 export interface DropdownProps {
-    arrow?: boolean;
     trigger?: ('click' | 'hover' | 'contextMenu')[];
-    overlay?: (() => React.ReactElement) | React.ReactElement;
+    overlay?: React.ReactElement | (() => React.ReactElement);
     onVisibleChange?: (visible: boolean) => void;
     visible?: boolean;
-    disabled?: boolean;
     destroyPopupOnHide?: boolean;
-    align?: Align;
     getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
-    prefixCls?: string;
-    transitionName?: string;
     placement?: Placement;
     overlayClassName?: string;
     overlayStyle?: React.CSSProperties;
     forceRender?: boolean;
     mouseEnterDelay?: number;
     mouseLeaveDelay?: number;
-    openClassName?: string;
     children: React.ReactElement
 }
+
+const getDropdownOffset = (place: Placement) => {
+    const offsetMap = {
+        top: {
+            offset: [0, -8]
+        },
+        topLeft: {
+            offset: [0, -8]
+        },
+        topRight: {
+            offset: [0, -8]
+        },
+        bottom: {
+            offset: [0, 8]
+        },
+        bottomRight: {
+            offset: [0, 8]
+        },
+        bottomLeft: {
+            offset: [0, 8]
+        }
+    };
+    return offsetMap[place]?.offset ?? [0, 0];
+};
 
 //dropdown
 export const Dropdown: FC<DropdownProps> = (props) => {
     return (
-        <RcDropdown {...props} prefixCls={'paraui-dropdown'} animation="slide-up">
+        <RcDropdown {...props}
+                    prefixCls={'paraui-dropdown'}
+                    animation="slide-up"
+                    align={{offset: getDropdownOffset(props.placement!)}}
+        >
             {props.children}
         </RcDropdown>
     );

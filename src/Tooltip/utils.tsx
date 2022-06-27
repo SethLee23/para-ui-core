@@ -114,7 +114,6 @@ export default function getPlacements(config: PlacementsConfig) {
     return placementMap;
 }
 
-
 const splitObject = (obj: any, keys: string[]) => {
     const picked: any = {};
     const omitted: any = {...obj};
@@ -178,4 +177,47 @@ export function mapLegacyPlacement(place: TooltipPlacement) {
         'top-start': 'topLeft',
     };
     return legacyPlacement[place] || place;
+}
+
+export function getAlignOffset(place: TooltipPlacement) {
+    const mPlace = mapLegacyPlacement(place);
+    const offsetMap: Record<string, any> = {
+        left: {
+            offset: [-8, 0]
+        },
+        right: {
+            offset: [8, 0]
+        },
+        top: {
+            offset: [0, -8]
+        },
+        bottom: {
+            offset: [0, 8]
+        },
+        topLeft: {
+            offset: [0, -8]
+        },
+        leftTop: {
+            offset: [-8, 0]
+        },
+        topRight: {
+            offset: [0, -8]
+        },
+        rightTop: {
+            offset: [8, 0]
+        },
+        bottomRight: {
+            offset: [0, 8]
+        },
+        rightBottom: {
+            offset: [8, 0]
+        },
+        bottomLeft: {
+            offset: [0, 8]
+        },
+        leftBottom: {
+            offset: [-8, 0]
+        }
+    };
+    return offsetMap[mPlace];
 }
