@@ -116,19 +116,6 @@ const ParaSelect: FunctionComponent = () => {
     }
 
     return (
-        <div style={{width: '300px'}}>
-            <Select
-                label={'下拉框'}
-                placeholder={'请选择'}
-                list={list}
-                multiple={true}
-                size={size}
-                allowClear={allowClear}
-            />
-        </div>
-    )
-
-    return (
         <div className={'paraui-select-demo paraui-form'}>
             <Title name={'下拉框'}>代码演示</Title>
             <CodeBox
