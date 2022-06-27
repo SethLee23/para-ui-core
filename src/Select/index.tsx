@@ -481,8 +481,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     }
 
     // 关闭显示更多
-    const handleCloseMore = (bol?: boolean) => {
-        console.log(bol)
+    const handleCloseMore = () => {
         setOpenMore(false);
     }
 
