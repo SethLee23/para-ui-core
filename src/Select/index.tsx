@@ -389,7 +389,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     // 输入框的到焦点
     const inputFocus = () => {
         const inputDom: any = textDom && textDom.current;
-        inputDom && inputDom.focus();
+        inputDom && inputDom.focus({preventScroll: true});
     }
 
     /**
