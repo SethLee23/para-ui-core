@@ -481,7 +481,8 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     }
 
     // 关闭显示更多
-    const handleCloseMore = () => {
+    const handleCloseMore = (bol?: boolean) => {
+        console.log(bol)
         setOpenMore(false);
     }
 
@@ -960,29 +961,73 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         }
     }
 
+    const morePopoverContent = () => {
+        const handContent = (index: number) => {
+            const val: any = listJson[valueCom[index]] && listJson[valueCom[index]][showName] || valueCom[index];
+            return val;
+        }
+
+        return (
+            <div className="select-more">
+                <div className="select-more-title">
+                    {/* 已选中 */}
+                    <span>{intl({id: 'selected'})}</span>
+                    <span>({valueCom.length - Number(morePos)})</span>
+                </div>
+                <div className="select-more-content">
+                    {
+                        valueCom && valueCom.map((item: any, index: number) => {
+                            if (morePos !== null && morePos > index) return null;
+                            let isClose: boolean = true;
+                            if (disabled === true || (typeof disabled === 'object' && disabled.indexOf(valueCom[index]) !== -1)) {
+                                isClose = false; // 禁用不显示×
+                            }
+                            return (
+                                <div className="select-more-content-item" key={index}>
+                                    <span><AutoTips>{handContent(index)}</AutoTips></span>
+                                    {isClose && <CloseIcon
+                                        onClick={delItem(listJson[valueCom[index]], valueCom[index])} />}
+                                </div>
+                            )
+                        })
+                    }
+                </div>
+            </div>
+        )
+    }
+
     // 主体内容
     const ContentMemo = useMemo(() => {
         return (
-            <div
-                className="select-content"
-                onClick={clickSelect}
-                ref={posDom}
+            <Popover
+                placement="rightTop"
+                visible={openMore}
+                content={morePopoverContent()}
+                onVisibleChange={handleCloseMore}
+                overlayClassName={handleClassMorePopover()}
             >
-                {/* 内标题 */}
-                {InsideMemo}
-                {/* 图标 */}
-                <span className="select-svg">
+                <div
+                    className="select-content"
+                    onClick={clickSelect}
+                    ref={posDom}
+                >
+                    {/* 内标题 */}
+                    {InsideMemo}
+                    {/* 图标 */}
+                    <span className="select-svg">
                         <Down />
-                    {clearRender()}
+                        {clearRender()}
                 </span>
-                {/* 单选 */}
-                {RadioMemo}
-                {/* 多选 */}
-                {CheckMemo}
-            </div>
+                    {/* 单选 */}
+                    {RadioMemo}
+                    {/* 多选 */}
+                    {CheckMemo}
+                </div>
+            </Popover>
         )
     }, [posDom, showText, labelMode, placeholder, label, labelSign, required, overLineCom, listJson, valueCom, showName,
-        multiple, morePos, disabled, onChange, searchValue, searchModel, input, showSelect, searchInputProps, allowClear, onClear])
+        multiple, morePos, disabled, onChange, searchValue, searchModel, input, showSelect, searchInputProps, allowClear, onClear,
+        openMore])
 
     // 下拉框popover 列表
     const SelectPopoverListMemo = useMemo(() => {
@@ -1190,7 +1235,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             {/* 错误提示 */}
             <HelperText className="select-error-text" error={error} helperText={helperText} />
             {/* 更多 */}
-            {MorePopoverMemo}
+            {/*{MorePopoverMemo}*/}
         </div>
     );
 }
