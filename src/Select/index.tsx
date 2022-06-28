@@ -19,7 +19,6 @@ import localeJson from "./lang";
 import AutoTips from "../AutoTips";
 import Loading from "../Loading";
 import Popover from "../Popover";
-import Tooltip from "../Tooltip";
 import HelperText from "../HelperText";
 import useGlobalProps from "../Hooks/useGlobalProps";
 import './index.scss';
@@ -390,7 +389,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     // 输入框的到焦点
     const inputFocus = () => {
         const inputDom: any = textDom && textDom.current;
-        inputDom && inputDom.focus();
+        inputDom && inputDom.focus({preventScroll: true});
     }
 
     /**
@@ -961,29 +960,75 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         }
     }
 
+    const morePopoverContent = () => {
+        const handContent = (index: number) => {
+            const val: any = listJson[valueCom[index]] && listJson[valueCom[index]][showName] || valueCom[index];
+            return val;
+        }
+
+        return (
+            <div className="select-more">
+                <div className="select-more-title">
+                    {/* 已选中 */}
+                    <span>{intl({id: 'selected'})}</span>
+                    <span>({valueCom.length - Number(morePos)})</span>
+                </div>
+                <div className="select-more-content">
+                    {
+                        valueCom && valueCom.map((item: any, index: number) => {
+                            if (morePos !== null && morePos > index) return null;
+                            let isClose: boolean = true;
+                            if (disabled === true || (typeof disabled === 'object' && disabled.indexOf(valueCom[index]) !== -1)) {
+                                isClose = false; // 禁用不显示×
+                            }
+                            return (
+                                <div className="select-more-content-item" key={index}>
+                                    <span><AutoTips>{handContent(index)}</AutoTips></span>
+                                    {isClose && <CloseIcon
+                                        onClick={delItem(listJson[valueCom[index]], valueCom[index])} />}
+                                </div>
+                            )
+                        })
+                    }
+                </div>
+            </div>
+        )
+    }
+
     // 主体内容
     const ContentMemo = useMemo(() => {
         return (
-            <div
-                className="select-content"
-                onClick={clickSelect}
-                ref={posDom}
+            <Popover
+                placement="rightTop"
+                visible={openMore}
+                content={morePopoverContent()}
+                onVisibleChange={handleCloseMore}
+                overlayClassName={handleClassMorePopover()}
+                //todo
+                getPopupContainer={() => document.querySelector('.para-container-right') as any}
             >
-                {/* 内标题 */}
-                {InsideMemo}
-                {/* 图标 */}
-                <span className="select-svg">
+                <div
+                    className="select-content"
+                    onClick={clickSelect}
+                    ref={posDom}
+                >
+                    {/* 内标题 */}
+                    {InsideMemo}
+                    {/* 图标 */}
+                    <span className="select-svg">
                         <Down />
-                    {clearRender()}
-                </span>
-                {/* 单选 */}
-                {RadioMemo}
-                {/* 多选 */}
-                {CheckMemo}
-            </div>
+                        {clearRender()}
+                    </span>
+                    {/* 单选 */}
+                    {RadioMemo}
+                    {/* 多选 */}
+                    {CheckMemo}
+                </div>
+            </Popover>
         )
     }, [posDom, showText, labelMode, placeholder, label, labelSign, required, overLineCom, listJson, valueCom, showName,
-        multiple, morePos, disabled, onChange, searchValue, searchModel, input, showSelect, searchInputProps, allowClear, onClear])
+        multiple, morePos, disabled, onChange, searchValue, searchModel, input, showSelect, searchInputProps, allowClear, onClear,
+        openMore])
 
     // 下拉框popover 列表
     const SelectPopoverListMemo = useMemo(() => {
@@ -1115,56 +1160,6 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     }, [open, posDom, listCom, childrenName, showValue, showName, valueCom, searchValue, search, classOneSelect, searchModel,
         multiple, searchPlaceholder, showSelect, loading, searchInputProps, language, locale, emptyProps, emptyBol])
 
-    // 更多popover memo
-    const MorePopoverMemo = useMemo(() => {
-        const handContent = (index: number) => {
-            const val: any = listJson[valueCom[index]] && listJson[valueCom[index]][showName] || valueCom[index];
-            return val;
-        }
-        return (
-            <Popover
-                open={openMore}
-                anchorEl={posDom && posDom.current}
-                onClose={handleCloseMore}
-                anchorOrigin={{
-                    vertical: 'top',
-                    horizontal: 'right',
-                }}
-                transformOrigin={{
-                    vertical: 'top',
-                    horizontal: 'left',
-                }}
-                className={handleClassMorePopover()}
-            >
-                <div className="select-more">
-                    <div className="select-more-title">
-                        {/* 已选中 */}
-                        <span>{intl({id: 'selected'})}</span>
-                        <span>({valueCom.length - Number(morePos)})</span>
-                    </div>
-                    <div className="select-more-content">
-                        {
-                            valueCom && valueCom.map((item: any, index: number) => {
-                                if (morePos !== null && morePos > index) return null;
-                                let isClose: boolean = true;
-                                if (disabled === true || (typeof disabled === 'object' && disabled.indexOf(valueCom[index]) !== -1)) {
-                                    isClose = false; // 禁用不显示×
-                                }
-                                return (
-                                    <div className="select-more-content-item" key={index}>
-                                        <span><AutoTips>{handContent(index)}</AutoTips></span>
-                                        {isClose && <CloseIcon
-                                            onClick={delItem(listJson[valueCom[index]], valueCom[index])} />}
-                                    </div>
-                                )
-                            })
-                        }
-                    </div>
-                </div>
-            </Popover>
-        )
-    }, [openMore, valueCom, morePos, listJson, disabled, showName, morePopoverClassName, size, language, locale])
-
     /** 处理下拉内容 */
     const handDropdown = () => {
         return (
@@ -1190,8 +1185,6 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             {handDropdown()}
             {/* 错误提示 */}
             <HelperText className="select-error-text" error={error} helperText={helperText} />
-            {/* 更多 */}
-            {MorePopoverMemo}
         </div>
     );
 }

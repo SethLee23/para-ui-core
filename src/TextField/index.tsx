@@ -11,7 +11,6 @@ import Visibility from "@para-ui/icons/PreviewOpen";
 import CloseCircle from "@para-ui/icons/CloseCircle";
 import AutoTips from "../AutoTips";
 import Loading from "../Loading";
-import Tooltip from "../Tooltip";
 import HelperText from "../HelperText";
 import useGlobalProps from "../Hooks/useGlobalProps";
 import Dropdown from '../Dropdown';

@@ -7,7 +7,7 @@
   font-size: $small;
   font-weight: $normal;
 
-  & > .paraui-text-field {
+  & .paraui-text-field {
     & > .text-field-content {
       & > .text-field-content-after {
         cursor: pointer;
@@ -19,14 +19,16 @@
         }
       }
     }
+
+    & > .paraui-helper-text {
+      display: none;
+    }
   }
 }
 
 .paraui-input-lang-popover {
-  & > .paraui-popover-paper {
-    margin-top: 8px;
-
-    & > .input-lang-list {
+  & > .paraui-popover-content {
+    & > .paraui-popover-inner {
       padding: 12px;
       width: 300px;
       line-height: 0;
