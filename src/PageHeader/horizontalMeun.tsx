@@ -4,21 +4,16 @@
  * @description 横向菜单详情list
  */
 import React, {FunctionComponent, useState, useEffect, useMemo, useCallback, ReactNode} from 'react';
-import {createPortal} from "react-dom";
-import {
-    Popper,
-} from '@material-ui/core';
+import {Popover} from '../Popover';
 import Down from '@para-ui/icons/Down';
 import * as iconList from "@para-ui/icons";
 import More from "@para-ui/icons/More";
-import {MenuListProps, MenuChildrenProps} from './interface';
 import {DeepClone, UUID} from '@paraview/lib';
+import {MenuListProps, MenuChildrenProps} from './interface';
 
 // 弹出菜单
 const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildrenProps) => {
     const {
-        open = false,
-        anchorEl,
         idMenuLast,
         selectMenu = '',
         onClickMenu,
@@ -33,7 +28,7 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
     const [childList, setChildList] = useState<MenuListProps[]>([]);
     const [timerJson] = useState<any>({});
 
-    useEffect(()=>{
+    useEffect(() => {
         return () => {
             clearTimeout(timerJson.leaveTimer);
         }
@@ -54,7 +49,6 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
         ((event: any) => {
             clearTimeout(timerJson.leaveTimer);
             timerJson.leaveTimer = setTimeout(() => {
-                if (level === 1) onMouseEnter && onMouseEnter();
                 let childListHand: MenuListProps[] = [item];
                 if (item.children && item.children.length > 0) {
                     childListHand = item.children;
@@ -76,7 +70,6 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
     const MouseLeaveItem = (item: MenuChildrenProps, index: number) => (e: any) => {
         clearTimeout(timerJson.leaveTimer);
         timerJson.leaveTimer = setTimeout(() => {
-            if (level === 1) onMouseLeave && onMouseLeave();
             setOpenChild(null);
             setChildPos(null);
             setChildList([]);
@@ -115,7 +108,7 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
      */
     const handArrow = (item: MenuChildrenProps) => {
         const children: any = item.children;
-        if (children && children.length > 0) return <Down/>;
+        if (children && children.length > 0) return <Down />;
     }
 
     /**
@@ -138,6 +131,7 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
      */
     const handPopoverClass = () => {
         let str: string = 'menu-item-popper';
+        if (level !== 1) str += ' menu-item-popper-child';
         if (className) str += ' ' + className;
         return str;
     }
@@ -182,7 +176,7 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
                             key={index}
                         >
                             <div className="menu-item-popper-content-item-content"
-                                 onClick={clickMenu(item)}>
+                                onClick={clickMenu(item)}>
                                 {/* icon */}
                                 {icon && <span className="menu-item-icon">{icon}</span>}
                                 {/* label */}
@@ -199,29 +193,12 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
         </div>
     }, [list, onClickMenu, openChild, childPos, childList, idMenuLast, selectMenu, onClickMenu, onMouseEnter, onMouseLeave, level])
 
-    /** 内容 */
-    const MenuPopover = () => {
-        if (level !== 1) return <div className={handPopoverClass()}>
+    return (
+        <div
+            className={handPopoverClass()}
+        >
             {ContentMemo}
         </div>
-        return (
-            <Popper
-                open={open}
-                anchorEl={anchorEl}
-                disablePortal
-                placement="bottom-start"
-                className={handPopoverClass()}
-            >
-                {ContentMemo}
-            </Popper>
-        )
-    }
-
-    return (
-        <>
-            {level === 1 ? createPortal(<MenuPopover/>, document.getElementsByTagName('body')[0]) : <MenuPopover/>}
-        </>
-
     )
 }
 
@@ -233,7 +210,6 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
         className,
         moreCustomize
     } = props;
-    //const classes: any = useStyles(props);
     const [openChild, setOpenChild] = useState<boolean>(false); // 侧边展开子菜单
     const [openChildIndex, setOpenChildIndex] = useState<number | null>(null); // 侧边菜单第几项
     const [childPos, setChildPos] = useState<any>(null); // 侧边子菜单定位
@@ -256,7 +232,6 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
         return () => {
             window.removeEventListener("resize", changeSize);
             clearTimeout(timerJson.timerResize);
-            clearTimeout(timerJson.leaveTimer);
         }
     }, [list])
 
@@ -341,27 +316,15 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
      * @param e 当前元素
      */
     const mouseOverFunc = (item: MenuChildrenProps, index: number) => (e: any) => {
-        clearTimeout(timerJson.leaveTimer);
         let childListHand: MenuListProps[] = [];
         if (item.children && item.children.length > 0) {
             childListHand = item.children;
         }
+        if (childListHand.length === 0) return leaveFunc();
         setOpenChildIndex(index);
         setChildPos(e.target);
         setChildList(childListHand);
         setOpenChild(true);
-    }
-
-    /**
-     * 鼠标移出
-     * @param item {MenuChildrenProps} 移出当前项参数
-     * @param e 当前元素
-     */
-    const mouseLeaveFunc = (item: MenuChildrenProps) => (e: any) => {
-        clearTimeout(timerJson.leaveTimer);
-        timerJson.leaveTimer = setTimeout(() => {
-            leaveFunc();
-        }, 100)
     }
 
     /** 移出事件 */
@@ -370,11 +333,6 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
         setChildPos(null);
         setChildList([]);
         setOpenChildIndex(null);
-    }
-
-    /** 移入子菜单 */
-    const onMouseEnterChild = () => {
-        clearTimeout(timerJson.leaveTimer);
     }
 
     /** 移出子菜单 */
@@ -422,7 +380,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
      */
     const handArrow = (item: MenuChildrenProps) => {
         const children: any = item.children;
-        if (children && children.length > 0) return <Down/>;
+        if (children && children.length > 0) return <Down />;
     }
 
     /** 收缩弹出框菜单 */
@@ -436,9 +394,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
                     idMenuLast={idMenuLast}
                     selectMenu={selectMenuCom}
                     onClickMenu={clickMenu}
-                    onMouseEnter={onMouseEnterChild}
                     onMouseLeave={onMouseLeaveChild}
-                    className={'paraui-horizontal-menu-popper'}
                     level={1}
                 />
             }
@@ -472,14 +428,6 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
         setOpenChild(true);
     }
 
-    /** 移出更多 */
-    const mouseLeaveFuncMore = () => {
-        clearTimeout(timerJson.leaveTimer);
-        timerJson.leaveTimer = setTimeout(() => {
-            leaveFunc();
-        }, 100)
-    }
-
     /**
      * 处理class
      * @return class名
@@ -492,6 +440,11 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
         return str;
     }
 
+    const onVisibleChange = (bol: boolean) => {
+        if (bol) return
+        leaveFunc();
+    }
+
     return (
         <div className={handClass()}>
             {
@@ -500,22 +453,31 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
                     const icon: any = handIcon(item);
                     const arrow: any = handArrow(item);
                     return (
-                        <div key={index}
-                             onClick={() => {
-                                 clickMenu(item)
-                             }}
-                             onMouseEnter={mouseOverFunc(item, index)}
-                             onMouseLeave={mouseLeaveFunc(item)}
-                             className={handClassItem(item, index)}
+                        <Popover
+                            visible={openChildIndex === index}
+                            trigger={'hover'}
+                            placement={"bottom-start"}
+                            content={MenuItemPopperMemo}
+                            overlayClassName={'paraui-horizontal-menu-popper'}
+                            onVisibleChange={onVisibleChange}
+                            key={index}
                         >
-                            {/* icon */}
-                            {icon && <span className="menu-item-icon">{icon}</span>}
+                            <div
+                                onClick={() => {
+                                    clickMenu(item)
+                                }}
+                                onMouseEnter={mouseOverFunc(item, index)}
+                                className={handClassItem(item, index)}
+                            >
+                                {/* icon */}
+                                {icon && <span className="menu-item-icon">{icon}</span>}
 
-                            {/* label */}
-                            <span className="menu-item-label">{item.label}</span>
-                            {/* 箭头 */}
-                            {arrow && <span className="menu-item-arrow">{arrow}</span>}
-                        </div>
+                                {/* label */}
+                                <span className="menu-item-label">{item.label}</span>
+                                {/* 箭头 */}
+                                {arrow && <span className="menu-item-arrow">{arrow}</span>}
+                            </div>
+                        </Popover>
                     )
                 })
             }
@@ -524,19 +486,25 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
                 (() => {
                     if (morePos !== null && list.length > morePos) {
                         return (
-                            <div
-                                onMouseEnter={mouseOverFuncMore}
-                                onMouseLeave={mouseLeaveFuncMore}
-                                className={handClassItemMore()}
+                            <Popover
+                                visible={openChildIndex === morePos}
+                                trigger={'hover'}
+                                placement={"bottom-start"}
+                                content={MenuItemPopperMemo}
+                                overlayClassName={'paraui-horizontal-menu-popper'}
+                                onVisibleChange={onVisibleChange}
                             >
-                                {moreCustomize ? moreCustomize : <span className="menu-item-icon"><More/></span>}
-                            </div>
+                                <div
+                                    onMouseEnter={mouseOverFuncMore}
+                                    className={handClassItemMore()}
+                                >
+                                    {moreCustomize ? moreCustomize : <span className="menu-item-icon"><More /></span>}
+                                </div>
+                            </Popover>
                         )
                     }
                 })()
             }
-            {/* 收缩弹出菜单 */}
-            {MenuItemPopperMemo}
         </div>
     )
 }
