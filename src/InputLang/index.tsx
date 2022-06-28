@@ -220,8 +220,6 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                 content={langListPopoverContent()}
                 onVisibleChange={handleClose}
                 overlayClassName={popoverHandClass()}
-                //todo
-                getPopupContainer={() => document.querySelector('.para-container-right') as any}
             >
                 <TextField
                     size={size}

@@ -607,8 +607,6 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 trigger={['click']}
                 overlay={<>{selectContentMemo}</>}
                 overlayClassName={handleClassPopover()}
-                //todo
-                getPopupContainer={() => document.querySelector('.para-container-right') as any}
             >
                 {contentMemo}
             </Dropdown>

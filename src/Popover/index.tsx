@@ -17,6 +17,16 @@ export interface PopoverProps extends TooltipProps {
 export const Popover: FC<PopoverProps> = React.forwardRef<unknown, PopoverProps>((props, ref) => {
         const {title, content, ...restProps} = props;
 
+        const getPopupContainer = (triggerNode: HTMLElement) => {
+            let container: HTMLElement;
+            if (!props.getPopupContainer) {
+                container = document.querySelector('.para-container-right')!;
+                if (!container) container = document.body;
+            } else {
+                container = props.getPopupContainer(triggerNode) || document.body;
+            }
+            return container;
+        };
         //浮层
         const getOverlay = (prefixCls: string) => {
             if (!title && !content) return null;
@@ -36,6 +46,7 @@ export const Popover: FC<PopoverProps> = React.forwardRef<unknown, PopoverProps>
                 ref={ref}
                 title={getOverlay(prefixCls)}
                 transitionName={'paraui-popover-zoom-big'}
+                getPopupContainer={getPopupContainer}
             />
         );
     }

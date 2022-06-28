@@ -128,7 +128,7 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
 
     // 关闭弹出菜单
     const handleClose = (bol: boolean) => {
-        if(!bol) setOpen(false);
+        if (!bol) setOpen(false);
     }
 
     // 处理className
@@ -197,7 +197,7 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
                                         onClick={handleClick(item)}
                                         className="more-breadcrumbs"
                                     >
-                                        <More />
+                                        <More/>
                                     </div>
                                     {showSeparator && <div className="breadcrumbs-separator">{separator}</div>}
                                 </Fragment>
@@ -231,8 +231,6 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
                         content={popoverContent()}
                         onVisibleChange={handleClose}
                         overlayClassName={popoverHandClass()}
-                        //todo
-                        getPopupContainer={() => document.querySelector('.para-container-right') as any}
                     >
                         {handContent()}
                     </Popover>

@@ -387,8 +387,6 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     content={filterPopoverContent()}
                     onVisibleChange={clickHideFilter}
                     overlayClassName={'paraui-filter-popover paraui-scrollbar-small'}
-                    //todo
-                    getPopupContainer={() => document.querySelector('.para-container-right') as any}
                 >
                      <span
                          className={handFilterClass(item)}
@@ -524,8 +522,6 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     content={showListContent()}
                     onVisibleChange={clickHideColums}
                     overlayClassName={'paraui-table-show-colums-popover paraui-scrollbar-small'}
-                    //todo
-                    getPopupContainer={() => document.querySelector('.para-container-right') as any}
                 >
                     <TableCell
                         align="center"

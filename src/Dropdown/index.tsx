@@ -51,11 +51,24 @@ const getDropdownOffset = (place: Placement) => {
 
 //dropdown
 export const Dropdown: FC<DropdownProps> = (props) => {
+
+    const getPopupContainer = (triggerNode: HTMLElement) => {
+        let container: HTMLElement;
+        if (!props.getPopupContainer) {
+            container = document.querySelector('.para-container-right')!;
+            if (!container) container = document.body;
+        } else {
+            container = props.getPopupContainer(triggerNode) || document.body;
+        }
+        return container;
+    };
+
     return (
         <RcDropdown {...props}
                     prefixCls={'paraui-dropdown'}
                     animation="slide-up"
                     align={{offset: getDropdownOffset(props.placement!)}}
+                    getPopupContainer={getPopupContainer}
         >
             {props.children}
         </RcDropdown>
