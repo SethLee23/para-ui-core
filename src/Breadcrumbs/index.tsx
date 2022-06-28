@@ -127,8 +127,8 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
     }
 
     // 关闭弹出菜单
-    const handleClose = () => {
-        setOpen(false);
+    const handleClose = (bol: boolean) => {
+        if(!bol) setOpen(false);
     }
 
     // 处理className
@@ -147,21 +147,8 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
         return str;
     }
 
-    const popoverMemo = useMemo(() => {
-        return open && <Popover
-            open={open}
-            anchorEl={ref.current}
-            onClose={handleClose}
-            anchorOrigin={{
-                vertical: 'bottom',
-                horizontal: 'left',
-            }}
-            transformOrigin={{
-                vertical: 'top',
-                horizontal: 'left',
-            }}
-            className={popoverHandClass()}
-        >
+    const popoverContent = () => {
+        return (
             <div
                 className={handClass()}
             >
@@ -182,8 +169,8 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
                     })
                 }
             </div>
-        </Popover>
-    }, [open, ref, separator, list, popoverClassName])
+        )
+    }
 
     const handStyle = (item: listOptions) => {
         const obj: any = {};
@@ -192,46 +179,66 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
         return obj;
     }
 
-    return (
-        <div
-            className={handClass()}
-            style={style}
-            ref={ref}
-        >
-            {
-                listCom.map((item: any, index: number) => {
-                    const showSeparator: boolean = listCom.length - 1 !== index;
-                    if (item.more === 'more-breadcrumbs') {
-                        // 更多
+    const handContent = () => {
+        return (
+            <div
+                className={handClass()}
+                style={style}
+                ref={ref}
+            >
+                {
+                    listCom.map((item: any, index: number) => {
+                        const showSeparator: boolean = listCom.length - 1 !== index;
+                        if (item.more === 'more-breadcrumbs') {
+                            // 更多
+                            return (
+                                <Fragment key={index}>
+                                    <div
+                                        onClick={handleClick(item)}
+                                        className="more-breadcrumbs"
+                                    >
+                                        <More />
+                                    </div>
+                                    {showSeparator && <div className="breadcrumbs-separator">{separator}</div>}
+                                </Fragment>
+                            )
+                        }
                         return (
                             <Fragment key={index}>
                                 <div
+                                    style={handStyle(item)}
                                     onClick={handleClick(item)}
-                                    className="more-breadcrumbs"
+                                    className={handClassItem(item, index, listCom)}
                                 >
-                                    <More />
+                                    <AutoTips>{item.label}</AutoTips>
                                 </div>
                                 {showSeparator && <div className="breadcrumbs-separator">{separator}</div>}
                             </Fragment>
                         )
-                    }
-                    return (
-                        <Fragment key={index}>
-                            <div
-                                style={handStyle(item)}
-                                onClick={handleClick(item)}
-                                className={handClassItem(item, index, listCom)}
-                            >
-                                <AutoTips>{item.label}</AutoTips>
-                            </div>
-                            {showSeparator && <div className="breadcrumbs-separator">{separator}</div>}
-                        </Fragment>
-                    )
-                })
+                    })
+                }
+            </div>
+        )
+    }
+
+    return (
+        <>
+            {
+                isShrink ? (
+                    <Popover
+                        placement={'bottom-start'}
+                        visible={open}
+                        content={popoverContent()}
+                        onVisibleChange={handleClose}
+                        overlayClassName={popoverHandClass()}
+                        //todo
+                        getPopupContainer={() => document.querySelector('.para-container-right') as any}
+                    >
+                        {handContent()}
+                    </Popover>
+                ) : handContent()
             }
-            {/* 更多弹框 */}
-            {popoverMemo}
-        </div>
+        </>
     )
 }
 
