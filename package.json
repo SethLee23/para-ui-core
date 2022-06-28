@@ -73,7 +73,6 @@
     "file-loader": "^5.1.0",
     "fs-extra": "^8.1.0",
     "html-webpack-plugin": "^5.5.0",
-    "mini-css-extract-plugin": "^2.4.5",
     "react-app-polyfill": "^3.0.0",
     "react-copy-to-clipboard": "^5.0.3",
     "react-refresh": "^0.11.0",
