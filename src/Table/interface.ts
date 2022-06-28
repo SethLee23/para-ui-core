@@ -95,8 +95,8 @@ export interface TableHeadBodyPublicProps {
     align?: AlignType;
     /** 操作栏 */
     operate?: HeadDataProps;
-    /** 是否显示列 外 里面 不显示 */
-    showColumns?: 'outside' | 'inside' | false;
+    /** 是否显示列 里面 不显示 */
+    showColumns?: 'inside' | false;
     /** 是否等分表格,出滚动条 */
     fixedTable?: boolean;
     /** 排序字段 */

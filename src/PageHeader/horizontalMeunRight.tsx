@@ -4,11 +4,8 @@
  * @description 横向菜单右侧
  */
 import React, {FunctionComponent, useState, useEffect, useMemo, useRef} from 'react';
-import {createPortal} from 'react-dom';
 import Button from '../Button';
-import {
-    Popper
-} from '@material-ui/core';
+import Popover from '../Popover';
 import Down from '@para-ui/icons/Down';
 import {
     FooterProps,
@@ -83,8 +80,6 @@ const Language: FunctionComponent<LanguageProps> = (props: LanguageProps) => {
     const [langJson, setLangJson] = useState<any>({}); // 国际化
     const [selectItem, setSelectItem] = useState<any>({}); // 选中对象
     const [showDialog, setShowDialog] = useState<boolean>(false); // 显示弹出菜单
-    const [anchorEl, setAnchorEl] = useState<any>(null); // 显示弹出菜单定位元素
-    const [timerJson] = useState<any>({});
 
     useEffect(() => {
         const item: any = langJson[selectLang] || {};
@@ -121,29 +116,52 @@ const Language: FunctionComponent<LanguageProps> = (props: LanguageProps) => {
     }
 
     /**
-     * 鼠标移出
-     * @param e 元素
+     * 是否显示
+     * @param bol
      */
-    const MouseLeaveItem = (e: any) => {
-        timerJson.timer = setTimeout(() => {
-            setShowDialog(false);
-            setAnchorEl(null);
-        }, 100)
+    const onVisibleChange = (bol: boolean) => {
+        setShowDialog(bol);
     }
 
     /**
-     * 鼠标移入
-     * @param bol {boolean} 移入元素,还是移入popover
-     * @param e 元素
-     */
-    const mouseEnterItem = (bol: boolean) => (e: any) => {
-        clearTimeout(timerJson.timer);
-        setShowDialog(true);
-        if (bol) setAnchorEl(e.target);
+     * 下拉内容
+     * */
+    const selectPopover = () => {
+        /**
+         * 处理每一项className
+         * @param item {LanguageItemProps} 详情
+         * @return class名
+         */
+        const handMenuClassItem = (item: LanguageItemProps) => {
+            let str: string = 'menu-popover-item';
+            if (item.value === selectItem.value) str += ' menu-popover-item-select';
+            return str;
+        }
+
+        return (
+            <div className="menu-popover-box">
+                {
+                    language.map((item: LanguageItemProps, index: number) => {
+                        return (
+                            <div
+                                className={handMenuClassItem(item)}
+                                key={index}
+                                onClick={clickLangItem(item)}
+                            >
+                                {item.icon && <span className="icon">{item.icon}</span>}
+                                {/* label */}
+                                {item.label &&
+                                    <span className="label" style={{marginLeft: '5px'}}>{item.label}</span>}
+                            </div>
+                        )
+                    })
+                }
+            </div>
+        )
     }
 
     /** 内容 */
-    const ItemLanguageMemo = useMemo(() => {
+    const itemLanguage = () => {
         /** 处理显示的内容 */
         const handContent = () => {
             return (
@@ -158,73 +176,22 @@ const Language: FunctionComponent<LanguageProps> = (props: LanguageProps) => {
         }
 
         return (
-            <div
-                className="language-item"
-                onMouseLeave={MouseLeaveItem}
-                onMouseEnter={mouseEnterItem(true)}
+            <Popover
+                trigger={'hover'}
+                visible={showDialog}
+                placement={"bottom-start"}
+                content={selectPopover()}
+                overlayClassName={'paraui-horizontal-meun-right-popover menu-popover'}
+                onVisibleChange={onVisibleChange}
             >
-                {handContent()}
-            </div>
-        )
-    }, [selectItem, language, timerJson])
-
-    /** 弹出菜单 */
-    const MenuPopoverMemo = useMemo(() => {
-        /**
-         * 处理className
-         * @return class名
-         */
-        const handPopoverClass = () => {
-            let str: string = 'paraui-horizontal-meun-right-popover menu-popover';
-            return str;
-        }
-
-        /**
-         * 处理每一项className
-         * @param item {LanguageItemProps} 详情
-         * @return class名
-         */
-        const handMenuClassItem = (item: LanguageItemProps) => {
-            let str: string = 'menu-popover-item';
-            if (item.value === selectItem.value) str += ' menu-popover-item-select';
-            return str;
-        }
-
-        const MenuPopover = () => {
-            return (
-                <Popper
-                    open={showDialog}
-                    anchorEl={anchorEl}
-                    disablePortal
-                    placement="bottom-end"
-                    onMouseLeave={MouseLeaveItem}
-                    onMouseEnter={mouseEnterItem(false)}
-                    className={handPopoverClass()}
+                <div
+                    className="language-item"
                 >
-                    <div className="menu-popover-box">
-                        {
-                            language.map((item: LanguageItemProps, index: number) => {
-                                return (
-                                    <div
-                                        className={handMenuClassItem(item)}
-                                        key={index}
-                                        onClick={clickLangItem(item)}
-                                    >
-                                        {item.icon && <span className="icon">{item.icon}</span>}
-                                        {/* label */}
-                                        {item.label &&
-                                            <span className="label" style={{marginLeft: '5px'}}>{item.label}</span>}
-                                    </div>
-                                )
-                            })
-                        }
-                    </div>
-                </Popper>
-            )
-        }
-
-        return createPortal(<MenuPopover />, document.getElementsByTagName('body')[0])
-    }, [language, selectItem, showDialog, anchorEl, timerJson, onClick])
+                    {handContent()}
+                </div>
+            </Popover>
+        )
+    }
 
     return (
         <>
@@ -232,9 +199,7 @@ const Language: FunctionComponent<LanguageProps> = (props: LanguageProps) => {
                 render ? render : (
                     <div className={handClass()}>
                         {/* 内容 */}
-                        {ItemLanguageMemo}
-                        {/* 弹出菜单 */}
-                        {showDialog && MenuPopoverMemo}
+                        {itemLanguage()}
                     </div>
                 )
             }
@@ -339,7 +304,6 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
         selectValue
     } = props;
     const [showDialog, setShowDialog] = useState<boolean>(false); // 显示弹出菜单
-    const [anchorEl, setAnchorEl] = useState<any>(null); // 显示弹出菜单定位元素
     const [timerJson] = useState<any>({});
     const posDom: any = useRef<any>();
 
@@ -367,38 +331,17 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
     }
 
     /**
-     * 鼠标移出
-     * @param e 元素
+     * 是否显示
+     * @param bol
      */
-    const MouseLeaveItem = (e: any) => {
-        timerJson.timer = setTimeout(() => {
-            setShowDialog(false);
-            setAnchorEl(null);
-        }, 100)
+    const onVisibleChange = (bol: boolean) => {
+        setShowDialog(bol);
     }
 
     /**
-     * 鼠标移入
-     * @param bol {boolean} 移入元素,还是移入popover
-     * @param e 元素
-     */
-    const mouseEnterItem = (bol: boolean) => (e: any) => {
-        clearTimeout(timerJson.timer);
-        setShowDialog(true);
-        if (bol) setAnchorEl(posDom.current);
-    }
-
-    /** 弹出菜单 */
-    const MenuPopoverMemo = useMemo(() => {
-        /**
-         * 处理className
-         * @return class名
-         */
-        const handPopoverClass = () => {
-            let str: string = 'paraui-horizontal-meun-right-popover menu-popover';
-            return str;
-        }
-
+     * 下拉内容
+     * */
+    const selectPopover = () => {
         /**
          * 处理每一项className
          * @param item {LanguageItemProps} 详情
@@ -410,58 +353,44 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
             return str;
         }
 
-        const MenuPopover = () => {
-            const handStyleWidth = () => {
-                const styleJson: any = {};
-                if (anchorEl) {
-                    styleJson.width = anchorEl.getBoundingClientRect().width + 'px';
-                }
-                return styleJson;
+        const handStyleWidth = () => {
+            const styleJson: any = {};
+            if (posDom && posDom.current) {
+                styleJson.width = posDom.current.getBoundingClientRect().width + 'px';
             }
-            return (
-                <Popper
-                    open={showDialog}
-                    anchorEl={anchorEl}
-                    disablePortal
-                    placement="bottom-end"
-                    onMouseLeave={MouseLeaveItem}
-                    onMouseEnter={mouseEnterItem(false)}
-                    className={handPopoverClass()}
-                >
-                    <div className="menu-popover-box" style={handStyleWidth()}>
-                        {
-                            list && list.map((item: LanguageItemProps, index: number) => {
-                                return (
-                                    <div
-                                        className={handMenuClassItem(item)}
-                                        key={index}
-                                        onClick={clickUserItem(item)}
-                                    >
-                                        {item.icon &&
-                                            <span className="icon" style={{marginRight: '5px'}}>{item.icon}</span>}
-                                        {/* label */}
-                                        {item.label && <span className="label">{item.label}</span>}
-                                    </div>
-                                )
-                            })
-                        }
-                    </div>
-                </Popper>
-            )
+            return styleJson;
         }
 
-        return createPortal(<MenuPopover />, document.getElementsByTagName('body')[0])
-    }, [list, selectValue, showDialog, anchorEl, timerJson])
+        return (
+            <div className="menu-popover-box" style={handStyleWidth()}>
+                {
+                    list && list.map((item: LanguageItemProps, index: number) => {
+                        return (
+                            <div
+                                className={handMenuClassItem(item)}
+                                key={index}
+                                onClick={clickUserItem(item)}
+                            >
+                                {item.icon &&
+                                    <span className="icon" style={{marginRight: '5px'}}>{item.icon}</span>}
+                                {/* label */}
+                                {item.label && <span className="label">{item.label}</span>}
+                            </div>
+                        )
+                    })
+                }
+            </div>
+        )
+    }
 
     /**
      * 处理内容
      * @return {ReactNode}
      */
     const handContent = () => {
-        if (render) return render;
         return <>
             {imgRender ? imgRender : (img && <img src={img} alt="" />)}
-            {label && <span className='label'>{label}</span>}
+            {label && <span className="label">{label}</span>}
             {list && list.length > 0 && <span className="arrow"><Down /></span>}
         </>
     }
@@ -478,17 +407,28 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
     }
 
     return (
-        <div
-            className={handClass()}
-            onClick={onClickCom}
-            onMouseLeave={MouseLeaveItem}
-            onMouseEnter={mouseEnterItem(true)}
-            ref={posDom}
-        >
-            {handContent()}
-            {/* 弹出菜单 */}
-            {showDialog && MenuPopoverMemo}
-        </div>
+        <>
+            {
+                render ? render : (
+                    <Popover
+                        trigger={'hover'}
+                        visible={showDialog}
+                        placement={"bottom-start"}
+                        content={selectPopover()}
+                        overlayClassName={'paraui-horizontal-meun-right-popover menu-popover'}
+                        onVisibleChange={onVisibleChange}
+                    >
+                        <div
+                            className={handClass()}
+                            onClick={onClickCom}
+                            ref={posDom}
+                        >
+                            {handContent()}
+                        </div>
+                    </Popover>
+                )
+            }
+        </>
     )
 }
 

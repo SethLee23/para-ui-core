@@ -20,7 +20,7 @@
   }
 
   // 请求中
-  &.paraui-table-load{
+  &.paraui-table-load {
     &.paraui-table-no-data {
       & > .paraui-table-container {
         & > table {
@@ -260,20 +260,6 @@
         &.table-head-inside {
         }
 
-        &.table-head-outside {
-          tr {
-            th {
-              background-color: white;
-            }
-          }
-
-          & .table-header-box {
-            & > .table-header-filter {
-              background-color: white;
-            }
-          }
-        }
-
         // 没有 复选框,单选框,展开 按钮
         &.table-head-no-btn {
           tr {
@@ -434,28 +420,14 @@
   // 显示列在表头
   &.table-columns-inside {
   }
-
-  // 显示列在外面
-  &.table-columns-outside {
-    &.table-pagination {
-      & > .table-contain {
-        height: calc(100% - 60px - 50px);
-      }
-    }
-  }
 }
 
 // 表头显示列
 .paraui-table-show-colums-popover {
-  font-family: $font-family;
-  font-size: $small;
-  font-weight: $normal;
-
-  & > .paraui-popover-paper {
-    margin-top: 8px;
+  & > .paraui-popover-content {
     width: 200px;
 
-    & > .show-colums-select {
+    & .show-colums-select {
       & > .show-colums-select-box {
         padding-top: 8px;
         max-height: 224px;
@@ -549,15 +521,10 @@
 
 // 过滤
 .paraui-filter-popover {
-  font-family: $font-family;
-  font-size: $small;
-  font-weight: $normal;
-
-  & > .paraui-popover-paper {
-    margin-top: 8px;
+  & > .paraui-popover-content {
     width: 200px;
 
-    & > .filter-select {
+    & .filter-select {
       & > .filter-select-box {
         padding-top: 8px;
         max-height: 224px;

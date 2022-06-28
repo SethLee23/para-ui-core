@@ -2,11 +2,11 @@ import React, {FC, useState, useContext} from 'react';
 import {Prism as SyntaxHighlighter} from 'react-syntax-highlighter';
 import {CopyToClipboard} from 'react-copy-to-clipboard';
 import {materialDark} from 'react-syntax-highlighter/dist/esm/styles/prism';
-import Collapse from '@material-ui/core/Collapse';
 import CodeExpand from "@para-ui/icons/Code";
 import CodeCollapse from "@para-ui/icons/CodeSlash";
 import Copy from "@para-ui/icons/Copy";
 import Button from 'src/Button';
+import Collapse from 'src/CollapseBox';
 import Global from "../../context/global";
 import './index.scss';
 
