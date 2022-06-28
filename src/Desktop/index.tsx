@@ -4,7 +4,8 @@
  * @description 桌面移动
  */
 import React, {FunctionComponent, useState, useRef, useMemo} from 'react';
-import {TextField, Button} from '@material-ui/core';
+import TextField from '../TextField';
+import Button from '../Button';
 import {DeepClone} from '@paraview/lib';
 
 import './index.scss';
@@ -15,6 +16,8 @@ const Icon = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJsAAACbCAYAAAB1YemM
 export interface DesktopProps {
     /** 样式名称 */
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
     /** 拖拽列表数据 */
     data: Array<any>;
     /** 排序数据 */
@@ -767,7 +770,7 @@ export const Desktop: FunctionComponent<DesktopProps> = (props: DesktopProps) =>
     }
 
     return (
-        <div className={handClass()}>
+        <div className={handClass()} style={props.style}>
             {/* 文件夹头部 */}
             {DirTitleMemo}
             {/* 拖拽内容 */}
