@@ -1,38 +1,14 @@
 import React, {ReactNode} from 'react';
-import {
-    createMuiTheme,
-    ThemeProvider,
-    ThemeOptions,
-    Theme,
-    StylesProvider,
-    createGenerateClassName
-} from '@material-ui/core/styles';
 import GlobalContext, {GlobalContextProps, changeConfirmLocale} from '@para-ui/core/GlobalContext';
 import {GetLanguage} from '@paraview/lib';
 import {I18nData, i18nIntl} from "../GlobalContext/intl";
 import '../Styles/index.scss';
 
 interface Props extends GlobalContextProps {
-    children: ReactNode;
-    theme?: ThemeOptions;
-    seed?: string;
-    productionPrefix?: string;
-    /***/
+    children?: ReactNode;
 }
 
 export const ParauiProvider = (props: Props) => {
-    // 样式前缀
-    const generateClassName = createGenerateClassName({
-        seed: props.seed || "",
-        productionPrefix: props.productionPrefix || 'paraui',
-    });
-
-    let theme: Theme;
-    if (props.theme) // 外部覆盖主题样式
-        theme = createMuiTheme({...props.theme});
-    else
-        theme = createMuiTheme({});
-
     /**
      * 国际化
      * @param defI18nData 默认组件语言
@@ -64,21 +40,17 @@ export const ParauiProvider = (props: Props) => {
     }, [props.language, props.locale]);
 
     return (
-        <StylesProvider generateClassName={generateClassName} injectFirst={true}>
-            <ThemeProvider theme={theme}>
-                <GlobalContext.Provider
-                    value={
-                        {
-                            ...props,
-                            language: props.language || GetLanguage(),
-                            intlFormat
-                        }
-                    }
-                >
-                    {props.children}
-                </GlobalContext.Provider>
-            </ThemeProvider>
-        </StylesProvider>
+        <GlobalContext.Provider
+            value={
+                {
+                    ...props,
+                    language: props.language || GetLanguage(),
+                    intlFormat
+                }
+            }
+        >
+            {props.children}
+        </GlobalContext.Provider>
     )
 }
 export default ParauiProvider;
