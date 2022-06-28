@@ -21,7 +21,7 @@
     "@para-ui/icons": "^2.0.1",
     "@paraview/lib": "^2.0.3",
     "clsx": "1.1.1",
-    "moment": "2.29.1",
+    "dayjs": "^1.11.3",
     "rc-cascader": "2.1.2",
     "rc-collapse": "3.1.2",
     "rc-cropping": "1.0.1",

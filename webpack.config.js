@@ -138,7 +138,7 @@ if (isEnvDevelopment || buildDocs) {
         'react-color',
         'react-transition-group',
         'clsx',
-        'moment',
+        'dayjs',
         '@para-sanck/core',
         '@paraview/lib',
         /^@paraview\/lib\/.*/i,

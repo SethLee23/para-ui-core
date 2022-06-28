@@ -6,7 +6,6 @@ import {SnackSDK} from '@para-snack/core';
 import {Context} from '@paraview/lib';
 import App from "./App";
 
-// import '@para-ui/core/style.css';
 import './styles/index.scss';
 
 /* @dynamic debug */
@@ -14,7 +13,7 @@ import './styles/index.scss';
 import Debugger from '@paraview/lib/debugger';/* @dynamic end */
 
 /* @dynamic version */
-window.ParaWeb = {name:'@para-ui/core',version: '2.1.44', env: 'dev', buildTime: '6/28/2022, 7:12:53 PM'}
+window.ParaWeb = {name: '@para-ui/core', version: '2.1.44', env: 'dev', buildTime: '6/28/2022, 8:16:47 PM'}
 /* @dynamic end */
 
 const init = async (debug: Array<string> = []) => {
@@ -38,5 +37,5 @@ const init = async (debug: Array<string> = []) => {
 };
 
 /* @dynamic init */
-init(["http://192.168.7.27","http://192.168.3.1:10000","http://192.168.2.83:10000","http://10.10.2.48:10000","http://10.10.2.252:80"])
+init(["http://192.168.7.27", "http://192.168.3.1:10000", "http://192.168.2.83:10000", "http://10.10.2.48:10000", "http://10.10.2.252:80"])
 /* @dynamic end */

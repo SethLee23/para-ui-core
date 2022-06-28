@@ -1,5 +1,5 @@
-import {Moment} from 'moment';
-import momentGenerateConfig from 'rc-picker/lib/generate/moment';
+import {Dayjs} from 'dayjs';
+import dayjsGenerateConfig from 'rc-picker/es/generate/dayjs';
 
 export type {Value, RangeValue, NullableDateType} from './generatePicker';
 import generatePicker, {
@@ -8,12 +8,12 @@ import generatePicker, {
     RangePickerProps as BaseRangePickerProps,
 } from './generatePicker';
 
-export type DatePickerProps = PickerProps<Moment>;
-export type MonthPickerProps = Omit<PickerDateProps<Moment>, 'picker'>;
-export type WeekPickerProps = Omit<PickerDateProps<Moment>, 'picker'>;
-export type RangePickerProps = BaseRangePickerProps<Moment>;
+export type DatePickerProps = PickerProps<Dayjs>;
+export type MonthPickerProps = Omit<PickerDateProps<Dayjs>, 'picker'>;
+export type WeekPickerProps = Omit<PickerDateProps<Dayjs>, 'picker'>;
+export type RangePickerProps = BaseRangePickerProps<Dayjs>;
 import './style/index.scss';
 
-const DatePicker = generatePicker<Moment>(momentGenerateConfig);
+const DatePicker = generatePicker<Dayjs>(dayjsGenerateConfig);
 
 export default DatePicker;

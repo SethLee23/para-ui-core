@@ -15,9 +15,7 @@ import PickerButton from '../PickerButton';
 import PickerTag from '../PickerTag';
 import generateSinglePicker from './generateSinglePicker';
 import generateRangePicker from './generateRangePicker';
-// import zh_CN from "../lang/zh_CN";
-// import en_US from "../lang/en_US";
-import {Moment} from "moment";
+import { Dayjs } from 'dayjs';
 import {LabelTooltipProps} from "../../Label";
 
 type SizeType = 'small' | 'medium' | 'large' | undefined;
@@ -37,13 +35,12 @@ type InjectDefaultProps<Props, Type> = Omit<Props, | 'locale' | 'generateConfig'
     'nextIcon' | 'superPrevIcon' | 'superNextIcon'
     | 'hideHeader' | 'components' | 'value' | 'defaultValue'> & {
     locale?: 'zh' | 'en';
-    // locale?: PickerLocale;
     size?: SizeType;
     bordered?: boolean;
     error?: boolean;
     helperText?: React.ReactNode;
-    value?: Type extends 'range' ? RangeValue<Moment> : NullableDateType<Moment>;
-    defaultValue?: Type extends 'range' ? RangeValue<Moment> : NullableDateType<Moment>;
+    value?: Type extends 'range' ? RangeValue<Dayjs> : NullableDateType<Dayjs>;
+    defaultValue?: Type extends 'range' ? RangeValue<Dayjs> : NullableDateType<Dayjs>;
     /** 标题 */
     label?: ReactNode;
     /** 帮助提示信息 */
@@ -59,11 +56,6 @@ export const pickerFormatMap: { [index: string]: string } = {
     'week': 'YYYY-WW',
     'time': 'HH:mm:ss'
 };
-//国际化
-// export const ELocale: { [index: string]: PickerLocale } = {
-//     'zh': zh_CN,
-//     'en': en_US
-// };
 //国际化接口
 export type PickerLocale = {
     lang: RcPickerLocale & AdditionalPickerLocaleLangProps;

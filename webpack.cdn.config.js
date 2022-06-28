@@ -30,7 +30,7 @@ module.exports = {
         'react-dom': 'react-dom',
         '@para-ui/core/GlobalContext': '@para-ui/core/GlobalContext',
         '@para-ui/icons': '@para-ui/icons',
-        'moment': 'moment',
+        'dayjs': 'dayjs',
         '@paraview/lib': '@paraview/lib',
         '@paraview/lib/http': '@paraview/lib',
         '@paraview/lib/esso': '@paraview/lib',
