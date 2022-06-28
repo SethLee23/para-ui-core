@@ -10,10 +10,9 @@
   "scripts": {
     "ci": "npm ci --unsafe-perm && npm run build",
     "start": "node run dev && webpack serve --mode=development --config=webpack.config.js",
-    "build": "npm run build:css && npm run build:js && npm run build:cdn",
+    "build": "npm run build:js && npm run build:cdn",
     "build:docs": "node run && webpack --config=webpack.config.js",
-    "build:js": "webpack --mode=production --config=webpack.config.js && node ./scripts/extract-css.js",
-    "build:css": "webpack --config=webpack.extract.css.js",
+    "build:js": "webpack --mode=production --config=webpack.config.js",
     "build:cdn": "webpack --config=webpack.cdn.config.js",
     "npm:publish": "./publish.sh"
   },
