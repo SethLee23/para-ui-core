@@ -2,12 +2,9 @@
   .code-box-demo {
     .popConfirm-code {
       > div {
-        > span {
-          margin: 0 10px 10px 0;
-        }
-
         button {
           min-width: 110px;
+          margin: 0 10px 10px 0;
         }
 
         &:nth-child(1) {

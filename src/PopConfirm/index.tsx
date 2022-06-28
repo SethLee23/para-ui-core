@@ -62,6 +62,8 @@ export interface PopConfirmProps {
     bubble?: boolean;
     /**底部按钮*/
     actions?: ReactNode;
+    /** 关闭回调*/
+    onClose?: () => void;
 }
 
 //图标
@@ -95,7 +97,8 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
         controllable = false,
         showCancel = true,
         bubble = true,
-        actions
+        actions,
+        onClose
     } = props;
 
     const intl = useFormatMessage('PopConfirm', localeJson);
@@ -114,11 +117,19 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
     };
     //关闭
     const handleClose = () => {
-        if (!controllable) setInOpen(false);
+        if (!controllable) {
+            setInOpen(false);
+            onClose?.();
+        }
     };
     //tooltip vis
     const onVisibleChange = (vis: boolean) => {
-        if (!controllable) setInOpen(vis)
+        if (!controllable) {
+            setInOpen(vis);
+            if (!vis) onClose?.();
+        } else {
+            if (open) onClose?.();
+        }
     };
 
     useEffect(() => {
