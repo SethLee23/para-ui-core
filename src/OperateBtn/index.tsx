@@ -178,8 +178,6 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                         content={morePopoverContent()}
                         onVisibleChange={closeMore}
                         overlayClassName={handClassPopover()}
-                        //todo
-                        getPopupContainer={() => document.querySelector('.para-container-right') as any}
                     >
                         <Button.IconButton
                             variant={'text'}

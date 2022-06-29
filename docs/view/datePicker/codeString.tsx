@@ -5,9 +5,9 @@
  */
 export const basicDatePicker = `
 import DatePicker from '@para-ui/core/DatePicker';
-import {Moment} from 'moment';
+import {Dayjs} from 'dayjs';
 
-const onChange = (date: Moment | null, dateString: string) => {
+const onChange = (date: Dayjs | null, dateString: string) => {
     console.log(date, dateString);
 };
 
@@ -38,7 +38,7 @@ const {RangePicker} = DatePicker;
 
 export const formatDatePicker = `
 import DatePicker from '@para-ui/core/DatePicker';
-import moment, {Moment} from 'moment';
+import dayjs, {Dayjs} from 'dayjs';
 const {RangePicker} = DatePicker;
 
 const dateFormat = 'YYYY/MM/DD';
@@ -46,25 +46,25 @@ const weekFormat = 'MM/DD';
 const monthFormat = 'YYYY/MM';
 const dateFormatList = ['DD/MM/YYYY', 'DD/MM/YY'];
 
-const customFormat = (value: Moment) => \`custom format: \${value.format(dateFormat)}\`;
+const customFormat = (value: Dayjs) => \`custom format: \${value.format(dateFormat)}\`;
 
-const customWeekStartEndFormat = (value: Moment) =>
-    \`\${moment(value).startOf('week').format(weekFormat)} ~ \${moment(value).endOf('week').format(weekFormat)}\`;
+const customWeekStartEndFormat = (value: Dayjs) =>
+    \`\${dayjs(value).startOf('week').format(weekFormat)} ~ \${dayjs(value).endOf('week').format(weekFormat)}\`;
     
-<DatePicker defaultValue={moment('2015/01/01', dateFormat)} format={dateFormat}/>
-<DatePicker defaultValue={moment('01/01/2015', dateFormatList[0])} format={dateFormatList}/>
-<DatePicker defaultValue={moment('2015/01', monthFormat)} format={monthFormat} picker="month"/>
-<DatePicker defaultValue={moment()} format={customWeekStartEndFormat} picker="week"/>
+<DatePicker defaultValue={dayjs('2015/01/01', dateFormat)} format={dateFormat}/>
+<DatePicker defaultValue={dayjs('01/01/2015', dateFormatList[0])} format={dateFormatList}/>
+<DatePicker defaultValue={dayjs('2015/01', monthFormat)} format={monthFormat} picker="month"/>
+<DatePicker defaultValue={dayjs()} format={customWeekStartEndFormat} picker="week"/>
 <RangePicker
-    defaultValue={[moment('2015/01/01', dateFormat), moment('2015/01/01', dateFormat)]}
+    defaultValue={[dayjs('2015/01/01', dateFormat), dayjs('2015/01/01', dateFormat)]}
     format={dateFormat}
 />
-<DatePicker defaultValue={moment('2015/01/01', dateFormat)} format={customFormat}/>
+<DatePicker defaultValue={dayjs('2015/01/01', dateFormat)} format={customFormat}/>
 `;
 
 export const notSelectDatePicker = `
 import DatePicker from '@para-ui/core/DatePicker';
-import moment, {Moment} from 'moment';
+import dayjs, {Dayjs} from 'dayjs';
 const {RangePicker} = DatePicker;
 
 const range = (start: number, end: number) => {
@@ -75,8 +75,8 @@ const range = (start: number, end: number) => {
     return result;
 };
 
-const disabledDate = (current: Moment) => {
-    return current && current < moment().endOf('day');
+const disabledDate = (current: Dayjs) => {
+    return current && current < dayjs().endOf('day');
 };
 
 const disabledDateTime = () => {
@@ -87,7 +87,7 @@ const disabledDateTime = () => {
     };
 };
 
-const disabledRangeTime = (_: Moment | null, type: 'start' | 'end') => {
+const disabledRangeTime = (_: Dayjs | null, type: 'start' | 'end') => {
     if (type === 'start') {
         return {
             disabledHours: () => range(0, 60).splice(4, 20),
@@ -106,7 +106,7 @@ const disabledRangeTime = (_: Moment | null, type: 'start' | 'end') => {
     format="YYYY-MM-DD HH:mm:ss"
     disabledDate={disabledDate}
     disabledTime={disabledDateTime}
-    showTime={{defaultValue: moment('00:00:00', 'HH:mm:ss')}}
+    showTime={{defaultValue: dayjs('00:00:00', 'HH:mm:ss')}}
 />
 <DatePicker picker="month" disabledDate={disabledDate}/>
 <RangePicker disabledDate={disabledDate}/>
@@ -115,7 +115,7 @@ const disabledRangeTime = (_: Moment | null, type: 'start' | 'end') => {
     disabledTime={disabledRangeTime}
     showTime={{
         hideDisabledOptions: true,
-        defaultValue: [moment('00:00:00', 'HH:mm:ss'), moment('11:59:59', 'HH:mm:ss')],
+        defaultValue: [dayjs('00:00:00', 'HH:mm:ss'), dayjs('11:59:59', 'HH:mm:ss')],
     }}
     format="YYYY-MM-DD HH:mm:ss"
 />
@@ -123,19 +123,19 @@ const disabledRangeTime = (_: Moment | null, type: 'start' | 'end') => {
 
 export const presetRangePicker = `
 import DatePicker from '@para-ui/core/DatePicker';
-import moment from 'moment';
+import dayjs from 'dayjs';
 const {RangePicker} = DatePicker;
 
 <RangePicker
     ranges={{
-        Today: [moment(), moment()],
-        'This Month': [moment().startOf('month'), moment().endOf('month')],
+        Today: [dayjs(), dayjs()],
+        'This Month': [dayjs().startOf('month'), dayjs().endOf('month')],
     }}
 />
 <RangePicker
     ranges={{
-        Today: [moment(), moment()],
-        'This Month': [moment().startOf('month'), moment().endOf('month')],
+        Today: [dayjs(), dayjs()],
+        'This Month': [dayjs().startOf('month'), dayjs().endOf('month')],
     }}
     showTime
     format="YYYY/MM/DD HH:mm:ss"
@@ -144,12 +144,13 @@ const {RangePicker} = DatePicker;
 
 export const notOverSevenRangePicker = `
 import DatePicker from '@para-ui/core/DatePicker';
+import {Dayjs} from 'dayjs';
 const {RangePicker} = DatePicker;
 
 const [dates, setDates] = React.useState<any>([]);
 const [value, setValue] = React.useState<any>();
 
-const disabledDateNotOverSeven = (current: Moment) => {
+const disabledDateNotOverSeven = (current: Dayjs) => {
     if (!dates || dates.length === 0) {
         return false;
     }

@@ -42,7 +42,7 @@ const apiData: RowsData = [
     {
         name: 'defaultValue',
         desc: '默认时间',
-        type: 'moment'
+        type: 'dayjs'
     },
     {
         name: 'disabled',
@@ -152,12 +152,12 @@ const apiData: RowsData = [
     {
         name: 'value',
         desc: '当前时间',
-        type: 'moment'
+        type: 'dayjs'
     },
     {
         name: 'onChange',
         desc: '时间发生变化的回调',
-        type: 'function(time: moment, timeString: string): void'
+        type: 'function(time: dayjs, timeString: string): void'
     },
     {
         name: 'onOpenChange',

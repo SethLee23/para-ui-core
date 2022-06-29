@@ -13,13 +13,13 @@ import {
     extraFooterDatePicker
 } from './codeString';
 import apiData, {datePickerApiData, rangePickerApiData} from './api';
-import moment, {Moment} from 'moment';
+import dayjs, {Dayjs} from 'dayjs';
 import './index.scss';
 
 //datePicker
 const ParaDatePicker: FunctionComponent = () => {
     const {RangePicker} = DatePicker;
-    const onChange = (date: Moment | null, dateString: string) => {
+    const onChange = (date: Dayjs | null, dateString: string) => {
         console.log(date, dateString);
     };
     const dateFormat = 'YYYY/MM/DD';
@@ -27,10 +27,10 @@ const ParaDatePicker: FunctionComponent = () => {
     const monthFormat = 'YYYY/MM';
     const dateFormatList = ['DD/MM/YYYY', 'DD/MM/YY'];
 
-    const customFormat = (value: Moment) => `custom format: ${value.format(dateFormat)}`;
+    const customFormat = (value: Dayjs) => `custom format: ${value.format(dateFormat)}`;
 
-    const customWeekStartEndFormat = (value: Moment) =>
-        `${moment(value).startOf('week').format(weekFormat)} ~ ${moment(value)
+    const customWeekStartEndFormat = (value: Dayjs) =>
+        `${dayjs(value).startOf('week').format(weekFormat)} ~ ${dayjs(value)
             .endOf('week')
             .format(weekFormat)}`;
 
@@ -43,8 +43,8 @@ const ParaDatePicker: FunctionComponent = () => {
         return result;
     };
 
-    const disabledDate = (current: Moment) => {
-        return current && current < moment().endOf('day');
+    const disabledDate = (current: Dayjs) => {
+        return current && current < dayjs().endOf('day');
     };
     const disabledDateTime = () => {
         return {
@@ -53,7 +53,7 @@ const ParaDatePicker: FunctionComponent = () => {
             disabledSeconds: () => [55, 56],
         };
     };
-    const disabledRangeTime = (_: Moment | null, type: 'start' | 'end') => {
+    const disabledRangeTime = (_: Dayjs | null, type: 'start' | 'end') => {
         if (type === 'start') {
             return {
                 disabledHours: () => range(0, 60).splice(4, 20),
@@ -70,7 +70,7 @@ const ParaDatePicker: FunctionComponent = () => {
 
     const [dates, setDates] = React.useState<any>([]);
     const [value, setValue] = React.useState<any>();
-    const disabledDateNotOverSeven = (current: Moment) => {
+    const disabledDateNotOverSeven = (current: Dayjs) => {
         if (!dates || dates.length === 0) {
             return false;
         }
@@ -120,15 +120,15 @@ const ParaDatePicker: FunctionComponent = () => {
             </CodeBox>
             <CodeBox code={formatDatePicker} title={'日期格式'} description={'使用 format 属性，可以自定义日期显示格式。'}>
                 <section className={'datePicker-code'}>
-                    <DatePicker defaultValue={moment('2015/01/01', dateFormat)} format={dateFormat}/>
-                    <DatePicker defaultValue={moment('01/01/2015', dateFormatList[0])} format={dateFormatList}/>
-                    <DatePicker defaultValue={moment('2015/01', monthFormat)} format={monthFormat} picker="month"/>
-                    <DatePicker defaultValue={moment()} format={customWeekStartEndFormat} picker="week"/>
+                    <DatePicker defaultValue={dayjs('2015/01/01', dateFormat)} format={dateFormat}/>
+                    <DatePicker defaultValue={dayjs('01/01/2015', dateFormatList[0])} format={dateFormatList}/>
+                    <DatePicker defaultValue={dayjs('2015/01', monthFormat)} format={monthFormat} picker="month"/>
+                    <DatePicker defaultValue={dayjs()} format={customWeekStartEndFormat} picker="week"/>
                     <RangePicker
-                        defaultValue={[moment('2015/01/01', dateFormat), moment('2015/01/01', dateFormat)]}
+                        defaultValue={[dayjs('2015/01/01', dateFormat), dayjs('2015/01/01', dateFormat)]}
                         format={dateFormat}
                     />
-                    <DatePicker defaultValue={moment('2015/01/01', dateFormat)} format={customFormat}/>
+                    <DatePicker defaultValue={dayjs('2015/01/01', dateFormat)} format={customFormat}/>
                 </section>
             </CodeBox>
             <CodeBox code={notSelectDatePicker} title={'不可选择日期和时间'}
@@ -138,7 +138,7 @@ const ParaDatePicker: FunctionComponent = () => {
                         format="YYYY-MM-DD HH:mm:ss"
                         disabledDate={disabledDate}
                         disabledTime={disabledDateTime}
-                        showTime={{defaultValue: moment('00:00:00', 'HH:mm:ss')}}
+                        showTime={{defaultValue: dayjs('00:00:00', 'HH:mm:ss')}}
                     />
                     <DatePicker picker="month" disabledDate={disabledDate}/>
                     <RangePicker disabledDate={disabledDate}/>
@@ -147,7 +147,7 @@ const ParaDatePicker: FunctionComponent = () => {
                         disabledTime={disabledRangeTime}
                         showTime={{
                             hideDisabledOptions: true,
-                            defaultValue: [moment('00:00:00', 'HH:mm:ss'), moment('11:59:59', 'HH:mm:ss')],
+                            defaultValue: [dayjs('00:00:00', 'HH:mm:ss'), dayjs('11:59:59', 'HH:mm:ss')],
                         }}
                         format="YYYY-MM-DD HH:mm:ss"
                     />
@@ -158,14 +158,14 @@ const ParaDatePicker: FunctionComponent = () => {
                 <section className={'datePicker-code'}>
                     <RangePicker
                         ranges={{
-                            Today: [moment(), moment()],
-                            'This Month': [moment().startOf('month'), moment().endOf('month')],
+                            Today: [dayjs(), dayjs()],
+                            'This Month': [dayjs().startOf('month'), dayjs().endOf('month')],
                         }}
                     />
                     <RangePicker
                         ranges={{
-                            Today: [moment(), moment()],
-                            'This Month': [moment().startOf('month'), moment().endOf('month')],
+                            Today: [dayjs(), dayjs()],
+                            'This Month': [dayjs().startOf('month'), dayjs().endOf('month')],
                         }}
                         showTime
                         format="YYYY/MM/DD HH:mm:ss"

@@ -1004,8 +1004,6 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 content={morePopoverContent()}
                 onVisibleChange={handleCloseMore}
                 overlayClassName={handleClassMorePopover()}
-                //todo
-                getPopupContainer={() => document.querySelector('.para-container-right') as any}
             >
                 <div
                     className="select-content"
@@ -1169,8 +1167,6 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 trigger={['click']}
                 overlay={<>{SelectPopoverMemo}</>}
                 overlayClassName={handleClassPopover()}
-                //todo
-                getPopupContainer={() => document.querySelector('.para-container-right') as any}
             >
                 {ContentMemo}
             </Dropdown>
