@@ -10,8 +10,6 @@ import {getStringInNumber, handGetReqParams, requestFunc} from "./util";
 import TableHead from "./tableHead";
 import TableBody from "./tableBody";
 import TablePagination from "./tablePagination";
-import Button from "../Button";
-import SolidArrowDown from "@para-ui/icons/DownTriangleF";
 import TableContainer from "./tableContainer";
 import TableElement from "./tableElement";
 import Loading from "../Loading";
@@ -28,7 +26,9 @@ interface TableConstDataProps {
     /** 请求定时器 */
     reqTimer?: any;
     /** 所有标头对象 */
-    headDataJson?: any
+    headDataJson?: any;
+    /** 清楚loading定时器 */
+    loadingTimer?: any
 }
 
 const Table: FunctionComponent<TableProps> = (props: TableProps) => {
@@ -83,7 +83,8 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         onClickColumns,
         className,
         style,
-        beyondText = true
+        beyondText = true,
+        loading
     } = props;
     const [pageCom, setPageCom] = useState<number | null>(null); // 页数
     const [pagePagination, setPagePagination] = useState<number | null>(null); // 分页显示的页数
@@ -119,9 +120,19 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         window.addEventListener('resize', changeResize);
         return () => {
             clearTimeout(constData.reqTimer);
+            clearTimeout(constData.loadingTimer);
             window.removeEventListener('resize', changeResize);
         }
     }, [])
+
+    useEffect(() => {
+        if (loading !== undefined) {
+            clearTimeout(constData.loadingTimer);
+            constData.loadingTimer = setTimeout(() => {
+                setLoadState(loading);
+            }, 50)
+        }
+    }, [loading])
 
     useEffect(() => {
         setLoadMoreUrl(Boolean(loadMore && url));
@@ -270,7 +281,7 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                     // 不分页
                     setNowPageData(dataT);
                 }
-                setLoadState(false);
+                if (props.loading === undefined) setLoadState(false);
             }
         }, 50)
     }, [pageCom, sizeCom, orderTypeArr, orderFieldArr, refresh, data, selectFilterCom, search, url, refreshCom])
@@ -498,12 +509,12 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
      * @param obj {ReqProps} 请求信息
      */
     const requestData = async (obj: ReqProps) => {
-        setLoadState(true);
+        if (props.loading === undefined) setLoadState(true);
         Cancel(reqId);
         obj.uuid = reqId;
         let {data, err}: any = await requestFunc(obj);
         if (err) {
-            setLoadState(false);
+            if (props.loading === undefined) setLoadState(false);
             // cancel的接口不清除上次展示的数据
             if (!err.__CANCEL__) {
                 setRowData([]);
@@ -517,13 +528,13 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 if (handData) {
                     if (handData.data) handData = handData.data;
                     handReqData(handData);
-                    setLoadState(false);
+                    if (props.loading === undefined) setLoadState(false);
                 }
             })
         } else {
             if (data.data) data = data.data;
             handReqData(data);
-            setLoadState(false);
+            if (props.loading === undefined) setLoadState(false);
         }
     }
 
