@@ -79,7 +79,6 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
     } = props;
     const [openMoreCom, setOpenMoreCom] = useState<boolean>(false); // 显示更多
     const [loadingInside, setLoadingInside] = useState<{ [name: string | number]: boolean }>({}); // 内部loading
-    const boxDom: any = useRef<any>();
 
     // 点击选项
     const clickItem = (item: OperateBtnListProps, index: number) => async (e: any) => {
@@ -113,7 +112,8 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
     }
 
     // 关闭显示更多
-    const closeMore = () => {
+    const closeMore = (bol?: boolean) => {
+        if (bol) return;
         setOpenMoreCom(false);
     }
 
@@ -136,10 +136,9 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
         return str;
     }
 
-    const MoreMemo = useMemo(() => {
-        if (!boxDom.current) return null;
-        const posDom = boxDom.current.querySelector('.paraui-operate-btn-more');
+    const morePopoverContent = () => {
         const arr: OperateBtnListProps[] = list?.slice(showNum, list?.length) || [];
+
         const handPopoverClass = (item: OperateBtnListProps) => {
             let str: string = 'paraui-operate-btn-list-item';
             if (item.disabled) str += ' paraui-operate-btn-list-item-disabled';
@@ -147,61 +146,53 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
             if (item.className) str += ' ' + className;
             return str;
         }
+
         return (
-            openMoreCom && (
-                <Popover
-                    open={openMoreCom}
-                    anchorEl={posDom}
-                    onClose={closeMore}
-                    anchorOrigin={{
-                        vertical: 'bottom',
-                        horizontal: 'right',
-                    }}
-                    transformOrigin={{
-                        vertical: 'top',
-                        horizontal: 'right',
-                    }}
-                    className={handClassPopover()}
-                >
-                    <div className="paraui-operate-btn-list">
-                        {
-                            arr.map((item: OperateBtnListProps, index: number) => {
-                                return (
-                                    <div
-                                        className={handPopoverClass(item)}
-                                        key={index}
-                                        onClick={clickItem(item, index + showNum)}
-                                        style={style}
-                                    >
-                                        <AutoTips>{item.label || item.toolTipTitle}</AutoTips>
-                                    </div>
-                                )
-                            })
-                        }
-                    </div>
-                </Popover>
-            )
+            <div className="paraui-operate-btn-list">
+                {
+                    arr.map((item: OperateBtnListProps, index: number) => {
+                        return (
+                            <div
+                                className={handPopoverClass(item)}
+                                key={index}
+                                onClick={clickItem(item, index + showNum)}
+                                style={style}
+                            >
+                                <AutoTips>{item.label || item.toolTipTitle}</AutoTips>
+                            </div>
+                        )
+                    })
+                }
+            </div>
         )
-    }, [openMoreCom, boxDom, list])
+    }
 
     // 更多按钮
     const moreRender = () => {
         return <>
             {
                 list && list.length > showNum && (
-                    <Button.IconButton
-                        variant={'text'}
-                        toolTipTitle={'更多'}
-                        TooltipProps={
-                            {
-                                placement
-                            }
-                        }
-                        onClick={clickMore}
-                        className={'paraui-operate-btn-more'}
+                    <Popover
+                        placement="bottom-end"
+                        visible={openMoreCom}
+                        content={morePopoverContent()}
+                        onVisibleChange={closeMore}
+                        overlayClassName={handClassPopover()}
                     >
-                        <More />
-                    </ Button.IconButton>
+                        <Button.IconButton
+                            variant={'text'}
+                            toolTipTitle={!openMoreCom && '更多'}
+                            TooltipProps={
+                                {
+                                    placement
+                                }
+                            }
+                            onClick={clickMore}
+                            className={'paraui-operate-btn-more'}
+                        >
+                            <More />
+                        </ Button.IconButton>
+                    </Popover>
                 )
             }
         </>
@@ -215,7 +206,7 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
     }
 
     return (
-        <div className={handClass()} style={style} ref={boxDom}>
+        <div className={handClass()} style={style}>
             {
                 list?.map((item: OperateBtnListProps, index: number) => {
                     let bol: boolean = true;
@@ -259,8 +250,6 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
             }
             {/* 更多 */}
             {moreRender()}
-            {/* 更多弹窗 */}
-            {MoreMemo}
         </div>
     )
 }

@@ -50,51 +50,51 @@ export default function getPlacements(config: PlacementsConfig) {
     const placementMap: BuildInPlacements = {
         left: {
             points: ['cr', 'cl'],
-            offset: [-4, 0],
+            offset: [-8, 0],
         },
         right: {
             points: ['cl', 'cr'],
-            offset: [4, 0],
+            offset: [8, 0],
         },
         top: {
             points: ['bc', 'tc'],
-            offset: [0, -4],
+            offset: [0, -8],
         },
         bottom: {
             points: ['tc', 'bc'],
-            offset: [0, 4],
+            offset: [0, 8],
         },
         topLeft: {
             points: ['bl', 'tc'],
-            offset: [-(horizontalArrowShift + arrowWidth), -4],
+            offset: [-(horizontalArrowShift + arrowWidth), -8],
         },
         leftTop: {
             points: ['tr', 'cl'],
-            offset: [-4, -(verticalArrowShift + arrowWidth)],
+            offset: [-8, -(verticalArrowShift + arrowWidth)],
         },
         topRight: {
             points: ['br', 'tc'],
-            offset: [horizontalArrowShift + arrowWidth, -4],
+            offset: [horizontalArrowShift + arrowWidth, -8],
         },
         rightTop: {
             points: ['tl', 'cr'],
-            offset: [4, -(verticalArrowShift + arrowWidth)],
+            offset: [8, -(verticalArrowShift + arrowWidth)],
         },
         bottomRight: {
             points: ['tr', 'bc'],
-            offset: [horizontalArrowShift + arrowWidth, 4],
+            offset: [horizontalArrowShift + arrowWidth, 8],
         },
         rightBottom: {
             points: ['bl', 'cr'],
-            offset: [4, verticalArrowShift + arrowWidth],
+            offset: [8, verticalArrowShift + arrowWidth],
         },
         bottomLeft: {
             points: ['tl', 'bc'],
-            offset: [-(horizontalArrowShift + arrowWidth), 4],
+            offset: [-(horizontalArrowShift + arrowWidth), 8],
         },
         leftBottom: {
             points: ['br', 'cl'],
-            offset: [-4, verticalArrowShift + arrowWidth],
+            offset: [-8, verticalArrowShift + arrowWidth],
         },
     };
     Object.keys(placementMap).forEach(key => {
@@ -106,6 +106,7 @@ export default function getPlacements(config: PlacementsConfig) {
             }
             : {
                 ...placements[key],
+                offset: getAlignOffset(key as any).offset,
                 overflow: getOverflowOptions(autoAdjustOverflow),
             };
 
@@ -128,7 +129,7 @@ const splitObject = (obj: any, keys: string[]) => {
 
 export function getDisabledCompatibleChildren(child: React.ReactNode) {
     let element = React.isValidElement(child) ? child : <span>{child}</span>;
-    if ((element.type === 'button' && element.props.disabled) || (element.props.disabled || element.props.loading)) {
+    if (element.type === 'button' && element.props.disabled) {
         const {picked, omitted} = splitObject(element.props.style, [
             'position',
             'left',
@@ -195,7 +196,7 @@ export function getAlignOffset(place: TooltipPlacement) {
             offset: [0, 8]
         },
         topLeft: {
-            offset: [0, -8]
+            offset: [0, -8],
         },
         leftTop: {
             offset: [-8, 0]

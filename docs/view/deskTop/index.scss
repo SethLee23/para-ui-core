@@ -1,0 +1,15 @@
+.paraui-auto-box-demo {
+  .paraui-auto-box {
+    & > button {
+      margin-right: 10px;
+    }
+  }
+
+  .custom-parui-auto-box {
+    display: flex;
+
+    .paraui-auto-box {
+      width: calc(100% - 70px);
+    }
+  }
+}

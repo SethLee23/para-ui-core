@@ -41,16 +41,13 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         changeFilter,
         operate,
         showColumns,
-        hideShowColumns,
-        outsideShowColumns,
         fixedTable,
         posFixed,
         beyondText
     } = props;
     const [indeterminate, setIndeterminate] = useState<boolean>(false); // 半选中
     const [checked, setChecked] = useState<boolean>(false); // 选中
-    const [anchorElColums, setAnchorElColums] = useState<HTMLTableCellElement | HTMLButtonElement | null>(null); // 显示列定位元素
-    const [anchorElFilter, setAnchorElFilter] = useState<HTMLSpanElement | null>(null); // 过滤定位元素
+    const [anchorElColums, setAnchorElColums] = useState<HTMLTableCellElement | null>(null); // 显示列定位元素
     const [headDataJson, setHeadDataJson] = useState<any>({}); // 显示列json
     const [filterHead, setFilterHead] = useState<any>({}); // 过滤项当前表头数据
     const [selectFilterCom, setSelectFilterCom] = useState<any>({}); // 过滤项当前选中值
@@ -91,10 +88,6 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             setSelectFilterCom(DeepClone(selectFilter));
     }, [selectFilter])
 
-    useEffect(() => {
-        if (showColumns === 'outside' && outsideShowColumns !== undefined) setAnchorElColums(outsideShowColumns);
-    }, [outsideShowColumns])
-
     /**
      * 表格排序
      * @param name 排序列
@@ -124,11 +117,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     }
 
     // 点击隐藏选择列
-    const clickHideColums = () => {
-        if (showColumns === 'outside') {
-            hideShowColumns && hideShowColumns();
-            return;
-        }
+    const clickHideColums = (bol: boolean) => {
+        if (bol) return;
         setAnchorElColums(null);
     }
 
@@ -167,14 +157,13 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
      */
     const clickShowFilter = (headCell: HeadDataProps) => (event: React.MouseEvent<HTMLSpanElement>) => {
         setFilterHead(headCell)
-        setAnchorElFilter(event.currentTarget);
         setSelectFilterCom({...selectFilter});
     }
 
     // 点击隐藏过滤
-    const clickHideFilter = () => {
+    const clickHideFilter = (bol: boolean) => {
+        if (bol) return;
         setFilterHead({});
-        setAnchorElFilter(null);
         setSelectFilterCom({...selectFilter});
     }
 
@@ -210,7 +199,6 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         if (type === 'confirm') {
             // 确定
             changeFilter && changeFilter({...selectFilterCom});
-            setAnchorElFilter(null);
             setFilterHead({});
         } else {
             // 重置
@@ -310,6 +298,48 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         }
     }, [expandable, posFixed])
 
+    // 过滤弹窗内容
+    const filterPopoverContent = () => {
+        return (
+            <div className="filter-select">
+                <div className="filter-select-box">
+                    {
+                        (() => {
+                            const arr: any[] = filterHead.enums || [];
+                            const name: string = filterHead.name;
+                            const filterValue: any[] = selectFilterCom[name] || [];
+                            return arr.map((item: any, index: number) => {
+                                const checked: boolean = filterValue.indexOf(item.value) !== -1;
+                                return (
+                                    <div
+                                        key={index}
+                                        onClick={clickFilter(item)}
+                                        className={checked ? 'filter-select-item filter-select-item-select' : 'filter-select-item'}
+                                    >
+                                        <Checkbox
+                                            checked={checked}
+                                        />
+                                        <span>
+                                                <AutoTips>{item.displayName}</AutoTips>
+                                            </span>
+                                    </div>
+                                )
+                            })
+                        })()
+                    }
+                </div>
+                <div className="filter-select-footer">
+                    {/* 清空 */}
+                    <Button onClick={filterFunc('reset')}
+                        variant="outlined">{intl({id: 'empty'})}</Button>
+                    {/* 确定 */}
+                    <Button onClick={filterFunc('confirm')}
+                        variant="outlined">{intl({id: 'determine'})}</Button>
+                </div>
+            </div>
+        )
+    }
+
     // 内容列memo
     const TableContentMemo = useMemo(() => {
         // 处理过滤的class
@@ -348,6 +378,25 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             }
             return {...json, ...item.style};
         }
+        // 处理过滤
+        const handFilterPopover = (item: HeadDataProps) => {
+            return (
+                <Popover
+                    placement="bottom-end"
+                    visible={filterHead.name === item.name}
+                    content={filterPopoverContent()}
+                    onVisibleChange={clickHideFilter}
+                    overlayClassName={'paraui-filter-popover paraui-scrollbar-small'}
+                >
+                     <span
+                         className={handFilterClass(item)}
+                         onClick={clickShowFilter(item)}
+                     >
+                         <Screen />
+                     </span>
+                </Popover>
+            )
+        }
         return (
             headData.map((headCell: HeadDataProps, index: number) => (
                 <TableCell
@@ -373,20 +422,13 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         </div>
                         {/* 过滤 */}
                         {
-                            filter && headCell.name && headCell.filter && (
-                                <span
-                                    className={handFilterClass(headCell)}
-                                    onClick={clickShowFilter(headCell)}
-                                >
-                                    <Screen />
-                                </span>
-                            )
+                            filter && headCell.name && headCell.filter && handFilterPopover(headCell)
                         }
                     </div>
                 </TableCell>
             ))
         )
-    }, [headData, sortTable, filter, orderFieldArr, orderTypeArr, align, filterHead, selectFilterCom, beyondText])
+    }, [headData, sortTable, filter, orderFieldArr, orderTypeArr, align, filterHead, selectFilterCom, beyondText, selectFilter])
 
     // 操作栏memo
     const TableOperateMemo = useMemo(() => {
@@ -427,6 +469,42 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         }
     }, [operate, align, posFixed, showColumns, posFixed, beyondText])
 
+    // 显示列弹窗内容
+    const showListContent = () => {
+        return (
+            <div className="show-colums-select">
+                <div className="show-colums-select-box">
+                    {
+                        showList.map((item: any, index: number) => {
+                            const checked: boolean = Boolean(headDataJson[item.name]);
+                            return (
+                                <div
+                                    key={index}
+                                    onClick={clickColumsList(item)}
+                                    className={checked ? 'show-colums-select-item  show-colums-select-item-select' : 'show-colums-select-item'}
+                                >
+                                    <Checkbox
+                                        checked={checked}
+                                    />
+                                    <span>
+                                            <AutoTips>{item.label}</AutoTips>
+                                        </span>
+                                </div>
+                            )
+                        })
+                    }
+                </div>
+                <div className="show-colums-select-footer">
+                    {/* 恢复默认 */}
+                    <Button
+                        variant="outlined"
+                        onClick={resetShowList}
+                    >{intl({id: 'restoreDefault'})}</Button>
+                </div>
+            </div>
+        )
+    }
+
     // 显示列memo
     const TableShowList = useMemo(() => {
         const handCls = (): string => {
@@ -437,129 +515,30 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             return str;
         }
         return (
-            showColumns === 'inside' && <TableCell
-                align="center"
-                className={handCls()}
-                onClick={clickShowColums}
-            >
-                <Panel />
-            </TableCell>
+            showColumns === 'inside' && (
+                <Popover
+                    placement="bottom-end"
+                    visible={Boolean(anchorElColums)}
+                    content={showListContent()}
+                    onVisibleChange={clickHideColums}
+                    overlayClassName={'paraui-table-show-colums-popover paraui-scrollbar-small'}
+                >
+                    <TableCell
+                        align="center"
+                        className={handCls()}
+                        onClick={clickShowColums}
+                    >
+                        <Panel />
+                    </TableCell>
+                </Popover>
+            )
         )
-    }, [showColumns, posFixed, operate])
-
-    // 显示列弹窗
-    const ShowListPopover = useMemo(() => {
-        return (
-            showColumns && <Popover
-                open={Boolean(anchorElColums)}
-                anchorEl={anchorElColums}
-                onClose={clickHideColums}
-                anchorOrigin={{
-                    vertical: 'bottom',
-                    horizontal: 'right',
-                }}
-                transformOrigin={{
-                    vertical: 'top',
-                    horizontal: 'right',
-                }}
-                className={'paraui-table-show-colums-popover paraui-scrollbar-small'}
-            >
-                <div className="show-colums-select">
-                    <div className="show-colums-select-box">
-                        {
-                            showList.map((item: any, index: number) => {
-                                const checked: boolean = Boolean(headDataJson[item.name]);
-                                return (
-                                    <div
-                                        key={index}
-                                        onClick={clickColumsList(item)}
-                                        className={checked ? 'show-colums-select-item  show-colums-select-item-select' : 'show-colums-select-item'}
-                                    >
-                                        <Checkbox
-                                            checked={checked}
-                                        />
-                                        <span>
-                                            <AutoTips>{item.label}</AutoTips>
-                                        </span>
-                                    </div>
-                                )
-                            })
-                        }
-                    </div>
-                    <div className="show-colums-select-footer">
-                        {/* 恢复默认 */}
-                        <Button
-                            variant="outlined"
-                            onClick={resetShowList}
-                        >{intl({id: 'restoreDefault'})}</Button>
-                    </div>
-                </div>
-            </Popover>
-        )
-    }, [anchorElColums, showList, headDataJson, showColumns])
-
-    // 过滤弹窗
-    const FilterPopover = useMemo(() => {
-        return (
-            filter && <Popover
-                open={Boolean(anchorElFilter)}
-                anchorEl={anchorElFilter}
-                onClose={clickHideFilter}
-                anchorOrigin={{
-                    vertical: 'bottom',
-                    horizontal: 'right',
-                }}
-                transformOrigin={{
-                    vertical: 'top',
-                    horizontal: 'right',
-                }}
-                className={'paraui-filter-popover paraui-scrollbar-small'}
-            >
-                <div className="filter-select">
-                    <div className="filter-select-box">
-                        {
-                            (() => {
-                                const arr: any[] = filterHead.enums || [];
-                                const name: string = filterHead.name;
-                                const filterValue: any[] = selectFilterCom[name] || [];
-                                return arr.map((item: any, index: number) => {
-                                    const checked: boolean = filterValue.indexOf(item.value) !== -1;
-                                    return (
-                                        <div
-                                            key={index}
-                                            onClick={clickFilter(item)}
-                                            className={checked ? 'filter-select-item filter-select-item-select' : 'filter-select-item'}
-                                        >
-                                            <Checkbox
-                                                checked={checked}
-                                            />
-                                            <span>
-                                                <AutoTips>{item.displayName}</AutoTips>
-                                            </span>
-                                        </div>
-                                    )
-                                })
-                            })()
-                        }
-                    </div>
-                    <div className="filter-select-footer">
-                        {/* 清空 */}
-                        <Button onClick={filterFunc('reset')}
-                            variant="outlined">{intl({id: 'empty'})}</Button>
-                        {/* 确定 */}
-                        <Button onClick={filterFunc('confirm')}
-                            variant="outlined">{intl({id: 'determine'})}</Button>
-                    </div>
-                </div>
-            </Popover>
-        )
-    }, [anchorElFilter, selectFilter, filterHead, selectFilterCom, filter])
+    }, [showColumns, posFixed, operate, anchorElColums, showList, headDataJson])
 
     // 处理class
     const handClass = (): string => {
         let str: string = 'table-head';
         if (showColumns === 'inside') str += ' table-head-inside';
-        if (showColumns === 'outside') str += ' table-head-outside';
         if (!fixedTable) str += ' table-head-scroll';
         // 没有 复选框,单选框,展开 按钮
         if (!check && !radio && !expandable) str += ' table-head-no-btn';
@@ -583,10 +562,6 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 {TableOperateMemo}
                 {/* 显示列 */}
                 {TableShowList}
-                {/* 显示列弹窗 */}
-                {ShowListPopover}
-                {/* 过滤弹框 */}
-                {FilterPopover}
             </TableRow>
         </TableHeadElement>
     )

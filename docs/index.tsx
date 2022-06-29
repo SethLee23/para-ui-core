@@ -6,7 +6,6 @@ import {SnackSDK} from '@para-snack/core';
 import {Context} from '@paraview/lib';
 import App from "./App";
 
-// import '@para-ui/core/style.css';
 import './styles/index.scss';
 
 /* @dynamic debug */
@@ -14,7 +13,7 @@ import './styles/index.scss';
 import Debugger from '@paraview/lib/debugger';/* @dynamic end */
 
 /* @dynamic version */
-window.ParaWeb = {name:'@para-ui/core',version: '2.1.44', env: 'dev', buildTime: '6/27/2022, 4:18:11 PM'}
+window.ParaWeb = {name:'@para-ui/core',version: '2.1.44', env: 'dev', buildTime: '6/28/2022, 8:52:38 PM'}
 /* @dynamic end */
 
 const init = async (debug: Array<string> = []) => {

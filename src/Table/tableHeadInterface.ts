@@ -24,8 +24,4 @@ export interface TableHeadProps extends TableHeadBodyPublicProps {
     selectFilter: any;
     /** 改变过滤 */
     changeFilter?: (val: any) => void;
-    /** 外部显示列,隐藏事件 */
-    hideShowColumns?: () => void;
-    /** 外部显示列,定位元素 */
-    outsideShowColumns?: HTMLButtonElement | null;
 }

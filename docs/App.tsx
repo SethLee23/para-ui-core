@@ -11,6 +11,7 @@ import {Message} from 'src/Message';
 import {Confirm} from 'src/Modal';
 import {SnackSDK} from "@para-snack/core";
 import Interceptors from './config/interceptors';
+import 'dayjs/locale/zh-cn';
 
 // 全局拦截器
 Interceptors(Message);

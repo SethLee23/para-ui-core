@@ -42,7 +42,7 @@ const apiData: RowsData = [
     {
         name: 'dateRender',
         desc: '自定义日期单元格的内容',
-        type: `(currentDate: moment, today: moment) => React.ReactNode`
+        type: `(currentDate: dayjs, today: dayjs) => React.ReactNode`
     },
     {
         name: 'disabled',
@@ -53,7 +53,7 @@ const apiData: RowsData = [
     {
         name: 'disabledDate',
         desc: '不可选择的日期',
-        type: '(currentDate: moment) => boolean'
+        type: '(currentDate: dayjs) => boolean'
     },
     {
         name: 'dropdownClassName',
@@ -139,12 +139,12 @@ export const datePickerApiData: RowsData = [
     {
         name: 'defaultPickerValue',
         desc: '默认面板日期',
-        type: 'moment'
+        type: 'dayjs'
     },
     {
         name: 'defaultValue',
         desc: '默认日期，如果开始时间或结束时间为 null 或者 undefined，日期范围将是一个开区间',
-        type: 'moment'
+        type: 'dayjs'
     },
     {
         name: 'disabledTime',
@@ -153,8 +153,8 @@ export const datePickerApiData: RowsData = [
     },
     {
         name: 'format',
-        desc: '设置日期格式，为数组时支持多格式匹配，展示以第一个为准。配置参考 moment.js',
-        type: `string | (value: moment) => string | (string | (value: moment) => string)[]`,
+        desc: '设置日期格式，为数组时支持多格式匹配，展示以第一个为准。配置参考 dayjs.js',
+        type: `string | (value: dayjs) => string | (string | (value: dayjs) => string)[]`,
         default: 'YYYY-MM-DD'
     },
     {
@@ -165,8 +165,8 @@ export const datePickerApiData: RowsData = [
     {
         name: 'showTime.defaultValue',
         desc: '设置用户选择日期时默认的时分秒',
-        type: 'moment',
-        default: 'moment()'
+        type: 'dayjs',
+        default: 'dayjs()'
     },
     {
         name: 'showToday',
@@ -177,12 +177,12 @@ export const datePickerApiData: RowsData = [
     {
         name: 'value',
         desc: '日期',
-        type: 'moment'
+        type: 'dayjs'
     },
     {
         name: 'onChange',
         desc: '时间发生变化的回调',
-        type: 'function(date: moment, dateString: string)',
+        type: 'function(date: dayjs, dateString: string)',
     },
     {
         name: 'onOk',
@@ -200,17 +200,17 @@ export const rangePickerApiData: RowsData = [
     {
         name: 'dateRender',
         desc: '自定义日期单元格的内容',
-        type: '(currentDate: moment, today: moment, info: { range: start | end }) => React.ReactNode'
+        type: '(currentDate: dayjs, today: dayjs, info: { range: start | end }) => React.ReactNode'
     },
     {
         name: 'defaultPickerValue',
         desc: '默认面板日期',
-        type: 'moment[]'
+        type: 'dayjs[]'
     },
     {
         name: 'defaultValue',
         desc: '默认日期',
-        type: 'moment[]'
+        type: 'dayjs[]'
     },
     {
         name: 'disabled',
@@ -220,7 +220,7 @@ export const rangePickerApiData: RowsData = [
     {
         name: 'disabledTime',
         desc: '不可选择的时间',
-        type: 'function(date: moment, partial: start | end)'
+        type: 'function(date: dayjs, partial: start | end)'
     },
     {
         name: 'format',
@@ -231,7 +231,7 @@ export const rangePickerApiData: RowsData = [
     {
         name: 'ranges',
         desc: '预设时间范围快捷选择',
-        type: '{ [range: string]: moment[] } | { [range: string]: () => moment[] }'
+        type: '{ [range: string]: dayjs[] } | { [range: string]: () => dayjs[] }'
     },
     {
         name: 'separator',
@@ -241,23 +241,23 @@ export const rangePickerApiData: RowsData = [
     {
         name: 'showTime.defaultValue',
         desc: '设置用户选择日期时默认的时分秒',
-        type: 'moment[]',
-        default: '[moment(), moment()]'
+        type: 'dayjs[]',
+        default: '[dayjs(), dayjs()]'
     },
     {
         name: 'value',
         desc: '日期',
-        type: 'moment[]'
+        type: 'dayjs[]'
     },
     {
         name: 'onCalendarChange',
         desc: '待选日期发生变化的回调',
-        type: 'function(dates: [moment, moment], dateStrings: [string, string], info: { range:start|end })',
+        type: 'function(dates: [dayjs, dayjs], dateStrings: [string, string], info: { range:start|end })',
     },
     {
         name: 'onChange',
         desc: '日期范围发生变化的回调',
-        type: 'function(dates: [moment, moment], dateStrings: [string, string])',
+        type: 'function(dates: [dayjs, dayjs], dateStrings: [string, string])',
     }
 ];
 

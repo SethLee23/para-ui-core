@@ -5,11 +5,12 @@
  */
 import React, {FunctionComponent, useState, useEffect, ReactNode, useMemo} from 'react';
 import TextField from '../TextField';
+import HelperText from '../HelperText';
 import MultiBox from '../MultiBox';
 import {LabelTooltipProps} from "../Label";
 import Popover from '../Popover';
 import Application from "@para-ui/icons/Application";
-import {UUID, ArrayToObject, GetLanguage} from '@paraview/lib';
+import {ArrayToObject, GetLanguage} from '@paraview/lib';
 import './index.scss';
 
 interface valueProps {
@@ -73,8 +74,6 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
         disabled = false
     } = props;
     const [open, setOpen] = useState<boolean>(false); // 打开弹窗
-    const [anchorEl, setAnchorEl] = useState<any>(null); // 弹窗定位元素
-    const [classOne] = useState<string>('input-lang-' + UUID()); // 组件唯一class
     const [lang] = useState<string>(GetLanguage() || 'zh'); // 当前语言
     const [valueCom, setValueCom] = useState<valueProps>({});
     const [valueListLang, setValueListLang] = useState<valueProps[]>([]);
@@ -143,14 +142,12 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
 
     /** 点击国际化图标 */
     const clickAfter = () => {
-        const dom: any = document.querySelector('.' + classOne + ' .text-field-content-after');
-        setAnchorEl(dom);
         setOpen(true);
     }
 
     /** 关闭弹窗 */
-    const handleClose = () => {
-        setAnchorEl(null);
+    const handleClose = (bol?: boolean) => {
+        if (bol) return
         setOpen(false);
         // 向外抛值
         const json: any = {};
@@ -186,37 +183,22 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
         return str;
     }
 
-    /** 弹窗列表 */
-    const LangListPopover = useMemo(() => {
+    /** 弹窗列表内容 */
+    const langListPopoverContent = () => {
         return (
-            <Popover
-                open={open}
-                anchorEl={anchorEl}
-                onClose={handleClose}
-                anchorOrigin={{
-                    vertical: 'bottom',
-                    horizontal: 'right',
-                }}
-                transformOrigin={{
-                    vertical: 'top',
-                    horizontal: 'right',
-                }}
-                className={popoverHandClass()}
-            >
-                <div className="input-lang-list">
-                    <MultiBox
-                        size={size}
-                        disabled={disabled}
-                        value={valueListLang}
-                        onChange={changeListLang}
-                        fetchSuggestionsKey={fetchSuggestionsKey}
-                        placeholderKey={placeholderKey}
-                        placeholderValue={placeholderValue}
-                    />
-                </div>
-            </Popover>
+            <div className="input-lang-list">
+                <MultiBox
+                    size={size}
+                    disabled={disabled}
+                    value={valueListLang}
+                    onChange={changeListLang}
+                    fetchSuggestionsKey={fetchSuggestionsKey}
+                    placeholderKey={placeholderKey}
+                    placeholderValue={placeholderValue}
+                />
+            </div>
         )
-    }, [open, popoverClassName, valueListLang, placeholderKey, placeholderValue, lang, langList, size, disabled])
+    }
 
     /**
      * 处理class
@@ -224,30 +206,37 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
      */
     const handClass = (): string => {
         let str: string = 'paraui-input-lang input-lang';
-        str += ' ' + classOne;
         if (size) str += ' input-lang-' + size;
+        if (error) str += ' paraui-input-lang-error';
         if (className) str += ' ' + className;
         return str;
     }
 
     return (
         <div className={handClass()} style={style}>
-            <TextField
-                size={size}
-                error={error}
-                disabled={disabled}
-                required={required}
-                helperText={helperText}
-                label={label}
-                labelTooltip={labelTooltip}
-                placeholder={placeholder}
-                value={valueCom[lang]}
-                addonAfter={AddonAfterMemo}
-                addonBefore={AddonBeforeMemo}
-                onClickAddonAfter={clickAfter}
-                onChange={changeValue}
-            />
-            {LangListPopover}
+            <Popover
+                placement={"bottom-end"}
+                visible={open}
+                content={langListPopoverContent()}
+                onVisibleChange={handleClose}
+                overlayClassName={popoverHandClass()}
+            >
+                <TextField
+                    size={size}
+                    error={error}
+                    disabled={disabled}
+                    required={required}
+                    label={label}
+                    labelTooltip={labelTooltip}
+                    placeholder={placeholder}
+                    value={valueCom[lang]}
+                    addonAfter={AddonAfterMemo}
+                    addonBefore={AddonBeforeMemo}
+                    onClickAddonAfter={clickAfter}
+                    onChange={changeValue}
+                />
+            </Popover>
+            <HelperText className="paraui-lang-error-text" error={error} helperText={helperText} />
         </div>
     );
 }

@@ -665,8 +665,6 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
                       placement={'bottomLeft'}
                       trigger={['click']}
                       overlayClassName={clsx('paraui-comboselect-popover', popoverClassName)}
-                //todo
-                      getPopupContainer={() => document.querySelector('.para-container-right') as any}
             >
                 {comboSelectorInput}
             </Dropdown>

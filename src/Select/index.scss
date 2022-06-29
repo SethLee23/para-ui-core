@@ -637,9 +637,7 @@
 }
 
 .paraui-select-more-popover {
-  & > .paraui-popover-paper {
-    margin-left: 20px;
-  }
+  padding-left: 16px;
 
   & .select-more {
     width: 300px;

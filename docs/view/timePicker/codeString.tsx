@@ -5,21 +5,21 @@
  */
 export const basicTimePicker = `
 import TimePicker from '@para-ui/core/TimePicker';
-import moment, {Moment} from 'moment';
+import dayjs, {Dayjs} from 'dayjs';
 
-const onChange = (time: Moment | null, timeString: string) => {
+const onChange = (time: Dayjs | null, timeString: string) => {
     console.log(time, timeString);
 };
 
-<TimePicker onChange={onChange} defaultValue={moment('00:00:00', 'HH:mm:ss')}/>
-<TimePicker defaultValue={moment('00:00:00', 'HH:mm:ss')}
+<TimePicker onChange={onChange} defaultValue={dayjs('00:00:00', 'HH:mm:ss')}/>
+<TimePicker defaultValue={dayjs('00:00:00', 'HH:mm:ss')}
             label={'必填'}
             required={true}
             labelTooltip={{tooltip: '帮助提示'}}
             error={true}
             helperText={'请选择'}
 />
-<TimePicker defaultValue={moment('00:00:00', 'HH:mm:ss')}
+<TimePicker defaultValue={dayjs('00:00:00', 'HH:mm:ss')}
             label={'必填'}
             labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
 />
@@ -33,9 +33,9 @@ import TimePicker from '@para-ui/core/TimePicker';
 
 export const use12HoursTimePicker = `
 import TimePicker from '@para-ui/core/TimePicker';
-import {Moment} from 'moment';
+import dayjs from 'dayjs';
 
-const onChange = (time: Moment | null, timeString: string) => {
+const onChange = (time: Dayjs | null, timeString: string) => {
     console.log(time, timeString);
 };
 
@@ -46,11 +46,11 @@ const onChange = (time: Moment | null, timeString: string) => {
 
 export const formatTimePicker = `
 import TimePicker from '@para-ui/core/TimePicker';
-import moment from 'moment';
+import dayjs from 'dayjs';
 
 const format = 'HH:mm';
 
-<TimePicker defaultValue={moment('12:08', format)} format={format} />
+<TimePicker defaultValue={dayjs('12:08', format)} format={format} />
 `;
 
 export const extraTimePicker = `

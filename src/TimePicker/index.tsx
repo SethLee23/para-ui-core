@@ -1,5 +1,5 @@
 import React from 'react';
-import {Moment} from 'moment';
+import {Dayjs} from 'dayjs';
 import DatePicker from '../DatePicker';
 import {PickerTimeProps, RangePickerTimeProps} from '../DatePicker/generatePicker';
 
@@ -10,7 +10,7 @@ export interface TimePickerLocale {
     rangePlaceholder?: [string, string];
 }
 
-export interface TimeRangePickerProps extends Omit<RangePickerTimeProps<Moment>, 'picker'> {
+export interface TimeRangePickerProps extends Omit<RangePickerTimeProps<Dayjs>, 'picker'> {
     popupClassName?: string;
 }
 
@@ -24,7 +24,7 @@ const RangePicker = React.forwardRef<any, TimeRangePickerProps>((props, ref) => 
     />
 ));
 
-export interface TimePickerProps extends Omit<PickerTimeProps<Moment>, 'picker'> {
+export interface TimePickerProps extends Omit<PickerTimeProps<Dayjs>, 'picker'> {
     addon?: () => React.ReactNode;
     popupClassName?: string;
 }

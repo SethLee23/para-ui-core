@@ -12,13 +12,13 @@ import {
     rangeTimePicker
 } from './codeString';
 import apiData, {rangePickerExtraApi} from './api';
-import moment, {Moment} from 'moment';
+import dayjs, {Dayjs} from 'dayjs';
 import './index.scss';
 
 //timePicker
 const ParaTimePicker: FunctionComponent = () => {
 
-    const onChange = (time: Moment | null, timeString: string) => {
+    const onChange = (time: Dayjs | null, timeString: string) => {
         console.log(time, timeString);
     };
     const format = 'HH:mm';
@@ -28,15 +28,15 @@ const ParaTimePicker: FunctionComponent = () => {
             <Title name={'时间选择框'}>代码演示</Title>
             <CodeBox code={basicTimePicker} title={'基本'} description={'点击 TimePicker，然后可以在浮层中选择或者输入某一时间。'}>
                 <section className={'timePicker-code'}>
-                    <TimePicker onChange={onChange} defaultValue={moment('00:00:00', 'HH:mm:ss')}/>
-                    <TimePicker defaultValue={moment('00:00:00', 'HH:mm:ss')}
+                    <TimePicker onChange={onChange} defaultValue={dayjs('00:00:00', 'HH:mm:ss')}/>
+                    <TimePicker defaultValue={dayjs('00:00:00', 'HH:mm:ss')}
                                 label={'必填'}
                                 required={true}
                                 labelTooltip={{tooltip: '帮助提示'}}
                                 error={true}
                                 helperText={'请选择'}
                     />
-                    <TimePicker defaultValue={moment('00:00:00', 'HH:mm:ss')}
+                    <TimePicker defaultValue={dayjs('00:00:00', 'HH:mm:ss')}
                                 label={'必填'}
                                 labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
                     />
@@ -55,7 +55,7 @@ const ParaTimePicker: FunctionComponent = () => {
             </CodeBox>
             <CodeBox code={formatTimePicker} title={'选择时分'}
                      description={'TimePicker 浮层中的列会随着 format 变化，当略去 format 中的某部分时，浮层中对应的列也会消失。'}>
-                <TimePicker defaultValue={moment('12:08', format)} format={format} showNow={false}/>
+                <TimePicker defaultValue={dayjs('12:08', format)} format={format} showNow={false}/>
             </CodeBox>
             <CodeBox code={extraTimePicker} title={'附加内容'} description={'在 TimePicker 选择框底部显示自定义的内容。'}>
                 <TimePicker renderExtraFooter={() => 'extra footer'}/>

@@ -11,7 +11,6 @@ import Visibility from "@para-ui/icons/PreviewOpen";
 import CloseCircle from "@para-ui/icons/CloseCircle";
 import AutoTips from "../AutoTips";
 import Loading from "../Loading";
-import Tooltip from "../Tooltip";
 import HelperText from "../HelperText";
 import useGlobalProps from "../Hooks/useGlobalProps";
 import Dropdown from '../Dropdown';
@@ -608,8 +607,6 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 trigger={['click']}
                 overlay={<>{selectContentMemo}</>}
                 overlayClassName={handleClassPopover()}
-                //todo
-                getPopupContainer={() => document.querySelector('.para-container-right') as any}
             >
                 {contentMemo}
             </Dropdown>

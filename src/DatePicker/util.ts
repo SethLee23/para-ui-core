@@ -1,7 +1,7 @@
 import {PickerMode} from 'rc-picker/lib/interface';
 import {PickerLocale} from './generatePicker';
 import {SharedTimeProps} from "rc-picker/lib/panels/TimePanel";
-import moment from "moment";
+import dayjs from 'dayjs';
 
 export function getPlaceholder(
     picker: PickerMode | undefined,
@@ -103,11 +103,11 @@ export function formatPickerValue(value: unknown, format?: string) {
     if (typeof value === 'string') {
         if (value === '') return null;
         if (format) {
-            if (moment(value, format).isValid())
-                return moment(value, format);
+            if (dayjs(value, format).isValid())
+                return dayjs(value, format);
         } else {
-            if (moment(value).isValid())
-                return moment(value);
+            if (dayjs(value).isValid())
+                return dayjs(value);
         }
         return null;
     }

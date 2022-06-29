@@ -103,7 +103,6 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
     const [showHeadList, setShowHeadList] = useState<any[]>([]); // 显示列下拉值 所有头部的配置
     const [headDataCom, setHeadDataCom] = useState<HeadDataProps[]>([]); // 表格当前显示列
     const [selectFilterCom, setSelectFilterCom] = useState<any>({}); // 过滤值
-    const [outsideColumnsDom, setOutsideColumnsDom] = useState<HTMLButtonElement | null>(null); // 外部显示列定位元素
     const [loadState, setLoadState] = useState<boolean>(true); // 加载进度条状态
     const [loadMoreUrl, setLoadMoreUrl] = useState<boolean>(false);
     const [reqId] = useState<string>(Math.random().toString());
@@ -774,24 +773,11 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
     }
 
     /**
-     * 点击显示选择列
-     * @param event 当前点击元素
-     */
-    const clickShowColumns = (event: React.MouseEvent<HTMLButtonElement>) => {
-        setOutsideColumnsDom(event.currentTarget);
-    }
-
-    /**
      * 加载更多,点击改变分页
      */
     const changePageMore = () => {
         const pageHnad: number = Number(pageCom) + 1;
         setPageCom(pageHnad);
-    }
-
-    // 点击隐藏显示列
-    const hideShowColumns = () => {
-        setOutsideColumnsDom(null);
     }
 
     // 表格头部memo
@@ -816,15 +802,13 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                 changeShowList={changeShowList}
                 changeFilter={changeFilter}
                 showColumns={showColumns}
-                hideShowColumns={hideShowColumns}
-                outsideShowColumns={outsideColumnsDom}
                 rowKey={rowKey}
                 fixedTable={fixedTable}
                 posFixed={posFixed}
                 beyondText={beyondText}
             />
         )
-    }, [totalDataJson, outsideColumnsDom, showColumns, rowKey, rowData, checkJson, disabledJson, orderTypeArr,
+    }, [totalDataJson, showColumns, rowKey, rowData, checkJson, disabledJson, orderTypeArr,
         orderFieldArr, sortTable, filter, expandable, check, headSelectStatus, radio, align, showHeadList,
         headDataCom, selectFilterCom, operate, onClickColumns, sortTableRadio, fixedTable, posFixed, beyondText])
 
@@ -898,21 +882,6 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         )
     }, [total, pagePagination, sizeCom, sizeArrCom, pagination, loadMore, autoPagination, paginationType])
 
-    const TableShowColumns = useMemo(() => {
-        return (
-            showColumns === 'outside' && <div className="table-head-top">
-                <div className="table-head-top-columns">
-                    <Button
-                        variant="contained"
-                        color="primary"
-                        endIcon={<SolidArrowDown />}
-                        onClick={clickShowColumns}
-                    >显示列</Button>
-                </div>
-            </div>
-        )
-    }, [showColumns])
-
     // 表格内容滚动
     const tableBoxScroll = (e: any) => {
         const dom: any = tableRef.current;
@@ -937,7 +906,6 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
     const handClass = (): string => {
         let str: string = 'table paraui-table';
         if (showColumns === 'inside') str += ' table-columns-inside';
-        if (showColumns === 'outside') str += ' table-columns-outside';
         if (pagination) str += ' table-pagination';
         if (loadMore) str += ' table-load-more';
         if (fixedTable) str += ' fixed-table';
@@ -961,8 +929,6 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
             style={style}
             ref={tableRef}
         >
-            {/* 显示列外部 */}
-            {TableShowColumns}
             {/* 表格内容 */}
             <TableContainer
                 className="table-contain"
