@@ -48,6 +48,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                 label = '',
                 labelTooltip,
                 required = false,
+                getPopupContainer: customizePopupContainer,
                 ...restProps
             } = this.props;
             const {format, showTime, picker, use12Hours} = this.props as any;
@@ -79,6 +80,16 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                     );
                 }
                 return null;
+            };
+            const getPopupContainer = (triggerNode: HTMLElement) => {
+                let container: HTMLElement;
+                if (!customizePopupContainer) {
+                    container = document.querySelector('.para-container-right')!;
+                    if (!container) container = document.body;
+                } else {
+                    container = customizePopupContainer(triggerNode) || document.body;
+                }
+                return container;
             };
 
             return (
@@ -115,6 +126,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                         superNextIcon={<span className={`${prefixCls}-super-next-icon`}/>}
                         components={Components}
                         direction={'ltr'}
+                        getPopupContainer={getPopupContainer}
                         dropdownClassName={clsx(restProps.dropdownClassName, use12Hours && 'paraui-picker-use12Hours', 'paraui-scrollbar-small')}
                     />
                     <HelperText error={error} helperText={helperText}/>
