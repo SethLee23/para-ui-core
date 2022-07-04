@@ -5,7 +5,7 @@ const esmConfig = require("./webpack.esm.config");
 const webpackUmdConfig = {
   output: {
     filename: `[name]/index.js`,
-    path: path.resolve(__dirname, '../lib/umd'), // 要输出多文件这里就要配置输出目录而不是当个文件
+    path: path.resolve(__dirname, '../lib/esm/umd'), // 要输出多文件这里就要配置输出目录而不是当个文件
     library: {
         type: 'umd'
     },

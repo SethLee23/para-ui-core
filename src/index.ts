@@ -49,6 +49,9 @@ export * from './Desktop';
 export { default as Drawer } from './Drawer';
 export * from './Drawer';
 
+export { default as Dropdown } from './Dropdown';
+export * from './Dropdown';
+
 export { default as Empty } from './Empty';
 export * from './Empty';
 
@@ -115,9 +118,6 @@ export * from './PopConfirm';
 export { default as Popover } from './Popover';
 export * from './Popover';
 
-export { default as Popper } from './Popper';
-export * from './Popper';
-
 export { default as Progress } from './Progress';
 export * from './Progress';
 
@@ -166,11 +166,11 @@ export * from './Tag';
 export { default as TextField } from './TextField';
 export * from './TextField';
 
-export { default as Timeline } from './Timeline';
-export * from './Timeline';
-
 export { default as TimePicker } from './TimePicker';
 export * from './TimePicker';
+
+export { default as Timeline } from './Timeline';
+export * from './Timeline';
 
 export { default as ToggleButton } from './ToggleButton';
 export * from './ToggleButton';

@@ -4,7 +4,7 @@
     "target": "es5",
     "module": "esnext",
     "emitDeclarationOnly": true,
-    "outDir": "./lib/@types",
+    "outDir": "./lib/esm",
     "sourceMap": true,
     "baseUrl": ".",
     "experimentalDecorators": true,

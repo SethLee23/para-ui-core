@@ -14,11 +14,9 @@
   "scripts": {
     "ci": "npm ci --unsafe-perm && npm run build",
     "start": "node run dev && webpack serve --config=./config/webpack.dev.config.js",
-    "build:esm": "rm -rf lib &&  tsc && webpack --config=./config/webpack.esm.config.js",
+    "build:esm": "rm -rf lib && webpack --config=./config/webpack.esm.config.js && tsc",
     "build:umd": "webpack --config=./config/webpack.umd.config.js",
-
     "build": "npm run build:esm && npm run build:umd",
-
     "npm:publish": "./publish.sh"
   },
   "dependencies": {
@@ -56,10 +54,6 @@
     "react-transition-group": "4.4.2"
   },
   "devDependencies": {
-    "@babel/core": "^7.13.13",
-    "@babel/preset-env": "^7.13.12",
-    "@babel/preset-react": "^7.13.13",
-    "@babel/preset-typescript": "^7.15.0",
     "@para-snack/core": "^2.1.0",
     "@pmmmwh/react-refresh-webpack-plugin": "^0.5.3",
     "@swc/core": "^1.2.118",
@@ -71,13 +65,12 @@
     "@types/react-slick": "^0.23.8",
     "@types/react-syntax-highlighter": "^13.5.2",
     "@types/react-transition-group": "^4.4.4",
-    "concurrently": "^6.2.1",
-    "copy-webpack-plugin": "^9.0.1",
     "core-js": "^3.21.1",
     "css-loader": "^3.4.2",
     "file-loader": "^5.1.0",
     "fs-extra": "^8.1.0",
     "html-webpack-plugin": "^5.5.0",
+    "mini-css-extract-plugin": "^2.6.1",
     "react-app-polyfill": "^3.0.0",
     "react-copy-to-clipboard": "^5.0.3",
     "react-refresh": "^0.11.0",
