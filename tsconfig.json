@@ -3,8 +3,8 @@
     "declaration": true,
     "target": "es5",
     "module": "esnext",
-    "emitDeclarationOnly": false,
-    "outDir": "./dist",
+    "emitDeclarationOnly": true,
+    "outDir": "./lib/@types",
     "sourceMap": true,
     "baseUrl": ".",
     "experimentalDecorators": true,
@@ -28,13 +28,9 @@
         "src/*"
       ]
     },
-    "rootDirs": [
-      "./docs",
-      "./src"
-    ]
+    "rootDir": "src"
   },
   "include": [
-    "docs",
     "src"
   ],
   "exclude": [

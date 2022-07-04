@@ -7,10 +7,18 @@
   "description": "Powered by Para FED",
   "author": "HKLMTT",
   "license": "ParaView",
+  "files": [
+    "lib",
+    "dist"
+  ],
   "scripts": {
     "ci": "npm ci --unsafe-perm && npm run build",
-    "start": "node run dev && webpack serve --mode=development --config=webpack.config.js",
-    "build": "npm run build:css && npm run build:js && npm run build:cdn",
+    "start": "node run dev && webpack serve --config=./config/webpack.dev.config.js",
+    "build:esm": "rm -rf lib &&  tsc && webpack --config=./config/webpack.esm.config.js",
+    "build:umd": "webpack --config=./config/webpack.umd.config.js",
+
+    "build": "npm run build:esm && npm run build:umd",
+
     "build:docs": "node run && webpack --config=webpack.config.js",
     "build:js": "webpack --mode=production --config=webpack.config.js && node ./scripts/extract-css.js",
     "build:css": "webpack --config=webpack.extract.css.js",
@@ -85,7 +93,8 @@
     "url-loader": "^4.1.1",
     "webpack": "5.65.0",
     "webpack-cli": "4.9.1",
-    "webpack-dev-server": "4.6.0"
+    "webpack-dev-server": "4.6.0",
+    "webpack-merge": "^5.8.0"
   },
   "optionalDependencies": {
     "@types/react": "17.0.44"
