@@ -211,6 +211,11 @@ const apiData: RowsData = [
         default: 'true'
     },
     {
+        name: 'loading',
+        desc: '加载',
+        type: 'boolean'
+    },
+    {
         name: 'loadMore',
         desc: '加载更多',
         type: 'boolean',

@@ -71,18 +71,16 @@
   }
 
   & .paraui-button {
-    & > span {
-      white-space: nowrap;
+    & > .paraui-button-icon {
+      margin-right: 0;
 
-      & > span {
-        margin-right: 0;
-
-        & > span {
-          & > svg {
-            font-size: 20px;
-          }
-        }
+      & > svg {
+        font-size: 16px;
       }
+    }
+
+    & > .paraui-button-label {
+      margin-left: 4px;
     }
   }
 
@@ -97,6 +95,10 @@
   &.search-inside {
     & .paraui-button {
       padding: 0 8px;
+
+      svg {
+        font-size: 20px;
+      }
     }
   }
 
@@ -108,6 +110,15 @@
         & > .text-field-content {
 
         }
+      }
+    }
+  }
+
+  // 存在按钮文字
+  &.search-btntext {
+    & .paraui-button {
+      svg {
+        font-size: 16px;
       }
     }
   }
@@ -125,32 +136,7 @@
     }
 
     & .paraui-button {
-      & > span {
-        & > span {
-          & > span {
-            & > svg {
-              font-size: 16px;
-            }
-          }
-        }
-      }
-    }
 
-    // 存在按钮文字
-    &.search-btntext {
-      & .paraui-button {
-        & > span {
-          & > span {
-            margin-right: 4px;
-
-            & > span {
-              & > svg {
-                font-size: 16px;
-              }
-            }
-          }
-        }
-      }
     }
   }
 
@@ -167,33 +153,7 @@
     }
 
     & .paraui-button {
-      & > span {
-        & > span {
-          & > span {
-            & > svg {
-              font-size: 18px;
-            }
-          }
-        }
-      }
-    }
 
-    // 存在按钮文字
-    &.search-btntext {
-      & .paraui-button {
-        & > span {
-
-          & > span {
-            margin-right: 4px;
-
-            & > span {
-              & > svg {
-                font-size: 16px;
-              }
-            }
-          }
-        }
-      }
     }
   }
 
@@ -210,33 +170,7 @@
     }
 
     & .paraui-button {
-      & > span {
-        & > span {
-          & > span {
-            & > svg {
-              font-size: 20px;
-            }
-          }
-        }
-      }
-    }
 
-    // 存在按钮文字
-    &.search-btntext {
-      & .paraui-button {
-        & > span {
-
-          & > span {
-            margin-right: 4px;
-
-            & > span {
-              & > svg {
-                font-size: 16px;
-              }
-            }
-          }
-        }
-      }
     }
   }
 }

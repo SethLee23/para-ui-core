@@ -118,7 +118,7 @@ export const basicCheckboxGroup = `
 import CheckboxGroup, {CheckboxListProps} from '@para-ui/core/CheckboxGroup';
 import ButtonGroup from '@para-ui/core/ButtonGroup';
 
-const [value, setValue] = useState<any>('1');
+const [value, setValue] = useState<any[]>(['1']);
 const [size, setSize] = useState<any>('large');
 
 const list: CheckboxListProps[] = [

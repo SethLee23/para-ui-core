@@ -209,7 +209,7 @@ const ParaPageHeader: FunctionComponent = () => {
                                     onClick: clickBtn
                                 },
                                 userProps: {
-                                    img: './logo.png',
+                                    img: img,
                                     label: '林海东',
                                     onClick: clickUser
                                 }
