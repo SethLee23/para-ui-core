@@ -179,6 +179,8 @@ export interface TableProps extends TableHeadBodyPublicProps {
     lineWidth?: number;
     /** 是否自动计算表格函数 */
     autoSize?: boolean;
+    /** 是否loading */
+    loading?: boolean;
     /** 加载更多 */
     loadMore?: boolean;
     /** 加载更多自定义 */

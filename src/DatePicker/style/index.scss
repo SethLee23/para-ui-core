@@ -235,7 +235,7 @@ $picker-prefix-cls: 'paraui-picker';
     $drop: &;
     @include reset-component;
     position: absolute;
-    z-index: 1400;
+    z-index: 1500;
 
     &-hidden {
       display: none;
