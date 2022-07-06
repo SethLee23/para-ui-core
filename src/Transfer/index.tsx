@@ -160,9 +160,11 @@ export const Transfer = (
                 btnType="inside"
                 placeholder={intl({id: 'searchPlaceholder'})} // 请输入搜索内容
                 showBtn={false}
-                rightIcon={<SearchIcon />}
+                rightIcon={<SearchIcon/>}
                 onChange={(e) => {
-                    onSearch(e, 'left')
+                    let arr = e?.split('') ?? [];
+                    onSearch(arr, 'left')
+
                 }}
                 // onEnter={onEnter}
                 allowClear={false}
@@ -188,10 +190,10 @@ export const Transfer = (
         <div className="moveBtn">
             <div className={"btn " + actionLeftStyle} onClick={() => {
                 onMove('left')
-            }}><Left /></div>
+            }}><Left/></div>
             <div className={"btn " + actionRightStyle} onClick={() => {
                 onMove("right")
-            }}><Right /></div>
+            }}><Right/></div>
         </div>
         <div className="box">
             <div className="box-header">
@@ -212,9 +214,11 @@ export const Transfer = (
                 btnType="inside"
                 placeholder={intl({id: 'searchPlaceholder'})} // 请输入搜索内容
                 showBtn={false}
-                rightIcon={<SearchIcon />}
+                rightIcon={<SearchIcon/>}
                 onChange={(e) => {
-                    onSearch(e, 'right')
+                    let arr = e?.split('') ?? [];
+                    onSearch(arr, 'right')
+
                 }}
                 allowClear={false}
                 // onEnter={onEnter}

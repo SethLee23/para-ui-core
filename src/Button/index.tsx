@@ -124,7 +124,7 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
     const renderButton = (
         <button {...restProps} disabled={disabled} type="button" className={makeCls()}>
             {renderBtnIcon('start')}
-            <span className={'paraui-button-label'}>{children}</span>
+            {children && <span className={'paraui-button-label'}>{children}</span>}
             {renderBtnIcon('end')}
         </button>
     );
