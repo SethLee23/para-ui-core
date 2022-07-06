@@ -59,7 +59,7 @@ export const isRemoteLoad = (mode: string, props: any) => {
     return !(props && Array.isArray(props.treeData));
 };
 
-export const getOverlaySize = (mode: string, isRemoteLoad: boolean = false, maxHeight?: number) => {
+export const getOverlaySize = (mode: string, isRemoteLoad: boolean = false, maxHeight?: number, height?: number) => {
     let screenH = 720;
     let treeOverlay = `${maxHeight || 254}px`;
     let listOverlay = `${maxHeight || 232}px`;
@@ -67,20 +67,20 @@ export const getOverlaySize = (mode: string, isRemoteLoad: boolean = false, maxH
     let largeTreeOverlayH = `${maxHeight || 338}px`;
     let largeListOverlayH = `${maxHeight || 304}px`;
     let clientH = document.documentElement.clientHeight;
+    let fixHeight = height !== undefined ? 'height' : 'maxHeight';
 
     if (mode === 'tree') { //tree
         if (clientH <= screenH) { //小屏幕
-            return isRemoteLoad ? {height: treeOverlay} : {maxHeight: treeOverlay};
+            return isRemoteLoad ? {height: treeOverlay} : {[fixHeight]: treeOverlay};
         }
         //大屏幕
-        return isRemoteLoad ? {height: largeTreeOverlayH} : {maxHeight: largeTreeOverlayH};
+        return isRemoteLoad ? {height: largeTreeOverlayH} : {[fixHeight]: largeTreeOverlayH};
     } else if (mode === 'list') { //list
         if (clientH <= screenH) {
-            return isRemoteLoad ? {height: listOverlay} : {maxHeight: listOverlay};
+            return isRemoteLoad ? {height: listOverlay} : {[fixHeight]: listOverlay};
         }
-        return isRemoteLoad ? {height: largeListOverlayH} : {maxHeight: largeListOverlayH};
+        return isRemoteLoad ? {height: largeListOverlayH} : {[fixHeight]: largeListOverlayH};
     } else { //table
-        return {height: `${maxHeight || 360}px`};
+        return {height: `${maxHeight ?? height ?? 360}px`};
     }
-
 };

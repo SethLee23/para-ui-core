@@ -52,6 +52,8 @@ export interface ComboSelectProps {
     popoverClassName?: string; //popover class
     /**容器最大高度*/
     maxHeight?: number;
+    /**容器高度*/
+    height?: number;
     /**大小*/
     size?: 'large' | 'medium' | 'small'; //大小
     /**选择器footer actions*/
