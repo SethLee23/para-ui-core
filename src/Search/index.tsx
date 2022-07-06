@@ -180,6 +180,7 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
         if (btnType) str += ' search-' + btnType;
         if (showBtn) str += ' search-showbtn';
         if (btnText) str += ' search-btntext';
+        else str += ' no-search-btntext'
         if (valueCom) str += ' paraui-search-value';
         if (rightIconExist) str += ' paraui-search-right-icon-exist';
         return str;
