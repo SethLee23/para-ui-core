@@ -31,6 +31,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         className,
         style,
         maxHeight,
+        height,
         popoverClassName,
         size = 'medium',
         popoverActions = null,
@@ -195,7 +196,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     const setPopoverWH = (): React.CSSProperties => {
         let w = 'auto';
         if (selectRef.current) w = selectRef.current.offsetWidth + 'px';
-        let overlayStyle = getOverlaySize(mode, isRemoteLoadRef.current, maxHeight);
+        let overlayStyle = getOverlaySize(mode, isRemoteLoadRef.current, maxHeight, height);
         let wObj: React.CSSProperties = {minWidth: w, maxWidth: 960};
         if (typeof dropdownMatchSelectWidth === 'number') {
             wObj.width = dropdownMatchSelectWidth;
