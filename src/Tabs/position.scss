@@ -260,7 +260,7 @@
   margin: 0;
   padding: 0;
   color: rgba(0, 0, 0, 0.85);
-  font-size: 14px;
+  font-size: $small;
   font-variant: tabular-nums;
   line-height: 1.5715;
   list-style: none;
@@ -315,7 +315,7 @@
     .paraui-help {
       display: inline-flex;
       margin-left: 4px;
-      font-size: 14px;
+      font-size: $small;
       color: $D2;
 
       .paraui-icon {

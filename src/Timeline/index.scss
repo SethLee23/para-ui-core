@@ -19,7 +19,7 @@
   margin: 0;
   min-height: 70px;
   padding-bottom: 20px;
-  font-size: 14px;
+  font-size: $small;
   list-style: none;
 
   &-disabled {
@@ -48,7 +48,7 @@
 }
 
 .paraui-timeline-item-pending .paraui-timeline-item-head {
-  font-size: 12px;
+  font-size: $smallest;
   background-color: transparent;
 }
 

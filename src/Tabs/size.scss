@@ -6,12 +6,12 @@
 
 .paraui-tabs-small > .paraui-tabs-nav .paraui-tabs-tab {
   padding: 8px 0;
-  font-size: 14px;
+  font-size: $small;
 }
 
 .paraui-tabs-large > .paraui-tabs-nav .paraui-tabs-tab {
   padding: 16px 0;
-  font-size: 16px;
+  font-size: $medium;
 }
 
 .paraui-tabs-card.paraui-tabs-small > .paraui-tabs-nav .paraui-tabs-tab {

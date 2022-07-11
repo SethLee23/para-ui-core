@@ -12,7 +12,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     outline: none;
 
     &-focused {
-      border-color: #1890ff;
+      border-color: $A5;
     }
   }
 
@@ -35,7 +35,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
   &-header {
     display: flex;
     padding: 0 10px;
-    color: rgba(0, 0, 0, 0.85);
+    color: $D1;
     border-bottom: 1px solid $B7;
 
     > * {
@@ -147,7 +147,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
 
     th {
       height: 30px;
-      color: rgba(0, 0, 0, 0.85);
+      color: $D1;
       line-height: 30px;
     }
   }
@@ -220,7 +220,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     &-in-view#{$pre}-selected .#{$cellClassName},
     &-in-view#{$pre}-range-start .#{$cellClassName},
     &-in-view#{$pre}-range-end .#{$cellClassName} {
-      color: #fff;
+      color: $B10;
       background: $A5;
       border-radius: 4px;
     }
@@ -440,7 +440,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
 
     &-btn {
       color: $A5;
-      font-size: 12px;
+      font-size: $smallest;
       cursor: pointer;
     }
   }
@@ -568,11 +568,11 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
         }
 
         &.#{$picker-prefix-cls}-cell-today .#{$picker-cell-inner-cls}::before {
-          border-color: #fff;
+          border-color: $B10;
         }
 
         .#{$picker-cell-inner-cls} {
-          color: #fff;
+          color: $B10;
         }
       }
     }
