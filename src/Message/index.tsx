@@ -33,6 +33,8 @@ interface InternalMsgConfig {
     maxCount?: number;
     desc?: string;
     hideIcon?: boolean;
+    className?: string;
+    style?: React.CSSProperties;
 }
 
 interface MsgGlobalConfig {
@@ -132,7 +134,9 @@ const Msg = (config: string | MsgConfig, removeTime: number, type: MsgType, pare
         close: boolean,
         hideIcon: boolean = false,
         maxCount: number = getMsgConf().maxCount ?? Infinity,
-        duration: number = getMsgConf().duration ?? removeTime;
+        duration: number = getMsgConf().duration ?? removeTime,
+        className: string = '',
+        style: React.CSSProperties | undefined = undefined;
     const autoClose: boolean = !isNaN(duration) && duration > 0;
     if (typeof config === "string")
         text = config;
@@ -152,9 +156,17 @@ const Msg = (config: string | MsgConfig, removeTime: number, type: MsgType, pare
     if (!parent) {
         parent = document.createElement('div');
         parent.id = parentId;
-        parent.className = 'para-message-box';
         document.body.appendChild(parent);
     }
+    if (style) {
+        let arr: string[] = [];
+        Object.keys(style).forEach((k: string) => {
+            let v = (style as Record<string, any>)[k];
+            arr.push(`${k}:${v}`);
+        });
+        if (arr.length) parent.setAttribute('style', arr.join(';'));
+    }
+    parent.className = `para-message-box${className ? ' ' + className : ''}`;
     const id: string = 'msgitem_' + String(Math.random() * 100000 | 0 + new Date().getTime());
     renderContent(parent, {id, text, icon, type, html, close, desc, hideIcon}, duration, autoClose);
     dropEleWhenExceedLimit(parent, maxCount);
@@ -211,7 +223,15 @@ export type MsgTypeProps = {
     /**
      * 隐藏默认图标
      */
-    hideIcon?: boolean
+    hideIcon?: boolean;
+    /**
+     * cls
+     */
+    className?: string;
+    /**
+     * style
+     */
+    style?: React.CSSProperties;
 };
 
 //message 函数接口
@@ -235,7 +255,6 @@ export interface MessageObject {
     destroyAll?: () => void;
     /** 全局配置 */
     config?: (config: MsgGlobalConfig) => void;
-
 }
 
 //message
