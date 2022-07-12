@@ -4,7 +4,7 @@ import {FunctionComponent, lazy} from "react";
 
 export interface RouterConfig {
     label: string,
-    type: 'router' | 'iframe' | 'snack' | 'snackPage' | 'redirect'
+    type: 'router' | 'iframe' | 'snack' | 'snackPage' | 'redirect' | 'level'
     path: string // 通用 路由Hash
     url?: string // iframe | iframe | snackPage 模式
     component?: FunctionComponent // router | redirect 模式 两种模式实现方式相同，为了渲染菜单过滤重定向
@@ -16,7 +16,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         {label: '主页', type: 'router', path: '/home', component: lazy(() => import('../view/home'))},
         {label: '图标库', type: 'router', path: '/icons', component: lazy(() => import('../view/icons'))},
         // 通用
-        {label: '通用', type: 'router', path: '/currency',},
+        {label: '通用', type: 'level', path: '/currency'},
         {label: '按钮', type: 'router', path: '/currency/button', component: lazy(() => import('../view/button'))},
         {
             label: '按钮组',
@@ -33,14 +33,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         {label: '容器', type: 'router', path: '/currency/container', component: lazy(() => import('../view/container'))},
 
         // 导航
-        {label: '导航', type: 'router', path: '/nav',},
+        {label: '导航', type: 'level', path: '/nav',},
         {label: '步骤条', type: 'router', path: '/nav/stepper', component: lazy(() => import('../view/stepper'))},
         {label: '菜单', type: 'router', path: '/nav/menu', component: lazy(() => import('../view/menu'))},
         {label: '页头', type: 'router', path: '/nav/pageHeader', component: lazy(() => import('../view/pageHeader'))},
         {label: '分页', type: 'router', path: '/nav/pagination', component: lazy(() => import('../view/pagination'))},
         {label: '面包屑', type: 'router', path: '/nav/breadcrumbs', component: lazy(() => import('../view/breadcrumbs'))},
         // 数据录入
-        {label: '数据录入', type: 'router', path: '/dataEntry',},
+        {label: '数据录入', type: 'level', path: '/dataEntry',},
         {
             label: '表单',
             type: 'router',
@@ -123,7 +123,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         {label: '搜索', type: 'router', path: '/dataEntry/search', component: lazy(() => import('../view/search'))},
 
         // 数据展示
-        {label: '数据展示', type: 'router', path: '/dataDisplay',},
+        {label: '数据展示', type: 'level', path: '/dataDisplay',},
         {label: '表格', type: 'router', path: '/dataDisplay/table', component: lazy(() => import('../view/table'))},
         {label: '表格操作按钮', type: 'router', path: '/dataDisplay/operateBtn', component: lazy(() => import('../view/operateBtn'))},
         {label: '树形控件', type: 'router', path: '/dataDisplay/tree', component: lazy(() => import('../view/tree'))},
@@ -192,7 +192,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             component: lazy(() => import('../view/querying'))
         },
         // 反馈
-        {label: '反馈', type: 'router', path: '/feedback',},
+        {label: '反馈', type: 'level', path: '/feedback',},
         {label: '全局提示', type: 'router', path: '/feedback/message', component: lazy(() => import('../view/message'))},
         {label: '帮助提示', type: 'router', path: '/feedback/help', component: lazy(() => import('../view/help'))},
         {label: '抽屉', type: 'router', path: '/feedback/drawer', component: lazy(() => import('../view/drawer'))},
@@ -211,10 +211,10 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         },
         {label: '进度条', type: 'router', path: '/feedback/progress', component: lazy(() => import('../view/progress'))},
         // 场景组件
-        {label: '场景', type: 'router', path: '/scene'},
+        {label: '场景', type: 'level', path: '/scene'},
         {label: '文件夹功能', type: 'router', path: '/scene/deskTop', component: lazy(() => import('../view/deskTop'))},
         // 其它
-        {label: '其它', type: 'router', path: '/other',},
+        {label: '其它', type: 'level', path: '/other',},
         {label: 'loading', type: 'router', path: '/other/loading', component: lazy(() => import('../view/loading'))}
     ];
 }

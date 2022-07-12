@@ -1,6 +1,7 @@
 import React, {FunctionComponent} from "react";
 import Global from "../../../context/global";
 import ParaMenu from "src/Menu";
+import TextField from "src/TextField";
 import Logo from '../../../assets/P.svg';
 import Version from "../../version";
 
@@ -19,17 +20,28 @@ const Menu: FunctionComponent<Props> = (props: Props) => {
     const [menuList, setMenuList] = React.useState<any[]>([]);
     // 菜单是否展开
     const [expansion, setExpansion] = React.useState<boolean>(true);
+    const [searchValue, setSearchValue] = React.useState<string>('');
 
     React.useEffect(() => {
         const menuList = menu.filter((item: any) => item.type !== 'redirect');
-        setMenuList(formatMapToTree(menuList));
-    }, [menu]);
+        let arr = [];
+        if (searchValue) {
+            for (let i = 0, l = menuList.length; i < l; i++) {
+                const item = menuList[i];
+                if (item.type !== 'level' && item.label.indexOf(searchValue) !== -1) {
+                    arr.push(item)
+                }
+            }
+        } else {
+            arr = formatMapToTree(menuList)
+        }
+        setMenuList(arr);
+    }, [menu, searchValue]);
 
     /**
      * 处理路由,自动监听地址栏变化,设置选中菜单的值
      */
     React.useEffect(() => {
-        console.log(router)
         if (router === '/') setRouter(defaultUrl);
         window.location.hash = router === '/' ? defaultUrl : router;
         window.onhashchange = function () {
@@ -55,19 +67,29 @@ const Menu: FunctionComponent<Props> = (props: Props) => {
         return (
             <>
                 <span style={{verticalAlign: 'middle', marginRight: '15px'}}>{window.ParaWeb.version}</span>
-                <Version/>
+                <Version />
             </>
         );
+    }
+
+    // 改变输入框
+    const changeValue = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setSearchValue(event.target.value);
     }
 
     return (
         <div className={expansion ? 'para-menu para-menu-expansion' : 'para-menu'}>
             <ParaMenu
                 logoProps={{
-                    render: <div className="logo-render">
-                        <img src={Logo} alt="P"/>
-                        <span>ParaUI Docs</span>
-                    </div>
+                    render: <>
+                        <div className="logo-render">
+                            <img src={Logo} alt="P" />
+                            <span>ParaUI Docs</span>
+                        </div>
+                        <div className="search-menu-box">
+                            <TextField placeholder={'搜索菜单'} value={searchValue} onChange={changeValue} />
+                        </div>
+                    </>
                 }}
                 menuListProps={{
                     list: menuList
@@ -85,6 +107,7 @@ const Menu: FunctionComponent<Props> = (props: Props) => {
 export default Menu;
 
 const formatMapToTree = (data: any) => {
+    data = JSON.parse(JSON.stringify(data))
     let nMap: any = {}; // 新的循环关系mapping
     let nMapList: any = []; // data处理好之后的数组
     // 第一次循环得到当前的parent关系，为下一次循环建立依据
