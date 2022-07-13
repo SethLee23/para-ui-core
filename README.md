@@ -1,3 +1,8 @@
+## 版本: 2.2.4-beta
+
+     para-ui/core@2.2.4-beta 发布
+       【全局】修改打包方式为rollup
+
 ## 版本: 2.2.0
 
      para-ui/core@2.2.0 发布
