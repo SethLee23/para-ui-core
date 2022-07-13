@@ -29,7 +29,6 @@ const Menu: FunctionComponent<Props> = (props: Props) => {
      * 处理路由,自动监听地址栏变化,设置选中菜单的值
      */
     React.useEffect(() => {
-        console.log(router)
         if (router === '/') setRouter(defaultUrl);
         window.location.hash = router === '/' ? defaultUrl : router;
         window.onhashchange = function () {
