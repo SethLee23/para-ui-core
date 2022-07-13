@@ -7,7 +7,6 @@ import babel from '@rollup/plugin-babel'
 import peerDepsExternal from 'rollup-plugin-peer-deps-external'
 const fs = require('fs-extra');
 import path from 'path'
-const sass = require('node-sass');
 // 用于生成类型声名文件
 import dts from 'rollup-plugin-dts'
 

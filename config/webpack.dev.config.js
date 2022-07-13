@@ -26,7 +26,7 @@ const webpackDevConfig = {
             loader: 'swc-loader',
             options: {
                 sync: true,
-                "minify": true,
+                // "minify": true,
                 jsc: {
                     parser: {
                         syntax: 'typescript',
