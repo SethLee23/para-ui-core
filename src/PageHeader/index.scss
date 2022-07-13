@@ -333,10 +333,12 @@
         font-size: 14px;
         line-height: 14px;
         color: $D2;
-        width: 100%;
         font-weight: 700;
         white-space: nowrap;
         margin-left: 12px;
+        max-width: 160px;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       & > .arrow {
