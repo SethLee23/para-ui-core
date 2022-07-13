@@ -1,11 +1,10 @@
 {
   "compilerOptions": {
-    "declaration": true,
-    "target": "es5",
-    "module": "esnext",
-    "emitDeclarationOnly": true,
-    "outDir": "./lib/esm",
-    "sourceMap": true,
+    "declaration": false,
+    "target": "ES6",
+    "module": "ESNext",
+    "outDir": "./lib",
+    // "sourceMap": true,
     "baseUrl": ".",
     "experimentalDecorators": true,
     "allowJs": true,
@@ -28,7 +27,7 @@
         "src/*"
       ]
     },
-    "rootDir": "src"
+    "rootDir": "./src"
   },
   "include": [
     "src"

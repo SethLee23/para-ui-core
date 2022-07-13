@@ -2,6 +2,7 @@ const { merge } = require("webpack-merge");
 const path = require('path');
 const fs = require('fs-extra');
 const baseConfig = require("./webpack.base.config");
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 
 const packagePath = path.join(__dirname, '../src');
 const packageList = fs.readdirSync(packagePath);
@@ -22,15 +23,22 @@ fs.outputFile(path.join(packagePath, 'index.ts'), indexExport);
 const webpackProdConfig = {
   mode: 'production',
   devtool: false,
-  target: ['es2015','web'],
+  // target: ['es2015','web'],
   entry: 
-  entryMap,
+  {
+    index: path.join(__dirname, '../src/index.ts'),
+  },
+  // {
+  //   Button: path.resolve(__dirname, '../src/AutoBox/index.tsx'),
+  // },
+  // entryMap,
   output: {
     filename: `[name]/index.js`,
-    path: path.resolve(__dirname, '../lib/esm'), // 要输出多文件这里就要配置输出目录而不是当个文件
-    library: {
-        type: 'module'
-    },
+    path: path.resolve(__dirname, '../lib'), // 要输出多文件这里就要配置输出目录而不是当个文件
+    clean: true,
+    // library: {
+    //     type: 'module'
+    // },
     libraryTarget: 'module',
     module: true,
     environment: {
@@ -38,6 +46,62 @@ const webpackProdConfig = {
       dynamicImport: true   // Note you need to enable `dynamicImport ` here
     },
   },
+  module: {
+    rules: [
+        {
+            test: /\.tsx?$/,
+            exclude: /node_modules/,
+            loader: 'ts-loader',
+            options: {
+              transpileOnly: true,
+              compilerOptions: {
+                module: 'esnext',
+                target: 'es6',
+              },
+            }
+            // options: {
+            //     sync: true,
+            //     // "minify": true,
+            //     jsc: {
+            //         parser: {
+            //             syntax: 'typescript',
+            //             tsx: true,
+            //             // dynamicImport: true,
+            //             // decorators: true,
+            //             // declaration: true
+            //         },
+            //         target: 'es2015',
+            //         keepClassNames: true,
+            //         transform: {
+            //             "legacyDecorator": true,
+            //             "decoratorMetadata": true
+            //             // react: {
+            //             // development: true,
+            //             // refresh: true
+            //             // }
+            //         }
+            //     },
+            //     // module: {
+            //     //     "type": "es6"
+            //     // }
+            // }
+        },
+        {
+            test: /\.(css|sass|scss)$/,
+            use: [
+                {
+                    loader: MiniCssExtractPlugin.loader
+                },
+                'css-loader',
+                'sass-loader'
+            ]
+        },
+        {
+            test: /\.(png|jpe?g|gif|svg)(\?.*)?$/,
+            type: 'asset/resource'
+        }
+    ]
+},
   externals: [
     'react',
     'react-dom',
@@ -72,11 +136,14 @@ const webpackProdConfig = {
     'rc-input-number',
     'rc-tabs'
   ],
-  optimization: {
-    // minimize: true,
-    // minimizer: [
-    //   // new CssMinimi
-    // ]
+  // optimization: {
+  //   // minimize: true,
+  //   // minimizer: [
+  //   //   // new CssMinimi
+  //   // ]
+  // }
+  stats: {
+    errorDetails: true
   }
 }
 
