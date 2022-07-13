@@ -11,7 +11,7 @@ const baseConfig = {
             {
                 filename: '[name]/style/index.css',
                 // chunkFilename: '[id].css',
-                // ignoreOrder: false,
+                ignoreOrder: true
             }
         )
         // new HtmlWebpackPlugin({template: path.resolve(__dirname, 'public/index.html')}),
