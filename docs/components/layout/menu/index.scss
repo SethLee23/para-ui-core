@@ -40,4 +40,37 @@
       }
     }
   }
+
+  .search-menu-box {
+    margin-top: 40px;
+
+    .paraui-text-field {
+      .text-field-content {
+        border-color: white;
+        background-color: transparent;
+
+        &:hover {
+          border-color: white;
+        }
+
+        .text-field-content-within {
+          .text-field-content-within-input {
+            input {
+              color: white;
+            }
+
+            .text-field-label-placeholder {
+              color: white;
+            }
+          }
+        }
+      }
+
+      &.text-field-focus {
+        .text-field-content {
+          border-color: white;
+        }
+      }
+    }
+  }
 }

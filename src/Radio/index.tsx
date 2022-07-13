@@ -96,7 +96,7 @@ export const Radio: FunctionComponent<RadioProps> = (props: RadioProps) => {
                 <span className="paraui-radio-box-inner"></span>
             </span>
             {
-                label !== undefined ? (
+                label !== undefined && label !== '' && label !== null ? (
                     <Label
                         label={label}
                         {...labelTooltip}

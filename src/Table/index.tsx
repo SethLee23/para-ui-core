@@ -212,7 +212,7 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         if (!constData.initReq) return;
         setPageCom(1);
         constData.historyData = [];
-    }, [search])
+    }, [search, url])
 
     // 表格数据获取赋值
     useEffect(() => {

@@ -1,0 +1,94 @@
+const path = require('path');
+const { merge } = require("webpack-merge");
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+
+const baseConfig = require("./webpack.base.config.js");
+
+const webpackDevConfig = {
+  mode: 'development',
+  devtool: 'eval-cheap-module-source-map',
+  entry: {
+    index: path.resolve(__dirname,'../docs/index.tsx')
+  },
+  output: {
+    path: path.join(__dirname, 'dist'),
+    filename: 'js/[name].bundle.[contenthash].js',
+    publicPath: '/',
+    assetModuleFilename: 'asset/[hash:5][ext][query]'
+    
+  },
+  module: {
+    rules: [
+        {
+            test: /\.(ts|tsx|js|jsc)?$/,
+            exclude: /node_modules/,
+            loader: 'swc-loader',
+            options: {
+                sync: true,
+                // "minify": true,
+                jsc: {
+                    parser: {
+                        syntax: 'typescript',
+                        tsx: true,
+                        dynamicImport: true,
+                        decorators: true,
+                        declaration: true
+                    },
+                    target: 'es2016',
+                    keepClassNames: true,
+                    transform: {
+                        "legacyDecorator": true,
+                        "decoratorMetadata": true
+                        // react: {
+                        // development: true,
+                        // refresh: true
+                        // }
+                    }
+                },
+                module: {
+                    "type": "es6"
+                }
+            }
+        },
+        {
+            test: /\.(css|sass|scss)$/,
+            use: [
+                {
+                    loader: MiniCssExtractPlugin.loader
+                },
+                // {
+                //     loader: 'style-loader',
+                //     options: {
+                //         insert: 'body'
+                //     }
+                // },
+                'css-loader',
+                'sass-loader'
+            ]
+        },
+        {
+            test: /\.(png|jpe?g|gif|svg)(\?.*)?$/,
+            type: 'asset/resource'
+        }
+    ]
+},
+  plugins: [
+    new HtmlWebpackPlugin({template: path.resolve(__dirname, '../public/index.html')}),
+  ],
+  devServer: {
+    client: {
+      overlay: {
+        errors: true,
+        warnings: false,
+      },
+      progress: true,
+    },
+    // compress: true, // giz压缩
+    historyApiFallback: true,
+    hot: true,
+    open: true,
+  },
+}
+
+module.exports = merge(baseConfig,webpackDevConfig);

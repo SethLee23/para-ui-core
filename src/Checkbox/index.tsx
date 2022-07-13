@@ -107,7 +107,7 @@ export const Checkbox: FunctionComponent<CheckboxProps> = (props: CheckboxProps)
                 <span className="paraui-checkbox-box-inner"></span>
             </span>
             {
-                label !== undefined ? (
+                label !== undefined && label !== '' && label !== null ? (
                     <Label
                         label={label}
                         {...labelTooltip}
