@@ -73,14 +73,11 @@ const cssOptions = Object.keys(entryMap).map((item) => {
   }
 })
 
-
-
-
-
 // rollup配置
 export default [
   {
-    experimentalCodeSplitting: true,
+    makeAbsoluteExternalsRelative: true,
+    shimMissingExports: true,
     // 入口
     // input: ['./src/index.ts', ...entry],
     input: {
@@ -115,7 +112,7 @@ export default [
         }),
         // babel
         babel(babelOptions),
-        // dts()
+       
 
     ],
     external: [

@@ -19,7 +19,7 @@
     "build": "npm run build:esm && npm run build:umd",
     "npm:publish": "./publish.sh",
     "test": "rm -rf lib && webpack --config=./config/webpack.esm.config.js ",
-    "build:es": "rm -rf lib && rm -rf garbage && rollup -c"
+    "build:es": "rm -rf lib && rollup -c"
   },
   "dependencies": {
     "@para-ui/core": "^2.0.9",
