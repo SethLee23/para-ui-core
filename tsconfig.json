@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "declaration": true,
+    "declarationDir": "./lib",
     "target": "ES6",
     "module": "ESNext",
     "outDir": "./lib",

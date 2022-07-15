@@ -7,8 +7,6 @@ import babel from '@rollup/plugin-babel'
 import peerDepsExternal from 'rollup-plugin-peer-deps-external'
 const fs = require('fs-extra');
 import path from 'path'
-// 用于生成类型声名文件
-import dts from 'rollup-plugin-dts'
 
 // 引入插件
 import postcss from 'rollup-plugin-postcss'
@@ -38,40 +36,6 @@ packageList.forEach(packageName => {
 });
 fs.outputFile(path.join(packagePath, 'index.ts'), indexExport);
 
-// 打包css
-const cssOptions = Object.keys(entryMap).map((item) => {
-  const cssPath = item.split('/')[0];
-  return {
-    input: './src/' + cssPath + '/index.tsx',
-    output: {
-      file: './garbage/' + cssPath + '/index.js',
-      format: 'esm',
-    },
-    plugins: [
-      postcss({
-        extensions: ['.scss', '.css'],
-        use: [
-          ['sass', {
-            javascriptEnabled: true
-          }]
-        ],
-        // 样式输出到 createModuleConfig 创建的模块文件夹下
-        extract: `lib/${cssPath}/style/index.css`
-      }),
-        peerDepsExternal(),
-        // 可使用 `import {module} from './file'` 替换 `import {module} from './file/index.js`
-        resolve(),
-        // 支持commonjs，包括第三方引入使用到commonjs语法
-        commonjs(),
-        // typescript支持
-        typescript(),
-        // 支持读取json文件
-        json(),
-        // babel
-        babel(babelOptions),
-    ]
-  }
-})
 
 // rollup配置
 export default [
@@ -99,7 +63,9 @@ export default [
         // 支持commonjs，包括第三方引入使用到commonjs语法
         commonjs(),
         // typescript支持
-        typescript(),
+        typescript({
+          useTsconfigDeclarationDir: true,
+        }),
         // 支持读取json文件
         json(),
         postcss({
@@ -151,16 +117,4 @@ export default [
       'rc-tabs'
     ],
 },
-  // ...cssOptions
-
-    {
-        input:  {
-          index: './src/index.ts', ...entryMap
-        },
-        output: { dir: 'lib/', format: 'esm',chunkFileNames: '_verture/[name]-[hash].js',},
-        plugins: [
-          postcss(),
-          dts()
-        ]
-    }
 ]
