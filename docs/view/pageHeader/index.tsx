@@ -22,7 +22,7 @@ import apiData, {
 } from './api';
 import './index.scss';
 
-const img = require('../../assets/1.jpeg');
+const img = require('../../assets/2.png');
 
 const ParaPageHeader: FunctionComponent = () => {
     const [menuId, setMenuId] = useState<string>('');
