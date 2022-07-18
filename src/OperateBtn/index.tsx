@@ -171,7 +171,7 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
     const moreRender = () => {
         return <>
             {
-                list && list.length > showNum && (
+                list && list.length > (showNum + 1) && (
                     <Popover
                         placement="bottom-end"
                         visible={openMoreCom}
@@ -210,13 +210,14 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
             {
                 list?.map((item: OperateBtnListProps, index: number) => {
                     let bol: boolean = true;
-                    if (list.length > showNum) {
-                        bol = true;
+                    // 满足这个条件,有更多按钮
+                    if (list.length > showNum + 1) {
                         // 超出显示个数不显示
                         if (showNum < index + 1) {
                             return null;
                         }
                     } else {
+                        // 显示在外面
                         // 最后一个
                         if (list.length === index + 1) {
                             bol = false;
