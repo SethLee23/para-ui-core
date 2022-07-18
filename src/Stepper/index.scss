@@ -9,8 +9,8 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  color: rgba(0, 0, 0, 0.85);
-  font-size: 14px;
+  color: $D1;
+  font-size: $small;
   font-variant: tabular-nums;
   line-height: 1.5715;
   list-style: none;
@@ -55,7 +55,7 @@
   align-items: center;
   width: 30px;
   height: 30px;
-  font-size: 16px;
+  font-size: $medium;
   line-height: 30px;
   text-align: center;
   border-radius: 50%;
@@ -117,14 +117,14 @@
 .paraui-stepper-item-subtitle {
   display: inline;
   margin-left: 8px;
-  color: rgba(0, 0, 0, 0.45);
+  color: $D1;
   font-weight: normal;
-  font-size: 14px;
+  font-size: $small;
 }
 
 .paraui-stepper-item-description {
-  color: rgba(0, 0, 0, 0.45);
-  font-size: 14px;
+  color: $D1;
+  font-size: $small;
 }
 
 .paraui-stepper-item-wait .paraui-stepper-item-icon {
@@ -136,7 +136,7 @@
 }
 
 .paraui-stepper-item-wait .paraui-stepper-item-icon > .paraui-stepper-icon .paraui-stepper-icon-dot {
-  background: rgba(0, 0, 0, 0.25);
+  background: $B6;
 }
 
 .paraui-stepper-item-wait > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-title {
@@ -151,7 +151,7 @@
 }
 
 .paraui-stepper-item-wait > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-description {
-  color: rgba(0, 0, 0, 0.45);
+  color: $C1;
 }
 
 .paraui-stepper-item-wait > .paraui-stepper-item-container > .paraui-stepper-item-tail::after {
@@ -159,15 +159,15 @@
 }
 
 .paraui-stepper-item-process .paraui-stepper-item-icon {
-  background-color: #fff;
+  background-color: $B10;
 }
 
 .paraui-stepper-item-process .paraui-stepper-item-icon > .paraui-stepper-icon {
-  color: #1890ff;
+  color: $A5;
 }
 
 .paraui-stepper-item-process .paraui-stepper-item-icon > .paraui-stepper-icon .paraui-stepper-icon-dot {
-  background: #1890ff;
+  background: $A5;
 }
 
 .paraui-stepper-item-process > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-title {
@@ -179,7 +179,7 @@
 }
 
 .paraui-stepper-item-process > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-description {
-  color: rgba(0, 0, 0, 0.85);
+  color: $D1;
 }
 
 .paraui-stepper-item-process > .paraui-stepper-item-container > .paraui-stepper-item-tail::after {
@@ -191,11 +191,11 @@
 }
 
 .paraui-stepper-item-process > .paraui-stepper-item-container > .paraui-stepper-item-icon .paraui-stepper-icon {
-  color: #fff;
+  color: $B10;
 }
 
 .paraui-stepper-item-process > .paraui-stepper-item-container > .paraui-stepper-item-title {
-  font-weight: 500;
+  font-weight: $normal;
 }
 
 .paraui-stepper-item-finish .paraui-stepper-item-icon {
@@ -207,11 +207,11 @@
 }
 
 .paraui-stepper-item-finish .paraui-stepper-item-icon > .paraui-stepper-icon .paraui-stepper-icon-dot {
-  background: #1890ff;
+  background: $A5;
 }
 
 .paraui-stepper-item-finish > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-title {
-  color: rgba(0, 0, 0, 0.85);
+  color: $D1;
 }
 
 .paraui-stepper-item-finish > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-title::after {
@@ -219,7 +219,7 @@
 }
 
 .paraui-stepper-item-finish > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-description {
-  color: rgba(0, 0, 0, 0.45);
+  color: $D1;
 }
 
 .paraui-stepper-item-finish > .paraui-stepper-item-container > .paraui-stepper-item-tail::after {
@@ -227,36 +227,36 @@
 }
 
 .paraui-stepper-item-error .paraui-stepper-item-icon {
-  background-color: #fff;
-  border-color: #ff4d4f;
+  background-color: $B10;
+  border-color: $C1;
 }
 
 .paraui-stepper-item-error .paraui-stepper-item-icon > .paraui-stepper-icon {
-  color: #ff4d4f;
+  color: $C1;
 }
 
 .paraui-stepper-item-error .paraui-stepper-item-icon > .paraui-stepper-icon .paraui-stepper-icon-dot {
-  background: #ff4d4f;
+  background: $C1;
 }
 
 .paraui-stepper-item-error > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-title {
-  color: #ff4d4f;
+  color: $C1;
 }
 
 .paraui-stepper-item-error > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-title::after {
-  background-color: #f0f0f0;
+  background-color: $B9;
 }
 
 .paraui-stepper-item-error > .paraui-stepper-item-container > .paraui-stepper-item-content > .paraui-stepper-item-description {
-  color: #ff4d4f;
+  color: $C1;
 }
 
 .paraui-stepper-item-error > .paraui-stepper-item-container > .paraui-stepper-item-tail::after {
-  background-color: #f0f0f0;
+  background-color: $B9;
 }
 
 .paraui-stepper-item.paraui-stepper-next-error .paraui-stepper-item-title::after {
-  background: #ff4d4f;
+  background: $C1;
 }
 
 .paraui-stepper-item-disabled {
@@ -277,15 +277,15 @@
 .paraui-stepper .paraui-stepper-item:not(.paraui-stepper-item-active) > .paraui-stepper-item-container[role='button']:hover .paraui-stepper-item-title,
 .paraui-stepper .paraui-stepper-item:not(.paraui-stepper-item-active) > .paraui-stepper-item-container[role='button']:hover .paraui-stepper-item-subtitle,
 .paraui-stepper .paraui-stepper-item:not(.paraui-stepper-item-active) > .paraui-stepper-item-container[role='button']:hover .paraui-stepper-item-description {
-  color: #1890ff;
+  color: $A5;
 }
 
 .paraui-stepper .paraui-stepper-item:not(.paraui-stepper-item-active):not(.paraui-stepper-item-process) > .paraui-stepper-item-container[role='button']:hover .paraui-stepper-item-icon {
-  border-color: #1890ff;
+  border-color: $A5;
 }
 
 .paraui-stepper .paraui-stepper-item:not(.paraui-stepper-item-active):not(.paraui-stepper-item-process) > .paraui-stepper-item-container[role='button']:hover .paraui-stepper-item-icon .paraui-stepper-icon {
-  color: #1890ff;
+  color: $A5;
 }
 
 .paraui-stepper-horizontal:not(.paraui-stepper-label-vertical) .paraui-stepper-item {
@@ -353,7 +353,7 @@
   width: 24px;
   height: 24px;
   margin: 0 8px 0 0;
-  font-size: 12px;
+  font-size: $smallest;
   line-height: 24px;
   text-align: center;
   border-radius: 24px;
@@ -361,7 +361,7 @@
 
 .paraui-stepper-small .paraui-stepper-item-title {
   padding-right: 12px;
-  font-size: 14px;
+  font-size: $small;
   line-height: 24px;
 }
 
@@ -370,8 +370,8 @@
 }
 
 .paraui-stepper-small .paraui-stepper-item-description {
-  color: rgba(0, 0, 0, 0.45);
-  font-size: 14px;
+  color: $D1;
+  font-size: $small;
 }
 
 .paraui-stepper-small .paraui-stepper-item-tail {

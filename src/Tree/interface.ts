@@ -52,13 +52,13 @@ export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 
     defaultExpandParent?: boolean;
     /** 默认展开指定的树节点 */
     defaultExpandedKeys?: Key[];
-    /** （受控）展开指定的树节点 */
+    /**（受控）展开指定的树节点 */
     expandedKeys?: Key[];
-    /** （受控）选中复选框的树节点 */
+    /**（受控）选中复选框的树节点 */
     checkedKeys?: ICheckedKeys;
     /** 默认选中复选框的树节点 */
     defaultCheckedKeys?: Key[];
-    /** （受控）设置选中的树节点 */
+    /**（受控）设置选中的树节点 */
     selectedKeys?: Key[];
     /** 默认选中的树节点 */
     defaultSelectedKeys?: Key[];
@@ -66,8 +66,10 @@ export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 
     selectable?: boolean;
     /** 按需筛选树节点（高亮），返回 true */
     filterTreeNode?: (node: TreeNodeProps) => boolean;
-    /**受控）已经加载的节点，需要配合 loadData 使用*/
+    /**（受控）已经加载的节点，需要配合 loadData 使用*/
     loadedKeys?: Key[];
+    /** 加载节点 loadedKey 回调 */
+    onLoadedKey?: (key: Key, node?: DataNode) => void;
     /** 设置节点可拖拽（IE>8） */
     draggable?: ((node: DataNode) => boolean) | boolean;
     /** 自定义样式*/

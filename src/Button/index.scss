@@ -327,13 +327,8 @@
   display: inline-block;
 
   .paraui-button {
-    &:hover {
-      //border-color: $B2;
-    }
-
     &-split--active {
       color: $A5;
-      //border-color: $B2;
       box-shadow: none;
       background-color: $B10;
     }
@@ -341,9 +336,7 @@
 
   &-list {
     padding: 8px 0;
-    margin: 8px 0;
     border-radius: $radius;
-    box-shadow: $boxShadow;
     background-color: $B10;
 
     ul {
