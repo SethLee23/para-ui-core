@@ -1,22 +1,71 @@
+## 版本: 2.2.9
+
+     para-ui/core@2.2.9 发布
+       【Drawer】增加size: 'small' | 'medium' | 'large' | 'auto'，默认值 large
+       【Progress】根据设计图修改组件样式
+       【Button.SplitButton】图标模式时去除白色背景
+
+## 版本: 2.2.8
+
+     para-ui/core@2.2.8 发布
+       【OperateBtn】优化表格操作列按钮,只超出临界值一个,不算超出,不显示更多按钮
+
+## 版本: 2.2.7
+
+     para-ui/core@2.2.7 发布
+       【PageHeader】修改头像显示变椭圆,增加用户名最大宽度160px限制
+
+## 版本: 2.2.6
+
+     para-ui/core@2.2.6 发布
+       【Message】挂载容器增加className和style属性
+       【Table】改变url,分页回到第一页
+
 ## 版本: 2.2.5-beta
 
      para-ui/core@2.2.5-beta 发布
        【全局】优化声明文件打包
-       
+
+## 版本: 2.2.5
+
+     para-ui/core@2.2.5 发布
+       【Radio】修改label传入空字符串显示了label问题
+       【Checkbox】修改label传入空字符串显示了label问题
+
 ## 版本: 2.2.4-beta
 
      para-ui/core@2.2.4-beta 发布
        【全局】修改打包方式为rollup
+
+## 版本: 2.2.4
+
+     para-ui/core@2.2.4 发布
+       【package】升级@para-ui/icons包
+       【moment】升级版本向下兼容，解决日期选择器国际化问题
+       【ComboSelect】增加height属性
+       【Popover】修改z-index为1300
 
 ## 版本: 2.2.0
 
      para-ui/core@2.2.0 发布
        【全局】去除所有mui相关组件,以及依赖
 
+## 版本: 2.1.45
+
+     para-ui/core@2.1.45 发布
+       【Transfer】修复搜索时报错问题
+       【Table】修复请求cancel后不loadin
+       【Radio】修复label为0,显示不正常
+       【Checkbox】修复label为0,显示不正常
+
 ## 版本: 2.1.44
 
      para-ui/core@2.1.44 发布
        【Button.SplitButton】下拉浮层防抖处理
+       【PageHead】页头用户图像固定宽高36px
+       【Table】表格新增loading参数,用户控制本地数据的时候,首次加载出现空状态问题
+       【PopConfirm】增加onClose、actions属性
+       【Message】内容增加 word-break: break-all
 
 ## 版本: 2.1.43
 
@@ -43,7 +92,7 @@
        【Message】修改为内容过多时高度自适应
        【Form】修复自定义渲染和自定义组件判断错误
        【Button.SplitButton】增加iconButton属性
-       
+
 ## 版本: 2.1.40
 
      para-ui/core@2.1.40 发布
