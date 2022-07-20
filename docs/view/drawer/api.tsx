@@ -62,9 +62,9 @@ const apiData: RowsData = [
     },
     {
         name: 'size',
-        desc: '预设抽屉宽度（或高度），default 378px 和 large 736px',
-        type: 'default | large',
-        default: 'default'
+        desc: '预设抽屉宽度',
+        type: 'small | medium | large | auto',
+        default: 'large'
     },
     {
         name: 'autoFocus',
