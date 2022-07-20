@@ -10,6 +10,7 @@ import Dropdown, {Placement} from '../Dropdown';
 import clsx from "clsx";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
+import './index.scss';
 
 //选项属性
 interface Option {

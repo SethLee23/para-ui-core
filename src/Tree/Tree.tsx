@@ -68,7 +68,8 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         notFoundContent,
         wrapperClassName,
         wrapperStyle,
-        showLoading = true
+        showLoading = true,
+        onLoadedKey
     } = props;
 
     const [treeData, setTreeData] = useState<DataNode[]>([]); //树数据
@@ -350,6 +351,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     //异步数据加载 [moreFlag]:加载更多标识
     const onLoadData = (dataNode: any) => {
         const {key, children, parentId, moreFlag} = dataNode;
+        onLoadedKey?.(key, dataNode);
         return new Promise<void>(async resolve => {
             if (children) {
                 resolve();
@@ -616,7 +618,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
                 }}
             />
         );
-    }, [treeData, inCheckedKeys, inExpandedKeysKeys, newProps.selectedKeys]);
+    }, [treeData, inCheckedKeys, inExpandedKeysKeys, newProps.selectedKeys, newProps.loadedKeys]);
 
     //OperateBar render
     const renderOperateBar = () => {

@@ -1,3 +1,8 @@
+## 版本: 2.2.5-beta
+
+     para-ui/core@2.2.5-beta 发布
+       【全局】优化声明文件打包
+       
 ## 版本: 2.2.4-beta
 
      para-ui/core@2.2.4-beta 发布

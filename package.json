@@ -1,25 +1,17 @@
 {
   "name": "@para-ui/core",
   "private": false,
-  "version": "2.2.4-beta",
+  "version": "2.2.5-beta",
   "main": "./index.js",
   "typings": "./index.d.ts",
   "description": "Powered by Para FED",
   "author": "HKLMTT",
   "license": "ParaView",
-  "files": [
-    "lib",
-    "dist"
-  ],
   "scripts": {
     "ci": "npm ci --unsafe-perm && npm run build",
     "start": "node run dev && webpack serve --config=./config/webpack.dev.config.js",
-    "build:esm": "rm -rf lib && webpack --config=./config/webpack.esm.config.js && tsc",
-    "build:umd": "webpack --config=./config/webpack.umd.config.js",
-    "build": "npm run build:esm && npm run build:umd",
-    "npm:publish": "./publish.sh",
-    "test": "rm -rf lib && webpack --config=./config/webpack.esm.config.js ",
-    "build:es": "rm -rf lib && rm -rf garbage && rollup -c"
+    "build": "rm -rf lib && rollup -c",
+    "npm:publish": "./publish.sh"
   },
   "dependencies": {
     "@para-ui/core": "^2.0.9",
