@@ -6,7 +6,6 @@
 import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
 import TextField from '../TextField';
 import Button from '../Button';
-import CloseCircle from '@para-ui/icons/CloseCircle';
 import SearchIcon from '@para-ui/icons/Search';
 
 import './index.scss';
