@@ -4,6 +4,8 @@
  * @description 选择器
  */
 import React, {FunctionComponent} from 'react';
+import BranchNode from "./branchNode";
+import LeafNode from "./leafNode";
 import './index.scss';
 
 export interface SelectorProps {
@@ -24,15 +26,24 @@ export interface SelectorProps {
 }
 
 const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
+    const {
+        className,
+        style
+    } = props
+
 
     const handClass = () => {
         let str: string = 'paraui-selector';
+        if (className) str += ' ' + className;
         return str;
     }
 
     return (
-        <div className={handClass()}>
-
+        <div className={handClass()} style={style}>
+            <BranchNode selectMode={"radio"} subTitle="辅助信息" mainTitle="主信息" tag="更新中" detail={true} level={true} />
+            <BranchNode selectMode={"check"} subTitle="辅助信息" mainTitle="主信息" tag="更新中" detail={true} level={true} />
+            <LeafNode selectMode={"radio"} subTitle="辅助信息" mainTitle="主信息" tag="更新中" detail={true} level={true} />
+            <LeafNode selectMode={"check"} subTitle="辅助信息" mainTitle="主信息" tag="更新中" detail={true} level={true} />
         </div>
     )
 }

@@ -1,0 +1,98 @@
+@import "../../Styles/theme";
+
+.paraui-branch-node {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 36px;
+  cursor: pointer;
+  padding: 0 16px;
+
+  &:hover {
+    background-color: $B8;
+  }
+
+  & > .paraui-branch-node-left {
+    display: flex;
+
+    & > .paraui-radio {
+      margin-right: 8px;
+      display: flex;
+      align-items: center;
+
+      .paraui-radio-box {
+        top: 0;
+      }
+    }
+
+    & > .paraui-check-box {
+      margin-right: 8px;
+      display: flex;
+      align-items: center;
+
+      .paraui-checkbox-box {
+        top: 0;
+      }
+    }
+
+    & > .main-title {
+      font-size: 14px;
+      color: $D1;
+      white-space: nowrap;
+    }
+
+    & > .sub-title {
+      margin-left: 8px;
+      font-size: 14px;
+      color: $D3;
+      white-space: nowrap;
+    }
+
+    & > .tag {
+      margin-left: 8px;
+      background-color: $B5;
+      color: $A5;
+      border-radius: 2px;
+      font-size: 12px;
+      padding: 1px 6px;
+      white-space: nowrap;
+    }
+  }
+
+  & > .paraui-branch-node-right {
+    display: flex;
+    align-items: center;
+
+    & > .detail {
+      font-size: 14px;
+      color: $A5;
+      white-space: nowrap;
+      padding: 0 4px;
+      cursor: pointer;
+
+      &:hover {
+        background-color: $B5;
+      }
+    }
+
+    & > .line {
+      border-left: 1px solid $B7;
+      margin: 0 8px;
+      content: '';
+      display: inline-block;
+      height: 12px;
+    }
+
+    & > .lower-level {
+      font-size: 14px;
+      color: $A5;
+      white-space: nowrap;
+      padding: 0 4px;
+      cursor: pointer;
+
+      &:hover {
+        background-color: $B5;
+      }
+    }
+  }
+}
