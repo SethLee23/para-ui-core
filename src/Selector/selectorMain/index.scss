@@ -1,0 +1,39 @@
+@import "../../Styles/theme";
+
+.paraui-selector-main {
+  padding: 16px 0;
+  border: 1px solid;
+
+  & > .paraui-search {
+    padding: 0 16px;
+    margin-bottom: 16px;
+  }
+
+  & > .nav-box {
+    padding: 0 16px;
+    margin-bottom: 12px;
+    line-height: 0;
+  }
+
+  & > .paraui-selector-main-list {
+    & > .paraui-selector-main-list-more {
+      padding: 0 16px;
+      cursor: pointer;
+      font-size: 14px;
+      color: $A5;
+      line-height: 36px;
+
+      &:hover {
+        background-color: $B8;
+      }
+    }
+  }
+
+  &.paraui-selector-main-select {
+    & > .paraui-selector-main-list {
+      & > .paraui-selector-main-list-more {
+        padding-left: 38px;
+      }
+    }
+  }
+}

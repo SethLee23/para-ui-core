@@ -4,16 +4,18 @@
  * @description 叶子节点 最后一层
  */
 import React, {FunctionComponent, ReactNode} from 'react';
-import './index.scss';
 import Radio from "../../Radio";
 import Checkbox from "../../Checkbox";
-import Accelerate from "@para-ui/icons/Accelerate";
+import Close from "@para-ui/icons/Close";
+import './index.scss';
 
 export interface LeafNodeProps {
     /** className */
     className?: string;
     /** 样式 */
     style?: React.CSSProperties;
+    /** 使用场景 列表选择/已选择列表 */
+    useCase?: 'view' | 'edit';
     /** 选择模式 radio单选 check复选 undefined不存在选择 */
     selectMode?: 'radio' | 'check';
     /** 图标地址 string为图标地址 其他为dom */
@@ -28,6 +30,8 @@ export interface LeafNodeProps {
     detail?: boolean;
     /** 是否存在下级 */
     level?: boolean;
+    /** 是否关闭 */
+    close?: boolean;
 
     [name: string]: any;
 }
@@ -36,15 +40,16 @@ const LeafNode: FunctionComponent<LeafNodeProps> = (props: LeafNodeProps) => {
     const {
         className,
         style,
+        useCase = 'view',
         img,
         selectMode,
         mainTitle,
         subTitle,
         tag,
         detail,
-        level
+        level,
+        close
     } = props
-
 
     // 处理头像
     const handImg = () => {
@@ -66,6 +71,7 @@ const LeafNode: FunctionComponent<LeafNodeProps> = (props: LeafNodeProps) => {
     const handClass = () => {
         let str: string = 'paraui-leaf-node';
         if (className) str += ' ' + className;
+        str += ' paraui-leaf-node-' + useCase;
         return str;
     }
 
@@ -88,6 +94,8 @@ const LeafNode: FunctionComponent<LeafNodeProps> = (props: LeafNodeProps) => {
                 {detail && <span className="detail">详情</span>}
                 {detail && level && <span className="line"></span>}
                 {level && <span className="lower-level">下级</span>}
+                {detail && close && <span className="line"></span>}
+                {close && <span className="close"><Close /></span>}
             </div>
         </div>
     )
