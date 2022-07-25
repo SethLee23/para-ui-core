@@ -103,7 +103,7 @@ export const Tabs: FC<TabsProps> = (props) => {
     const inType = type ?? mode;
 
     let inEditable: EditableConfig | undefined;
-
+    //可编辑标签
     if (inType === 'editable-card' || editable) {
         inEditable = {
             onEdit: (editType, {key, event}) => {
@@ -183,7 +183,7 @@ export const Tabs: FC<TabsProps> = (props) => {
         return undefined;
     };
 
-    //
+    //是否有子节点
     const hasChildNode = () => {
         let hasChild: boolean;
         if (data?.length) {

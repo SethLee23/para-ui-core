@@ -29,6 +29,7 @@ export interface TimelineProps {
 }
 
 interface TimelineType extends React.FC<TimelineProps> {
+    /** 时间项 */
     Item: React.FC<TimelineItemProps>;
 }
 
@@ -46,9 +47,10 @@ export const Timeline: TimelineType = (props) => {
         ...restProps
     } = props;
     const prefixCls = 'paraui-timeline';
-    const innerMode = align ?? mode;
-    const pendingNode = typeof pending === 'boolean' ? null : pending;
+    const innerMode = align ?? mode; //时间轴和内容相对位置
+    const pendingNode = typeof pending === 'boolean' ? null : pending; //是否有幽灵节点
 
+    //pending节点项
     const pendingItem = pending ? (
         <TimelineItem pending={!!pending} dot={pendingDot}>
             {pendingNode}
@@ -57,7 +59,7 @@ export const Timeline: TimelineType = (props) => {
 
     const timeLineItems = React.Children.toArray(children);
     timeLineItems.push(pendingItem as any);
-    if (reverse) {
+    if (reverse) { //取反
         timeLineItems.reverse();
     }
     //position cls
@@ -72,7 +74,7 @@ export const Timeline: TimelineType = (props) => {
         if (ele?.props?.position === 'right') return `${prefixCls}-item-right`;
         return '';
     };
-
+    //实际渲染项
     const truthyItems = timeLineItems.filter(item => !!item);
     const itemsCount = React.Children.count(truthyItems);
     const lastCls = `${prefixCls}-item-last`;
@@ -89,7 +91,7 @@ export const Timeline: TimelineType = (props) => {
     });
     //label
     const hasLabelItem = timeLineItems.some((item: any) => !!item?.props?.label);
-
+    //classname
     const makeCls = clsx(
         prefixCls,
         {

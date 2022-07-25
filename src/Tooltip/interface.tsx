@@ -6,6 +6,7 @@
 import React from "react";
 import {TooltipProps as RcTooltipProps} from "rc-tooltip/lib/Tooltip";
 
+//tooltip 位置
 export type TooltipPlacement =
     | 'top'
     | 'left'

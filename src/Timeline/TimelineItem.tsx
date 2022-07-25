@@ -7,12 +7,19 @@ import React, {ReactNode} from 'react';
 import clsx from 'clsx';
 
 export interface TimelineItemProps {
+    /** item cls */
     className?: string;
+    /** 自定义色值 */
     color?: string;
+    /** 自定义时间轴点 */
     dot?: React.ReactNode;
+    /** 是否pending */
     pending?: boolean;
+    /** 自定义节点位置 */
     position?: string;
+    /** style */
     style?: React.CSSProperties;
+    /** 设置标签 */
     label?: React.ReactNode;
     /** 时间轴点图标 */
     dotIcon?: ReactNode;
@@ -26,7 +33,7 @@ export interface TimelineItemProps {
 const TimelineItem: React.FC<TimelineItemProps> = (props) => {
     const {
         className,
-        color = 'blue',
+        color,
         dot,
         pending = false,
         position,
@@ -36,6 +43,7 @@ const TimelineItem: React.FC<TimelineItemProps> = (props) => {
     } = props;
 
     const prefixCls = 'paraui-timeline';
+    //item cls
     const itemClassName = clsx(
         {
             [`${prefixCls}-item`]: true,
@@ -43,11 +51,11 @@ const TimelineItem: React.FC<TimelineItemProps> = (props) => {
         },
         className,
     );
-
+    //dot cls
     const dotClassName = clsx({
         [`${prefixCls}-item-head`]: true,
         [`${prefixCls}-item-head-custom`]: !!dot,
-        [`${prefixCls}-item-head-${color}`]: true,
+        [`${prefixCls}-item-head-${color}`]: color,
     });
 
     return (

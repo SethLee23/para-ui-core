@@ -3,33 +3,33 @@ import {BuildInPlacements} from 'rc-trigger';
 import React from "react";
 import clsx from "clsx";
 import {TooltipPlacement} from './interface';
-
+//自动调整位置
 const autoAdjustOverflowEnabled = {
     adjustX: 1,
     adjustY: 1,
 };
-
+//非自动调整位置
 const autoAdjustOverflowDisabled = {
     adjustX: 0,
     adjustY: 0,
 };
 
 const targetOffset = [0, 0];
-
-export interface AdjustOverflow {
+//0:禁用，1:启用
+interface AdjustOverflow {
     adjustX?: 0 | 1;
     adjustY?: 0 | 1;
 }
-
-export interface PlacementsConfig {
+//位置配置项
+interface PlacementsConfig {
     arrowWidth?: number;
     horizontalArrowShift?: number;
     verticalArrowShift?: number;
     arrowPointAtCenter?: boolean;
     autoAdjustOverflow?: boolean | AdjustOverflow;
 }
-
-export function getOverflowOptions(autoAdjustOverflow?: boolean | AdjustOverflow) {
+//获得调整位置选项
+function getOverflowOptions(autoAdjustOverflow?: boolean | AdjustOverflow) {
     if (typeof autoAdjustOverflow === 'boolean') {
         return autoAdjustOverflow ? autoAdjustOverflowEnabled : autoAdjustOverflowDisabled;
     }
@@ -39,6 +39,7 @@ export function getOverflowOptions(autoAdjustOverflow?: boolean | AdjustOverflow
     };
 }
 
+//tooltip placement
 export default function getPlacements(config: PlacementsConfig) {
     const {
         arrowWidth = 4,
@@ -127,6 +128,7 @@ const splitObject = (obj: any, keys: string[]) => {
     return {picked, omitted};
 };
 
+//兼容禁用title
 export function getDisabledCompatibleChildren(child: React.ReactNode) {
     let element = React.isValidElement(child) ? child : <span>{child}</span>;
     if (element.type === 'button' && element.props.disabled) {
@@ -166,6 +168,7 @@ export function getDisabledCompatibleChildren(child: React.ReactNode) {
     return element;
 }
 
+//映射placement
 export function mapLegacyPlacement(place: TooltipPlacement) {
     const legacyPlacement: Record<string, string> = {
         'bottom-end': 'bottomRight',
@@ -180,7 +183,8 @@ export function mapLegacyPlacement(place: TooltipPlacement) {
     return legacyPlacement[place] || place;
 }
 
-export function getAlignOffset(place: TooltipPlacement) {
+//浮层偏移量
+function getAlignOffset(place: TooltipPlacement) {
     const mPlace = mapLegacyPlacement(place);
     const offsetMap: Record<string, any> = {
         left: {

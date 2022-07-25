@@ -49,12 +49,13 @@ const EasyCrop = forwardRef<EasyCropHandle, EasyCropProps>((props, ref) => {
         cropperProps,
     } = props;
 
-    const [crop, onCropChange] = useState<Point>({x: 0, y: 0});
-    const [cropSize, setCropSize] = useState<Size>({width: 0, height: 0});
-    const [zoomVal, setZoomVal] = useState(INIT_ZOOM);
-    const [rotateVal, setRotateVal] = useState(INIT_ROTATE);
-    const cropPixelsRef = useRef<Area>({width: 0, height: 0, x: 0, y: 0});
+    const [crop, onCropChange] = useState<Point>({x: 0, y: 0}); //裁剪变化
+    const [cropSize, setCropSize] = useState<Size>({width: 0, height: 0}); //裁剪大小
+    const [zoomVal, setZoomVal] = useState(INIT_ZOOM); //缩放值
+    const [rotateVal, setRotateVal] = useState(INIT_ROTATE); //旋转值
+    const cropPixelsRef = useRef<Area>({width: 0, height: 0, x: 0, y: 0}); //裁剪区域
 
+    //media 加载完成回调
     const onMediaLoaded = useCallback((mediaSize) => {
         const {width, height} = mediaSize;
         const ratioWidth = height * aspect;
@@ -66,10 +67,12 @@ const EasyCrop = forwardRef<EasyCropHandle, EasyCropProps>((props, ref) => {
         }
     }, [aspect]);
 
+    //裁剪完成回调
     const onCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
         cropPixelsRef.current = croppedAreaPixels;
     }, []);
 
+    //ref 暴露方法
     useImperativeHandle(ref, () => ({
         rotateVal,
         setZoomVal,

@@ -12,19 +12,19 @@ import './index.scss';
 
 //tooltip
 export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>((props, ref) => {
-    const [visible, setVisible] = React.useState<boolean>(props.defaultVisible!);
+    const [visible, setVisible] = React.useState<boolean>(props.defaultVisible!); //是否显示
 
     React.useEffect(() => {
         if ('visible' in props || 'open' in props) {
             setVisible(!!(props.visible ?? props.open));
         }
     }, [props.visible ?? props.open]);
-
+    //no title
     const isUntitled = () => {
         const {title} = props;
         return !title && title !== 0;
     };
-
+    //浮层切换时回调
     const onVisibleChange = (vis: boolean) => {
         if (!('visible' in props || 'open' in props)) {
             setVisible(isUntitled() ? false : vis);
@@ -34,7 +34,7 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
             props.onVisibleChange?.(vis);
         }
     };
-
+    //tooltip 弹出位置
     const getTooltipPlacements = () => {
         const {builtinPlacements, arrowPointAtCenter, autoAdjustOverflow} = props;
         return (
@@ -87,7 +87,7 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
     } = props;
 
     let tempVisible: boolean = visible;
-    if (!('visible' in props || 'open' in props) && isUntitled()) {
+    if (!('visible' in props || 'open' in props) && isUntitled()) { //没有title必然不可见
         tempVisible = false;
     }
 
