@@ -10,11 +10,6 @@
   z-index: 1000;
   transition: width 0s ease 0.3s, height 0s ease 0.3s;
 
-  & > * {
-    //transition: width 0s ease 0.3s, height 0s ease 0.3s;
-    //transition: transform 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86), opacity 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86), box-shadow 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86);
-  }
-
   &-open#{&} {
     transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
   }

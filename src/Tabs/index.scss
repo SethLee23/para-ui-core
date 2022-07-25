@@ -8,15 +8,9 @@
 @import "./position";
 
 .paraui-tabs {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
   color: $D1;
   font-size: $small;
-  font-variant: tabular-nums;
   line-height: 1.5715;
-  list-style: none;
-  font-feature-settings: 'tnum';
   display: flex;
   background-color: $B10;
 }

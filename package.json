@@ -7,10 +7,6 @@
   "description": "Powered by Para FED",
   "author": "HKLMTT",
   "license": "ParaView",
-  "files": [
-    "lib",
-    "dist"
-  ],
   "scripts": {
     "ci": "npm ci --unsafe-perm && npm run build",
     "start": "node run dev && webpack serve --config=./config/webpack.dev.config.js",
