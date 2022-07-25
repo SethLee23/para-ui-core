@@ -10,23 +10,15 @@ import './index.scss';
 
 type StepItem = string | { label?: React.ReactNode, icon?: React.ReactNode, [name: string]: any };
 
+//步骤条属性
 export interface StepperProps {
-    // type?: 'default' | 'navigation';
+    /** cls */
     className?: string;
     /** 当前步骤 */
     current?: number;
+    /** 指定步骤条方向 */
     direction?: 'horizontal' | 'vertical';
-    // iconPrefix?: string;
-    // initial?: number;
-    // labelPlacement?: 'horizontal' | 'vertical';
-    // prefixCls?: string;
-    // progressDot?: boolean | ProgressDotRender;
-    // responsive?: boolean;
-    // size?: 'default' | 'small';
-    // status?: 'wait' | 'process' | 'finish' | 'error';
     style?: React.CSSProperties;
-    // percent?: number;
-    // onChange?: (current: number) => void;
     /** 数字或图标 */
     mode?: 'number' | 'icon';
     /** 当前步骤 */
@@ -42,20 +34,30 @@ export interface StepperProps {
 
     [name: string]: any;
 }
-
+//步骤属性
 export interface StepProps {
+    /** 步骤cls */
     className?: string;
+    /** 步骤描述 */
     description?: React.ReactNode;
+    /** 步骤图标 */
     icon?: React.ReactNode;
+    /** 点击步骤时触发 */
     onClick?: React.MouseEventHandler<HTMLElement>;
+    /** 步骤状态 */
     status?: 'wait' | 'process' | 'finish' | 'error';
+    /** 禁用点击 */
     disabled?: boolean;
+    /** 标题 */
     title?: React.ReactNode;
+    /** 子标题 */
     subTitle?: React.ReactNode;
+    /** 步骤样式 */
     style?: React.CSSProperties;
 }
 
 interface StepsType extends React.FC<StepperProps> {
+    /** 步骤组件 */
     Step: typeof RcSteps.Step;
 }
 
@@ -73,12 +75,12 @@ export const Stepper: StepsType = (props) => {
     } = props;
 
     const prefixCls = 'paraui-stepper';
-
+    //内置finish、error 图标
     const icons = {
         finish: IconsMap['done'],
         error: IconsMap['done'],
     };
-
+    //步骤图标渲染
     const stepIconRender = ({node, status,}: {
         node: React.ReactNode;
         index: number;

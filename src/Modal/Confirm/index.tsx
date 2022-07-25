@@ -179,7 +179,7 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = (props) => {
 
 //confirm 属性
 type ConfirmProps = Omit<ConfirmDialogProps, 'open' | 'resolveFn' | 'destroy' | 'callback'> & { uuid?: string };
-
+//confirm 方法
 interface ConfirmFn {
     (config: ConfirmProps | string, callback?: Function): void | Promise<any>;
 }
@@ -257,7 +257,7 @@ const destroyAllConfirm = (uuid?: string) => {
     });
     $destroyFnsMap.clear();
 };
-
+//confirm 方法对象
 export const Confirm: ConfirmObject = {
     info: (config: ConfirmProps | string, callback?: Function) => promiseFactory(config, 'info', callback),
     warn: (config: ConfirmProps | string, callback?: Function) => promiseFactory(config, 'warn', callback),

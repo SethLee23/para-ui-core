@@ -9,7 +9,9 @@ import {TooltipProps} from '../Tooltip/interface';
 import './index.scss'
 
 export interface PopoverProps extends TooltipProps {
+    /** 标题 */
     title?: React.ReactNode;
+    /** 内容 */
     content?: React.ReactNode;
 }
 
@@ -17,6 +19,7 @@ export interface PopoverProps extends TooltipProps {
 export const Popover: FC<PopoverProps> = React.forwardRef<unknown, PopoverProps>((props, ref) => {
         const {title, content, ...restProps} = props;
 
+        //渲染到输出位置
         const getPopupContainer = (triggerNode: HTMLElement) => {
             let container: HTMLElement;
             if (!props.getPopupContainer) {
