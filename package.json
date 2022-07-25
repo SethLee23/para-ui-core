@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@para-ui/core": "^2.0.9",
-    "@para-ui/icons": "^2.0.1",
+    "@para-ui/icons": "^2.1.15",
     "@paraview/lib": "^2.0.3",
     "clsx": "1.1.1",
     "dayjs": "^1.11.3",

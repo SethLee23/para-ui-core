@@ -7,56 +7,62 @@ import React from 'react';
 import SlickCarousel, {Settings} from "react-slick";
 import clsx from "clsx";
 import './index.scss';
-
+//动画效果
 export type CarouselEffect = 'scrollx' | 'fade';
+//面板指示点位置
 export type DotPosition = 'top' | 'bottom' | 'left' | 'right';
 
 //Carousel props
 export interface CarouselProps extends Omit<Settings, 'dots' | 'dotsClass'> {
+    /** 动画效果函数 */
     effect?: CarouselEffect;
+    /** style */
     style?: React.CSSProperties;
-    prefixCls?: string;
-    slickGoTo?: number;
+    /** 面板指示点位置 */
     dotPosition?: DotPosition;
+    /** 内容节点 */
     children?: React.ReactNode;
+    /** 是否显示面板指示点 */
     dots?: boolean | { className?: string; };
 }
 
 export interface CarouselRef {
+    /** 切换到指定面板，dontAnimate = true 时，不使用动画 */
     goTo: (slide: number, dontAnimate?: boolean) => void;
+    /** 切换到下一面板 */
     next: () => void;
+    /** 切换到上一面板 */
     prev: () => void;
+    /** 播放动画 */
     play: () => void;
+    /** 暂停动画 */
     pause: () => void;
-    // autoPlay: (playType?: 'update' | 'leave' | 'blur') => void;
-    // innerSlider: any;
 }
 
 //Carousel
-export const Carousel = React.forwardRef<CarouselRef, CarouselProps>(
-    ({
-         dots = true,
-         arrows = false,
-         draggable = false,
-         dotPosition = 'bottom',
-         ...props
-     }, ref) => {
-        const slickRef = React.useRef<any>();
+export const Carousel = React.forwardRef<CarouselRef, CarouselProps>((props, ref) => {
+        const {
+            dots = true,
+            arrows = false,
+            draggable = false,
+            dotPosition = 'bottom',
+            ...restProps
+        } = props;
 
+        const slickRef = React.useRef<any>();
+        //切换到指定面板
         const goTo = (slide: number, dontAnimate: boolean = false) => {
             slickRef.current.slickGoTo(slide, dontAnimate);
         };
-
+        //ref 绑定实例方法
         React.useImperativeHandle(ref, () => ({
             goTo,
-            // autoPlay: slickRef.current.innerSlider.autoPlay,
-            // innerSlider: slickRef.current.innerSlider,
             prev: slickRef.current.slickPrev,
             next: slickRef.current.slickNext,
             play: slickRef.current.slickPlay,
             pause: slickRef.current.slickPause
         }), [slickRef.current]);
-
+        //节点数量
         const prevCount = React.useRef(React.Children.count(props.children));
 
         React.useEffect(() => {
@@ -67,9 +73,9 @@ export const Carousel = React.forwardRef<CarouselRef, CarouselProps>(
         }, [props.children]);
 
         const newProps = {
-            ...props
+            ...restProps
         };
-
+        //动画效果
         if (newProps.effect === 'fade') {
             newProps.fade = true;
         }
@@ -77,14 +83,15 @@ export const Carousel = React.forwardRef<CarouselRef, CarouselProps>(
         const prefixCls = 'paraui-carousel';
         const dotsClass = 'slick-dots';
         newProps.vertical = dotPosition === 'left' || dotPosition === 'right';
-
+        //启用dots
         const enableDots = !!dots;
+        //dots cls
         const dsClass = clsx(
             dotsClass,
             `${dotsClass}-${dotPosition}`,
             typeof dots === 'boolean' ? false : dots?.className
         );
-
+        //组件cls
         const className = clsx(prefixCls, {
             [`${prefixCls}-vertical`]: newProps.vertical
         });

@@ -24,6 +24,7 @@ import HelperText from "../../HelperText";
 export default function generatePicker<DateType>(generateConfig: GenerateConfig<DateType>) {
     type DatePickerProps = PickerProps<DateType>;
 
+    //生成picker
     function getPicker<InnerPickerProps extends DatePickerProps>(picker?: PickerMode, displayName?: string) {
         class Picker extends React.Component<InnerPickerProps> {
             pickerRef = React.createRef<RCPicker<DateType>>();
@@ -85,7 +86,7 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                         : {}),
                 };
                 if (additionalOverrideProps.style) delete additionalOverrideProps.style;
-
+                //格式化value
                 const getValue = (value: unknown) => {
                     let innerFormat = format ?? pickerFormatMap[mergedPicker as string];
                     return formatPickerValue(value, innerFormat);
@@ -103,6 +104,7 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     }
                     return null;
                 };
+                //浮层渲染容器
                 const getPopupContainer = (triggerNode: HTMLElement) => {
                     let container: HTMLElement;
                     if (!customizePopupContainer) {
@@ -154,12 +156,14 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
             };
 
             render() {
+                //国际化
                 let {language, locale} = this.context;
                 let outerLocale: any = {};
                 if (locale) {
                     let t = locale[language || 'zh'];
                     if (t) outerLocale = t['DatePicker'];
                 }
+                //默认locale
                 let defaultLocale: any = (ELocale as any)[language || 'zh'];
                 let newLocale = mergedLocale(outerLocale, defaultLocale);
                 return (
