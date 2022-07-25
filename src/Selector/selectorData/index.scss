@@ -1,0 +1,56 @@
+@import "../../Styles/theme";
+
+.paraui-selector-data {
+  &.paraui-selector-data-node {
+    & > .paraui-selector-data-node-box {
+      padding: 24px 0 16px 0;
+
+      & > .title {
+        font-size: 14px;
+        color: $D1;
+        padding: 0 16px;
+        margin-bottom: 16px;
+      }
+
+      & > .content {
+
+      }
+    }
+  }
+
+  &.paraui-selector-data-tag {
+    & > .paraui-selector-data-tag-box {
+      padding: 12px 16px;
+
+      & > .title {
+        font-size: 14px;
+        color: $D1;
+      }
+
+      & > .content {
+        & > .content-tag {
+          display: inline-flex;
+          height: 24px;
+          align-items: center;
+          padding: 0 8px;
+          border-radius: 2px;
+          background-color: $B7;
+          margin-right: 8px;
+          margin-top: 6px;
+
+          & > span {
+            font-size: 12px;
+            color: $D1;
+          }
+
+          & > svg {
+            font-size: 16px;
+            margin-left: 4px;
+            color: $D2;
+            cursor: pointer;
+          }
+        }
+      }
+    }
+  }
+}

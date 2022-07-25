@@ -1,5 +1,29 @@
 @import "../Styles/theme";
 
 .paraui-selector {
+  border: 1px solid $B6;
+  border-radius: $radius;
+  display: flex;
 
+  &.paraui-selector-lr {
+    & > .paraui-selector-main {
+      width: 50%;
+    }
+
+    & > .paraui-selector-data {
+      width: 50%;
+      border-left: 1px solid $B6;
+    }
+  }
+
+  &.paraui-selector-tb {
+    flex-direction: column;
+    & > .paraui-selector-main {
+
+    }
+
+    & > .paraui-selector-data {
+      border-bottom: 1px solid $B6;
+    }
+  }
 }
