@@ -4,22 +4,116 @@ import Popover from 'src/Popover';
 import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicPopover} from './codeString';
+import {
+    basicPopover,
+    triggerPopover,
+    placementPopover,
+    controlPopover
+} from './codeString';
 import apiData from './api';
 import './index.scss';
 
 //popover
 const ParaPopover: FunctionComponent = () => {
+    const content = (
+        <div style={{width: '200px', padding: '15px'}}>
+            <p>Content</p>
+            <p>Content</p>
+        </div>
+    );
+    const buttonWidth = 70;
+    const [visible, setVisible] = React.useState(false);
+    const hide = () => {
+        setVisible(false);
+    };
+    const handleVisibleChange = (vis: boolean) => {
+        setVisible(vis);
+    };
 
     return (
         <div className={'paraui-popover-demo'}>
             <Title name={'弹出框'}>代码演示</Title>
-            <CodeBox code={basicPopover} title={'基本'} description={'简单的弹出框。'}>
-                <Popover content={<p style={{padding: 15}}>The content of the Popover.</p>}>
-                    <Button variant={'outlined'}>Open Popover</Button>
+            <CodeBox code={basicPopover} title={'基本'} description={'简单的用法。'}>
+                <Popover content={content} trigger={'hover'}>
+                    <Button variant={'outlined'}>Hover me</Button>
                 </Popover>
             </CodeBox>
-            <APITable data={apiData} link={'https://v4.mui.com/zh/api/popover'}/>
+            <CodeBox code={triggerPopover} title={'三种触发方式'} description={'鼠标移入、聚集、点击。'}>
+                <div className="popover-trigger">
+                    <Popover content={content} title="Title" trigger="hover">
+                        <Button variant={'outlined'}>Hover me</Button>
+                    </Popover>
+                    <Popover content={content} title="Title" trigger="focus">
+                        <Button variant={'outlined'}>Focus me</Button>
+                    </Popover>
+                    <Popover content={content} title="Title" trigger="click">
+                        <Button variant={'outlined'}>Click me</Button>
+                    </Popover>
+                </div>
+            </CodeBox>
+            <CodeBox code={placementPopover} title={'位置'} description={'位置有12个方向。'}>
+                <div className="popover-placement">
+                    <div style={{marginLeft: buttonWidth, whiteSpace: 'nowrap'}}>
+                        <Popover placement="topLeft" title={content}>
+                            <Button variant='outlined'>TL</Button>
+                        </Popover>
+                        <Popover placement="top" title={content}>
+                            <Button variant='outlined'>Top</Button>
+                        </Popover>
+                        <Popover placement="topRight" title={content}>
+                            <Button variant='outlined'>TR</Button>
+                        </Popover>
+                    </div>
+                    <div style={{width: buttonWidth, float: 'left'}}>
+                        <Popover placement="leftTop" title={content}>
+                            <Button variant='outlined'>LT</Button>
+                        </Popover>
+                        <Popover placement="left" title={content}>
+                            <Button variant='outlined'>Left</Button>
+                        </Popover>
+                        <Popover placement="leftBottom" title={content}>
+                            <Button variant='outlined'>LB</Button>
+                        </Popover>
+                    </div>
+                    <div style={{width: buttonWidth, marginLeft: buttonWidth * 4 + 24}}>
+                        <Popover placement="rightTop" title={content}>
+                            <Button variant='outlined'>RT</Button>
+                        </Popover>
+                        <Popover placement="right" title={content}>
+                            <Button variant='outlined'>Right</Button>
+                        </Popover>
+                        <Popover placement="rightBottom" title={content}>
+                            <Button variant='outlined'>RB</Button>
+                        </Popover>
+                    </div>
+                    <div style={{marginLeft: buttonWidth, clear: 'both', whiteSpace: 'nowrap'}}>
+                        <Popover placement="bottomLeft" title={content}>
+                            <Button variant='outlined'>BL</Button>
+                        </Popover>
+                        <Popover placement="bottom" title={content}>
+                            <Button variant='outlined'>Bottom</Button>
+                        </Popover>
+                        <Popover placement="bottomRight" title={content}>
+                            <Button variant='outlined'>BR</Button>
+                        </Popover>
+                    </div>
+                </div>
+            </CodeBox>
+            <CodeBox code={controlPopover} title={'从浮层内关闭'} description={'使用 visible 属性控制浮层显示。'}>
+                <Popover
+                    content={
+                        <div style={{width: '200px', padding: '15px'}}>
+                            <a onClick={hide} style={{color: '#3666d6', cursor: 'pointer'}}>Close</a>
+                        </div>
+                    }
+                    trigger="click"
+                    visible={visible}
+                    onVisibleChange={handleVisibleChange}
+                >
+                    <Button variant="outlined">Click me</Button>
+                </Popover>
+            </CodeBox>
+            <APITable data={apiData}/>
         </div>
     );
 };
