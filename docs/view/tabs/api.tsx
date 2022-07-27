@@ -57,12 +57,6 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
-        name: 'showToolTip',
-        desc: '是否显示文字提示',
-        type: 'boolean',
-        default: 'false'
-    },
-    {
         name: 'centered',
         desc: '标签居中展示',
         type: 'boolean',
@@ -73,6 +67,12 @@ const apiData: RowsData = [
         desc: '标签的行为',
         type: 'standard | scrollable',
         default: 'default'
+    },
+    {
+        name: 'tabPosition',
+        desc: '页签位置',
+        type: 'top | right | bottom | left',
+        default: 'top'
     },
     {
         name: 'showAdd',
