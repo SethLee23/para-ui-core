@@ -40,8 +40,8 @@ const apiData: RowsData = [
     },
     {
         name: 'placement',
-        desc: '位置',
-        type: ` |'top'
+        desc: '位置，兼容旧写法',
+        type: ` 'top'
                 | 'left'
                 | 'right'
                 | 'bottom'

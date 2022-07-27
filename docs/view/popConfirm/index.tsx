@@ -4,13 +4,13 @@ import PopConfirm from 'src/PopConfirm';
 import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {popConfirmCode} from './codeString';
+import {basicPopConfirm, i18nPopConfirm, controlPopConfirm, popConfirmCode} from './codeString';
 import apiData from './api';
 import './index.scss';
-import SelectInput from 'src/SelectInput';
 
 //popConfirm
 const ParaPopConfirm: FunctionComponent = () => {
+    const [open, setOpen] = React.useState(false);
 
     const handleOk = () => {
         console.log(':::ok');
@@ -19,44 +19,52 @@ const ParaPopConfirm: FunctionComponent = () => {
     const handleCancel = () => {
         console.log(':::cancel');
     };
-    const list1: any[] = [
-        {
-            label: '选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1',
-            value: 1
-        },
-        {
-            label: 'casd234',
-            value: 'casd234'
-        },
-        {
-            label: 'casd434',
-            value: 'casd434'
-        },
-    ];
 
     return (
         <div className={'paraui-popConfirm-demo'}>
             <Title name={'气泡确认框'}>代码演示</Title>
+            <CodeBox code={basicPopConfirm} title={'基本'} description={'最简单用法。'}>
+                <PopConfirm
+                    title={'are you sure to delete this task？'}
+                    placement={'top'}
+                    onOk={handleOk}
+                    onCancel={handleCancel}
+                >
+                    <Button variant="outlined">删除</Button>
+                </PopConfirm>
+            </CodeBox>
+            <CodeBox code={i18nPopConfirm} title={'国际化'} description={'使用 okText 和 cancelText 自定义按钮文字。'}>
+                <PopConfirm
+                    title={'are you sure？'}
+                    placement={'top'}
+                    onOk={handleOk}
+                    onCancel={handleCancel}
+                    okText={'yes'}
+                    cancelText={'no'}
+                >
+                    <Button variant="outlined">删除</Button>
+                </PopConfirm>
+            </CodeBox>
+            <CodeBox code={controlPopConfirm} title={'可控'} description={'可控显示或隐藏。'}>
+                <PopConfirm
+                    title={'are you sure？'}
+                    placement={'top'}
+                    controllable={true}
+                    open={open}
+                    onOk={() => setOpen(false)}
+                    onCancel={() => setOpen(false)}
+                >
+                    <Button variant="outlined" onClick={() => setOpen(!open)}>可控</Button>
+                </PopConfirm>
+            </CodeBox>
             <CodeBox code={popConfirmCode} title={'气泡确认框'} description={'气泡确认框所有用法。'}>
                 <section className={'popConfirm-code'}>
                     <div>
                         <PopConfirm title={'are you sure to delete this task？'}
-                                    content={<span>
-                                        <SelectInput
-                                            label="下拉输入"
-                                            placeholder="请选择"
-                                            list={list1}
-                                            multiple={true}
-                                            showSelect={false}
-                                        />
-                                    </span>}
                                     onOk={handleOk}
                                     onCancel={handleCancel}
                                     placement={'top-start'}
                                     type={'warning'}
-                                    okText={'confirm'}
-                                    cancelText={'cancel'}
-                                    trigger={'hover'}
                         >
                             <Button variant="outlined">top-start</Button>
                         </PopConfirm>

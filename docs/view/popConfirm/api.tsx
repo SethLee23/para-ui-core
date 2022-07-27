@@ -39,8 +39,48 @@ const apiData: RowsData = [
         type: 'ReactNode'
     },
     {
+        name: 'placement',
+        desc: '位置，兼容旧写法',
+        type: ` | 'top'
+                | 'left'
+                | 'right'
+                | 'bottom'
+                | 'topLeft'
+                | 'topRight'
+                | 'bottomLeft'
+                | 'bottomRight'
+                | 'leftTop'
+                | 'leftBottom'
+                | 'rightTop'
+                | 'rightBottom'`,
+        default: 'bottom'
+    },
+    {
+        name: 'controllable',
+        desc: '可控组件',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'open',
+        desc: '是否显示弹框，controllable 为 true 时有效',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'showCancel',
+        desc: '显示取消按钮',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
         name: 'icon',
         desc: '自定义图标',
+        type: 'ReactNode'
+    },
+    {
+        name: 'actions',
+        desc: '自定义底部按钮',
         type: 'ReactNode'
     },
     {
@@ -76,21 +116,9 @@ const apiData: RowsData = [
         type: '() => void'
     },
     {
-        name: 'placement',
-        desc: '确认框位置',
-        type: `'bottom-end'
-        | 'bottom-start'
-        | 'bottom'
-        | 'left-end'
-        | 'left-start'
-        | 'left'
-        | 'right-end'
-        | 'right-start'
-        | 'right'
-        | 'top-end'
-        | 'top-start'
-        | 'top';`,
-        default: 'bottom'
+        name: 'onClose',
+        desc: '弹框关闭时回调',
+        type: '() => void'
     }
 ];
 export default apiData;

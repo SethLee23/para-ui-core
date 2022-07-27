@@ -4,7 +4,7 @@ import Timeline from 'src/Timeline';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {iconTimeLine, numTimeLine, alternateTimeline, alignTimeline} from './codeString';
-import apiData from './api';
+import apiData, {dataItemApi} from './api';
 import Complete from '@para-ui/icons/CheckCircleF';
 import './index.scss';
 
@@ -52,6 +52,7 @@ const ParaTimeLine: FunctionComponent = () => {
                 <Timeline data={data} align={'alternate'}/>
             </CodeBox>
             <APITable data={apiData}/>
+            <APITable data={dataItemApi} showApi={false} subTitle={'DataItem'}/>
         </div>
     );
 };

@@ -281,7 +281,6 @@ const tabsData = [
 </Tabs>
 `;
 
-
 export const tabsWithConfirm = `
 import Tabs from '@para-ui/core/Tabs';
 
@@ -320,6 +319,27 @@ const handleAdd = () => {
       onAdd={handleAdd}
       showPopConfirm
 />
+`;
+
+export const tabsNewUsage = `
+import Tabs from '@para-ui/core/Tabs';
+const {TabPane} = Tabs;
+
+const handleChange = (key: string) => {
+    console.log(key);
+};
+
+<Tabs defaultActiveKey="2" onChange={handleChange}>
+    <TabPane tab="Tab1" key="1">
+        Content of Tab Pane 1
+    </TabPane>
+    <TabPane tab="Tab2" key="2">
+        Content of Tab Pane 2
+    </TabPane>
+    <TabPane tab="Tab3" key="3">
+        Content of Tab Pane 3
+    </TabPane>
+</Tabs>
 `;
 
 

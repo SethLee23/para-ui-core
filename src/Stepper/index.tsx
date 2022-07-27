@@ -23,8 +23,6 @@ export interface StepperProps {
     mode?: 'number' | 'icon';
     /** 当前步骤 */
     activeStep?: number;
-    /** 步骤条水平或垂直 */
-    orientation?: 'horizontal' | 'vertical';
     /**
      * 步骤条数据
      * number : Array<string>
@@ -34,6 +32,7 @@ export interface StepperProps {
 
     [name: string]: any;
 }
+
 //步骤属性
 export interface StepProps {
     /** 步骤cls */
@@ -68,7 +67,6 @@ export const Stepper: StepsType = (props) => {
         activeStep,
         mode = 'number',
         steps,
-        orientation,
         direction = 'horizontal',
         children,
         ...restProps
@@ -113,10 +111,10 @@ export const Stepper: StepsType = (props) => {
 
     return (
         <RcSteps
+            {...restProps}
             current={activeStep ?? current}
             icons={icons}
-            {...restProps}
-            direction={orientation ?? direction}
+            direction={direction}
             stepIcon={stepIconRender}
             prefixCls={prefixCls}
         >

@@ -13,9 +13,10 @@ import {
     cardTabs,
     trackTabs,
     tabsContainer,
-    tabsWithConfirm
+    tabsWithConfirm,
+    tabsNewUsage
 } from './codeString';
-import apiData from './api';
+import apiData, {tabPaneApi, tabPropsApi} from './api';
 import './index.scss';
 
 const {TabPane} = Tabs;
@@ -183,6 +184,10 @@ const ParaTabs: FunctionComponent = () => {
         setData([...data]);
     };
 
+    const handleNewChange = (key: string) => {
+        console.log(key);
+    };
+
     return (
         <div className={'paraui-tabs-demo'}>
             <Title name={'标签页'}>代码演示</Title>
@@ -248,7 +253,22 @@ const ParaTabs: FunctionComponent = () => {
                     </TabPane>
                 </Tabs>
             </CodeBox>
+            <CodeBox code={tabsNewUsage} title={'新用法'} description={'提供新用法。'}>
+                <Tabs defaultActiveKey="2" onChange={handleNewChange}>
+                    <TabPane tab="Tab1" key="1">
+                        Content of Tab Pane 1
+                    </TabPane>
+                    <TabPane tab="Tab2" key="2">
+                        Content of Tab Pane 2
+                    </TabPane>
+                    <TabPane tab="Tab3" key="3">
+                        Content of Tab Pane 3
+                    </TabPane>
+                </Tabs>
+            </CodeBox>
             <APITable data={apiData}/>
+            <APITable data={tabPropsApi} showApi={false} subTitle={'TabProps'}/>
+            <APITable data={tabPaneApi} showApi={false} subTitle={'Tabs.TabPane'}/>
         </div>
     );
 };
