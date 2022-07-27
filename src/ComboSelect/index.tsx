@@ -32,6 +32,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         style,
         maxHeight,
         height,
+        placement = 'bottomLeft',
         popoverClassName,
         size = 'medium',
         popoverActions = null,
@@ -663,7 +664,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         return (
             <Dropdown overlay={renderOverlay()}
                       visible={open}
-                      placement={'bottomLeft'}
+                      placement={placement}
                       trigger={['click']}
                       overlayClassName={clsx('paraui-comboselect-popover', popoverClassName)}
             >
