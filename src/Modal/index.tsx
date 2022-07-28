@@ -193,7 +193,7 @@ export const Modal: React.FC<ModalProps> = (props) => {
                                className={'paraui-modal-close'}
                                variant={'outlined'}
                                size={'small'}>
-                {closeIcon || <CloseIcon/>}
+                {closeIcon || <CloseIcon className={'paraui-modal-close-icon'}/>}
             </Button.IconButton>
         );
         return (
