@@ -69,8 +69,7 @@ export const Dropdown: FC<DropdownProps> = (props) => {
     const getPopupContainer = (triggerNode: HTMLElement) => {
         let container: HTMLElement;
         if (!props.getPopupContainer) {
-            container = triggerNode.parentElement!;
-            if (!container) container = document.body;
+            container = document.body;
         } else {
             container = props.getPopupContainer(triggerNode) || document.body;
         }
