@@ -56,7 +56,7 @@ export default [
         // 打包信息
         output: {
             // preserveModules: true,
-            dir: './lib',
+            dir: './dist',
             format: 'esm',
             chunkFileNames: '_verture/[name]-[hash].js',
         },
@@ -86,8 +86,8 @@ export default [
             babel(babelOptions),
             copy({
                 targets: [
-                    { src: 'package.json', dest: './lib' },
-                    { src: 'README.md', dest: './lib' }
+                    { src: 'package.json', dest: './dist' },
+                    { src: 'README.md', dest: './dist' }
                 ]
             })
 
