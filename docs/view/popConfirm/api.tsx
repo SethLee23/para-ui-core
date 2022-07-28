@@ -106,6 +106,12 @@ const apiData: RowsData = [
         type: 'ButtonProps'
     },
     {
+        name: 'getPopupContainer',
+        desc: `浮层渲染节点，默认渲染到 body 上`,
+        type: 'function(triggerNode)',
+        default: '() => document.body'
+    },
+    {
         name: 'onOk',
         desc: '点击确定回调',
         type: '() => void'

@@ -73,8 +73,9 @@ const apiData: RowsData = [
     },
     {
         name: 'getPopupContainer',
-        desc: '定义浮层的容器，默认为 body 上新建 div',
-        type: 'function(trigger)'
+        desc: `浮层到渲染父节点`,
+        type: 'function(triggerNode)',
+        default: '() => triggerNode.parentElement'
     },
     {
         name: 'hideDisabledOptions',

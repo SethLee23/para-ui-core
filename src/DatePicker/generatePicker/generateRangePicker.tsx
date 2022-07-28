@@ -85,7 +85,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
             const getPopupContainer = (triggerNode: HTMLElement) => {
                 let container: HTMLElement;
                 if (!customizePopupContainer) {
-                    container = document.querySelector('.para-container-right')!;
+                    container = triggerNode.parentElement!;
                     if (!container) container = document.body;
                 } else {
                     container = customizePopupContainer(triggerNode) || document.body;

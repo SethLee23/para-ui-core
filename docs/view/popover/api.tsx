@@ -81,7 +81,7 @@ const apiData: RowsData = [
     },
     {
         name: 'getPopupContainer',
-        desc: `浮层渲染父节点，默认渲染到 body 上`,
+        desc: `浮层渲染节点，默认渲染到 body 上`,
         type: 'function(triggerNode)',
         default: '() => document.body'
     },

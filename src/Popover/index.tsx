@@ -23,8 +23,7 @@ export const Popover: FC<PopoverProps> = React.forwardRef<unknown, PopoverProps>
         const getPopupContainer = (triggerNode: HTMLElement) => {
             let container: HTMLElement;
             if (!props.getPopupContainer) {
-                container = document.querySelector('.para-container-right')!;
-                if (!container) container = document.body;
+                container = document.body;
             } else {
                 container = props.getPopupContainer(triggerNode) || document.body;
             }
