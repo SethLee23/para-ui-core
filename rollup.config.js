@@ -5,7 +5,7 @@ import typescript from 'rollup-plugin-typescript2'
 import json from '@rollup/plugin-json'
 import babel from '@rollup/plugin-babel'
 import peerDepsExternal from 'rollup-plugin-peer-deps-external'
-
+import copy from 'rollup-plugin-copy'
 const fs = require('fs-extra');
 import path from 'path'
 import tsconfig from './tsconfig.json';
@@ -84,7 +84,12 @@ export default [
             }),
             // babel
             babel(babelOptions),
-
+            copy({
+                targets: [
+                    { src: 'package.json', dest: './lib' },
+                    { src: 'README.md', dest: './lib' }
+                ]
+            })
 
         ],
         external: [

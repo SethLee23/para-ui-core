@@ -7,8 +7,125 @@ export const basicPopover = `
 import Popover from '@para-ui/core/Popover';
 import Button from '@para-ui/core/Button';
 
-<Popover content={<p style={{padding: 15}}>The content of the Popover.</p>}>
-    <Button variant={'outlined'}>Open Popover</Button>
+const content = (
+    <div>
+        <p>Content</p>
+        <p>Content</p>
+    </div>
+);
+
+<Popover content={content}>
+    <Button variant={'outlined'}>Hover me</Button>
+</Popover>
+`;
+
+export const triggerPopover = `
+import Popover from '@para-ui/core/Popover';
+import Button from '@para-ui/core/Button';
+
+const content = (
+    <div>
+        <p>Content</p>
+        <p>Content</p>
+    </div>
+);
+
+<div>
+    <Popover content={content} title="Title" trigger="hover">
+        <Button variant={'outlined'}>Hover me</Button>
+    </Popover>
+    <Popover content={content} title="Title" trigger="focus">
+        <Button variant={'outlined'}>Focus me</Button>
+    </Popover>
+    <Popover content={content} title="Title" trigger="click">
+        <Button variant={'outlined'}>Click me</Button>
+    </Popover>
+</div>
+`;
+
+export const placementPopover = `
+import Popover from '@para-ui/core/Popover';
+import Button from '@para-ui/core/Button';
+const content = (
+    <div>
+        <p>Content</p>
+        <p>Content</p>
+    </div>
+);
+const buttonWidth = 70;
+    
+<div className="popover-placement">
+    <div style={{marginLeft: buttonWidth, whiteSpace: 'nowrap'}}>
+        <Popover placement="topLeft" title={content}>
+            <Button variant='outlined'>TL</Button>
+        </Popover>
+        <Popover placement="top" title={content}>
+            <Button variant='outlined'>Top</Button>
+        </Popover>
+        <Popover placement="topRight" title={content}>
+            <Button variant='outlined'>TR</Button>
+        </Popover>
+    </div>
+    <div style={{width: buttonWidth, float: 'left'}}>
+        <Popover placement="leftTop" title={content}>
+            <Button variant='outlined'>LT</Button>
+        </Popover>
+        <Popover placement="left" title={content}>
+            <Button variant='outlined'>Left</Button>
+        </Popover>
+        <Popover placement="leftBottom" title={content}>
+            <Button variant='outlined'>LB</Button>
+        </Popover>
+    </div>
+    <div style={{width: buttonWidth, marginLeft: buttonWidth * 4 + 24}}>
+        <Popover placement="rightTop" title={content}>
+            <Button variant='outlined'>RT</Button>
+        </Popover>
+        <Popover placement="right" title={content}>
+            <Button variant='outlined'>Right</Button>
+        </Popover>
+        <Popover placement="rightBottom" title={content}>
+            <Button variant='outlined'>RB</Button>
+        </Popover>
+    </div>
+    <div style={{marginLeft: buttonWidth, clear: 'both', whiteSpace: 'nowrap'}}>
+        <Popover placement="bottomLeft" title={content}>
+            <Button variant='outlined'>BL</Button>
+        </Popover>
+        <Popover placement="bottom" title={content}>
+            <Button variant='outlined'>Bottom</Button>
+        </Popover>
+        <Popover placement="bottomRight" title={content}>
+            <Button variant='outlined'>BR</Button>
+        </Popover>
+    </div>
+</div>
+`;
+export const controlPopover = `
+import Popover from '@para-ui/core/Popover';
+import Button from '@para-ui/core/Button';
+
+const [visible, setVisible] = React.useState(false);
+
+const hide = () => {
+    setVisible(false);
+};
+
+const handleVisibleChange = (vis: boolean) => {
+    setVisible(vis);
+};
+
+<Popover
+    content={
+        <div style={{width: '200px', padding: '15px'}}>
+            <a onClick={hide} style={{color: '#3666d6', cursor: 'pointer'}}>Close</a>
+        </div>
+    }
+    trigger="click"
+    visible={visible}
+    onVisibleChange={handleVisibleChange}
+>
+    <Button variant="outlined">Click me</Button>
 </Popover>
 `;
 

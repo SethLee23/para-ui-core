@@ -7,6 +7,7 @@ import {btnType, btnWithIcon, btnSize, btnWithLoading, btnDisabled, btnDanger, s
 import apiData, {splitApiData} from './api';
 import Search from "@para-ui/icons/Search";
 import Off from "@para-ui/icons/Off";
+import Copy from "@para-ui/icons/Copy";
 import './index.scss';
 
 //按钮
@@ -135,6 +136,31 @@ const ParaButton: FunctionComponent = () => {
             <CodeBox code={splitButton} title={'分体式按钮'} description={'Button.SplitButton 分体式按钮'}>
                 <section className={'split-btn-code'}>
                     <Button.SplitButton
+                        options={[
+                            {
+                                value: '1',
+                                label: 'btn1',
+                                type: '1'
+                            },
+                            {
+                                value: '2',
+                                label: 'btn2',
+                                type: '2',
+                                disabled: true
+                            },
+                            {
+                                value: '3',
+                                label: 'btn3',
+                                type: '3'
+                            }
+                        ]}
+                        onClick={(option: any, evt?: any) => {
+                            console.log(option);
+                        }}
+                    />
+                    <Button.SplitButton
+                        iconButton={true}
+                        buttonText={<Copy/>}
                         options={[
                             {
                                 value: '1',

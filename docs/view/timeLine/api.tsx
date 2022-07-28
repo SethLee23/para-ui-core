@@ -19,25 +19,37 @@ const apiData: RowsData = [
     {
         name: 'data',
         desc: '时间轴数据源',
-        type: `DataItem[]，interface DataItem {
-            /** 时间轴点图标 */
-            dotIcon?: ReactNode;
-            /** 时间轴内容 */
-            content: ReactNode;
-            /** 是否禁用 */
-            disabled?: boolean;
-        }`,
+        type: `DataItem[]`,
     },
     {
-        name: 'align',
+        name: 'mode / align',
         desc: '内容排列方向',
         type: 'alternate | left | right',
         default: 'left'
     },
     {
-        name: 'className',
-        desc: 'class',
-        type: 'string'
+        name: 'reverse',
+        desc: '节点排序',
+        type: 'boolean',
+        default: 'false'
+    }
+];
+
+export const dataItemApi: RowsData = [
+    {
+        name: 'dotIcon',
+        desc: '时间轴点图标',
+        type: 'ReactNode'
+    },
+    {
+        name: 'content',
+        desc: '时间轴内容',
+        type: 'ReactNode'
+    },
+    {
+        name: 'disabled',
+        desc: '禁用某一项',
+        type: 'boolean'
     }
 ];
 export default apiData;

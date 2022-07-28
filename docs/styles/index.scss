@@ -3,12 +3,8 @@
   height: 100%;
 
   & > .para-container {
-    display: flex !important;
 
     & > .para-body {
-      width: 100% !important;
-      height: 100% !important;
-      display: inline-block !important;
 
       & > .para-container-top {
         z-index: 1;

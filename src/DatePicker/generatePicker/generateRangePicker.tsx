@@ -62,7 +62,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                 ...(picker === 'time' ? getTimeProps({format, ...this.props, picker}) : {}),
             };
             if (additionalOverrideProps.style) delete additionalOverrideProps.style;
-
+            //格式化value
             const getValue = (value: unknown) => {
                 if (!Array.isArray(value)) return value;
                 let innerFormat = format ?? pickerFormatMap[picker as string];
@@ -81,11 +81,11 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                 }
                 return null;
             };
+            //浮层渲染容器
             const getPopupContainer = (triggerNode: HTMLElement) => {
                 let container: HTMLElement;
                 if (!customizePopupContainer) {
-                    container = document.querySelector('.para-container-right')!;
-                    if (!container) container = document.body;
+                    container = document.body;
                 } else {
                     container = customizePopupContainer(triggerNode) || document.body;
                 }
@@ -135,12 +135,14 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
         };
 
         render() {
+            //国际化
             let {language, locale} = this.context;
             let outerLocale: any = {};
             if (locale) {
                 let t = locale[language || 'zh'];
                 if (t) outerLocale = t['DatePicker'];
             }
+            //默认locale
             let defaultLocale: any = (ELocale as any)[language || 'zh'];
             let newLocale = mergedLocale(outerLocale, defaultLocale);
             return (

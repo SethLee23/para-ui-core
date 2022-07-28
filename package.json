@@ -1,7 +1,7 @@
 {
   "name": "@para-ui/core",
   "private": false,
-  "version": "2.2.5-beta",
+  "version": "3.0.0",
   "main": "./index.js",
   "typings": "./index.d.ts",
   "description": "Powered by Para FED",
@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@para-ui/core": "^2.0.9",
-    "@para-ui/icons": "^2.0.1",
+    "@para-ui/icons": "^2.1.15",
     "@paraview/lib": "^2.0.3",
     "clsx": "1.1.1",
     "dayjs": "^1.11.3",
@@ -83,6 +83,7 @@
     "react-refresh": "^0.11.0",
     "react-syntax-highlighter": "^15.4.4",
     "rollup": "^2.76.0",
+    "rollup-plugin-copy": "^3.4.0",
     "rollup-plugin-dts": "^4.2.2",
     "rollup-plugin-peer-deps-external": "^2.2.4",
     "rollup-plugin-postcss": "^4.0.2",

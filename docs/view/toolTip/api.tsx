@@ -7,6 +7,17 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
+        name: 'title',
+        desc: '提示文字',
+        type: `ReactNode`
+    },
+    {
+        name: 'arrow',
+        desc: '是否显示箭头',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
         name: 'className',
         desc: '类名',
         type: 'string'
@@ -17,80 +28,90 @@ const apiData: RowsData = [
         type: 'React.CSSProperties'
     },
     {
-        name: 'title',
-        desc: 'tooltip title,长度为0的字符串不显示',
-        type: `ReactNode`
-    },
-    {
-        name: 'arrow',
-        desc: '是否显示箭头',
-        type: 'boolean',
-        default: 'true'
-    },
-    {
-        name: 'disableFocusListener',
-        desc: '不响应focus事件',
-        type: 'ReactNode'
-    },
-    {
-        name: 'disableHoverListener',
-        desc: '不响应hover事件',
+        name: 'visible/open',
+        desc: '控制浮层显示',
         type: 'boolean',
         default: 'false'
-    },
-    {
-        name: 'enterDelay',
-        desc: '在显示工具提示之前等待的毫秒数',
-        type: 'number',
-        default: '100'
-    },
-    {
-        name: 'interactive',
-        desc: '使工具提示具有交互性，即当用户在 leaveDelay 过期之前将鼠标悬停在工具提示上时不会关闭',
-        type: 'boolean',
-        default: 'false'
-    },
-    {
-        name: 'leaveDelay',
-        desc: '在隐藏工具提示之前等待的毫秒数',
-        type: 'ReactNode'
-    },
-    {
-        name: 'onClose',
-        desc: `关闭时回调函数`,
-        type: '(event: ChangeEvent)=>void'
-    },
-    {
-        name: 'onOpen',
-        desc: '点击时回调函数',
-        type: `(event: ChangeEvent)=>void`
-    },
-    {
-        name: 'onOpen',
-        desc: '点击时回调函数',
-        type: `(event: ChangeEvent)=>void`
-    },
-    {
-        name: 'open',
-        desc: '显示tooltip',
-        type: `(event: ChangeEvent)=>void`
     },
     {
         name: 'placement',
-        desc: 'tooltip位置',
-        type: `'bottom-end'
-                    | 'bottom-start'
-                    | 'bottom'
-                    | 'left-end'
-                    | 'left-start'
-                    | 'left'
-                    | 'right-end'
-                    | 'right-start'
-                    | 'right'
-                    | 'top-end'
-                    | 'top-start'
-                    | 'top'`,
-        default: 'top-start'
+        desc: '位置',
+        type: ` |'top'
+                | 'left'
+                | 'right'
+                | 'bottom'
+                | 'topLeft'
+                | 'topRight'
+                | 'bottomLeft'
+                | 'bottomRight'
+                | 'leftTop'
+                | 'leftBottom'
+                | 'rightTop'
+                | 'rightBottom'`,
+        default: 'top'
+    },
+    {
+        name: 'arrowPointAtCenter',
+        desc: '箭头是否指向目标元素中心',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'autoAdjustOverflow',
+        desc: '被遮挡时自动调整位置',
+        type: 'Boolean',
+        default: 'true'
+    },
+    {
+        name: 'defaultVisible',
+        desc: '默认是否显示',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'destroyTooltipOnHide',
+        desc: '关闭后是否销毁 Tooltip',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'getPopupContainer',
+        desc: `浮层渲染节点，默认渲染到 body 上`,
+        type: 'function(triggerNode)',
+        default: '() => document.body'
+    },
+    {
+        name: 'mouseEnterDelay',
+        desc: '鼠标移入后延时多少才显示 Tooltip，单位：秒',
+        type: `number`,
+        default: '0.1'
+    },
+    {
+        name: 'mouseLeaveDelay',
+        desc: '鼠标移出后延时多少才隐藏 Tooltip，单位：秒',
+        type: `number`,
+        default: '0.1'
+    },
+    {
+        name: 'overlayClassName',
+        desc: '浮层类名',
+        type: `string`,
+    },
+    {
+        name: 'overlayStyle',
+        desc: '浮层样式',
+        type: `React.CSSProperties`,
+    },
+    {
+        name: 'trigger',
+        desc: '触发行为',
+        type: `hover | focus | click | contextMenu`,
+        default: 'hover'
+    },
+    {
+        name: 'onVisibleChange',
+        desc: '显示隐藏的回调',
+        type: `(vis:boolean) => void`,
     }
 ];
 export default apiData;

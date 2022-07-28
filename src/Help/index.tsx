@@ -11,8 +11,11 @@ import './index.scss';
 
 //help 属性
 export interface HelpProps extends Omit<TooltipProps, 'children'> {
+    /** 提示文字 */
     title: NonNullable<React.ReactNode>;
+    /** 是否显示箭头 */
     arrow?: boolean;
+    /** 位置 */
     placement?: 'bottom-end'
         | 'bottom-start'
         | 'bottom'
@@ -25,8 +28,11 @@ export interface HelpProps extends Omit<TooltipProps, 'children'> {
         | 'top-end'
         | 'top-start'
         | 'top';
+    /** cls */
     className?: string;
+    /** style */
     style?: React.CSSProperties;
+    /** 子节点 */
     children?: React.ReactNode;
 }
 

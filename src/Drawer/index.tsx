@@ -24,6 +24,7 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
         showExtra = true,
         footer,
         children,
+        size = 'large',
         onOk,
         onCancel,
         afterVisibleChange,
@@ -32,22 +33,27 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
 
     const intl = useFormatMessage('Drawer', localeJson);
     const [, setRefresh] = React.useState<number>(0);
-    const destroyCloseRef = React.useRef<boolean>(false);
+    const destroyCloseRef = React.useRef<boolean>(false); //销毁标识
 
     //设置drawer width、height
     const getOffsetStyle = () => {
         if (!props.open) {
             return {};
         }
+        const sizeMap: Record<string, string> = {
+            large: '1008px',
+            medium: '608px',
+            small: '400px'
+        };
         const offsetStyle: any = {};
         if (props.placement === 'left' || props.placement === 'right') {
-            const defaultWidth = props.size === 'large' ? 736 : 378;
-            if (props.size !== 'auto') {
+            const defaultWidth = sizeMap[size];
+            if (size !== 'auto') {
                 offsetStyle.width = props.width === undefined ? defaultWidth : props.width;
             }
         } else {
-            const defaultHeight = props.size === 'large' ? 736 : 378;
-            if (props.size !== 'auto') {
+            const defaultHeight = size === 'large' ? 736 : 378;
+            if (size !== 'auto') {
                 offsetStyle.height = props.height === undefined ? defaultHeight : props.height;
             }
         }
@@ -58,11 +64,11 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
     const handleClose = (e: React.MouseEvent | React.KeyboardEvent) => {
         onClose?.(e);
     };
-
+    //确定回调
     const handleOk = () => {
         onOk?.();
     };
-
+    //取消回调
     const handleCancel = () => {
         onCancel?.();
     };
@@ -138,7 +144,6 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
 Drawer.defaultProps = {
     level: null,
     handler: false,
-    size: 'default',
     showMask: true,
     placement: 'right'
 };

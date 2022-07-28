@@ -18,28 +18,36 @@ import generateRangePicker from './generateRangePicker';
 import { Dayjs } from 'dayjs';
 import {LabelTooltipProps} from "../../Label";
 
+//大小
 type SizeType = 'small' | 'medium' | 'large' | undefined;
 
 export interface TimePickerLocale {
     placeholder?: string;
     rangePlaceholder?: [string, string];
 }
-
+//非空value
 export type NullableDateType<DateType> = DateType | null | undefined | string;
 export type Value<DateType> = NullableDateType<DateType>;
 export type RangeValue<DateType> = [NullableDateType<DateType>, NullableDateType<DateType>] | null;
-
+//内部自定义组件
 export const Components = {button: PickerButton, rangeItem: PickerTag};
 //默认属性
 type InjectDefaultProps<Props, Type> = Omit<Props, | 'locale' | 'generateConfig' | 'prevIcon' |
     'nextIcon' | 'superPrevIcon' | 'superNextIcon'
     | 'hideHeader' | 'components' | 'value' | 'defaultValue'> & {
+    /** 国际化 */
     locale?: 'zh' | 'en';
+    /** 大小 */
     size?: SizeType;
+    /** 显示边框 */
     bordered?: boolean;
+    /** 显示错误 */
     error?: boolean;
+    /** 帮助文本 */
     helperText?: React.ReactNode;
+    /** value */
     value?: Type extends 'range' ? RangeValue<Dayjs> : NullableDateType<Dayjs>;
+    /** 默认值 */
     defaultValue?: Type extends 'range' ? RangeValue<Dayjs> : NullableDateType<Dayjs>;
     /** 标题 */
     label?: ReactNode;
@@ -85,7 +93,7 @@ export type AdditionalPickerLocaleLangProps = {
 export type PickerBaseProps<DateType> = InjectDefaultProps<RCPickerBaseProps<DateType>, ''>;
 export type PickerDateProps<DateType> = InjectDefaultProps<RCPickerDateProps<DateType>, ''>;
 export type PickerTimeProps<DateType> = InjectDefaultProps<RCPickerTimeProps<DateType>, ''>;
-
+// picker 联合属性
 export type PickerProps<DateType> =
     | PickerBaseProps<DateType>
     | PickerDateProps<DateType>
@@ -95,7 +103,7 @@ export type PickerProps<DateType> =
 export type RangePickerBaseProps<DateType> = InjectDefaultProps<RCRangePickerBaseProps<DateType>, 'range'>;
 export type RangePickerDateProps<DateType> = InjectDefaultProps<RCRangePickerDateProps<DateType>, 'range'>;
 export type RangePickerTimeProps<DateType> = InjectDefaultProps<RCRangePickerTimeProps<DateType>, 'range'>;
-
+// range picker 联合属性
 export type RangePickerProps<DateType> =
     | RangePickerBaseProps<DateType>
     | RangePickerDateProps<DateType>
@@ -103,7 +111,6 @@ export type RangePickerProps<DateType> =
 
 //picker 生成器
 function generatePicker<DateType>(generateConfig: GenerateConfig<DateType>) {
-    // =========================== Picker ===========================
     const {
         DatePicker,
         WeekPicker,
@@ -115,6 +122,7 @@ function generatePicker<DateType>(generateConfig: GenerateConfig<DateType>) {
 
     //Range Picker
     const RangePicker = generateRangePicker(generateConfig);
+    //merge picker type
     type MergedDatePickerType = typeof DatePicker & {
         WeekPicker: typeof WeekPicker;
         MonthPicker: typeof MonthPicker;

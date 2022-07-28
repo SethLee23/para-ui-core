@@ -9,7 +9,6 @@ import Button from "../Button";
 import Dropdown from '../Dropdown';
 import {ComboSelectProps, SelectedOptions, TreeNodeProps, SelectOpt} from './interface';
 import clsx from "clsx";
-import TabsComboSelect, {TabsComboSelectProps} from "./WithTabsCombo";
 import {getReplaceField, toArray, isRemoteLoad, getOverlaySize} from './utils';
 import {DeepClone} from '@paraview/lib';
 import GlobalContext from "@para-ui/core/GlobalContext";
@@ -20,7 +19,7 @@ import HelperText from "../HelperText";
 import './index.scss';
 
 //组合选择器
-const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSelectProps) => {
+export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     const {
         mode = 'table',
         placeholder,
@@ -32,6 +31,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         style,
         maxHeight,
         height,
+        placement = 'bottomLeft',
         popoverClassName,
         size = 'medium',
         popoverActions = null,
@@ -663,7 +663,7 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
         return (
             <Dropdown overlay={renderOverlay()}
                       visible={open}
-                      placement={'bottomLeft'}
+                      placement={placement}
                       trigger={['click']}
                       overlayClassName={clsx('paraui-comboselect-popover', popoverClassName)}
             >
@@ -683,12 +683,6 @@ const InternalComboSelect: FunctionComponent<ComboSelectProps> = (props: ComboSe
     );
 };
 
-type MergedType = typeof InternalComboSelect & {
-    TabsComboSelect: typeof TabsComboSelect;
-};
+export type {ComboSelectProps};
 
-const ComboSelect = InternalComboSelect as MergedType;
-ComboSelect.TabsComboSelect = TabsComboSelect;
-
-export type {ComboSelectProps, TabsComboSelectProps};
 export default ComboSelect;

@@ -393,7 +393,6 @@ const ParaComboSelect: FunctionComponent = () => {
                     }}
                 />
             </CodeBox>
-
             <APITable data={apiData}/>
         </div>
     );

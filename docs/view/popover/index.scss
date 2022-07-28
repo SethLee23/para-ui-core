@@ -1,4 +1,15 @@
 .paraui-popover-demo {
-  .code-box-demo {
+  .popover-trigger {
+    button {
+      margin-right: 20px;
+    }
+  }
+
+  .popover-placement {
+    button {
+      width: 70px;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
   }
 }
