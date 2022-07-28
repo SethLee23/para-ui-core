@@ -10,7 +10,7 @@
   "scripts": {
     "ci": "npm ci --unsafe-perm && npm run build",
     "start": "node run dev && webpack serve --config=./config/webpack.dev.config.js",
-    "build": "rm -rf lib && rollup -c",
+    "build": "rm -rf dist && rollup -c",
     "npm:publish": "./publish.sh"
   },
   "dependencies": {

@@ -36,12 +36,12 @@ packageList.forEach(packageName => {
     indexExport += `export { default as ${packageName} } from './${packageName}';\n`;
     indexExport += `export * from './${packageName}';\n\n`;
 });
-fs.outputFile(path.join(packagePath, 'index.ts'), indexExport);
+fs.outputFileSync(path.join(packagePath, 'index.ts'), indexExport);
 
 tsconfig.compilerOptions.rootDir = "src";
 tsconfig.include = ["src"];
 delete tsconfig.compilerOptions.rootDirs;
-fs.outputFile('tsconfig.json', JSON.stringify(tsconfig, null, 2));
+fs.outputFileSync('tsconfig.json', JSON.stringify(tsconfig, null, 2));
 
 // rollup配置
 export default [
