@@ -3,38 +3,21 @@
  * @date 2022/7/22 3:32 PM
  * @description 选择器右侧
  */
-import React, {FunctionComponent, ReactNode} from 'react';
-import BranchNode from "../branchNode";
-import LeafNode from "../leafNode";
+import React, {FunctionComponent, ReactNode, useEffect, useRef, useState} from 'react';
+import SelectorNode from "../selectorNode";
 import Close from "@para-ui/icons/Close";
+import {
+    SelectorAnyJson,
+    SelectorDataProps,
+    SelectorFieldConfigProps, SelectorListTypeItem,
+    SelectorNodeProps
+} from '../interface';
 import './index.scss';
+import {ArrayToObject} from "@paraview/lib";
 
-export interface SelectorDataProps {
-    /** className */
-    className?: string;
-    /** 样式 */
-    style?: React.CSSProperties;
-    /** 布局方式 标签 / 节点 */
-    layout?: 'tag' | 'node'
-
-    [name: string]: any;
-}
-
-const dom = () => {
-    return <>
-        <BranchNode img="/asset/62fd7.png" subTitle="(10)" mainTitle="主信息" tag="更新中" detail={true}
-            level={false} useCase={"edit"} close={true} />
-        <BranchNode img="/asset/62fd7.png" subTitle="(10)" mainTitle="主信息" tag="更新中" detail={true}
-            level={false} useCase={"edit"} close={true} />
-        <BranchNode img="/asset/62fd7.png" subTitle="(10)" mainTitle="主信息" tag="更新中" detail={true}
-            level={false} useCase={"edit"} close={true} />
-        <LeafNode img="/asset/62fd7.png" subTitle="辅助信息" mainTitle="主信息" tag="更新中" detail={true}
-            level={false} useCase={"edit"} close={true} />
-        <LeafNode img={'/asset/62fd7.png'} subTitle="辅助信息" mainTitle="主信息" tag="更新中" detail={true}
-            level={false} useCase={"edit"} close={true} />
-        <LeafNode img={'/asset/62fd7.png'} mainTitle="主信息" tag="更新中" detail={true} level={false}
-            useCase={"edit"} close={true} />
-    </>
+interface SelectorDataConstDataProps {
+    listTypeJson: Record<string, SelectorListTypeItem>;
+    backDataFieldConfig: SelectorFieldConfigProps
 }
 
 const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataProps) => {
@@ -42,18 +25,126 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
         className,
         layout = 'node',
         style,
+        list,
+        groupType,
+        nodeMode,
+        backDataFieldConfig,
+        detail,
+        detailRender,
+        handSelectorNodeInfo,
+        selectDataTitleRender,
+        onClose
     } = props
+    const [listCom, setListCom] = useState<Record<string, SelectorAnyJson[]>>({});
+    const constData = useRef<SelectorDataConstDataProps>({
+        listTypeJson: {},
+        backDataFieldConfig: {}
+    });
+    constData.current.listTypeJson = ArrayToObject('value', groupType);
+    constData.current.backDataFieldConfig = backDataFieldConfig || {};
+
+    useEffect(() => {
+        if (list && groupType && groupType.length > 0) {
+            const json: Record<string, SelectorAnyJson[]> = {};
+            for (let i = 0, l = list.length; i < l; i++) {
+                const item = list[i];
+                const type: string = item[constData.current.backDataFieldConfig.type || ''];
+                if (!json[type]) json[type] = [];
+                json[type].push(item);
+            }
+            setListCom(json);
+        }
+    }, [list])
+
+    /** 处理每个节点的配置 */
+    const handNodeConfig = (itemConfig: SelectorAnyJson, index: number): SelectorNodeProps => {
+        let item: SelectorAnyJson = itemConfig;
+        if (handSelectorNodeInfo) item = handSelectorNodeInfo(itemConfig);
+        let json: SelectorNodeProps = {
+            useCase: 'edit',
+            close: true,
+            detail,
+            data: item,
+            nodeMode,
+            onClose: () => onClose && onClose(item, index)
+        }
+        /** 节点类型 */
+        if (item.leaf !== undefined) json.nodeMode = item.leaf ? 'leaf' : 'branch';
+        /** 渲染字段 */
+        const arr: (keyof SelectorFieldConfigProps)[] = ['img', 'mainTitle', 'subTitle', 'tag'];
+        for (let i = 0, l = arr.length; i < l; i++) {
+            const key: keyof SelectorFieldConfigProps = arr[i] || '';
+            const backName: string = (backDataFieldConfig && backDataFieldConfig[key]) || '';
+            json[key] = item[backName];
+        }
+        /** 详情render */
+        if (detailRender) {
+            json.detailRender = async () => {
+                const Dom: ReactNode = await detailRender(item, false);
+                return Dom;
+            }
+        }
+        /** 是否具有删除 */
+        if (item.close !== undefined) json.close = item.close;
+        return json;
+    }
+
+    /** 处理节点 */
+    const handNode = () => {
+        return (
+            list?.map((item: SelectorAnyJson, index: number) => {
+                return (
+                    <SelectorNode
+                        key={index}
+                        {...handNodeConfig(item, index)}
+                    />
+                )
+            })
+        )
+    }
+
+    /** 处理标题 */
+    const handTitle = () => {
+        const handTitleTag = () => {
+            if (selectDataTitleRender) return selectDataTitleRender(list);
+            if (groupType) {
+                return (
+                    <>
+                        {
+                            groupType.map((item: SelectorListTypeItem, index: number) => {
+                                let num = 0;
+                                const val = item.value;
+                                if (listCom[val]) num = listCom[val].length;
+                                if (num === 0) return;
+                                return (
+                                    <span
+                                        className="title-content"
+                                        key={index}
+                                    >{num}个{item.label || item.value}</span>
+                                )
+                            })
+                        }
+                    </>
+                )
+            }
+        }
+
+        return (
+            <div className="title">
+                <span className="title-tip">已选:</span>
+                {handTitleTag()}
+            </div>
+        )
+    }
 
     // 处理节点内容
     const handContentNode = () => {
         return (
             <div className="paraui-selector-data-node-box">
-                <div className="title">
-                    <span className="title-tip">已选:</span>
-                    <span className="title-content">1个组织</span>
-                </div>
+                {/* 标题 */}
+                {handTitle()}
                 <div className="content">
-                    {dom()}
+                    {handNode()}
                 </div>
             </div>
         )
@@ -63,39 +154,19 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
     const handContentTag = () => {
         return (
             <div className="paraui-selector-data-tag-box">
-                <div className="title">
-                    <span className="title-tip">已选:</span>
-                    <span className="title-content">1个组织</span>
-                </div>
+                {/* 标题 */}
+                {handTitle()}
                 <div className="content">
-                    <span className='content-tag'>
-                        <span>主要信息</span>
-                        <Close/>
-                    </span>
-                    <span className='content-tag'>
-                        <span>主要信息</span>
-                        <Close/>
-                    </span>
-                    <span className='content-tag'>
-                        <span>主要信息</span>
-                        <Close/>
-                    </span>
-                    <span className='content-tag'>
-                        <span>主要信息</span>
-                        <Close/>
-                    </span>
-                    <span className='content-tag'>
-                        <span>主要信息</span>
-                        <Close/>
-                    </span>
-                    <span className='content-tag'>
-                        <span>主要信息</span>
-                        <Close/>
-                    </span>
-                    <span className='content-tag'>
-                        <span>主要信息</span>
-                        <Close/>
-                    </span>
+                    {
+                        list?.map((item: SelectorAnyJson, index: number) => {
+                            return (
+                                <span className="content-tag" key={index}>
+                                    <span>{item[backDataFieldConfig?.mainTitle || ''] || item[backDataFieldConfig?.key || '']}</span>
+                                    <Close />
+                                </span>
+                            )
+                        })
+                    }
                 </div>
             </div>
         )

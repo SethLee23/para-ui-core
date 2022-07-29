@@ -3,83 +3,204 @@
  * @date 2022/7/22 3:32 PM
  * @description 选择器主体
  */
-import React, {FunctionComponent, ReactNode} from 'react';
-import BranchNode from "../branchNode";
-import LeafNode from "../leafNode";
+import React, {FunctionComponent, ReactNode, useRef, useState, useEffect, Fragment} from 'react';
+import SelectorNode from "../selectorNode";
 import Search from '../../Search';
 import Breadcrumbs from "../../Breadcrumbs";
-import {SelectorAnyJson, SelectorLeafBranchNodeProps, SelectorMainProps, SelectorNodeProps} from '../interface';
+import Loading from "../../Loading";
+import SearchIcon from '@para-ui/icons/Search';
+import Refresh from "@para-ui/icons/Refresh";
+import {
+    SelectorAnyJson,
+    SelectorNodeProps,
+    SelectorMainProps,
+    BreadcrumbsListItem,
+    SelectorListTypeItem,
+    SelectorFieldConfigProps
+} from '../interface';
+import {ArrayToObject} from "@paraview/lib";
 import './index.scss';
 
-const list1 = [
-    {
-        label: '主页',
-    },
-    {
-        label: '管理',
-    },
-    {
-        label: '新建'
-    }
-]
+interface SelectorMainContentConstDataProps {
+    listTypeJson: Record<string, SelectorListTypeItem>;
+    fieldConfig: SelectorFieldConfigProps
+}
 
-const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainProps) => {
+interface SelectorMainConstDataProps {
+    searchTimer: any;
+    searchStr: string;
+}
+
+const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: SelectorMainProps) => {
     const {
         className,
-        style,
+        value,
+        rowKey = 'key',
         nodeMode = 'branch',
+        selectMode,
         loadMore = false,
         isAllCheck = false,
-        list
+        detail,
+        detailRender,
+        isLazy,
+        list,
+        groupType,
+        breadcrumbs,
+        breadcrumbsSeparator = '-',
+        breadcrumbsList = [],
+        fieldConfig,
+        onClickBreadcrumbs,
+        onLevel,
+        onSelect,
+        onLoad,
+        onAllCheck
     } = props
+    const [listCom, setListCom] = useState<Record<string, SelectorAnyJson[]>>({});
+    const constData = useRef<SelectorMainContentConstDataProps>({
+        listTypeJson: {},
+        fieldConfig: {}
+    });
+    constData.current.listTypeJson = ArrayToObject('value', groupType);
+    constData.current.fieldConfig = fieldConfig || {};
+
+    useEffect(() => {
+        if (list && groupType && groupType.length > 0) {
+            const json: Record<string, SelectorAnyJson[]> = {};
+            for (let i = 0, l = list.length; i < l; i++) {
+                const item = list[i];
+                const type: string = item[constData.current.fieldConfig.type || ''];
+                if (!json[type]) json[type] = [];
+                json[type].push(item);
+            }
+            setListCom(json);
+        }
+    }, [list])
+
+    /** 判断是否全选,半选 */
+    const handAllCheckFunc = () => {
+        const json = {
+            checked: false,
+            indeterminate: false
+        }
+        // 不存在value, 没有数据, 全选没转态
+        if (!value || !list || list.length === 0) return json;
+        for (let i = 0, l = list.length; i < l; i++) {
+            const item: any = list[i];
+            const key: string = item[rowKey];
+            if (value[key]) {
+                json.checked = true;
+            } else {
+                json.indeterminate = true;
+            }
+        }
+        // 半选
+        if (json.checked && json.indeterminate) {
+            json.checked = false;
+            return json;
+        }
+        // 全不选
+        if (!json.checked && json.indeterminate) {
+            json.indeterminate = false;
+            return json;
+        }
+        return json;
+    }
 
     /** 全选 */
     const handAllCheck = () => {
-        if (!isAllCheck) return null;
+        // 只存在复选框模式
+        if (!isAllCheck || selectMode !== "check") return null;
+        const checkJson = handAllCheckFunc();
+        const onAllCheckCom = () => {
+            let bol: boolean = true;
+            if (checkJson.checked) bol = false;
+            onAllCheck && onAllCheck(bol)
+        }
         return (
-            <BranchNode mainTitle={'全选'} selectMode={'check'} />
+            <SelectorNode
+                nodeMode={'branch'}
+                mainTitle={'全选'}
+                selectMode={'check'}
+                {...checkJson}
+                onSelect={onAllCheckCom}
+                className={'paraui-selector-all-check'}
+            />
         )
+    }
+
+    /** 点击查看更多 */
+    const clickLoad = () => {
+        onLoad && onLoad();
     }
 
     /** 查看更多 */
     const handLoadMore = () => {
         if (!loadMore) return null;
         return (
-            <div className="paraui-selector-main-list-more">
+            <div className="paraui-selector-main-list-more" onClick={clickLoad}>
                 <span className="more-btn">查看更多</span>
             </div>
         )
     }
 
-    /** 判断是否是叶子节点 */
-    const handNodeDom = (nodeConfig: SelectorLeafBranchNodeProps) => {
-        let Dom = LeafNode;
-        if (nodeMode === 'branch') {
-            Dom = BranchNode;
-        }
-        // 叶子节点
-        if (nodeConfig.isLeaf !== undefined) {
-            Dom = nodeConfig.isLeaf ? LeafNode : BranchNode;
-        }
-        return Dom
+    /** 判断是否选中 */
+    const handCheck = (item: SelectorAnyJson): boolean => {
+        let bol: boolean = false;
+        if (value && value[item[rowKey]]) bol = true;
+        return bol;
     }
 
     /** 处理每个节点的配置 */
-    const handNodeConfig = (item: SelectorAnyJson): SelectorLeafBranchNodeProps => {
-        let json = {
-
+    const handNodeConfig = (item: SelectorAnyJson): SelectorNodeProps => {
+        let json: SelectorNodeProps = {
+            useCase: 'view',
+            detail,
+            nodeMode,
+            onLevel: () => onLevel && onLevel(item),
+            onSelect: () => onSelect && onSelect(item),
+            checked: handCheck(item)
+        }
+        /** 节点类型 */
+        if (item.leaf !== undefined) json.nodeMode = item.leaf ? 'leaf' : 'branch';
+        /** 渲染字段 */
+        const arr: (keyof SelectorNodeProps)[] = ['img', 'mainTitle', 'subTitle', 'tag'];
+        for (let i = 0, l = arr.length; i < l; i++) {
+            const key: keyof SelectorNodeProps = arr[i];
+            json[key] = item[key];
+        }
+        /** 判断是否具有选择 */
+        if (item.choice !== false) { // 当前节点可选择
+            if (selectMode) json.selectMode = selectMode;
+        }
+        /** 判断是否具有下级 */
+        if (isLazy) {
+            // 懒加载
+            json.child = item.child;
+        } else {
+            // 全量数据
+            const children: any[] = item.children || [];
+            if (children && children.length > 0) {
+                json.child = true;
+            }
+            // 强制设置下级
+            if (item.child !== undefined) json.child = item.child;
+        }
+        /** 详情render */
+        if (detailRender) {
+            json.detailRender = async () => {
+                const Dom: ReactNode = await detailRender(item, true);
+                return Dom;
+            }
         }
         return json;
     }
 
-    /** 处理节点 */
-    const handNode = () => {
+    /** 渲染list节点 */
+    const handListNode = (arr: SelectorAnyJson[]) => {
         return (
-            list?.map((item: SelectorAnyJson, index: number) => {
-                const _paraui_select_node: SelectorNodeProps = item._paraui_selector_node || {};
-                let Dom = handNodeDom(_paraui_select_node);
+            arr?.map((item: SelectorAnyJson, index: number) => {
                 return (
-                    <Dom
+                    <SelectorNode
                         key={index}
                         {...handNodeConfig(item)}
                     />
@@ -88,34 +209,249 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         )
     }
 
-    // 处理class
+    /** 处理节点dom */
+    const handNode = () => {
+        // 分组渲染
+        if (groupType && groupType.length > 0) {
+            return (
+                <>
+                    {groupType.map((item: SelectorListTypeItem, index: number) => {
+                        const type = item.value;
+                        const listData = listCom[type] || [];
+                        let str: string = 'paraui-selector-group-title';
+                        if (index === 0) str += ' paraui-selector-group-title-first';
+                        return (
+                            <Fragment key={index}>
+                                {
+                                    listData.length > 0 && <div className={str}>{item.label || type}</div>
+                                }
+                                {handListNode(listData)}
+                            </Fragment>
+                        )
+                    })}
+                </>
+            )
+        }
+        return (
+            handListNode(list || [])
+        )
+    }
+
+    /** 点击面包屑 */
+    const onClickBreadcrums = (item: BreadcrumbsListItem) => {
+        onClickBreadcrumbs && onClickBreadcrumbs(item);
+    }
+
+    /** 面包屑dom */
+    const handBreadcrumbs = () => {
+        if (!breadcrumbs || breadcrumbsList.length === 0) return null;
+        return (
+            <div className="nav-box">
+                <Breadcrumbs
+                    list={breadcrumbsList}
+                    separator={breadcrumbsSeparator}
+                    onClickItem={onClickBreadcrums}
+                />
+            </div>
+        )
+    }
+
     const handClass = () => {
-        let str: string = 'paraui-selector-main paraui-selector-main-select';
+        let str: string = 'paraui-selector-main-content';
         if (className) str += ' ' + className;
         return str;
     }
 
     return (
-        <div className={handClass()} style={style}>
-            <Search
-                btnType="inside"
-            />
-            <div className="nav-box">
-                <Breadcrumbs list={list1} separator={'-'} />
-            </div>
+        <div className={handClass()}>
+            {/* 面包屑 */}
+            {handBreadcrumbs()}
             <div className="paraui-selector-main-list">
                 {/* 全选 */}
                 {handAllCheck()}
-                {/*<LeafNode selectMode={'check'} mainTitle="主要信息" subTitle="辅助信息" tag="标签" level={true} />
-                <LeafNode selectMode={'check'} mainTitle="主要信息" subTitle="辅助信息" tag="标签" />
-                <BranchNode selectMode={'check'} mainTitle={'主要信息'} subTitle="辅助信息" tag="标签" />
-                <LeafNode selectMode={'check'} mainTitle="主要信息" subTitle="辅助信息" tag="标签" />
-                <BranchNode selectMode={'check'} mainTitle={'主要信息'} subTitle="辅助信息" tag="标签" />
-                <BranchNode selectMode={'check'} mainTitle={'主要信息'} subTitle="辅助信息" tag="标签" />*/}
                 {/* 处理节点 */}
                 {handNode()}
                 {/* 查看更多 */}
                 {handLoadMore()}
+            </div>
+        </div>
+    )
+}
+
+const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainProps) => {
+    const {
+        className,
+        style,
+        value,
+        rowKey = 'key',
+        nodeMode = 'branch',
+        selectMode,
+        loadMore = false,
+        isAllCheck = false,
+        detail,
+        detailRender,
+        isLazy,
+        list,
+        groupType,
+        groupRange,
+        search,
+        searchPlaceholder,
+        searchTrigger,
+        searchLoading,
+        searchList,
+        loading,
+        breadcrumbs,
+        breadcrumbsSeparator = '-',
+        breadcrumbsList = [],
+        fieldConfig,
+        onClickBreadcrumbs,
+        onLevel,
+        onSelect,
+        onLoad,
+        onAllCheck,
+        onSearch
+    } = props
+    const [showSearch, setShowSearch] = useState<boolean>(false);
+    const [searchStr, setSearchStr] = useState<string>('');
+    const constData = useRef<SelectorMainConstDataProps>({
+        searchTimer: null,
+        searchStr: ''
+    });
+
+    /** 改变搜索框 */
+    const changeSearch = (val: string) => {
+        setSearchStr(val);
+        constData.current.searchStr = val;
+        if (searchTrigger !== 'onEnter') onSearchCom();
+    }
+
+    /** 搜索框回车事件 */
+    const onEnterSearch = () => {
+        onSearchCom(true);
+    }
+
+    /** 点击搜索按钮 */
+    const onClickRightIcon = () => {
+        onSearchCom(true);
+    }
+
+    /** 向外抛出搜索事件 */
+    const onSearchCom = (bol?: boolean) => {
+        clearTimeout(constData.current.searchTimer);
+        constData.current.searchTimer = setTimeout(() => {
+            setShowSearch(!!constData.current.searchStr);
+            onSearch && onSearch(constData.current.searchStr, !!bol);
+        }, 100)
+    }
+
+    /** 搜索dom */
+    const handSearchDom = () => {
+        const handSearchIcon = () => {
+            if (!searchStr) return <Refresh />;
+            return <SearchIcon />;
+        }
+        return (
+            <>
+                {
+                    search && (
+                        <Search
+                            value={searchStr}
+                            rightIconExist={true}
+                            showBtn={false}
+                            rightIcon={handSearchIcon()}
+                            btnType="inside"
+                            onChange={changeSearch}
+                            onEnter={onEnterSearch}
+                            placeholder={searchPlaceholder || '请输入'}
+                            onClickRightIcon={onClickRightIcon}
+                        />
+                    )
+                }
+            </>
+        )
+    }
+
+    /** 渲染列表 */
+    const handListDom = () => {
+        return (
+            <SelectorMainContent
+                key="list"
+                className="paraui-selector-main-list-box"
+                value={value}
+                rowKey={rowKey}
+                nodeMode={nodeMode}
+                selectMode={selectMode}
+                loadMore={loadMore}
+                isAllCheck={isAllCheck}
+                detail={detail}
+                detailRender={detailRender}
+                isLazy={isLazy}
+                list={list}
+                groupType={(groupRange === 'list' || groupRange === 'searchList') ? groupType : undefined}
+                breadcrumbs={breadcrumbs}
+                breadcrumbsSeparator={breadcrumbsSeparator}
+                breadcrumbsList={breadcrumbsList}
+                fieldConfig={fieldConfig}
+                onClickBreadcrumbs={onClickBreadcrumbs}
+                onLevel={onLevel}
+                onSelect={onSelect}
+                onLoad={onLoad}
+                onAllCheck={onAllCheck}
+            />
+        )
+    }
+
+    /** 渲染搜索列表 */
+    const handSearchList = () => {
+        if (!showSearch) return;
+        return (
+            <SelectorMainContent
+                className={'paraui-selector-main-search-content'}
+                key="search"
+                value={value}
+                rowKey={rowKey}
+                nodeMode={nodeMode}
+                selectMode={selectMode}
+                loadMore={false}
+                isAllCheck={false}
+                detail={detail}
+                detailRender={detailRender}
+                isLazy={false}
+                list={searchList}
+                groupType={(groupRange === 'search' || groupRange === 'searchList') ? groupType : undefined}
+                fieldConfig={fieldConfig}
+                onSelect={onSelect}
+            />
+        )
+    }
+
+    /** 处理loading */
+    const handLoading = () => {
+        if (searchLoading || loading) {
+            return <Loading />
+        }
+    }
+
+    // 处理class
+    const handClass = () => {
+        let str: string = 'paraui-selector-main';
+        if (className) str += ' ' + className;
+        if (selectMode === 'check') str += ' paraui-selector-main-select';
+        if (showSearch) str += ' paraui-selector-main-search';
+        return str;
+    }
+
+    return (
+        <div className={handClass()} style={style}>
+            {/* 搜索 */}
+            {handSearchDom()}
+            <div className="paraui-selector-main-box">
+                {/* 正常渲染列表 */}
+                {handListDom()}
+                {/* 搜索 */}
+                {handSearchList()}
+                {/* loading */}
+                {handLoading()}
             </div>
         </div>
     )
