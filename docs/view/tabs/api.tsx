@@ -19,25 +19,7 @@ const apiData: RowsData = [
     {
         name: 'data',
         desc: '标签数据源',
-        type: `Array<TabProps>, 
-            interface TabProps {
-                /** tab text */
-                label?: ReactNode;
-                /** tab panel */
-                content?: ReactNode;
-                /** tab key */
-                value?: any;
-                /** 禁用 */
-                disabled?: boolean;
-                /** 可关闭标签 */
-                closable?: boolean;
-                /** 显示帮助提示 Help */
-                showHelp?: boolean;
-                /** help props */
-                helpProps?: HelpProps;
-            
-                [name: string]: any;
-            }`
+        type: `TabProps[]`
     },
     {
         name: 'value',
@@ -57,22 +39,16 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
-        name: 'showToolTip',
-        desc: '是否显示文字提示',
-        type: 'boolean',
-        default: 'false'
-    },
-    {
         name: 'centered',
         desc: '标签居中展示',
         type: 'boolean',
         default: 'false'
     },
     {
-        name: 'variant',
-        desc: '标签的行为',
-        type: 'standard | scrollable',
-        default: 'default'
+        name: 'tabPosition',
+        desc: '页签位置',
+        type: 'top | right | bottom | left',
+        default: 'top'
     },
     {
         name: 'showAdd',
@@ -107,4 +83,63 @@ const apiData: RowsData = [
         type: '(event?: React.MouseEvent) => void'
     }
 ];
+
+export const tabPaneApi: RowsData = [
+    {
+        name: 'key',
+        desc: `唯一key`,
+        type: 'string'
+    },
+    {
+        name: 'tab',
+        desc: `选项卡标题`,
+        type: 'ReactNode'
+    },
+    {
+        name: 'disabled',
+        desc: `禁用某一项`,
+        type: 'boolean',
+        default: 'false'
+    }
+];
+
+export const tabPropsApi: RowsData = [
+    {
+        name: 'label',
+        desc: '选项卡标题',
+        type: 'ReactNode'
+    },
+    {
+        name: 'content',
+        desc: '选项卡内容',
+        type: 'ReactNode'
+    },
+    {
+        name: 'value',
+        desc: '选项卡唯一key',
+        type: 'any'
+    },
+    {
+        name: 'disabled',
+        desc: `禁用某一项`,
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'closable',
+        desc: `选项卡是否可关闭`,
+        type: 'boolean'
+    },
+    {
+        name: 'showHelp',
+        desc: `显示帮助提示`,
+        type: 'boolean'
+    },
+    {
+        name: 'helpProps',
+        desc: `帮助提示属性，参考帮助提示组件`,
+        type: 'HelpProps'
+    }
+];
+
 export default apiData;

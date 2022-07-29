@@ -1,4 +1,5 @@
 .para-container {
+  display: flex;
   width: 100%;
   height: 100%;
 
@@ -8,50 +9,57 @@
 
   // 上 左 右下
   &.tlr {
+    flex-direction: column;
+
+    & > .para-container-top {
+      flex: none;
+    }
+
     & > .para-body {
-      display: table;
+      display: flex;
+      overflow: hidden;
 
       & > .para-body-right {
-        display: table-cell;
-        vertical-align: top;
+        flex: 1;
+        overflow: auto;
       }
 
       & > .para-container-left {
-        display: table-cell;
-        vertical-align: top;
+        flex: none;
       }
     }
   }
 
   // 上 左右 下
   &.tlrb {
+    flex-direction: column;
+
+    & > .para-container-top {
+      flex: none;
+    }
+
     & > .para-body {
-      display: table;
+      display: flex;
+      overflow: hidden;
 
       & > .para-container-left {
-        display: table-cell;
-        vertical-align: top;
+        flex: none;
       }
 
       & > .para-container-right {
-        display: table-cell;
-        vertical-align: top;
+        flex: 1;
       }
     }
   }
 
   //  左 上右下
   &.ltrb {
-    display: table;
-
     & > .para-body {
-      display: table-cell;
-      vertical-align: top;
+      flex: 1;
     }
 
     & > .para-container-left {
-      display: table-cell;
-      vertical-align: top;
+      flex: none;
     }
   }
 

@@ -4,16 +4,16 @@ import DatePicker from '../DatePicker';
 import {PickerTimeProps, RangePickerTimeProps} from '../DatePicker/generatePicker';
 
 const {TimePicker: InternalTimePicker, RangePicker: InternalRangePicker} = DatePicker;
-
+//placeholder
 export interface TimePickerLocale {
     placeholder?: string;
     rangePlaceholder?: [string, string];
 }
-
+//time range props
 export interface TimeRangePickerProps extends Omit<RangePickerTimeProps<Dayjs>, 'picker'> {
     popupClassName?: string;
 }
-
+//time range
 const RangePicker = React.forwardRef<any, TimeRangePickerProps>((props, ref) => (
     <InternalRangePicker
         {...props}
@@ -23,7 +23,7 @@ const RangePicker = React.forwardRef<any, TimeRangePickerProps>((props, ref) => 
         ref={ref}
     />
 ));
-
+//time picker props
 export interface TimePickerProps extends Omit<PickerTimeProps<Dayjs>, 'picker'> {
     addon?: () => React.ReactNode;
     popupClassName?: string;
@@ -54,7 +54,7 @@ const TimePicker = React.forwardRef<any, TimePickerProps>(
 );
 
 TimePicker.displayName = 'TimePicker';
-
+//merge type
 type MergedTimePicker = typeof TimePicker & {
     TimeRangePicker: typeof RangePicker;
     RangePicker: typeof RangePicker;

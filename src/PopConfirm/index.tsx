@@ -64,6 +64,8 @@ export interface PopConfirmProps {
     actions?: ReactNode;
     /** 关闭回调*/
     onClose?: () => void;
+
+    [name: string]: any;
 }
 
 //图标
@@ -98,7 +100,8 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
         showCancel = true,
         bubble = true,
         actions,
-        onClose
+        onClose,
+        ...restProps
     } = props;
 
     const intl = useFormatMessage('PopConfirm', localeJson);
@@ -184,6 +187,7 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
 
     return (
         <Tooltip
+            {...restProps}
             trigger={trigger}
             open={inOpen}
             arrow={false}

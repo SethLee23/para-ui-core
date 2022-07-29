@@ -10,21 +10,35 @@ import './index.scss';
 export type Placement = "top" | "topLeft" | "topRight" | "bottom" | "bottomLeft" | "bottomRight";
 
 export interface DropdownProps {
+    /** 触发下拉的行为 */
     trigger?: ('click' | 'hover' | 'contextMenu')[];
+    /** 菜单 */
     overlay?: React.ReactElement | (() => React.ReactElement);
+    /** 菜单切换时回调 */
     onVisibleChange?: (visible: boolean) => void;
+    /** 菜单是否显示 */
     visible?: boolean;
+    /** 关闭时是否销毁Dropdown */
     destroyPopupOnHide?: boolean;
+    /** 浮层渲染容器，默认body */
     getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
+    /** 菜单弹出位置 */
     placement?: Placement;
+    /** 菜单classname */
     overlayClassName?: string;
+    /** 菜单style */
     overlayStyle?: React.CSSProperties;
+    /** 强制渲染 */
     forceRender?: boolean;
+    /** 鼠标进入延迟时间 */
     mouseEnterDelay?: number;
+    /** 鼠标移出延迟时间 */
     mouseLeaveDelay?: number;
-    children: React.ReactElement
+    /** 子节点 */
+    children: React.ReactElement;
 }
 
+//dropdown偏移量
 const getDropdownOffset = (place: Placement) => {
     const offsetMap = {
         top: {
@@ -51,12 +65,11 @@ const getDropdownOffset = (place: Placement) => {
 
 //dropdown
 export const Dropdown: FC<DropdownProps> = (props) => {
-
+    //浮层渲染容器
     const getPopupContainer = (triggerNode: HTMLElement) => {
         let container: HTMLElement;
         if (!props.getPopupContainer) {
-            container = document.querySelector('.para-container-right')!;
-            if (!container) container = document.body;
+            container = document.body;
         } else {
             container = props.getPopupContainer(triggerNode) || document.body;
         }

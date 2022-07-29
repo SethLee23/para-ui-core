@@ -26,7 +26,7 @@ export const Slider: FunctionComponent<SliderSingleProps | SliderRangeProps> = (
     if (typeof range === 'object') {
         draggableTrack = range.draggableTrack;
     }
-    const [visibles, setVisibles] = React.useState<Visibles>({}); //handle 是否显示
+    const [visibles, setVisibles] = React.useState<Visibles>({}); //是否显示
 
     //切换tooltip 是否显示
     const toggleTooltipVisible = (index: number, visible: boolean) => {

@@ -1,104 +1,117 @@
 @import "../Styles/theme";
 
 .paraui-progress {
-  &-line{
-    .progress-outer{
+  &-line {
+    .progress-outer {
       display: flex;
       margin-right: 8px;
       margin-bottom: 8px;
-      .progress-inner{
+
+      .progress-inner {
         width: 100%;
-        .rc-progress-line{
+
+        .rc-progress-line {
           height: 10px;
           width: 100%;
         }
-        .steps-outer{
+
+        .steps-outer {
           display: flex;
           flex-direction: row;
           align-items: center;
 
-          .steps-item{
+          .steps-item {
             flex-shrink: 0;
             min-width: 2px;
             margin-right: 2px;
             background: #f3f3f3;
             transition: all .3s;
-            &-active{
-              background-color: #2DB7F5;
+
+            &-active {
+              background-color: $A5;
             }
           }
         }
-        .trail-bar{
+
+        .trail-bar {
           position: relative;
           display: inline-block;
           width: 100%;
           overflow: hidden;
           vertical-align: middle;
-          background-color: #0000000a;
+          background-color: $B7;
           border-radius: 100px;
-          .active-bar{
+
+          .active-bar {
             position: relative;
-            background-color: var(--ant-primary-color);
+            background-color: $A5;
             border-radius: 100px;
-            transition: all .4s cubic-bezier(.08,.82,.17,1) 0s;
+            transition: all .4s cubic-bezier(.08, .82, .17, 1) 0s;
           }
         }
       }
-      .progress-text{
-        font-size: 12px;
-        font-weight: 700;
+
+      .progress-text {
+        min-width: 40px;
+        font-size: $small;
+        font-weight: 500;
         text-align: left;
-        color: #3d66f8;
-        display: inline-block;
-        margin-left: 20px;
+        color: $A5;
+        margin-left: 12px;
         white-space: nowrap;
-        text-align: left;
         vertical-align: middle;
         word-break: normal;
         display: flex;
         align-items: center;
-        svg{
+
+        svg {
           width: 14px;
           height: 14px;
           position: relative;
           top: 2px;
-          &.success{
-            color: #41D658!important;
+
+          &.success {
+            color: $C3 !important;
           }
-          &.error{
-            color: #F46B53!important;
+
+          &.error {
+            color: $C1 !important;
           }
         }
       }
     }
   }
 
-  &-circle, &-dashboard{
+  &-circle, &-dashboard {
     display: inline-block;
     position: relative;
     margin: 0 5px;
-    .progress-outer{
-      .progress-text{
+
+    .progress-outer {
+      .progress-text {
         position: absolute;
         top: 50%;
         left: 50%;
         width: 100%;
         margin: 0;
         padding: 0;
-        color: #000000d9;
+        color: $A5;
         font-size: 1em;
         line-height: 1;
         white-space: normal;
         text-align: center;
-        transform: translate(-50%,-50%);
-        svg{
+        transform: translate(-50%, -50%);
+
+        svg {
           width: 2em;
           height: 2em;
-          &.success{
-            color: #52C41A!important;
+
+          &.success {
+            color: $C3 !important;
           }
-          &.error{
-            color: #FF4D4F!important;
+
+          &.error {
+            color: $C1 !important;
           }
         }
       }
@@ -106,25 +119,27 @@
 
   }
 
-  &-success-status{
-    .progress-text{
-      color: #52c41a!important;
+  &-success-status {
+    .progress-text {
+      color: $C3 !important;
     }
   }
-  &-exception-status{
-    .progress-text{
-      color: #ff4d4f!important;
+
+  &-exception-status {
+    .progress-text {
+      color: $C1 !important;
     }
   }
-  &-active-status{
-    .active-bar:before{
+
+  &-active-status {
+    .active-bar:before {
       position: absolute;
       inset: 0;
       background: #fff;
       border-radius: 10px;
       opacity: 0;
-      -webkit-animation: progress-active 2.4s cubic-bezier(.23,1,.32,1) infinite;
-      animation: progress-active 2.4s cubic-bezier(.23,1,.32,1) infinite;
+      -webkit-animation: progress-active 2.4s cubic-bezier(.23, 1, .32, 1) infinite;
+      animation: progress-active 2.4s cubic-bezier(.23, 1, .32, 1) infinite;
       content: "";
     }
   }

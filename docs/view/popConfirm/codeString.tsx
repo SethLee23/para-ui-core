@@ -3,6 +3,28 @@
  * @date 2022/2/16 下午6:04
  * @description
  */
+export const basicPopConfirm = `
+import PopConfirm from '@para-ui/core/PopConfirm';
+import Button from '@para-ui/core/Button';
+
+const handleOk = () => {
+    console.log(':::ok');
+};
+
+const handleCancel = () => {
+    console.log(':::cancel');
+};
+
+<PopConfirm
+    title={'are you sure to delete this task？'}
+    placement={'top'}
+    onOk={handleOk}
+    onCancel={handleCancel}
+>
+    <Button variant="outlined">删除</Button>
+</PopConfirm>
+`;
+
 export const popConfirmCode = `
 import PopConfirm from '@para-ui/core/PopConfirm';
 import Button from '@para-ui/core/Button';
@@ -18,14 +40,10 @@ const handleCancel = () => {
 <section className={'popConfirm-code'}>
     <div>
         <PopConfirm title={'are you sure to delete this task？'}
-                    content={'Are you sure to delete this task?'}
                     onOk={handleOk}
                     onCancel={handleCancel}
                     placement={'top-start'}
                     type={'warning'}
-                    okText={'confirm'}
-                    cancelText={'cancel'}
-                    trigger={'hover'}
         >
             <Button variant="outlined">top-start</Button>
         </PopConfirm>
@@ -126,5 +144,48 @@ const handleCancel = () => {
         </PopConfirm>
     </div>
 </section>
+`;
+
+export const i18nPopConfirm = `
+import PopConfirm from '@para-ui/core/PopConfirm';
+import Button from '@para-ui/core/Button';
+
+const handleOk = () => {
+    console.log(':::ok');
+};
+
+const handleCancel = () => {
+    console.log(':::cancel');
+};
+
+<PopConfirm
+    title={'are you sure？'}
+    placement={'top'}
+    onOk={handleOk}
+    onCancel={handleCancel}
+    okText={'yes'}
+    cancelText={'no'}
+>
+    <Button variant="outlined">删除</Button>
+</PopConfirm>
+`;
+
+
+export const controlPopConfirm = `
+import PopConfirm from '@para-ui/core/PopConfirm';
+import Button from '@para-ui/core/Button';
+
+const [open, setOpen] = React.useState(false);
+
+<PopConfirm
+    title={'are you sure？'}
+    placement={'top'}
+    controllable={true}
+    open={open}
+    onOk={() => setOpen(false)}
+    onCancel={() => setOpen(false)}
+>
+    <Button variant="outlined" onClick={() => setOpen(!open)}>可控</Button>
+</PopConfirm>
 `;
 

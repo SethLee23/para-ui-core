@@ -6,8 +6,8 @@
 export const basicTooltip = `
 import Tooltip from '@para-ui/core/Tooltip';
 
-<Tooltip title={'文字提示'}>
-    <span>Tooltip</span>
+<Tooltip title="文字提示">
+    <span>鼠标移入显示</span>
 </Tooltip>
 `;
 
@@ -74,11 +74,14 @@ import Tooltip from '@para-ui/core/Tooltip';
 </Tooltip>
 `;
 
-export const tooltipInteractive = `
+export const tooltipArrowAtCenter = `
 import Tooltip from '@para-ui/core/Tooltip';
 
-<Tooltip title="文字提示" interactive>
-    <span>Interactive</span>
+<Tooltip placement="topLeft" title="文字提示">
+    <Button variant='outlined'>边缘对齐</Button>
+</Tooltip>
+<Tooltip placement="topLeft" title="文字提示" arrowPointAtCenter>
+    <Button variant='outlined'>箭头指向中心</Button>
 </Tooltip>
 `;
 

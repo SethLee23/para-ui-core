@@ -8,8 +8,8 @@ import {Confirm, ConfirmObject} from "./Confirm";
 import clsx from 'clsx';
 import './index.scss';
 
+//鼠标位置内部使用
 let mousePosition: { x: number; y: number } | null;
-
 const getClickPosition = (e: MouseEvent) => {
     mousePosition = {
         x: e.pageX,
@@ -19,7 +19,6 @@ const getClickPosition = (e: MouseEvent) => {
         mousePosition = null;
     }, 100);
 };
-
 // 只有点击事件支持从鼠标位置动画展开
 if (window.document.documentElement) {
     document.documentElement.addEventListener('click', getClickPosition, true);
@@ -78,23 +77,32 @@ export interface ModalProps {
     okButtonProps?: ButtonProps;
     /** 取消按钮属性 */
     cancelButtonProps?: ButtonProps;
+    /** 关闭时是否销毁 */
     destroyOnClose?: boolean;
+    /** style */
     style?: React.CSSProperties;
+    /** 包裹classname */
     wrapClassName?: string;
-    maskTransitionName?: string;
-    transitionName?: string;
+    /** cls */
     className?: string;
+    /** 渲染容器 */
     getContainer?: string | HTMLElement | (() => HTMLElement) | false;
+    /** 设置z-index */
     zIndex?: number;
+    /** body样式 */
     bodyStyle?: React.CSSProperties;
+    /** mask样式 */
     maskStyle?: React.CSSProperties;
+    /** 是否显示遮罩 */
     mask?: boolean;
     /** 是否支持键盘esc关闭 */
     keyboard?: boolean;
     disableEscapeKeyDown?: boolean;
-    wrapProps?: any;
+    /** 右上角关闭图标 */
     closeIcon?: ReactNode;
+    /** 自定义渲染对话框 */
     modalRender?: (node: ReactNode) => ReactNode;
+    /** 对话框关闭后是否需要聚焦触发元素 */
     focusTriggerAfterClose?: boolean;
     /** 是否全屏 */
     fullScreen?: boolean;
@@ -145,10 +153,11 @@ export const Modal: React.FC<ModalProps> = (props) => {
     const isFullScreen: boolean = fullScreen || size === 'fullScreen'; //是否全屏
     const intl = useFormatMessage('Modal', localeJson);
 
+    //关闭回调
     const handleCancel = (e: React.SyntheticEvent) => {
         props.onCancel?.(e as any);
     };
-
+    //确定回调
     const handleOk = (e: React.MouseEvent<HTMLElement>) => {
         props.onOk?.(e);
     };
@@ -184,7 +193,7 @@ export const Modal: React.FC<ModalProps> = (props) => {
                                className={'paraui-modal-close'}
                                variant={'outlined'}
                                size={'small'}>
-                {closeIcon || <CloseIcon/>}
+                {closeIcon || <CloseIcon className={'paraui-modal-close-icon'}/>}
             </Button.IconButton>
         );
         return (
@@ -242,10 +251,11 @@ export const Modal: React.FC<ModalProps> = (props) => {
     };
 
     const prefixCls = 'paraui-modal';
-
+    //wrap cls
     const makeWrapClassName = clsx(props.wrapClassName, {
         [`${prefixCls}-centered`]: centered
     });
+    //modal cls
     const makeModalClassName = clsx(props.className, 'paraui-scrollbar-small', makeSizeCls())
 
     return (

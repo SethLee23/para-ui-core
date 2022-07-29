@@ -139,6 +139,9 @@ export * from './Select';
 export { default as SelectInput } from './SelectInput';
 export * from './SelectInput';
 
+export { default as Selector } from './Selector';
+export * from './Selector';
+
 export { default as SingleBox } from './SingleBox';
 export * from './SingleBox';
 
@@ -166,11 +169,11 @@ export * from './Tag';
 export { default as TextField } from './TextField';
 export * from './TextField';
 
-export { default as Timeline } from './Timeline';
-export * from './Timeline';
-
 export { default as TimePicker } from './TimePicker';
 export * from './TimePicker';
+
+export { default as Timeline } from './Timeline';
+export * from './Timeline';
 
 export { default as ToggleButton } from './ToggleButton';
 export * from './ToggleButton';

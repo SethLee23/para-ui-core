@@ -4,7 +4,7 @@
  * @description
  */
 import React from "react";
-
+//位置
 export type TooltipPlacement =
     | 'top'
     | 'left'
@@ -22,14 +22,14 @@ export type TooltipPlacement =
 interface SliderRange {
     draggableTrack?: boolean;
 }
-
+//slider marks
 export interface SliderMarks {
     [key: number]: React.ReactNode | {
         style: React.CSSProperties;
         label: React.ReactNode;
     };
 }
-
+//handle 信息
 export interface HandleGeneratorInfo {
     value?: number;
     dragging?: boolean;

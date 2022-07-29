@@ -148,6 +148,33 @@ import Button from '@para-ui/core/Button';
         console.log(option);
     }}
 />
+<br/>
+<br/>
+<Button.SplitButton
+    iconButton={true}
+    buttonText={<Copy/>}
+    options={[
+        {
+            value: '1',
+            label: 'btn1',
+            type: '1'
+        },
+        {
+            value: '2',
+            label: 'btn2',
+            type: '2',
+            disabled: true
+        },
+        {
+            value: '3',
+            label: 'btn3',
+            type: '3'
+        }
+    ]}
+     onClick={(option: any, evt?: any) => {
+        console.log(option);
+    }}
+/>
 `;
 
 

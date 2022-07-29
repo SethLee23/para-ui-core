@@ -62,8 +62,9 @@ const apiData: RowsData = [
     },
     {
         name: 'getPopupContainer',
-        desc: '定义浮层的容器，默认为 body 上新建 div',
-        type: '(trigger) => trigger'
+        desc: `浮层渲染节点，默认渲染到 body 上`,
+        type: 'function(triggerNode)',
+        default: '() => document.body'
     },
     {
         name: 'inputReadOnly',

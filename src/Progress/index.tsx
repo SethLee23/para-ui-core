@@ -85,10 +85,10 @@ export interface ProgressProps {
 
 /** 每个类型对应的进度条默认颜色 **/
 const strokeColorMap:Record< typeof ProgressStatuses[number], string>= {
-    success: "#41D658",
-    exception: "#F46B53",
-    normal: "#3D66F8",
-    active: "#3D66F8"
+    success: "rgba(83, 195, 27, 1)",
+    exception: "rgba(235, 96, 84, 1)",
+    normal: "rgba(54, 102, 214, 1)",
+    active: "rgba(54, 102, 214, 1)"
 };
 
 export const Progress: FunctionComponent<ProgressProps> = (props: ProgressProps) => {

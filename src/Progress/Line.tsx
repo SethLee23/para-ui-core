@@ -105,7 +105,7 @@ const Line: React.FC<LineProps> = props => {
     /** 进度条百分比的样式 **/
     const percentStyle = {
         width: `${validProgress(percent)}%`,
-        height: strokeWidth || 10,
+        height: strokeWidth || 8,
         borderRadius: strokeLinecap === "square" ? 0 : "",
         ...backgroundProps
     } as React.CSSProperties;

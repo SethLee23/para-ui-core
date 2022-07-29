@@ -109,6 +109,10 @@
     right: 14px;
     z-index: 10;
     border: 0;
+
+    .paraui-modal-close-icon {
+      font-size: 20px;
+    }
   }
 
   &-body {

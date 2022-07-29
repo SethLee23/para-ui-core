@@ -4,7 +4,7 @@ import Tooltip from 'src/Tooltip';
 import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicTooltip, tooltipPlacement, tooltipArrow, tooltipInteractive} from './codeString';
+import {basicTooltip, tooltipPlacement, tooltipArrow, tooltipArrowAtCenter} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -17,11 +17,11 @@ const ParaTooltip: FunctionComponent = () => {
         <div className={'paraui-toolTip-demo'}>
             <Title name={'文字提示'}>代码演示</Title>
             <CodeBox code={basicTooltip} title={'基本'} description={'最简单的用法。'}>
-                <Tooltip title={'文字提示'}>
-                    <span>Tooltip</span>
+                <Tooltip title="文字提示">
+                    <span>鼠标移入显示</span>
                 </Tooltip>
             </CodeBox>
-            <CodeBox code={tooltipPlacement} title={'工具提示的定位'} description={'工具提示组件提供了 12 个位置的选项。'}>
+            <CodeBox code={tooltipPlacement} title={'位置'} description={'位置有12个方向。'}>
                 <div className="demo">
                     <div style={{marginLeft: buttonWidth, whiteSpace: 'nowrap'}}>
                         <Tooltip placement="topLeft" title={text}>
@@ -69,17 +69,22 @@ const ParaTooltip: FunctionComponent = () => {
                     </div>
                 </div>
             </CodeBox>
-            <CodeBox code={tooltipArrow} title={'无箭头'} description={'无箭头的工具提示。'}>
+            <CodeBox code={tooltipArrow} title={'无箭头'} description={'无箭头的提示。'}>
                 <Tooltip title={'文字提示'} arrow={false}>
                     <span>no arrow</span>
                 </Tooltip>
             </CodeBox>
-            <CodeBox code={tooltipInteractive} title={'交互式'} description={'工具提示可以是可交互的。'}>
-                <Tooltip title={'文字提示'}>
-                    <span>Interactive</span>
-                </Tooltip>
+            <CodeBox code={tooltipArrowAtCenter} title={'箭头指向'} description={'设置 arrowPointAtCenter 后，箭头将指向目标元素的中心。'}>
+                <div className="tooltip-arrow-center">
+                    <Tooltip placement="topLeft" title="文字提示">
+                        <Button variant='outlined'>边缘对齐</Button>
+                    </Tooltip>
+                    <Tooltip placement="topLeft" title="文字提示" arrowPointAtCenter>
+                        <Button variant='outlined'>箭头指向中心</Button>
+                    </Tooltip>
+                </div>
             </CodeBox>
-            <APITable data={apiData} link={'https://v4.mui.com/zh/api/tooltip/#tooltip-api'}/>
+            <APITable data={apiData}/>
         </div>
     );
 };

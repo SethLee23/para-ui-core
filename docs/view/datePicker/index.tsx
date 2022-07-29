@@ -90,6 +90,7 @@ const ParaDatePicker: FunctionComponent = () => {
             <CodeBox code={basicDatePicker} title={'基本'} description={'最简单的用法，在浮层中可以选择或者输入日期。'}>
                 <section className={'datePicker-code'}>
                     <DatePicker onChange={onChange}/>
+                    <DatePicker onChange={onChange} showTime placeholder={'请选择日期时间'}/>
                     <DatePicker onChange={onChange} picker="week"/>
                     <DatePicker onChange={onChange} picker="month"/>
                     <DatePicker onChange={onChange} picker="quarter"/>

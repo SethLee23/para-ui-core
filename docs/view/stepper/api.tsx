@@ -29,16 +29,10 @@ const apiData: RowsData = [
         default: '0'
     },
     {
-        name: 'orientation',
-        desc: '步骤条水平或垂直,【垂直暂不支持】',
+        name: 'direction',
+        desc: '指定步骤条方向',
         type: 'horizontal | vertical',
         default: 'horizontal'
-    },
-    {
-        name: 'alternativeLabel',
-        desc: '标签位置 下方或右侧',
-        type: 'boolean',
-        default: 'true'
     },
     {
         name: 'steps',
