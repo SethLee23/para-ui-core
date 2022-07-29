@@ -344,7 +344,7 @@ const ParaSelector: FunctionComponent = () => {
             <CodeBox
                 code={basicSelector}
                 title={'基本'}
-                description={'基本。'}
+                description={'本地全量数据。'}
             >
                 <div style={{height: '500px'}}>
                     {/*<Selector
@@ -452,7 +452,7 @@ const ParaSelector: FunctionComponent = () => {
                     />
                 </div>
                 <br/>
-                <div style={{height: '500px'}}>
+                {/*<div style={{height: '500px'}}>
                     <Selector
                         layout={"tb"}
                         data={data2}
@@ -480,7 +480,7 @@ const ParaSelector: FunctionComponent = () => {
                         onChange={onchange}
                         //isAllCheck={false}
                     />
-                </div>
+                </div>*/}
             </CodeBox>
             <APITable data={apiData} />
         </div>

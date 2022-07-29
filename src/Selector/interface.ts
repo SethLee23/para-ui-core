@@ -241,6 +241,8 @@ export interface SelectorDataProps {
     layout?: 'tag' | 'node';
     /** 节点模式, 叶子节点 / 分支节点 */
     nodeMode?: 'leaf' | 'branch';
+    /** 禁用 */
+    disabled?: string[] | boolean;
     /** 是否具有详情 */
     detail?: boolean;
     /**
