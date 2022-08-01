@@ -3,7 +3,7 @@
  * @date 2022/7/21 10:13 AM
  * @description 节点
  */
-import React, {FunctionComponent, ReactNode, useState, useRef, ReactInstance} from 'react';
+import React, {FunctionComponent, ReactNode, useState, useRef} from 'react';
 import Radio from '../../Radio';
 import Checkbox from '../../Checkbox';
 import Popover from "../../Popover";
@@ -29,6 +29,7 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
         close,
         checked,
         indeterminate,
+        disabled,
         onLevel,
         onSelect,
         onClose
@@ -40,12 +41,14 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
 
     /** 点击节点 */
     const onClickNode = () => {
+        if (disabled) return;
         onSelect && onSelect();
     }
 
     /** 点击下级 */
     const onLevelBtn = (e: React.MouseEvent<HTMLSpanElement>) => {
         e.stopPropagation();
+        if (disabled) return;
         onLevel && onLevel();
     }
 
@@ -85,8 +88,9 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
 
     /** 处理选择框 */
     const handSelectDom = () => {
-        if (selectMode === 'radio') return <Radio size={"small"} checked={checked} />;
-        if (selectMode === 'check') return <Checkbox size={"small"} checked={checked} indeterminate={indeterminate} />;
+        if (selectMode === 'radio') return <Radio size={"small"} checked={checked} disabled={disabled} />;
+        if (selectMode === 'check') return <Checkbox size={"small"} checked={checked} disabled={disabled}
+            indeterminate={indeterminate} />;
         return null;
     }
 
@@ -144,6 +148,7 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
         let str: string = 'paraui-selector-node';
         str += ' paraui-selector-node-' + useCase;
         str += ' paraui-selector-node-' + nodeMode;
+        if (disabled) str += ' paraui-selector-node-disabled';
         if (className) str += ' ' + className;
         return str;
     }

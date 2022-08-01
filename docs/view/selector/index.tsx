@@ -310,7 +310,13 @@ const handData = () => {
 handData();
 
 const ParaSelector: FunctionComponent = () => {
-    const [val, setVal] = useState<any>([]);
+    const [val, setVal] = useState<any>([/*{
+        img: "/asset/62fd7.png",
+        key: "1-0",
+        label: "1-0",
+        subTitle: "副标题0",
+        tag: "标签0"
+    }*/]);
 
     const handNodeInfo = (item: any) => {
         item.child = item.data.child;
@@ -375,6 +381,7 @@ const ParaSelector: FunctionComponent = () => {
                                 value: 'org'
                             }
                         ]}
+                        disabled={['1-0']}
                         onChange={onchange}
                         onSelect={onSelect}
                         onSearch={onSearch}
@@ -452,8 +459,43 @@ const ParaSelector: FunctionComponent = () => {
                     />*/}
                 </div>
                 <br/>
-                {/*<div style={{height: '500px'}}>
+                <div style={{height: '500px'}}>
                     <Selector
+                        layout={"tb"}
+                        ctx={'demo'}
+                        url={'/selector/lazy/pagination/list'}
+                        isLazy={true}
+                        pagination={true}
+                        size={10}
+                        handNodeInfo={handNodeInfo}
+                        fieldConfig={{
+                            img: 'img',
+                            subTitle: 'subTitle',
+                            tag: 'tag'
+                        }}
+                        selectMode={"check"}
+                        detail={true}
+                        search={true}
+                        value={val}
+                        detailRender={detailRender}
+                        groupType={[
+                            {
+                                label: '用户',
+                                value: 'user'
+                            },
+                            {
+                                label: '组织',
+                                value: 'org'
+                            }
+                        ]}
+                        disabled={['1-0']}
+                        onChange={onchange}
+                        onSelect={onSelect}
+                        onSearch={onSearch}
+                        //nodeMode={"leaf"}
+                        //isAllCheck={false}
+                    />
+                    {/*<Selector
                         layout={"tb"}
                         data={data2}
                         handNodeInfo={handNodeInfo}
@@ -479,8 +521,8 @@ const ParaSelector: FunctionComponent = () => {
                         nodeMode={"leaf"}
                         onChange={onchange}
                         //isAllCheck={false}
-                    />
-                </div>*/}
+                    />*/}
+                </div>
             </CodeBox>
             <APITable data={apiData} />
         </div>

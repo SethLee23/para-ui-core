@@ -49,6 +49,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         breadcrumbsSeparator = '-',
         breadcrumbsList = [],
         fieldConfig,
+        disabled,
         onClickBreadcrumbs,
         onLevel,
         onSelect,
@@ -87,6 +88,11 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         for (let i = 0, l = list.length; i < l; i++) {
             const item: any = list[i];
             const key: string = item[rowKey];
+            const disabledItem = handDisabled(item);
+            if (disabledItem) {
+                if (value[key]) json.checked = true;
+                continue;
+            }
             if (value[key]) {
                 json.checked = true;
             } else {
@@ -106,6 +112,19 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         return json;
     }
 
+    /** 处理禁用状态 */
+    const handDisabled = (item: SelectorAnyJson) => {
+        if (disabled) {
+            if (disabled === true) return true;
+            if (disabled instanceof Array) {
+                if (item.key && disabled.indexOf(item.key) !== -1) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     /** 全选 */
     const handAllCheck = () => {
         // 只存在复选框模式
@@ -118,6 +137,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         }
         return (
             <SelectorNode
+                disabled={disabled === true}
                 nodeMode={'branch'}
                 mainTitle={'全选'}
                 selectMode={'check'}
@@ -156,6 +176,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
             useCase: 'view',
             detail,
             nodeMode,
+            disabled: handDisabled(item),
             onLevel: () => onLevel && onLevel(item),
             onSelect: () => onSelect && onSelect(item),
             checked: handCheck(item)
@@ -259,6 +280,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
     const handClass = () => {
         let str: string = 'paraui-selector-main-content';
         if (className) str += ' ' + className;
+        if (disabled) str += ' paraui-selector-main-content-disabled';
         return str;
     }
 
@@ -288,6 +310,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         selectMode,
         loadMore = false,
         isAllCheck = false,
+        disabled,
         detail,
         detailRender,
         isLazy,
@@ -383,6 +406,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                 selectMode={selectMode}
                 loadMore={loadMore}
                 isAllCheck={isAllCheck}
+                disabled={disabled}
                 detail={detail}
                 detailRender={detailRender}
                 isLazy={isLazy}
@@ -414,6 +438,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                 selectMode={selectMode}
                 loadMore={false}
                 isAllCheck={false}
+                disabled={disabled}
                 detail={detail}
                 detailRender={detailRender}
                 isLazy={false}
@@ -437,7 +462,9 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         let str: string = 'paraui-selector-main';
         if (className) str += ' ' + className;
         if (selectMode === 'check') str += ' paraui-selector-main-select';
-        if (showSearch) str += ' paraui-selector-main-search';
+        if (showSearch) str += ' paraui-selector-main-show-search';
+        if (search) str += ' paraui-selector-main-search';
+        if (disabled === true) str += ' paraui-selector-main-disabled';
         return str;
     }
 

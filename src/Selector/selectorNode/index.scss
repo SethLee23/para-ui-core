@@ -52,8 +52,8 @@
       margin-right: 8px;
 
       img {
-        width: 100%;
-        height: 100%;
+        width: 30px;
+        height: 30px;
         border-radius: 50%;
       }
     }
@@ -190,6 +190,42 @@
         &:hover {
           color: $A5;
         }
+      }
+    }
+  }
+
+  // 禁用
+  &.paraui-selector-node-disabled {
+    cursor: not-allowed;
+
+    // 分支
+    &.paraui-selector-node-branch {
+      & > .paraui-selector-node-left {
+        & > .main-title {
+          color: $D3;
+        }
+      }
+    }
+
+    // 叶子节点
+    &.paraui-selector-node-leaf {
+      & > .paraui-selector-node-left {
+        & > .title-box {
+          & > .main-title-box {
+            & > .main-title {
+              color: $D3;
+            }
+          }
+        }
+      }
+    }
+
+    // 分支 / 叶子 公用
+    & > .paraui-selector-node-right {
+
+      & > .lower-child {
+        cursor: not-allowed;
+        color: $D3;
       }
     }
   }

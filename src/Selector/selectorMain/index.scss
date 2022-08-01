@@ -3,9 +3,9 @@
 .paraui-selector-main {
   padding: 16px 0 0 0;
   display: flex;
+  flex-direction: column;
   height: 100%;
   width: 100%;
-  flex-direction: column;
 
   & > .paraui-search {
     padding: 0 16px;
@@ -14,9 +14,8 @@
 
   & > .paraui-selector-main-box {
     position: relative;
-    flex: 1;
     width: 100%;
-    overflow: hidden;
+    height: 100%;
 
     & > .paraui-selector-main-content {
       display: flex;
@@ -98,13 +97,22 @@
   }
 
   // 显示搜索
-  &.paraui-selector-main-search {
+  &.paraui-selector-main-show-search {
     & > .paraui-selector-main-box {
+      height: calc(100% - 52px);
+
       & > .paraui-selector-main-content {
         &.paraui-selector-main-list-box {
           display: none;
         }
       }
+    }
+  }
+
+  // 具有搜索框
+  &.paraui-selector-main-search {
+    & > .paraui-selector-main-box {
+      height: calc(100% - 52px);
     }
   }
 }
