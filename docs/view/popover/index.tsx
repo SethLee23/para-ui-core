@@ -54,46 +54,46 @@ const ParaPopover: FunctionComponent = () => {
             <CodeBox code={placementPopover} title={'位置'} description={'位置有12个方向。'}>
                 <div className="popover-placement">
                     <div style={{marginLeft: buttonWidth, whiteSpace: 'nowrap'}}>
-                        <Popover placement="topLeft" title={content}>
+                        <Popover placement="topLeft" content={content}>
                             <Button variant='outlined'>TL</Button>
                         </Popover>
-                        <Popover placement="top" title={content}>
+                        <Popover placement="top" content={content}>
                             <Button variant='outlined'>Top</Button>
                         </Popover>
-                        <Popover placement="topRight" title={content}>
+                        <Popover placement="topRight" content={content}>
                             <Button variant='outlined'>TR</Button>
                         </Popover>
                     </div>
                     <div style={{width: buttonWidth, float: 'left'}}>
-                        <Popover placement="leftTop" title={content}>
+                        <Popover placement="leftTop" content={content}>
                             <Button variant='outlined'>LT</Button>
                         </Popover>
-                        <Popover placement="left" title={content}>
+                        <Popover placement="left" content={content}>
                             <Button variant='outlined'>Left</Button>
                         </Popover>
-                        <Popover placement="leftBottom" title={content}>
+                        <Popover placement="leftBottom" content={content}>
                             <Button variant='outlined'>LB</Button>
                         </Popover>
                     </div>
                     <div style={{width: buttonWidth, marginLeft: buttonWidth * 4 + 24}}>
-                        <Popover placement="rightTop" title={content}>
+                        <Popover placement="rightTop" content={content}>
                             <Button variant='outlined'>RT</Button>
                         </Popover>
-                        <Popover placement="right" title={content}>
+                        <Popover placement="right" content={content}>
                             <Button variant='outlined'>Right</Button>
                         </Popover>
-                        <Popover placement="rightBottom" title={content}>
+                        <Popover placement="rightBottom" content={content}>
                             <Button variant='outlined'>RB</Button>
                         </Popover>
                     </div>
                     <div style={{marginLeft: buttonWidth, clear: 'both', whiteSpace: 'nowrap'}}>
-                        <Popover placement="bottomLeft" title={content}>
+                        <Popover placement="bottomLeft" content={content}>
                             <Button variant='outlined'>BL</Button>
                         </Popover>
-                        <Popover placement="bottom" title={content}>
+                        <Popover placement="bottom" content={content}>
                             <Button variant='outlined'>Bottom</Button>
                         </Popover>
-                        <Popover placement="bottomRight" title={content}>
+                        <Popover placement="bottomRight" content={content}>
                             <Button variant='outlined'>BR</Button>
                         </Popover>
                     </div>
