@@ -347,7 +347,7 @@ const ParaSelector: FunctionComponent = () => {
                 description={'本地全量数据。'}
             >
                 <div style={{height: '500px'}}>
-                    {/*<Selector
+                    <Selector
                         layout={"lr"}
                         ctx={'demo'}
                         url={'/selector/lazy/pagination/list'}
@@ -380,7 +380,7 @@ const ParaSelector: FunctionComponent = () => {
                         onSearch={onSearch}
                         //nodeMode={"leaf"}
                         //isAllCheck={false}
-                    />*/}
+                    />
                     {/*<Selector
                         layout={"lr"}
                         ctx={'demo'}
@@ -421,7 +421,7 @@ const ParaSelector: FunctionComponent = () => {
                         //nodeMode={"leaf"}
                         //isAllCheck={false}
                     />*/}
-                    <Selector
+                    {/*<Selector
                         layout={"lr"}
                         data={data}
                         handNodeInfo={handNodeInfo}
@@ -449,7 +449,7 @@ const ParaSelector: FunctionComponent = () => {
                         //nodeMode={"leaf"}
                         //isAllCheck={false}
                         onSearch={onSearch}
-                    />
+                    />*/}
                 </div>
                 <br/>
                 {/*<div style={{height: '500px'}}>
