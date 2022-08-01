@@ -1,38 +1,109 @@
 @import "../../Styles/theme";
 
 .paraui-selector-main {
-  padding: 16px 0;
-  border: 1px solid;
+  padding: 16px 0 0 0;
+  display: flex;
+  height: 100%;
+  width: 100%;
+  flex-direction: column;
 
   & > .paraui-search {
     padding: 0 16px;
     margin-bottom: 16px;
   }
 
-  & > .nav-box {
-    padding: 0 16px;
-    margin-bottom: 12px;
-    line-height: 0;
-  }
+  & > .paraui-selector-main-box {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
 
-  & > .paraui-selector-main-list {
-    & > .paraui-selector-main-list-more {
-      padding: 0 16px;
-      cursor: pointer;
-      font-size: 14px;
-      color: $A5;
-      line-height: 36px;
+    & > .paraui-selector-main-content {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
 
-      &:hover {
-        background-color: $B8;
+      & > .nav-box {
+        padding: 0 16px;
+        margin-bottom: 12px;
+        line-height: 0;
+      }
+
+      & > .paraui-selector-main-list {
+        flex: 1;
+        overflow-y: auto;
+        padding-bottom: 16px;
+
+        & > .paraui-selector-all-check {
+          & + .paraui-selector-group-title {
+            &.paraui-selector-group-title-first {
+              margin-top: 4px;
+            }
+          }
+        }
+
+        & > .paraui-selector-group-title {
+          padding: 0 12px;
+          margin-top: 24px;
+          margin-bottom: 12px;
+          font-size: 14px;
+          color: $D3;
+
+          &.paraui-selector-group-title-first {
+            margin-top: 0;
+          }
+        }
+
+        & > .paraui-selector-main-list-more {
+          padding: 0 16px;
+          cursor: pointer;
+          font-size: 14px;
+          color: $A5;
+          line-height: 36px;
+
+          &:hover {
+            background-color: $B8;
+          }
+        }
+      }
+
+      // 搜索列表
+      &.paraui-selector-main-search-content {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: white;
+
+        & > .paraui-selector-main-list {
+          padding-bottom: 16px;
+        }
       }
     }
   }
 
+  // 复选框
   &.paraui-selector-main-select {
-    & > .paraui-selector-main-list {
-      & > .paraui-selector-main-list-more {
-        padding-left: 38px;
+    & > .paraui-selector-main-box {
+      & > .paraui-selector-main-content {
+        & > .paraui-selector-main-list {
+          & > .paraui-selector-main-list-more {
+            padding-left: 38px;
+          }
+        }
+      }
+    }
+  }
+
+  // 显示搜索
+  &.paraui-selector-main-search {
+    & > .paraui-selector-main-box {
+      & > .paraui-selector-main-content {
+        &.paraui-selector-main-list-box {
+          display: none;
+        }
       }
     }
   }

@@ -3,69 +3,705 @@
  * @date 2022/7/20 11:22 AM
  * @description 选择器
  */
-import React, {FunctionComponent} from 'react';
-import BranchNode from "./branchNode";
-import LeafNode from "./leafNode";
+import React, {FunctionComponent, useEffect, useState, useRef} from 'react';
+import {
+    SelectorFieldConfigProps,
+    SelectorProps,
+    SelectorAnyJson,
+    SelectorConstData, BreadcrumbsListItem
+} from './interface';
 import SelectorMain from './selectorMain';
+import SelectorData from './selectorData';
+import {reqFunc, ReqFuncProps} from "./util";
+import {ArrayToObject, Cancel} from "@paraview/lib";
 import './index.scss';
 
-export interface SelectorProps {
-    /** className */
-    className?: string;
-    /** 样式 */
-    style?: React.CSSProperties;
-    /** 布局方式 左右 / 上下 / 无选中数据 */
-    layout?: 'lr' | 'tb'
-    /** 请求上下文 */
-    ctx?: string;
-    /** 请求地址 */
-    url?: string;
-    /** 本地数据源 */
-    data?: any;
-    /** 叶子节点是否可选,如用户,默认可选 */
-    leafNodeCheck?: boolean;
-    /** 分支/层级节点是否可选,如组织,默认可选 */
-    branchNodeCheck?: boolean;
-}
-
-const dom = () => {
-    return <>
-        <BranchNode selectMode={"radio"} img="/asset/62fd7.png" subTitle="(10)" mainTitle="主信息" tag="更新中" detail={true}
-            level={true} />
-        <BranchNode selectMode={"check"} img="/asset/62fd7.png" subTitle="(10)" mainTitle="主信息" tag="更新中" detail={true}
-            level={true} />
-        <BranchNode selectMode={"check"} img="/asset/62fd7.png" subTitle="(10)" mainTitle="主信息" tag="更新中" detail={true}
-            level={false} useCase={"edit"} />
-        <LeafNode selectMode={"radio"} img="/asset/62fd7.png" subTitle="辅助信息" mainTitle="主信息" tag="更新中" detail={true}
-            level={true} />
-        <LeafNode selectMode={"check"} img={'/asset/62fd7.png'} subTitle="辅助信息" mainTitle="主信息" tag="更新中" detail={true}
-            level={true} />
-        <LeafNode selectMode={"check"} img={'/asset/62fd7.png'} mainTitle="主信息" tag="更新中" detail={true} level={false}
-            useCase={"edit"} />
-    </>
+const handFieldConfig = (fieldConfig?: SelectorFieldConfigProps, rowKey?: string) => {
+    let json: SelectorFieldConfigProps = {
+        mainTitle: 'label',
+        children: 'children',
+        parentId: 'parentId',
+        key: rowKey,
+        type: 'type',
+        ...fieldConfig
+    };
+    return json;
 }
 
 const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
     const {
         className,
         style,
+        rowKey = 'key',
         layout = 'lr',
+        nodeMode = 'branch',
+        selectMode,
+        refresh,
         ctx,
         url,
-        data
+        method = 'Get',
+        value,
+        defaultValue,
+        data,
+        pagination = false,
+        size = 10,
+        isLazy = false,
+        isAllCheck = true,
+        detail,
+        detailRender,
+        backDataFieldConfig,
+        search,
+        searchPlaceholder,
+        searchTrigger = 'onChange',
+        breadcrumbs = true,
+        breadcrumbsSeparator,
+        breadcrumbsHead,
+        showbreadcrumbsHead = true,
+        groupType,
+        groupRange = 'search',
+        onChange,
+        onSelect,
+        onSearch
     } = props
+    const fieldConfigHand: SelectorFieldConfigProps = handFieldConfig(props.fieldConfig, rowKey); // 字段配置,对应数据字段
+    const selectorFieldConfigHand: SelectorFieldConfigProps = {...fieldConfigHand, ...backDataFieldConfig}; // 选中值字段配置,对应数据字段
+    const [currentData, setCurrentData] = useState<SelectorAnyJson[]>([]); // 当前展示的数据
+    const [loadMore, setLoadMore] = useState<boolean>(false); // 加载更多
+    const [valueCom, setValueCom] = useState<SelectorAnyJson[]>([]); // 绑定的值
+    const [valueJsonCom, setValueJsonCom] = useState<Record<string, SelectorAnyJson>>({}); // 绑定的值,json
+    const [breadcrumbsList, setBreadcrumbsList] = useState<BreadcrumbsListItem[]>([]); // 面包屑
+    const [searchLoading, setSearchLoading] = useState<boolean>(false); // 搜索loading
+    const [searchList, setSearchList] = useState<SelectorAnyJson[]>([]); // 搜索数据
+    const [loadingCom, setLoadingCom] = useState<boolean>(false);
+    const [refreshCom, setRefreshCom] = useState<number>();
+    const constData: React.MutableRefObject<SelectorConstData> = useRef<SelectorConstData>({
+        /** 对象集合 所有的 */
+        jsonData: {},
+        /** 浅拷贝对象 所有的 */
+        jsonDataCopy: {},
+        /** 第一层数据 */
+        oneDataList: [],
+        /** 当前页数据源 本地数据为当前页所有的数据,请求数据为当前展示的数据 */
+        currentSourceData: [],
+        /** 当前选中值的mapping */
+        selectValueJson: {},
+        /** 面包屑数据 */
+        breadcrumbsList: [],
+        /** 接口id */
+        reqId: Math.random().toString(),
+        /** 请求数据 */
+        reqParams: {
+            size: 10,
+            pagination: false,
+            isLazy: false
+        },
+        /** 不是懒加载, 是否请求过 */
+        noLazyReq: false,
+        /** 更改数据定时器 */
+        reqTimer: null,
+        /** 页数 */
+        page: 1
+    }) // 常量
+
+    constData.current.reqParams.size = size;
+    constData.current.reqParams.pagination = pagination;
+    constData.current.reqParams.isLazy = isLazy;
+
+    // 本地数据 有接口的全量数据 -> 走本地数据逻辑
+    const isReqLocalData = props.data || (!constData.current.reqParams.isLazy && constData.current.noLazyReq);
+
+    useEffect(() => {
+        if (defaultValue !== undefined) handValue(defaultValue);
+        return () => {
+            clearTimeout(constData.current.reqTimer);
+        }
+    }, [])
+
+    useEffect(() => {
+        if (value !== undefined) handValue(value);
+    }, [value])
+
+    // 处理源数据
+    useEffect(() => {
+        if (data) {
+            const treeData = convertTree(data, false);
+            constData.current.oneDataList = treeData;
+            constData.current.currentSourceData = treeData;
+            setBreadcrumbsList([]);
+            handInitCurrent();
+        }
+    }, [data])
+
+    useEffect(() => {
+        if (url) {
+            setBreadcrumbsList([]);
+            handInitCurrent();
+        }
+    }, [url])
+
+    // 请求数据
+    useEffect(() => {
+        clearTimeout(constData.current.reqTimer);
+        constData.current.reqTimer = setTimeout(() => {
+            // 本地数据 不是懒加载的全量接口数据
+            if (isReqLocalData) {
+                const currentSourceData = constData.current.currentSourceData;
+                if (constData.current.reqParams.pagination) {
+                    // 分页
+                    const sliceData = currentSourceData.slice(0, constData.current.page * constData.current.reqParams.size);
+                    setCurrentData(sliceData);
+                    // 没有加载更多
+                    if (constData.current.page * constData.current.reqParams.size >= currentSourceData.length) {
+                        setLoadMore(false);
+                    } else {
+                        setLoadMore(true);
+                    }
+                } else {
+                    // 不分页
+                    setCurrentData(currentSourceData);
+                }
+            }
+            // 远程数据
+            if (props.url) {
+                const obj: ReqFuncProps = {
+                    method,
+                    url: props.url,
+                    ctx,
+                    uuid: constData.current.reqId,
+                    data: {
+                        parentId: handParentId(),
+                        ...props.params
+                    }
+                }
+                // 懒加载
+                if (constData.current.reqParams.isLazy) {
+                    // 分页
+                    if (constData.current.reqParams.pagination) {
+                        obj.data.size = constData.current.reqParams.size;
+                        obj.data.page = constData.current.page;
+                    }
+                    handReq(props.paramsCallback ? props.paramsCallback(obj) : obj);
+                } else {
+                    // 不是懒加载 全量数据 只请求一次
+                    if (!constData.current.noLazyReq) handReq(props.paramsCallback ? props.paramsCallback(obj) : obj);
+                }
+            }
+        }, 50)
+    }, [refreshCom])
+
+    useEffect(() => {
+        if (refresh) refreshFunc()
+    }, [refresh])
+
+    /** 刷新 */
+    const refreshFunc = () => {
+        if (!isReqLocalData) {
+            constData.current.currentSourceData = [];
+        }
+        handInitCurrent();
+    }
+
+    /**
+     * 处理节点数据
+     * @param item 节点数据
+     * @param bol 是否是搜索
+     * */
+    const handNodeData = (item: SelectorAnyJson, bol?: boolean): SelectorAnyJson => {
+        let itemData: SelectorAnyJson = {
+            key: item[rowKey],
+            parentId: item[fieldConfigHand.parentId!],
+            type: item[fieldConfigHand.type!],
+            img: item[fieldConfigHand.img!],
+            mainTitle: item[fieldConfigHand.mainTitle!],
+            subTitle: item[fieldConfigHand.subTitle!],
+            tag: item[fieldConfigHand.tag!],
+            children: [],
+            disabled: false,
+            choice: selectMode !== undefined,
+            detail: detail,
+            leaf: nodeMode === 'leaf',
+            //child: false,
+            data: item
+        }
+        // 如果外部存在节点回调
+        if (props.handNodeInfo) itemData = props.handNodeInfo(itemData);
+        return itemData;
+    }
+
+    /**
+     * 转换树结构 记录原始数据,跟处理过的数据
+     * @param arr 数据源
+     * @param bol true不生成树
+     * */
+    const convertTree = (arr: SelectorAnyJson[], bol?: boolean) => {
+        const handArr: SelectorAnyJson[] = [];
+        const json: Record<string, SelectorAnyJson> = {};
+        // 生成mappingd对象
+        const recurrence = (list: SelectorAnyJson[]) => {
+            for (let i = 0, l = list.length; i < l; i++) {
+                const item: SelectorAnyJson = list[i];
+                const keyStr: string = item[rowKey];
+                const itemData: SelectorAnyJson = handNodeData(item);
+                json[keyStr] = itemData;
+                const childrenName: string = fieldConfigHand.children!;
+                constData.current.jsonDataCopy[keyStr] = item; // 原始数据
+                constData.current.jsonData[keyStr] = itemData; // 处理过的数据
+                if (item[childrenName]) {
+                    recurrence(item[childrenName]);
+                }
+            }
+        }
+        recurrence(arr);
+        // 生成tree数据
+        const arrKey: string[] = Object.keys(json);
+        for (let i = 0, l = arrKey.length; i < l; i++) {
+            const keyStr: string = arrKey[i];
+            const item: SelectorAnyJson = json[keyStr];
+            const parentId: string = item.parentId || '';
+            if (bol) {
+                handArr.push(item);
+                continue;
+            }
+            if (parentId && json[parentId]) {
+                if (!json[parentId].children) json[parentId].children = [];
+                json[parentId].children!.push(item);
+            } else {
+                handArr.push(item);
+            }
+        }
+        return handArr;
+    }
+
+    /** 处理parentId */
+    const handParentId = () => {
+        let parentId: string | undefined = undefined;
+        if (props.breadcrumbsHead) parentId = props.breadcrumbsHead.value;
+        if (constData.current.breadcrumbsList.length > 1) { // 包含了根,所以要多加1
+            const item = constData.current.breadcrumbsList[constData.current.breadcrumbsList.length - 1];
+            parentId = item.value;
+        }
+        return parentId;
+    }
+
+    /** 请求 */
+    const handReq = async (obj: any) => {
+        Cancel(constData.current.reqId);
+        setLoadingCom(true);
+        const {data, err}: any = await reqFunc(obj);
+        if (err) {
+            setLoadingCom(false);
+            // cancel的接口不清除上次展示的数据
+            if (!err.__CANCEL__) {
+                if (constData.current.reqParams.isLazy) {
+                    // 懒加载
+                    if (constData.current.reqParams.pagination) {
+                        // 分页
+                    } else {
+                        // 不分页 必须返回平铺的数组
+
+                    }
+                } else {
+                    // 不是懒加载 只请求一次
+
+                }
+            }
+            return;
+        }
+        if (props.requestCallback) {
+            props.requestCallback(data, (handData: any) => {
+                setLoadingCom(false);
+                handReqData(data);
+            })
+            return;
+        }
+        setLoadingCom(false);
+        handReqData(data);
+    }
+
+    /** 接口回来处理数据 */
+    const handReqData = (resultData: any) => {
+        if (constData.current.reqParams.isLazy) {
+            // 懒加载
+            if (constData.current.reqParams.pagination) {
+                // 分页
+                const result = resultData.data || {};
+                const arr = result.list || [];
+                const total = result.total;
+                const arrHand = convertTree(arr, true);
+                const currentD = [...constData.current.currentSourceData, ...arrHand];
+                constData.current.currentSourceData = currentD;
+                setCurrentData(currentD);
+                if (constData.current.page * constData.current.reqParams.size >= total) {
+                    setLoadMore(false);
+                } else {
+                    setLoadMore(true);
+                }
+            } else {
+                // 不分页 必须返回平铺的数组
+                const arr = resultData.data || [];
+                const treeData = convertTree(arr, true);
+                constData.current.currentSourceData = treeData;
+                setCurrentData(treeData);
+            }
+        } else {
+            // 不是懒加载 只请求一次
+            constData.current.noLazyReq = true;
+            const arr = resultData.data || [];
+            const treeData = convertTree(arr, false);
+            constData.current.oneDataList = treeData; // 第一层数据
+            constData.current.currentSourceData = treeData;
+            handInitCurrent();
+        }
+    }
+
+    /** 当前页初始更新 */
+    const handInitCurrent = () => {
+        constData.current.page = 1;
+        setRefreshCom(Math.random());
+    }
+
+    /** 处理value */
+    const handValue = (val: Record<string, any> | Record<string, any>[]) => {
+        let handVal: Record<string, any>[] = !val ? [] : [val];
+        if (val instanceof Array) {
+            handVal = [...val];
+        }
+        const json = ArrayToObject(selectorFieldConfigHand.key!, handVal);
+        constData.current.selectValueJson = json;
+        setValueJsonCom(json);
+        setValueCom(handVal);
+    }
+
+    /** 点击下级,添加面包屑 */
+    const onLevelAddBreadcrumbs = (item: SelectorAnyJson) => {
+        breadcrumbsList.push({
+            label: item.mainTitle,
+            value: item.key
+        })
+        setBreadcrumbsList([...breadcrumbsList]);
+    }
+
+    /** 点击下级 */
+    const onLevelCom = (item: SelectorAnyJson) => {
+        onLevelAddBreadcrumbs(item);
+        if (isReqLocalData) {
+            // 本地数据
+            constData.current.currentSourceData = item.children || [];
+            handInitCurrent();
+        } else {
+            // 请求数据
+            if (constData.current.reqParams.isLazy) {
+                // 懒加载
+                if (constData.current.reqParams.pagination) {
+                    // 分页
+                    constData.current.currentSourceData = [];
+                }
+                handInitCurrent();
+            }
+        }
+    }
+
+    /** 处理抛出去的数据 */
+    const handEmitValue = (item: SelectorAnyJson) => {
+        const arr: (keyof SelectorFieldConfigProps)[] = ['key', 'img', 'mainTitle', 'subTitle', 'tag'];
+        if (props.groupType && props.groupType.length > 0) {
+            arr.push('type');
+        }
+        const json: any = {};
+        for (let i = 0, l = arr.length; i < l; i++) {
+            const arrItem: keyof SelectorFieldConfigProps = arr[i];
+            const name: string | undefined = selectorFieldConfigHand[arrItem];
+            if (name) json[name] = item[arrItem]
+        }
+        return json;
+    }
+
+    /**
+     * 向外触发onchane事件
+     * @param val 向外抛的值
+     * @param valCom 设置组件的值
+     * @param node 处理过的节点数据
+     * @param rowData 原始数据节点
+     * */
+    const onChangeEmit = (val: Record<string, any> | Record<string, any>[] | null, valCom: Record<string, any>[], node: Record<string, any>, rowData: Record<string, any>) => {
+        onChange && onChange(val, node, rowData);
+        if (value == undefined) {
+            setValueCom(valCom)
+        }
+    }
+
+    /** 选择数据 */
+    const onSelectCom = async (item: SelectorAnyJson) => {
+        const keyStr: string = item.key || ''; // key
+        // 单选且选中,点击不触发
+        if (selectMode === 'radio' && valueJsonCom[keyStr]) return;
+        const selectVal: SelectorAnyJson = constData.current.selectValueJson[keyStr]; // 存在选中值当中 -> 选中变不选中
+        if (onSelect) {
+            // 有外部选择事件, 且返回true,不触发onChange事件
+            const bol = await onSelect(item, selectMode === 'radio' ? true : !selectVal, false);
+            if (bol) return;
+        }
+        // 单选
+        if (selectMode === 'radio') {
+            const json = handEmitValue(item);
+            onChangeEmit(json, [json], constData.current.jsonData[keyStr], constData.current.jsonDataCopy[keyStr])
+        }
+        // 多选
+        if (selectMode === 'check') {
+            const arr = [];
+            const node: Record<string, any> = {}; // 处理过得数据
+            const rowData: Record<string, any> = {}; // 原始数据
+            // 把即将不选中的值,从valueCom里面拿掉
+            for (let i = 0, l = valueCom.length; i < l; i++) {
+                const valueComItem = valueCom[i];
+                // 选中valueCom都保留
+                // 不选中 保留valueCom里面的key不等于当前的key
+                if (!selectVal || (item.key !== valueComItem[selectorFieldConfigHand.key!])) {
+                    const valueComItemId: string = valueComItem[selectorFieldConfigHand.key!];
+                    node[valueComItemId] = constData.current.jsonData[valueComItemId];
+                    rowData[valueComItemId] = constData.current.jsonDataCopy[valueComItemId];
+                    arr.push(valueComItem);
+                }
+            }
+            // 不选中 -> 选中
+            if (!selectVal) {
+                const json = handEmitValue(item);
+                node[keyStr] = constData.current.jsonData[keyStr];
+                rowData[keyStr] = constData.current.jsonDataCopy[keyStr];
+                arr.push(json);
+            }
+            onChangeEmit(arr, arr, node, rowData);
+        }
+    }
+
+    /**
+     * 点击全选
+     * @param bol true全选
+     * */
+    const onAllCheckCom = async (bol?: boolean) => {
+        const arrList: SelectorAnyJson[] = [...currentData]; // 当前列的数据
+        const arrVal: SelectorAnyJson[] = [...valueCom]; // 全选 绑定的值
+        const arrval1: SelectorAnyJson[] = []; // 全不选 绑定的值
+        const node: Record<string, any> = {}; // 处理过得数据
+        const rowData: Record<string, any> = {}; // 原始数据
+        const selectArr: string[] = []; // 全不选 - 当前列选中值
+        const selectEmitData: SelectorAnyJson[] = []; // 选择事件抛出去的值
+        // 循环当前列数据
+        for (let i = 0, l = arrList.length; i < l; i++) {
+            const item: SelectorAnyJson = arrList[i];
+            const keyStr: string = item.key || '';
+            if (bol) {
+                // 全选
+                if (!constData.current.selectValueJson[keyStr]) {
+                    // 不存在选中值中
+                    arrVal.push(handEmitValue(item));
+                    selectEmitData.push(item);
+                }
+            } else {
+                // 全不选
+                if (constData.current.selectValueJson[keyStr]) {
+                    // 存在选中值中,拿掉
+                    selectArr.push(keyStr);
+                    selectEmitData.push(item);
+                }
+            }
+        }
+        for (let i = 0, l = arrVal.length; i < l; i++) {
+            const item: SelectorAnyJson = arrVal[i];
+            const keyStr: string = item[selectorFieldConfigHand.key!];
+            if (bol) {
+                // 全选
+                node[keyStr] = constData.current.jsonData[keyStr];
+                rowData[keyStr] = constData.current.jsonDataCopy[keyStr];
+            } else {  // 全不选
+                if (selectArr.indexOf(keyStr) === -1) { // 不存在 全不选 - 当前列选中值
+                    node[keyStr] = constData.current.jsonData[keyStr];
+                    rowData[keyStr] = constData.current.jsonDataCopy[keyStr];
+                    arrval1.push(item);
+                }
+            }
+        }
+        const emitArr: SelectorAnyJson[] = bol ? arrVal : arrval1;
+        if (onSelect) {
+            // 有外部选择事件, 且返回true,不触发onChange事件
+            const flag = await onSelect(selectEmitData, !!bol, false);
+            if (flag) return;
+        }
+        onChangeEmit(emitArr, emitArr, node, rowData);
+    }
+
+    /** 点击查看更多 */
+    const onLoadCom = () => {
+        constData.current.page = constData.current.page + 1;
+        setRefreshCom(Math.random());
+    }
+
+    /** 处理面包屑数组 */
+    const handBreadcrumbsList = () => {
+        const arr: BreadcrumbsListItem[] = [...breadcrumbsList];
+        const oneItem = breadcrumbsHead || {
+            label: '根',
+            value: '_paraui_first_floor'
+        }
+        if (showbreadcrumbsHead) arr.unshift(oneItem);
+        constData.current.breadcrumbsList = arr;
+        return arr;
+    }
+
+    /** 截取面包屑数据 */
+    const spliceBreadcrumbs = (item: BreadcrumbsListItem) => {
+        const arr: BreadcrumbsListItem[] = [];
+        for (let i = 0, l = breadcrumbsList.length; i < l; i++) {
+            const itemB: BreadcrumbsListItem = breadcrumbsList[i];
+            arr.push(itemB);
+            if (itemB.value === item.value) {
+                break;
+            }
+        }
+        return arr;
+    }
+
+    /** 点击面包屑 */
+    const onClickBreadcrumbsCom = (item: BreadcrumbsListItem) => {
+        const list: BreadcrumbsListItem[] = constData.current.breadcrumbsList;
+        // 点击最后一层,不触发数据变更
+        if (list.length === 0 || item.value === list[list.length - 1].value) {
+            return;
+        }
+        const keyStr: string = item.value || '';
+        const oneValue = breadcrumbsHead ? breadcrumbsHead.value : '_paraui_first_floor';
+        // 设置面包屑
+        if (keyStr === oneValue) { // 第一层
+            setBreadcrumbsList([]);
+        } else {
+            // 除了第一级,最后一级
+            setBreadcrumbsList(spliceBreadcrumbs(item));
+        }
+        if (isReqLocalData) {
+            if (keyStr === oneValue) { // 第一层
+                constData.current.currentSourceData = [...constData.current.oneDataList];
+            } else {
+                // 除了第一级,最后一级
+                const itemData = constData.current.jsonData[keyStr];
+                constData.current.currentSourceData = itemData[fieldConfigHand.children!];
+            }
+        } else {
+            // 请求数据
+            if (constData.current.reqParams.isLazy) {
+                // 懒加载
+                if (constData.current.reqParams.pagination) {
+                    // 分页
+                    constData.current.currentSourceData = [];
+                }
+            }
+        }
+        handInitCurrent();
+    }
+
+    /** 搜索回调 */
+    const onSearchCom = async (val: string, bol: boolean) => {
+        if (val === '') {
+            setSearchList([]);
+            setSearchLoading(false);
+            if (bol) { // 当前页刷新
+                refreshFunc();
+            }
+            return;
+        }
+        if (onSearch) {
+            setSearchLoading(true);
+            const result = await onSearch(val);
+            const arr = convertTree(result || [], true);
+            setSearchList(arr);
+            setSearchLoading(false);
+        }
+    }
+
+    /** 删除数据 */
+    const onCloseCom = (item: SelectorAnyJson, index: number) => {
+        if (selectMode === 'radio') {
+            onChangeEmit(null, [], {}, {});
+        }
+        if (selectMode === 'check') {
+            const arr = [...valueCom];
+            arr.splice(index, 1);
+            const node: Record<string, any> = {}; // 处理过得数据
+            const rowData: Record<string, any> = {}; // 原始数据
+            for (let i = 0, l = arr.length; i < l; i++) {
+                const item = arr[i];
+                const keyStr: string = item[selectorFieldConfigHand.key!];
+                node[keyStr] = constData.current.jsonData[keyStr];
+                rowData[keyStr] = constData.current.jsonDataCopy[keyStr];
+            }
+            onChangeEmit(arr, arr, node, rowData);
+        }
+    }
+
+    /** 处理返回数据dom配置 */
+    const handSelectorData = () => {
+        return (
+            <SelectorData
+                layout={layout === 'tb' ? 'tag' : 'node'}
+                backDataFieldConfig={selectorFieldConfigHand}
+                groupType={groupType}
+                handSelectorNodeInfo={props.handSelectorNodeInfo}
+                list={valueCom}
+                nodeMode={nodeMode}
+                detail={detail}
+                detailRender={detailRender}
+                onClose={onCloseCom}
+                selectDataTitleRender={props.selectDataTitleRender}
+            />
+        )
+    }
 
     // 处理className
     const handClass = () => {
         let str: string = 'paraui-selector';
         if (className) str += ' ' + className;
         if (layout) str += ' paraui-selector-' + layout;
+        if (selectMode) str += ' paraui-selector-' + selectMode;
         return str;
     }
 
     return (
         <div className={handClass()} style={style}>
-            <SelectorMain />
+            {
+                layout === 'tb' && handSelectorData()
+            }
+            <SelectorMain
+                rowKey={rowKey}
+                value={valueJsonCom}
+                loadMore={loadMore}
+                isAllCheck={isAllCheck}
+                list={currentData}
+                groupType={groupType}
+                groupRange={groupRange}
+                fieldConfig={fieldConfigHand}
+                nodeMode={nodeMode}
+                selectMode={selectMode}
+                isLazy={isLazy}
+                detail={detail}
+                detailRender={detailRender}
+                search={search}
+                searchTrigger={searchTrigger}
+                searchPlaceholder={searchPlaceholder}
+                searchLoading={searchLoading}
+                loading={loadingCom}
+                searchList={searchList}
+                breadcrumbs={breadcrumbs}
+                breadcrumbsSeparator={breadcrumbsSeparator}
+                breadcrumbsList={handBreadcrumbsList()}
+                onLevel={onLevelCom}
+                onSelect={onSelectCom}
+                onLoad={onLoadCom}
+                onAllCheck={onAllCheckCom}
+                onClickBreadcrumbs={onClickBreadcrumbsCom}
+                onSearch={onSearchCom}
+            />
+            {
+                layout === 'lr' && handSelectorData()
+            }
         </div>
     )
 }
