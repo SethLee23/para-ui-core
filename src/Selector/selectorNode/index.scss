@@ -24,6 +24,9 @@
   & > .paraui-selector-node-left {
     display: flex;
     align-items: center;
+    flex: 1;
+    overflow: hidden;
+    padding-right: 16px;
 
     & > .paraui-radio {
       margin-right: 8px;
@@ -70,6 +73,8 @@
         color: $D1;
         white-space: nowrap;
         height: 20px;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       & > .sub-title {
@@ -78,6 +83,8 @@
         color: $D3;
         white-space: nowrap;
         height: 20px;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       & > .tag {
@@ -100,13 +107,19 @@
 
     & > .paraui-selector-node-left {
       & > .title-box {
+        flex: 1;
+        overflow: hidden;
+
         & > .main-title-box {
+          display: flex;
           white-space: nowrap;
 
           & > .main-title {
             font-size: 14px;
             color: $D1;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
           }
 
           & > .tag {
@@ -124,6 +137,8 @@
           font-size: 12px;
           color: $D3;
           white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
       }
     }

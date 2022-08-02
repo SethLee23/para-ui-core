@@ -377,7 +377,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
     const onLevelAddBreadcrumbs = (item: SelectorAnyJson) => {
         breadcrumbsList.push({
             label: item.mainTitle,
-            value: item.key
+            value: item.key || ''
         })
         setBreadcrumbsList([...breadcrumbsList]);
     }

@@ -259,8 +259,8 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
     }
 
     /** 点击面包屑 */
-    const onClickBreadcrums = (item: BreadcrumbsListItem) => {
-        onClickBreadcrumbs && onClickBreadcrumbs(item);
+    const onClickBreadcrums = (item: Partial<BreadcrumbsListItem>) => {
+        onClickBreadcrumbs && onClickBreadcrumbs(item as BreadcrumbsListItem);
     }
 
     /** 面包屑dom */
