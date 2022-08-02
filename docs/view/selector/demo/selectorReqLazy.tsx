@@ -7,7 +7,6 @@ import React, {FunctionComponent, useState} from 'react';
 import Selector from 'src/Selector';
 import CodeBox from '../../../components/codeBox';
 import {SelectorReqLazyDemo} from '../codeString';
-import {ToggleButtonGroup} from "../../../../src";
 import {SelectorAnyJson} from "../../../../src/Selector/interface";
 
 const SelectorReqLazy: FunctionComponent = () => {

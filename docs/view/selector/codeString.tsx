@@ -1248,11 +1248,14 @@ const clickPagination = (evt: React.MouseEvent, type: boolean) => {
 
 export const SelectorReqLazyDemo = `
 import Selector from '@para-ui/core/Selector';
-import {ToggleButtonGroup} from '@para-ui/core/ToggleButton';
 
 const [val, setVal] = useState<any>([]);
-const [pagination, setPagination] = useState<any>(false);
-const [key, setKey] = useState<any>('');
+
+/** 处理节点信息 */
+const handNodeInfo = (item: SelectorAnyJson) => {
+    item.child = item.data.child;
+    return item;
+}
 
 /** 改变 */
 const onchange = (val: any, node: any, rawData: any) => {
@@ -1260,32 +1263,8 @@ const onchange = (val: any, node: any, rawData: any) => {
     console.log(val, node, rawData, 'onchange');
 }
 
-const clickPagination = (evt: React.MouseEvent, type: boolean) => {
-    setPagination(type);
-    setKey(Math.random());
-}
-
-<div className="config-line">
-    <p>分页</p>
-    <ToggleButtonGroup
-        data={[
-            {
-                value: true,
-                label: '分页'
-            },
-            {
-                value: false,
-                label: '不分页'
-            }
-        ]}
-        value={pagination}
-        exclusive
-        onChange={clickPagination}
-    />
-</div>
 <div style={{width: '100%', height: '500px'}}>
     <Selector
-        key={key}
         fieldConfig={{
             img: 'img',
             subTitle: 'subTitle',
@@ -1293,10 +1272,10 @@ const clickPagination = (evt: React.MouseEvent, type: boolean) => {
         }}
         value={val}
         ctx={'demo'}
-        url={'/selector/list'}
+        url={'/selector/lazy/list'}
+        isLazy={true}
         selectMode={"check"}
-        pagination={pagination}
-        size={2}
+        handNodeInfo={handNodeInfo}
         breadcrumbsHead={{
             label: '上海派拉',
             value: ''
