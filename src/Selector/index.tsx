@@ -19,7 +19,7 @@ import useFormatMessage from "../GlobalContext/useFormatMessage";
 import localeJson from "../Selector/lang";
 import './index.scss';
 
-const handFieldConfig = (fieldConfig?: SelectorFieldConfigProps, rowKey?: string) => {
+export const handFieldConfig = (fieldConfig?: SelectorFieldConfigProps, rowKey?: string) => {
     let json: SelectorFieldConfigProps = {
         mainTitle: 'label',
         children: 'children',
@@ -431,7 +431,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
     const onChangeEmit = (val: Record<string, any> | Record<string, any>[] | null, valCom: Record<string, any>[], node: Record<string, any>, rowData: Record<string, any>) => {
         onChange && onChange(val, node, rowData);
         if (value == undefined) {
-            setValueCom(valCom)
+            handValue(!val ? [] : val);
         }
     }
 
