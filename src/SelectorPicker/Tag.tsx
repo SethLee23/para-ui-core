@@ -5,13 +5,12 @@
  */
 import React from 'react';
 import CloseIcon from "@para-ui/icons/Close";
-import {SelectedOption} from '.';
 
 //tag props
 interface TagProps {
     prefixCls: string;
-    item: SelectedOption;
-    onTagRemove: (item: SelectedOption, event: React.MouseEvent) => void;
+    item: Record<string, any>;
+    onTagRemove: (item: Record<string, any>, event: React.MouseEvent) => void;
 
     [name: string]: any;
 }
