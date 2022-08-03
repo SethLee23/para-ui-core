@@ -122,6 +122,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
                 }
             }
         }
+        if (item.disabled) return true;
         return false;
     }
 

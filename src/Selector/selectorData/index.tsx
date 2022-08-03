@@ -59,12 +59,14 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
 
     /** 处理禁用 */
     const handDisabled = (itemConfig: SelectorAnyJson): boolean => {
-        if (disabled === true) return true;
-        if (disabled instanceof Array) {
-            const keyStr: string = backDataFieldConfig?.key || '';
-            const val = itemConfig[keyStr];
-            if (disabled.indexOf(val) !== -1) {
-                return true;
+        if (disabled) {
+            if (disabled === true) return true;
+            if (disabled instanceof Array) {
+                const keyStr: string = backDataFieldConfig?.key || '';
+                const val = itemConfig[keyStr];
+                if (disabled.indexOf(val) !== -1) {
+                    return true;
+                }
             }
         }
         return false;

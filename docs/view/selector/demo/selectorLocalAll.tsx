@@ -311,7 +311,7 @@ const SelectorLocal: FunctionComponent = () => {
     return (
         <CodeBox
             code={SelectorLocalAllDemo}
-            title={'本地数据'}
+            title={'本地数据集合'}
             description={
                 <div>
                     <p>1. 可以通过 nodeMode 来控制显示节点的模式,是叶子还是分支节点。</p>
@@ -322,6 +322,7 @@ const SelectorLocal: FunctionComponent = () => {
                     <p>6. 可以通过 groupType 来设置分组类型, groupRange来设置分组作用范围。</p>
                     <p>7. 可以通过 search 来控制搜索是否显示,通过 onSearch 来控制搜索的数据,可以是函数,也可以是一个Promise。</p>
                     <p>8. 可以通过 onSelect 来控制是否选择,可以是函数,也可以是一个Promise, 返回true不触发onChange事件。</p>
+                    <p>9. 可以通过 params 来增加请求参数。</p>
                 </div>
             }
         >

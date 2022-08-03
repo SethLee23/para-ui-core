@@ -485,6 +485,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 }
             }
         }
+        if (item.disabled) return true;
         return false;
     }
 

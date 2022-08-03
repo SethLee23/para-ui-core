@@ -361,4 +361,6 @@ export interface SelectorProps {
     onSelect?: (item: SelectorAnyJson | SelectorAnyJson[], bol: boolean, isAllCheck: boolean) => (Promise<boolean | void> | (boolean | void));
     /** 改变事件 val绑定值, node处理过的数据 rowData原始数据 */
     onChange?: (val: Record<string, any>[] | Record<string, any> | null, node: Record<string, any>, rowData: Record<string, any>) => void;
+
+    [name: string]: any;
 }

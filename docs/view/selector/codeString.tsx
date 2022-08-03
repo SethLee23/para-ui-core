@@ -1248,14 +1248,85 @@ const clickPagination = (evt: React.MouseEvent, type: boolean) => {
 
 export const SelectorReqLazyDemo = `
 import Selector from '@para-ui/core/Selector';
+import {Confirm} from '@para-ui/core/Modal';
+import {SelectorAnyJson} from '@para-ui/core/Selector/interface';
+import {ToggleButtonGroup} from '@para-ui/core/ToggleButton';
+
+const data: any = [
+    {
+        label: '1-1',
+        key: '1-1',
+        info: '11',
+        img: '/asset/62fd7.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'org'
+    },
+    {
+        label: '1-1-1-1',
+        parentId: '1-1-1',
+        key: '1-1-1-1',
+        info: '1111',
+        img: '/asset/62fd7.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'org'
+    },
+    {
+        label: '1-1-1-2',
+        parentId: '1-1-1',
+        key: '1-1-1-2',
+        info: '1112',
+        img: '/asset/62fd7.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'org'
+    },
+    {
+        label: '1-2',
+        key: '1-2',
+        info: '12',
+        img: '/asset/62fd7.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'user'
+    },
+    {
+        label: '1-2-1',
+        key: '1-2-1',
+        parentId: '1-2',
+        info: '121',
+        img: '/asset/62fd7.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'user'
+    },
+    {
+        label: '1-2-2',
+        key: '1-2-2',
+        parentId: '1-2',
+        info: '122',
+        img: '/asset/62fd7.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'user'
+    }
+]
+const disabledMapping: any = {
+    '1': false,
+    '2': true,
+    '3': ['1-1']
+}
 
 const [val, setVal] = useState<any>([]);
-
-/** 处理节点信息 */
-const handNodeInfo = (item: SelectorAnyJson) => {
-    item.child = item.data.child;
-    return item;
-}
+const [nodeMode, setNodeMode] = useState<'leaf' | 'branch'>('leaf');
+const [groupRange, setGroupRange] = useState<'search' | 'list' | 'searchList'>('search');
+const [selectMode, setSelectMode] = useState<'check' | 'radio' | undefined>('check');
+const [disabled, setDisabled] = useState<any>('1');
+const [selectTip, setSelectTip] = useState<any>(false);
+const [detail, setDetail] = useState<boolean>(true);
+const [search, setSearch] = useState<boolean>(true);
+const [key, setKey] = useState<any>('');
 
 /** 改变 */
 const onchange = (val: any, node: any, rawData: any) => {
@@ -1263,23 +1334,595 @@ const onchange = (val: any, node: any, rawData: any) => {
     console.log(val, node, rawData, 'onchange');
 }
 
+/** 点击节点模式 */
+const clickNodeMode = (evt: React.MouseEvent, type: 'leaf' | 'branch') => {
+    setNodeMode(type);
+    setKey(Math.random());
+}
+
+/** 点击节点模式 */
+const clickSelectMode = (evt: React.MouseEvent, type: 'check' | 'radio' | undefined) => {
+    setSelectMode(type);
+    setKey(Math.random());
+}
+
+/** 禁用 */
+const clickDisabled = (evt: React.MouseEvent, type: any) => {
+    setDisabled(type);
+}
+
+/** 处理节点信息 */
+const handNodeInfo = (item: SelectorAnyJson) => {
+    item.child = item.data.child;
+    return item;
+}
+
+/** 详情 */
+const clickDetail = (evt: React.MouseEvent, bol: boolean) => {
+    setDetail(bol);
+}
+
+/** 渲染详情 */
+const detailRender = async (item: SelectorAnyJson) => {
+    await Delay(1000);
+    return item.mainTitle;
+}
+
+/** 搜索 */
+const clickSearch = (evt: React.MouseEvent, type: boolean) => {
+    setSearch(type);
+    setKey(Math.random());
+}
+
+/** 搜索事件 */
+const onSearch = async (val: string) => {
+    console.log(val);
+    await Delay(1000);
+    return data;
+}
+
+/** 点击分组 */
+const clickGroup = (evt: React.MouseEvent, type: 'search' | 'list' | 'searchList') => {
+    setGroupRange(type);
+    setKey(Math.random());
+}
+
+/** 选择提示 */
+const clickSelectTip = (evt: React.MouseEvent, type: boolean) => {
+    setSelectTip(type);
+    setKey(Math.random());
+}
+
+const warnWithPromise = async () => {
+    return await Confirm.warn({
+        title: '提示',
+        content: '是否选中当前数据',
+    });
+}
+
+/** 选择事件 返回true不会触发onchange */
+const onSelect = async (item: SelectorAnyJson | SelectorAnyJson[]) => {
+    console.log(item, '选择事件')
+    const bol = await warnWithPromise();
+    return !bol;
+}
+
+<div className="config-line">
+    <p>选择模式</p>
+    <ToggleButtonGroup
+        data={[
+            {
+                value: 'check',
+                label: '复选'
+            },
+            {
+                value: 'radio',
+                label: '单选'
+            },
+            {
+                value: undefined,
+                label: '无'
+            }
+        ]}
+        value={selectMode}
+        exclusive
+        onChange={clickSelectMode}
+    />
+</div>
+<div className="config-line">
+    <p>节点渲染方式(只有初始化首次渲染生效)</p>
+    <ToggleButtonGroup
+        data={[
+            {
+                value: 'leaf',
+                label: '叶子节点'
+            },
+            {
+                value: 'branch',
+                label: '分级节点'
+            }
+        ]}
+        value={nodeMode}
+        exclusive
+        onChange={clickNodeMode}
+    />
+</div>
+<div className="config-line">
+    <p>禁用</p>
+    <ToggleButtonGroup
+        data={[
+            {
+                value: '1',
+                label: '不禁用'
+            },
+            {
+                value: '2',
+                label: '禁用所有'
+            },
+            {
+                value: '3',
+                label: '禁用1-1'
+            }
+        ]}
+        value={disabled}
+        exclusive
+        onChange={clickDisabled}
+    />
+</div>
+<div className="config-line">
+    <p>详情</p>
+    <ToggleButtonGroup
+        data={[
+            {
+                value: true,
+                label: '有'
+            },
+            {
+                value: false,
+                label: '无'
+            }
+        ]}
+        value={detail}
+        exclusive
+        onChange={clickDetail}
+    />
+</div>
+<div className="config-line">
+    <p>搜索</p>
+    <ToggleButtonGroup
+        data={[
+            {
+                value: true,
+                label: '有'
+            },
+            {
+                value: false,
+                label: '无'
+            }
+        ]}
+        value={search}
+        exclusive
+        onChange={clickSearch}
+    />
+</div>
+<div className="config-line">
+    <p>分组范围</p>
+    <ToggleButtonGroup
+        data={[
+            {
+                value: 'search',
+                label: '搜索区域'
+            },
+            {
+                value: 'list',
+                label: '列表区域'
+            },
+            {
+                value: 'searchList',
+                label: '列表+搜索'
+            }
+        ]}
+        value={groupRange}
+        exclusive
+        onChange={clickGroup}
+    />
+</div>
+<div className="config-line">
+    <p>选择提示</p>
+    <ToggleButtonGroup
+        data={[
+            {
+                value: true,
+                label: '有'
+            },
+            {
+                value: false,
+                label: '无'
+            }
+        ]}
+        value={selectTip}
+        exclusive
+        onChange={clickSelectTip}
+    />
+</div>
+
 <div style={{width: '100%', height: '500px'}}>
     <Selector
+        key={key}
         fieldConfig={{
             img: 'img',
             subTitle: 'subTitle',
             tag: 'tag'
         }}
         value={val}
+        selectMode={selectMode}
         ctx={'demo'}
         url={'/selector/lazy/list'}
         isLazy={true}
-        selectMode={"check"}
-        handNodeInfo={handNodeInfo}
         breadcrumbsHead={{
             label: '上海派拉',
             value: ''
         }}
+        handNodeInfo={handNodeInfo}
+        nodeMode={nodeMode}
+        disabled={disabledMapping[disabled]}
+        detail={detail}
+        detailRender={detailRender}
+        groupType={[
+            {
+                label: '组织',
+                value: 'org'
+            },
+            {
+                label: '用户',
+                value: 'user'
+            }
+        ]}
+        groupRange={groupRange}
+        search={search}
+        onSearch={onSearch}
+        onSelect={selectTip ? onSelect : undefined}
+        onChange={onchange}
+    />
+</div>
+`;
+
+export const SelectorReqLazyPaginationDemo = `
+import Selector from '@para-ui/core/Selector';
+import {Confirm} from '@para-ui/core/Modal';
+import {SelectorAnyJson} from '@para-ui/core/Selector/interface';
+import {ToggleButtonGroup} from '@para-ui/core/ToggleButton';
+
+const data: any = [
+    {
+        label: '1-1',
+        key: '1-1',
+        info: '11',
+        img: '/asset/62fd7.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'org'
+    },
+    {
+        label: '1-1-1-1',
+        parentId: '1-1-1',
+        key: '1-1-1-1',
+        info: '1111',
+        img: '/asset/62fd7.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'org'
+    },
+    {
+        label: '1-1-1-2',
+        parentId: '1-1-1',
+        key: '1-1-1-2',
+        info: '1112',
+        img: '/asset/62fd7.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'org'
+    },
+    {
+        label: '1-2',
+        key: '1-2',
+        info: '12',
+        img: '/asset/62fd7.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'user'
+    },
+    {
+        label: '1-2-1',
+        key: '1-2-1',
+        parentId: '1-2',
+        info: '121',
+        img: '/asset/62fd7.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'user'
+    },
+    {
+        label: '1-2-2',
+        key: '1-2-2',
+        parentId: '1-2',
+        info: '122',
+        img: '/asset/62fd7.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'user'
+    }
+]
+const disabledMapping: any = {
+    '1': false,
+    '2': true,
+    '3': ['1-1']
+}
+
+const [val, setVal] = useState<any>([]);
+const [nodeMode, setNodeMode] = useState<'leaf' | 'branch'>('leaf');
+const [groupRange, setGroupRange] = useState<'search' | 'list' | 'searchList'>('search');
+const [selectMode, setSelectMode] = useState<'check' | 'radio' | undefined>('check');
+const [disabled, setDisabled] = useState<any>('1');
+const [selectTip, setSelectTip] = useState<any>(false);
+const [detail, setDetail] = useState<boolean>(true);
+const [search, setSearch] = useState<boolean>(true);
+const [key, setKey] = useState<any>('');
+
+/** 改变 */
+const onchange = (val: any, node: any, rawData: any) => {
+    setVal(val);
+    console.log(val, node, rawData, 'onchange');
+}
+
+/** 点击节点模式 */
+const clickNodeMode = (evt: React.MouseEvent, type: 'leaf' | 'branch') => {
+    setNodeMode(type);
+    setKey(Math.random());
+}
+
+/** 点击节点模式 */
+const clickSelectMode = (evt: React.MouseEvent, type: 'check' | 'radio' | undefined) => {
+    setSelectMode(type);
+    setKey(Math.random());
+}
+
+/** 禁用 */
+const clickDisabled = (evt: React.MouseEvent, type: any) => {
+    setDisabled(type);
+}
+
+/** 处理节点信息 */
+const handNodeInfo = (item: SelectorAnyJson) => {
+    item.child = item.data.child;
+    return item;
+}
+
+/** 详情 */
+const clickDetail = (evt: React.MouseEvent, bol: boolean) => {
+    setDetail(bol);
+}
+
+/** 渲染详情 */
+const detailRender = async (item: SelectorAnyJson) => {
+    await Delay(1000);
+    return item.mainTitle;
+}
+
+/** 搜索 */
+const clickSearch = (evt: React.MouseEvent, type: boolean) => {
+    setSearch(type);
+    setKey(Math.random());
+}
+
+/** 搜索事件 */
+const onSearch = async (val: string) => {
+    console.log(val);
+    await Delay(1000);
+    return data;
+}
+
+/** 点击分组 */
+const clickGroup = (evt: React.MouseEvent, type: 'search' | 'list' | 'searchList') => {
+    setGroupRange(type);
+    setKey(Math.random());
+}
+
+/** 选择提示 */
+const clickSelectTip = (evt: React.MouseEvent, type: boolean) => {
+    setSelectTip(type);
+    setKey(Math.random());
+}
+
+const warnWithPromise = async () => {
+    return await Confirm.warn({
+        title: '提示',
+        content: '是否选中当前数据',
+    });
+}
+
+/** 选择事件 返回true不会触发onchange */
+const onSelect = async (item: SelectorAnyJson | SelectorAnyJson[]) => {
+    console.log(item, '选择事件')
+    const bol = await warnWithPromise();
+    return !bol;
+}
+
+<div className="config-line">
+    <p>选择模式</p>
+    <ToggleButtonGroup
+        data={[
+            {
+                value: 'check',
+                label: '复选'
+            },
+            {
+                value: 'radio',
+                label: '单选'
+            },
+            {
+                value: undefined,
+                label: '无'
+            }
+        ]}
+        value={selectMode}
+        exclusive
+        onChange={clickSelectMode}
+    />
+</div>
+<div className="config-line">
+    <p>节点渲染方式(只有初始化首次渲染生效)</p>
+    <ToggleButtonGroup
+        data={[
+            {
+                value: 'leaf',
+                label: '叶子节点'
+            },
+            {
+                value: 'branch',
+                label: '分级节点'
+            }
+        ]}
+        value={nodeMode}
+        exclusive
+        onChange={clickNodeMode}
+    />
+</div>
+<div className="config-line">
+    <p>禁用</p>
+    <ToggleButtonGroup
+        data={[
+            {
+                value: '1',
+                label: '不禁用'
+            },
+            {
+                value: '2',
+                label: '禁用所有'
+            },
+            {
+                value: '3',
+                label: '禁用1-1'
+            }
+        ]}
+        value={disabled}
+        exclusive
+        onChange={clickDisabled}
+    />
+</div>
+<div className="config-line">
+    <p>详情</p>
+    <ToggleButtonGroup
+        data={[
+            {
+                value: true,
+                label: '有'
+            },
+            {
+                value: false,
+                label: '无'
+            }
+        ]}
+        value={detail}
+        exclusive
+        onChange={clickDetail}
+    />
+</div>
+<div className="config-line">
+    <p>搜索</p>
+    <ToggleButtonGroup
+        data={[
+            {
+                value: true,
+                label: '有'
+            },
+            {
+                value: false,
+                label: '无'
+            }
+        ]}
+        value={search}
+        exclusive
+        onChange={clickSearch}
+    />
+</div>
+<div className="config-line">
+    <p>分组范围</p>
+    <ToggleButtonGroup
+        data={[
+            {
+                value: 'search',
+                label: '搜索区域'
+            },
+            {
+                value: 'list',
+                label: '列表区域'
+            },
+            {
+                value: 'searchList',
+                label: '列表+搜索'
+            }
+        ]}
+        value={groupRange}
+        exclusive
+        onChange={clickGroup}
+    />
+</div>
+<div className="config-line">
+    <p>选择提示</p>
+    <ToggleButtonGroup
+        data={[
+            {
+                value: true,
+                label: '有'
+            },
+            {
+                value: false,
+                label: '无'
+            }
+        ]}
+        value={selectTip}
+        exclusive
+        onChange={clickSelectTip}
+    />
+</div>
+<div style={{width: '100%', height: '500px'}}>
+    <Selector
+        key={key}
+        fieldConfig={{
+            img: 'img',
+            subTitle: 'subTitle',
+            tag: 'tag'
+        }}
+        value={val}
+        selectMode={selectMode}
+        ctx={'demo'}
+        url={'/selector/lazy/pagination/list'}
+        isLazy={true}
+        pagination={true}
+        breadcrumbsHead={{
+            label: '上海派拉',
+            value: ''
+        }}
+        handNodeInfo={handNodeInfo}
+        nodeMode={nodeMode}
+        disabled={disabledMapping[disabled]}
+        detail={detail}
+        detailRender={detailRender}
+        groupType={[
+            {
+                label: '组织',
+                value: 'org'
+            },
+            {
+                label: '用户',
+                value: 'user'
+            }
+        ]}
+        groupRange={groupRange}
+        search={search}
+        onSearch={onSearch}
+        onSelect={selectTip ? onSelect : undefined}
         onChange={onchange}
     />
 </div>
