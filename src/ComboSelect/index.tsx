@@ -396,7 +396,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
             }
         };
 
-        if (!disablePopup) {
+        if (!disablePopup && open) {
             const doc = ownerDocument(selectRef.current!);
             doc.addEventListener('mousedown', handleMouseDown);
 
@@ -404,7 +404,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                 doc.removeEventListener('mousedown', handleMouseDown);
             };
         }
-    }, []);
+    }, [open]);
 
     //tag memo
     const tagMemo = useMemo(() => {
