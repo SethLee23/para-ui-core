@@ -40,7 +40,7 @@ const apiData: RowsData = [
     {
         name: 'layout',
         desc: '布局方式 左右 / 上下 / 无选中数据',
-        type: 'lr | tb',
+        type: 'lr | tb | list',
         default: 'lr'
     },
     {

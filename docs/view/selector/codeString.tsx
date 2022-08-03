@@ -925,11 +925,17 @@ const [val, setVal] = useState<any>([]);
 const [nodeMode, setNodeMode] = useState<'leaf' | 'branch'>('leaf');
 const [groupRange, setGroupRange] = useState<'search' | 'list' | 'searchList'>('search');
 const [selectMode, setSelectMode] = useState<'check' | 'radio' | undefined>('check');
+const [layout, setLayout] = useState<'lr' | 'tb' | 'list'>('lr');
 const [disabled, setDisabled] = useState<any>('1');
 const [detail, setDetail] = useState<boolean>(true);
 const [selectTip, setSelectTip] = useState<any>(false);
 const [search, setSearch] = useState<boolean>(true);
 const [key, setKey] = useState<any>('');
+
+/** 点击布局 */
+const clickLayout = (evt: React.MouseEvent, type: 'lr' | 'tb' | 'list') => {
+    setLayout(type)
+}
 
 /** 改变 */
 const onchange = (val: any, node: any, rawData: any) => {
@@ -1009,6 +1015,28 @@ const onSelect = async (item: SelectorAnyJson | SelectorAnyJson[]) => {
     return !bol;
 }
 
+<div className="config-line">
+    <p>布局</p>
+    <ToggleButtonGroup
+        data={[
+            {
+                value: 'lr',
+                label: '左右'
+            },
+            {
+                value: 'tb',
+                label: '上下'
+            },
+            {
+                value: 'list',
+                label: '只有列表'
+            }
+        ]}
+        value={layout}
+        exclusive
+        onChange={clickLayout}
+    />
+</div>
 <div className="config-line">
     <p>选择模式</p>
     <ToggleButtonGroup
@@ -1150,6 +1178,7 @@ const onSelect = async (item: SelectorAnyJson | SelectorAnyJson[]) => {
 <div style={{width: '100%', height: '500px'}}>
     <Selector
         key={key}
+         layout={layout}
         fieldConfig={{
             img: 'img',
             subTitle: 'subTitle',

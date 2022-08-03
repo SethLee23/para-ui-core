@@ -282,7 +282,7 @@ export interface SelectorProps {
     /** 默认值 不受控 */
     defaultValue?: Record<string, any>[] | Record<string, any>;
     /** 布局方式 左右 / 上下 / 无选中数据 */
-    layout?: 'lr' | 'tb';
+    layout?: 'lr' | 'tb' | 'list';
     /** 选择模式 radio单选 check复选 undefined不存在选择 */
     selectMode?: 'radio' | 'check';
     /** 节点模式, 叶子节点 / 分支节点 默认分支节点*/

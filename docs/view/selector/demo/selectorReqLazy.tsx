@@ -83,6 +83,7 @@ const SelectorReqLazy: FunctionComponent = () => {
     const [nodeMode, setNodeMode] = useState<'leaf' | 'branch'>('leaf');
     const [groupRange, setGroupRange] = useState<'search' | 'list' | 'searchList'>('search');
     const [selectMode, setSelectMode] = useState<'check' | 'radio' | undefined>('check');
+    const [layout, setLayout] = useState<'lr' | 'tb' | 'list'>('lr');
     const [disabled, setDisabled] = useState<any>('1');
     const [selectTip, setSelectTip] = useState<any>(false);
     const [detail, setDetail] = useState<boolean>(true);
@@ -93,6 +94,11 @@ const SelectorReqLazy: FunctionComponent = () => {
     const onchange = (val: any, node: any, rawData: any) => {
         setVal(val);
         console.log(val, node, rawData, 'onchange');
+    }
+
+    /** 点击布局 */
+    const clickLayout = (evt: React.MouseEvent, type: 'lr' | 'tb' | 'list') => {
+        setLayout(type)
     }
 
     /** 点击节点模式 */
@@ -181,6 +187,28 @@ const SelectorReqLazy: FunctionComponent = () => {
                 </div>
             }
         >
+            <div className="config-line">
+                <p>布局</p>
+                <ToggleButtonGroup
+                    data={[
+                        {
+                            value: 'lr',
+                            label: '左右'
+                        },
+                        {
+                            value: 'tb',
+                            label: '上下'
+                        },
+                        {
+                            value: 'list',
+                            label: '只有列表'
+                        }
+                    ]}
+                    value={layout}
+                    exclusive
+                    onChange={clickLayout}
+                />
+            </div>
             <div className="config-line">
                 <p>选择模式</p>
                 <ToggleButtonGroup
@@ -322,6 +350,7 @@ const SelectorReqLazy: FunctionComponent = () => {
             <div style={{width: '100%', height: '500px'}}>
                 <Selector
                     key={key}
+                    layout={layout}
                     fieldConfig={{
                         img: 'img',
                         subTitle: 'subTitle',
