@@ -36,12 +36,12 @@ packageList.forEach(packageName => {
     indexExport += `export { default as ${packageName} } from './${packageName}';\n`;
     indexExport += `export * from './${packageName}';\n\n`;
 });
-fs.outputFile(path.join(packagePath, 'index.ts'), indexExport);
+fs.outputFileSync(path.join(packagePath, 'index.ts'), indexExport);
 
 tsconfig.compilerOptions.rootDir = "src";
 tsconfig.include = ["src"];
 delete tsconfig.compilerOptions.rootDirs;
-fs.outputFile('tsconfig.json', JSON.stringify(tsconfig, null, 2));
+fs.outputFileSync('tsconfig.json', JSON.stringify(tsconfig, null, 2));
 
 // rollup配置
 export default [
@@ -56,7 +56,7 @@ export default [
         // 打包信息
         output: {
             // preserveModules: true,
-            dir: './lib',
+            dir: './dist',
             format: 'esm',
             chunkFileNames: '_verture/[name]-[hash].js',
         },
@@ -86,8 +86,8 @@ export default [
             babel(babelOptions),
             copy({
                 targets: [
-                    { src: 'package.json', dest: './lib' },
-                    { src: 'README.md', dest: './lib' }
+                    { src: 'package.json', dest: './dist' },
+                    { src: 'README.md', dest: './dist' }
                 ]
             })
 

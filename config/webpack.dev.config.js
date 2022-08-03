@@ -15,7 +15,7 @@ tsconfig.include = [
     "docs"
 ];
 delete tsconfig.compilerOptions.rootDir;
-fs.outputFile('tsconfig.json', JSON.stringify(tsconfig, null, 2));
+fs.outputFileSync('tsconfig.json', JSON.stringify(tsconfig, null, 2));
 
 const webpackDevConfig = {
     mode: 'development',

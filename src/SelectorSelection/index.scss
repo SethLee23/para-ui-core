@@ -1,0 +1,183 @@
+/**
+* @author Hanz
+* @date 2022/8/2 5:57 PM
+* @description
+*/
+@import "../Styles/theme";
+
+.paraui-selector-selection {
+  $pre: &;
+
+  &-wrapper {
+    position: relative;
+    display: flex;
+    min-height: 36px;
+    padding: 0 42px 0 12px;
+    border: 1px solid $B6;
+    border-radius: $radius;
+    background-color: $B10;
+    cursor: pointer;
+    transition: .3s;
+
+    &:hover {
+      border-color: $B2;
+    }
+
+    #{$pre}-placeholder {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      right: 42px;
+      transform: translateY(-50%);
+      font-size: $small;
+      color: $D3;
+      white-space: nowrap;
+    }
+
+    #{$pre}-arrow {
+      position: absolute;
+      top: 7px;
+      right: 12px;
+      line-height: 0;
+      transition: .3s;
+
+      svg {
+        color: $D2;
+        font-size: 20px;
+      }
+    }
+
+    #{$pre}-clear {
+      position: absolute;
+      top: 9px;
+      right: 12px;
+      opacity: 0;
+      line-height: 0;
+      cursor: pointer;
+      transition: .3s;
+
+      svg {
+        color: $D2;
+        font-size: $medium;
+      }
+    }
+
+    #{$pre}-overflow {
+      position: relative;
+      display: flex;
+      width: 100%;
+      flex: auto;
+      flex-wrap: wrap;
+      padding-top: 5px;
+      //单选
+      &-single {
+        padding-top: 0;
+        align-items: center;
+        overflow: hidden;
+
+        #{$pre}-single-content {
+          max-width: 100%;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          font-size: $small;
+          color: $D1;
+        }
+      }
+
+      &-item {
+        flex: none;
+        max-width: 100%;
+
+        #{$pre}-item {
+          display: inline-flex;
+          align-items: center;
+          padding: 0 12px;
+          height: 24px;
+          margin: 0 8px 5px 0;
+          max-width: 100%;
+          color: $D1;
+          line-height: 24px;
+          background-color: $B7;
+          border-radius: 4px;
+          user-select: none;
+          transition: .3s;
+          cursor: default;
+
+          &-content {
+            display: inline-block;
+            margin-right: 4px;
+            overflow: hidden;
+            font-size: $smallest;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+
+          #{$pre}-item-remove {
+            display: inline-flex;
+            cursor: pointer;
+
+            svg {
+              font-size: $medium;
+              color: inherit;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &-focused {
+    #{$pre}-wrapper {
+      border-color: $A5;
+
+      #{$pre}-arrow {
+        transform: rotate(180deg);
+        color: $A5;
+      }
+    }
+  }
+
+  &-disabled {
+    cursor: not-allowed;
+
+    #{$pre}-wrapper {
+      background-color: $B8;
+      border-color: $B6;
+      pointer-events: none;
+    }
+  }
+
+  &-error {
+    #{$pre}-wrapper {
+      border-color: $C1;
+
+      &:hover {
+        border-color: $C1;
+      }
+    }
+  }
+
+  &-clear {
+    #{$pre}-wrapper {
+      &:hover {
+        #{$pre}-arrow {
+          opacity: 0;
+        }
+
+        #{$pre}-clear {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  &-large {
+
+  }
+
+  &-small {
+
+  }
+
+}
