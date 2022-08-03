@@ -19,6 +19,8 @@ import {
     SelectorFieldConfigProps
 } from '../interface';
 import {ArrayToObject} from "@paraview/lib";
+import useFormatMessage from "../../GlobalContext/useFormatMessage";
+import localeJson from "../lang";
 import './index.scss';
 
 interface SelectorMainContentConstDataProps {
@@ -49,12 +51,14 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         breadcrumbsSeparator = '-',
         breadcrumbsList = [],
         fieldConfig,
+        disabled,
         onClickBreadcrumbs,
         onLevel,
         onSelect,
         onLoad,
         onAllCheck
     } = props
+    const intl = useFormatMessage('Selector', localeJson);
     const [listCom, setListCom] = useState<Record<string, SelectorAnyJson[]>>({});
     const constData = useRef<SelectorMainContentConstDataProps>({
         listTypeJson: {},
@@ -87,6 +91,11 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         for (let i = 0, l = list.length; i < l; i++) {
             const item: any = list[i];
             const key: string = item[rowKey];
+            const disabledItem = handDisabled(item);
+            if (disabledItem) {
+                if (value[key]) json.checked = true;
+                continue;
+            }
             if (value[key]) {
                 json.checked = true;
             } else {
@@ -106,6 +115,20 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         return json;
     }
 
+    /** 处理禁用状态 */
+    const handDisabled = (item: SelectorAnyJson) => {
+        if (disabled) {
+            if (disabled === true) return true;
+            if (disabled instanceof Array) {
+                if (item.key && disabled.indexOf(item.key) !== -1) {
+                    return true;
+                }
+            }
+        }
+        if (item.disabled) return true;
+        return false;
+    }
+
     /** 全选 */
     const handAllCheck = () => {
         // 只存在复选框模式
@@ -118,8 +141,9 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         }
         return (
             <SelectorNode
+                disabled={disabled === true}
                 nodeMode={'branch'}
-                mainTitle={'全选'}
+                mainTitle={intl({id: 'selectAll'})} // 全选
                 selectMode={'check'}
                 {...checkJson}
                 onSelect={onAllCheckCom}
@@ -138,7 +162,8 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         if (!loadMore) return null;
         return (
             <div className="paraui-selector-main-list-more" onClick={clickLoad}>
-                <span className="more-btn">查看更多</span>
+                {/* 查看更多 */}
+                <span className="more-btn">{intl({id: 'seeMore'})}</span>
             </div>
         )
     }
@@ -156,6 +181,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
             useCase: 'view',
             detail,
             nodeMode,
+            disabled: handDisabled(item),
             onLevel: () => onLevel && onLevel(item),
             onSelect: () => onSelect && onSelect(item),
             checked: handCheck(item)
@@ -238,8 +264,8 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
     }
 
     /** 点击面包屑 */
-    const onClickBreadcrums = (item: BreadcrumbsListItem) => {
-        onClickBreadcrumbs && onClickBreadcrumbs(item);
+    const onClickBreadcrums = (item: Partial<BreadcrumbsListItem>) => {
+        onClickBreadcrumbs && onClickBreadcrumbs(item as BreadcrumbsListItem);
     }
 
     /** 面包屑dom */
@@ -259,6 +285,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
     const handClass = () => {
         let str: string = 'paraui-selector-main-content';
         if (className) str += ' ' + className;
+        if (disabled) str += ' paraui-selector-main-content-disabled';
         return str;
     }
 
@@ -288,6 +315,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         selectMode,
         loadMore = false,
         isAllCheck = false,
+        disabled,
         detail,
         detailRender,
         isLazy,
@@ -311,6 +339,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         onAllCheck,
         onSearch
     } = props
+    const intl = useFormatMessage('Selector', localeJson);
     const [showSearch, setShowSearch] = useState<boolean>(false);
     const [searchStr, setSearchStr] = useState<string>('');
     const constData = useRef<SelectorMainConstDataProps>({
@@ -362,7 +391,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                             btnType="inside"
                             onChange={changeSearch}
                             onEnter={onEnterSearch}
-                            placeholder={searchPlaceholder || '请输入'}
+                            placeholder={searchPlaceholder || intl({id: 'pleaseEnter'})}
                             onClickRightIcon={onClickRightIcon}
                         />
                     )
@@ -383,6 +412,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                 selectMode={selectMode}
                 loadMore={loadMore}
                 isAllCheck={isAllCheck}
+                disabled={disabled}
                 detail={detail}
                 detailRender={detailRender}
                 isLazy={isLazy}
@@ -414,6 +444,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                 selectMode={selectMode}
                 loadMore={false}
                 isAllCheck={false}
+                disabled={disabled}
                 detail={detail}
                 detailRender={detailRender}
                 isLazy={false}
@@ -437,7 +468,9 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         let str: string = 'paraui-selector-main';
         if (className) str += ' ' + className;
         if (selectMode === 'check') str += ' paraui-selector-main-select';
-        if (showSearch) str += ' paraui-selector-main-search';
+        if (showSearch) str += ' paraui-selector-main-show-search';
+        if (search) str += ' paraui-selector-main-search';
+        if (disabled === true) str += ' paraui-selector-main-disabled';
         return str;
     }
 

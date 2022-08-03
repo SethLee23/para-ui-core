@@ -14,6 +14,9 @@ import SelectorMain from './selectorMain';
 import SelectorData from './selectorData';
 import {reqFunc, ReqFuncProps} from "./util";
 import {ArrayToObject, Cancel} from "@paraview/lib";
+import useGlobalProps from "../Hooks/useGlobalProps";
+import useFormatMessage from "../GlobalContext/useFormatMessage";
+import localeJson from "../Selector/lang";
 import './index.scss';
 
 const handFieldConfig = (fieldConfig?: SelectorFieldConfigProps, rowKey?: string) => {
@@ -47,6 +50,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         size = 10,
         isLazy = false,
         isAllCheck = true,
+        disabled,
         detail,
         detailRender,
         backDataFieldConfig,
@@ -62,7 +66,8 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         onChange,
         onSelect,
         onSearch
-    } = props
+    } = useGlobalProps<SelectorProps>(props, 'Selector');
+    const intl = useFormatMessage('Selector', localeJson);
     const fieldConfigHand: SelectorFieldConfigProps = handFieldConfig(props.fieldConfig, rowKey); // 字段配置,对应数据字段
     const selectorFieldConfigHand: SelectorFieldConfigProps = {...fieldConfigHand, ...backDataFieldConfig}; // 选中值字段配置,对应数据字段
     const [currentData, setCurrentData] = useState<SelectorAnyJson[]>([]); // 当前展示的数据
@@ -376,7 +381,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
     const onLevelAddBreadcrumbs = (item: SelectorAnyJson) => {
         breadcrumbsList.push({
             label: item.mainTitle,
-            value: item.key
+            value: item.key || ''
         })
         setBreadcrumbsList([...breadcrumbsList]);
     }
@@ -474,6 +479,20 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         }
     }
 
+    /** 处理禁用状态 */
+    const handDisabled = (item: SelectorAnyJson) => {
+        if (disabled) {
+            if (disabled === true) return true;
+            if (disabled instanceof Array) {
+                if (item.key && disabled.indexOf(item.key) !== -1) {
+                    return true;
+                }
+            }
+        }
+        if (item.disabled) return true;
+        return false;
+    }
+
     /**
      * 点击全选
      * @param bol true全选
@@ -490,6 +509,8 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         for (let i = 0, l = arrList.length; i < l; i++) {
             const item: SelectorAnyJson = arrList[i];
             const keyStr: string = item.key || '';
+            const disabledItem = handDisabled(item);
+            if (disabledItem) continue;
             if (bol) {
                 // 全选
                 if (!constData.current.selectValueJson[keyStr]) {
@@ -540,7 +561,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
     const handBreadcrumbsList = () => {
         const arr: BreadcrumbsListItem[] = [...breadcrumbsList];
         const oneItem = breadcrumbsHead || {
-            label: '根',
+            label: intl({id: 'root'}), // 根
             value: '_paraui_first_floor'
         }
         if (showbreadcrumbsHead) arr.unshift(oneItem);
@@ -651,6 +672,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 detailRender={detailRender}
                 onClose={onCloseCom}
                 selectDataTitleRender={props.selectDataTitleRender}
+                disabled={disabled}
             />
         )
     }
@@ -661,6 +683,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         if (className) str += ' ' + className;
         if (layout) str += ' paraui-selector-' + layout;
         if (selectMode) str += ' paraui-selector-' + selectMode;
+        if (disabled === true) str += ' paraui-selector-disabled';
         return str;
     }
 
@@ -687,6 +710,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 searchTrigger={searchTrigger}
                 searchPlaceholder={searchPlaceholder}
                 searchLoading={searchLoading}
+                disabled={disabled}
                 loading={loadingCom}
                 searchList={searchList}
                 breadcrumbs={breadcrumbs}

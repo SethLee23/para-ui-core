@@ -20,12 +20,16 @@
 
   &.paraui-selector-tb {
     flex-direction: column;
-    & > .paraui-selector-main {
-
-    }
 
     & > .paraui-selector-data {
       border-bottom: 1px solid $B6;
+      max-height: 106px;
+    }
+
+    & > .paraui-selector-main {
+      overflow-y: auto;
+      height: auto;
+      flex: 1;
     }
   }
 }

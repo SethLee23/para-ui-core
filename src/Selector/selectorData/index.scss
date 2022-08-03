@@ -1,9 +1,13 @@
 @import "../../Styles/theme";
 
 .paraui-selector-data {
+  // 节点
   &.paraui-selector-data-node {
     & > .paraui-selector-data-node-box {
       padding: 24px 0 16px 0;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
 
       & > .title {
         font-size: 14px;
@@ -21,21 +25,29 @@
       }
 
       & > .content {
-
+        overflow-y: auto;
       }
     }
   }
 
+  // 标签
   &.paraui-selector-data-tag {
     & > .paraui-selector-data-tag-box {
-      padding: 12px 16px;
+      padding-top: 12px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
 
       & > .title {
         font-size: 14px;
         color: $D1;
+        padding: 0 16px;
       }
 
       & > .content {
+        padding: 0 16px 12px 16px;
+        overflow: auto;
+
         & > .content-tag {
           display: inline-flex;
           height: 24px;
@@ -61,4 +73,5 @@
       }
     }
   }
+
 }

@@ -12,8 +12,10 @@ import {
     SelectorFieldConfigProps, SelectorListTypeItem,
     SelectorNodeProps
 } from '../interface';
-import './index.scss';
 import {ArrayToObject} from "@paraview/lib";
+import './index.scss';
+import useFormatMessage from "../../GlobalContext/useFormatMessage";
+import localeJson from "../lang";
 
 interface SelectorDataConstDataProps {
     listTypeJson: Record<string, SelectorListTypeItem>;
@@ -31,10 +33,12 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
         backDataFieldConfig,
         detail,
         detailRender,
+        disabled,
         handSelectorNodeInfo,
         selectDataTitleRender,
         onClose
     } = props
+    const intl = useFormatMessage('Selector', localeJson);
     const [listCom, setListCom] = useState<Record<string, SelectorAnyJson[]>>({});
     const constData = useRef<SelectorDataConstDataProps>({
         listTypeJson: {},
@@ -56,17 +60,34 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
         }
     }, [list])
 
+    /** 处理禁用 */
+    const handDisabled = (itemConfig: SelectorAnyJson): boolean => {
+        if (disabled) {
+            if (disabled === true) return true;
+            if (disabled instanceof Array) {
+                const keyStr: string = backDataFieldConfig?.key || '';
+                const val = itemConfig[keyStr];
+                if (disabled.indexOf(val) !== -1) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     /** 处理每个节点的配置 */
     const handNodeConfig = (itemConfig: SelectorAnyJson, index: number): SelectorNodeProps => {
         let item: SelectorAnyJson = itemConfig;
         if (handSelectorNodeInfo) item = handSelectorNodeInfo(itemConfig);
+        const disabledItem = handDisabled(itemConfig);
         let json: SelectorNodeProps = {
             useCase: 'edit',
-            close: true,
+            close: !disabledItem,
             detail,
             data: item,
             nodeMode,
-            onClose: () => onClose && onClose(item, index)
+            onClose: () => onClose && onClose(item, index),
+            disabled: handDisabled(itemConfig)
         }
         /** 节点类型 */
         if (item.leaf !== undefined) json.nodeMode = item.leaf ? 'leaf' : 'branch';
@@ -131,7 +152,8 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
 
         return (
             <div className="title">
-                <span className="title-tip">已选:</span>
+                {/* 已选 */}
+                <span className="title-tip">{intl({id: 'selected'})}:</span>
                 {handTitleTag()}
             </div>
         )
@@ -159,10 +181,11 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
                 <div className="content">
                     {
                         list?.map((item: SelectorAnyJson, index: number) => {
+                            const disabledItem = handDisabled(item);
                             return (
                                 <span className="content-tag" key={index}>
                                     <span>{item[backDataFieldConfig?.mainTitle || ''] || item[backDataFieldConfig?.key || '']}</span>
-                                    <Close />
+                                    {!disabledItem && <Close onClick={() => onClose && onClose(item, index)} />}
                                 </span>
                             )
                         })
@@ -175,6 +198,7 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
     const handClass = () => {
         let str: string = 'paraui-selector-data';
         if (layout) str += ' paraui-selector-data-' + layout;
+        if (disabled === true) str += ' paraui-selector-data-disabled';
         if (className) str += ' ' + className;
         return str;
     }

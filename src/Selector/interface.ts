@@ -5,7 +5,7 @@ export interface BreadcrumbsListItem {
     /** 每一项显示名 */
     label: ReactNode;
     /** 值 每一行数据的key */
-    value?: string;
+    value: string;
     /** 每一项最大宽度 */
     maxWidth?: string;
     /** 是否可点击 */
@@ -282,10 +282,10 @@ export interface SelectorProps {
     /** 默认值 不受控 */
     defaultValue?: Record<string, any>[] | Record<string, any>;
     /** 布局方式 左右 / 上下 / 无选中数据 */
-    layout?: 'lr' | 'tb';
+    layout?: 'lr' | 'tb' | 'list';
     /** 选择模式 radio单选 check复选 undefined不存在选择 */
     selectMode?: 'radio' | 'check';
-    /** 节点模式, 叶子节点 / 分支节点 */
+    /** 节点模式, 叶子节点 / 分支节点 默认分支节点*/
     nodeMode?: 'leaf' | 'branch';
     /** 请求上下文 */
     ctx?: string;
@@ -350,6 +350,7 @@ export interface SelectorProps {
     /**
      * 搜索事件
      * @param val 搜索框的值
+     * @return [] 返回平铺数组
      * */
     onSearch?: (val: string) => (Promise<SelectorAnyJson[]> | SelectorAnyJson[]);
     /** 选择事件 返回true不触发onChange事件
@@ -360,4 +361,6 @@ export interface SelectorProps {
     onSelect?: (item: SelectorAnyJson | SelectorAnyJson[], bol: boolean, isAllCheck: boolean) => (Promise<boolean | void> | (boolean | void));
     /** 改变事件 val绑定值, node处理过的数据 rowData原始数据 */
     onChange?: (val: Record<string, any>[] | Record<string, any> | null, node: Record<string, any>, rowData: Record<string, any>) => void;
+
+    [name: string]: any;
 }
