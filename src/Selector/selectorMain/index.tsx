@@ -19,6 +19,8 @@ import {
     SelectorFieldConfigProps
 } from '../interface';
 import {ArrayToObject} from "@paraview/lib";
+import useFormatMessage from "../../GlobalContext/useFormatMessage";
+import localeJson from "../lang";
 import './index.scss';
 
 interface SelectorMainContentConstDataProps {
@@ -56,6 +58,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         onLoad,
         onAllCheck
     } = props
+    const intl = useFormatMessage('Selector', localeJson);
     const [listCom, setListCom] = useState<Record<string, SelectorAnyJson[]>>({});
     const constData = useRef<SelectorMainContentConstDataProps>({
         listTypeJson: {},
@@ -140,7 +143,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
             <SelectorNode
                 disabled={disabled === true}
                 nodeMode={'branch'}
-                mainTitle={'全选'}
+                mainTitle={intl({id: 'selectAll'})} // 全选
                 selectMode={'check'}
                 {...checkJson}
                 onSelect={onAllCheckCom}
@@ -159,7 +162,8 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         if (!loadMore) return null;
         return (
             <div className="paraui-selector-main-list-more" onClick={clickLoad}>
-                <span className="more-btn">查看更多</span>
+                {/* 查看更多 */}
+                <span className="more-btn">{intl({id: 'seeMore'})}</span>
             </div>
         )
     }
@@ -335,6 +339,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         onAllCheck,
         onSearch
     } = props
+    const intl = useFormatMessage('Selector', localeJson);
     const [showSearch, setShowSearch] = useState<boolean>(false);
     const [searchStr, setSearchStr] = useState<string>('');
     const constData = useRef<SelectorMainConstDataProps>({
@@ -386,7 +391,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                             btnType="inside"
                             onChange={changeSearch}
                             onEnter={onEnterSearch}
-                            placeholder={searchPlaceholder || '请输入'}
+                            placeholder={searchPlaceholder || intl({id: 'pleaseEnter'})}
                             onClickRightIcon={onClickRightIcon}
                         />
                     )

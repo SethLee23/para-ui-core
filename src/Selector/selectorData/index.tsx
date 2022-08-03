@@ -14,6 +14,8 @@ import {
 } from '../interface';
 import {ArrayToObject} from "@paraview/lib";
 import './index.scss';
+import useFormatMessage from "../../GlobalContext/useFormatMessage";
+import localeJson from "../lang";
 
 interface SelectorDataConstDataProps {
     listTypeJson: Record<string, SelectorListTypeItem>;
@@ -36,6 +38,7 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
         selectDataTitleRender,
         onClose
     } = props
+    const intl = useFormatMessage('Selector', localeJson);
     const [listCom, setListCom] = useState<Record<string, SelectorAnyJson[]>>({});
     const constData = useRef<SelectorDataConstDataProps>({
         listTypeJson: {},
@@ -149,7 +152,8 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
 
         return (
             <div className="title">
-                <span className="title-tip">已选:</span>
+                {/* 已选 */}
+                <span className="title-tip">{intl({id: 'selected'})}:</span>
                 {handTitleTag()}
             </div>
         )

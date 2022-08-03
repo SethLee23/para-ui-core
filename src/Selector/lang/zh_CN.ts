@@ -1,0 +1,7 @@
+export default {
+    root: '根',
+    selectAll: '全选',
+    seeMore: '查看更多',
+    selected: '已选',
+    pleaseEnter: '请输入'
+};

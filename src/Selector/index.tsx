@@ -14,6 +14,9 @@ import SelectorMain from './selectorMain';
 import SelectorData from './selectorData';
 import {reqFunc, ReqFuncProps} from "./util";
 import {ArrayToObject, Cancel} from "@paraview/lib";
+import useGlobalProps from "../Hooks/useGlobalProps";
+import useFormatMessage from "../GlobalContext/useFormatMessage";
+import localeJson from "../Selector/lang";
 import './index.scss';
 
 const handFieldConfig = (fieldConfig?: SelectorFieldConfigProps, rowKey?: string) => {
@@ -63,7 +66,8 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         onChange,
         onSelect,
         onSearch
-    } = props
+    } = useGlobalProps<SelectorProps>(props, 'Selector');
+    const intl = useFormatMessage('Selector', localeJson);
     const fieldConfigHand: SelectorFieldConfigProps = handFieldConfig(props.fieldConfig, rowKey); // 字段配置,对应数据字段
     const selectorFieldConfigHand: SelectorFieldConfigProps = {...fieldConfigHand, ...backDataFieldConfig}; // 选中值字段配置,对应数据字段
     const [currentData, setCurrentData] = useState<SelectorAnyJson[]>([]); // 当前展示的数据
@@ -557,7 +561,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
     const handBreadcrumbsList = () => {
         const arr: BreadcrumbsListItem[] = [...breadcrumbsList];
         const oneItem = breadcrumbsHead || {
-            label: '根',
+            label: intl({id: 'root'}), // 根
             value: '_paraui_first_floor'
         }
         if (showbreadcrumbsHead) arr.unshift(oneItem);
