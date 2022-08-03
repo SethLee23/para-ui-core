@@ -55,6 +55,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         },
         {label: '下拉框', type: 'router', path: '/dataEntry/select', component: lazy(() => import('../view/select'))},
         {label: '选择器', type: 'router', path: '/dataEntry/selector', component: lazy(() => import('../view/selector'))},
+        {label: '下拉选择器', type: 'router', path: '/dataEntry/selectorSelection', component: lazy(() => import('../view/selectorSelection'))},
         {
             label: '下拉输入',
             type: 'router',
