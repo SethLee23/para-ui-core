@@ -8,6 +8,7 @@ import HelperText from "../HelperText";
 import Label, {LabelTooltipProps} from "../Label";
 import clsx from 'clsx';
 import Dropdown from "../Dropdown";
+import Selector from "../Selector";
 import Down from "@para-ui/icons/Down";
 import CloseCircle from "@para-ui/icons/CloseCircle";
 import Tag from './Tag';
@@ -38,7 +39,7 @@ interface SelectorSelectionProps {
     /** 尺寸 */
     size?: 'large' | 'medium' | 'small';
     /** 是否禁用 */
-    disabled?: boolean;
+    disabled?: string[] | boolean;
     /** style */
     style?: React.CSSProperties
     /** placeholder */
