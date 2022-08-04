@@ -8,130 +8,95 @@ import {RowsData} from '../../components/apiTable';
 const apiData: RowsData = [
     {
         name: 'className',
-        desc: '类名',
+        desc: 'className',
         type: 'string'
     },
     {
         name: 'style',
-        desc: '样式',
+        desc: 'style',
         type: 'React.CSSProperties'
     },
     {
-        name: 'variant',
-        desc: '按钮类型',
-        type: 'contained | outlined | text',
-        default: 'contained'
-    },
-    {
-        name: 'size',
-        desc: '按钮大小',
-        type: 'small | medium | large',
-        default: 'large'
-    },
-    {
-        name: 'startIcon',
-        desc: '按钮文字前图标',
-        type: 'ReactNode'
-    },
-    {
-        name: 'loading',
-        desc: '按钮载入状态',
-        type: 'boolean | { delay: number }',
-        default: 'false'
-    },
-    {
-        name: 'disabled',
-        desc: '按钮失效状态',
-        type: 'boolean',
-        default: 'false'
-    },
-    {
-        name: 'danger',
-        desc: '危险按钮',
-        type: 'boolean',
-        default: 'false'
-    },
-    {
-        name: 'toolTipTitle',
-        desc: `Button 禁用时提示文字 disabled 为true有效; Button.IconButton提示文字`,
-        type: 'ReactNode',
-    },
-    {
-        name: 'TooltipProps',
-        desc: '文字提示属性,参考tooltip',
-        type: `TooltipProps`
-    }
-];
-
-export const splitApiData: RowsData = [
-    {
-        name: 'className',
-        desc: '类名',
-        type: 'string'
-    },
-    {
-        name: 'style',
-        desc: '样式',
-        type: 'React.CSSProperties'
-    },
-    {
-        name: 'popperClassName',
-        desc: 'popperClassName',
+        name: 'label',
+        desc: 'label',
         type: 'string',
     },
     {
-        name: 'popperStyle',
-        desc: 'popperStyle',
-        type: 'React.CSSProperties',
+        name: 'labelTooltip',
+        desc: 'label 提示信息',
+        type: 'LabelTooltipProps',
     },
     {
-        name: 'buttonText',
-        desc: '分体式按钮文本',
-        type: 'ReactNode'
-    },
-    {
-        name: 'iconButton',
-        desc: '图标按钮',
+        name: 'required',
+        desc: '是否必填',
         type: 'boolean',
         default: 'false'
     },
     {
-        name: 'options',
-        desc: '按钮选项数组',
-        type: 'Option[] | GroupOption[]',
+        name: 'error',
+        desc: '错误状态',
+        type: 'boolean',
+        default: 'false'
     },
     {
         name: 'disabled',
-        desc: '禁用按钮组',
+        desc: '禁用选择器',
         type: 'boolean',
         default: 'false'
     },
     {
-        name: 'placement',
-        desc: '浮层位置',
-        type: `'bottom-end'
-              | 'bottom-start'
-              | 'bottom'
-              | 'left-end'
-              | 'left-start'
-              | 'left'
-              | 'right-end'
-              | 'right-start'
-              | 'right'
-              | 'top-end'
-              | 'top-start'
-              | 'top'`,
-        default: 'bottom-end'
+        name: 'helperText',
+        desc: '辅助文本',
+        type: 'boolean',
     },
     {
-        name: 'optionRender',
-        desc: `自定义选项渲染`,
-        type: '(option: Option) => React.ReactNode',
+        name: 'placeholder',
+        desc: `占位符`,
+        type: 'string',
+        default: '请选择'
     },
     {
-        name: 'onClick',
-        desc: '点击回调',
-        type: `(option: Option, evt?: React.MouseEvent<HTMLElement>) => void;`
-    }
+        name: 'multiple',
+        desc: '是否多选',
+        type: `boolean`,
+        default: 'false'
+    },
+    {
+        name: 'maxCount',
+        desc: '最大显示tag数',
+        type: `number`,
+    },
+    {
+        name: 'allowClear',
+        desc: '支持清楚',
+        type: `boolean`,
+        default: 'false'
+    },
+    {
+        name: 'value',
+        desc: '选中value',
+        type: `Record<string,any>[] | Record<string,any>`
+    },
+    {
+        name: 'defaultValue',
+        desc: '默认值',
+        type: `Record<string,any>[] | Record<string,any>`
+    },
+    {
+        name: 'onClear',
+        desc: '清除时回调',
+        type: `() => void`
+    },
+    {
+        name: 'onChange',
+        desc: '值变化时触发',
+        type: `(val: Record<string, any>[] | Record<string, any> | null, node: Record<string, any>, rowData: Record<string, any>) => void`
+    },
+    {
+        name: 'selectorProps',
+        desc: '选择器属性，参考Selector组件属性',
+        type: `Omit<SelectorProps, 'layout' | 'disabled' | 'value' | 'defaultValue' | 'disabled' | 'onChange' | 'selectMode'>;`
+    },
 ];
+
 export default apiData;

@@ -3,8 +3,8 @@ import CodeBox from '../../components/codeBox';
 import SelectorPicker from 'src/SelectorPicker';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {btnType} from './codeString';
-import apiData, {splitApiData} from './api';
+import {basicPicker, controlPicker} from './codeString';
+import apiData from './api';
 import './index.scss';
 
 const data: any = [
@@ -147,23 +147,49 @@ const data: any = [
     }
 ];
 
-//按钮
+//下拉选择器
 const ParaSelectorPicker: FunctionComponent = () => {
-    const [val, setVal] = React.useState<any>([]);
+
+    const [value, setValue] = React.useState<any>([]);
+    const onChange = (val: any) => {
+        setValue(val)
+    }
 
     return (
         <div className={'paraui-selector-picker'}>
             <Title name={'下拉选择器'}>代码演示</Title>
-            <CodeBox code={btnType} title={'按钮类型'} description={'基本'}>
+            <CodeBox code={basicPicker} title={'基本'} description={'最基本的用法'}>
                 <SelectorPicker
                     label={'下拉选择器'}
+                    value={value}
+                    onChange={onChange}
                     selectorProps={{
+                        data,
                         fieldConfig: {
                             img: 'img',
                             subTitle: 'subTitle',
                             tag: 'tag'
                         },
-                        selectMode: 'check',
+                        breadcrumbsHead: {
+                            label: '上海派拉',
+                            value: ''
+                        }
+                    }}
+                />
+            </CodeBox>
+            <CodeBox code={controlPicker} title={'受控选择器'} description={'可控的下拉选择器'}>
+                <SelectorPicker
+                    label={'下拉选择器'}
+                    multiple={true}
+                    value={value}
+                    onChange={onChange}
+                    selectorProps={{
+                        search: true,
+                        fieldConfig: {
+                            img: 'img',
+                            subTitle: 'subTitle',
+                            tag: 'tag'
+                        },
                         data,
                         breadcrumbsHead: {
                             label: '上海派拉',
@@ -172,8 +198,7 @@ const ParaSelectorPicker: FunctionComponent = () => {
                     }}
                 />
             </CodeBox>
-            <APITable data={apiData} />
-            <APITable data={splitApiData} showApi={false} subTitle={'分体式按钮'} />
+            <APITable data={apiData}/>
         </div>
     );
 };
