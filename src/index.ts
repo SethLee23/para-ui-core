@@ -142,6 +142,9 @@ export * from './SelectInput';
 export { default as Selector } from './Selector';
 export * from './Selector';
 
+export { default as SelectorPicker } from './SelectorPicker';
+export * from './SelectorPicker';
+
 export { default as SingleBox } from './SingleBox';
 export * from './SingleBox';
 
