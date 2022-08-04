@@ -1,9 +1,13 @@
 const fs = require('fs-extra');
+const minimist = require('minimist');
 const path = require('path');
 const {merge} = require("webpack-merge");
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const baseConfig = require("./webpack.base.config.js");
+
+const argv = minimist(process.argv.slice(2));
+const isDevEnv = argv.mode === 'development';
 
 const tsconfig = require("../tsconfig.json");
 tsconfig.compilerOptions.rootDirs = [
@@ -18,15 +22,15 @@ delete tsconfig.compilerOptions.rootDir;
 fs.outputFileSync('tsconfig.json', JSON.stringify(tsconfig, null, 2));
 
 const webpackDevConfig = {
-    mode: 'development',
-    devtool: 'eval-cheap-module-source-map',
+    mode: isDevEnv ? 'development' : 'production',
+    devtool: isDevEnv ? 'eval-cheap-module-source-map' : false,
     entry: {
         index: path.resolve(__dirname, '../docs/index.tsx')
     },
     output: {
-        path: path.join(__dirname, 'dist'),
+        path: path.join(__dirname, '../dist'),
         filename: 'js/[name].bundle.[contenthash].js',
-        publicPath: '/',
+        publicPath: isDevEnv ? '/' : './',
         assetModuleFilename: 'asset/[hash:5][ext][query]'
 
     },
