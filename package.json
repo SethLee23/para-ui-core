@@ -14,7 +14,7 @@
     "npm:publish": "./publish.sh"
   },
   "dependencies": {
-    "@para-ui/core": "^2.0.9",
+    "@para-ui/core": "^3.0.0",
     "@para-ui/icons": "^2.1.15",
     "@paraview/lib": "^2.0.3",
     "clsx": "1.1.1",

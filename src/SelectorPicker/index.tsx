@@ -3,20 +3,19 @@
  * @date 2022/8/3 3:50 PM
  * @description 选择器选择
  */
-import React, {useEffect, useMemo, useState, Fragment} from 'react';
+import React, {useState, Fragment} from 'react';
 import HelperText from "../HelperText";
 import Label, {LabelTooltipProps} from "../Label";
 import clsx from 'clsx';
 import Dropdown from "../Dropdown";
 import Selector, {handFieldConfig} from "../Selector";
 import {SelectorFieldConfigProps, SelectorProps} from "../Selector/interface";
-import Tag from './Tag';
 import CloseCircle from "@para-ui/icons/CloseCircle";
 import Down from "@para-ui/icons/Down";
-import './index.scss';
 import CloseIcon from "@para-ui/icons/Close";
-import {ArrayToObject} from "@paraview/lib";
+import './index.scss';
 
+//下拉选择器属性
 export interface SelectorPickerProps {
     /** className */
     className?: string;
@@ -33,12 +32,12 @@ export interface SelectorPickerProps {
     /** 尺寸 */
     size?: 'large' | 'medium' | 'small';
     /** 是否禁用 */
-    disabled?: string[] | boolean;
+    disabled?: boolean;
     /** style */
     style?: React.CSSProperties
     /** placeholder */
     placeholder?: string;
-    /** 多选 */
+    /** 是否多选 */
     multiple?: boolean;
     /*** 最大tag显示数 */
     maxCount?: number;
@@ -48,13 +47,15 @@ export interface SelectorPickerProps {
     value?: Record<string, any>[] | Record<string, any>;
     /** 默认值 不受控 */
     defaultValue?: Record<string, any>[] | Record<string, any>;
+    /** 清除回调 */
+    onClear?: () => void;
     /** 改变事件 val绑定值, node处理过的数据 rowData原始数据 */
     onChange?: (val: Record<string, any>[] | Record<string, any> | null, node: Record<string, any>, rowData: Record<string, any>) => void;
     /** 选择器属性 */
-    selectorProps?: Omit<SelectorProps, 'layout' | 'disabled' | 'value' | 'defaultValue' | 'disabled' | 'onChange'>;
+    selectorProps?: Omit<SelectorProps, 'layout' | 'disabled' | 'value' | 'defaultValue' | 'disabled' | 'onChange' | 'selectMode'>;
 }
 
-//选择器选中
+//下拉选择器
 const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
     const {
         className,
@@ -69,11 +70,12 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         disabled = false,
         style,
         placeholder = '请选择',
-        multiple = true,
+        multiple = false,
         maxCount,
         allowClear = false,
         selectorProps,
-        onChange
+        onChange,
+        onClear
     } = props;
     const fieldConfigHand: SelectorFieldConfigProps = handFieldConfig(props.selectorProps?.fieldConfig, props.selectorProps?.rowKey || 'key'); // 字段配置,对应数据字段
     const selectorFieldConfigHand: SelectorFieldConfigProps = {...fieldConfigHand, ...props.selectorProps?.backDataFieldConfig}; // 选中值字段配置,对应数据字段
@@ -144,7 +146,15 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         e.stopPropagation();
         const list = handComVal();
         list.splice(index, 1);
-        onChangeCom(list, {}, {});
+        onChangeCom([...list], {}, {});
+    };
+
+    //全部清空
+    const handleAllClear = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        setOpen(false);
+        onClear?.();
+        onChangeCom(multiple ? [] : {}, {}, {});
     };
 
     /** 处理tag标签 */
@@ -158,8 +168,8 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
                         {item[labelStr] || item[val]}
                     </span>
                     <span className={`${prefixCls}-item-remove`}
-                        onClick={(e: React.MouseEvent) => handleTagRemove?.(item, index, e)}>
-                        <CloseIcon />
+                          onClick={(e: React.MouseEvent) => handleTagRemove?.(item, index, e)}>
+                        <CloseIcon/>
                     </span>
                 </span>
             </div>
@@ -213,7 +223,8 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
             const obj: SelectorProps = {
                 layout: 'list',
                 disabled,
-                value,
+                selectMode: multiple ? 'check' : 'radio',
+                value: handValue(),
                 defaultValue,
                 onChange: onChangeCom,
                 ...selectorProps
@@ -235,9 +246,9 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         const overflowCls = clsx(`${prefixCls}-overflow`, !multiple && `${prefixCls}-overflow-single`);
         //清除图标
         const clearBtn = allowClear && list.length ? (
-            <span className={`${prefixCls}-clear`}>
-                <CloseCircle />
-            </span>
+            <span className={`${prefixCls}-clear`} onClick={handleAllClear}>
+                <CloseCircle/>
+                </span>
         ) : null;
 
         return (
@@ -245,7 +256,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
                 <div className={overflowCls}>
                     {tagMemo()}
                 </div>
-                <span className={`${prefixCls}-arrow`}><Down /></span>
+                <span className={`${prefixCls}-arrow`}><Down/></span>
                 {clearBtn}
                 {
                     !list.length && <span className={`${prefixCls}-placeholder`}>{placeholder}</span>
@@ -258,14 +269,17 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         <div className={makeCls()} style={style}>
             {renderLabel()}
             <Dropdown
-                overlay={renderOverlay()}
                 visible={open}
+                destroyPopupOnHide={true}
+                overlay={renderOverlay()}
                 placement={'bottomLeft'}
                 trigger={['click']}
+                onVisibleChange={(vis: boolean) => setOpen(vis)}
+                overlayClassName={'paraui-selector-picker-dropdown'}
             >
                 {renderAnchor()}
             </Dropdown>
-            <HelperText error={error} helperText={helperText} />
+            <HelperText error={error} helperText={helperText}/>
         </div>
     );
 };
