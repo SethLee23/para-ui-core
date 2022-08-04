@@ -30,7 +30,7 @@ const webpackDevConfig = {
     output: {
         path: path.join(__dirname, '../dist'),
         filename: 'js/[name].bundle.[contenthash].js',
-        publicPath: '/',
+        publicPath: isDevEnv ? '/' : './',
         assetModuleFilename: 'asset/[hash:5][ext][query]'
 
     },
