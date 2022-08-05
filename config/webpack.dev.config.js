@@ -70,15 +70,10 @@ const webpackDevConfig = {
             {
                 test: /\.(css|sass|scss)$/,
                 use: [
-                    {
-                        loader: MiniCssExtractPlugin.loader
-                    },
                     // {
-                    //     loader: 'style-loader',
-                    //     options: {
-                    //         insert: 'body'
-                    //     }
+                    //     loader: MiniCssExtractPlugin.loader
                     // },
+                    'style-loader',
                     'css-loader',
                     'sass-loader'
                 ]

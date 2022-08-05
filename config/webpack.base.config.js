@@ -7,13 +7,13 @@ const ReactRefreshWebpackPlugin = require('@pmmmwh/react-refresh-webpack-plugin'
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const baseConfig = {
     plugins: [
-        new MiniCssExtractPlugin(
-            {
-                filename: '[name]/style/index.css',
-                // chunkFilename: '[id].css',
-                ignoreOrder: true
-            }
-        ),
+        // new MiniCssExtractPlugin(
+        //     {
+        //         filename: '[name]/style/index.css',
+        //         // chunkFilename: '[id].css',
+        //         ignoreOrder: true
+        //     }
+        // ),
         // new HtmlWebpackPlugin({template: path.resolve(__dirname, 'public/index.html')}),
         // new webpack.HotModuleReplacementPlugin(),
         new ReactRefreshWebpackPlugin(),
