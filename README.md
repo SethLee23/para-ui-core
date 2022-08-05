@@ -1,3 +1,8 @@
+## 版本: 3.0.2
+
+     para-ui/core@3.0.2 发布
+        【Selector】增加空状态
+
 ## 版本: 3.0.1
 
      para-ui/core@3.0.1 发布
