@@ -1,4 +1,5 @@
 import React, {ReactNode} from "react";
+import {EmptyProps} from "../Empty";
 
 /** 面包屑 */
 export interface BreadcrumbsListItem {
@@ -199,6 +200,8 @@ export interface SelectorMainProps {
     isLazy?: boolean;
     /** 是否具有详情 */
     detail?: boolean;
+    /** 空状态属性 */
+    emptyProps?: EmptyProps;
     /**
      * 详情渲染
      * @param item 当前节点数据
@@ -237,6 +240,8 @@ export interface SelectorDataProps {
     className?: string;
     /** 样式 */
     style?: React.CSSProperties;
+    /** 空状态属性 */
+    emptyProps?: EmptyProps;
     /** 布局方式 标签 / 节点 */
     layout?: 'tag' | 'node';
     /** 节点模式, 叶子节点 / 分支节点 */
@@ -347,6 +352,8 @@ export interface SelectorProps {
     requestCallback?: (data: any, cb: (data: any) => void) => void;
     /** 选中数据标题render */
     selectDataTitleRender?: (list?: SelectorAnyJson[]) => ReactNode;
+    /** 空状态属性 */
+    emptyProps?: EmptyProps;
     /**
      * 搜索事件
      * @param val 搜索框的值

@@ -63,6 +63,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         showbreadcrumbsHead = true,
         groupType,
         groupRange = 'search',
+        emptyProps,
         onChange,
         onSelect,
         onSearch
@@ -77,7 +78,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
     const [breadcrumbsList, setBreadcrumbsList] = useState<BreadcrumbsListItem[]>([]); // 面包屑
     const [searchLoading, setSearchLoading] = useState<boolean>(false); // 搜索loading
     const [searchList, setSearchList] = useState<SelectorAnyJson[]>([]); // 搜索数据
-    const [loadingCom, setLoadingCom] = useState<boolean>(false);
+    const [loadingCom, setLoadingCom] = useState<boolean>(true);
     const [refreshCom, setRefreshCom] = useState<number>();
     const constData: React.MutableRefObject<SelectorConstData> = useRef<SelectorConstData>({
         /** 对象集合 所有的 */
@@ -147,6 +148,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
     // 请求数据
     useEffect(() => {
         clearTimeout(constData.current.reqTimer);
+        if (props.url) Cancel(constData.current.reqId);
         constData.current.reqTimer = setTimeout(() => {
             // 本地数据 不是懒加载的全量接口数据
             if (isReqLocalData) {
@@ -165,6 +167,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                     // 不分页
                     setCurrentData(currentSourceData);
                 }
+                setLoadingCom(false);
             }
             // 远程数据
             if (props.url) {
@@ -290,7 +293,6 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
 
     /** 请求 */
     const handReq = async (obj: any) => {
-        Cancel(constData.current.reqId);
         setLoadingCom(true);
         const {data, err}: any = await reqFunc(obj);
         if (err) {
@@ -300,7 +302,8 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 if (constData.current.reqParams.isLazy) {
                     // 懒加载
                     if (constData.current.reqParams.pagination) {
-                        // 分页
+                        // 分页 第一页不处理
+                        if (constData.current.page !== 1) constData.current.page = constData.current.page - 1;
                     } else {
                         // 不分页 必须返回平铺的数组
 
@@ -670,6 +673,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 nodeMode={nodeMode}
                 detail={detail}
                 detailRender={detailRender}
+                emptyProps={emptyProps}
                 onClose={onCloseCom}
                 selectDataTitleRender={props.selectDataTitleRender}
                 disabled={disabled}
@@ -716,6 +720,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 breadcrumbs={breadcrumbs}
                 breadcrumbsSeparator={breadcrumbsSeparator}
                 breadcrumbsList={handBreadcrumbsList()}
+                emptyProps={emptyProps}
                 onLevel={onLevelCom}
                 onSelect={onSelectCom}
                 onLoad={onLoadCom}

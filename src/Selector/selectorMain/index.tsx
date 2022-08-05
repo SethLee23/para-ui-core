@@ -8,6 +8,7 @@ import SelectorNode from "../selectorNode";
 import Search from '../../Search';
 import Breadcrumbs from "../../Breadcrumbs";
 import Loading from "../../Loading";
+import Empty from "../../Empty";
 import SearchIcon from '@para-ui/icons/Search';
 import Refresh from "@para-ui/icons/Refresh";
 import {
@@ -52,6 +53,8 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         breadcrumbsList = [],
         fieldConfig,
         disabled,
+        emptyProps,
+        loading,
         onClickBreadcrumbs,
         onLevel,
         onSelect,
@@ -282,6 +285,30 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         )
     }
 
+    /** 处理内容 */
+    const handContent = () => {
+        if (list?.length === 0 && !loading) { // 空状态
+            return (
+                <div className="paraui-selector-main-list-no-data">
+                    <Empty
+                        {...emptyProps}
+                        size={emptyProps?.size || "small"}
+                    />
+                </div>
+            )
+        }
+        return (
+            <>
+                {/* 全选 */}
+                {handAllCheck()}
+                {/* 处理节点 */}
+                {handNode()}
+                {/* 查看更多 */}
+                {handLoadMore()}
+            </>
+        )
+    }
+
     const handClass = () => {
         let str: string = 'paraui-selector-main-content';
         if (className) str += ' ' + className;
@@ -294,12 +321,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
             {/* 面包屑 */}
             {handBreadcrumbs()}
             <div className="paraui-selector-main-list">
-                {/* 全选 */}
-                {handAllCheck()}
-                {/* 处理节点 */}
-                {handNode()}
-                {/* 查看更多 */}
-                {handLoadMore()}
+                {handContent()}
             </div>
         </div>
     )
@@ -417,6 +439,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                 detailRender={detailRender}
                 isLazy={isLazy}
                 list={list}
+                loading={loading}
                 groupType={(groupRange === 'list' || groupRange === 'searchList') ? groupType : undefined}
                 breadcrumbs={breadcrumbs}
                 breadcrumbsSeparator={breadcrumbsSeparator}
@@ -451,6 +474,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                 list={searchList}
                 groupType={(groupRange === 'search' || groupRange === 'searchList') ? groupType : undefined}
                 fieldConfig={fieldConfig}
+                loading={searchLoading}
                 onSelect={onSelect}
             />
         )

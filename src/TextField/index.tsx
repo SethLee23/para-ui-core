@@ -73,6 +73,8 @@ export interface TextFieldProps {
     showSelectName?: string;
     /** 返回输入建议的方法，仅当你的输入建议数据 resolve 时，通过调用 callback(data:[]) 来返回它 */
     fetchSuggestions?: (val: string, cb: (data: any[]) => void) => void;
+    /** 下拉搜索空状态 */
+    searchEmpty?: ReactNode;
     /** 渲染下拉子节点 */
     renderSelectItem?: (item: any) => ReactNode;
     /** 失去焦点 */
@@ -138,6 +140,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         renderSelectItem,
         showSelectName = 'value',
         resize = true,
+        searchEmpty,
         onBlur,
         onFocus,
         onChange,
@@ -453,7 +456,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 rightIcon ? rightIcon : (
                     // 只有密码模式有默认图标
                     type === 'password' ? (typeCom === 'password'
-                        ? <VisibilityOff/> : <Visibility/>) : null
+                        ? <VisibilityOff /> : <Visibility />) : null
                 )
             )
         }
@@ -518,7 +521,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         if (handValue() && !disabled && allowClear) {
             return (
                 <span className="clean-up-icon" onClick={clickClean}>
-                <CloseCircle/>
+                <CloseCircle />
             </span>
             )
         }
@@ -592,11 +595,14 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                         )
                     })
                 }
-                {selectLoading && <Loading/>}
+                {/* 空状态 */}
+                {selectData.length === 0 && searchEmpty}
+                {/* loading */}
+                {selectLoading && <Loading />}
             </div>
         )
     }, [selectPosDom, open, selectData, renderSelectItem,
-        showSelectName, onSelect, selectLoading, classSearchOne])
+        showSelectName, onSelect, selectLoading, classSearchOne, searchEmpty])
 
     // 带有搜索的中间主体
     const searchContentMemo = useMemo(() => {
@@ -684,7 +690,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 }
             </div>
             {/* 错误提示 */}
-            <HelperText className="text-field-error-text" error={error} helperText={helperText}/>
+            <HelperText className="text-field-error-text" error={error} helperText={helperText} />
         </div>
     );
 }

@@ -71,6 +71,12 @@
         & > label {
           vertical-align: middle;
         }
+
+        .table-header-box {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
       }
 
       // 单选框
@@ -79,6 +85,12 @@
 
         & > label {
           vertical-align: middle;
+        }
+
+        .table-header-box {
+          display: flex;
+          justify-content: center;
+          align-items: center;
         }
       }
 
@@ -237,22 +249,27 @@
           }
         }
 
+        // 显示列
         & .show-colums {
           width: 56px;
           cursor: pointer;
           border-left: 1px solid $B8;
           right: 0;
 
-          & > svg {
-            font-size: 24px;
-            color: $D2;
-            position: relative;
-            top: 5px;
-          }
+          & .table-header-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-          &:hover {
             & > svg {
-              color: $A5;
+              font-size: 24px;
+              color: $D2;
+            }
+
+            &:hover {
+              & > svg {
+                color: $A5;
+              }
             }
           }
         }
