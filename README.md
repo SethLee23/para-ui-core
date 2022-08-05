@@ -342,7 +342,6 @@
         【ComboSelect】解决超出屏幕时，上下闪动问题
         【ComboSelect】解决数据为空时，频繁刷新问题
         【ComboSelect】解决表格搜索模式时，多个滚动条问题
-        【Tree】增加onMounted属性，非空挂载完成回调
         【ToggleButtonGroup】增加文字类型和样式
         【MultiBox】修改下边距过大
         【SingleBox】修改下边距过大
