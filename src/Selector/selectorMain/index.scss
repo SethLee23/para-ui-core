@@ -34,6 +34,15 @@
         overflow-y: auto;
         padding-bottom: 16px;
 
+        // 空状态
+        & > .paraui-selector-main-list-no-data {
+          width: 100%;
+          height: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
         & > .paraui-selector-all-check {
           & + .paraui-selector-group-title {
             &.paraui-selector-group-title-first {
