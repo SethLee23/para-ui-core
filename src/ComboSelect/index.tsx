@@ -91,7 +91,6 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     const hasPopup = useRef<boolean>(false); //显示弹框标识
     const popUpNodeRef = useRef<HTMLDivElement>(); //popup dom
     const emptyParamsRef = useRef<any>({}); //空参数常量
-    const [refreshToolTip, setRefreshToolTip] = useState(0); //仅刷新tooltip
     const mergedReplaceF = getReplaceField(mode, replaceFields, TableProps, TreeProps); //替换字段
     const {key: fieldKey = '', title: fieldTitle = ''} = mergedReplaceF;
     const {outputKey = 'key', outputTitle = 'label'} = outputFields || {};
@@ -285,8 +284,9 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
 
     //渲染搜索
     const renderSearch = () => {
+        const {width, minWidth, maxWidth} = setPopoverWH();
         return (
-            <div className={'paraui-comboselect-search'}>
+            <div className={'paraui-comboselect-search'} style={{width, minWidth, maxWidth}}>
                 <span className={'paraui-comboselect-search-icon'} onClick={() => handleEnterSearch(null, 'click')}>
                     <SearchIcon/>
                 </span>
@@ -582,13 +582,6 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                     onSelect={handleSelect}
                     titleRender={_titleRender}
                     refresh={refresh ?? inRefresh}
-                    onMounted={() => {
-                        if (isRemoteLoadRef.current) {
-                            setTimeout(() => {
-                                setRefreshToolTip(Math.random());
-                            });
-                        }
-                    }}
                 />
             </div>
         );
@@ -670,7 +663,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                 {comboSelectorInput}
             </Dropdown>
         );
-    }, [open, checkKeys, inputValue, refresh, params, fullPath, inRefresh, hasAllClear, helperText, language, locale, refreshToolTip]);
+    }, [open, checkKeys, inputValue, refresh, params, fullPath, inRefresh, hasAllClear, helperText, language, locale]);
 
     return (
         <div className={makeSelectCls()} style={style}>

@@ -372,11 +372,6 @@ const apiData: RowsData = [
         name: 'onSelect',
         desc: '点击树节点触发',
         type: 'function(selectedKeys, e:{selected: bool, selectedNodes, node, event})'
-    },
-    {
-        name: 'onMounted',
-        desc: '非空渲染完成时回调',
-        type: '() => void'
     }
 ];
 
