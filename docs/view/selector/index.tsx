@@ -16,10 +16,6 @@ import './index.scss';
 const ParaSelector: FunctionComponent = () => {
 
     return (
-        <SelectorReqLazyPagination />
-    )
-
-    return (
         <div className={'paraui-selector-demo paraui-form'}>
             <Title name={'选择器'}>代码演示</Title>
             {/* 本地全量数据平铺不分页 */}
