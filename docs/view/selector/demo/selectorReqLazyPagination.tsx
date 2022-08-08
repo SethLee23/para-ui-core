@@ -16,7 +16,7 @@ const data: any = [
         label: '1-1',
         key: '1-1',
         info: '11',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
@@ -26,7 +26,7 @@ const data: any = [
         parentId: '1-1-1',
         key: '1-1-1-1',
         info: '1111',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
@@ -36,7 +36,7 @@ const data: any = [
         parentId: '1-1-1',
         key: '1-1-1-2',
         info: '1112',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
@@ -45,7 +45,7 @@ const data: any = [
         label: '1-2',
         key: '1-2',
         info: '12',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
@@ -55,7 +55,7 @@ const data: any = [
         key: '1-2-1',
         parentId: '1-2',
         info: '121',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
@@ -65,7 +65,7 @@ const data: any = [
         key: '1-2-2',
         parentId: '1-2',
         info: '122',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
