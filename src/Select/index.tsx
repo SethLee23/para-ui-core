@@ -94,6 +94,8 @@ export interface SelectProps {
     onEnterInput?: (val: string) => void;
     /** 点击清空内容回调 */
     onClear?: () => void;
+    /** 浮层渲染容器，默认body */
+    getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
 
     [name: string]: any;
 }
@@ -165,7 +167,8 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         searchInputProps,
         onEnter,
         onEnterInput,
-        onClear
+        onClear,
+        getPopupContainer
     } = useGlobalProps<SelectProps>(props, 'Select');
     const posDom: any = useRef(null);
     const [classOne] = useState<string>('select-' + UUID()); // 唯一class
@@ -898,7 +901,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                                             key={index}>
                                             <span>{handContent(index)}</span>
                                             {isClose &&
-                                                <CloseIcon onClick={delItem(listJson[valueCom[index]], valueCom[index])} />}
+                                                <CloseIcon onClick={delItem(listJson[valueCom[index]], valueCom[index])}/>}
                                         </div>
                                     )
                                 })
@@ -908,7 +911,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                                     if (morePos !== null && valueCom.length > morePos) {
                                         return (
                                             <div className="check-select-content-item check-select-content-item-more"
-                                                onClick={clickMore}>
+                                                 onClick={clickMore}>
                                                 <span>+{valueCom.length - morePos}</span>
                                             </div>
                                         )
@@ -954,7 +957,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         if (valueCom.length > 0 && disabled !== true && allowClear) {
             return (
                 <span className="clean-up-icon" onClick={clickClean}>
-                    <CloseCircle />
+                    <CloseCircle/>
                 </span>
             )
         }
@@ -985,7 +988,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                                 <div className="select-more-content-item" key={index}>
                                     <span><AutoTips>{handContent(index)}</AutoTips></span>
                                     {isClose && <CloseIcon
-                                        onClick={delItem(listJson[valueCom[index]], valueCom[index])} />}
+                                        onClick={delItem(listJson[valueCom[index]], valueCom[index])}/>}
                                 </div>
                             )
                         })
@@ -1014,7 +1017,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                     {InsideMemo}
                     {/* 图标 */}
                     <span className="select-svg">
-                        <Down />
+                        <Down/>
                         {clearRender()}
                     </span>
                     {/* 单选 */}
@@ -1071,7 +1074,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                                                                     </span>
                                                             {
                                                                 multiple &&
-                                                                <span className="select-popover-list-item-svg"><Check /></span>
+                                                                <span className="select-popover-list-item-svg"><Check/></span>
                                                             }
                                                         </div>
                                                     )
@@ -1099,7 +1102,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                                                 </span>
                                         {
                                             multiple && <span className="select-popover-list-item-svg">
-                                                    <Check />
+                                                    <Check/>
                                                 </span>
                                         }
                                     </div>
@@ -1115,7 +1118,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                         </div>
                     )
                 }
-                {loading && <Loading />}
+                {loading && <Loading/>}
             </div>
         )
     }, [listCom, showName, showValue, valueCom, onChange, multiple, loading, language, locale, emptyProps, emptyBol])
@@ -1147,7 +1150,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                                 onKeyDown={onKeyDownSearch}
                                 ref={textDom}
                             />
-                            <Search />
+                            <Search/>
                         </div>
                     )
                 }
@@ -1167,6 +1170,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 trigger={['click']}
                 overlay={<>{SelectPopoverMemo}</>}
                 overlayClassName={handleClassPopover()}
+                getPopupContainer={getPopupContainer}
             >
                 {ContentMemo}
             </Dropdown>
@@ -1180,7 +1184,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             {/* 内容 */}
             {handDropdown()}
             {/* 错误提示 */}
-            <HelperText className="select-error-text" error={error} helperText={helperText} />
+            <HelperText className="select-error-text" error={error} helperText={helperText}/>
         </div>
     );
 }

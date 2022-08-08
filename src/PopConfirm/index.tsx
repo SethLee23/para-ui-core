@@ -64,6 +64,8 @@ export interface PopConfirmProps {
     actions?: ReactNode;
     /** 关闭回调*/
     onClose?: () => void;
+    /** 浮层渲染容器，默认body */
+    getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
 
     [name: string]: any;
 }

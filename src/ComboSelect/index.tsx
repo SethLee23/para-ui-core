@@ -71,7 +71,8 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         toggleSelectedOnSingle = false,
         optionRender,
         getOptionLabel,
-        dropdownMatchSelectWidth = true
+        dropdownMatchSelectWidth = true,
+        getPopupContainer
     } = props;
 
     const {
@@ -659,6 +660,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                       placement={placement}
                       trigger={['click']}
                       overlayClassName={clsx('paraui-comboselect-popover', popoverClassName)}
+                      getPopupContainer={getPopupContainer}
             >
                 {comboSelectorInput}
             </Dropdown>

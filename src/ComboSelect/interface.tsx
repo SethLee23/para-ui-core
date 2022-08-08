@@ -141,4 +141,6 @@ export interface ComboSelectProps {
     getOptionLabel?: (nodeData: TreeNodeProps) => string;
     /** 下拉匹配选择框宽度 */
     dropdownMatchSelectWidth?: boolean | number;
+    /** 浮层渲染容器，默认body */
+    getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
 }

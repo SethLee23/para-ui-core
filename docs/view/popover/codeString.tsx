@@ -14,7 +14,7 @@ const content = (
     </div>
 );
 
-<Popover content={content}>
+<Popover content={content} trigger={'hover'}>
     <Button variant={'outlined'}>Hover me</Button>
 </Popover>
 `;
