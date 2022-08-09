@@ -17,64 +17,72 @@ const ParaContainer: FunctionComponent = () => {
                 title={'ltrb'}
                 description={'左 上中下。'}
             >
-                <Container
-                    type={'ltrb'}
-                    top={<div>top</div>}
-                    left={<div>left</div>}
-                    right={<div>right</div>}
-                    bottom={<div>bottom</div>}
-                    topStyle={{backgroundColor: '#1E80FF'}}
-                    leftStyle={{width: '100px', backgroundColor: 'red'}}
-                    rightStyle={{height: '100px', backgroundColor: '#86909C'}}
-                    bottomStyle={{backgroundColor: '#FFA150'}}
-                />
+                <div style={{height: '500px'}}>
+                    <Container
+                        type={'ltrb'}
+                        top={<div>top</div>}
+                        left={<div>left</div>}
+                        right={<div>right</div>}
+                        bottom={<div>bottom</div>}
+                        topStyle={{backgroundColor: '#1E80FF'}}
+                        leftStyle={{width: '100px', backgroundColor: 'red'}}
+                        rightStyle={{height: '100px', backgroundColor: '#86909C'}}
+                        bottomStyle={{backgroundColor: '#FFA150'}}
+                    />
+                </div>
             </CodeBox>
             <CodeBox
                 code={tlrbContainer}
                 title={'tlrb'}
                 description={'上 左右 下。'}
             >
-                <Container
-                    type={'tlrb'}
-                    top={<div>top</div>}
-                    left={<div>left</div>}
-                    right={<div>right</div>}
-                    bottom={<div>bottom</div>}
-                    topStyle={{backgroundColor: '#1E80FF'}}
-                    leftStyle={{width: '100px', backgroundColor: 'red'}}
-                    rightStyle={{backgroundColor: '#86909C'}}
-                    bottomStyle={{backgroundColor: '#FFA150'}}
-                />
+                <div style={{height: '500px'}}>
+                    <Container
+                        type={'tlrb'}
+                        top={<div>top</div>}
+                        left={<div>left</div>}
+                        right={<div>right</div>}
+                        bottom={<div>bottom</div>}
+                        topStyle={{backgroundColor: '#1E80FF'}}
+                        leftStyle={{width: '100px', backgroundColor: 'red'}}
+                        rightStyle={{backgroundColor: '#86909C'}}
+                        bottomStyle={{backgroundColor: '#FFA150'}}
+                    />
+                </div>
             </CodeBox>
             <CodeBox
                 code={tlrContainer}
                 title={'tlr'}
                 description={'上 左右。'}
             >
-                <Container
-                    type={'tlr'}
-                    top={<div>top</div>}
-                    left={<div>left</div>}
-                    right={<div>right</div>}
-                    topStyle={{backgroundColor: '#1E80FF'}}
-                    leftStyle={{width: '100px', backgroundColor: 'red'}}
-                    rightStyle={{backgroundColor: '#86909C'}}
-                />
+                <div style={{height: '500px'}}>
+                    <Container
+                        type={'tlr'}
+                        top={<div>top</div>}
+                        left={<div>left</div>}
+                        right={<div>right</div>}
+                        topStyle={{backgroundColor: '#1E80FF'}}
+                        leftStyle={{width: '100px', backgroundColor: 'red'}}
+                        rightStyle={{backgroundColor: '#86909C'}}
+                    />
+                </div>
             </CodeBox>
             <CodeBox
                 code={trbContainer}
                 title={'trb'}
                 description={'上 中 下。'}
             >
-                <Container
-                    type={'trb'}
-                    top={<div>top</div>}
-                    right={<div>right</div>}
-                    bottom={<div>bottom</div>}
-                    topStyle={{backgroundColor: '#1E80FF'}}
-                    rightStyle={{backgroundColor: '#86909C'}}
-                    bottomStyle={{backgroundColor: '#FFA150'}}
-                />
+                <div style={{height: '500px'}}>
+                    <Container
+                        type={'trb'}
+                        top={<div>top</div>}
+                        right={<div>right</div>}
+                        bottom={<div>bottom</div>}
+                        topStyle={{backgroundColor: '#1E80FF'}}
+                        rightStyle={{backgroundColor: '#86909C'}}
+                        bottomStyle={{backgroundColor: '#FFA150'}}
+                    />
+                </div>
             </CodeBox>
             <APITable data={apiData} />
         </div>
