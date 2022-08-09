@@ -22,6 +22,10 @@
       & > .para-body-right {
         flex: 1;
         overflow: auto;
+
+        & > .para-container-right {
+          height: 100%;
+        }
       }
 
       & > .para-container-left {
@@ -56,6 +60,12 @@
   &.ltrb {
     & > .para-body {
       flex: 1;
+      display: flex;
+      flex-direction: column;
+
+      & > .para-container-right {
+        flex: 1;
+      }
     }
 
     & > .para-container-left {
@@ -65,7 +75,11 @@
 
   // 上 中 下
   &.trb {
+    flex-direction: column;
 
+    & > .para-container-right {
+      flex: 1;
+    }
   }
 
   // test
