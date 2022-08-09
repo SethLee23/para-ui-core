@@ -27,7 +27,6 @@
   }
 }
 
-
 @mixin disableBtn {
   &[disabled] {
     color: $D3;
@@ -40,6 +39,19 @@
     &:hover {
       background-color: $B8;
     }
+  }
+}
+
+@mixin btnLinkDisabled {
+  color: $D3;
+  background-color: $B8;
+  border: 1px solid $B6;
+  box-shadow: none;
+  cursor: default;
+  pointer-events: none;
+
+  &:hover {
+    background-color: $B8;
   }
 }
 
@@ -107,6 +119,10 @@
       box-shadow: none;
     }
 
+    &.paraui-button-link-disabled {
+      @include btnLinkDisabled;
+    }
+
     @include disableBtn;
 
     &.paraui-button-dangerous {
@@ -126,6 +142,10 @@
       border-color: $B4;
       background-color: $B10;
       box-shadow: none;
+    }
+
+    &.paraui-button-link-disabled {
+      @include btnLinkDisabled;
     }
 
     @include disableBtn;
@@ -151,6 +171,10 @@
       color: $B2;
       background-color: transparent;
       box-shadow: none;
+    }
+
+    &.paraui-button-link-disabled {
+      @include btnLinkDisabled;
     }
 
     &[disabled] {
@@ -220,6 +244,10 @@
       box-shadow: none;
     }
 
+    &.paraui-button-link-disabled {
+      @include btnLinkDisabled;
+    }
+
     @include disableBtn;
 
     &.paraui-icon-button-dangerous {
@@ -241,6 +269,10 @@
       background-color: $B10;
     }
 
+    &.paraui-button-link-disabled {
+      @include btnLinkDisabled;
+    }
+
     @include disableBtn;
 
     &.paraui-icon-button-dangerous {
@@ -260,6 +292,15 @@
     &:hover {
       color: $B2;
       background-color: transparent;
+    }
+
+    &.paraui-button-link-disabled {
+      pointer-events: none;
+      color: $D3;
+
+      &:hover {
+        background-color: transparent;
+      }
     }
 
     &[disabled] {

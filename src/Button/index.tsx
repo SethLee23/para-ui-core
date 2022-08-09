@@ -38,6 +38,10 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<any> {
     endIcon?: React.ReactNode;
     /** 前置图标 */
     startIcon?: React.ReactNode;
+    /** 点击跳转的地址，指定此属性 button 的行为和 a 链接一致 */
+    href?: string;
+    /** target */
+    target?: string;
 
     [name: string]: any;
 }
@@ -63,6 +67,10 @@ export interface IconButtonProps extends React.ButtonHTMLAttributes<any> {
     disabled?: boolean;
     /** content */
     children?: React.ReactNode;
+    /** 点击跳转的地址，指定此属性 button 的行为和 a 链接一致 */
+    href?: string;
+    /** target */
+    target?: string;
 
     [name: string]: any;
 }
@@ -81,9 +89,13 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
         toolTipTitle = '',
         TooltipProps,
         danger = false,
+        href,
+        target,
         ...restProps
     } = props;
+
     const [hasLoading, setHasLoading] = useState<boolean>(false);
+    const isLinkBtn: boolean = 'href' in props;
 
     //cls
     const makeCls = () => {
@@ -92,9 +104,12 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
             `paraui-button-${variant}`,
             `paraui-button-${size}`,
             hasLoading && 'paraui-button-loading',
-            (danger && !disabled) && 'paraui-button-dangerous'
+            (danger && !disabled) && 'paraui-button-dangerous',
+            isLinkBtn && 'paraui-button-link',
+            isLinkBtn && disabled && 'paraui-button-link-disabled'
         );
     };
+
     //渲染按钮图标
     const renderBtnIcon = (pos: string) => {
         if (!hasLoading) {
@@ -112,6 +127,7 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
             return <span className={'paraui-button-icon paraui-button-icon-loading'}><LoadingOutlined/></span>;
         return null;
     };
+
     //tooltip title
     const generateTooltipTitle = () => {
         if (disabled && toolTipTitle) {
@@ -120,14 +136,26 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
         }
         return toolTipTitle;
     };
+
     //按钮
-    const renderButton = (
-        <button {...restProps} disabled={disabled} type="button" className={makeCls()}>
-            {renderBtnIcon('start')}
-            {children && <span className={'paraui-button-label'}>{children}</span>}
-            {renderBtnIcon('end')}
-        </button>
-    );
+    const renderButton = () => {
+        if (isLinkBtn) {
+            return (
+                <a {...restProps} href={href} target={target} className={makeCls()}>
+                    {renderBtnIcon('start')}
+                    {children && <span className={'paraui-button-label'}>{children}</span>}
+                    {renderBtnIcon('end')}
+                </a>
+            );
+        }
+        return (
+            <button {...restProps} disabled={disabled} type="button" className={makeCls()}>
+                {renderBtnIcon('start')}
+                {children && <span className={'paraui-button-label'}>{children}</span>}
+                {renderBtnIcon('end')}
+            </button>
+        );
+    };
 
     useEffect(() => {
         setHasLoading(!!loading);
@@ -137,9 +165,9 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
     return (
         (disabled && toolTipTitle) ?
             <Tooltip {...TooltipProps} title={generateTooltipTitle()}>
-                <span className={'paraui-button--disabled'}>{renderButton}</span>
+                <span className={'paraui-button--disabled'}>{renderButton()}</span>
             </Tooltip>
-            : renderButton
+            : renderButton()
     );
 };
 
@@ -155,9 +183,27 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
         loading = false,
         TooltipProps,
         danger = false,
+        href,
+        target,
         ...restProps
     } = props;
+
     const [hasLoading, setHasLoading] = useState<boolean>(false);
+    const isLinkBtn: boolean = 'href' in props;
+
+    //cls
+    const makeCls = () => {
+        return clsx(
+            'paraui-button paraui-icon-button',
+            className,
+            `paraui-icon-button-${variant}`,
+            `paraui-icon-button-${size}`,
+            hasLoading && 'paraui-icon-button-loading',
+            (danger && !disabled) && 'paraui-icon-button-dangerous',
+            isLinkBtn && 'paraui-button-link',
+            isLinkBtn && disabled && 'paraui-button-link-disabled'
+        );
+    };
 
     //tooltip title
     const generateTooltipTitle = () => {
@@ -167,6 +213,7 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
         }
         return toolTipTitle;
     };
+
     //渲染图标
     const renderIcon = () => {
         if (!hasLoading) return children;
@@ -176,21 +223,23 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
         }
         return <span className={'loading-icon'}><LoadingOutlined/></span>;
     };
+
     //icon button
-    const renderIconButton = (
-        <button {...restProps} disabled={disabled} type="button"
-                className={
-                    clsx(
-                        'paraui-button paraui-icon-button',
-                        className,
-                        `paraui-icon-button-${variant}`,
-                        `paraui-icon-button-${size}`,
-                        hasLoading && 'paraui-icon-button-loading',
-                        (danger && !disabled) && 'paraui-icon-button-dangerous'
-                    )}>
-            {renderIcon()}
-        </button>
-    );
+    const renderIconButton = () => {
+        if (isLinkBtn) {
+            return (
+                <a {...restProps} href={href} target={target} className={makeCls()}>
+                    {renderIcon()}
+                </a>
+            );
+        }
+        return (
+            <button {...restProps} disabled={disabled} type="button"
+                    className={makeCls()}>
+                {renderIcon()}
+            </button>
+        );
+    };
 
     useEffect(() => {
         setHasLoading(!!loading);
@@ -202,9 +251,10 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
                 key={+hasLoading}
                 {...TooltipProps}
                 title={generateTooltipTitle()}>
-                {disabled ? <span className={'paraui-button--disabled'}>{renderIconButton}</span> : renderIconButton}
+                {disabled ?
+                    <span className={'paraui-button--disabled'}>{renderIconButton()}</span> : renderIconButton()}
             </Tooltip>
-            : renderIconButton
+            : renderIconButton()
     );
 };
 

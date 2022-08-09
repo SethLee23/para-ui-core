@@ -577,6 +577,8 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
             }
         );
 
+        console.log(reqOpts)
+
         return (
             <div className={treeCls}>
                 <Tree
