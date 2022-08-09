@@ -7,6 +7,8 @@ import Table from '../Table';
 import Tree, {DataNode} from '../Tree';
 import Button from "../Button";
 import Dropdown from '../Dropdown';
+import Popover from '../Popover';
+import AutoTips from '../AutoTips';
 import {ComboSelectProps, SelectedOptions, TreeNodeProps, SelectOpt} from './interface';
 import clsx from "clsx";
 import {getReplaceField, toArray, isRemoteLoad, getOverlaySize} from './utils';
@@ -88,6 +90,8 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     const [fullPath, setFullPath] = useState<TreeNodeProps | null>(null); //路径
     const [hasAllClear, setHasAllClear] = useState<boolean>(false); //显示清除按钮
     const [inRefresh, setInRefresh] = useState<number>(0); //内部刷新组件
+    const [openMore, setOpenMore] = useState<boolean>(false); //显示更过选中
+    const [moreTagList, setMoreTagList] = useState<SelectedOptions>([]); //更多tag列表
     const originValueRef = useRef<SelectedOptions>([]); // 保存value
     const hasPopup = useRef<boolean>(false); //显示弹框标识
     const popUpNodeRef = useRef<HTMLDivElement>(); //popup dom
@@ -128,6 +132,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     const clearSelectorData = () => {
         setCheckKeys([]);
         setCheckList([]);
+        setMoreTagList([]);
     };
 
     //处理选中
@@ -277,12 +282,6 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         setFullPath(info.node);
     };
 
-    //渲染placeholder
-    const renderPlaceholder = () => {
-        return (!checkList?.length &&
-            <span className={'paraui-comboselect-placeholder'}>{placeholder ?? intl({id: 'pleaseSelect'})}</span>);
-    };
-
     //渲染搜索
     const renderSearch = () => {
         const {width, minWidth, maxWidth} = setPopoverWH();
@@ -344,7 +343,15 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         evt.stopPropagation();
         clearSelectorData();
         handlePopoverClose(null);
+        setOpenMore(false);
         onChange?.(checkable ? [] : {});
+    };
+
+    //显示更多
+    const handleOpenMore = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        setOpenMore(true);
+        handlePopoverClose(null);
     };
 
     //暴露给外部的行为
@@ -419,13 +426,17 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
             if (checkList.length > maxCount) {
                 overList = checkList.slice(maxCount); //超出
                 realShowList = checkList.slice(0, maxCount);
+                setMoreTagList(overList);
+            } else {
+                setMoreTagList([]);
+                setOpenMore(false);
             }
         }
         //超出tag渲染
         const renderOverTag = () => {
             return (
-                overList?.length ? <div className={'paraui-comboselect-overflow-item'} key={Math.random()}>
-                        <span className={'paraui-comboselect-item'}>
+                overList?.length ? <div className={'paraui-comboselect-overflow-item'}>
+                        <span className={'paraui-comboselect-item'} onClick={handleOpenMore}>
                             <span className={'paraui-comboselect-item-content'}>
                                 {`+${overList?.length}`}
                             </span>
@@ -605,7 +616,12 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                                 <CloseCircle/>
                                 </span>
             }
-            {renderPlaceholder()}
+            {
+                !checkList?.length &&
+                <span className={'paraui-comboselect-placeholder'}>
+                    {placeholder ?? intl({id: 'pleaseSelect'})}
+                </span>
+            }
         </div>
     );
 
@@ -651,6 +667,39 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
             </div>
         );
     };
+    //popover 渲染更多节点
+    const renderPopoverMore = () => {
+        const generateMoreTag = () => {
+            if (!moreTagList?.length) return null;
+            return moreTagList.map((item: SelectOpt, idx: number) => {
+                return (
+                    <div className="paraui-comboselect-more-item" key={idx}>
+                        <span className="paraui-comboselect-more-item-text">
+                            <AutoTips>
+                                {item[outputTitle]}
+                            </AutoTips>
+                        </span>
+                        <span className={'paraui-comboselect-more-item-remove'}
+                              onClick={(e: React.MouseEvent) => handleRemoveTagClick(e, item)}
+                        >
+                            <CloseIcon/>
+                        </span>
+                    </div>
+                );
+            });
+        };
+
+        return (
+            <div className="paraui-comboselect-more-wrapper">
+                <span className="paraui-comboselect-more-title">
+                    <span>{intl({id: 'selected'})}{` ( ${moreTagList.length} )`}</span>
+                </span>
+                <div className={"paraui-comboselect-more-content"}>
+                    {generateMoreTag()}
+                </div>
+            </div>
+        );
+    };
 
     //popover 模式
     const popoverMemo = useMemo(() => {
@@ -662,10 +711,19 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                       overlayClassName={clsx('paraui-comboselect-popover', popoverClassName)}
                       getPopupContainer={getPopupContainer}
             >
-                {comboSelectorInput}
+                <Popover
+                    visible={openMore}
+                    destroyTooltipOnHide={true}
+                    placement="rightTop"
+                    content={renderPopoverMore()}
+                    onVisibleChange={() => setOpenMore(false)}
+                    overlayClassName={'paraui-comboselect-more-popover'}
+                >
+                    {comboSelectorInput}
+                </Popover>
             </Dropdown>
         );
-    }, [open, checkKeys, inputValue, refresh, params, fullPath, inRefresh, hasAllClear, helperText, language, locale]);
+    }, [open, checkKeys, inputValue, refresh, params, fullPath, inRefresh, hasAllClear, helperText, language, locale, openMore, moreTagList]);
 
     return (
         <div className={makeSelectCls()} style={style}>
