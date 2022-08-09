@@ -111,7 +111,7 @@ const apiData: RowsData = [
         name: 'trigger',
         desc: '触发行为',
         type: `hover | focus | click | contextMenu`,
-        default: 'hover'
+        default: 'click'
     },
     {
         name: 'onVisibleChange',

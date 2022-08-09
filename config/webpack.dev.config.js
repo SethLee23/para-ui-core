@@ -19,7 +19,7 @@ tsconfig.include = [
     "docs"
 ];
 delete tsconfig.compilerOptions.rootDir;
-fs.outputFile('tsconfig.json', JSON.stringify(tsconfig, null, 2));
+fs.outputFileSync('tsconfig.json', JSON.stringify(tsconfig, null, 2));
 
 const webpackDevConfig = {
     mode: isDevEnv ? 'development' : 'production',
@@ -70,15 +70,10 @@ const webpackDevConfig = {
             {
                 test: /\.(css|sass|scss)$/,
                 use: [
-                    {
-                        loader: MiniCssExtractPlugin.loader
-                    },
                     // {
-                    //     loader: 'style-loader',
-                    //     options: {
-                    //         insert: 'body'
-                    //     }
+                    //     loader: MiniCssExtractPlugin.loader
                     // },
+                    'style-loader',
                     'css-loader',
                     'sass-loader'
                 ]

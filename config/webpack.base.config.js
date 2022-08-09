@@ -2,21 +2,21 @@
 const path = require('path');
 // const fs = require('fs-extra');
 const TerserPlugin = require('terser-webpack-plugin');
-// const ReactRefreshWebpackPlugin = require('@pmmmwh/react-refresh-webpack-plugin');
+const ReactRefreshWebpackPlugin = require('@pmmmwh/react-refresh-webpack-plugin');
 // const webpack = require('webpack');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const baseConfig = {
     plugins: [
-        new MiniCssExtractPlugin(
-            {
-                filename: '[name]/style/index.css',
-                // chunkFilename: '[id].css',
-                ignoreOrder: true
-            }
-        )
+        // new MiniCssExtractPlugin(
+        //     {
+        //         filename: '[name]/style/index.css',
+        //         // chunkFilename: '[id].css',
+        //         ignoreOrder: true
+        //     }
+        // ),
         // new HtmlWebpackPlugin({template: path.resolve(__dirname, 'public/index.html')}),
         // new webpack.HotModuleReplacementPlugin(),
-        // new ReactRefreshWebpackPlugin(),
+        new ReactRefreshWebpackPlugin(),
     ],
     resolve: {
         extensions: ['.tsx', '.ts', '.js'],
@@ -26,7 +26,7 @@ const baseConfig = {
     },
     optimization: {
         splitChunks: {
-          chunks: 'async',
+            chunks: 'async',
         },
         minimize: false,
         minimizer: [

@@ -1,0 +1,181 @@
+/**
+ * @author linhd
+ * @date 2022/7/21 10:13 AM
+ * @description 节点
+ */
+import React, {FunctionComponent, ReactNode, useState, useRef} from 'react';
+import Radio from '../../Radio';
+import Checkbox from '../../Checkbox';
+import Popover from "../../Popover";
+import Loading from '../../Loading';
+import Close from "@para-ui/icons/Close";
+import {SelectorNodeProps} from '../interface';
+import './index.scss';
+
+const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeProps) => {
+    const {
+        className,
+        style,
+        nodeMode = 'branch',
+        useCase = 'view',
+        img,
+        selectMode,
+        mainTitle,
+        subTitle,
+        tag,
+        detail,
+        detailRender,
+        child,
+        close,
+        checked,
+        indeterminate,
+        disabled,
+        onLevel,
+        onSelect,
+        onClose
+    } = props
+
+    const [detailDom, setDetailDom] = useState<ReactNode>(); // 详情内容
+    const [detailDomLoading, setDetailDomLoading] = useState<boolean>(false); // 详情loading
+    const detailRef = useRef<any>();
+
+    /** 点击节点 */
+    const onClickNode = () => {
+        if (disabled) return;
+        onSelect && onSelect();
+    }
+
+    /** 点击下级 */
+    const onLevelBtn = (e: React.MouseEvent<HTMLSpanElement>) => {
+        e.stopPropagation();
+        if (disabled) return;
+        onLevel && onLevel();
+    }
+
+    /** 点击详情 */
+    const onClickDetail = (e: React.MouseEvent<HTMLSpanElement>) => {
+        e.stopPropagation();
+    }
+
+    /** 点击× */
+    const onCloseCom = (e: React.MouseEvent<HTMLSpanElement>) => {
+        e.stopPropagation();
+        onClose && onClose();
+    }
+
+    /** 详情显示隐藏 */
+    const onVisibleChange = async (bol: boolean) => {
+        if (!detailRender) return;
+        setDetailDomLoading(false);
+        if (!bol) return setDetailDom(null);
+        setDetailDomLoading(true);
+        detailRef.current && detailRef.current.classList.add('paraui-selector-detail-popover-content-loading');
+        const Dom: ReactNode = await detailRender();
+        detailRef.current && detailRef.current.classList.remove('paraui-selector-detail-popover-content-loading');
+        setDetailDomLoading(false);
+        setDetailDom(Dom);
+    }
+
+    /** 处理头像 */
+    const handImg = () => {
+        if (!img) return null;
+        let imgDom: ReactNode = img;
+        if (typeof img === "string") imgDom = <img src={img} />
+        return (
+            <span className="node-img">{imgDom}</span>
+        )
+    }
+
+    /** 处理选择框 */
+    const handSelectDom = () => {
+        if (selectMode === 'radio') return <Radio size={"small"} checked={checked} disabled={disabled} />;
+        if (selectMode === 'check') return <Checkbox size={"small"} checked={checked} disabled={disabled}
+            indeterminate={indeterminate} />;
+        return null;
+    }
+
+    /** 处理详情弹窗 */
+    const handDetailDom = () => {
+        return (
+            <div className="paraui-selector-detail-popover-content" ref={detailRef}>
+                {detailDom}
+                {detailDomLoading && <Loading />}
+            </div>
+        )
+    }
+
+    /** 处理详情 */
+    const handDetail = () => {
+        if (!detail) return null;
+        return (
+            <Popover
+                content={handDetailDom()}
+                trigger={'hover'}
+                placement={'bottomRight'}
+                onVisibleChange={onVisibleChange}
+            >
+                <span className="detail" onClick={onClickDetail}>详情</span>
+            </Popover>
+        )
+    }
+
+    /** 处理标签内容 */
+    const handNodeLeft = () => {
+        if (nodeMode === 'branch') {
+            return (
+                <>
+                    {mainTitle && <span className="main-title">{mainTitle}</span>}
+                    {subTitle && <span className="sub-title">{subTitle}</span>}
+                    {tag && <span className="tag">{tag}</span>}
+                </>
+            )
+        }
+        if (nodeMode === 'leaf') {
+            return (
+                <div className="title-box">
+                    <div className="main-title-box">
+                        {mainTitle && <span className="main-title">{mainTitle}</span>}
+                        {tag && <span className="tag">{tag}</span>}
+                    </div>
+                    {subTitle && <div className="sub-title">{subTitle}</div>}
+                </div>
+            )
+        }
+    }
+
+    /** 处理className */
+    const handClass = () => {
+        let str: string = 'paraui-selector-node';
+        str += ' paraui-selector-node-' + useCase;
+        str += ' paraui-selector-node-' + nodeMode;
+        if (disabled) str += ' paraui-selector-node-disabled';
+        if (className) str += ' ' + className;
+        return str;
+    }
+
+    return (
+        <div
+            className={handClass()}
+            style={style}
+            onClick={onClickNode}
+        >
+            <div className="paraui-selector-node-left">
+                {/* 选择框 */}
+                {handSelectDom()}
+                {/* 图片 */}
+                {handImg()}
+                {/* 内容 */}
+                {handNodeLeft()}
+            </div>
+            <div className="paraui-selector-node-right">
+                {handDetail()}
+                {detail && child && <span className="line"></span>}
+                {child && <span className="lower-child" onClick={onLevelBtn}>下级</span>}
+                {detail && close && <span className="line"></span>}
+                {close && <span className="close" onClick={onCloseCom}><Close /></span>}
+            </div>
+        </div>
+    )
+}
+
+export default SelectorNode;

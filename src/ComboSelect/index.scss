@@ -258,6 +258,7 @@
       }
 
       &-input {
+        width: 100%;
         flex: auto;
         margin-left: 10px;
         border: none;
@@ -383,6 +384,59 @@
           .paraui-tree-node-content-wrapper {
             &::after {
               display: none;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  //更多popover
+  &-more-popover {
+    padding-left: 12px;
+
+    .paraui-comboselect-more-wrapper {
+      width: 300px;
+      padding: 12px;
+
+      .paraui-comboselect-more {
+
+        &-title {
+          display: block;
+          margin-bottom: 5px;
+          font-size: $smallest;
+          color: $D2;
+        }
+
+        &-content {
+          max-height: 300px;
+          overflow-y: auto;
+        }
+
+        &-item {
+          display: flex;
+          align-items: center;
+          height: 36px;
+          font-size: $small;
+          color: $D1;
+
+          &-text {
+            display: inline-block;
+            max-width: calc(100% - 25px);
+          }
+
+          &-remove {
+            display: inline-flex;
+            margin-left: auto;
+
+            .paraui-icon {
+              font-size: 20px;
+              color: $D1;
+              cursor: pointer;
+
+              &:hover {
+                color: $A5;
+              }
             }
           }
         }

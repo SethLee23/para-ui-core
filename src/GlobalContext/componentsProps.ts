@@ -8,6 +8,7 @@ import {TextFieldProps} from "../TextField";
 import {TableProps} from "../Table/interface";
 import {EmptyProps} from "../Empty";
 import {QueryingProps} from "../Querying";
+import {SelectorProps} from "../Selector/interface";
 
 interface ComponentsProps {
     Select?: Partial<SelectProps>;
@@ -15,6 +16,7 @@ interface ComponentsProps {
     Table?: Partial<TableProps>;
     Empty?: Partial<EmptyProps>;
     Querying?: Partial<QueryingProps>;
+    Selector?: Partial<SelectorProps>
 
     [name: string]: any;
 }

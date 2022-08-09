@@ -29,8 +29,6 @@ interface TableConstDataProps {
     headDataJson?: any;
     /** loading定时器 */
     loadingTimer?: any;
-    /** 请求loading定时器 */
-    reqLoadingTimer?: any;
 }
 
 const Table: FunctionComponent<TableProps> = (props: TableProps) => {
@@ -123,7 +121,6 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         return () => {
             clearTimeout(constData.reqTimer);
             clearTimeout(constData.loadingTimer);
-            clearTimeout(constData.reqLoadingTimer)
             window.removeEventListener('resize', changeResize);
         }
     }, [])
@@ -217,6 +214,7 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
     // 表格数据获取赋值
     useEffect(() => {
         clearTimeout(constData.reqTimer);
+        if (url) Cancel(reqId);
         constData.reqTimer = setTimeout(() => {
             constData.initReq = true;
             if (url) {
@@ -512,13 +510,8 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
      * @param obj {ReqProps} 请求信息
      */
     const requestData = async (obj: ReqProps) => {
-        Cancel(reqId);
-        // 因为cancel掉以后,上一个接口err回来会取消loading,用setTimeout把事件推迟
-        clearTimeout(constData.reqLoadingTimer)
-        constData.reqLoadingTimer = setTimeout(() => {
-            if (props.loading === undefined) setLoadState(true);
-        })
         obj.uuid = reqId;
+        if (props.loading === undefined) setLoadState(true);
         let {data, err}: any = await requestFunc(obj);
         if (err) {
             if (props.loading === undefined) setLoadState(false);

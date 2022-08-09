@@ -584,9 +584,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         if (checkStrictly) {
             tCheckedKeys = {checked: inCheckedKeys, halfChecked: halfCheckedKeys.current};
         }
-        if (props.onMounted) {
-            props.onMounted();
-        }
+
         return (
             <RcTree
                 itemHeight={20}

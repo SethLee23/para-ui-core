@@ -1,3 +1,16 @@
+## 版本: 3.0.1
+
+     para-ui/core@3.0.1 发布
+        【PageHeader】 导航栏页头修改用户名行高,让内容不被遮挡
+        【Table】 修改表格请求多次发送loading在safari不正常
+        【Table】 提高表格loading组件层级为100,防止在表格中使用,固定列被遮挡
+        【Table】修复表格表头显示列,复选框safari不对齐问题
+        【Selector】增加空状态
+        【TextField】增加搜索空状态
+        【Button】增加 a 链接行为
+        【Button.IconButton】增加 a 链接行为
+        【ComboSelect】超出最大Tag显示数，超出部分弹出显示
+
 ## 版本: 3.0.0
 
      para-ui/core@3.0.0 发布
@@ -334,7 +347,6 @@
         【ComboSelect】解决超出屏幕时，上下闪动问题
         【ComboSelect】解决数据为空时，频繁刷新问题
         【ComboSelect】解决表格搜索模式时，多个滚动条问题
-        【Tree】增加onMounted属性，非空挂载完成回调
         【ToggleButtonGroup】增加文字类型和样式
         【MultiBox】修改下边距过大
         【SingleBox】修改下边距过大

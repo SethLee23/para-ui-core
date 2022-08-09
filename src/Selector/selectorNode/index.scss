@@ -1,0 +1,255 @@
+@import "../../Styles/theme";
+
+.paraui-selector-node {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+
+  @mixin tag-style {
+    color: $A5;
+    white-space: nowrap;
+    padding: 0 4px;
+    cursor: pointer;
+    height: 24px;
+    line-height: 24px;
+    border-radius: 2px;
+  }
+
+  &:hover {
+    background-color: $B8;
+  }
+
+  // 分支 / 叶子 公用
+  & > .paraui-selector-node-left {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    overflow: hidden;
+    padding-right: 16px;
+
+    & > .paraui-radio {
+      margin-right: 8px;
+      display: flex;
+      align-items: center;
+
+      .paraui-radio-box {
+        top: 0;
+      }
+    }
+
+    & > .paraui-check-box {
+      margin-right: 8px;
+      display: flex;
+      align-items: center;
+
+      .paraui-checkbox-box {
+        top: 0;
+      }
+    }
+
+    & > .node-img {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      margin-right: 8px;
+
+      img {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+      }
+    }
+  }
+
+  // 分支
+  &.paraui-selector-node-branch {
+    height: 36px;
+    padding: 0 16px;
+
+    & > .paraui-selector-node-left {
+      & > .main-title {
+        font-size: 14px;
+        color: $D1;
+        white-space: nowrap;
+        height: 20px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      & > .sub-title {
+        margin-left: 8px;
+        font-size: 14px;
+        color: $D3;
+        white-space: nowrap;
+        height: 20px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      & > .tag {
+        margin-left: 8px;
+        background-color: $B5;
+        color: $A5;
+        border-radius: 2px;
+        font-size: 12px;
+        padding: 0px 6px;
+        white-space: nowrap;
+        height: 17px;
+      }
+    }
+  }
+
+  // 叶子节点
+  &.paraui-selector-node-leaf {
+    padding: 6px 16px;
+    height: 48px;
+
+    & > .paraui-selector-node-left {
+      & > .title-box {
+        flex: 1;
+        overflow: hidden;
+
+        & > .main-title-box {
+          display: flex;
+          white-space: nowrap;
+
+          & > .main-title {
+            font-size: 14px;
+            color: $D1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+
+          & > .tag {
+            margin-left: 8px;
+            background-color: $B5;
+            color: $A5;
+            border-radius: 2px;
+            font-size: 12px;
+            padding: 1px 6px;
+            white-space: nowrap;
+          }
+        }
+
+        & > .sub-title {
+          font-size: 12px;
+          color: $D3;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+    }
+  }
+
+  // 分支 / 叶子 公用
+  & > .paraui-selector-node-right {
+    display: flex;
+    align-items: center;
+    height: 100%;
+
+    & > .detail {
+      font-size: 14px;
+      @include tag-style;
+
+      &:hover {
+        background-color: $B5;
+      }
+    }
+
+    & > .line {
+      border-left: 1px solid $B7;
+      margin: 0 8px;
+      content: '';
+      display: inline-block;
+      height: 12px;
+    }
+
+    & > .lower-child {
+      font-size: 14px;
+      @include tag-style;
+
+      &:hover {
+        background-color: $B5;
+      }
+    }
+
+    & > .close {
+      display: flex;
+      align-items: center;
+      @include tag-style;
+
+      &:hover {
+        background-color: $B5;
+
+        & > svg {
+          color: $A5;
+        }
+      }
+
+      & > svg {
+        font-size: 16px;
+        color: $D2;
+      }
+    }
+  }
+
+  // 分支 / 叶子 公用
+  &.paraui-selector-node-edit {
+    & > .paraui-selector-node-right {
+      & > .detail, & > .lower-child {
+        color: $D2;
+
+        &:hover {
+          color: $A5;
+        }
+      }
+    }
+  }
+
+  // 禁用
+  &.paraui-selector-node-disabled {
+    cursor: not-allowed;
+
+    // 分支
+    &.paraui-selector-node-branch {
+      & > .paraui-selector-node-left {
+        & > .main-title {
+          color: $D3;
+        }
+      }
+    }
+
+    // 叶子节点
+    &.paraui-selector-node-leaf {
+      & > .paraui-selector-node-left {
+        & > .title-box {
+          & > .main-title-box {
+            & > .main-title {
+              color: $D3;
+            }
+          }
+        }
+      }
+    }
+
+    // 分支 / 叶子 公用
+    & > .paraui-selector-node-right {
+
+      & > .lower-child {
+        cursor: not-allowed;
+        color: $D3;
+      }
+    }
+  }
+}
+
+// 分支 / 叶子 公用
+.paraui-selector-detail-popover-content {
+  &.paraui-selector-detail-popover-content-loading {
+    min-width: 100px;
+    min-height: 50px;
+  }
+}

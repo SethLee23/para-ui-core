@@ -1,7 +1,7 @@
 {
   "name": "@para-ui/core",
   "private": false,
-  "version": "3.0.0",
+  "version": "3.0.1",
   "main": "./index.js",
   "typings": "./index.d.ts",
   "description": "Powered by Para FED",
@@ -11,12 +11,12 @@
     "ci": "npm ci --unsafe-perm && npm run build",
     "start": "node run dev && webpack serve --mode=development --config=./config/webpack.dev.config.js",
     "build:docs": "node run && webpack --config=./config/webpack.dev.config.js",
-    "build": "rm -rf lib && rollup -c",
+    "build": "rm -rf dist && rollup -c",
     "npm:publish": "./publish.sh"
   },
   "dependencies": {
-    "@para-ui/core": "^2.0.9",
-    "@para-ui/icons": "^2.1.15",
+    "@para-ui/core": "^3.0.0",
+    "@para-ui/icons": "^3.0.0",
     "@paraview/lib": "^2.0.3",
     "clsx": "1.1.1",
     "dayjs": "^1.11.3",

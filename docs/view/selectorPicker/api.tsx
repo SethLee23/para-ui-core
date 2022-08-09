@@ -1,0 +1,102 @@
+/**
+ * @author Hanz
+ * @date 2022/1/24 下午4:32
+ * @description button api
+ */
+import {RowsData} from '../../components/apiTable';
+
+const apiData: RowsData = [
+    {
+        name: 'className',
+        desc: 'className',
+        type: 'string'
+    },
+    {
+        name: 'style',
+        desc: 'style',
+        type: 'React.CSSProperties'
+    },
+    {
+        name: 'label',
+        desc: 'label',
+        type: 'string',
+    },
+    {
+        name: 'labelTooltip',
+        desc: 'label 提示信息',
+        type: 'LabelTooltipProps',
+    },
+    {
+        name: 'required',
+        desc: '是否必填',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'error',
+        desc: '错误状态',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'disabled',
+        desc: '禁用选择器',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'helperText',
+        desc: '辅助文本',
+        type: 'boolean',
+    },
+    {
+        name: 'placeholder',
+        desc: `占位符`,
+        type: 'string',
+        default: '请选择'
+    },
+    {
+        name: 'multiple',
+        desc: '是否多选',
+        type: `boolean`,
+        default: 'false'
+    },
+    {
+        name: 'maxCount',
+        desc: '最大显示tag数',
+        type: `number`,
+    },
+    {
+        name: 'allowClear',
+        desc: '支持清楚',
+        type: `boolean`,
+        default: 'false'
+    },
+    {
+        name: 'value',
+        desc: '选中value',
+        type: `Record<string,any>[] | Record<string,any>`
+    },
+    {
+        name: 'defaultValue',
+        desc: '默认值',
+        type: `Record<string,any>[] | Record<string,any>`
+    },
+    {
+        name: 'onClear',
+        desc: '清除时回调',
+        type: `() => void`
+    },
+    {
+        name: 'onChange',
+        desc: '值变化时触发',
+        type: `(val: Record<string, any>[] | Record<string, any> | null, node: Record<string, any>, rowData: Record<string, any>) => void`
+    },
+    {
+        name: 'selectorProps',
+        desc: '选择器属性，参考Selector组件属性',
+        type: `Omit<SelectorProps, 'layout' | 'disabled' | 'value' | 'defaultValue' | 'disabled' | 'onChange' | 'selectMode'>;`
+    },
+];
+
+export default apiData;

@@ -253,10 +253,12 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     align="center"
                     className={handCls()}
                 >
-                    <Checkbox
-                        indeterminate={indeterminate}
-                        checked={checked}
-                        onChange={onSelectAll} />
+                    <div className='table-header-box'>
+                        <Checkbox
+                            indeterminate={indeterminate}
+                            checked={checked}
+                            onChange={onSelectAll} />
+                    </div>
                 </TableCell>
             )
         }
@@ -528,7 +530,9 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         className={handCls()}
                         onClick={clickShowColums}
                     >
-                        <Panel />
+                        <div className='table-header-box'>
+                            <Panel />
+                        </div>
                     </TableCell>
                 </Popover>
             )
