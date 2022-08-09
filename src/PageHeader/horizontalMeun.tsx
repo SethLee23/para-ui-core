@@ -42,10 +42,10 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
      */
     const mouseEnterItem = (item: MenuChildrenProps, index: number) => (e: any) => {
         // 防止火狐浏览器一直重绘,死循环,不触发点击事件了
-        if (timerJson.lastItem && timerJson.lastItem.path === item.path) {
+        /*if (timerJson.lastItem && timerJson.lastItem.path === item.path) {
             return;
         }
-        timerJson.lastItem = item;
+        timerJson.lastItem = item;*/
         ((event: any) => {
             clearTimeout(timerJson.leaveTimer);
             timerJson.leaveTimer = setTimeout(() => {
