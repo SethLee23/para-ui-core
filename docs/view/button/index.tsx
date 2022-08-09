@@ -3,7 +3,16 @@ import CodeBox from '../../components/codeBox';
 import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {btnType, btnWithIcon, btnSize, btnWithLoading, btnDisabled, btnDanger, splitButton} from './codeString';
+import {
+    btnType,
+    btnWithIcon,
+    btnSize,
+    btnWithLoading,
+    btnDisabled,
+    btnDanger,
+    splitButton,
+    linkBtnType
+} from './codeString';
 import apiData, {splitApiData} from './api';
 import Search from "@para-ui/icons/Search";
 import Off from "@para-ui/icons/Off";
@@ -27,6 +36,14 @@ const ParaButton: FunctionComponent = () => {
                 <Button variant="text">
                     text
                 </Button>
+            </CodeBox>
+            <CodeBox code={linkBtnType} title={'link 按钮'} description={'点击跳转，行为和 <a> 链接一致'}>
+                <Button variant="outlined" href={'http://fed.paraview.cn/fed'} target={'_blank'}>
+                    链接
+                </Button>
+                <Button.IconButton variant="outlined" toolTipTitle={'search'} href={'http://fed.paraview.cn/fed'}>
+                    <Search/>
+                </Button.IconButton>
             </CodeBox>
             <CodeBox code={btnWithIcon} title={'图标按钮'} description={'Button可嵌入图标组件，Button.IconButton为纯图标按钮'}>
                 <Button variant="contained" startIcon={<Search/>}>

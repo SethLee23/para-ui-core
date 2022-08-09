@@ -7,6 +7,9 @@
         【Table】修复表格表头显示列,复选框safari不对齐问题
         【Selector】增加空状态
         【TextField】增加搜索空状态
+        【Button】增加 a 链接行为
+        【Button.IconButton】增加 a 链接行为
+        【ComboSelect】超出最大Tag显示数，超出部分弹出显示
 
 ## 版本: 3.0.0
 

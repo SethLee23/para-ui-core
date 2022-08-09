@@ -4,4 +4,5 @@ export default {
     ok: '确定',
     fullPath: '完整路径',
     pleaseSelect: '请选择',
+    selected: '已选中',
 };

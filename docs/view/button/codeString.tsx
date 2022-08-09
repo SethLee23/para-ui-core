@@ -17,6 +17,18 @@ import Button from '@para-ui/core/Button';
 </Button>
 `;
 
+export const linkBtnType = `
+import Button from '@para-ui/core/Button';
+import Search from "@para-ui/icons/Search";
+
+<Button variant="outlined" href={'http://fed.paraview.cn/fed'} target={'_blank'}>
+    链接
+</Button>
+<Button.IconButton variant="outlined" toolTipTitle={'search'} href={'http://fed.paraview.cn/fed'}>
+    <Search/>
+</Button.IconButton>
+`;
+
 export const btnWithIcon = `
 import Button from '@para-ui/core/Button';
 import Search from "@para-ui/icons/Search";
