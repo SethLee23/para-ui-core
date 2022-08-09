@@ -231,7 +231,6 @@ const ParaComboSelect: FunctionComponent = () => {
                     TreeProps={{
                         treeData: listData
                     }}
-                    maxCount={3}
                     value={listValue}
                     onChange={onListChange}
                 />
@@ -288,6 +287,7 @@ const ParaComboSelect: FunctionComponent = () => {
                         treeData: listData
                     }}
                     maxCount={3}
+                    allowClear={true}
                 />
             </CodeBox>
 

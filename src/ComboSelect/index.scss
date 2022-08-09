@@ -397,12 +397,13 @@
 
     .paraui-comboselect-more-wrapper {
       width: 300px;
-      padding: 12px;
+      padding: 12px 0;
 
       .paraui-comboselect-more {
 
         &-title {
           display: block;
+          padding: 0 12px;
           margin-bottom: 5px;
           font-size: $smallest;
           color: $D2;
@@ -410,6 +411,7 @@
 
         &-content {
           max-height: 300px;
+          padding: 0 12px;
           overflow-y: auto;
         }
 
