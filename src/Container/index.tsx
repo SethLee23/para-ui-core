@@ -134,9 +134,9 @@ export const Container = (props: Props = {}) => {
                                 <div className={"para-container-right"} style={rightSty}>
                                     {right}
                                 </div>
-                                <div className={"para-container-bottom"} style={bottomSty}>
+                                {/*<div className={"para-container-bottom"} style={bottomSty}>
                                     {bottom}
-                                </div>
+                                </div>*/}
                             </div>
                         </div>
                     </div>
