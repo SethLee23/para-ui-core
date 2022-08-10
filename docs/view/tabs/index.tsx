@@ -3,6 +3,7 @@ import CodeBox from '../../components/codeBox';
 import Tabs from 'src/Tabs';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
+import RadioGroup from 'src/RadioGroup';
 import {
     basicTabs,
     disabledTabsItem,
@@ -14,7 +15,8 @@ import {
     trackTabs,
     tabsContainer,
     tabsWithConfirm,
-    tabsNewUsage
+    tabsNewUsage,
+    tabsPosition
 } from './codeString';
 import apiData, {tabPaneApi, tabPropsApi} from './api';
 import './index.scss';
@@ -187,6 +189,10 @@ const ParaTabs: FunctionComponent = () => {
     const handleNewChange = (key: string) => {
         console.log(key);
     };
+    const [place, setPlace] = React.useState<any>('left');
+    const onRadioChange = (val: string) => {
+        setPlace(val);
+    };
 
     return (
         <div className={'paraui-tabs-demo'}>
@@ -223,9 +229,35 @@ const ParaTabs: FunctionComponent = () => {
             </CodeBox>
             <CodeBox code={tabsScrollable} title={'滚动'} description={'可滚动容纳更多标签。'}>
                 <section style={{width: '500px'}}>
-                    <Tabs data={dataScroll} value={value}
-                          onChange={handleChange} variant={'scrollable'}/>
+                    <Tabs data={dataScroll} value={value} onChange={handleChange}/>
                 </section>
+            </CodeBox>
+            <CodeBox code={tabsPosition} title={'位置'} description={'有四个位置，tabPosition="left|right|top|bottom"。'}>
+                <RadioGroup
+                    list={[
+                        {
+                            label: 'left',
+                            name: 'left'
+                        },
+                        {
+                            label: 'right',
+                            name: 'right'
+                        },
+                        {
+                            label: 'top',
+                            name: 'top'
+                        },
+                        {
+                            label: 'bottom',
+                            name: 'bottom'
+                        }
+                    ]}
+                    onChange={onRadioChange}
+                    value={place}
+                />
+                <br/>
+                <br/>
+                <Tabs data={tabsData} tabPosition={place}/>
             </CodeBox>
             <CodeBox code={cardTabs} title={'卡片式页签'} description={'提供卡片式页签样式。'}>
                 <Tabs mode={'card'} data={tabsData} value={value} onChange={handleChange}/>
