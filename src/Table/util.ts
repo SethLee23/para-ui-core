@@ -72,8 +72,9 @@ export const getStringInNumber = (str: string | number) => {
 /**
  * 获取选择列localStorage
  * @param key {string} 键值
+ * @param num {number} 过期天数
  * */
-export const getLocalStorageSelectHead = (key: string): HeadLocalStorageItem => {
+export const getLocalStorageSelectHead = (key: string, num: number): HeadLocalStorageItem => {
     //debugger
     const headJsonStr: string = window.localStorage.getItem('_paraui_table_head') || '{}';
     const headJson: HeadLocalStorage = JSON.parse(headJsonStr);
@@ -90,6 +91,11 @@ export const getLocalStorageSelectHead = (key: string): HeadLocalStorageItem => 
         }
     }
     const headJsonItem: HeadLocalStorageItem = headJson[key];
+    // 重置过期时间
+    if (headJsonItem) {
+        headJsonItem.storageTime = new Date().getTime();
+        headJsonItem.validity = num * (60 * 60 * 24);
+    }
     return headJsonItem || {};
 }
 

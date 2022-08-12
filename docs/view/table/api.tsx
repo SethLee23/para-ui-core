@@ -28,7 +28,7 @@ const apiData: RowsData = [
     },
     {
         name: 'rememberColumns',
-        desc: '记住列,默认记住',
+        desc: '记住列,默认记住。加载表格的时候,获取本地储存的表格列信息,不过期,会重置过期时间。并且会删除掉已过期的其他表格记录本地表格列的信息。',
         type: 'boolean',
         default: 'true'
     },
