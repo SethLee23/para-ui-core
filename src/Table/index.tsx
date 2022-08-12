@@ -47,7 +47,8 @@ interface TableConstDataProps {
     loadingTimer?: any;
 }
 
-const Table: FunctionComponent<TableProps> = (props: TableProps) => {
+const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
+    const props: TableProps = useGlobalProps<TableProps>(propsInit, 'Table');
     const {
         url,
         ctx,
@@ -101,7 +102,7 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         style,
         beyondText = true,
         loading
-    } = useGlobalProps<TableProps>(props, 'Table');
+    } = props;
     const [pageCom, setPageCom] = useState<number | null>(null); // 页数
     const [pagePagination, setPagePagination] = useState<number | null>(null); // 分页显示的页数
     const [sizeCom, setSizeCom] = useState<number | null>(null); // 每页条数
@@ -375,12 +376,14 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
 
     /** 获取储存的表头列 */
     const getLocalStorageHeadCom = () => {
+        if (props.rememberColumns === false) return {} as HeadLocalStorageItem;
         const json: HeadLocalStorageItem = getLocalStorageSelectHead(getTableHeadKey());
         return json;
     }
 
     /** 设置本地表格列 */
     const setLocalStorageHeadCom = (headArr: HeadDataProps[]) => {
+        if (props.rememberColumns === false) return;
         const selectHeadJson = ArrayToObject('name', headArr);
         const dayNum: number = props.expirationTime ? props.expirationTime : 7;
         const json: HeadLocalStorageItem = {
