@@ -74,7 +74,8 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         optionRender,
         getOptionLabel,
         dropdownMatchSelectWidth = true,
-        getPopupContainer
+        getPopupContainer,
+        maxTagTextLength
     } = props;
 
     const {
@@ -168,11 +169,19 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         setInputValue(evt.target.value);
     };
 
+    //清空搜索值，重置搜索
+    const handleClearSearchValue = () => {
+        setInputValue('');
+        if (onSearch) return onSearch('');
+        searchKeyRef.current = '';
+        setInRefresh(Math.random());
+    };
+
     //输入框回车搜索
     const handleEnterSearch = (evt: React.KeyboardEvent<HTMLInputElement> | null, type?: 'enter' | 'click') => {
         const searchFn = () => {
             if (!onSearch) {
-                searchKeyRef.current = inputValue;
+                searchKeyRef.current = inputValue?.trim();
                 setInRefresh(Math.random());
             } else {
                 onSearch(inputValue);
@@ -295,6 +304,13 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                        onChange={handleInputChange}
                        value={inputValue}
                        onKeyUp={(evt: React.KeyboardEvent<HTMLInputElement>) => handleEnterSearch(evt, 'enter')}/>
+                {
+                    inputValue && (
+                        <span className={'paraui-comboselect-clear-icon'} onClick={handleClearSearchValue}>
+                            <CloseCircle/>
+                        </span>
+                    )
+                }
             </div>
         );
     };
@@ -448,6 +464,16 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         const renderTagItem = (item: SelectOpt) => {
             if (tagRender) return tagRender(item);
             const {disabled, closable = true} = item ?? {};
+            let displayLabel = item[outputTitle];
+            //限制tag文本长度
+            if (typeof maxTagTextLength === 'number') {
+                if (typeof displayLabel === 'string' || typeof displayLabel === 'number') {
+                    const strLabel = String(displayLabel);
+                    if (strLabel.length > maxTagTextLength) {
+                        displayLabel = `${strLabel.slice(0, maxTagTextLength)}...`;
+                    }
+                }
+            }
             return (
                 <span
                     className={clsx('paraui-comboselect-item',
@@ -457,7 +483,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                         }
                     )}>
                         <span className={'paraui-comboselect-item-content'}>
-                            {item[outputTitle]}
+                            {displayLabel}
                         </span>
                     {
                         closable === true && (

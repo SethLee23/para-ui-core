@@ -227,6 +227,11 @@ const apiData: RowsData = [
         default: 'true'
     },
     {
+        name: 'maxTagTextLength',
+        desc: '最大显示的tag文本长度',
+        type: 'number'
+    },
+    {
         name: 'onClose',
         desc: '选择器关闭时回调',
         type: '() => void'

@@ -143,4 +143,6 @@ export interface ComboSelectProps {
     dropdownMatchSelectWidth?: boolean | number;
     /** 浮层渲染容器，默认body */
     getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
+    /** 最大显示的 tag 文本长度 */
+    maxTagTextLength?: number;
 }
