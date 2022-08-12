@@ -9,16 +9,22 @@ import './index.scss';
 
 //标题属性
 interface TitleProps {
+    /** 标题 **/
     title: ReactNode;
+    /** 子标题 **/
     subTitle?: ReactNode;
+    /** 图标 **/
     icon?: ReactNode;
+    /** 链接 **/
     link?: {
         href: string;
         target?: string;
         onClick?: React.MouseEventHandler<HTMLElement>;
         children?: ReactNode;
     };
+    /** 尺寸，仅在 icon 存在时有效 **/
     size?: 'small' | 'medium' | 'large';
+    /** cls */
     className?: string;
 }
 
@@ -26,10 +32,11 @@ interface TitleProps {
 export const Title: FC<TitleProps> = (props) => {
     const {title, subTitle, icon, link, size = 'medium', className} = props;
 
+    //cls
     const makeCls = clsx(
         'paraui-title',
         className,
-        {[`paraui-title-${size}`]: icon}
+        icon && `paraui-title-${size}`
     );
 
     return (
