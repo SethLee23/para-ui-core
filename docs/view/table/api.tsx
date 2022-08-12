@@ -17,6 +17,22 @@ const apiData: RowsData = [
         type: 'CSSProperties'
     },
     {
+        name: 'tableKey',
+        desc: '表格唯一id,用来存储数据做索引',
+        type: 'string'
+    },
+    {
+        name: 'expirationTime',
+        desc: '过期时间/ 单位天 默认7天',
+        type: 'number'
+    },
+    {
+        name: 'rememberColumns',
+        desc: '记住列,默认记住',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
         name: 'align',
         desc: '对齐方式',
         type: 'left | center | right',

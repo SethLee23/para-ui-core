@@ -322,8 +322,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                                             checked={checked}
                                         />
                                         <span>
-                                                <AutoTips>{item.displayName}</AutoTips>
-                                            </span>
+                                            <AutoTips>{item.displayName}</AutoTips>
+                                        </span>
                                     </div>
                                 )
                             })
@@ -390,12 +390,14 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     onVisibleChange={clickHideFilter}
                     overlayClassName={'paraui-filter-popover paraui-scrollbar-small'}
                 >
-                     <span
+                     <div
                          className={handFilterClass(item)}
                          onClick={clickShowFilter(item)}
                      >
-                         <Screen />
-                     </span>
+                         <span>
+                             <Screen />
+                         </span>
+                     </div>
                 </Popover>
             )
         }
@@ -407,24 +409,27 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     align={headCell.align || align}
                     style={handStyle(headCell)}>
                     <div className={handCellClass(headCell)}>
-                        <div className="table-header-title" onClick={createSortHandler(headCell.name, headCell)}>
+                        <div className="table-header-title">
                             <span className="table-header-title-label">
                                 <AutoTips
                                     beyondText={headCell.beyondText === undefined ? beyondText : headCell.beyondText}
                                 >{headCell.label}</AutoTips>
                             </span>
-                            {
-                                sortTable && headCell.name && (headCell.sort !== false) && (
-                                    <span className="table-sort-svg">
-                                            <SolidArrowUp className="up-svg" />
-                                            <SolidArrowDown className="down-svg" />
-                                        </span>
-                                )
-                            }
                         </div>
                         {/* 过滤 */}
                         {
                             filter && headCell.name && headCell.filter && handFilterPopover(headCell)
+                        }
+                        {/* 排序 */}
+                        {
+                            sortTable && headCell.name && (headCell.sort !== false) && (
+                                <div className="table-sort-svg">
+                                    <span onClick={createSortHandler(headCell.name, headCell)}>
+                                        <SolidArrowUp className="up-svg" />
+                                        <SolidArrowDown className="down-svg" />
+                                    </span>
+                                </div>
+                            )
                         }
                     </div>
                 </TableCell>

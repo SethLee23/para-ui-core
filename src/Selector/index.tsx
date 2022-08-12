@@ -377,7 +377,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         const json = ArrayToObject(selectorFieldConfigHand.key!, handVal);
         constData.current.selectValueJson = json;
         setValueJsonCom(json);
-        setValueCom(handVal);
+        setValueCom([...handVal]);
     }
 
     /** 点击下级,添加面包屑 */

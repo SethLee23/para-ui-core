@@ -1,4 +1,4 @@
-import {ReqProps} from "./interface";
+import {HeadLocalStorage, HeadLocalStorageItem, ReqProps} from "./interface";
 import {Get, Post} from "@paraview/lib";
 
 /**
@@ -67,4 +67,40 @@ export const getStringInNumber = (str: string | number) => {
     if (typeof str === 'number') return str;
     const strHand: string = str.replace(/[^0-9$]/ig, '');
     return Number(strHand);
+}
+
+/**
+ * 获取选择列localStorage
+ * @param key {string} 键值
+ * */
+export const getLocalStorageSelectHead = (key: string): HeadLocalStorageItem => {
+    //debugger
+    const headJsonStr: string = window.localStorage.getItem('_paraui_table_head') || '{}';
+    const headJson: HeadLocalStorage = JSON.parse(headJsonStr);
+    const headJsonArr: string[] = Object.keys(headJson);
+    for (let i = 0, l = headJsonArr.length; i < l; i++) {
+        const keyStr: string = headJsonArr[i];
+        const item: HeadLocalStorageItem = headJson[i];
+        if (!item) continue;
+        const newDate: number = new Date().getTime(); // 当前时间
+        const endTime: number = item.storageTime + item.validity; // 过期时间
+        // 过期时间 小于 当前时间, 说明已经过期了, 删除当前表格列数据
+        if (endTime < newDate) {
+            delete headJson[keyStr];
+        }
+    }
+    const headJsonItem: HeadLocalStorageItem = headJson[key];
+    return headJsonItem || {};
+}
+
+/**
+ * 设置选择列localStorage
+ * @param key {string} 键值
+ * @param val {HeadLocalStorageItem} 保存值
+ * */
+export const setLocalStorageSelectHead = (key: string, val: HeadLocalStorageItem) => {
+    const headJsonStr: string = window.localStorage.getItem('_paraui_table_head') || '{}';
+    const headJson: HeadLocalStorage = JSON.parse(headJsonStr);
+    headJson[key] = val;
+    window.localStorage.setItem('_paraui_table_head', JSON.stringify(headJson));
 }

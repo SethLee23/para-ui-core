@@ -2,6 +2,10 @@
 
      para-ui/core@3.0.2 发布
         【AutoBox】修改下拉浮层
+        【Selectot】选择器修改自定义id,数据渲染失败
+        【Table】表格新增记住列
+        【Table】修改表格表头样式
+        【Table】允许全局统一改变参数
 
 ## 版本: 3.0.1
 

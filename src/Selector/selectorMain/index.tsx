@@ -93,7 +93,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         if (!value || !list || list.length === 0) return json;
         for (let i = 0, l = list.length; i < l; i++) {
             const item: any = list[i];
-            const key: string = item[rowKey];
+            const key: string = item.key;
             const disabledItem = handDisabled(item);
             if (disabledItem) {
                 if (value[key]) json.checked = true;
@@ -174,7 +174,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
     /** 判断是否选中 */
     const handCheck = (item: SelectorAnyJson): boolean => {
         let bol: boolean = false;
-        if (value && value[item[rowKey]]) bol = true;
+        if (value && value[item.key!]) bol = true;
         return bol;
     }
 

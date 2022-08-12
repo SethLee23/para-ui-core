@@ -4,15 +4,31 @@
  * @description 表格
  */
 import React, {FunctionComponent, useEffect, useMemo, useRef, useState} from 'react';
-import {Anyjson, HeadDataProps, OrderType, PosFixedProps, ReqProps, SelectStatus, TableProps} from './interface';
+import {
+    Anyjson,
+    HeadDataProps, HeadDataReqProps,
+    HeadLocalStorageItem,
+    OrderType,
+    PosFixedProps,
+    ReqProps,
+    SelectStatus,
+    TableProps
+} from './interface';
 import {ArrayToObject, Cancel, DeepClone} from "@paraview/lib";
-import {getStringInNumber, handGetReqParams, requestFunc} from "./util";
+import {
+    getLocalStorageSelectHead,
+    getStringInNumber,
+    handGetReqParams,
+    requestFunc,
+    setLocalStorageSelectHead
+} from "./util";
 import TableHead from "./tableHead";
 import TableBody from "./tableBody";
 import TablePagination from "./tablePagination";
 import TableContainer from "./tableContainer";
 import TableElement from "./tableElement";
 import Loading from "../Loading";
+import useGlobalProps from "../Hooks/useGlobalProps";
 import './index.scss';
 
 // 常量配置
@@ -85,7 +101,7 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         style,
         beyondText = true,
         loading
-    } = props;
+    } = useGlobalProps<TableProps>(props, 'Table');
     const [pageCom, setPageCom] = useState<number | null>(null); // 页数
     const [pagePagination, setPagePagination] = useState<number | null>(null); // 分页显示的页数
     const [sizeCom, setSizeCom] = useState<number | null>(null); // 每页条数
@@ -101,8 +117,8 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
     const [radioValue, setRadioValue] = useState<any>(); // 单选 选中的数据
     const [disabledJson, setDisabledJson] = useState<Anyjson>({}); // 禁用对象
     const [originalHead, setOriginalHead] = useState<any>({}); // 接口原数据表头json
-    const [showHeadList, setShowHeadList] = useState<any[]>([]); // 显示列下拉值 所有头部的配置
-    const [headDataCom, setHeadDataCom] = useState<HeadDataProps[]>([]); // 表格当前显示列
+    const [showHeadList, setShowHeadList] = useState<HeadDataProps[]>([]); // 显示列下拉值 所有头部的配置
+    const [headDataCom, setHeadDataCom] = useState<HeadDataProps[]>([]); // 表格当前显示列 集合本地数据
     const [selectFilterCom, setSelectFilterCom] = useState<any>({}); // 过滤值
     const [loadState, setLoadState] = useState<boolean>(true); // 加载进度条状态
     const [loadMoreUrl, setLoadMoreUrl] = useState<boolean>(false);
@@ -175,24 +191,7 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
     // 处理表格头部
     useEffect(() => {
         if (props.headData !== undefined) {
-            const headShowArr: any[] = []; // 表格显示列
-            const headArr: any[] = []; // 显示列列表
-            const json: any = {};
-            for (let i = 0, l = headData.length; i < l; i++) {
-                const item: any = headData[i];
-                if (typeof item.width === 'number') item.width += 'px';
-                item.orderNum = i;
-                if (showColumns === false) item.selected = true; // 如果不显示选择列,全部显示
-                if (item.selected) {
-                    headShowArr.push(item);
-                }
-                headArr.push(item);
-                json[item.name] = item;
-            }
-            handHeadDataCom(headShowArr);
-            setHeadDataCom(headShowArr);
-            setShowHeadList(headArr);
-            constData.headDataJson = json;
+            handInitHead(headData, false);
         }
     }, [headData])
 
@@ -356,6 +355,111 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
     useEffect(() => {
         tableBoxScroll({target: containerRef.current})
     })
+
+    /** 本地显示列key */
+    const getTableHeadKey = (): string => {
+        // 自定义key
+        if (props.tableKey) {
+            return props.tableKey;
+        }
+        // 本地数据
+        if (props.data) {
+            return window.location.origin + window.location.pathname + window.location.hash;
+        }
+        // url
+        if (props.url) {
+            return props.url + '_' + (props.method || 'Get');
+        }
+        return '';
+    }
+
+    /** 获取储存的表头列 */
+    const getLocalStorageHeadCom = () => {
+        const json: HeadLocalStorageItem = getLocalStorageSelectHead(getTableHeadKey());
+        return json;
+    }
+
+    /** 设置本地表格列 */
+    const setLocalStorageHeadCom = (headArr: HeadDataProps[]) => {
+        const selectHeadJson = ArrayToObject('name', headArr);
+        const dayNum: number = props.expirationTime ? props.expirationTime : 7;
+        const json: HeadLocalStorageItem = {
+            headName: {},
+            storageTime: new Date().getTime(),
+            validity: dayNum * (60 * 60 * 24)
+        };
+        for (let i = 0, l = showHeadList.length; i < l; i++) {
+            const item: HeadDataProps = showHeadList[i];
+            const name: string = item.name || '';
+            json.headName[name] = false;
+            if (selectHeadJson[name]) {
+                json.headName[name] = true;
+            }
+        }
+        setLocalStorageSelectHead(getTableHeadKey(), json);
+    }
+
+    /**
+     * 处理表格列是否显示
+     * @param item {HeadDataProps} 当前列
+     * @param showHeadArr {HeadDataProps[]} 显示列与本地数据集合
+     * @param localHead {HeadLocalStorageItem} 本地显示列数据
+     * */
+    const handHeadShow = (item: HeadDataProps, showHeadArr: HeadDataProps[], localHead: HeadLocalStorageItem) => {
+        if (showColumns === false) {
+            // 如果不显示选择列,全部显示
+            showHeadArr.push(item);
+            return;
+        }
+        if (props.rememberColumns === false) {
+            // 不记住列
+            if (item.selected) showHeadArr.push(item);
+        } else {
+            // 记住列
+            const nameSelectJson: { [name: string]: boolean } = localHead.headName || {};
+            const name: string = item.name || '';
+            const nameSelect = nameSelectJson[name];
+            if (nameSelect !== undefined) {
+                // 存在本地选择列里面,选中添加到显示列
+                if (nameSelect) showHeadArr.push(item);
+            } else {
+                // 不存在本地选择列里面,当前选中,则添加进去
+                if (item.selected) showHeadArr.push(item);
+            }
+        }
+    }
+
+    /**
+     * 初始化设置表头
+     * @param arr {(HeadDataProps | HeadDataReqProps)[]} 表头数据
+     * @param bol {boolean} true请求表头
+     * */
+    const handInitHead = (arr: HeadDataProps[], bol: boolean) => {
+        const headShowArr: HeadDataProps[] = []; // 表格显示列
+        const headArr: HeadDataProps[] = []; // 显示列列表
+        const json: { [name: string]: HeadDataProps } = {};
+        const localHead: HeadLocalStorageItem = getLocalStorageHeadCom();
+        for (let i = 0, l = arr.length; i < l; i++) {
+            const item: any = arr[i];
+            if (typeof item.width === 'number') item.width += 'px';
+            if (!bol) item.orderNum = i;
+            handHeadShow(item, headShowArr, localHead);
+            headArr.push(item);
+            json[item.name] = item;
+        }
+        if (bol) {
+            headShowArr.sort((a: HeadDataProps, b: HeadDataProps) => {
+                return Number(a.orderNum) - Number(b.orderNum);
+            })
+            headArr.sort((a: HeadDataProps, b: HeadDataProps) => {
+                return Number(a.orderNum) - Number(b.orderNum);
+            })
+        }
+        handHeadDataCom(headShowArr);
+        setHeadDataCom(headShowArr);
+        setShowHeadList(headArr);
+        constData.headDataJson = json;
+    }
 
     // 计算左边的差量
     const handLeftWidth = (): number => {
@@ -547,35 +651,21 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
             const str: any = JSON.stringify(data.columns);
             if (str !== JSON.stringify(originalHead)) {
                 setOriginalHead(data.columns);
-                const arr: any = Object.keys(data.columns);
-                const headShowArr: any[] = []; // 表格显示列
-                const headArr: any[] = []; // 显示列列表
-                const json: any = {};
+                const arr: string[] = Object.keys(data.columns);
+                const headDataArr: HeadDataProps[] = []; // 表头数据
                 for (let i = 0, l = arr.length; i < l; i++) {
                     const key: string = arr[i];
-                    const item: any = data.columns[key];
-                    item.label = item.displayName;
+                    const item: HeadDataReqProps = data.columns[key];
                     item.name = key;
+                    item.label = item.displayName;
                     item.filter = item.filterFlag;
                     item.filterRadio = item.filterRadioFlag;
                     item.sort = item.orderFlag;
                     item.selected = item.selectedFlag;
-                    if (item && item.selected) { // 当前显示字段
-                        headShowArr.push(item);
-                    }
-                    headArr.push(item);
-                    json[item.name] = item;
+                    item.width = item.width;
+                    headDataArr.push(item);
                 }
-                headShowArr.sort((a: any, b: any) => {
-                    return a.orderNum - b.orderNum;
-                })
-                headArr.sort((a: any, b: any) => {
-                    return a.orderNum - b.orderNum;
-                })
-                handHeadDataCom(headShowArr);
-                setHeadDataCom(headShowArr);
-                setShowHeadList(headArr);
-                constData.headDataJson = json;
+                handInitHead(headDataArr, true);
             }
         }
         if (pagination) {
@@ -747,6 +837,14 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
         }
     }
 
+    /** 改变选择列 */
+    const changeSelectHead = (arr: any[], item: any) => {
+        handHeadDataCom(arr);
+        setHeadDataCom(arr);
+        setLocalStorageHeadCom(arr);
+        onClickColumns && onClickColumns(arr, item);
+    }
+
     /**
      * 改变显示列 bol true重置
      * @param headShowArr 当前显示列
@@ -762,18 +860,14 @@ const Table: FunctionComponent<TableProps> = (props: TableProps) => {
                     arr.push(item);
                 }
             }
-            handHeadDataCom(arr);
-            setHeadDataCom(arr);
-            onClickColumns && onClickColumns(arr, item);
+            changeSelectHead(arr, item);
             return;
         }
-        headShowArr.sort((a: any, b: any) => {
-            return a.orderNum - b.orderNum;
+        headShowArr.sort((a: HeadDataProps, b: HeadDataProps) => {
+            return Number(a.orderNum) - Number(b.orderNum);
         })
         const headShowArrHand: any[] = [...headShowArr];
-        handHeadDataCom(headShowArrHand);
-        setHeadDataCom(headShowArrHand);
-        onClickColumns && onClickColumns(headShowArrHand, item);
+        changeSelectHead(headShowArrHand, item);
     }
 
     /**
