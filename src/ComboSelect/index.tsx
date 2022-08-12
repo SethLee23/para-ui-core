@@ -12,7 +12,7 @@ import AutoTips from '../AutoTips';
 import {ComboSelectProps, SelectedOptions, TreeNodeProps, SelectOpt} from './interface';
 import clsx from "clsx";
 import {getReplaceField, toArray, isRemoteLoad, getOverlaySize} from './utils';
-import {DeepClone} from '@paraview/lib';
+import {DeepClone, ArrayToObject} from '@paraview/lib';
 import GlobalContext from "@para-ui/core/GlobalContext";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
@@ -85,6 +85,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     const selectRef = useRef<HTMLElement>();
     const [open, setOpen] = useState<boolean>(false); //打开popover
     const [checkKeys, setCheckKeys] = useState<any>([]); //选中key
+    const checkValuesRef = useRef<Map<string, any>>(new Map()); //选中value
     const [checkList, setCheckList] = useState<SelectedOptions>([]); //tag显示选中项
     const [inputValue, setInputValue] = useState<string>(''); //input value
     const searchKeyRef = useRef<string | undefined>(undefined); //搜索参数
@@ -573,17 +574,33 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         };
         //处理tree nodes
         const handleTreeCheck = (checkedKeys: any, info: any) => {
+            console.log('hanz:::', checkedKeys, info)
             if (!checkable) { //单选时
                 handlePopoverClose(null);
                 if (!toggleSelectedOnSingle) {
                     if (checkKeys.includes(info.node?.key)) return;
                 }
             }
-
             let nodes: any = info.checkedNodes;
             if (!checkable) { //单选
                 if (checkedKeys?.length)
                     nodes = [info.node];
+            }
+            //多选
+            if (checkable) {
+                let nodesObj = ArrayToObject('key', nodes);
+                let ckeys = Array.from(checkValuesRef.current.keys());
+                ckeys.forEach((k: string) => {
+                    if (!checkedKeys.includes(k)) {
+                        checkValuesRef.current.delete(k);
+                    }
+                });
+                checkedKeys.forEach((k: string) => {
+                    if (nodesObj[k]) {
+                        checkValuesRef.current.set(k, nodesObj[k]);
+                    }
+                });
+                nodes = Array.from(checkValuesRef.current.values());
             }
             handleChecked(checkedKeys, nodes);
         };
