@@ -6,7 +6,6 @@
 import React, {ReactNode} from 'react';
 import {EmptyProps} from "../Empty";
 import {OperateBtnProps} from "../OperateBtn";
-import {getLocalStorageSelectHead} from "./util";
 
 /** 任意类型 */
 export interface Anyjson {

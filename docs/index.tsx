@@ -10,15 +10,15 @@ import './styles/index.scss';
 
 /* @dynamic debug */
 
-/* @dynamic end */
+import Debugger from '@paraview/lib/debugger';/* @dynamic end */
 
 /* @dynamic version */
-window.ParaWeb = {name:'@para-ui/core',version: '3.0.1', env: '', buildTime: '2022/8/10 下午3:23:06'}
+window.ParaWeb = {name:'@para-ui/core',version: '3.0.2', env: 'dev', buildTime: '8/12/2022, 2:20:53 PM'}
 /* @dynamic end */
 
 const init = async (debug: Array<string> = []) => {
     /* @dynamic Debugger */
-    await Context.load();
+    await Debugger.init(debug);
     /* @dynamic end */
 
     const sdk = new SnackSDK({
@@ -37,5 +37,5 @@ const init = async (debug: Array<string> = []) => {
 };
 
 /* @dynamic init */
-init();
+init(["http://192.168.7.27","http://192.168.3.1:10000","http://192.168.2.83:10000","http://10.10.2.48:10000","http://10.10.2.252:80"])
 /* @dynamic end */
