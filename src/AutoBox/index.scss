@@ -21,7 +21,7 @@
 
 .paraui-protal-box {
   position: fixed;
-  z-index: 1300;
+  z-index: $ZIndexBody;
   inset: 0px;
 
   .paraui-protal-box-mask {
