@@ -65,3 +65,6 @@ $boxShadowLeft: inset -10px 0 10px -8px rgba(0, 0, 0, 0.1); // 表格固定列
 $boxShadowRight: inset 10px 0 10px -8px rgba(0, 0, 0, 0.1); // 表格固定列
 $radius: 4px;
 
+//全局弹窗index,往body里面插入的,比如toolTip,popover这类
+$ZIndexBody: 1500;
+
