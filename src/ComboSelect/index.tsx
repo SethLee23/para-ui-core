@@ -509,7 +509,9 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                             </Tooltip>
                         ) : (
                             <span className={'paraui-comboselect-item-content'}>
-                                {displayLabel}
+                                <AutoTips>
+                                    {displayLabel}
+                                </AutoTips>
                             </span>
                         )
                     }
