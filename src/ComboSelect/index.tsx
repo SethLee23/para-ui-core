@@ -574,7 +574,6 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         };
         //处理tree nodes
         const handleTreeCheck = (checkedKeys: any, info: any) => {
-            console.log('hanz:::', checkedKeys, info)
             if (!checkable) { //单选时
                 handlePopoverClose(null);
                 if (!toggleSelectedOnSingle) {
