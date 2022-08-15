@@ -9,10 +9,11 @@ import Button from "../Button";
 import Dropdown from '../Dropdown';
 import Popover from '../Popover';
 import AutoTips from '../AutoTips';
+import Tooltip from '../Tooltip';
 import {ComboSelectProps, SelectedOptions, TreeNodeProps, SelectOpt} from './interface';
 import clsx from "clsx";
 import {getReplaceField, toArray, isRemoteLoad, getOverlaySize} from './utils';
-import {DeepClone} from '@paraview/lib';
+import {DeepClone, ArrayToObject} from '@paraview/lib';
 import GlobalContext from "@para-ui/core/GlobalContext";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
@@ -74,7 +75,8 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         optionRender,
         getOptionLabel,
         dropdownMatchSelectWidth = true,
-        getPopupContainer
+        getPopupContainer,
+        maxTagTextLength
     } = props;
 
     const {
@@ -84,6 +86,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     const selectRef = useRef<HTMLElement>();
     const [open, setOpen] = useState<boolean>(false); //打开popover
     const [checkKeys, setCheckKeys] = useState<any>([]); //选中key
+    const checkValuesRef = useRef<Map<string, any>>(new Map()); //选中value
     const [checkList, setCheckList] = useState<SelectedOptions>([]); //tag显示选中项
     const [inputValue, setInputValue] = useState<string>(''); //input value
     const searchKeyRef = useRef<string | undefined>(undefined); //搜索参数
@@ -96,6 +99,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     const hasPopup = useRef<boolean>(false); //显示弹框标识
     const popUpNodeRef = useRef<HTMLDivElement>(); //popup dom
     const emptyParamsRef = useRef<any>({}); //空参数常量
+    const searchInputRef = useRef<any>(); //search input
     const mergedReplaceF = getReplaceField(mode, replaceFields, TableProps, TreeProps); //替换字段
     const {key: fieldKey = '', title: fieldTitle = ''} = mergedReplaceF;
     const {outputKey = 'key', outputTitle = 'label'} = outputFields || {};
@@ -168,11 +172,19 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         setInputValue(evt.target.value);
     };
 
+    //清空搜索值，重置搜索
+    const handleClearSearchValue = () => {
+        setInputValue('');
+        if (onSearch) return onSearch('');
+        searchKeyRef.current = '';
+        setInRefresh(Math.random());
+    };
+
     //输入框回车搜索
     const handleEnterSearch = (evt: React.KeyboardEvent<HTMLInputElement> | null, type?: 'enter' | 'click') => {
         const searchFn = () => {
             if (!onSearch) {
-                searchKeyRef.current = inputValue;
+                searchKeyRef.current = inputValue?.trim();
                 setInRefresh(Math.random());
             } else {
                 onSearch(inputValue);
@@ -292,9 +304,17 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                 </span>
                 <input placeholder={searchPlaceholder ?? intl({id: 'searchPlaceholder'})}
                        className={'paraui-comboselect-search-input'}
+                       ref={searchInputRef}
                        onChange={handleInputChange}
                        value={inputValue}
                        onKeyUp={(evt: React.KeyboardEvent<HTMLInputElement>) => handleEnterSearch(evt, 'enter')}/>
+                {
+                    inputValue && (
+                        <span className={'paraui-comboselect-clear-icon'} onClick={handleClearSearchValue}>
+                            <CloseCircle/>
+                        </span>
+                    )
+                }
             </div>
         );
     };
@@ -404,6 +424,11 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
             }
         };
 
+        if (open) {
+            setTimeout(() => {
+                searchInputRef.current?.focus();
+            }, 200);
+        }
         if (!disablePopup && open) {
             const doc = ownerDocument(selectRef.current!);
             doc.addEventListener('mousedown', handleMouseDown);
@@ -448,6 +473,18 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         const renderTagItem = (item: SelectOpt) => {
             if (tagRender) return tagRender(item);
             const {disabled, closable = true} = item ?? {};
+            let displayLabel = item[outputTitle];
+            let isOverflow = false;
+            //限制tag文本长度
+            if (typeof maxTagTextLength === 'number') {
+                if (typeof displayLabel === 'string' || typeof displayLabel === 'number') {
+                    const strLabel = String(displayLabel);
+                    if (strLabel.length > maxTagTextLength) {
+                        displayLabel = `${strLabel.slice(0, maxTagTextLength)}...`;
+                        isOverflow = true;
+                    }
+                }
+            }
             return (
                 <span
                     className={clsx('paraui-comboselect-item',
@@ -456,9 +493,28 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                             'paraui-comboselect-item--unclosable': !closable
                         }
                     )}>
-                        <span className={'paraui-comboselect-item-content'}>
-                            {item[outputTitle]}
-                        </span>
+                    {
+                        isOverflow ? (
+                            <Tooltip
+                                title={
+                                    <div onClick={(e: React.MouseEvent) => e.stopPropagation()}>
+                                        {item[outputTitle]}
+                                    </div>
+                                }
+                                arrow={false}
+                                placement={'bottomLeft'}>
+                                <span className={'paraui-comboselect-item-content'}>
+                                    {displayLabel}
+                                </span>
+                            </Tooltip>
+                        ) : (
+                            <span className={'paraui-comboselect-item-content'}>
+                                <AutoTips>
+                                    {displayLabel}
+                                </AutoTips>
+                            </span>
+                        )
+                    }
                     {
                         closable === true && (
                             <span className={'paraui-comboselect-item-remove'}
@@ -553,11 +609,26 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                     if (checkKeys.includes(info.node?.key)) return;
                 }
             }
-
             let nodes: any = info.checkedNodes;
             if (!checkable) { //单选
                 if (checkedKeys?.length)
                     nodes = [info.node];
+            }
+            //多选
+            if (checkable) {
+                let nodesObj = ArrayToObject('key', nodes);
+                let ckeys = Array.from(checkValuesRef.current.keys());
+                ckeys.forEach((k: string) => {
+                    if (!checkedKeys.includes(k)) {
+                        checkValuesRef.current.delete(k);
+                    }
+                });
+                checkedKeys.forEach((k: string) => {
+                    if (nodesObj[k]) {
+                        checkValuesRef.current.set(k, nodesObj[k]);
+                    }
+                });
+                nodes = Array.from(checkValuesRef.current.values());
             }
             handleChecked(checkedKeys, nodes);
         };
@@ -576,8 +647,6 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                 'paraui-comboselect-list-single': mode === 'list' && !checkable
             }
         );
-
-        console.log(reqOpts)
 
         return (
             <div className={treeCls}>

@@ -6,6 +6,7 @@
 import React, {FC} from 'react';
 import Tooltip from '../Tooltip';
 import {TooltipProps} from '../Tooltip/interface';
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss'
 
 export interface PopoverProps extends TooltipProps {
@@ -39,15 +40,17 @@ export const Popover: FC<PopoverProps> = React.forwardRef<unknown, PopoverProps>
                 </>
             );
         };
-        const prefixCls = 'paraui-popover';
+        const prefixCls = 'rc-popover';
 
         return (
             <Tooltip
                 {...restProps}
+                isPopover={true}
                 prefixCls={prefixCls}
+                overlayClassName={`${$prefixCls}-popover`}
                 ref={ref}
                 title={getOverlay(prefixCls)}
-                transitionName={'paraui-popover-zoom-big'}
+                transitionName={'rc-popover-zoom-big'}
                 getPopupContainer={getPopupContainer}
             />
         );

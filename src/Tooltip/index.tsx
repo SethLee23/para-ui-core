@@ -8,6 +8,7 @@ import RcTooltip from 'rc-tooltip';
 import {TooltipProps} from './interface';
 import getPlacements, {getDisabledCompatibleChildren, mapLegacyPlacement} from './utils';
 import clsx from "clsx";
+import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 //tooltip
@@ -75,7 +76,7 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
     };
 
     const {
-        prefixCls = 'paraui-tooltip',
+        prefixCls = `${$rcPrefixCls}-tooltip`,
         getTooltipContainer,
         getPopupContainer,
         overlayClassName,
@@ -83,6 +84,7 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
         children,
         title,
         placement,
+        isPopover,
         ...restProps
     } = props;
 
@@ -90,13 +92,18 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
     if (!('visible' in props || 'open' in props) && isUntitled()) { //没有title必然不可见
         tempVisible = false;
     }
+    //overlayCls
+    const overlayCls = clsx(!isPopover && `${$prefixCls}-tooltip`,
+        overlayClassName,
+        !props.arrow && `${$prefixCls}-tooltip-hide-arrow`
+    );
 
     return (
         <RcTooltip
             {...restProps}
-            placement={mapLegacyPlacement(placement!)}
             prefixCls={prefixCls}
-            overlayClassName={clsx(overlayClassName, !props.arrow && 'paraui-tooltip-hide-arrow')}
+            placement={mapLegacyPlacement(placement!)}
+            overlayClassName={overlayCls}
             getTooltipContainer={getPopupContainer || getTooltipContainer}
             ref={ref}
             builtinPlacements={getTooltipPlacements()}
@@ -105,9 +112,9 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
             onVisibleChange={onVisibleChange}
             onPopupAlign={onPopupAlign}
             overlayInnerStyle={overlayInnerStyle}
-            arrowContent={props.arrow ? <span className={`${prefixCls}-arrow-content`}/> : null}
+            arrowContent={props.arrow ? <span className={`${$rcPrefixCls}-tooltip-arrow-content`}/> : null}
             motion={{
-                motionName: 'paraui-tooltip-zoom-big-fast',
+                motionName: `${$rcPrefixCls}-tooltip-zoom-big-fast`,
                 motionDeadline: 1000,
             }}
         >
