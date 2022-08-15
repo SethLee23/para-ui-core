@@ -5,7 +5,7 @@
 */
 @import "../Styles/theme";
 
-.paraui-tooltip {
+.#{$prefixCls}-tooltip {
   color: $B10;
   font-size: $small;
   line-height: 1.5715;
@@ -16,45 +16,21 @@
   max-width: 250px;
   visibility: visible;
 
-  &-content {
+  .rc-tooltip-content {
     position: relative;
   }
 
-  &-hidden {
+  &.rc-tooltip-hidden {
     display: none;
   }
 
-  &-hide-arrow {
-    .paraui-tooltip-arrow {
+  &.#{$prefixCls}-tooltip-hide-arrow {
+    .rc-tooltip-arrow {
       display: none;
     }
   }
 
-  &-placement-top,
-  &-placement-topLeft,
-  &-placement-topRight {
-    //padding-bottom: 4px;
-  }
-
-  &-placement-right,
-  &-placement-rightTop,
-  &-placement-rightBottom {
-    //padding-left: 4px;
-  }
-
-  &-placement-bottom,
-  &-placement-bottomLeft,
-  &-placement-bottomRight {
-    //padding-top: 4px;
-  }
-
-  &-placement-left,
-  &-placement-leftTop,
-  &-placement-leftBottom {
-    //padding-right: 4px;
-  }
-
-  &-inner {
+  .rc-tooltip-inner {
     min-width: 30px;
     min-height: 32px;
     padding: 5px 12px;
@@ -67,7 +43,7 @@
     line-height: 22px;
   }
 
-  &-arrow {
+  .rc-tooltip-arrow {
     position: absolute;
     z-index: 2;
     display: block;
@@ -78,7 +54,7 @@
     pointer-events: none;
   }
 
-  &-arrow-content {
+  .rc-tooltip-arrow-content {
     position: absolute;
     top: 0;
     right: 0;
@@ -94,7 +70,7 @@
     pointer-events: none;
   }
 
-  &-arrow-content::before {
+  .rc-tooltip-arrow-content::before {
     position: absolute;
     top: -11.3137085px;
     left: -11.3137085px;
@@ -105,157 +81,157 @@
     -webkit-clip-path: path('M 9.849242404917499 24.091883092036785 A 5 5 0 0 1 13.384776310850237 22.627416997969522 L 20.627416997969522 22.627416997969522 A 2 2 0 0 0 22.627416997969522 20.627416997969522 L 22.627416997969522 13.384776310850237 A 5 5 0 0 1 24.091883092036785 9.849242404917499 L 23.091883092036785 9.849242404917499 L 9.849242404917499 23.091883092036785 Z');
   }
 
-  &-placement-top &-arrow,
-  &-placement-topLeft &-arrow,
-  &-placement-topRight &-arrow {
+  &.rc-tooltip-placement-top .rc-tooltip-arrow,
+  &.rc-tooltip-placement-topLeft .rc-tooltip-arrow,
+  &.rc-tooltip-placement-topRight .rc-tooltip-arrow {
     bottom: 0;
     transform: translateY(100%);
   }
 
-  &-placement-top &-arrow-content,
-  &-placement-topLeft &-arrow-content,
-  &-placement-topRight &-arrow-content {
+  &.rc-tooltip-placement-top .rc-tooltip-arrow-content,
+  &.rc-tooltip-placement-topLeft .rc-tooltip-arrow-content,
+  &.rc-tooltip-placement-topRight .rc-tooltip-arrow-content {
     box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.07);
     transform: translateY(-11px) rotate(45deg);
   }
 
-  &-placement-top &-arrow {
+  &.rc-tooltip-placement-top .rc-tooltip-arrow {
     left: 50%;
     transform: translateY(100%) translateX(-50%);
   }
 
-  &-placement-topLeft &-arrow {
+  &.rc-tooltip-placement-topLeft .rc-tooltip-arrow {
     left: 13px;
   }
 
-  &-placement-topRight &-arrow {
+  &.rc-tooltip-placement-topRight .rc-tooltip-arrow {
     right: 13px;
   }
 
-  &-placement-right &-arrow,
-  &-placement-rightTop &-arrow,
-  &-placement-rightBottom &-arrow {
+  &.rc-tooltip-placement-right .rc-tooltip-arrow,
+  &.rc-tooltip-placement-rightTop .rc-tooltip-arrow,
+  &.rc-tooltip-placement-rightBottom .rc-tooltip-arrow {
     left: 0;
     transform: translateX(-100%);
   }
 
-  &-placement-right &-arrow-content,
-  &-placement-rightTop &-arrow-content,
-  &-placement-rightBottom &-arrow-content {
+  &.rc-tooltip-placement-right .rc-tooltip-arrow-content,
+  &.rc-tooltip-placement-rightTop .rc-tooltip-arrow-content,
+  &.rc-tooltip-placement-rightBottom .rc-tooltip-arrow-content {
     box-shadow: -3px 3px 7px rgba(0, 0, 0, 0.07);
     transform: translateX(11px) rotate(135deg);
   }
 
-  &-placement-right &-arrow {
+  &.rc-tooltip-placement-right .rc-tooltip-arrow {
     top: 50%;
     transform: translateX(-100%) translateY(-50%);
   }
 
-  &-placement-rightTop &-arrow {
+  &.rc-tooltip-placement-rightTop .rc-tooltip-arrow {
     top: 5px;
   }
 
-  &-placement-rightBottom &-arrow {
+  &.rc-tooltip-placement-rightBottom .rc-tooltip-arrow {
     bottom: 5px;
   }
 
-  &-placement-left &-arrow,
-  &-placement-leftTop &-arrow,
-  &-placement-leftBottom &-arrow {
+  &.rc-tooltip-placement-left .rc-tooltip-arrow,
+  &.rc-tooltip-placement-leftTop .rc-tooltip-arrow,
+  &.rc-tooltip-placement-leftBottom .rc-tooltip-arrow {
     right: 0;
     transform: translateX(100%);
   }
 
-  &-placement-left &-arrow-content,
-  &-placement-leftTop &-arrow-content,
-  &-placement-leftBottom &-arrow-content {
+  &.rc-tooltip-placement-left .rc-tooltip-arrow-content,
+  &.rc-tooltip-placement-leftTop .rc-tooltip-arrow-content,
+  &.rc-tooltip-placement-leftBottom .rc-tooltip-arrow-content {
     box-shadow: 3px -3px 7px rgba(0, 0, 0, 0.07);
     transform: translateX(-11px) rotate(315deg);
   }
 
-  &-placement-left &-arrow {
+  &.rc-tooltip-placement-left .rc-tooltip-arrow {
     top: 50%;
     transform: translateX(100%) translateY(-50%);
   }
 
-  &-placement-leftTop &-arrow {
+  &.rc-tooltip-placement-leftTop .rc-tooltip-arrow {
     top: 5px;
   }
 
-  &-placement-leftBottom &-arrow {
+  &.rc-tooltip-placement-leftBottom .rc-tooltip-arrow {
     bottom: 5px;
   }
 
-  &-placement-bottom &-arrow,
-  &-placement-bottomLeft &-arrow,
-  &-placement-bottomRight &-arrow {
+  &.rc-tooltip-placement-bottom .rc-tooltip-arrow,
+  &.rc-tooltip-placement-bottomLeft .rc-tooltip-arrow,
+  &.rc-tooltip-placement-bottomRight .rc-tooltip-arrow {
     top: 0;
     transform: translateY(-100%);
   }
 
-  &-placement-bottom &-arrow-content,
-  &-placement-bottomLeft &-arrow-content,
-  &-placement-bottomRight &-arrow-content {
+  &.rc-tooltip-placement-bottom .rc-tooltip-arrow-content,
+  &.rc-tooltip-placement-bottomLeft .rc-tooltip-arrow-content,
+  &.rc-tooltip-placement-bottomRight .rc-tooltip-arrow-content {
     box-shadow: -3px -3px 7px rgba(0, 0, 0, 0.07);
     transform: translateY(11px) rotate(225deg);
   }
 
-  &-placement-bottom &-arrow {
+  &.rc-tooltip-placement-bottom .rc-tooltip-arrow {
     left: 50%;
     transform: translateY(-100%) translateX(-50%);
   }
 
-  &-placement-bottomLeft &-arrow {
+  &.rc-tooltip-placement-bottomLeft .rc-tooltip-arrow {
     left: 13px;
   }
 
-  &-placement-bottomRight &-arrow {
+  &.rc-tooltip-placement-bottomRight .rc-tooltip-arrow {
     right: 13px;
   }
 }
 
-.paraui-tooltip-zoom-big-fast-enter,
-.paraui-tooltip-zoom-big-fast-appear {
+.rc-tooltip-zoom-big-fast-enter,
+.rc-tooltip-zoom-big-fast-appear {
   animation-duration: 0.1s;
   animation-fill-mode: both;
   animation-play-state: paused;
 }
 
-.paraui-tooltip-zoom-big-fast-leave {
+.rc-tooltip-zoom-big-fast-leave {
   animation-duration: 0.1s;
   animation-fill-mode: both;
   animation-play-state: paused;
 }
 
-.paraui-tooltip-zoom-big-fast-enter.paraui-tooltip-zoom-big-fast-enter-active,
-.paraui-tooltip-zoom-big-fast-appear.paraui-tooltip-zoom-big-fast-appear-active {
-  animation-name: parauiTooltipZoomBigIn;
+.rc-tooltip-zoom-big-fast-enter.rc-tooltip-zoom-big-fast-enter-active,
+.rc-tooltip-zoom-big-fast-appear.rc-tooltip-zoom-big-fast-appear-active {
+  animation-name: rcTooltipZoomBigIn;
   animation-play-state: running;
 }
 
-.paraui-tooltip-zoom-big-fast-leave.paraui-tooltip-zoom-big-fast-leave-active {
-  animation-name: parauiTooltipZoomBigOut;
+.rc-tooltip-zoom-big-fast-leave.rc-tooltip-zoom-big-fast-leave-active {
+  animation-name: rcTooltipZoomBigOut;
   animation-play-state: running;
   pointer-events: none;
 }
 
-.paraui-tooltip-zoom-big-fast-enter,
-.paraui-tooltip-zoom-big-fast-appear {
+.rc-tooltip-zoom-big-fast-enter,
+.rc-tooltip-zoom-big-fast-appear {
   transform: scale(0);
   opacity: 0;
   animation-timing-function: cubic-bezier(0.08, 0.82, 0.17, 1);
 }
 
-.paraui-tooltip-zoom-big-fast-enter-prepare,
-.paraui-tooltip-zoom-big-fast-appear-prepare {
+.rc-tooltip-zoom-big-fast-enter-prepare,
+.rc-tooltip-zoom-big-fast-appear-prepare {
   transform: none;
 }
 
-.paraui-tooltip-zoom-big-fast-leave {
+.rc-tooltip-zoom-big-fast-leave {
   animation-timing-function: cubic-bezier(0.78, 0.14, 0.15, 0.86);
 }
 
-@keyframes parauiTooltipZoomBigIn {
+@keyframes rcTooltipZoomBigIn {
   0% {
     transform: scale(0.8);
     opacity: 0;
@@ -266,7 +242,7 @@
   }
 }
 
-@keyframes parauiTooltipZoomBigOut {
+@keyframes rcTooltipZoomBigOut {
   0% {
     transform: scale(1);
   }

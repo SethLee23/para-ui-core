@@ -8,6 +8,7 @@ import RcTooltip from 'rc-tooltip';
 import {TooltipProps} from './interface';
 import getPlacements, {getDisabledCompatibleChildren, mapLegacyPlacement} from './utils';
 import clsx from "clsx";
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 //tooltip
@@ -95,8 +96,7 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
         <RcTooltip
             {...restProps}
             placement={mapLegacyPlacement(placement!)}
-            prefixCls={prefixCls}
-            overlayClassName={clsx(overlayClassName, !props.arrow && 'paraui-tooltip-hide-arrow')}
+            overlayClassName={clsx(`${$prefixCls}-tooltip`, overlayClassName, !props.arrow && `${$prefixCls}-tooltip-hide-arrow`)}
             getTooltipContainer={getPopupContainer || getTooltipContainer}
             ref={ref}
             builtinPlacements={getTooltipPlacements()}
@@ -105,9 +105,9 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
             onVisibleChange={onVisibleChange}
             onPopupAlign={onPopupAlign}
             overlayInnerStyle={overlayInnerStyle}
-            arrowContent={props.arrow ? <span className={`${prefixCls}-arrow-content`}/> : null}
+            arrowContent={props.arrow ? <span className={'rc-tooltip-arrow-content'}/> : null}
             motion={{
-                motionName: 'paraui-tooltip-zoom-big-fast',
+                motionName: 'rc-tooltip-zoom-big-fast',
                 motionDeadline: 1000,
             }}
         >
