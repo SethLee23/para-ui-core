@@ -9,6 +9,7 @@ import Button from "../Button";
 import Dropdown from '../Dropdown';
 import Popover from '../Popover';
 import AutoTips from '../AutoTips';
+import Tooltip from '../Tooltip';
 import {ComboSelectProps, SelectedOptions, TreeNodeProps, SelectOpt} from './interface';
 import clsx from "clsx";
 import {getReplaceField, toArray, isRemoteLoad, getOverlaySize} from './utils';
@@ -473,12 +474,14 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
             if (tagRender) return tagRender(item);
             const {disabled, closable = true} = item ?? {};
             let displayLabel = item[outputTitle];
+            let isOverflow = false;
             //限制tag文本长度
             if (typeof maxTagTextLength === 'number') {
                 if (typeof displayLabel === 'string' || typeof displayLabel === 'number') {
                     const strLabel = String(displayLabel);
                     if (strLabel.length > maxTagTextLength) {
                         displayLabel = `${strLabel.slice(0, maxTagTextLength)}...`;
+                        isOverflow = true;
                     }
                 }
             }
@@ -490,9 +493,26 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                             'paraui-comboselect-item--unclosable': !closable
                         }
                     )}>
-                        <span className={'paraui-comboselect-item-content'}>
-                            {displayLabel}
-                        </span>
+                    {
+                        isOverflow ? (
+                            <Tooltip
+                                title={
+                                    <div onClick={(e: React.MouseEvent) => e.stopPropagation()}>
+                                        {item[outputTitle]}
+                                    </div>
+                                }
+                                arrow={false}
+                                placement={'bottomLeft'}>
+                                <span className={'paraui-comboselect-item-content'}>
+                                    {displayLabel}
+                                </span>
+                            </Tooltip>
+                        ) : (
+                            <span className={'paraui-comboselect-item-content'}>
+                                {displayLabel}
+                            </span>
+                        )
+                    }
                     {
                         closable === true && (
                             <span className={'paraui-comboselect-item-remove'}
