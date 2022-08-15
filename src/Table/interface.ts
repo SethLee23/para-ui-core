@@ -36,7 +36,7 @@ export interface HeadDataProps {
     /** 是否排序 */
     sort?: boolean;
     /** 渲染函数 (跟表格tableCell参数互斥) */
-    render?: (item: any) => ReactNode;
+    render?: (row: any, item?: any, val?: any, index?: number) => ReactNode;
     /** 渲染操作列按钮 */
     operateBtnRender?: (item: any) => OperateBtnProps;
     /** 对齐方式 */

@@ -5,6 +5,7 @@
  */
 import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
 import Label, {LabelTooltipProps} from '../Label';
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface RadioProps {
@@ -69,18 +70,27 @@ export const Radio: FunctionComponent<RadioProps> = (props: RadioProps) => {
 
     // 处理className
     const handClass = (): string => {
-        let str: string = 'paraui-radio';
+        let str: string = $prefixCls + '-radio';
         if (className) str += ' ' + className;
-        if (size) str += ' radio-' + size;
-        if (disabled) str += ' radio-disabled';
-        if (checkedCom) str += ' radio-checked';
+        if (size) str += ` ${$prefixCls}-radio-${size}`;
+        if (disabled) str += ` ${$prefixCls}-radio-disabled`;
+        if (checkedCom) str += ` ${$prefixCls}-radio-checked`;
         return str;
     }
 
     const handLabelClass = () => {
-        let str = 'paraui-radio-label';
+        let str = 'radio-label';
         if (labelTooltip && labelTooltip.className) {
             str += ' ' + labelTooltip.className
+        }
+        return str;
+    }
+
+    /** 处理帮组classNaem */
+    const handHelpClassName = () => {
+        let str:string = ' radio-help';
+        if (labelTooltip && labelTooltip.helpClassName) {
+            str += ' ' + labelTooltip.helpClassName
         }
         return str;
     }
@@ -91,15 +101,16 @@ export const Radio: FunctionComponent<RadioProps> = (props: RadioProps) => {
             onClick={clickCheck}
             style={style}
         >
-            <span className="paraui-radio-box">
+            <span className="radio-box">
                 <input type="radio" value={checkedCom} {...props.inputProps} />
-                <span className="paraui-radio-box-inner"></span>
+                <span className="radio-box-inner"></span>
             </span>
             {
                 label !== undefined && label !== '' && label !== null ? (
                     <Label
                         label={label}
                         {...labelTooltip}
+                        helpClassName={handHelpClassName()}
                         className={handLabelClass()}
                     />
                 ) : null

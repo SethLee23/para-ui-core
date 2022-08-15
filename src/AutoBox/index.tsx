@@ -5,9 +5,10 @@
  */
 import React, {FunctionComponent, useEffect, useState, Fragment, ReactNode, useRef} from 'react';
 import Popover from '../Popover';
-import ProtalBox from "./protalBox";
+import Protal from "./protal";
 import More from "@para-ui/icons/More";
 import {UUID} from '@paraview/lib';
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface AutoBoxProps {
@@ -133,7 +134,7 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
 
     // 处理class
     const handClass = () => {
-        let str: string = 'auto-box paraui-auto-box';
+        let str: string = $prefixCls + '-auto-box';
         if (classOne) str += ' ' + classOne;
         if (className) str += ' ' + className;
         return str;
@@ -141,7 +142,7 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
 
     // 处理handClassPopover
     const handClassPopover = () => {
-        let str: string = 'auto-box-popover paraui-auto-box-popover';
+        let str: string = $prefixCls + '-auto-box-popover';
         if (popoverClassName) str += ' ' + popoverClassName;
         return str;
     }
@@ -188,13 +189,13 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
     const handCustomDialog = () => {
         if (anchorEl && openMoreCom) {
             return (
-                <ProtalBox
+                <Protal
                     className={handClassPopover()}
                     anchorEl={anchorEl}
                     onClose={closeMore}
                 >
                     {handMoreDom()}
-                </ProtalBox>
+                </Protal>
             )
         }
     }

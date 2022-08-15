@@ -5,6 +5,7 @@
  */
 import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
 import Label, {LabelTooltipProps} from '../Label';
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface CheckboxProps {
@@ -79,19 +80,31 @@ export const Checkbox: FunctionComponent<CheckboxProps> = (props: CheckboxProps)
 
     // 处理class
     const handClass = (): string => {
-        let str: string = 'paraui-check-box';
+        let str: string = $prefixCls + '-checkbox';
         if (className) str += ' ' + className;
-        if (size) str += ' check-box-' + size;
-        if (disabled) str += ' check-box-disabled';
-        if (indeterminate) str += ' check-box-indeterminate';
-        else if (checkedCom) str += ' check-box-checked';
+        if (size) str += ` ${$prefixCls}-checkbox-${size}`;
+        if (disabled) str += ` ${$prefixCls}-checkbox-disabled`;
+        if (indeterminate) str += ` ${$prefixCls}-checkbox-indeterminate`;
+        else if (checkedCom) str += ` ${$prefixCls}-checkbox-checked`;
+        if (labelTooltip && labelTooltip.tooltipType) {
+            str += ` ${$prefixCls}-checkbox-${labelTooltip.tooltipType}`;
+        }
         return str;
     }
 
     const handLabelClass = () => {
-        let str = 'paraui-check-box-label';
+        let str = 'checkbox-label';
         if (labelTooltip && labelTooltip.className) {
             str += ' ' + labelTooltip.className
+        }
+        return str;
+    }
+
+    /** 处理帮组classNaem */
+    const handHelpClassName = () => {
+        let str:string = ' checkbox-help';
+        if (labelTooltip && labelTooltip.helpClassName) {
+            str += ' ' + labelTooltip.helpClassName
         }
         return str;
     }
@@ -102,15 +115,16 @@ export const Checkbox: FunctionComponent<CheckboxProps> = (props: CheckboxProps)
             onClick={clickCheck}
             style={style}
         >
-            <span className="paraui-checkbox-box">
+            <span className="checkbox-box">
                 <input type="checkbox" value={checkedCom} {...props.inputProps} />
-                <span className="paraui-checkbox-box-inner"></span>
+                <span className="checkbox-box-inner"></span>
             </span>
             {
                 label !== undefined && label !== '' && label !== null ? (
                     <Label
                         label={label}
                         {...labelTooltip}
+                        helpClassName={handHelpClassName()}
                         className={handLabelClass()}
                     />
                 ) : null

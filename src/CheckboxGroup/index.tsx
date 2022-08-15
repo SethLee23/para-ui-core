@@ -8,6 +8,7 @@ import Checkbox, {CheckboxProps} from '../Checkbox';
 import Label, {LabelTooltipProps} from "../Label";
 import HelperText from "../HelperText";
 import {DeepClone} from '@paraview/lib';
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss'
 
 export interface CheckboxListProps extends CheckboxProps {
@@ -95,7 +96,7 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
     const handLabel = () => {
         if (label || required) {
             const handLabelClass = () => {
-                let str = 'check-box-group-label';
+                let str = 'checkbox-group-label';
                 if (labelTooltip && labelTooltip.className) {
                     str += ' ' + labelTooltip.className
                 }
@@ -115,20 +116,20 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
 
     // 处理class
     const handClass = (): string => {
-        let str: string = 'paraui-check-box-group';
+        let str: string = $prefixCls + '-checkbox-group';
         if (className) str += ' ' + className;
-        if (size) str += ' check-box-group-' + size;
-        if (error) str += ' check-box-group-error';
-        if (disabled) str += ' check-box-group-disabled';
-        if (row) str += ' check-box-group-row';
-        else str += ' check-box-group-column';
+        if (size) str += ` ${$prefixCls}-checkbox-group-${size}`;
+        if (error) str += ` ${$prefixCls}-checkbox-group-error`;
+        if (disabled) str += ` ${$prefixCls}-checkbox-group-disabled`;
+        if (row) str += ` ${$prefixCls}-checkbox-group-row`;
+        else str += ` ${$prefixCls}-checkbox-group-column`;
         return str;
     }
 
     return (
         <div className={handClass()} style={style}>
             {handLabel()}
-            <div className="check-box-group-content">
+            <div className="checkbox-group-content">
                 {
                     list.map((item: CheckboxListProps, index: number) => {
                         return (
@@ -145,7 +146,7 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
                 }
             </div>
             {/* 错误提示 */}
-            <HelperText className="check-box-group-error-text" error={error} helperText={helperText} />
+            <HelperText className="checkbox-group-error-text" error={error} helperText={helperText} />
         </div>
     );
 }

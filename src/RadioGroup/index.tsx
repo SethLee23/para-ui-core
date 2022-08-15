@@ -7,6 +7,7 @@ import React, {FunctionComponent, ReactNode, useEffect, useState} from 'react';
 import Radio, {RadioProps} from '../Radio';
 import Label, {LabelTooltipProps} from "../Label";
 import HelperText from "../HelperText";
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface RadioListProps extends RadioProps {
@@ -109,13 +110,13 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
 
     // 处理class
     const handClass = (): string => {
-        let str: string = 'paraui-radio-group';
+        let str: string = $prefixCls + '-radio-group';
         if (className) str += ' ' + className;
-        if (size) str += ' radio-group-' + size;
-        if (error) str += ' radio-group-error';
-        if (disabled) str += ' radio-group-disabled';
-        if (row) str += ' radio-group-row';
-        else str += ' radio-group-column';
+        if (size) str += ` ${$prefixCls}-radio-group-size`;
+        if (error) str += ` ${$prefixCls}-radio-group-error`;
+        if (disabled) str += ` ${$prefixCls}-radio-group-disabled`;
+        if (row) str += ` ${$prefixCls}-radio-group-row`;
+        else str += ` ${$prefixCls}-radio-group-column`;
         return str;
     }
 

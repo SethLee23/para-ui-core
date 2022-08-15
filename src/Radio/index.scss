@@ -1,6 +1,6 @@
 @import "../Styles/theme";
 
-.paraui-radio {
+.#{$prefixCls}-radio {
   font-family: $font-family;
   font-size: $small;
   font-weight: $normal;
@@ -8,9 +8,10 @@
   display: inline-flex;
   align-items: flex-start;
   line-height: 16px;
+  padding: 8px 0;
 
   &:hover {
-    & > .paraui-radio-label {
+    & > .radio-label {
       color: $B2;
       cursor: pointer;
 
@@ -19,9 +20,9 @@
       }
     }
 
-    // 帮助下划线
-    & > .paraui-help {
-      & > .paraui-radio-label {
+    // 帮助
+    & > .radio-help {
+      & > .radio-label {
         color: $B2;
         cursor: pointer;
 
@@ -31,14 +32,14 @@
       }
     }
 
-    & > .paraui-radio-box {
-      & > .paraui-radio-box-inner {
+    & > .radio-box {
+      & > .radio-box-inner {
         border-color: $B2;
       }
     }
   }
 
-  & > .paraui-radio-box {
+  & > .radio-box {
     position: relative;
 
     & > input {
@@ -54,7 +55,7 @@
       cursor: pointer;
     }
 
-    & > .paraui-radio-box-inner {
+    & > .radio-box-inner {
       position: relative;
       top: 0;
       left: 0;
@@ -76,29 +77,31 @@
     }
   }
 
-  & > .paraui-radio-label {
+  & > .radio-label {
     color: $D1;
     padding: 0 8px;
     margin: 0;
     display: inline-flex;
     align-items: flex-start;
 
-    & > .paraui-help {
+    & > .radio-help {
       & > svg {
         top: 0;
       }
     }
   }
 
-  .paraui-label {
+  .radio-label {
     line-height: 16px;
   }
 
   // 帮助下划线
-  & > .paraui-help {
+  & > .radio-help {
     padding: 0 8px;
+    position: relative;
+    top: -1px;
 
-    & > .paraui-radio-label {
+    & > .radio-label {
       color: $D1;
       margin: 0;
       display: inline-flex;
@@ -107,17 +110,17 @@
   }
 
   // 选中
-  &.radio-checked {
-    & > .paraui-radio-box {
-      & > .paraui-radio-box-inner {
+  &.#{$prefixCls}-checked {
+    & > .radio-box {
+      & > .radio-box-inner {
         border-color: transparent;
         background-color: $A5;
       }
     }
 
     &:hover {
-      & > .paraui-radio-box {
-        & > .paraui-radio-box-inner {
+      & > .radio-box {
+        & > .radio-box-inner {
           border-color: transparent;
           background-color: $B2;
         }
@@ -126,19 +129,19 @@
   }
 
   // 禁用
-  &.radio-disabled {
+  &.#{$prefixCls}-radio-disabled {
     cursor: not-allowed;
 
     &:hover {
-      & > .paraui-radio-box {
-        & > .paraui-radio-box-inner {
+      & > .radio-box {
+        & > .radio-box-inner {
           background-color: $Z4;
           border-color: $B6;
         }
       }
     }
 
-    & > .paraui-radio-label {
+    & > .radio-label {
       color: $D3;
       cursor: not-allowed;
 
@@ -147,12 +150,12 @@
       }
     }
 
-    & > .paraui-radio-box {
+    & > .radio-box {
       & > input {
         cursor: not-allowed;
       }
 
-      & > .paraui-radio-box-inner {
+      & > .radio-box-inner {
         background-color: $Z4;
         border-color: $B6;
 
@@ -163,9 +166,9 @@
     }
 
     // 选中
-    &.radio-checked {
-      & > .paraui-radio-box {
-        & > .paraui-radio-box-inner {
+    &.#{$prefixCls}-radio-checked {
+      & > .radio-box {
+        & > .radio-box-inner {
           &:after {
             background-color: $B6;
           }
@@ -174,10 +177,10 @@
     }
 
     // 帮助下划线
-    & > .paraui-help {
+    & > .radio-help {
       color: $D3;
 
-      & > .paraui-radio-label {
+      & > .radio-label {
         color: $D3;
         cursor: not-allowed;
       }
@@ -185,11 +188,11 @@
   }
 
   // 小
-  &.radio-small {
-    & > .paraui-radio-box {
+  &.#{$prefixCls}-radio-small {
+    & > .radio-box {
       top: 1px;
 
-      & > .paraui-radio-box-inner {
+      & > .radio-box-inner {
         width: 14px;
         height: 14px;
 
@@ -202,9 +205,9 @@
   }
 
   // 中
-  &.radio-medium {
-    & > .paraui-radio-box {
-      & > .paraui-radio-box-inner {
+  &.#{$prefixCls}-radio-medium {
+    & > .radio-box {
+      & > .radio-box-inner {
         width: 16px;
         height: 16px;
 
@@ -217,9 +220,9 @@
   }
 
   // 大
-  &.radio-large {
-    & > .paraui-radio-box {
-      & > .paraui-radio-box-inner {
+  &.#{$prefixCls}-radio-large {
+    & > .radio-box {
+      & > .radio-box-inner {
         width: 16px;
         height: 16px;
 

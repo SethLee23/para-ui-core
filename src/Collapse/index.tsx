@@ -10,6 +10,7 @@ import {cloneElement, toArray, omit} from './util';
 import Right from "@para-ui/icons/Right";
 import collapseMotion from './motion';
 import {CSSMotionProps} from 'rc-motion';
+import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export type ExpandIconPosition = 'left' | 'right' | undefined;
@@ -94,12 +95,12 @@ export const Collapse: CollapseInterface = props => {
             expandIcon ? (
                 expandIcon(panelProps)
             ) : (
-                <Right className="paraui-collapse-expand-svg" />
+                <Right className="collapse-expand-svg" />
             )
         ) as React.ReactNode;
 
         return (
-            <div className="paraui-collapse-svg-box">
+            <div className="collapse-svg-box">
                 {icon}
             </div>
         );
@@ -107,9 +108,9 @@ export const Collapse: CollapseInterface = props => {
 
     /** 处理className */
     const handClass = () => {
-        let str: string = '';
+        let str: string = $prefixCls + '-collapse';
         if (className) str += className;
-        if (expandIconPosition) str += ' paraui-collapse-svg-' + expandIconPosition;
+        if (expandIconPosition) str += ` ${$prefixCls}-collapse-svg-${expandIconPosition}`;
         return str;
     }
 
@@ -117,7 +118,7 @@ export const Collapse: CollapseInterface = props => {
     const openMotion: CSSMotionProps = {
         ...collapseMotion,
         motionAppear: false,
-        leavedClassName: `paraui-collapse-content-hidden`,
+        leavedClassName: `collapse-content-hidden`,
     };
 
     return (
@@ -125,7 +126,7 @@ export const Collapse: CollapseInterface = props => {
             openMotion={openMotion}
             {...(props as any)}
             expandIcon={renderExpandIcon}
-            prefixCls={'paraui-collapse'}
+            prefixCls={$rcPrefixCls + '-collapse'}
             className={handClass()}
         >
             {getItems()}

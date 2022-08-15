@@ -6,6 +6,7 @@
 import React, {FunctionComponent, useRef, useEffect} from 'react';
 import {Transition} from 'react-transition-group';
 import {getTransitionProps, getAutoHeightDuration} from './util';
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface CollapseBoxProps {
@@ -126,10 +127,10 @@ const CollapseBox: FunctionComponent<CollapseBoxProps> = (props: CollapseBoxProp
 
     // 处理className
     const handClass = (state: any) => {
-        let str: string = 'paraui-collapse-box';
+        let str: string = $prefixCls + '-collapse-box';
         if (className) str += ' ' + className;
-        if (state === 'entered') str += ' paraui-collapse-box-entered';
-        if (state === 'exited' && !inProp && collapsedHeight === '0px') str += ' paraui-collapse-box-hidden';
+        if (state === 'entered') str += ` ${$prefixCls}-collapse-box-entered`;
+        if (state === 'exited' && !inProp && collapsedHeight === '0px') str += ` ${$prefixCls}-collapse-box-hidden`;
         return str;
     }
 
@@ -156,8 +157,8 @@ const CollapseBox: FunctionComponent<CollapseBoxProps> = (props: CollapseBoxProp
                     ref={nodeRef}
                     {...childProps}
                 >
-                    <div className={'paraui-collapse-box-wrapper'} ref={wrapperRef}>
-                        <div className={'paraui-collapse-box-wrapper-inner'}>{children}</div>
+                    <div className={'collapse-box-wrapper'} ref={wrapperRef}>
+                        <div className={'collapse-box-wrapper-inner'}>{children}</div>
                     </div>
                 </div>
             )}

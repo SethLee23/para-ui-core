@@ -34,7 +34,7 @@ const IndexBar: FC<Props> = (props) => {
         while (current !== null) {
             actualTop += current.offsetTop;
             current = current.offsetParent;
-            if (!current || current.className === 'para-container-right') {
+            if (!current || current.className === 'container-right') {
                 break;
             }
         }
@@ -67,7 +67,7 @@ const IndexBar: FC<Props> = (props) => {
 
     React.useEffect(() => {
         const getDataByDom = () => {
-            let C: Element = document.querySelector(".para-container-right")!;
+            let C: Element = document.querySelector(".container-right")!;
             let codeBox: HTMLCollection = C.getElementsByClassName('code-box');
             let list: string[] = [];
             let current: string = '';
@@ -89,7 +89,7 @@ const IndexBar: FC<Props> = (props) => {
     }, [router]);
 
     React.useEffect(() => {
-        containerRef.current = document.querySelector(".para-container-right")!;
+        containerRef.current = document.querySelector(".container-right")!;
         if (containerRef.current) {
             containerRef.current.addEventListener('scroll', scroll);
         }

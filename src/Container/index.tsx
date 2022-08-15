@@ -1,4 +1,5 @@
 import React from "react";
+import {$prefixCls} from '../GlobalContext/constant';
 
 import "./index.scss";
 
@@ -121,22 +122,19 @@ export const Container = (props: Props = {}) => {
                 };
 
                 return (
-                    <div className={"para-container tlr " + className}>
-                        <div className={"para-container-top"} style={topSty}>
+                    <div className={`${$prefixCls}-container ${$prefixCls}-tlr ${className}`}>
+                        <div className={"container-top"} style={topSty}>
                             {top}
                         </div>
-                        <div className={"para-body"} style={bodySty}>
-                            <div className={"para-container-left"} style={leftSty}>
+                        <div className={"container-body"} style={bodySty}>
+                            <div className={"container-left"} style={leftSty}>
                                 {left}
                             </div>
-                            <div className={"para-body-right"}
+                            <div className={"container-body-right"}
                                  style={{width: "auto", height: "100%"}}>
-                                <div className={"para-container-right"} style={rightSty}>
+                                <div className={"container-right"} style={rightSty}>
                                     {right}
                                 </div>
-                                {/*<div className={"para-container-bottom"} style={bottomSty}>
-                                    {bottom}
-                                </div>*/}
                             </div>
                         </div>
                     </div>
@@ -168,19 +166,19 @@ export const Container = (props: Props = {}) => {
                 };
 
                 return (
-                    <div className={"para-container tlrb " + className}>
-                        <div className={"para-container-top"} style={topSty}>
+                    <div className={`${$prefixCls}-container ${$prefixCls}-tlrb ${className}`}>
+                        <div className={"container-top"} style={topSty}>
                             {top}
                         </div>
-                        <div className={"para-body"} style={bodySty}>
-                            <div className={"para-container-left"} style={leftSty}>
+                        <div className={"container-body"} style={bodySty}>
+                            <div className={"container-left"} style={leftSty}>
                                 {left}
                             </div>
-                            <div className={"para-container-right"} style={rightSty}>
+                            <div className={"container-right"} style={rightSty}>
                                 {right}
                             </div>
                         </div>
-                        <div className={"para-container-bottom"} style={bottomSty}>
+                        <div className={"container-bottom"} style={bottomSty}>
                             {bottom}
                         </div>
                     </div>
@@ -211,19 +209,19 @@ export const Container = (props: Props = {}) => {
                     height: `100%`
                 };
                 return (
-                    <div className={"para-container ltrb " + className}>
-                        <div className={"para-container-left"} style={leftSty}>
+                    <div className={`${$prefixCls}-container ${$prefixCls}-ltrb ${className}`}>
+                        <div className={"container-left"} style={leftSty}>
                             {left}
                         </div>
 
-                        <div className={"para-body"} style={bodySty}>
-                            <div className={"para-container-top"} style={topSty}>
+                        <div className={"container-body"} style={bodySty}>
+                            <div className={"container-top"} style={topSty}>
                                 {top}
                             </div>
-                            <div className={"para-container-right"} style={rightSty}>
+                            <div className={"container-right"} style={rightSty}>
                                 {right}
                             </div>
-                            <div className={"para-container-bottom"} style={bottomSty}>
+                            <div className={"container-bottom"} style={bottomSty}>
                                 {bottom}
                             </div>
                         </div>
@@ -246,14 +244,14 @@ export const Container = (props: Props = {}) => {
                     ...rightStyle
                 };
                 return (
-                    <div className={"para-container trb " + className}>
-                        <div className={"para-container-top"} style={topSty}>
+                    <div className={`${$prefixCls}-container ${$prefixCls}-trb ${className}`}>
+                        <div className={"container-top"} style={topSty}>
                             {top}
                         </div>
-                        <div className={"para-container-right"} style={rightSty}>
+                        <div className={"container-right"} style={rightSty}>
                             {right}
                         </div>
-                        <div className={"para-container-bottom"} style={bottomSty}>
+                        <div className={"container-bottom"} style={bottomSty}>
                             {bottom}
                         </div>
                     </div>
