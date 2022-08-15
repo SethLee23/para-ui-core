@@ -98,6 +98,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     const hasPopup = useRef<boolean>(false); //显示弹框标识
     const popUpNodeRef = useRef<HTMLDivElement>(); //popup dom
     const emptyParamsRef = useRef<any>({}); //空参数常量
+    const searchInputRef = useRef<any>(); //search input
     const mergedReplaceF = getReplaceField(mode, replaceFields, TableProps, TreeProps); //替换字段
     const {key: fieldKey = '', title: fieldTitle = ''} = mergedReplaceF;
     const {outputKey = 'key', outputTitle = 'label'} = outputFields || {};
@@ -302,6 +303,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                 </span>
                 <input placeholder={searchPlaceholder ?? intl({id: 'searchPlaceholder'})}
                        className={'paraui-comboselect-search-input'}
+                       ref={searchInputRef}
                        onChange={handleInputChange}
                        value={inputValue}
                        onKeyUp={(evt: React.KeyboardEvent<HTMLInputElement>) => handleEnterSearch(evt, 'enter')}/>
@@ -421,6 +423,11 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
             }
         };
 
+        if (open) {
+            setTimeout(() => {
+                searchInputRef.current?.focus();
+            }, 200);
+        }
         if (!disablePopup && open) {
             const doc = ownerDocument(selectRef.current!);
             doc.addEventListener('mousedown', handleMouseDown);
