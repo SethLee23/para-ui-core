@@ -1,6 +1,6 @@
 @import "../Styles/theme";
 
-.paraui-auto-box {
+.#{$prefixCls}-auto-box {
   width: 100%;
   white-space: nowrap;
   overflow: hidden;
@@ -12,26 +12,26 @@
   }
 }
 
-.paraui-auto-box-popover {
+.#{$prefixCls}-auto-box-popover {
   .auto-box-popover-content {
     display: flex;
     flex-direction: column;
   }
 }
 
-.paraui-protal-box {
+.#{$prefixCls}-protal-box {
   position: fixed;
   z-index: $ZIndexBody;
   inset: 0px;
 
-  .paraui-protal-box-mask {
+  .protal-mask {
     z-index: -1;
     position: fixed;
     inset: 0px;
     background-color: transparent;
   }
 
-  .paraui-protal-box-content {
+  .protal-content {
     border-radius: $radius;
     box-shadow: $boxShadow;
     background-color: white;

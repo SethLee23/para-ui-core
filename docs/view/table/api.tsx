@@ -306,7 +306,7 @@ export const apiHeadData: RowsData = [
     {
         name: 'render',
         desc: '渲染函数 (跟表格tableCell参数互斥)',
-        type: '(item: any) => ReactNode'
+        type: '(row: any, item?: any, val?: any, index?: number) => ReactNode'
     },
     {
         name: 'operateBtnRender',

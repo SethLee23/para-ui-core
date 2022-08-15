@@ -7,6 +7,7 @@ import React, {FunctionComponent} from 'react';
 import Tooltip, {TooltipProps} from '../Tooltip';
 import HelpIcon from "@para-ui/icons/Help";
 import clsx from "clsx";
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 //help 属性
@@ -42,7 +43,7 @@ const Help: FunctionComponent<HelpProps> = (props: HelpProps) => {
 
     return (
         <Tooltip title={title} arrow={arrow} placement={placement} {...restProps}>
-            <span className={clsx('paraui-help', className)}>
+            <span className={clsx($prefixCls + '-help', className)}>
                 {children || <HelpIcon/>}
             </span>
         </Tooltip>

@@ -37,7 +37,7 @@ export const CollapsePanelProps: FunctionComponent<CollapsePanelProps> = (props:
     const handClass = () => {
         let str: string = '';
         if (className) str += className;
-        if (!showArrow) str += ' paraui-collapse-panel-no-arrow';
+        if (!showArrow) str += ' collapse-panel-no-arrow';
         return str;
     }
 
@@ -45,7 +45,7 @@ export const CollapsePanelProps: FunctionComponent<CollapsePanelProps> = (props:
         <RcCollapse.Panel
             {...props}
             className={handClass()}
-            prefixCls={'paraui-collapse'}
+            prefixCls={'rc-collapse'}
         />
     )
 }

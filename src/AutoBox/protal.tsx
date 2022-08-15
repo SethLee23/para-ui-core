@@ -6,6 +6,7 @@
 import React, {FunctionComponent, useEffect, useState, ReactNode, useRef} from 'react';
 import {createPortal} from 'react-dom';
 import {UUID} from "@paraview/lib";
+import {$prefixCls} from '../GlobalContext/constant';
 
 export interface ProtalBoxProps {
     className?: string;
@@ -18,7 +19,7 @@ export interface ProtalBoxProps {
     [name: string]: any;
 }
 
-export const ProtalBox: FunctionComponent<ProtalBoxProps> = (props: ProtalBoxProps) => {
+export const Protal: FunctionComponent<ProtalBoxProps> = (props: ProtalBoxProps) => {
     const {
         children,
         className,
@@ -27,7 +28,7 @@ export const ProtalBox: FunctionComponent<ProtalBoxProps> = (props: ProtalBoxPro
     } = props;
     const [styleCom, setStyleCom] = useState<any>({});
     const constData = useRef({
-        uuid: 'paraui-protal-box-content-' + UUID()
+        uuid: $prefixCls + '-protal-box-content-' + UUID()
     })
     const domRef = useRef<any>();
     const contentRef = useRef<any>();
@@ -89,7 +90,7 @@ export const ProtalBox: FunctionComponent<ProtalBoxProps> = (props: ProtalBoxPro
 
     /** 处理className */
     const handClass = () => {
-        let str: string = 'paraui-protal-box';
+        let str: string = $prefixCls + '-protal-box';
         if (className) str += ' ' + className;
         return str;
     }
@@ -98,10 +99,10 @@ export const ProtalBox: FunctionComponent<ProtalBoxProps> = (props: ProtalBoxPro
         return (
             <div className={handClass()} ref={domRef}>
                 {/* 遮罩 */}
-                <div className="paraui-protal-box-mask"></div>
+                <div className="protal-mask"></div>
                 {/* 内容 */}
                 <div
-                    className={'paraui-protal-box-content ' + constData.current.uuid}
+                    className={'protal-content ' + constData.current.uuid}
                     style={styleCom}
                     ref={contentRef}
                 >
@@ -118,4 +119,4 @@ export const ProtalBox: FunctionComponent<ProtalBoxProps> = (props: ProtalBoxPro
     )
 }
 
-export default ProtalBox;
+export default Protal;

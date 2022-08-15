@@ -389,7 +389,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
             tableCell ? tableCell(row, params) : headData.map((item: any, index: number) => {
                 let text: any = row[item.name];
                 let colSpan = 1;
-                if (item.render) text = item.render(row);
+                if (item.render) text = item.render(row, item, row[item.name], index);
                 if (formatter) text = formatter(row, item, row[item.name], index);
                 // 存在显示列,最后一列占两格
                 if (showColumns === 'inside' && !operate && index === headData.length - 1) {
