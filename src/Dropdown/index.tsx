@@ -5,6 +5,8 @@
  */
 import React, {FC} from 'react';
 import RcDropdown from 'rc-dropdown';
+import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
+import clsx from "clsx";
 import './index.scss';
 
 export type Placement = "top" | "topLeft" | "topRight" | "bottom" | "bottomLeft" | "bottomRight";
@@ -78,7 +80,8 @@ export const Dropdown: FC<DropdownProps> = (props) => {
 
     return (
         <RcDropdown {...props}
-                    prefixCls={'paraui-dropdown'}
+                    prefixCls={`${$rcPrefixCls}-dropdown`}
+                    overlayClassName={clsx(`${$prefixCls}-dropdown`, props.overlayClassName)}
                     animation="slide-up"
                     align={{offset: getDropdownOffset(props.placement!)}}
                     getPopupContainer={getPopupContainer}
