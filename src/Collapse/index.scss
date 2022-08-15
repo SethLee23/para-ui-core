@@ -23,7 +23,7 @@
       cursor: pointer;
       font-weight: 700;
 
-      & > .#{$rcPrefixCls}-collapse-svg-box {
+      & > .collapse-svg-box {
         line-height: 0;
         margin-right: 16px;
 
@@ -31,7 +31,7 @@
           color: $D1;
         }
 
-        & .#{$rcPrefixCls}-collapse-expand-svg {
+        & .collapse-expand-svg {
           transition: all 0.3s, visibility 0s;
           color: $D1;
         }
@@ -62,8 +62,8 @@
     // 展开
     &.#{$rcPrefixCls}-collapse-item-active {
       & > .#{$rcPrefixCls}-collapse-header {
-        & > .#{$rcPrefixCls}-collapse-svg-box {
-          & .#{$rcPrefixCls}-collapse-expand-svg {
+        & > .collapse-svg-box {
+          & .collapse-expand-svg {
             transform: rotate(90deg);
           }
         }
@@ -78,7 +78,7 @@
         padding-right: 40px;
         position: relative;
 
-        & > .#{$rcPrefixCls}-collapse-svg-box {
+        & > .collapse-svg-box {
           position: absolute;
           right: 12px;
           top: 17px;
@@ -96,12 +96,12 @@
       cursor: not-allowed;
       background-color: $B8;
 
-      & > .#{$rcPrefixCls}-collapse-svg-box {
+      & > .collapse-svg-box {
         & svg {
           color: $D1;
         }
 
-        & .#{$rcPrefixCls}-collapse-expand-svg {
+        & .collapse-expand-svg {
           color: $D1;
         }
       }
