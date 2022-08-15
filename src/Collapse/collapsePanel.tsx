@@ -5,6 +5,7 @@
  */
 import React, {FunctionComponent} from 'react';
 import RcCollapse from 'rc-collapse';
+import {$rcPrefixCls} from '../GlobalContext/constant';
 
 export type CollapsibleType = 'header' | 'disabled';
 
@@ -45,7 +46,7 @@ export const CollapsePanelProps: FunctionComponent<CollapsePanelProps> = (props:
         <RcCollapse.Panel
             {...props}
             className={handClass()}
-            prefixCls={'rc-collapse'}
+            prefixCls={$rcPrefixCls + '-collapse'}
         />
     )
 }

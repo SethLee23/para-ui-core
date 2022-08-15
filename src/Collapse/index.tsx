@@ -10,7 +10,7 @@ import {cloneElement, toArray, omit} from './util';
 import Right from "@para-ui/icons/Right";
 import collapseMotion from './motion';
 import {CSSMotionProps} from 'rc-motion';
-import {$prefixCls} from '../GlobalContext/constant';
+import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export type ExpandIconPosition = 'left' | 'right' | undefined;
@@ -126,7 +126,7 @@ export const Collapse: CollapseInterface = props => {
             openMotion={openMotion}
             {...(props as any)}
             expandIcon={renderExpandIcon}
-            prefixCls={'rc-collapse'}
+            prefixCls={$rcPrefixCls + '-collapse'}
             className={handClass()}
         >
             {getItems()}

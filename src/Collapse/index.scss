@@ -12,10 +12,10 @@
     transition: height 0.2s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.2s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
   }
 
-  & > .rc-collapse-item {
+  & > .#{$rcPrefixCls}-collapse-item {
     border-top: 1px solid $B6;
 
-    & > .rc-collapse-header {
+    & > .#{$rcPrefixCls}-collapse-header {
       display: flex;
       align-items: center;
       padding: 16px;
@@ -23,7 +23,7 @@
       cursor: pointer;
       font-weight: 700;
 
-      & > .rc-collapse-svg-box {
+      & > .#{$rcPrefixCls}-collapse-svg-box {
         line-height: 0;
         margin-right: 16px;
 
@@ -31,13 +31,13 @@
           color: $D1;
         }
 
-        & .rc-collapse-expand-svg {
+        & .#{$rcPrefixCls}-collapse-expand-svg {
           transition: all 0.3s, visibility 0s;
           color: $D1;
         }
       }
 
-      & > .rc-collapse-extra {
+      & > .#{$rcPrefixCls}-collapse-extra {
         line-height: 0;
         margin-left: auto;
 
@@ -47,12 +47,12 @@
       }
     }
 
-    & > .rc-collapse-content {
+    & > .#{$rcPrefixCls}-collapse-content {
       &.collapse-content-hidden {
         display: none;
       }
 
-      & > .rc-collapse-content-box {
+      & > .#{$rcPrefixCls}-collapse-content-box {
         padding: 0 16px 16px;
         color: $D1;
         font-size: $small;
@@ -60,10 +60,10 @@
     }
 
     // 展开
-    &.rc-collapse-item-active {
-      & > .rc-collapse-header {
-        & > .rc-collapse-svg-box {
-          & .rc-collapse-expand-svg {
+    &.#{$rcPrefixCls}-collapse-item-active {
+      & > .#{$rcPrefixCls}-collapse-header {
+        & > .#{$rcPrefixCls}-collapse-svg-box {
+          & .#{$rcPrefixCls}-collapse-expand-svg {
             transform: rotate(90deg);
           }
         }
@@ -73,12 +73,12 @@
 
   // 图标在右侧
   &.#{$prefixCls}-collapse-svg-right {
-    & > .rc-collapse-item {
-      & > .rc-collapse-header {
+    & > .#{$rcPrefixCls}-collapse-item {
+      & > .#{$rcPrefixCls}-collapse-header {
         padding-right: 40px;
         position: relative;
 
-        & > .rc-collapse-svg-box {
+        & > .#{$rcPrefixCls}-collapse-svg-box {
           position: absolute;
           right: 12px;
           top: 17px;
@@ -89,24 +89,24 @@
   }
 
   // 禁用
-  & > .rc-collapse-item-disabled {
+  & > .#{$rcPrefixCls}-collapse-item-disabled {
 
-    & > .rc-collapse-header {
+    & > .#{$rcPrefixCls}-collapse-header {
       color: $D1;
       cursor: not-allowed;
       background-color: $B8;
 
-      & > .rc-collapse-svg-box {
+      & > .#{$rcPrefixCls}-collapse-svg-box {
         & svg {
           color: $D1;
         }
 
-        & .rc-collapse-expand-svg {
+        & .#{$rcPrefixCls}-collapse-expand-svg {
           color: $D1;
         }
       }
 
-      & > .rc-collapse-extra {
+      & > .#{$rcPrefixCls}-collapse-extra {
         & svg {
           color: $D1;
         }
