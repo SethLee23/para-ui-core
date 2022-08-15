@@ -16,21 +16,21 @@
   max-width: 250px;
   visibility: visible;
 
-  .rc-tooltip-content {
+  & .#{$rcPrefixCls}-tooltip-content {
     position: relative;
   }
 
-  &.rc-tooltip-hidden {
+  &.#{$rcPrefixCls}-tooltip-hidden {
     display: none;
   }
 
   &.#{$prefixCls}-tooltip-hide-arrow {
-    .rc-tooltip-arrow {
+    .#{$rcPrefixCls}-tooltip-arrow {
       display: none;
     }
   }
 
-  .rc-tooltip-inner {
+  & .#{$rcPrefixCls}-tooltip-inner {
     min-width: 30px;
     min-height: 32px;
     padding: 5px 12px;
@@ -43,7 +43,7 @@
     line-height: 22px;
   }
 
-  .rc-tooltip-arrow {
+  & .#{$rcPrefixCls}-tooltip-arrow {
     position: absolute;
     z-index: 2;
     display: block;
@@ -54,7 +54,7 @@
     pointer-events: none;
   }
 
-  .rc-tooltip-arrow-content {
+  & .#{$rcPrefixCls}-tooltip-arrow-content {
     position: absolute;
     top: 0;
     right: 0;
@@ -70,7 +70,7 @@
     pointer-events: none;
   }
 
-  .rc-tooltip-arrow-content::before {
+  & .#{$rcPrefixCls}-tooltip-arrow-content::before {
     position: absolute;
     top: -11.3137085px;
     left: -11.3137085px;
@@ -81,157 +81,157 @@
     -webkit-clip-path: path('M 9.849242404917499 24.091883092036785 A 5 5 0 0 1 13.384776310850237 22.627416997969522 L 20.627416997969522 22.627416997969522 A 2 2 0 0 0 22.627416997969522 20.627416997969522 L 22.627416997969522 13.384776310850237 A 5 5 0 0 1 24.091883092036785 9.849242404917499 L 23.091883092036785 9.849242404917499 L 9.849242404917499 23.091883092036785 Z');
   }
 
-  &.rc-tooltip-placement-top .rc-tooltip-arrow,
-  &.rc-tooltip-placement-topLeft .rc-tooltip-arrow,
-  &.rc-tooltip-placement-topRight .rc-tooltip-arrow {
+  &.#{$rcPrefixCls}-tooltip-placement-top .#{$rcPrefixCls}-tooltip-arrow,
+  &.#{$rcPrefixCls}-tooltip-placement-topLeft .#{$rcPrefixCls}-tooltip-arrow,
+  &.#{$rcPrefixCls}-tooltip-placement-topRight .#{$rcPrefixCls}-tooltip-arrow {
     bottom: 0;
     transform: translateY(100%);
   }
 
-  &.rc-tooltip-placement-top .rc-tooltip-arrow-content,
-  &.rc-tooltip-placement-topLeft .rc-tooltip-arrow-content,
-  &.rc-tooltip-placement-topRight .rc-tooltip-arrow-content {
+  &.#{$rcPrefixCls}-tooltip-placement-top .#{$rcPrefixCls}-tooltip-arrow-content,
+  &.#{$rcPrefixCls}-tooltip-placement-topLeft .#{$rcPrefixCls}-tooltip-arrow-content,
+  &.#{$rcPrefixCls}-tooltip-placement-topRight .#{$rcPrefixCls}-tooltip-arrow-content {
     box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.07);
     transform: translateY(-11px) rotate(45deg);
   }
 
-  &.rc-tooltip-placement-top .rc-tooltip-arrow {
+  &.#{$rcPrefixCls}-tooltip-placement-top .#{$rcPrefixCls}-tooltip-arrow {
     left: 50%;
     transform: translateY(100%) translateX(-50%);
   }
 
-  &.rc-tooltip-placement-topLeft .rc-tooltip-arrow {
+  &.#{$rcPrefixCls}-tooltip-placement-topLeft .#{$rcPrefixCls}-tooltip-arrow {
     left: 13px;
   }
 
-  &.rc-tooltip-placement-topRight .rc-tooltip-arrow {
+  &.#{$rcPrefixCls}-tooltip-placement-topRight .#{$rcPrefixCls}-tooltip-arrow {
     right: 13px;
   }
 
-  &.rc-tooltip-placement-right .rc-tooltip-arrow,
-  &.rc-tooltip-placement-rightTop .rc-tooltip-arrow,
-  &.rc-tooltip-placement-rightBottom .rc-tooltip-arrow {
+  &.#{$rcPrefixCls}-tooltip-placement-right .#{$rcPrefixCls}-tooltip-arrow,
+  &.#{$rcPrefixCls}-tooltip-placement-rightTop .#{$rcPrefixCls}-tooltip-arrow,
+  &.#{$rcPrefixCls}-tooltip-placement-rightBottom .#{$rcPrefixCls}-tooltip-arrow {
     left: 0;
     transform: translateX(-100%);
   }
 
-  &.rc-tooltip-placement-right .rc-tooltip-arrow-content,
-  &.rc-tooltip-placement-rightTop .rc-tooltip-arrow-content,
-  &.rc-tooltip-placement-rightBottom .rc-tooltip-arrow-content {
+  &.#{$rcPrefixCls}-tooltip-placement-right .#{$rcPrefixCls}-tooltip-arrow-content,
+  &.#{$rcPrefixCls}-tooltip-placement-rightTop .#{$rcPrefixCls}-tooltip-arrow-content,
+  &.#{$rcPrefixCls}-tooltip-placement-rightBottom .#{$rcPrefixCls}-tooltip-arrow-content {
     box-shadow: -3px 3px 7px rgba(0, 0, 0, 0.07);
     transform: translateX(11px) rotate(135deg);
   }
 
-  &.rc-tooltip-placement-right .rc-tooltip-arrow {
+  &.#{$rcPrefixCls}-tooltip-placement-right .#{$rcPrefixCls}-tooltip-arrow {
     top: 50%;
     transform: translateX(-100%) translateY(-50%);
   }
 
-  &.rc-tooltip-placement-rightTop .rc-tooltip-arrow {
+  &.#{$rcPrefixCls}-tooltip-placement-rightTop .#{$rcPrefixCls}-tooltip-arrow {
     top: 5px;
   }
 
-  &.rc-tooltip-placement-rightBottom .rc-tooltip-arrow {
+  &.#{$rcPrefixCls}-tooltip-placement-rightBottom .#{$rcPrefixCls}-tooltip-arrow {
     bottom: 5px;
   }
 
-  &.rc-tooltip-placement-left .rc-tooltip-arrow,
-  &.rc-tooltip-placement-leftTop .rc-tooltip-arrow,
-  &.rc-tooltip-placement-leftBottom .rc-tooltip-arrow {
+  &.#{$rcPrefixCls}-tooltip-placement-left .#{$rcPrefixCls}-tooltip-arrow,
+  &.#{$rcPrefixCls}-tooltip-placement-leftTop .#{$rcPrefixCls}-tooltip-arrow,
+  &.#{$rcPrefixCls}-tooltip-placement-leftBottom .#{$rcPrefixCls}-tooltip-arrow {
     right: 0;
     transform: translateX(100%);
   }
 
-  &.rc-tooltip-placement-left .rc-tooltip-arrow-content,
-  &.rc-tooltip-placement-leftTop .rc-tooltip-arrow-content,
-  &.rc-tooltip-placement-leftBottom .rc-tooltip-arrow-content {
+  &.#{$rcPrefixCls}-tooltip-placement-left .#{$rcPrefixCls}-tooltip-arrow-content,
+  &.#{$rcPrefixCls}-tooltip-placement-leftTop .#{$rcPrefixCls}-tooltip-arrow-content,
+  &.#{$rcPrefixCls}-tooltip-placement-leftBottom .#{$rcPrefixCls}-tooltip-arrow-content {
     box-shadow: 3px -3px 7px rgba(0, 0, 0, 0.07);
     transform: translateX(-11px) rotate(315deg);
   }
 
-  &.rc-tooltip-placement-left .rc-tooltip-arrow {
+  &.#{$rcPrefixCls}-tooltip-placement-left .#{$rcPrefixCls}-tooltip-arrow {
     top: 50%;
     transform: translateX(100%) translateY(-50%);
   }
 
-  &.rc-tooltip-placement-leftTop .rc-tooltip-arrow {
+  &.#{$rcPrefixCls}-tooltip-placement-leftTop .#{$rcPrefixCls}-tooltip-arrow {
     top: 5px;
   }
 
-  &.rc-tooltip-placement-leftBottom .rc-tooltip-arrow {
+  &.#{$rcPrefixCls}-tooltip-placement-leftBottom .#{$rcPrefixCls}-tooltip-arrow {
     bottom: 5px;
   }
 
-  &.rc-tooltip-placement-bottom .rc-tooltip-arrow,
-  &.rc-tooltip-placement-bottomLeft .rc-tooltip-arrow,
-  &.rc-tooltip-placement-bottomRight .rc-tooltip-arrow {
+  &.#{$rcPrefixCls}-tooltip-placement-bottom .#{$rcPrefixCls}-tooltip-arrow,
+  &.#{$rcPrefixCls}-tooltip-placement-bottomLeft .#{$rcPrefixCls}-tooltip-arrow,
+  &.#{$rcPrefixCls}-tooltip-placement-bottomRight .#{$rcPrefixCls}-tooltip-arrow {
     top: 0;
     transform: translateY(-100%);
   }
 
-  &.rc-tooltip-placement-bottom .rc-tooltip-arrow-content,
-  &.rc-tooltip-placement-bottomLeft .rc-tooltip-arrow-content,
-  &.rc-tooltip-placement-bottomRight .rc-tooltip-arrow-content {
+  &.#{$rcPrefixCls}-tooltip-placement-bottom .#{$rcPrefixCls}-tooltip-arrow-content,
+  &.#{$rcPrefixCls}-tooltip-placement-bottomLeft .#{$rcPrefixCls}-tooltip-arrow-content,
+  &.#{$rcPrefixCls}-tooltip-placement-bottomRight .#{$rcPrefixCls}-tooltip-arrow-content {
     box-shadow: -3px -3px 7px rgba(0, 0, 0, 0.07);
     transform: translateY(11px) rotate(225deg);
   }
 
-  &.rc-tooltip-placement-bottom .rc-tooltip-arrow {
+  &.#{$rcPrefixCls}-tooltip-placement-bottom .#{$rcPrefixCls}-tooltip-arrow {
     left: 50%;
     transform: translateY(-100%) translateX(-50%);
   }
 
-  &.rc-tooltip-placement-bottomLeft .rc-tooltip-arrow {
+  &.#{$rcPrefixCls}-tooltip-placement-bottomLeft .#{$rcPrefixCls}-tooltip-arrow {
     left: 13px;
   }
 
-  &.rc-tooltip-placement-bottomRight .rc-tooltip-arrow {
+  &.#{$rcPrefixCls}-tooltip-placement-bottomRight .#{$rcPrefixCls}-tooltip-arrow {
     right: 13px;
   }
 }
 
-.rc-tooltip-zoom-big-fast-enter,
-.rc-tooltip-zoom-big-fast-appear {
+.#{$rcPrefixCls}-tooltip-zoom-big-fast-enter,
+.#{$rcPrefixCls}-tooltip-zoom-big-fast-appear {
   animation-duration: 0.1s;
   animation-fill-mode: both;
   animation-play-state: paused;
 }
 
-.rc-tooltip-zoom-big-fast-leave {
+.#{$rcPrefixCls}-tooltip-zoom-big-fast-leave {
   animation-duration: 0.1s;
   animation-fill-mode: both;
   animation-play-state: paused;
 }
 
-.rc-tooltip-zoom-big-fast-enter.rc-tooltip-zoom-big-fast-enter-active,
-.rc-tooltip-zoom-big-fast-appear.rc-tooltip-zoom-big-fast-appear-active {
-  animation-name: rcTooltipZoomBigIn;
+.#{$rcPrefixCls}-tooltip-zoom-big-fast-enter.#{$rcPrefixCls}-tooltip-zoom-big-fast-enter-active,
+.#{$rcPrefixCls}-tooltip-zoom-big-fast-appear.#{$rcPrefixCls}-tooltip-zoom-big-fast-appear-active {
+  animation-name: #{$rcPrefixCls}TooltipZoomBigIn;
   animation-play-state: running;
 }
 
-.rc-tooltip-zoom-big-fast-leave.rc-tooltip-zoom-big-fast-leave-active {
-  animation-name: rcTooltipZoomBigOut;
+.#{$rcPrefixCls}-tooltip-zoom-big-fast-leave.#{$rcPrefixCls}-tooltip-zoom-big-fast-leave-active {
+  animation-name: #{$rcPrefixCls}TooltipZoomBigOut;
   animation-play-state: running;
   pointer-events: none;
 }
 
-.rc-tooltip-zoom-big-fast-enter,
-.rc-tooltip-zoom-big-fast-appear {
+.#{$rcPrefixCls}-tooltip-zoom-big-fast-enter,
+.#{$rcPrefixCls}-tooltip-zoom-big-fast-appear {
   transform: scale(0);
   opacity: 0;
   animation-timing-function: cubic-bezier(0.08, 0.82, 0.17, 1);
 }
 
-.rc-tooltip-zoom-big-fast-enter-prepare,
-.rc-tooltip-zoom-big-fast-appear-prepare {
+.#{$rcPrefixCls}-tooltip-zoom-big-fast-enter-prepare,
+.#{$rcPrefixCls}-tooltip-zoom-big-fast-appear-prepare {
   transform: none;
 }
 
-.rc-tooltip-zoom-big-fast-leave {
+.#{$rcPrefixCls}-tooltip-zoom-big-fast-leave {
   animation-timing-function: cubic-bezier(0.78, 0.14, 0.15, 0.86);
 }
 
-@keyframes rcTooltipZoomBigIn {
+@keyframes #{$rcPrefixCls}TooltipZoomBigIn {
   0% {
     transform: scale(0.8);
     opacity: 0;
@@ -242,7 +242,7 @@
   }
 }
 
-@keyframes rcTooltipZoomBigOut {
+@keyframes #{$rcPrefixCls}TooltipZoomBigOut {
   0% {
     transform: scale(1);
   }
