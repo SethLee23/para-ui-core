@@ -4,7 +4,8 @@
  * @description 选择输入
  */
 import React, {FunctionComponent} from 'react';
-import Select, {SelectProps} from '../Select'
+import Select, {SelectProps} from '../Select';
+import {$prefixCls} from '../GlobalContext/constant';
 
 export interface SelectInputProps extends SelectProps {
 
@@ -13,7 +14,7 @@ export interface SelectInputProps extends SelectProps {
 export const SelectInput: FunctionComponent<SelectInputProps> = (props: SelectInputProps) => {
 
     const handClass = () => {
-        let str = 'paraui-select-input';
+        let str = $prefixCls + '-select-input';
         if (props.className) str += ' ' + props.className;
         return str;
     }

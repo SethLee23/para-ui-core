@@ -4,6 +4,7 @@
  * @description 表格容器
  */
 import React, {FunctionComponent} from "react";
+import {$prefixCls} from '../../GlobalContext/constant';
 import './index.scss';
 
 export interface TableContainerProps {
@@ -25,7 +26,7 @@ export const TableContainer: FunctionComponent<TableContainerProps> = (props: Ta
     } = props;
 
     const handClass = () => {
-        let str: string = 'paraui-table-container table-container';
+        let str: string = $prefixCls + '-table-container';
         if (className) str += ' ' + className;
         return str;
     }

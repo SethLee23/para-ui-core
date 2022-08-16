@@ -4,6 +4,7 @@
  * @description 表格元素
  */
 import React, {FunctionComponent} from "react";
+import {$prefixCls} from '../../GlobalContext/constant';
 import './index.scss';
 
 export interface TableElementProps {
@@ -26,8 +27,8 @@ export const TableElement: FunctionComponent<TableElementProps> = (props: TableE
     } = props;
 
     const handClass = () => {
-        let str: string = 'paraui-table-element';
-        if (sticky) str += ' paraui-table-element-sticky';
+        let str: string = $prefixCls + '-table-element';
+        if (sticky) str += ` ${$prefixCls}-table-element-sticky`;
         if (className) str += ' ' + className;
         return str;
     }

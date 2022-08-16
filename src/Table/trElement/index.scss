@@ -1,4 +1,6 @@
-.paraui-tr-element {
+@import "../../Styles/theme";
+
+.#{$prefixCls}-tr-element {
   display: table-row;
   outline: 0;
   vertical-align: middle;

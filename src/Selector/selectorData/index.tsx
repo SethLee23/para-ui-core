@@ -13,9 +13,10 @@ import {
     SelectorNodeProps
 } from '../interface';
 import {ArrayToObject} from "@paraview/lib";
-import './index.scss';
 import useFormatMessage from "../../GlobalContext/useFormatMessage";
+import {$prefixCls} from "../../GlobalContext/constant";
 import localeJson from "../lang";
+import './index.scss';
 
 interface SelectorDataConstDataProps {
     listTypeJson: Record<string, SelectorListTypeItem>;
@@ -162,7 +163,7 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
     // 处理节点内容
     const handContentNode = () => {
         return (
-            <div className="paraui-selector-data-node-box">
+            <div className="selector-data-node-box">
                 {/* 标题 */}
                 {handTitle()}
                 <div className="content">
@@ -175,7 +176,7 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
     // 处理tag内容
     const handContentTag = () => {
         return (
-            <div className="paraui-selector-data-tag-box">
+            <div className="selector-data-tag-box">
                 {/* 标题 */}
                 {handTitle()}
                 <div className="content">
@@ -196,9 +197,9 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
     }
 
     const handClass = () => {
-        let str: string = 'paraui-selector-data';
-        if (layout) str += ' paraui-selector-data-' + layout;
-        if (disabled === true) str += ' paraui-selector-data-disabled';
+        let str: string = $prefixCls + '-selector-data';
+        if (layout) str += ` ${$prefixCls}-selector-data-${layout}`;
+        if (disabled === true) str += ` ${$prefixCls}-selector-data-disabled`;
         if (className) str += ' ' + className;
         return str;
     }

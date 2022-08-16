@@ -1,3 +1,5 @@
-.paraui-table-container {
+@import "../../Styles/theme";
+
+.#{$prefixCls}-table-container {
   overflow-x: auto;
 }

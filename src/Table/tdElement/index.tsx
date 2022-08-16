@@ -4,6 +4,7 @@
  * @description 表格td元素
  */
 import React, {FunctionComponent} from "react";
+import {$prefixCls} from '../../GlobalContext/constant';
 import './index.scss';
 
 export interface TdElementProps {
@@ -23,7 +24,7 @@ export const TdElement: FunctionComponent<TdElementProps> = (props: TdElementPro
     } = props;
 
     const handClass = () => {
-        let str: string = 'paraui-td-element';
+        let str: string = $prefixCls + '-td-element';
         if (className) str += ' ' + className;
         return str;
     }

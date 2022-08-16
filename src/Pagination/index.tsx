@@ -14,6 +14,7 @@ import TextField from '../TextField';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import GlobalContext from "@para-ui/core/GlobalContext";
+import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface PaginationProps {
@@ -291,6 +292,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
                 {/* 每页行数 */}
                 <span>{intl({id: 'linePerPage'})}</span>
                 <Select
+                    className={'page-line-select'}
                     size={"medium"}
                     value={currentRowsPerPageCom}
                     list={rowsPerPageCom}
@@ -331,6 +333,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
                 </div>
                 {
                     typeCom === 'complex' && <PaginationCom
+                        prefixCls={$rcPrefixCls + '-pagination'}
                         current={pageCom}
                         pageSize={currentRowsPerPageCom}
                         total={total}
@@ -359,6 +362,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
                 {/* 跳转到 */}
                 <span>{intl({id: 'jumpTo'})}</span>
                 <TextField
+                    className={'skip-page-text-field'}
                     size={"medium"}
                     type="number"
                     value={skipValue || ''}
@@ -373,7 +377,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
 
     // 处理class
     const handClass = (): string => {
-        let str: string = 'paraui-pagination';
+        let str: string = $prefixCls + '-pagination';
         if (className) str += ' ' + className;
         return str;
     }

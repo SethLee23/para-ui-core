@@ -1,6 +1,6 @@
 @import "../Styles/theme";
 
-.paraui-table {
+.#{$prefixCls}-table {
   width: 100%;
   height: 100%;
   display: inline-block;
@@ -11,8 +11,8 @@
   font-weight: $normal;
 
   // 暂无数据
-  &.paraui-table-no-data {
-    & > .paraui-table-container {
+  &.#{$prefixCls}-table-no-data {
+    & > .table-container {
       & > table {
         height: 100%;
       }
@@ -20,9 +20,9 @@
   }
 
   // 请求中
-  &.paraui-table-load {
-    &.paraui-table-no-data {
-      & > .paraui-table-container {
+  &.#{$prefixCls}-table-load {
+    &.#{$prefixCls}-table-no-data {
+      & > .table-container {
         & > table {
           height: auto;
         }
@@ -31,9 +31,9 @@
   }
 
   // 存在单选表格
-  &.paraui-table-radio {
+  &.#{$prefixCls}-table-radio {
     // 有复选
-    &.paraui-table-check {
+    &.#{$prefixCls}-table-check {
       & .table-radio {
         left: 48px;
       }
@@ -41,15 +41,15 @@
   }
 
   // 存在嵌套表格
-  &.paraui-table-expandable {
+  &.#{$prefixCls}-table-expandable {
     // 有复选
-    &.paraui-table-check {
+    &.#{$prefixCls}-table-check {
       & .table-expandable {
         left: 48px;
       }
 
       // 有单选
-      &.paraui-table-radio {
+      &.#{$prefixCls}-table-radio {
         & .table-expandable {
           left: 80px;
         }
@@ -448,7 +448,7 @@
   }
 
   // 分页
-  & > .paraui-table-pagination {
+  & > .table-pagination {
     width: 100%;
     height: 60px;
     padding-right: 10px;
@@ -458,7 +458,7 @@
   }
 
   // 有分页
-  &.table-pagination {
+  &.#{$prefixCls}-table-pagination {
     & > .table-contain {
       height: calc(100% - 60px);
     }
@@ -472,13 +472,13 @@
   }
 
   // 显示列在表头
-  &.table-columns-inside {
+  &.#{$prefixCls}-table-columns-inside {
   }
 }
 
 // 表头显示列
-.paraui-table-show-colums-popover {
-  & > .paraui-popover-content {
+.#{$prefixCls}-table-show-colums-popover {
+  & > .#{$rcPrefixCls}-popover-content {
     width: 200px;
 
     & .show-colums-select {
@@ -574,8 +574,8 @@
 }
 
 // 过滤
-.paraui-filter-popover {
-  & > .paraui-popover-content {
+.#{$prefixCls}-filter-popover {
+  & > .#{$rcPrefixCls}-popover-content {
     width: 200px;
 
     & .filter-select {

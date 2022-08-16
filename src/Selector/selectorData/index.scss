@@ -1,9 +1,9 @@
 @import "../../Styles/theme";
 
-.paraui-selector-data {
+.#{$prefixCls}-selector-data {
   // 节点
-  &.paraui-selector-data-node {
-    & > .paraui-selector-data-node-box {
+  &.#{$prefixCls}-selector-data-node {
+    & > .selector-data-node-box {
       padding: 24px 0 16px 0;
       display: flex;
       flex-direction: column;
@@ -31,8 +31,8 @@
   }
 
   // 标签
-  &.paraui-selector-data-tag {
-    & > .paraui-selector-data-tag-box {
+  &.#{$prefixCls}-selector-data-tag {
+    & > .selector-data-tag-box {
       padding-top: 12px;
       height: 100%;
       display: flex;
@@ -73,5 +73,4 @@
       }
     }
   }
-
 }

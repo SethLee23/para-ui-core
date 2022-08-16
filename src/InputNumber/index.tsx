@@ -11,6 +11,7 @@ import Minus from "@para-ui/icons/Minus";
 import Plus from "@para-ui/icons/Plus";
 import Label, {LabelTooltipProps} from "../Label";
 import HelperText from "../HelperText";
+import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
 import './index.scss'
 
 export interface InputNumberProps {
@@ -256,15 +257,15 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
 
     /** 处理class */
     const handClass = () => {
-        let str: string = 'paraui-input-number';
+        let str: string = $prefixCls + '-input-number';
         if (className) str += ' ' + className;
-        if (size) str += ' paraui-input-number-' + size;
-        if (btnMode) str += ' paraui-input-number-' + btnMode;
-        if (focus) str += ' paraui-input-number-focus';
-        if (disabled) str += ' paraui-input-number-disabled';
-        if (disabledAdd) str += ' paraui-input-number-disabled-add';
-        if (disabledReduce) str += ' paraui-input-number-disabled-reduce';
-        if (error) str += ' paraui-input-number-error';
+        if (size) str += ` ${$prefixCls}-input-number-${size}`;
+        if (btnMode) str += ` ${$prefixCls}-input-number-${btnMode}`;
+        if (focus) str += ` ${$prefixCls}-input-number-focus`;
+        if (disabled) str += ` ${$prefixCls}-input-number-disabled`;
+        if (disabledAdd) str += ` ${$prefixCls}-input-number-disabled-add`;
+        if (disabledReduce) str += ` ${$prefixCls}-input-number-disabled-reduce`;
+        if (error) str += ` ${$prefixCls}-input-number-error`;
         return str;
     }
 
@@ -286,7 +287,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                         readOnly={readOnly}
                         formatter={formatter as any}
                         parser={parser as any}
-                        prefixCls={'paraui-input-number-rc'}
+                        prefixCls={$rcPrefixCls}
                         upHandler={addonBeforeDom(true)}
                         downHandler={addonAfterDom(true)}
                         onChange={onChangeCom}
