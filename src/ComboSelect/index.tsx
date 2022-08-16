@@ -414,11 +414,20 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
             const target = evt.target as HTMLElement;
             let insideDOM: boolean = !doc.documentElement.contains(target)
                 || (popUpNodeRef.current?.contains(target) || selectRef.current?.contains(target) || false);
-            if (mode === 'table') { //表格模式时，显示点击popover时阻止关闭弹框
-                let tablePageSelectDom = document.querySelector('.paraui-select-popover .select-popover-content');
-                let tablePopover = document.querySelector('.paraui-popover');
+            if (mode === 'table') { //表格模式时，显示点击popover时阻止 关闭弹框
+                //表格分页popover
+                let tablePageSelectCls = `.${$prefixCls}-select-popover .select-popover-content`;
+                //表格显示列popover
+                let tableColumCls = `.${$prefixCls}-table-show-colums-popover`;
+                //表格过滤popover
+                let tableFilterCls = `.${$prefixCls}-filter-popover`;
+
+                let tablePageSelectDom = document.querySelector(tablePageSelectCls);
+                let tableColumn = document.querySelector(tableColumCls);
+                let tableFilter = document.querySelector(tableFilterCls);
                 if (tablePageSelectDom && tablePageSelectDom.contains(target)) return;
-                if (tablePopover && tablePopover.contains(target)) return;
+                if (tableColumn && tableColumn.contains(target)) return;
+                if (tableFilter && tableFilter.contains(target)) return;
             }
             if (hasPopup.current && !insideDOM) {
                 handlePopoverClose(null);
