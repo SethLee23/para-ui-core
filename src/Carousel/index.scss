@@ -5,11 +5,12 @@
 */
 @import "../Styles/theme";
 
-.paraui-carousel {
+.#{$prefixCls}-carousel {
   color: $D1;
   font-size: $small;
   line-height: 1.5715;
   list-style: none;
+
   & {
     .slick-slider {
       position: relative;
@@ -248,7 +249,7 @@
     }
   }
 
-  .slick-loading .paraui-carousel .slick-track {
+  .slick-loading .#{$prefixCls}-carousel .slick-track {
     visibility: hidden;
   }
 

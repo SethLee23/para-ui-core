@@ -6,7 +6,9 @@
 import React from 'react';
 import SlickCarousel, {Settings} from "react-slick";
 import clsx from "clsx";
+import {$prefixCls} from "../GlobalContext/constant";
 import './index.scss';
+
 //动画效果
 export type CarouselEffect = 'scrollx' | 'fade';
 //面板指示点位置
@@ -46,6 +48,7 @@ export const Carousel = React.forwardRef<CarouselRef, CarouselProps>((props, ref
             arrows = false,
             draggable = false,
             dotPosition = 'bottom',
+            className,
             ...restProps
         } = props;
 
@@ -80,7 +83,7 @@ export const Carousel = React.forwardRef<CarouselRef, CarouselProps>((props, ref
             newProps.fade = true;
         }
 
-        const prefixCls = 'paraui-carousel';
+        const prefixCls = `${$prefixCls}-carousel`;
         const dotsClass = 'slick-dots';
         newProps.vertical = dotPosition === 'left' || dotPosition === 'right';
         //启用dots
@@ -92,12 +95,12 @@ export const Carousel = React.forwardRef<CarouselRef, CarouselProps>((props, ref
             typeof dots === 'boolean' ? false : dots?.className
         );
         //组件cls
-        const className = clsx(prefixCls, {
+        const cls = clsx(prefixCls, className, {
             [`${prefixCls}-vertical`]: newProps.vertical
         });
 
         return (
-            <div className={className}>
+            <div className={cls}>
                 <SlickCarousel
                     ref={slickRef}
                     {...newProps}
