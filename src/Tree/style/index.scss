@@ -5,29 +5,28 @@
 */
 @import "../../Styles/theme";
 
-$tree-prefix-cls: 'paraui-tree';
+$tree-prefix-cls: $rcPrefixCls + '-tree';
 $tree-node-prefix-cls: '#{$tree-prefix-cls}-treenode';
-$select-tree-prefix-cls: 'paraui-select-tree';
+$select-tree-prefix-cls: $rcPrefixCls + '-select-tree';
 
 @import './mixin';
 @import './rtl';
-@include paraCheckboxFn($checkbox-prefix-cls: 'paraui-tree-checkbox');
+@include paraCheckboxFn($tree-prefix-cls + '-checkbox');
 
-.#{$tree-prefix-cls} {
-  @include paraTreeFn($tree-prefix-cls);
+.#{$prefixCls}-tree-wrapper {
   //empty data
-  &-empty {
+  .#{$prefixCls}-tree-empty {
     display: flex;
     align-items: center;
     justify-content: center;
   }
+}
+
+.#{$tree-prefix-cls} {
+  @include paraTreeFn($tree-prefix-cls);
 
   &-node-content-wrapper {
-
-    &:hover {
-      background-color: transparent;
-    }
-
+    //加载更多
     .#{$tree-node-prefix-cls}-more-wrapper {
       color: $A5;
     }
@@ -37,12 +36,12 @@ $select-tree-prefix-cls: 'paraui-select-tree';
       border-radius: $radius !important;
 
       .sector-anchor {
-        opacity: 1;
+        opacity: 1 !important;
       }
     }
   }
 
-  &-title-wrapper {
+  & &-title-wrapper {
     display: inline-flex;
     align-items: center;
     margin: 0 -6px;
@@ -90,29 +89,31 @@ $select-tree-prefix-cls: 'paraui-select-tree';
   }
 
   //radio tree
-  &-radioable {
-    .paraui-tree-iconEle {
+  &.#{$prefixCls}-tree-radioable {
+
+    .#{$rcPrefixCls}-tree-iconEle {
       position: absolute;
       left: -18px;
       top: 0;
     }
 
-    .paraui-tree-checkbox {
+    .#{$rcPrefixCls}-tree-checkbox {
       display: none !important;
 
-      &-checked + .paraui-tree-node-content-wrapper {
+      &-checked + .#{$rcPrefixCls}-tree-node-content-wrapper {
         color: $A5;
       }
     }
 
-    .paraui-tree-node-radio {
+    .#{$rcPrefixCls}-tree-node-radio {
       width: 16px;
       height: 16px;
+      padding: 0;
       margin-top: 4px;
     }
 
     &-showradio {
-      .paraui-tree-node-content-wrapper {
+      .#{$rcPrefixCls}-tree-node-content-wrapper {
         margin-left: 22px;
       }
     }

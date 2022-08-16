@@ -5,13 +5,15 @@
 */
 @import "../Styles/theme";
 
-.paraui-comboselect {
-  .paraui-comboselect-wrapper {
+.#{$prefixCls}-comboselect {
+
+  .comboselect-wrapper {
     position: relative;
     display: flex;
     width: 100%;
-    min-height: 36px;
+    min-height: 32px;
     padding: 0 12px;
+    font-size: $small;
     border: 1px solid $B6;
     border-radius: $radius;
     background-color: $B10;
@@ -22,7 +24,7 @@
       border-color: $B2;
     }
 
-    .paraui-comboselect-placeholder {
+    .comboselect-placeholder {
       position: absolute;
       top: 50%;
       left: 12px;
@@ -33,9 +35,9 @@
       white-space: nowrap;
     }
 
-    .paraui-comboselect-arrow {
+    .comboselect-arrow {
       position: absolute;
-      top: 7px;
+      top: 5px;
       right: 12px;
       line-height: 0;
       transition: .3s;
@@ -46,7 +48,7 @@
       }
     }
 
-    .paraui-comboselect-clear {
+    .comboselect-clear {
       position: absolute;
       top: 9px;
       right: 12px;
@@ -61,20 +63,20 @@
       }
     }
 
-    .paraui-comboselect-overflow {
+    .comboselect-overflow {
       position: relative;
       display: flex;
       width: 100%;
       flex: auto;
       flex-wrap: wrap;
-      padding: 5px 30px 0 0;
+      padding: 4px 30px 0 0;
       //单选
       &-single {
         padding: 0 30px 0 0;
         align-items: center;
         overflow: hidden;
 
-        .paraui-comboselect-single-content {
+        .comboselect-single-content {
           max-width: 100%;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -88,22 +90,22 @@
         flex: none;
         max-width: 100%;
 
-        .paraui-comboselect-item {
+        .comboselect-item {
           display: inline-flex;
           align-items: center;
           padding: 0 12px;
-          height: 24px;
-          margin: 0 8px 5px 0;
+          height: 22px;
+          margin: 0 8px 4px 0;
           max-width: 100%;
           color: $D1;
-          line-height: 24px;
+          line-height: 22px;
           background-color: $B7;
           border-radius: 4px;
           user-select: none;
           transition: .3s;
           cursor: default;
 
-          .paraui-comboselect-item-content {
+          .comboselect-item-content {
             display: inline-block;
             margin-right: 4px;
             overflow: hidden;
@@ -112,7 +114,7 @@
             white-space: nowrap;
           }
 
-          .paraui-comboselect-item-remove {
+          .comboselect-item-remove {
             display: inline-flex;
             cursor: pointer;
 
@@ -127,13 +129,13 @@
             background-color: $B6;
             cursor: not-allowed;
 
-            .paraui-comboselect-item-remove {
+            .comboselect-item-remove {
               color: $D2;
             }
           }
 
           &--unclosable {
-            .paraui-comboselect-item-content {
+            .comboselect-item-content {
               margin-right: 0;
             }
           }
@@ -143,10 +145,10 @@
   }
 
   &-focused {
-    .paraui-comboselect-wrapper {
+    .comboselect-wrapper {
       border-color: $A5;
 
-      .paraui-comboselect-arrow {
+      .comboselect-arrow {
         transform: rotate(180deg);
         color: $A5;
       }
@@ -156,7 +158,7 @@
   &-disabled {
     cursor: not-allowed;
 
-    .paraui-comboselect-wrapper {
+    .comboselect-wrapper {
       background-color: $B8;
       border-color: $B6;
       pointer-events: none;
@@ -164,31 +166,51 @@
   }
 
   &-large {
-    .paraui-comboselect-wrapper {
-      min-height: 40px;
+    .comboselect-wrapper {
+      min-height: 36px;
 
-      .paraui-comboselect-overflow {
+      .comboselect-overflow {
+        padding-top: 5px;
+
         &-item {
-          .parui-comboselect-item {
-            min-height: 28px;
+          .comboselect-item {
+            height: 24px;
+            margin-bottom: 5px;
+            line-height: 24px;
           }
         }
       }
 
-      .paraui-comboselect-arrow {
-        top: 19px;
+      .comboselect-arrow {
+        top: 7px;
       }
     }
+  }
 
-    &.paraui-comboselect-focused {
-      .paraui-select-arrow {
-        top: 4px;
+  &-small {
+    .comboselect-wrapper {
+      min-height: 28px;
+
+      .comboselect-overflow {
+        padding-top: 3px;
+
+        &-item {
+          .comboselect-item {
+            height: 20px;
+            margin-bottom: 3px;
+            line-height: 20px;
+          }
+        }
+      }
+
+      .comboselect-arrow {
+        top: 3px;
       }
     }
   }
 
   &-error {
-    .paraui-comboselect-wrapper {
+    .comboselect-wrapper {
       border-color: $C1;
 
       &:hover {
@@ -198,13 +220,13 @@
   }
 
   &-clear {
-    .paraui-comboselect-wrapper {
+    .comboselect-wrapper {
       &:hover {
-        .paraui-comboselect-arrow {
+        .comboselect-arrow {
           opacity: 0;
         }
 
-        .paraui-comboselect-clear {
+        .comboselect-clear {
           opacity: 1;
         }
       }
@@ -212,12 +234,12 @@
   }
 
   //平铺模式
-  &-disable-popup {
+  &-non-popup {
     border: 1px solid $B6;
     border-radius: $radius;
     background-color: $B10;
 
-    .paraui-comboselect-wrapper {
+    .comboselect-wrapper {
       border: none;
       border-bottom: 1px solid $B6;
       border-bottom-right-radius: 0;
@@ -229,19 +251,66 @@
       }
     }
 
-    .paraui-comboselect-disable-popover {
+    .comboselect-non-popup-content {
       position: relative;
+
+      .comboselect-search {
+        display: flex;
+        align-items: center;
+        height: 40px;
+        padding: 0 18px;
+        border-bottom: 1px solid $B7;
+
+        &-icon {
+          line-height: 0;
+          cursor: pointer;
+
+          svg {
+            color: $A5;
+          }
+        }
+
+        &-input {
+          width: 100%;
+          flex: auto;
+          margin: 0 10px 0 10px;
+          border: none;
+          color: $D1;
+          font-size: $small;
+
+          &::placeholder {
+            color: $D3;
+            font-size: $small;
+          }
+        }
+
+        .comboselect-clear-icon {
+          display: inline-flex;
+          cursor: pointer;
+
+          svg {
+            font-size: $medium;
+            color: $D2;
+            transition: all .3s;
+
+            &:hover {
+              color: $B2;
+            }
+          }
+        }
+      }
     }
   }
 
-  &-popover, &-disable-popover {
-    .paraui-comboselect-popover-wrapper {
+  //下拉模式
+  &-dropdown {
+    .comboselect-dropdown-wrapper {
       position: relative;
       color: initial;
       overflow: hidden;
     }
 
-    .paraui-comboselect-search {
+    .comboselect-search {
       display: flex;
       align-items: center;
       height: 40px;
@@ -271,7 +340,7 @@
         }
       }
 
-      .paraui-comboselect-clear-icon {
+      .comboselect-clear-icon {
         display: inline-flex;
         cursor: pointer;
 
@@ -287,26 +356,26 @@
       }
     }
 
-    .paraui-comboselect-table {
+    .comboselect-table {
       height: 100%;
       padding-bottom: 10px;
 
-      .paraui-table {
+      .table {
         box-shadow: none;
       }
     }
 
-    .paraui-comboselect-tree {
+    .comboselect-tree {
       height: 100%;
       padding: 6px 7px;
 
-      .paraui-tree-empty {
+      .#{$prefixCls}-tree-empty {
         height: 100%;
         padding: 52px 0 73px 0;
       }
     }
 
-    .paraui-comboselect-actions {
+    .comboselect-actions {
       display: flex;
       align-items: center;
       padding: 8px 20px 8px 0;
@@ -318,7 +387,7 @@
       }
     }
 
-    .paraui-comboselect-fullPath {
+    .comboselect-fullPath {
       height: 34px;
       line-height: 34px;
       padding: 0 12px;
@@ -335,25 +404,25 @@
     }
 
     //列表形式
-    .paraui-comboselect-list {
+    .comboselect-list {
       padding: 8px 0;
 
-      .paraui-tree-empty {
+      .#{$prefixCls}-tree-empty {
         padding: 50px 0 72px 0;
       }
 
-      .paraui-tree-treenode {
+      .#{$rcPrefixCls}-tree-treenode {
         width: 100%;
 
-        .paraui-tree-switcher {
+        .#{$rcPrefixCls}-tree-switcher {
           display: none;
         }
 
-        .paraui-tree-checkbox {
+        .#{$rcPrefixCls}-tree-checkbox {
           display: none;
         }
 
-        .paraui-tree-node-content-wrapper {
+        .#{$rcPrefixCls}-tree-node-content-wrapper {
           width: 100%;
           margin: 0;
           padding: 6px 28px 6px 12px;
@@ -365,7 +434,7 @@
         }
 
         &-checkbox-checked {
-          .paraui-tree-node-content-wrapper {
+          .#{$rcPrefixCls}-tree-node-content-wrapper {
             position: relative;
             color: $A5;
 
@@ -386,7 +455,7 @@
         }
 
         &-disabled {
-          .paraui-tree-node-content-wrapper {
+          .#{$rcPrefixCls}-tree-node-content-wrapper {
             &:hover {
               background-color: transparent;
             }
@@ -395,8 +464,8 @@
       }
 
       &-single {
-        .paraui-tree-treenode-checkbox-checked {
-          .paraui-tree-node-content-wrapper {
+        .#{$rcPrefixCls}-tree-treenode-checkbox-checked {
+          .#{$rcPrefixCls}-tree-node-content-wrapper {
             &::after {
               display: none;
             }
@@ -410,11 +479,11 @@
   &-more-popover {
     padding-left: 12px;
 
-    .paraui-comboselect-more-wrapper {
+    .comboselect-more-wrapper {
       width: 300px;
       padding: 12px 0;
 
-      .paraui-comboselect-more {
+      .comboselect-more {
 
         &-title {
           display: block;
@@ -446,7 +515,7 @@
             display: inline-flex;
             margin-left: auto;
 
-            .paraui-icon {
+            svg {
               font-size: 20px;
               color: $D1;
               cursor: pointer;
@@ -460,5 +529,4 @@
       }
     }
   }
-
 }

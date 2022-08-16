@@ -19,6 +19,7 @@ import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import Label from "../Label";
 import HelperText from "../HelperText";
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 //组合选择器
@@ -36,7 +37,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         height,
         placement = 'bottomLeft',
         popoverClassName,
-        size = 'medium',
+        size = 'large',
         popoverActions = null,
         showPopoverActions = false,
         defaultOpen = false,
@@ -230,17 +231,17 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     //select className
     const makeSelectCls = () => {
         let isMedium: boolean = size !== 'medium';
-        return clsx('paraui-comboselect',
+        return clsx(`${$prefixCls}-comboselect`,
             className,
             {
-                'paraui-comboselect-focused': open && !disablePopup,
-                'paraui-comboselect-disabled': disabled,
-                'paraui-comboselect-radioable': !checkable,
-                'paraui-comboselect-error': error,
-                'paraui-comboselect-clear': hasAllClear,
-                'paraui-comboselect-disable-popup': disablePopup
+                [`${$prefixCls}-comboselect-focused`]: open && !disablePopup,
+                [`${$prefixCls}-comboselect-disabled`]: disabled,
+                [`${$prefixCls}-comboselect-radioable`]: !checkable,
+                [`${$prefixCls}-comboselect-error`]: error,
+                [`${$prefixCls}-comboselect-clear`]: hasAllClear,
+                [`${$prefixCls}-comboselect-non-popup`]: disablePopup
             },
-            isMedium && `paraui-comboselect-${size}`
+            isMedium && `${$prefixCls}-comboselect-${size}`
         );
     };
 
@@ -298,19 +299,19 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     const renderSearch = () => {
         const {width, minWidth, maxWidth} = setPopoverWH();
         return (
-            <div className={'paraui-comboselect-search'} style={{width, minWidth, maxWidth}}>
-                <span className={'paraui-comboselect-search-icon'} onClick={() => handleEnterSearch(null, 'click')}>
+            <div className={'comboselect-search'} style={{width, minWidth, maxWidth}}>
+                <span className={'comboselect-search-icon'} onClick={() => handleEnterSearch(null, 'click')}>
                     <SearchIcon/>
                 </span>
                 <input placeholder={searchPlaceholder ?? intl({id: 'searchPlaceholder'})}
-                       className={'paraui-comboselect-search-input'}
+                       className={'comboselect-search-input'}
                        ref={searchInputRef}
                        onChange={handleInputChange}
                        value={inputValue}
                        onKeyUp={(evt: React.KeyboardEvent<HTMLInputElement>) => handleEnterSearch(evt, 'enter')}/>
                 {
                     inputValue && (
-                        <span className={'paraui-comboselect-clear-icon'} onClick={handleClearSearchValue}>
+                        <span className={'comboselect-clear-icon'} onClick={handleClearSearchValue}>
                             <CloseCircle/>
                         </span>
                     )
@@ -323,12 +324,12 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     const renderActions = () => {
         if (popoverActions)
             return (
-                <div className={'paraui-comboselect-actions'}>
+                <div className={'comboselect-actions'}>
                     {popoverActions}
                 </div>
             );
         return (
-            <div className={'paraui-comboselect-actions'}>
+            <div className={'comboselect-actions'}>
                 <Button onClick={(evt: React.MouseEvent) => handlePopoverDone(evt, false)}
                         variant="outlined"
                         size={'small'}
@@ -346,12 +347,12 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     const renderFullPath = () => {
         if (mode !== 'tree' || !fullPath) return null;
         if (fullPathRender) {
-            return <div className={'paraui-comboselect-fullPath'}>
+            return <div className={'comboselect-fullPath'}>
                 {fullPathRender(fullPath ?? {})}
             </div>
         }
         return (
-            <div className={'paraui-comboselect-fullPath'}>
+            <div className={'comboselect-fullPath'}>
                 <span>{intl({id: 'fullPath'})}</span>
                 {fullPath?.[fullPathKey as string] ?? ''}
             </div>
@@ -443,7 +444,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     const tagMemo = useMemo(() => {
         if (!checkList?.length) return null;
         if (!checkable) { //单选
-            return <span className={'paraui-comboselect-single-content'}>{checkList[0]?.[outputTitle]}</span>;
+            return <span className={'comboselect-single-content'}>{checkList[0]?.[outputTitle]}</span>;
         }
         let realShowList: SelectedOptions = [...checkList]; //实际显示
         let overList: SelectedOptions = [];
@@ -460,9 +461,9 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         //超出tag渲染
         const renderOverTag = () => {
             return (
-                overList?.length ? <div className={'paraui-comboselect-overflow-item'}>
-                        <span className={'paraui-comboselect-item'} onClick={handleOpenMore}>
-                            <span className={'paraui-comboselect-item-content'}>
+                overList?.length ? <div className={'comboselect-overflow-item'}>
+                        <span className={'comboselect-item'} onClick={handleOpenMore}>
+                            <span className={'comboselect-item-content'}>
                                 {`+${overList?.length}`}
                             </span>
                         </span>
@@ -487,10 +488,10 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
             }
             return (
                 <span
-                    className={clsx('paraui-comboselect-item',
+                    className={clsx('comboselect-item',
                         {
-                            'paraui-comboselect-item--disabled': disabled,
-                            'paraui-comboselect-item--unclosable': !closable
+                            'comboselect-item--disabled': disabled,
+                            'comboselect-item--unclosable': !closable
                         }
                     )}>
                     {
@@ -503,12 +504,12 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                                 }
                                 arrow={false}
                                 placement={'bottomLeft'}>
-                                <span className={'paraui-comboselect-item-content'}>
+                                <span className={'comboselect-item-content'}>
                                     {displayLabel}
                                 </span>
                             </Tooltip>
                         ) : (
-                            <span className={'paraui-comboselect-item-content'}>
+                            <span className={'comboselect-item-content'}>
                                 <AutoTips>
                                     {displayLabel}
                                 </AutoTips>
@@ -517,7 +518,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                     }
                     {
                         closable === true && (
-                            <span className={'paraui-comboselect-item-remove'}
+                            <span className={'comboselect-item-remove'}
                                   onClick={(evt: React.MouseEvent) => handleRemoveTagClick(evt, item)}
                                   onMouseDown={(e: React.MouseEvent) => e.stopPropagation()}
                             >
@@ -534,7 +535,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                 {
                     realShowList.map((item: SelectOpt, idx: number) => {
                         return (
-                            <div className={'paraui-comboselect-overflow-item'} key={idx}>
+                            <div className={'comboselect-overflow-item'} key={idx}>
                                 {renderTagItem(item)}
                             </div>
                         );
@@ -573,7 +574,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         };
 
         return (
-            <div className={'paraui-comboselect-table'}>
+            <div className={'comboselect-table'}>
                 <Table
                     {...reqOpts}
                     {...TableProps}
@@ -641,10 +642,10 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
             }
             return dataNode.title;
         };
-        const treeCls = clsx('paraui-comboselect-tree',
+        const treeCls = clsx('comboselect-tree',
             {
-                'paraui-comboselect-list': mode === 'list',
-                'paraui-comboselect-list-single': mode === 'list' && !checkable
+                'comboselect-list': mode === 'list',
+                'comboselect-list-single': mode === 'list' && !checkable
             }
         );
 
@@ -672,24 +673,24 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
 
     //组合选择器输入框
     const comboSelectorInput = (
-        <div className={'paraui-comboselect-wrapper'} ref={selectRef as any}
+        <div className={'comboselect-wrapper'} ref={selectRef as any}
              onClick={handleSelectorClick}>
             <div
-                className={clsx('paraui-comboselect-overflow', !checkable && 'paraui-comboselect-overflow-single')}>
+                className={clsx('comboselect-overflow', !checkable && 'comboselect-overflow-single')}>
                 {tagMemo}
             </div>
             {
-                !disablePopup && <span className={'paraui-comboselect-arrow'}><Down/></span>
+                !disablePopup && <span className={'comboselect-arrow'}><Down/></span>
             }
             {
                 hasAllClear &&
-                <span className={'paraui-comboselect-clear'} onClick={handleAllClear}>
+                <span className={'comboselect-clear'} onClick={handleAllClear}>
                                 <CloseCircle/>
                                 </span>
             }
             {
                 !checkList?.length &&
-                <span className={'paraui-comboselect-placeholder'}>
+                <span className={'comboselect-placeholder'}>
                     {placeholder ?? intl({id: 'pleaseSelect'})}
                 </span>
             }
@@ -715,7 +716,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         return (
             <>
                 {comboSelectorInput}
-                <div className={'paraui-comboselect-disable-popover'}>
+                <div className={'comboselect-non-popup-content'}>
                     {showSearch && renderSearch()}
                     {mode === 'table' ? tableMemo : treeMemo}
                     {renderFullPath()}
@@ -728,9 +729,9 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     //popover 浮层
     const renderOverlay = () => {
         return (
-            <div ref={popUpNodeRef as any} className={'paraui-comboselect-popover-wrapper'}>
+            <div ref={popUpNodeRef as any} className={'comboselect-dropdown-wrapper'}>
                 {showSearch && renderSearch()}
-                <div style={setPopoverWH()} className={'paraui-scrollbar-small'}>
+                <div style={setPopoverWH()} className={`${$prefixCls}-scrollbar-small`}>
                     {mode === 'table' ? tableMemo : treeMemo}
                     {open && renderFullPath()}
                     {showPopoverActions && renderActions()}
@@ -744,13 +745,13 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
             if (!moreTagList?.length) return null;
             return moreTagList.map((item: SelectOpt, idx: number) => {
                 return (
-                    <div className="paraui-comboselect-more-item" key={idx}>
-                        <span className="paraui-comboselect-more-item-text">
+                    <div className="comboselect-more-item" key={idx}>
+                        <span className="comboselect-more-item-text">
                             <AutoTips>
                                 {item[outputTitle]}
                             </AutoTips>
                         </span>
-                        <span className={'paraui-comboselect-more-item-remove'}
+                        <span className={'comboselect-more-item-remove'}
                               onClick={(e: React.MouseEvent) => handleRemoveTagClick(e, item)}
                         >
                             <CloseIcon/>
@@ -761,11 +762,11 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         };
 
         return (
-            <div className="paraui-comboselect-more-wrapper">
-                <span className="paraui-comboselect-more-title">
+            <div className="comboselect-more-wrapper">
+                <span className="comboselect-more-title">
                     <span>{intl({id: 'selected'})}{` ( ${moreTagList.length} )`}</span>
                 </span>
-                <div className={"paraui-comboselect-more-content"}>
+                <div className={"comboselect-more-content"}>
                     {generateMoreTag()}
                 </div>
             </div>
@@ -779,7 +780,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                       visible={open}
                       placement={placement}
                       trigger={['click']}
-                      overlayClassName={clsx('paraui-comboselect-popover', popoverClassName)}
+                      overlayClassName={clsx(`${$prefixCls}-comboselect-dropdown`, popoverClassName)}
                       getPopupContainer={getPopupContainer}
             >
                 <Popover
@@ -788,7 +789,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                     placement="rightTop"
                     content={renderPopoverMore()}
                     onVisibleChange={() => setOpenMore(false)}
-                    overlayClassName={'paraui-comboselect-more-popover'}
+                    overlayClassName={`${$prefixCls}-comboselect-more-popover`}
                 >
                     {comboSelectorInput}
                 </Popover>
