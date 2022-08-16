@@ -9,6 +9,7 @@ import LoadingOutlined from '@para-ui/icons/LoadingF';
 import Forbid from "@para-ui/icons/Forbid";
 import Tooltip, {TooltipProps} from '../Tooltip';
 import SplitButton from "./SplitButton";
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 //button props
@@ -99,14 +100,14 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
 
     //cls
     const makeCls = () => {
-        return clsx('paraui-button',
+        return clsx(`${$prefixCls}-button`,
             className,
-            `paraui-button-${variant}`,
-            `paraui-button-${size}`,
-            hasLoading && 'paraui-button-loading',
-            (danger && !disabled) && 'paraui-button-dangerous',
-            isLinkBtn && 'paraui-button-link',
-            isLinkBtn && disabled && 'paraui-button-link-disabled'
+            `${$prefixCls}-button-${variant}`,
+            `${$prefixCls}-button-${size}`,
+            hasLoading && `${$prefixCls}-button-loading`,
+            (danger && !disabled) && `${$prefixCls}-button-dangerous`,
+            isLinkBtn && `${$prefixCls}-button-link`,
+            isLinkBtn && disabled && `${$prefixCls}-button-link-disabled`
         );
     };
 
@@ -114,9 +115,9 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
     const renderBtnIcon = (pos: string) => {
         if (!hasLoading) {
             if (pos === 'start' && startIcon)
-                return <span className={'paraui-button-icon'}>{startIcon}</span>;
+                return <span className={'button-icon'}>{startIcon}</span>;
             if (pos === 'end' && endIcon)
-                return <span className={'paraui-button-icon paraui-button-icon-end'}>{endIcon}</span>;
+                return <span className={'button-icon button-icon-end'}>{endIcon}</span>;
             return null;
         }
         if (typeof loading === 'object') {
@@ -124,7 +125,11 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
             setTimeout(() => setHasLoading(false), delay);
         }
         if (pos === 'start')
-            return <span className={'paraui-button-icon paraui-button-icon-loading'}><LoadingOutlined/></span>;
+            return (
+                <span className={'button-icon button-icon-loading'}>
+                    <LoadingOutlined/>
+                </span>
+            );
         return null;
     };
 
@@ -143,7 +148,7 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
             return (
                 <a {...restProps} href={href} target={target} className={makeCls()}>
                     {renderBtnIcon('start')}
-                    {children && <span className={'paraui-button-label'}>{children}</span>}
+                    {children && <span className={'button-label'}>{children}</span>}
                     {renderBtnIcon('end')}
                 </a>
             );
@@ -151,7 +156,7 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
         return (
             <button {...restProps} disabled={disabled} type="button" className={makeCls()}>
                 {renderBtnIcon('start')}
-                {children && <span className={'paraui-button-label'}>{children}</span>}
+                {children && <span className={'button-label'}>{children}</span>}
                 {renderBtnIcon('end')}
             </button>
         );
@@ -165,7 +170,7 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
     return (
         (disabled && toolTipTitle) ?
             <Tooltip {...TooltipProps} title={generateTooltipTitle()}>
-                <span className={'paraui-button--disabled'}>{renderButton()}</span>
+                <span className={`${$prefixCls}-button--disabled`}>{renderButton()}</span>
             </Tooltip>
             : renderButton()
     );
@@ -194,14 +199,14 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
     //cls
     const makeCls = () => {
         return clsx(
-            'paraui-button paraui-icon-button',
+            `${$prefixCls}-button ${$prefixCls}-icon-button`,
             className,
-            `paraui-icon-button-${variant}`,
-            `paraui-icon-button-${size}`,
-            hasLoading && 'paraui-icon-button-loading',
-            (danger && !disabled) && 'paraui-icon-button-dangerous',
-            isLinkBtn && 'paraui-button-link',
-            isLinkBtn && disabled && 'paraui-button-link-disabled'
+            `${$prefixCls}-icon-button-${variant}`,
+            `${$prefixCls}-icon-button-${size}`,
+            hasLoading && `${$prefixCls}-icon-button-loading`,
+            (danger && !disabled) && `${$prefixCls}-icon-button-dangerous`,
+            isLinkBtn && `${$prefixCls}-button-link`,
+            isLinkBtn && disabled && `${$prefixCls}-button-link-disabled`
         );
     };
 
@@ -221,7 +226,7 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
             let delay: number = loading.delay || 0;
             setTimeout(() => setHasLoading(false), delay);
         }
-        return <span className={'loading-icon'}><LoadingOutlined/></span>;
+        return <span className={'button-loading-icon'}><LoadingOutlined/></span>;
     };
 
     //icon button
@@ -252,7 +257,7 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
                 {...TooltipProps}
                 title={generateTooltipTitle()}>
                 {disabled ?
-                    <span className={'paraui-button--disabled'}>{renderIconButton()}</span> : renderIconButton()}
+                    <span className={`${$prefixCls}-button--disabled`}>{renderIconButton()}</span> : renderIconButton()}
             </Tooltip>
             : renderIconButton()
     );

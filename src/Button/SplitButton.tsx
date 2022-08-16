@@ -10,6 +10,7 @@ import Dropdown, {Placement} from '../Dropdown';
 import clsx from "clsx";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 //选项属性
@@ -96,7 +97,7 @@ export default function SplitButton(props: SplitButtonProps) {
             return;
         }
         setSelectedIndex(index);
-        btnRef.current?.classList.remove('paraui-button-split--active');
+        btnRef.current?.classList.remove(`${$prefixCls}-button-split--active`);
         onClick?.(opt, event);
     };
 
@@ -128,7 +129,7 @@ export default function SplitButton(props: SplitButtonProps) {
         };
 
         return (
-            <div className={'paraui-button-split-list'}>
+            <div className={`${$prefixCls}-button-split-list`}>
                 <ul>
                     {
                         options.map((opt: Option | GroupOption, index: number) => {
@@ -181,7 +182,7 @@ export default function SplitButton(props: SplitButtonProps) {
     };
 
     return (
-        <div className={clsx('paraui-button-split', className)} style={style}>
+        <div className={clsx(`${$prefixCls}-button-split`, className)} style={style}>
             <Dropdown overlay={renderButtonList()} placement={placement}>
                 {renderButton()}
             </Dropdown>
