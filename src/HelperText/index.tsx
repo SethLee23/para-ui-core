@@ -4,6 +4,7 @@
  * @description 表单报错提示
  */
 import React, {FunctionComponent, ReactNode} from 'react';
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface HelperTextProps {
@@ -27,9 +28,9 @@ const HelperText: FunctionComponent<HelperTextProps> = (props: HelperTextProps) 
 
     // 处理class
     const handClass = (): string => {
-        let str: string = 'paraui-helper-text';
+        let str: string = `${$prefixCls}-helper-text`;
         if (className) str += ' ' + className;
-        if (error) str += ' paraui-helper-text-error';
+        if (error) str += ` ${$prefixCls}-helper-text-error`;
         return str;
     }
 

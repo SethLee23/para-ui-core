@@ -85,8 +85,8 @@
 }
 
 .#{$prefixCls}-breadcrumbs-popover {
-  & > .paraui-popover-content {
-    & > .paraui-popover-inner {
+  & > .#{$rcPrefixCls}-popover-content {
+    & > .#{$rcPrefixCls}-popover-inner {
       display: flex;
       align-items: center;
       height: 36px;
