@@ -396,7 +396,7 @@
 
 // 下拉框搜索样式
 .#{$prefixCls}-text-field-select {
-  &.paraui-dropdown {
+  &.#{$rcPrefixCls}-dropdown {
     & > .text-field-select-content {
       max-height: 300px;
       overflow: auto;
@@ -457,7 +457,7 @@
 
   // 有下拉值
   &.#{$prefixCls}-text-field-select-data {
-    &.paraui-tooltip {
+    &.#{$rcPrefixCls}-tooltip {
       padding: 8px 0;
     }
   }
