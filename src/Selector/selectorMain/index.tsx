@@ -22,6 +22,7 @@ import {
 import {ArrayToObject} from "@paraview/lib";
 import useFormatMessage from "../../GlobalContext/useFormatMessage";
 import localeJson from "../lang";
+import {$prefixCls} from "../../GlobalContext/constant";
 import './index.scss';
 
 interface SelectorMainContentConstDataProps {
@@ -150,7 +151,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
                 selectMode={'check'}
                 {...checkJson}
                 onSelect={onAllCheckCom}
-                className={'paraui-selector-all-check'}
+                className={'selector-all-check'}
             />
         )
     }
@@ -164,7 +165,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
     const handLoadMore = () => {
         if (!loadMore) return null;
         return (
-            <div className="paraui-selector-main-list-more" onClick={clickLoad}>
+            <div className="selector-main-list-more" onClick={clickLoad}>
                 {/* 查看更多 */}
                 <span className="more-btn">{intl({id: 'seeMore'})}</span>
             </div>
@@ -247,8 +248,8 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
                     {groupType.map((item: SelectorListTypeItem, index: number) => {
                         const type = item.value;
                         const listData = listCom[type] || [];
-                        let str: string = 'paraui-selector-group-title';
-                        if (index === 0) str += ' paraui-selector-group-title-first';
+                        let str: string = 'selector-group-title';
+                        if (index === 0) str += ' selector-group-title-first';
                         return (
                             <Fragment key={index}>
                                 {
@@ -289,7 +290,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
     const handContent = () => {
         if (list?.length === 0 && !loading) { // 空状态
             return (
-                <div className="paraui-selector-main-list-no-data">
+                <div className="selector-main-list-no-data">
                     <Empty
                         {...emptyProps}
                         size={emptyProps?.size || "small"}
@@ -310,9 +311,9 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
     }
 
     const handClass = () => {
-        let str: string = 'paraui-selector-main-content';
+        let str: string = 'selector-main-content';
         if (className) str += ' ' + className;
-        if (disabled) str += ' paraui-selector-main-content-disabled';
+        if (disabled) str += ' selector-main-content-disabled';
         return str;
     }
 
@@ -320,7 +321,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         <div className={handClass()}>
             {/* 面包屑 */}
             {handBreadcrumbs()}
-            <div className="paraui-selector-main-list">
+            <div className="selector-main-list">
                 {handContent()}
             </div>
         </div>
@@ -406,6 +407,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                 {
                     search && (
                         <Search
+                            className={'selectot-main-search'}
                             value={searchStr}
                             rightIconExist={true}
                             showBtn={false}
@@ -427,7 +429,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         return (
             <SelectorMainContent
                 key="list"
-                className="paraui-selector-main-list-box"
+                className="selector-main-list-box"
                 value={value}
                 rowKey={rowKey}
                 nodeMode={nodeMode}
@@ -459,7 +461,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         if (!showSearch) return;
         return (
             <SelectorMainContent
-                className={'paraui-selector-main-search-content'}
+                className={'selector-main-search-content'}
                 key="search"
                 value={value}
                 rowKey={rowKey}
@@ -489,12 +491,12 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
 
     // 处理class
     const handClass = () => {
-        let str: string = 'paraui-selector-main';
+        let str: string = $prefixCls + '-selector-main';
         if (className) str += ' ' + className;
-        if (selectMode === 'check') str += ' paraui-selector-main-select';
-        if (showSearch) str += ' paraui-selector-main-show-search';
-        if (search) str += ' paraui-selector-main-search';
-        if (disabled === true) str += ' paraui-selector-main-disabled';
+        if (selectMode === 'check') str += ` ${$prefixCls}-selector-main-select`;
+        if (showSearch) str += ` ${$prefixCls}-selector-main-show-search`;
+        if (search) str += ` ${$prefixCls}-selector-main-search`;
+        if (disabled === true) str += ` ${$prefixCls}-selector-main-disabled`;
         return str;
     }
 
@@ -502,7 +504,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         <div className={handClass()} style={style}>
             {/* 搜索 */}
             {handSearchDom()}
-            <div className="paraui-selector-main-box">
+            <div className="selector-main-box">
                 {/* 正常渲染列表 */}
                 {handListDom()}
                 {/* 搜索 */}

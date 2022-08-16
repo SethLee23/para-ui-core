@@ -20,6 +20,7 @@ import SolidArrowDown from '@para-ui/icons/DownTriangleF';
 import Panel from '@para-ui/icons/Panel';
 import localeJson from './lang';
 import useFormatMessage from "../GlobalContext/useFormatMessage";
+import {$prefixCls} from '../GlobalContext/constant';
 
 export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadProps) => {
     const {
@@ -240,10 +241,10 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     const TableCheckMemo = useMemo(() => {
         if (check) {
             const handCls = (): string => {
-                let str: string = 'table-checkbox table-head-btn paraui-table-fixed-dom-left';
+                let str: string = 'table-checkbox table-head-btn table-fixed-dom-left';
                 // 左边没有定位,且没有单选,没有嵌套表格
                 if (!posFixed?.leftBol && !radio && !expandable) {
-                    str += ' paraui-table-fixed-dom-left-last';
+                    str += ' table-fixed-dom-left-last';
                 }
                 return str;
             }
@@ -268,10 +269,10 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     const TableRadioMemo = useMemo(() => {
         if (radio) {
             const handCls = (): string => {
-                let str: string = 'table-radio table-head-btn paraui-table-fixed-dom-left';
+                let str: string = 'table-radio table-head-btn table-fixed-dom-left';
                 // 左边没有定位,没有嵌套表格
                 if (!posFixed?.leftBol && !expandable) {
-                    str += ' paraui-table-fixed-dom-left-last';
+                    str += ' table-fixed-dom-left-last';
                 }
                 return str;
             }
@@ -286,10 +287,10 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     const TableExpandableMemo = useMemo(() => {
         if (expandable) {
             const handCls = (): string => {
-                let str: string = 'table-expandable table-head-btn paraui-table-fixed-dom-left';
+                let str: string = 'table-expandable table-head-btn table-fixed-dom-left';
                 // 左边没有定位,没有嵌套表格
                 if (!posFixed?.leftBol) {
-                    str += ' paraui-table-fixed-dom-left-last';
+                    str += ' table-fixed-dom-left-last';
                 }
                 return str;
             }
@@ -354,14 +355,14 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         const handCls = (item: HeadDataProps): string => {
             let str: string = '';
             if (item.fixed) {
-                str = 'paraui-table-fixed-dom-' + item.fixed;
+                str = 'table-fixed-dom-' + item.fixed;
                 // 固定左边,判断是否是最后一个
                 if (item.fixed === 'left' && item.paraui_fixed_left_last) {
-                    str += ' paraui-table-fixed-dom-left-last';
+                    str += ' table-fixed-dom-left-last';
                 }
                 // 固定右边,判断是否是第一个
                 if (item.fixed === 'right' && item.paraui_fixed_right_first) {
-                    str += ' paraui-table-fixed-dom-right-first';
+                    str += ' table-fixed-dom-right-first';
                 }
             }
             return str;
@@ -388,7 +389,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     visible={filterHead.name === item.name}
                     content={filterPopoverContent()}
                     onVisibleChange={clickHideFilter}
-                    overlayClassName={'paraui-filter-popover paraui-scrollbar-small'}
+                    overlayClassName={`${$prefixCls}-filter-popover ${$prefixCls}-scrollbar-small`}
                 >
                      <div
                          className={handFilterClass(item)}
@@ -441,10 +442,10 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     const TableOperateMemo = useMemo(() => {
         if (operate) {
             const handCls = (): string => {
-                let str: string = 'table-operate paraui-table-fixed-dom-right';
+                let str: string = 'table-operate table-fixed-dom-right';
                 if (operate.operateBtnRender) str += ' table-operate-small';
                 if (!posFixed?.rightBol) {
-                    str += ' paraui-table-fixed-dom-right-first';
+                    str += ' table-fixed-dom-right-first';
                 }
                 return str;
             }
@@ -515,9 +516,9 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     // 显示列memo
     const TableShowList = useMemo(() => {
         const handCls = (): string => {
-            let str: string = 'show-colums paraui-table-fixed-dom-right';
+            let str: string = 'show-colums table-fixed-dom-right';
             if (!operate && !posFixed?.rightBol) {
-                str += ' paraui-table-fixed-dom-right-first';
+                str += ' table-fixed-dom-right-first';
             }
             return str;
         }
@@ -528,7 +529,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     visible={Boolean(anchorElColums)}
                     content={showListContent()}
                     onVisibleChange={clickHideColums}
-                    overlayClassName={'paraui-table-show-colums-popover paraui-scrollbar-small'}
+                    overlayClassName={`${$prefixCls}-table-show-colums-popover ${$prefixCls}-scrollbar-small`}
                 >
                     <TableCell
                         align="center"

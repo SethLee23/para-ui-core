@@ -7,6 +7,7 @@ import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
 import TextField from '../TextField';
 import Button from '../Button';
 import SearchIcon from '@para-ui/icons/Search';
+import {$prefixCls} from '../GlobalContext/constant';
 
 import './index.scss';
 
@@ -158,6 +159,7 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
         if (showBtn && btnType === 'inside') {
             return (
                 <Button
+                    className={'search-button'}
                     size={size}
                     startIcon={searchBtnIcon()}
                     variant={'outlined'}
@@ -173,15 +175,15 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
      * @return {string}
      */
     const handClass = (): string => {
-        let str: string = 'paraui-search';
+        let str: string = `${$prefixCls}-search`;
         if (className) str += ' ' + className;
-        if (size) str += ' search-' + size;
-        if (btnType) str += ' search-' + btnType;
-        if (showBtn) str += ' search-showbtn';
-        if (btnText) str += ' search-btntext';
-        else str += ' no-search-btntext'
-        if (valueCom) str += ' paraui-search-value';
-        if (rightIconExist) str += ' paraui-search-right-icon-exist';
+        if (size) str += ` ${$prefixCls}-search-${size}`;
+        if (btnType) str += ` ${$prefixCls}-search-${btnType}`;
+        if (showBtn) str += ` ${$prefixCls}-search-showbtn`;
+        if (btnText) str += ` ${$prefixCls}-search-btntext`;
+        else str += ` ${$prefixCls}-search-no-btntext`;
+        if (valueCom) str += ` ${$prefixCls}-search-value`;
+        if (rightIconExist) str += ` ${$prefixCls}-search-right-icon-exist`;
         return str;
     }
 
@@ -195,6 +197,7 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
     return (
         <div className={handClass()} style={style}>
             <TextField
+                className='search-text-field'
                 size={size}
                 placeholder={placeholder}
                 value={handValue()}
@@ -212,6 +215,7 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
             />
             {
                 showBtn && btnType === 'outside' && <Button
+                    className={'search-button'}
                     size={size}
                     startIcon={searchBtnIcon()}
                     variant={'contained'}

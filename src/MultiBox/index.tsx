@@ -9,6 +9,7 @@ import Label, {LabelTooltipProps} from "../Label";
 import HelperText from "../HelperText";
 import Plus from "@para-ui/icons/Plus";
 import Delete from "@para-ui/icons/Delete";
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss'
 
 interface ReplaceFieldsProps {
@@ -159,11 +160,11 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
 
     /** 处理class */
     const handClass = (): string => {
-        let str: string = 'paraui-multi-box multi-box';
+        let str: string = $prefixCls + '-multi-box multi-box';
         if (className) str += ' ' + className;
-        if (size) str += ' multi-box-' + size;
-        if (error) str += ' multi-box-error';
-        if (disabled) str += ' multi-box-disabled';
+        if (size) str += ` ${$prefixCls}-multi-box-${size}`;
+        if (error) str += ` ${$prefixCls}-multi-box-error`;
+        if (disabled) str += ` ${$prefixCls}-multi-box-disabled`;
         return str;
     }
 
@@ -179,6 +180,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
                             <div className="multi-box-content-item" key={index}>
                                 <div className="multi-box-content-item-input">
                                     <TextField
+                                        className={'multi-box-text-field'}
                                         size={size}
                                         disabled={disabled}
                                         placeholder={placeholderKey}
@@ -189,6 +191,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
                                     />
                                     <span>:</span>
                                     <TextField
+                                        className={'multi-box-text-field'}
                                         size={size}
                                         disabled={disabled}
                                         placeholder={placeholderValue}

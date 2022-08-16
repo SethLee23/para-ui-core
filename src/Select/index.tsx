@@ -21,6 +21,7 @@ import Loading from "../Loading";
 import Popover from "../Popover";
 import HelperText from "../HelperText";
 import useGlobalProps from "../Hooks/useGlobalProps";
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface SelectProps {
@@ -171,7 +172,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         getPopupContainer
     } = useGlobalProps<SelectProps>(props, 'Select');
     const posDom: any = useRef(null);
-    const [classOne] = useState<string>('select-' + UUID()); // 唯一class
+    const [classOne] = useState<string>($prefixCls + '-select-' + UUID()); // 唯一class
     const [classOneSelect] = useState<string>('select-popover-' + UUID()); // 唯一class
     const [open, setOpen] = useState<boolean>(false); // 是否打开下拉框
     const [showText, setShowText] = useState<boolean>(false); // 是否显示lable,placeholder, true不显示
@@ -536,29 +537,29 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
 
     // 处理下拉框class
     const handClass = (): string => {
-        let str: string = 'paraui-select select';
+        let str: string = `${$prefixCls}-select`;
         if (multiple && !overLineCom) str += ' ' + classOne; // 多选 超出不换行
         if (className) str += ' ' + className;
-        if (size) str += ' select-' + size;
-        if (error) str += ' select-error';
-        if (disabled === true) str += ' select-disabled';
-        if (open) str += ' select-open';
-        if (multiple) str += ' select-multiple';
-        if (overLineCom) str += ' select-over-line'; // 可输入,换行
-        if (showSelect) str += ' select-show-select';
-        if (valueCom.length > 0) str += ' paraui-select-value';
-        if (allowClear) str += ' paraui-select-allow-clear';
+        if (size) str += ` ${$prefixCls}-select-${size}`;
+        if (error) str += ` ${$prefixCls}-select-error`;
+        if (disabled === true) str += ` ${$prefixCls}-select-disabled`;
+        if (open) str += ` ${$prefixCls}-select-open`;
+        if (multiple) str += ` ${$prefixCls}-select-multiple`;
+        if (overLineCom) str += ` ${$prefixCls}-select-over-line`; // 可输入,换行
+        if (showSelect) str += ` ${$prefixCls}-select-show-select`;
+        if (valueCom.length > 0) str += ` ${$prefixCls}-select-value`;
+        if (allowClear) str += ` ${$prefixCls}-select-allow-clear`;
         return str;
     }
 
     // 处理下拉弹框class
     const handleClassPopover = (): string => {
-        let str: string = 'paraui-select-popover paraui-scrollbar-small';
-        if (size) str += ' paraui-select-popover-' + size;
+        let str: string = `${$prefixCls}-select-popover ${$prefixCls}-scrollbar-small`;
+        if (size) str += ` ${$prefixCls}-select-popover-${size}`;
         if (multiple) {
-            str += ' paraui-select-popover-multiple';
+            str += ` ${$prefixCls}-select-popover-multiple`;
         } else {
-            str += ' paraui-select-popover-radio';
+            str += ` ${$prefixCls}-select-popover-radio`;
         }
         if (selectPopoverClassName) str += ' ' + selectPopoverClassName;
         return str;
@@ -566,8 +567,8 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
 
     // 处理下拉框更多class
     const handleClassMorePopover = (): string => {
-        let str: string = 'paraui-select-more-popover paraui-scrollbar-small';
-        if (size) str += ' paraui-select-more-popover-' + size;
+        let str: string = `${$prefixCls}-select-more-popover ${$prefixCls}-scrollbar-small`;
+        if (size) str += ` ${$prefixCls}-select-more-popover-${size}`;
         if (morePopoverClassName) str += ' ' + morePopoverClassName;
         return str;
     }
@@ -901,7 +902,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                                             key={index}>
                                             <span>{handContent(index)}</span>
                                             {isClose &&
-                                                <CloseIcon onClick={delItem(listJson[valueCom[index]], valueCom[index])}/>}
+                                                <CloseIcon onClick={delItem(listJson[valueCom[index]], valueCom[index])} />}
                                         </div>
                                     )
                                 })
@@ -911,7 +912,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                                     if (morePos !== null && valueCom.length > morePos) {
                                         return (
                                             <div className="check-select-content-item check-select-content-item-more"
-                                                 onClick={clickMore}>
+                                                onClick={clickMore}>
                                                 <span>+{valueCom.length - morePos}</span>
                                             </div>
                                         )
@@ -957,7 +958,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         if (valueCom.length > 0 && disabled !== true && allowClear) {
             return (
                 <span className="clean-up-icon" onClick={clickClean}>
-                    <CloseCircle/>
+                    <CloseCircle />
                 </span>
             )
         }
@@ -988,7 +989,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                                 <div className="select-more-content-item" key={index}>
                                     <span><AutoTips>{handContent(index)}</AutoTips></span>
                                     {isClose && <CloseIcon
-                                        onClick={delItem(listJson[valueCom[index]], valueCom[index])}/>}
+                                        onClick={delItem(listJson[valueCom[index]], valueCom[index])} />}
                                 </div>
                             )
                         })
@@ -1017,7 +1018,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                     {InsideMemo}
                     {/* 图标 */}
                     <span className="select-svg">
-                        <Down/>
+                        <Down />
                         {clearRender()}
                     </span>
                     {/* 单选 */}
@@ -1074,7 +1075,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                                                                     </span>
                                                             {
                                                                 multiple &&
-                                                                <span className="select-popover-list-item-svg"><Check/></span>
+                                                                <span className="select-popover-list-item-svg"><Check /></span>
                                                             }
                                                         </div>
                                                     )
@@ -1102,7 +1103,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                                                 </span>
                                         {
                                             multiple && <span className="select-popover-list-item-svg">
-                                                    <Check/>
+                                                    <Check />
                                                 </span>
                                         }
                                     </div>
@@ -1118,7 +1119,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                         </div>
                     )
                 }
-                {loading && <Loading/>}
+                {loading && <Loading />}
             </div>
         )
     }, [listCom, showName, showValue, valueCom, onChange, multiple, loading, language, locale, emptyProps, emptyBol])
@@ -1150,7 +1151,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                                 onKeyDown={onKeyDownSearch}
                                 ref={textDom}
                             />
-                            <Search/>
+                            <Search />
                         </div>
                     )
                 }
@@ -1184,7 +1185,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             {/* 内容 */}
             {handDropdown()}
             {/* 错误提示 */}
-            <HelperText className="select-error-text" error={error} helperText={helperText}/>
+            <HelperText className="select-error-text" error={error} helperText={helperText} />
         </div>
     );
 }

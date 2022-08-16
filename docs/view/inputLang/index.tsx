@@ -1,6 +1,7 @@
 import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import InputLang from 'src/InputLang';
+import {$prefixCls} from 'src/GlobalContext/constant';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicInputLang, customInputLang, sizeInputLang} from './codeString';
@@ -15,7 +16,7 @@ const ParaInputLang: FunctionComponent = () => {
     }
 
     return (
-        <div className={'paraui-input-lang-demo paraui-form'}>
+        <div className={`paraui-input-lang-demo ${$prefixCls}-form`}>
             <Title name={'国际化输入框'}>代码演示</Title>
             <CodeBox
                 code={basicInputLang}

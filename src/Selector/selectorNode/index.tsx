@@ -10,6 +10,7 @@ import Popover from "../../Popover";
 import Loading from '../../Loading';
 import Close from "@para-ui/icons/Close";
 import {SelectorNodeProps} from '../interface';
+import {$prefixCls} from "../../GlobalContext/constant";
 import './index.scss';
 
 const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeProps) => {
@@ -69,9 +70,9 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
         setDetailDomLoading(false);
         if (!bol) return setDetailDom(null);
         setDetailDomLoading(true);
-        detailRef.current && detailRef.current.classList.add('paraui-selector-detail-popover-content-loading');
+        detailRef.current && detailRef.current.classList.add('selector-detail-popover-content-loading');
         const Dom: ReactNode = await detailRender();
-        detailRef.current && detailRef.current.classList.remove('paraui-selector-detail-popover-content-loading');
+        detailRef.current && detailRef.current.classList.remove('selector-detail-popover-content-loading');
         setDetailDomLoading(false);
         setDetailDom(Dom);
     }
@@ -88,8 +89,8 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
 
     /** 处理选择框 */
     const handSelectDom = () => {
-        if (selectMode === 'radio') return <Radio size={"small"} checked={checked} disabled={disabled} />;
-        if (selectMode === 'check') return <Checkbox size={"small"} checked={checked} disabled={disabled}
+        if (selectMode === 'radio') return <Radio size={"small"} className={'selector-node-radio'} checked={checked} disabled={disabled} />;
+        if (selectMode === 'check') return <Checkbox size={"small"} className={'selector-node-check'} checked={checked} disabled={disabled}
             indeterminate={indeterminate} />;
         return null;
     }
@@ -97,7 +98,7 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
     /** 处理详情弹窗 */
     const handDetailDom = () => {
         return (
-            <div className="paraui-selector-detail-popover-content" ref={detailRef}>
+            <div className="selector-detail-popover-content" ref={detailRef}>
                 {detailDom}
                 {detailDomLoading && <Loading />}
             </div>
@@ -112,6 +113,7 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
                 content={handDetailDom()}
                 trigger={'hover'}
                 placement={'bottomRight'}
+                overlayClassName={$prefixCls + '-selector-detail'}
                 onVisibleChange={onVisibleChange}
             >
                 <span className="detail" onClick={onClickDetail}>详情</span>
@@ -145,10 +147,10 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
 
     /** 处理className */
     const handClass = () => {
-        let str: string = 'paraui-selector-node';
-        str += ' paraui-selector-node-' + useCase;
-        str += ' paraui-selector-node-' + nodeMode;
-        if (disabled) str += ' paraui-selector-node-disabled';
+        let str: string = $prefixCls + '-selector-node';
+        str += ` ${$prefixCls}-selector-node-${useCase}`;
+        str += ` ${$prefixCls}-selector-node-${nodeMode}`;
+        if (disabled) str += ` ${$prefixCls}-selector-node-disabled`;
         if (className) str += ' ' + className;
         return str;
     }
@@ -159,7 +161,7 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
             style={style}
             onClick={onClickNode}
         >
-            <div className="paraui-selector-node-left">
+            <div className="selector-node-left">
                 {/* 选择框 */}
                 {handSelectDom()}
                 {/* 图片 */}
@@ -167,7 +169,7 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
                 {/* 内容 */}
                 {handNodeLeft()}
             </div>
-            <div className="paraui-selector-node-right">
+            <div className="selector-node-right">
                 {handDetail()}
                 {detail && child && <span className="line"></span>}
                 {child && <span className="lower-child" onClick={onLevelBtn}>下级</span>}

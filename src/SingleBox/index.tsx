@@ -9,6 +9,7 @@ import Label, {LabelTooltipProps} from "../Label";
 import HelperText from "../HelperText";
 import Plus from "@para-ui/icons/Plus";
 import Delete from "@para-ui/icons/Delete";
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface SingleBoxProps {
@@ -132,11 +133,11 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
 
     /** 处理class */
     const handClass = (): string => {
-        let str: string = 'paraui-single-box single-box';
+        let str: string = $prefixCls + '-single-box';
         if (className) str += ' ' + className;
-        if (size) str += ' single-box-' + size;
-        if (error) str += ' single-box-error';
-        if (disabled) str += ' single-box-disabled';
+        if (size) str += ` ${$prefixCls}-single-box-${size}`;
+        if (error) str += ` ${$prefixCls}-single-box-error`;
+        if (disabled) str += ` ${$prefixCls}-single-box-disabled`;
         return str;
     }
 
@@ -151,6 +152,7 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
                         return (
                             <div className="single-box-content-item" key={index}>
                                 <TextField
+                                    className={'single-box-text-field'}
                                     disabled={disabled}
                                     value={item}
                                     placeholder={placeholder}

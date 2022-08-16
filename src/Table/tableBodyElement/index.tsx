@@ -4,6 +4,7 @@
  * @description 表格body元素
  */
 import React, {FunctionComponent} from "react";
+import {$prefixCls} from '../../GlobalContext/constant';
 import './index.scss';
 
 export interface TableBodyElementProps {
@@ -23,7 +24,7 @@ export const TableBodyElement: FunctionComponent<TableBodyElementProps> = (props
     } = props;
 
     const handClass = () => {
-        let str: string = 'paraui-table-body-element';
+        let str: string = $prefixCls + '-table-body-element';
         if (className) str += ' ' + className;
         return str;
     }

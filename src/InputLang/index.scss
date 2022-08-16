@@ -1,13 +1,13 @@
 @import "../Styles/theme";
 
-.paraui-input-lang {
+.#{$prefixCls}-input-lang {
   display: inline-block;
   width: 100%;
   font-family: $font-family;
   font-size: $small;
   font-weight: $normal;
 
-  & .paraui-text-field {
+  & .input-lang-text-field {
     & > .text-field-content {
       & > .text-field-content-after {
         cursor: pointer;
@@ -20,20 +20,20 @@
       }
     }
 
-    & > .paraui-helper-text {
+    & > .#{$prefixCls}-helper-text {
       display: none;
     }
   }
 }
 
-.paraui-input-lang-popover {
-  & > .paraui-popover-content {
-    & > .paraui-popover-inner {
+.#{$prefixCls}-input-lang-popover {
+  & > .#{$rcPrefixCls}-popover-content {
+    & > .#{$rcPrefixCls}-popover-inner {
       padding: 12px;
       width: 300px;
       line-height: 0;
 
-      .paraui-multi-box {
+      .input-lang-multi-box {
         padding-bottom: 0;
       }
     }

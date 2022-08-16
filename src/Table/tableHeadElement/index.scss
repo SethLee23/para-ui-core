@@ -1,3 +1,5 @@
-.paraui-table-head-element {
+@import "../../Styles/theme";
+
+.#{$prefixCls}-table-head-element {
   display: table-header-group;
 }

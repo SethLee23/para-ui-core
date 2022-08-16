@@ -16,6 +16,7 @@ import {reqFunc, ReqFuncProps} from "./util";
 import {ArrayToObject, Cancel} from "@paraview/lib";
 import useGlobalProps from "../Hooks/useGlobalProps";
 import useFormatMessage from "../GlobalContext/useFormatMessage";
+import {$prefixCls} from "../GlobalContext/constant";
 import localeJson from "../Selector/lang";
 import './index.scss';
 
@@ -683,11 +684,11 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
 
     // 处理className
     const handClass = () => {
-        let str: string = 'paraui-selector';
+        let str: string = `${$prefixCls}-selector`;
         if (className) str += ' ' + className;
-        if (layout) str += ' paraui-selector-' + layout;
-        if (selectMode) str += ' paraui-selector-' + selectMode;
-        if (disabled === true) str += ' paraui-selector-disabled';
+        if (layout) str += ` ${$prefixCls}-selector-${layout}`;
+        if (selectMode) str += ` ${$prefixCls}-selector-${selectMode}`;
+        if (disabled === true) str += ` ${$prefixCls}-selector-disabled`;
         return str;
     }
 

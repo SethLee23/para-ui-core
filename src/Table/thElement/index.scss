@@ -1,6 +1,6 @@
 @import "../../Styles/theme";
 
-.paraui-th-element {
+.#{$prefixCls}-th-element {
   letter-spacing: 0.01071em;
   line-height: 1.43;
   padding: 0;

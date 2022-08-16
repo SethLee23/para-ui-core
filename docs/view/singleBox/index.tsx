@@ -1,6 +1,7 @@
 import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import SingleBox from 'src/SingleBox';
+import {$prefixCls} from 'src/GlobalContext/constant';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicSingleBox, sizeSingleBox, selectSingleBox} from './codeString';
@@ -34,7 +35,7 @@ const ParaSingleBox: FunctionComponent = () => {
     }
 
     return (
-        <div className={'paraui-single-box-demo paraui-form'}>
+        <div className={`paraui-single-box-demo ${$prefixCls}-form`}>
             <Title name={'单值框'}>代码演示</Title>
             <CodeBox
                 code={basicSingleBox}

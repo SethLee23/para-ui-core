@@ -243,10 +243,10 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                 }
             }
             const handCls = (): string => {
-                let str: string = 'table-checkbox table-body-btn paraui-table-fixed-dom-left';
+                let str: string = 'table-checkbox table-body-btn table-fixed-dom-left';
                 // 左边没有定位,且没有单选,没有嵌套表格
                 if (!posFixed?.leftBol && !radio && !expandable) {
-                    str += ' paraui-table-fixed-dom-left-last';
+                    str += ' table-fixed-dom-left-last';
                 }
                 return str;
             }
@@ -289,10 +289,10 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
             }
 
             const handCls = (): string => {
-                let str: string = 'table-radio table-body-btn paraui-table-fixed-dom-left';
+                let str: string = 'table-radio table-body-btn table-fixed-dom-left';
                 // 左边没有定位,没有嵌套表格
                 if (!posFixed?.leftBol && !expandable) {
-                    str += ' paraui-table-fixed-dom-left-last';
+                    str += ' table-fixed-dom-left-last';
                 }
                 return str;
             }
@@ -320,10 +320,10 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         // 禁用一行表格展开 或者 展开表格返回值为false,返回空列
         if (disabledExpandJson[row[rowKey]] || expandableDemo === false) return <TableCell></TableCell>;
         const handCls = (): string => {
-            let str: string = 'table-expandable table-body-btn paraui-table-fixed-dom-left';
+            let str: string = 'table-expandable table-body-btn table-fixed-dom-left';
             // 左边没有定位,没有嵌套表格
             if (!posFixed?.leftBol) {
-                str += ' paraui-table-fixed-dom-left-last';
+                str += ' table-fixed-dom-left-last';
             }
             return str;
         }
@@ -359,14 +359,14 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                 }
             }
             if (item.fixed) {
-                str = 'paraui-table-fixed-dom-' + item.fixed;
+                str = 'table-fixed-dom-' + item.fixed;
                 // 固定左边,判断是否是最后一个
                 if (item.fixed === 'left' && item.paraui_fixed_left_last) {
-                    str += ' paraui-table-fixed-dom-left-last';
+                    str += ' table-fixed-dom-left-last';
                 }
                 // 固定右边,判断是否是第一个
                 if (item.fixed === 'right' && item.paraui_fixed_right_first) {
-                    str += ' paraui-table-fixed-dom-right-first';
+                    str += ' table-fixed-dom-right-first';
                 }
             }
             return str;
@@ -432,9 +432,9 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
             }
 
             const handCls = (): string => {
-                let str: string = 'table-operate paraui-table-fixed-dom-right';
+                let str: string = 'table-operate table-fixed-dom-right';
                 if (!posFixed?.rightBol) {
-                    str += ' paraui-table-fixed-dom-right-first';
+                    str += ' table-fixed-dom-right-first';
                 }
                 return str;
             }

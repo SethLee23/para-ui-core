@@ -4,6 +4,7 @@
  * @description 表格表头元素
  */
 import React, {FunctionComponent} from "react";
+import {$prefixCls} from '../../GlobalContext/constant';
 import './index.scss';
 
 export interface TableHeadElementProps {
@@ -23,7 +24,7 @@ export const TableHeadElement: FunctionComponent<TableHeadElementProps> = (props
     } = props;
 
     const handClass = () => {
-        let str: string = 'paraui-table-head-element';
+        let str: string = $prefixCls + '-table-head-element';
         if (className) str += ' ' + className;
         return str;
     }

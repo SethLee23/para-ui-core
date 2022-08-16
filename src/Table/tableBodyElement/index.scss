@@ -1,3 +1,5 @@
-.paraui-table-body-element {
+@import "../../Styles/theme";
+
+.#{$prefixCls}-table-body-element {
   display: table-row-group;
 }

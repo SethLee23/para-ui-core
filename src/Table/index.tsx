@@ -29,6 +29,7 @@ import TableContainer from "./tableContainer";
 import TableElement from "./tableElement";
 import Loading from "../Loading";
 import useGlobalProps from "../Hooks/useGlobalProps";
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 // 常量配置
@@ -995,11 +996,11 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         const dom: any = tableRef.current;
         const scrollDom: any = e.target;
         if (!dom || !scrollDom) return;
-        dom.classList.remove('paraui-table-scroll-left', 'paraui-table-scroll-right', 'paraui-table-scroll-middle');
+        dom.classList.remove($prefixCls + '-table-scroll-left', $prefixCls + '-table-scroll-right', $prefixCls + '-table-scroll-middle');
         if (scrollDom.scrollWidth <= scrollDom.clientWidth) return;
         // 最左边
         if (scrollDom.scrollLeft === 0) {
-            dom.classList.add('paraui-table-scroll-left');
+            dom.classList.add($prefixCls + '-table-scroll-left');
             return;
         }
         // 最右边
@@ -1012,16 +1013,16 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
 
     // 处理class
     const handClass = (): string => {
-        let str: string = 'table paraui-table';
-        if (showColumns === 'inside') str += ' table-columns-inside';
-        if (pagination) str += ' table-pagination';
-        if (loadMore) str += ' table-load-more';
-        if (fixedTable) str += ' fixed-table';
-        if (check) str += ' paraui-table-check';
-        if (radio) str += ' paraui-table-radio';
-        if (expandable) str += ' paraui-table-expandable';
-        if (rowData.length === 0) str += ' paraui-table-no-data';
-        if (loadState) str += ' paraui-table-load';
+        let str: string = $prefixCls + '-table';
+        if (showColumns === 'inside') str += ` ${$prefixCls}-table-columns-inside`;
+        if (pagination) str += ` ${$prefixCls}-table-pagination`;
+        if (loadMore) str += ` ${$prefixCls}-table-load-more`;
+        if (fixedTable) str += ` ${$prefixCls}-table-fixed`;
+        if (check) str += ` ${$prefixCls}-table-check`;
+        if (radio) str += ` ${$prefixCls}-table-radio`;
+        if (expandable) str += ` ${$prefixCls}-table-expandable`;
+        if (rowData.length === 0) str += ` ${$prefixCls}-table-no-data`;
+        if (loadState) str += ` ${$prefixCls}-table-load`;
         if (className) str += ' ' + className;
         return str;
     }

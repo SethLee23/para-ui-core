@@ -1,6 +1,7 @@
 import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import InputNumber from 'src/InputNumber';
+import {$prefixCls} from 'src/GlobalContext/constant';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicInputNumber, limitInputNumber, sizeInputNumber} from './codeString';
@@ -28,7 +29,7 @@ const ParaInputNumber: FunctionComponent = () => {
     }
 
     return (
-        <div className={'paraui-input-number-demo paraui-form'}>
+        <div className={`paraui-input-number-demo ${$prefixCls}-form`}>
             <Title name={'数字输入框'}>代码演示</Title>
             <CodeBox
                 code={basicInputNumber}
