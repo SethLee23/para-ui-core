@@ -8,8 +8,9 @@ import clsx from "clsx";
 import {LargeSearch, SmallSearch} from './images';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
-import './index.scss';
+import {$prefixCls} from '../GlobalContext/constant';
 import useGlobalProps from "../Hooks/useGlobalProps";
+import './index.scss';
 
 export interface QueryingProps {
     /** cls */
@@ -60,13 +61,13 @@ const Querying: FC<QueryingProps> = (props) => {
     }
 
     return (
-        <div className={clsx('paraui-querying', className, `paraui-querying-${size}`)} style={style}>
+        <div className={clsx(`${$prefixCls}-querying`, className, `${$prefixCls}-querying-${size}`)} style={style}>
             {
                 customQuerying ? customQuerying : <>
-                    <div className={'paraui-querying-image'} style={imageStyle}>
+                    <div className={'querying-image'} style={imageStyle}>
                         {imageNode}
                     </div>
-                    {des && <div className={'paraui-querying-description'}>
+                    {des && <div className={'querying-description'}>
                         {des}
                     </div>}
                 </>

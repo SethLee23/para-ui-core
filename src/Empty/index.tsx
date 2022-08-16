@@ -8,8 +8,9 @@ import clsx from "clsx";
 import {LargeNull, SmallNull} from './images';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
-import './index.scss';
 import useGlobalProps from "../Hooks/useGlobalProps";
+import {$prefixCls} from '../GlobalContext/constant';
+import './index.scss';
 
 export interface EmptyProps {
     /** cls */
@@ -75,13 +76,13 @@ const Empty: FC<EmptyProps> = (props: EmptyProps) => {
     }
 
     return (
-        <div className={clsx('paraui-empty', className, `paraui-empty-${size}`)} style={style}>
+        <div className={clsx(`${$prefixCls}-empty`, className, `${$prefixCls}-empty-${size}`)} style={style}>
             {
                 customEmpty ? customEmpty : <>
-                    <div className={'paraui-empty-image'} style={imageStyle}>
+                    <div className={'empty-image'} style={imageStyle}>
                         {imageNode}
                     </div>
-                    {des && <div className={'paraui-empty-description'}>
+                    {des && <div className={'empty-description'}>
                         {des}
                         {refreshNode}
                     </div>}
