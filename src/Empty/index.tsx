@@ -64,7 +64,7 @@ const Empty: FC<EmptyProps> = (props: EmptyProps) => {
     const alt = typeof des === 'string' ? des : 'empty';
     let imageNode: React.ReactNode = null;
     let refreshNode: React.ReactNode = showRefresh ?
-        <span className={'paraui-empty-description-refresh'}>
+        <span className={'empty-description-refresh'}>
             {intl({id: 'click'})}
             <span onClick={handleClick}>{intl({id: 'refresh'})}</span>
         </span> : null;
