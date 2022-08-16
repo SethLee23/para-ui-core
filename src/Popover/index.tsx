@@ -7,6 +7,7 @@ import React, {FC} from 'react';
 import Tooltip from '../Tooltip';
 import {TooltipProps} from '../Tooltip/interface';
 import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
+import clsx from 'clsx';
 import './index.scss'
 
 export interface PopoverProps extends TooltipProps {
@@ -47,7 +48,7 @@ export const Popover: FC<PopoverProps> = React.forwardRef<unknown, PopoverProps>
                 {...restProps}
                 isPopover={true}
                 prefixCls={prefixCls}
-                overlayClassName={`${$prefixCls}-popover`}
+                overlayClassName={clsx(`${$prefixCls}-popover`, props.overlayClassName)}
                 ref={ref}
                 title={getOverlay(prefixCls)}
                 transitionName={`${$rcPrefixCls}-popover-zoom-big`}
