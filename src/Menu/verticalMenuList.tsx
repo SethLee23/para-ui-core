@@ -10,6 +10,7 @@ import Down from '@para-ui/icons/Down';
 import * as iconList from "@para-ui/icons";
 import {MenuListProps, MenuChildrenProps, MenuItemPopoverProps} from './interface';
 import {DeepClone, UUID} from '@paraview/lib';
+import {$prefixCls} from "../GlobalContext/constant";
 
 // 下拉展开
 const VerticalMenuListItem: FunctionComponent<MenuChildrenProps> = (props: MenuChildrenProps) => {
@@ -241,13 +242,13 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
      * @return {string}
      */
     const handPopoverClass = () => {
-        let str: string = 'vertical-menu-item-popper paraui-vertical-menu-item-popper';
-        if (color) str += ' paraui-vertical-menu-item-popper-' + color;
-        if (color === 'deep') str += ' paraui-scrollbar-small-deep';
-        else str += ' paraui-scrollbar-small';
+        let str: string = $prefixCls + '-vertical-menu-item-popper';
+        if (color) str += ` ${$prefixCls}-vertical-menu-item-popper-${color}`;
+        if (color === 'deep') str += ` ${$prefixCls}-scrollbar-small-deep`;
+        else str += ` ${$prefixCls}-scrollbar-small`;
         // 第一级,且只有一项
         if (handTooltip()) {
-            str += ' paraui-vertical-menu-item-popper-tooltip';
+            str += ` ${$prefixCls}-vertical-menu-item-popper-tooltip`;
         }
         if (className) str += ' ' + className;
         return str;
@@ -776,7 +777,7 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
      * @return {string} class名
      */
     const handClass = (): string => {
-        let str: string = 'paraui-vertical-menu-list vertical-menu-list';
+        let str: string = 'menu-vertical-menu-list';
         if (className) str += ' ' + className;
         return str;
     }

@@ -3,7 +3,7 @@
  * @date 2022/2/14 2:04 PM
  * @description api
  */
-import {RowsData} from '../../components/apiTable';
+import { RowsData } from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
@@ -77,6 +77,11 @@ const apiData: RowsData = [
         name: 'loadData',
         desc: '加载数据的方法',
         type: '(selectedOptions: Option[],setState?: React.Dispatch<React.SetStateAction<Option[]>>) => void'
+    },
+    {
+        name: 'children',
+        desc: '子节点',
+        type: 'React.ReactNode'
     }
 ];
 

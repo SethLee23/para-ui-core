@@ -1,7 +1,7 @@
 @import "../Styles/theme";
 
 // 竖向
-.paraui-vertical-menu {
+.#{$prefixCls}-vertical-menu {
   width: 100%;
   height: 100%;
   display: flex;
@@ -11,7 +11,7 @@
   font-weight: $normal;
 
   // logo
-  & > .paraui-logo {
+  & > .menu-logo {
     width: 100%;
     display: inline-block;
     padding: 24px 16px 0 16px;
@@ -20,13 +20,13 @@
     font-weight: $normal;
 
     // 收起
-    &.logo-shrink {
+    &.menu-logo-shrink {
       padding: 24px 0 0;
     }
   }
 
   // 菜单
-  & > .vertical-menu-list {
+  & > .menu-vertical-menu-list {
     overflow: hidden;
     height: 100%;
     padding: 40px 16px;
@@ -163,7 +163,7 @@
   }
 
   // 尾部
-  & > .paraui-footer-expansion {
+  & > .menu-footer-expansion {
     display: flex;
     align-items: center;
     width: 100%;
@@ -183,7 +183,7 @@
     }
 
     // 收缩
-    &.footer-expansion-shrink {
+    &.menu-footer-expansion-shrink {
       justify-content: center;
 
       & > svg {
@@ -193,7 +193,7 @@
   }
 
   // 收缩
-  &.vertical-menu-shrink {
+  &.#{$prefixCls}-vertical-menu-shrink {
     & > .vertical-menu-list {
       padding: 44px 0px;
       // 菜单列表
@@ -247,9 +247,9 @@
 }
 
 // 竖向 弹出菜单
-.paraui-vertical-menu-item-popper {
-  &.paraui-vertical-menu-item-popper-tooltip {
-    & .vertical-menu-item-popper, &.vertical-menu-item-popper {
+.#{$prefixCls}-vertical-menu-item-popper {
+  &.#{$prefixCls}-vertical-menu-item-popper-tooltip {
+    & .#{$prefixCls}-vertical-menu-item-popper, &.#{$prefixCls}-vertical-menu-item-popper {
       & > .menu-item-popper-content {
         padding: 0;
         box-shadow: none;
@@ -273,7 +273,7 @@
     }
   }
 
-  & .vertical-menu-item-popper, &.vertical-menu-item-popper {
+  & .#{$prefixCls}-vertical-menu-item-popper, &.#{$prefixCls}-vertical-menu-item-popper {
     padding-left: 8px;
     z-index: 1500;
 
@@ -380,11 +380,11 @@
 }
 
 // 深色
-.paraui-vertical-menu-deep {
+.#{$prefixCls}-vertical-menu-deep {
   background-color: $A1;
 
   // logo
-  & > .paraui-logo {
+  & > .menu-logo {
     color: white;
 
     svg {
@@ -392,7 +392,7 @@
     }
   }
 
-  & > .vertical-menu-list {
+  & > .menu-vertical-menu-list {
     & > .scroll-top, & > .scroll-bottom {
       & > svg {
         color: white;
@@ -441,7 +441,7 @@
   }
 
   // 尾部
-  & > .paraui-footer-expansion {
+  & > .menu-footer-expansion {
     & > svg {
       color: white;
 
@@ -456,8 +456,8 @@
   }
 
   // 收缩
-  &.vertical-menu-shrink {
-    & > .vertical-menu-list {
+  &.#{$prefixCls}-vertical-menu-shrink {
+    & > .menu-vertical-menu-list {
       // 菜单列表
       & > .vertical-menu-list-box {
         & > .vertical-menu-list-box-srcoll {
@@ -498,11 +498,11 @@
 }
 
 // 浅色
-.paraui-vertical-menu-light {
+.#{$prefixCls}-vertical-menu-light {
   background: $A3;
 
   // logo
-  & > .paraui-logo {
+  & > .menu-logo {
     color: $A5;
 
     svg {
@@ -510,7 +510,7 @@
     }
   }
 
-  & > .vertical-menu-list {
+  & > .menu-vertical-menu-list {
     & > .scroll-top, & > .scroll-bottom {
       & > svg {
         color: $D2;
@@ -607,7 +607,7 @@
   }
 
   // 尾部
-  & > .paraui-footer-expansion {
+  & > .menu-footer-expansion {
     & > svg {
       color: $D2;
 
@@ -622,8 +622,8 @@
   }
 
   // 收缩
-  &.vertical-menu-shrink {
-    & > .vertical-menu-list {
+  &.#{$prefixCls}-vertical-menu-shrink {
+    & > .menu-vertical-menu-list {
       // 菜单列表
       & > .vertical-menu-list-box {
         & > .vertical-menu-list-box-srcoll {
@@ -675,9 +675,9 @@
 
 // 收缩起来只有一级
 @mixin paraui-vertical-menu-item-popper-tooltip {
-  &.paraui-vertical-menu-item-popper-tooltip {
-    &.paraui-vertical-menu-item-popper {
-      & .vertical-menu-item-popper, &.vertical-menu-item-popper {
+  &.#{$prefixCls}-vertical-menu-item-popper-tooltip {
+    &.#{$prefixCls}-vertical-menu-item-popper {
+      & .#{$prefixCls}-vertical-menu-item-popper, &.#{$prefixCls}-vertical-menu-item-popper {
         & > .menu-item-popper-content {
           background-color: $D2;
 
@@ -708,12 +708,12 @@
 }
 
 // 竖向 弹出菜单 深色
-.paraui-vertical-menu-item-popper-deep {
+.#{$prefixCls}-vertical-menu-item-popper-deep {
   @include paraui-vertical-menu-item-popper-tooltip;
 
-  &.paraui-vertical-menu-item-popper {
+  &.#{$prefixCls}-vertical-menu-item-popper {
 
-    & .vertical-menu-item-popper, &.vertical-menu-item-popper {
+    & .#{$prefixCls}-vertical-menu-item-popper, &.#{$prefixCls}-vertical-menu-item-popper {
       & > .menu-item-popper-content {
         background-color: $A1;
         color: white;
@@ -761,11 +761,11 @@
 }
 
 // 竖向 弹出菜单 浅色
-.paraui-vertical-menu-item-popper-light {
+.#{$prefixCls}-vertical-menu-item-popper-light {
   @include paraui-vertical-menu-item-popper-tooltip;
 
-  &.paraui-vertical-menu-item-popper {
-    & .vertical-menu-item-popper, &.vertical-menu-item-popper {
+  &.#{$prefixCls}-vertical-menu-item-popper {
+    & .#{$prefixCls}-vertical-menu-item-popper, &.#{$prefixCls}-vertical-menu-item-popper {
       & > .menu-item-popper-content {
         background-color: white;
         color: $D1;
