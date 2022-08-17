@@ -6,7 +6,7 @@
 @import "../Styles/theme";
 
 // 消息提示框
-.para-message-box {
+.#{$prefixCls}-message-box {
   position: fixed;
   top: 3%;
   left: 0;
@@ -121,13 +121,13 @@
 
 
   /*从上到下进入*/
-  .para-message-fadeInDown {
+  .message-fadeInDown {
     animation-duration: .5s;
-    animation-name: para-message-fadeInDown;
+    animation-name: messageFadeInDown;
   }
 
   /*从上到下*/
-  @keyframes para-message-fadeInDown {
+  @keyframes messageFadeInDown {
     from {
       opacity: 0;
       transform: translate(0, -50px); /* 标准语法 */
