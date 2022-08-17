@@ -12,6 +12,11 @@ const apiData: RowsData = [
         type: 'string'
     },
     {
+        name: 'style',
+        desc: 'style',
+        type: 'CSSProperties'
+    },
+    {
         name: 'type',
         desc: '滚动条类型',
         type: '"line" | "circle" | "dashboard"',

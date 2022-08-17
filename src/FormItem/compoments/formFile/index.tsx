@@ -1,61 +1,61 @@
-import React, { FC, InputHTMLAttributes } from "react";
+import React, {FC, InputHTMLAttributes} from "react";
 import ParaDelete from "@para-ui/icons/Delete";
 import ParaLinkGroup from "@para-ui/icons/LinkGroup";
 import AutoTips from "../../../AutoTips";
-import Button, { ButtonProps } from "../../../Button";
+import Button, {ButtonProps} from "../../../Button";
 import './index.scss';
 
 export interface FormFileProps {
     /**
-    * 禁用
-    */
+     * 禁用
+     */
     disabled?: boolean
     /**
-    * 文件类型 可接受字符串 或数组
-    */
+     * 文件类型 可接受字符串 或数组
+     */
     fileType?: string | Array<string>
     /**
-    * 按钮名称 默认 选择文件
-    */
+     * 按钮名称 默认 选择文件
+     */
     buttonLabel?: string;
     /**
-    * 值改变传出
-    */
+     * 值改变传出
+     */
     onChange?: (value: FileList) => any
     /**
-    * 默认值
-    */
+     * 默认值
+     */
     defaultValue?: string | FileList
     /**
-    * input 其他属性
-    */
+     * input 其他属性
+     */
     inputProps?: InputHTMLAttributes<HTMLInputElement>
     /**
-    * 按钮配置
-    */
+     * 按钮配置
+     */
     buttonProps?: ButtonProps
 }
 
 /**
-* 文件组件
-*/
+ * 文件组件
+ */
 const FormFile: FC<FormFileProps> = (props) => {
-    const { fileType = '', defaultValue, onChange, disabled, buttonLabel, inputProps, buttonProps } = props;
+    const {fileType = '', defaultValue, onChange, disabled, buttonLabel, inputProps, buttonProps} = props;
     /**
-    * 存储文件输入框真实dom
-    * @type {HTMLInputElement}
-    */
+     * 存储文件输入框真实dom
+     * @type {HTMLInputElement}
+     */
     const inputFileEl = React.useRef<HTMLInputElement | any>(null);
     /**
-    * 模拟点击选择文件
-    */
+     * 模拟点击选择文件
+     */
     const inputFileClick = () => {
         console.log('inputFileClick', inputFileEl.current);
         inputFileEl.current?.click();
     }
     /**
-    * 文件改变
-    */
+     * 文件改变
+     */
     const fileChange = (value?: FileList | null) => {
         const val = value !== undefined ? value : inputFileEl.current.files;
         setSelectedFile(val);
@@ -63,13 +63,13 @@ const FormFile: FC<FormFileProps> = (props) => {
         if (value === null) inputFileEl.current.value = null;
     }
     /**
-    * @type {string}
-    * 已选择的文件
-    */
+     * @type {string}
+     * 已选择的文件
+     */
     const [selectedFile, setSelectedFile] = React.useState<FileList | string | null>();
     /**
-    * 初始化操作
-    */
+     * 初始化操作
+     */
     React.useEffect(() => {
         if (defaultValue) {
             if (typeof defaultValue === 'string') {
@@ -80,7 +80,7 @@ const FormFile: FC<FormFileProps> = (props) => {
         }
     }, [defaultValue])
     return (
-        <div className={'para-file-box paraui-file-box'}>
+        <div className={'form-file'}>
             {!disabled &&
                 <Button
                     variant="outlined"
@@ -99,7 +99,7 @@ const FormFile: FC<FormFileProps> = (props) => {
                 accept={typeof fileType === 'string' ? fileType : fileType.join(',')}
             />
             {selectedFile && selectedFile[0] &&
-                <div className={`para-file-tips ${(disabled && 'para-file-tips-disabled') || ''}`}>
+                <div className={`file-tips ${(disabled && 'file-tips-disabled') || ''}`}>
 
                     <div className="file-tips-item">
                         <ParaLinkGroup />

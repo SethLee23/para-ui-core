@@ -6,13 +6,14 @@
  * @Description: In User Settings Edit
  * @FilePath: \para-ui-core\src\Cascader\index.tsx
  */
-import React, { useState, useCallback } from 'react';
+import React, {useState, useCallback} from 'react';
 import RcCascader from 'rc-cascader';
 import Right from "@para-ui/icons/Right";
 import Loading from "@para-ui/icons/Loading";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
-import './style/index.scss'
+import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
+import './style/index.scss';
 
 /**
  * @description: 级联选择器
@@ -76,7 +77,7 @@ export const Cascader = (
         changeOnSelect = false,
         expandIcon = <Right />,
         expandJoin = ' , ',
-        fieldNames = { label: 'label', value: 'value', children: 'children' },
+        fieldNames = {label: 'label', value: 'value', children: 'children'},
         disabled = false,
         placeholder,
         loadData = async () => {
@@ -100,7 +101,7 @@ export const Cascader = (
         setOption([...data])
     }
 
-    return <div className="cascader">
+    return <div className={$prefixCls + '-cascader'}>
         <RcCascader
             options={option}
             onChange={onStateChange as any}
@@ -112,10 +113,13 @@ export const Cascader = (
             loadingIcon={loadingIcon}
             onDropdownVisibleChange={onDropdownVisibleChange}
             value={inputValue}
+            prefixCls={$rcPrefixCls + '-cascader'}
+            dropdownClassName={$prefixCls + '-cascader'}
         >
 
-            {children ? <button disabled={disabled}>{children}</button> : <input value={inputLabel} readOnly disabled={disabled}
-                placeholder={placeholder || intl({ id: 'placeholder' })} />}
+            {children ? <button disabled={disabled}>{children}</button> :
+                <input value={inputLabel} readOnly disabled={disabled}
+                    placeholder={placeholder || intl({id: 'placeholder'})} />}
         </RcCascader>
     </div>
 }
