@@ -6,6 +6,8 @@
 import React from 'react';
 import RcSteps from 'rc-steps';
 import IconsMap from './icons';
+import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
+import clsx from "clsx";
 import './index.scss';
 
 type StepItem = string | { label?: React.ReactNode, icon?: React.ReactNode, [name: string]: any };
@@ -69,10 +71,11 @@ export const Stepper: StepsType = (props) => {
         steps,
         direction = 'horizontal',
         children,
+        className,
         ...restProps
     } = props;
 
-    const prefixCls = 'paraui-stepper';
+    const prefixCls = `${$rcPrefixCls}-stepper`;
     //内置finish、error 图标
     const icons = {
         finish: IconsMap['done'],
@@ -112,6 +115,7 @@ export const Stepper: StepsType = (props) => {
     return (
         <RcSteps
             {...restProps}
+            className={clsx(`${$prefixCls}-stepper`, className)}
             current={activeStep ?? current}
             icons={icons}
             direction={direction}
