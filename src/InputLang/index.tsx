@@ -5,7 +5,7 @@
  */
 import React, {FunctionComponent, useState, useEffect, ReactNode, useMemo} from 'react';
 import TextField from '../TextField';
-import HelperText from '../HelperText';
+import HelperText, {HelperTextDetailProps} from '../HelperText';
 import MultiBox from '../MultiBox';
 import {LabelTooltipProps} from "../Label";
 import Popover from '../Popover';
@@ -18,7 +18,7 @@ interface valueProps {
     [name: string]: string;
 }
 
-export interface InputLangProps {
+export interface InputLangProps extends HelperTextDetailProps {
     /** 样式class */
     className?: string;
     /** style */
@@ -37,10 +37,6 @@ export interface InputLangProps {
     placeholderValue?: string;
     /** 是否禁用 */
     disabled?: boolean;
-    /** 是否错误模式 */
-    error?: boolean;
-    /** 错误文本 */
-    helperText?: ReactNode;
     /** 是否必填 */
     required?: boolean;
     /** 弹出框样式class */
@@ -66,6 +62,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
         placeholderKey = '',
         placeholderValue = '',
         error = false,
+        hideErrorDom,
         helperText = '',
         required = false,
         popoverClassName,
@@ -235,11 +232,13 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                     value={valueCom[lang]}
                     addonAfter={AddonAfterMemo}
                     addonBefore={AddonBeforeMemo}
+                    hideErrorDom={true}
                     onClickAddonAfter={clickAfter}
                     onChange={changeValue}
                 />
             </Popover>
-            <HelperText className="input-lang-error-text" error={error} helperText={helperText} />
+            <HelperText className="input-lang-error-text" error={error} helperText={helperText}
+                hideErrorDom={hideErrorDom} />
         </div>
     );
 }

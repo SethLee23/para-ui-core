@@ -7,11 +7,16 @@
   width: 100%;
 
   & > .radio-group-label {
-    margin-bottom: 0;
+    margin-bottom: 4px;
   }
 
   & > .radio-group-content {
     line-height: 0;
+
+    & > .#{$prefixCls}-radio {
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
   }
 
   &.#{$prefixCls}-radio-group-column {

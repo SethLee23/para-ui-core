@@ -6,7 +6,7 @@
 import React, {FunctionComponent, ReactNode, useEffect, useState} from 'react';
 import Checkbox, {CheckboxProps} from '../Checkbox';
 import Label, {LabelTooltipProps} from "../Label";
-import HelperText from "../HelperText";
+import HelperText, {HelperTextDetailProps} from "../HelperText";
 import {DeepClone} from '@paraview/lib';
 import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss'
@@ -15,7 +15,7 @@ export interface CheckboxListProps extends CheckboxProps {
     [name: string]: any;
 }
 
-export interface CheckboxGroupProps {
+export interface CheckboxGroupProps extends HelperTextDetailProps {
     /** 样式class */
     className?: string;
     /** style */
@@ -32,10 +32,6 @@ export interface CheckboxGroupProps {
     row?: boolean;
     /** 是否禁用 */
     disabled?: boolean;
-    /** 是否显示错误 */
-    error?: boolean;
-    /** 错误提示 */
-    helperText?: ReactNode;
     /** 默认值 不受控 */
     defaultValue?: any;
     /** 值 */
@@ -57,6 +53,7 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
         disabled = false,
         required = false,
         error = false,
+        hideErrorDom,
         helperText = '',
         id = 'name',
         list,
@@ -146,7 +143,8 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
                 }
             </div>
             {/* 错误提示 */}
-            <HelperText className="checkbox-group-error-text" error={error} helperText={helperText} />
+            <HelperText className="checkbox-group-error-text" error={error} helperText={helperText}
+                hideErrorDom={hideErrorDom} />
         </div>
     );
 }

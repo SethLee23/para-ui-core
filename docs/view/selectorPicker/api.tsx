@@ -33,16 +33,21 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'disabled',
+        desc: '禁用选择器',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
         name: 'error',
         desc: '错误状态',
         type: 'boolean',
         default: 'false'
     },
     {
-        name: 'disabled',
-        desc: '禁用选择器',
-        type: 'boolean',
-        default: 'false'
+        name: 'hideErrorDom',
+        desc: '没有错误的时候,不渲染dom',
+        type: 'boolean'
     },
     {
         name: 'helperText',

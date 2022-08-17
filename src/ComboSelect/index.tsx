@@ -60,6 +60,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         method = 'Get',
         showSearch = false,
         error = false,
+        hideErrorDom,
         helperText,
         paramsCallback,
         fullPathKey,
@@ -812,7 +813,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
             {
                 disablePopup ? nonPopoverMemo : popoverMemo
             }
-            {!disablePopup ? <HelperText error={error} helperText={helperText}/> : null}
+            {!disablePopup ? <HelperText error={error} helperText={helperText} hideErrorDom={hideErrorDom}/> : null}
         </div>
     );
 };

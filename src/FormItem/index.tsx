@@ -1,15 +1,39 @@
-import React, { FC, ReactElement, ReactNode } from 'react';
-import ItemType, { ItemTypeProps } from './itemType';
+import React, {FC, ReactElement, ReactNode} from 'react';
+import ItemType, {ItemTypeProps} from './itemType';
 import ErrorTips from './errorTips';
 import clsx from 'clsx';
-import { validateFunctionType } from './validateFunction'
-import Label, { LabelProps } from '../Label';
-import { HelperTextProps } from '../HelperText';
+import {validateFunctionType} from './validateFunction'
+import Label, {LabelProps} from '../Label';
+import {HelperTextProps} from '../HelperText';
 import {$prefixCls} from '../GlobalContext/constant';
 
 import './index.scss';
 
-export type formInputType = 'checkGroup' | 'select' | 'radioGroup' | 'textarea' | 'default' | 'switch' | 'number' | 'file' | 'comboSelect' | ReactNode | string | FC<ItemTypeProps>
+export type formInputType =
+    'checkGroup'
+    | 'select'
+    | 'radioGroup'
+    | 'textarea'
+    | 'default'
+    | 'switch'
+    | 'number'
+    | 'file'
+    | 'comboSelect'
+    | ReactNode
+    | string
+    | FC<ItemTypeProps>
+
+const formInputTypeJson: Record<string, true> = {
+    checkGroup: true,
+    select: true,
+    radioGroup: true,
+    textarea: true,
+    default: true,
+    switch: true,
+    number: true,
+    file: true,
+    comboSelect: true
+}
 
 /**
  * 表单操作项的其他配置
@@ -62,12 +86,12 @@ export interface FormItemProps {
      */
     inputProps?: inputProps
     /**
-    * label props
-    */
+     * label props
+     */
     labelProps?: LabelProps
     /**
-    * 报错提示其他配置
-    */
+     * 报错提示其他配置
+     */
     helperTextProps?: HelperTextProps
     /**
      * 文字宽度， 只对 type === vertical，状态下生效
@@ -94,12 +118,12 @@ export interface FormItemProps {
      */
     label?: string | ((props: FormItemProps) => ReactNode)
     /**
-    * 隐藏 label
-    */
+     * 隐藏 label
+     */
     hideLabel?: boolean
     /**
-    * 隐藏 error
-    */
+     * 隐藏 error
+     */
     hideError?: boolean
     /**
      * name，一般对应后台属性，需要唯一性
@@ -122,29 +146,31 @@ export interface FormItemProps {
      */
     backData?: { [name: string]: any }
     /**
-    * 是否启用必填框，不允许输入纯空格
-    */
+     * 是否启用必填框，不允许输入纯空格
+     */
     disOnlySpace?: boolean
     /**
-    * 必填显示渲染方式
-    */
+     * 必填显示渲染方式
+     */
     requiredElement?: ReactElement | string
     /**
-    * 隐藏默认必填标记
-    */
+     * 隐藏默认必填标记
+     */
     disRequiredElement?: boolean
+
     /**
      * 其他配置
      */
     [name: string]: any;
+
     /**
-    * 自定义class
-    */
+     * 自定义class
+     */
     className?: string
     /**
-    * 默认值
-    * 会被backData，回填数据替换
-    */
+     * 默认值
+     * 会被backData，回填数据替换
+     */
     defaultValue?: any
 }
 
@@ -192,29 +218,40 @@ const FormItem: FC<FormItemProps> = (props) => {
      */
     const TypeLayout: FC<any> = (props) => {
         return (type === 'vertical' ?
-            <div
-                className={`form-content-vertical form-content-vertical-${name}`}
-                style={{ width: `calc(100% - ${labelWidth}px)` }}
-            >
-                {props.children}
-            </div>
-            :
-            props.children
+                <div
+                    className={`form-content-vertical form-content-vertical-${name}`}
+                    style={{width: `calc(100% - ${labelWidth}px)`}}
+                >
+                    {props.children}
+                </div>
+                :
+                props.children
         );
     };
     /**
-    * 展示label
-    */
+     * 展示label
+     */
     const showLabel = React.useCallback(() => {
         if (!label) return '';
         return typeof label === 'string' ? label : label(props);
     }, [label])
+
+    /** 处理className */
+    const handClass = () => {
+        let str: string = `${$prefixCls}-form-item ${$prefixCls}-form-item-${name}`;
+        if (className) str += ' ' + className;
+        if (typeof InputType === 'string' && formInputTypeJson[InputType]) {
+            str += ` ${$prefixCls}-form-item-${InputType}`
+        }
+        return str;
+    }
+
     return (
-        <div className={`${$prefixCls}-form-item ${$prefixCls}-form-item-${name} ${className}`}>
+        <div className={handClass()}>
             {!hideLabel &&
                 <div
                     className={clsx(`form-label form-label-${name}`, type === 'vertical' && 'form-label-vertical')}
-                    style={{ width: type === 'vertical' ? `${labelWidth}px` : '' }}
+                    style={{width: type === 'vertical' ? `${labelWidth}px` : ''}}
                 >
                     <Label
                         className={clsx('form-labe-text', tips && 'form-labe-text-hastips')}

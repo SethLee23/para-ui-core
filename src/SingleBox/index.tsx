@@ -6,13 +6,13 @@
 import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
 import TextField from '../TextField';
 import Label, {LabelTooltipProps} from "../Label";
-import HelperText from "../HelperText";
+import HelperText, {HelperTextDetailProps} from "../HelperText";
 import Plus from "@para-ui/icons/Plus";
 import Delete from "@para-ui/icons/Delete";
 import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
-export interface SingleBoxProps {
+export interface SingleBoxProps extends HelperTextDetailProps {
     /** 样式class */
     className?: string;
     /** style */
@@ -31,10 +31,6 @@ export interface SingleBoxProps {
     disabled?: boolean;
     /** 是否必填 */
     required?: boolean;
-    /** 是否错误模式 */
-    error?: boolean;
-    /** 错误文本 */
-    helperText?: ReactNode;
     /** 默认值 不受控 */
     defaultValue?: string[];
     /** 默认值 多选时为数组 单选单值 受控 */
@@ -57,6 +53,7 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
         disabled = false,
         required = false,
         error = false,
+        hideErrorDom,
         helperText = '',
         value,
         onChange,
@@ -157,6 +154,7 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
                                     value={item}
                                     placeholder={placeholder}
                                     size={size}
+                                    hideErrorDom={true}
                                     onChange={changeInput(index)}
                                     fetchSuggestions={fetchSuggestions}
                                     onSelect={selectValue(index)}
@@ -174,7 +172,8 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
                 <Plus />
             </div>
             {/* 错误提示 */}
-            <HelperText className="single-box-error" error={error} helperText={helperText} />
+            <HelperText className="single-box-error" error={error} helperText={helperText}
+                hideErrorDom={hideErrorDom} />
         </div>
     )
 }

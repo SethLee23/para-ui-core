@@ -19,12 +19,12 @@ import localeJson from "./lang";
 import AutoTips from "../AutoTips";
 import Loading from "../Loading";
 import Popover from "../Popover";
-import HelperText from "../HelperText";
+import HelperText, {HelperTextDetailProps} from "../HelperText";
 import useGlobalProps from "../Hooks/useGlobalProps";
 import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
-export interface SelectProps {
+export interface SelectProps extends HelperTextDetailProps {
     /** 样式class */
     className?: string;
     /** style */
@@ -55,10 +55,6 @@ export interface SelectProps {
     multiple?: boolean;
     /** 是否必填 */
     required?: boolean;
-    /** 是否错误模式 */
-    error?: boolean;
-    /** 错误文本 */
-    helperText?: ReactNode;
     /** 下拉选项 {label: ReactNode, value: any, children: any[]}*/
     list: any[];
     /** 显示名字段 */
@@ -152,6 +148,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         required = false,
         labelSign,
         error = false,
+        hideErrorDom,
         helperText = '',
         list,
         showName = 'label',
@@ -1185,7 +1182,8 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             {/* 内容 */}
             {handDropdown()}
             {/* 错误提示 */}
-            <HelperText className="select-error-text" error={error} helperText={helperText} />
+            <HelperText className="select-error-text" error={error} helperText={helperText}
+                hideErrorDom={hideErrorDom} />
         </div>
     );
 }

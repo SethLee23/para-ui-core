@@ -9,6 +9,7 @@ import {TreeProps, TreeNodeProps} from '../Tree/interface';
 import {Placement} from "../Dropdown";
 import {LabelTooltipProps} from "../Label";
 import {EmptyProps} from '../Empty';
+import {HelperTextDetailProps} from "../HelperText";
 
 type TableProps = ITableProps & {
     /** table 参数 */
@@ -31,7 +32,7 @@ export type SelectedOptions = Array<SelectOpt>;
 export type {TreeNodeProps};
 
 //组合选择器属性
-export interface ComboSelectProps {
+export interface ComboSelectProps extends HelperTextDetailProps {
     /**选择器模式*/
     mode?: 'table' | 'tree' | 'list'; //模式
     /**占位符*/
@@ -107,10 +108,6 @@ export interface ComboSelectProps {
     checkable?: boolean; //单选、多选
     /**是否显示搜索*/
     showSearch?: boolean; // 显示搜索
-    /**错误状态*/
-    error?: boolean;
-    /**辅助文本*/
-    helperText?: React.ReactNode;
     /**参数处理回调*/
     paramsCallback?: (params: { [name: string]: any }) => any;
     /**路径字段*/

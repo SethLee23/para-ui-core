@@ -2,6 +2,7 @@ import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import Checkbox from 'src/Checkbox';
 import CheckboxGroup, {CheckboxListProps} from 'src/CheckboxGroup';
+import {$prefixCls} from "../../../src/GlobalContext/constant";
 import ButtonGroup from 'src/ButtonGroup';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
@@ -36,7 +37,7 @@ const ParaCheckbox: FunctionComponent = () => {
     }
 
     return (
-        <div className={'paraui-checkbox-demo paraui-form'}>
+        <div className={`paraui-checkbox-demo ${$prefixCls}-form`}>
             <Title name={'复选框'}>代码演示</Title>
             <CodeBox
                 code={basicCheckbox}
@@ -140,8 +141,8 @@ const ParaCheckbox: FunctionComponent = () => {
                     disabled={true}
                     labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
                 />
-                <br/>
-                <br/>
+                <br />
+                <br />
                 <Checkbox
                     label="默认默认默认默认默认"
                     style={{width: '100px'}}

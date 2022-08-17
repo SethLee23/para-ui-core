@@ -296,6 +296,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
                     size={"medium"}
                     value={currentRowsPerPageCom}
                     list={rowsPerPageCom}
+                    hideErrorDom={true}
                     onChange={clickRowsPerPage}
                     allowClear={false}
                 />
@@ -368,6 +369,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
                     value={skipValue || ''}
                     onChange={changeSkipValue}
                     rightIcon={intl({id: 'page'})}
+                    hideErrorDom={true}
                     onKeyDown={keyPress}
                     onKeyUp={keyUp}
                 />

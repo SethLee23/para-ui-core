@@ -11,13 +11,13 @@ import Visibility from "@para-ui/icons/PreviewOpen";
 import CloseCircle from "@para-ui/icons/CloseCircle";
 import AutoTips from "../AutoTips";
 import Loading from "../Loading";
-import HelperText from "../HelperText";
+import HelperText, {HelperTextDetailProps} from "../HelperText";
 import useGlobalProps from "../Hooks/useGlobalProps";
 import Dropdown from '../Dropdown';
 import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss'
 
-export interface TextFieldProps {
+export interface TextFieldProps extends HelperTextDetailProps {
     /** 样式class */
     className?: string;
     /** style */
@@ -40,10 +40,6 @@ export interface TextFieldProps {
     disabled?: boolean;
     /** 多行 */
     multiline?: boolean;
-    /** 是否显示错误 */
-    error?: boolean;
-    /** 错误提示 */
-    helperText?: ReactNode;
     /** 前缀 */
     addonBefore?: ReactNode;
     /** 后缀 */
@@ -124,6 +120,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         labelSign,
         rows = 2,
         error = false,
+        hideErrorDom,
         helperText = '',
         addonBefore = '',
         addonAfter = '',
@@ -690,7 +687,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 }
             </div>
             {/* 错误提示 */}
-            <HelperText className="text-field-error-text" error={error} helperText={helperText} />
+            <HelperText className="text-field-error-text" error={error} helperText={helperText} hideErrorDom={hideErrorDom}/>
         </div>
     );
 }

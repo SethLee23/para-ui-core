@@ -20,10 +20,6 @@
 
         & > .multi-box-text-field {
           width: calc(50% - 10px);
-
-          & > .#{$prefixCls}-helper-text {
-            display: none;
-          }
         }
 
         & > span {

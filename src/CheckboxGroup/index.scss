@@ -7,11 +7,16 @@
   width: 100%;
 
   & > .checkbox-group-label {
-    margin-bottom: 0;
+    margin-bottom: 4px;
   }
 
   & > .checkbox-group-content {
     line-height: 0;
+
+    & > .#{$prefixCls}-checkbox {
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
   }
 
   &.#{$prefixCls}-checkbox-group-column {
