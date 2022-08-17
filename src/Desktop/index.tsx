@@ -7,6 +7,7 @@ import React, {FunctionComponent, useState, useRef, useMemo} from 'react';
 import TextField from '../TextField';
 import Button from '../Button';
 import {DeepClone} from '@paraview/lib';
+import {$prefixCls} from '../GlobalContext/constant';
 
 import './index.scss';
 
@@ -730,8 +731,8 @@ export const Desktop: FunctionComponent<DesktopProps> = (props: DesktopProps) =>
     const DirTitleMemo = useMemo(() => {
         return (
             dir !== '_' && (
-                <div className="para-desktop-title">
-                    <Button className="para-desktop-backlist" onClick={backList}>返回上级</Button>
+                <div className="desktop-title">
+                    <Button className="desktop-backlist" onClick={backList}>返回上级</Button>
                     {/* 文件夹名字 */}
                     <div>
                         {
@@ -753,7 +754,7 @@ export const Desktop: FunctionComponent<DesktopProps> = (props: DesktopProps) =>
      */
     const DragMemo = useMemo(() => {
         return (
-            <div ref={desktopRef} className={'para-desktop-box'} onMouseDown={onMouseDown}>
+            <div ref={desktopRef} className={'desktop-box'} onMouseDown={onMouseDown}>
                 {getList}
             </div>
         )
@@ -764,7 +765,7 @@ export const Desktop: FunctionComponent<DesktopProps> = (props: DesktopProps) =>
      * @return {string}
      */
     const handClass = () => {
-        let str: string = 'para-desktop paraui-desktop';
+        let str: string = $prefixCls + '-desktop';
         if (props.className) str += ' ' + props.className;
         return str;
     }

@@ -252,7 +252,7 @@ function App(props: IProps) {
                 <ParaUIProvider
                     language={locale}
                     locale={localeUI}
-                    componentsProps={{
+                    /*componentsProps={{
                         Select: {
                            allowClear: true
                         },
@@ -265,7 +265,7 @@ function App(props: IProps) {
                         Table: {
                             //rememberColumns: false
                         }
-                    }}
+                    }}*/
                 >
                     <Container
                         className={`para-react ${['/home', '/icons'].includes(router) ? 'para-react-padding' : ''}`}

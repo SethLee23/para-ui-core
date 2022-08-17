@@ -1,4 +1,4 @@
-import React, {FunctionComponent} from 'react';
+import React, { FunctionComponent } from 'react';
 import CodeBox from '../../components/codeBox';
 import Cascader from 'src/Cascader';
 import APITable from '../../components/apiTable';
@@ -15,10 +15,12 @@ import {
     customFieldCascader,
     placeholderCascader,
     loadCascader,
-    iconCascader
+    iconCascader,
+    childrenCascader,
 } from './codeString';
-import apiData, {apiOptionData} from './api';
+import apiData, { apiOptionData } from './api';
 import './index.scss';
+import More from '@para-ui/icons/More';
 
 const data = [
     {
@@ -251,6 +253,17 @@ const ParaCascader: FunctionComponent = () => {
                     }}
                     loadingIcon="loading..."
                 />
+            </CodeBox>
+            <CodeBox
+                code={childrenCascader}
+                title={'自定义子节点'}
+                description={'自定义子节点 。'}
+            >
+                <Cascader data={data} placeholder="来选我呀" onChange={(val) => {
+                    console.log(val)
+                }} >
+                    <More />
+                </Cascader>
             </CodeBox>
             <APITable data={apiData} subTitle={'CascaderProps'} />
             <APITable data={apiOptionData} subTitle={'Option'} showApi={false} />

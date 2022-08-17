@@ -10,6 +10,7 @@ import * as iconList from "@para-ui/icons";
 import More from "@para-ui/icons/More";
 import {DeepClone, UUID} from '@paraview/lib';
 import {MenuListProps, MenuChildrenProps} from './interface';
+import {$prefixCls} from '../GlobalContext/constant';
 
 // 弹出菜单
 const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildrenProps) => {
@@ -458,7 +459,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
                             trigger={'hover'}
                             placement={"bottom-start"}
                             content={MenuItemPopperMemo}
-                            overlayClassName={'paraui-horizontal-menu-popper'}
+                            overlayClassName={$prefixCls + '-horizontal-menu-popper'}
                             onVisibleChange={onVisibleChange}
                             key={index}
                         >
@@ -491,7 +492,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
                                 trigger={'hover'}
                                 placement={"bottom-start"}
                                 content={MenuItemPopperMemo}
-                                overlayClassName={'paraui-horizontal-menu-popper'}
+                                overlayClassName={$prefixCls + '-horizontal-menu-popper'}
                                 onVisibleChange={onVisibleChange}
                             >
                                 <div

@@ -582,3 +582,53 @@ onChange={(val) => {
 loadingIcon="loading..."
 />
 `;
+
+export const childrenCascader = `
+import Cascader from '@para-ui/core/Cascader';
+import More from '@para-ui/icons/More';
+
+const data = [
+    {
+        'label': '福建',
+        'value': 'fj',
+        'children': [{
+            'label': '福州',
+            'value': 'fuzhou',
+            'children': [{
+                'label': '马尾',
+                'value': 'mawei',
+            }],
+        }, {
+            'label': '泉州',
+            'value': 'quanzhou',
+        }],
+    }, {
+        'label': '浙江',
+        'value': 'zj',
+        'children': [{
+            'label': '杭州',
+            'value': 'hangzhou',
+            'children': [{
+                'label': '余杭',
+                'value': 'yuhang',
+            }],
+        }],
+    }, {
+        'label': '北京',
+        'value': 'bj',
+        'children': [{
+            'label': '朝阳区',
+            'value': 'chaoyang',
+        }, {
+            'label': '海淀区',
+            'value': 'haidian',
+        }],
+    }
+];
+
+<Cascader data={data} placeholder="来选我呀" onChange={(val) => {
+    console.log(val)
+}} >
+    <More />
+</Cascader>
+`;
