@@ -84,7 +84,7 @@ const IndexBar: FC<Props> = (props) => {
 
         setTimeout(() => {
             getDataByDom();
-        }, 500);
+        }, 1000);
 
     }, [router]);
 
