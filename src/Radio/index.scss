@@ -110,7 +110,7 @@
   }
 
   // 选中
-  &.#{$prefixCls}-checked {
+  &.#{$prefixCls}-radio-checked {
     & > .radio-box {
       & > .radio-box-inner {
         border-color: transparent;
