@@ -112,6 +112,12 @@ const apiData: RowsData = [
         default: 'true'
     },
     {
+        name: 'paginationType',
+        desc: '分页模式',
+        type: 'simple | complex',
+        default: 'complex'
+    },
+    {
         name: 'autoPagination',
         desc: '自适应分页,根据外容器大小,改变分页模式',
         type: 'boolean',
