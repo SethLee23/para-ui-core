@@ -777,7 +777,7 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
      * @return {string} class名
      */
     const handClass = (): string => {
-        let str: string = 'menu-vertical-menu-list';
+        let str: string = 'vertical-menu-list';
         if (className) str += ' ' + className;
         return str;
     }

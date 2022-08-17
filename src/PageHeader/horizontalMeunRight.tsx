@@ -17,6 +17,7 @@ import {
     BtnListItemProps,
     UserListProps
 } from './interface';
+import {$prefixCls} from '../GlobalContext/constant';
 
 /* 返回自助服务 */
 const BackSelfcare: FunctionComponent<BackSelfcareProps> = (props: BackSelfcareProps) => {
@@ -181,7 +182,7 @@ const Language: FunctionComponent<LanguageProps> = (props: LanguageProps) => {
                 visible={showDialog}
                 placement={"bottom-start"}
                 content={selectPopover()}
-                overlayClassName={'paraui-horizontal-meun-right-popover menu-popover'}
+                overlayClassName={$prefixCls + '-horizontal-meun-right-popover'}
                 onVisibleChange={onVisibleChange}
             >
                 <div
@@ -415,7 +416,7 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
                         visible={showDialog}
                         placement={"bottom-start"}
                         content={selectPopover()}
-                        overlayClassName={'paraui-horizontal-meun-right-popover menu-popover'}
+                        overlayClassName={$prefixCls + '-horizontal-meun-right-popover'}
                         onVisibleChange={onVisibleChange}
                     >
                         <div
@@ -447,7 +448,7 @@ export const HorizontalMeunRight: FunctionComponent<FooterProps> = (props: Foote
      * @return class名
      */
     const handClass = () => {
-        let str: string = 'paraui-horizontal-meun-right';
+        let str: string = 'horizontal-meun-right';
         if (className) str += ' ' + className;
         return str;
     }

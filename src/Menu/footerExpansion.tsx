@@ -50,9 +50,9 @@ export const FooterExpansion: FunctionComponent<FooterExpansionProps> = (props: 
 
     // 处理className
     const handClass = (): string => {
-        let str: string = 'menu-footer-expansion';
+        let str: string = 'footer-expansion';
         if (className) str += ' ' + className;
-        if (!expansion) str += ' menu-footer-expansion-shrink';
+        if (!expansion) str += ' footer-expansion-shrink';
         return str;
     }
 

@@ -26,7 +26,7 @@
   }
 
   // 菜单
-  & > .menu-vertical-menu-list {
+  & > .vertical-menu-list {
     overflow: hidden;
     height: 100%;
     padding: 40px 16px;
@@ -163,7 +163,7 @@
   }
 
   // 尾部
-  & > .menu-footer-expansion {
+  & > .footer-expansion {
     display: flex;
     align-items: center;
     width: 100%;
@@ -183,7 +183,7 @@
     }
 
     // 收缩
-    &.menu-footer-expansion-shrink {
+    &.footer-expansion-shrink {
       justify-content: center;
 
       & > svg {
@@ -392,7 +392,7 @@
     }
   }
 
-  & > .menu-vertical-menu-list {
+  & > .vertical-menu-list {
     & > .scroll-top, & > .scroll-bottom {
       & > svg {
         color: white;
@@ -441,7 +441,7 @@
   }
 
   // 尾部
-  & > .menu-footer-expansion {
+  & > .footer-expansion {
     & > svg {
       color: white;
 
@@ -457,7 +457,7 @@
 
   // 收缩
   &.#{$prefixCls}-vertical-menu-shrink {
-    & > .menu-vertical-menu-list {
+    & > .vertical-menu-list {
       // 菜单列表
       & > .vertical-menu-list-box {
         & > .vertical-menu-list-box-srcoll {
@@ -510,7 +510,7 @@
     }
   }
 
-  & > .menu-vertical-menu-list {
+  & > .vertical-menu-list {
     & > .scroll-top, & > .scroll-bottom {
       & > svg {
         color: $D2;
@@ -607,7 +607,7 @@
   }
 
   // 尾部
-  & > .menu-footer-expansion {
+  & > .footer-expansion {
     & > svg {
       color: $D2;
 
@@ -623,7 +623,7 @@
 
   // 收缩
   &.#{$prefixCls}-vertical-menu-shrink {
-    & > .menu-vertical-menu-list {
+    & > .vertical-menu-list {
       // 菜单列表
       & > .vertical-menu-list-box {
         & > .vertical-menu-list-box-srcoll {
