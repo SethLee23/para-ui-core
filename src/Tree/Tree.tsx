@@ -20,7 +20,7 @@ import Empty from "../Empty";
 import Loading from '../Loading';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
-import {$prefixCls, $rcPrefixCls} from "../GlobalContext/constant";
+import {$prefixCls} from "../GlobalContext/constant";
 
 //默认分页信息
 const defaultPageSize = {page: 1, size: 10};
@@ -81,7 +81,6 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     const timeSectorRef = useRef<any>(-1); //定时显示扇形
     const nodesRef = useRef<any>([]); //保存节点状态
     const prefixCls = `${$prefixCls}-tree`; //tree容器前缀
-    const rcPrefixCls = `${$rcPrefixCls}-tree`; //tree内部前缀
     const treeMapRef = useRef<any>({}); //tree map
     const treeOriDataRef = useRef<any>([]); //tree origin data
     const unMatchKeys = getUnMatchDataOfKeys(inCheckedKeys, treeData); //没有匹配数据的keys
@@ -143,7 +142,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         };
 
         return (
-            <span className={`${$rcPrefixCls}-tree-title-wrapper`}
+            <span className={`${$prefixCls}-tree-title-wrapper`}
                   onMouseEnter={handleTreeNodeMEnter}
                   onMouseLeave={handleTreeNodeMLeave}>
                 {getTitleNode()}
@@ -165,7 +164,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         clearNodesState();
         let _currTarget = evt.currentTarget;
         if (_currTarget) {
-            let pClsx = `.${$rcPrefixCls}-tree-node-content-wrapper`;
+            let pClsx = `.${$prefixCls}-tree-node-content-wrapper`;
             let cParentEl: HTMLElement = _currTarget.closest(pClsx)!;
             nodesRef.current.push(cParentEl);
             showMoreActionIcon(cParentEl, true);
@@ -177,7 +176,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         clearNodesState();
         let _currTarget = evt.currentTarget;
         if (_currTarget) {
-            let pClsx = `.${$rcPrefixCls}-tree-node-content-wrapper`;
+            let pClsx = `.${$prefixCls}-tree-node-content-wrapper`;
             let cParentEl: HTMLElement = _currTarget.closest(pClsx)!;
             showMoreActionIcon(cParentEl, false);
         }
@@ -186,9 +185,9 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     const showMoreActionIcon = (cParentEl: HTMLElement, isShow: boolean) => {
         if (!cParentEl) return;
         if (isShow) {
-            cParentEl?.classList.add(`${$rcPrefixCls}-tree-node-content-wrapper--active`);
+            cParentEl?.classList.add(`${$prefixCls}-tree-node-content-wrapper--active`);
         } else {
-            cParentEl?.classList.remove(`${$rcPrefixCls}-tree-node-content-wrapper--active`);
+            cParentEl?.classList.remove(`${$prefixCls}-tree-node-content-wrapper--active`);
         }
     };
 
@@ -236,7 +235,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     //离开扇形回调
     const handleOnRemove = (anchorEl: HTMLElement) => {
         if (anchorEl) {
-            let pCls = `.${$rcPrefixCls}-tree-node-content-wrapper`;
+            let pCls = `.${$prefixCls}-tree-node-content-wrapper`;
             let cParentEl: HTMLElement = anchorEl.closest(pCls)!;
             showMoreActionIcon(cParentEl, false);
             removeSector(anchorEl);
@@ -246,7 +245,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     const clearNodesState = () => {
         if (nodesRef.current?.length) {
             nodesRef.current.forEach((el: any) => {
-                el?.classList?.remove(`${$rcPrefixCls}-tree-node-content-wrapper--active`);
+                el?.classList?.remove(`${$prefixCls}-tree-node-content-wrapper--active`);
             });
             nodesRef.current.length = 0;
         }
@@ -312,7 +311,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     //渲染加载更多节点
     const renderLoadMoreNode = (dataNode: any): ReactNode => {
         return (
-            <span className={`${$rcPrefixCls}-tree-treenode-more-wrapper`} onClick={(e: any) => {
+            <span className={`${$prefixCls}-tree-treenode-more-wrapper`} onClick={(e: any) => {
                 e.stopPropagation();
                 onLoadData(dataNode);
             }}>
@@ -595,12 +594,12 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
                 itemHeight={20}
                 ref={ref}
                 {...newProps}
-                prefixCls={rcPrefixCls}
+                prefixCls={prefixCls}
                 className={makeCls()}
-                checkable={(radioable || checkable) ? <span className={`${rcPrefixCls}-checkbox-inner`}/> : checkable}
+                checkable={(radioable || checkable) ? <span className={`${prefixCls}-checkbox-inner`}/> : checkable}
                 selectable={radioable ? false : selectable}
                 switcherIcon={(nodeProps: TreeNodeProps) =>
-                    renderSwitcherIcon(rcPrefixCls, switcherIcon, showLine, nodeProps)
+                    renderSwitcherIcon(prefixCls, switcherIcon, showLine, nodeProps)
                 }
                 {...getAdditionProps()}
                 treeData={treeData}

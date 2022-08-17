@@ -5,9 +5,9 @@
 */
 @import "../../Styles/theme";
 
-$tree-prefix-cls: $rcPrefixCls + '-tree';
+$tree-prefix-cls: $prefixCls + '-tree';
 $tree-node-prefix-cls: '#{$tree-prefix-cls}-treenode';
-$select-tree-prefix-cls: $rcPrefixCls + '-select-tree';
+$select-tree-prefix-cls: $prefixCls + '-select-tree';
 
 @import './mixin';
 @import './rtl';
@@ -91,21 +91,21 @@ $select-tree-prefix-cls: $rcPrefixCls + '-select-tree';
   //radio tree
   &.#{$prefixCls}-tree-radioable {
 
-    .#{$rcPrefixCls}-tree-iconEle {
+    .#{$prefixCls}-tree-iconEle {
       position: absolute;
       left: -18px;
       top: 0;
     }
 
-    .#{$rcPrefixCls}-tree-checkbox {
+    .#{$prefixCls}-tree-checkbox {
       display: none !important;
 
-      &-checked + .#{$rcPrefixCls}-tree-node-content-wrapper {
+      &-checked + .#{$prefixCls}-tree-node-content-wrapper {
         color: $A5;
       }
     }
 
-    .#{$rcPrefixCls}-tree-node-radio {
+    .#{$prefixCls}-tree-node-radio {
       width: 16px;
       height: 16px;
       padding: 0;
@@ -113,7 +113,7 @@ $select-tree-prefix-cls: $rcPrefixCls + '-select-tree';
     }
 
     &-showradio {
-      .#{$rcPrefixCls}-tree-node-content-wrapper {
+      .#{$prefixCls}-tree-node-content-wrapper {
         margin-left: 22px;
       }
     }
