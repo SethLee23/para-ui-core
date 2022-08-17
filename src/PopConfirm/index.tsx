@@ -13,6 +13,7 @@ import Tooltip, {TooltipProps} from "../Tooltip";
 import clsx from "clsx";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
+import {$prefixCls} from "../GlobalContext/constant";
 import './index.scss';
 
 //confirm type
@@ -196,7 +197,7 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
             placement={placement}
             title={renderOverlay()}
             onVisibleChange={onVisibleChange}
-            overlayClassName={clsx('paraui-popconfirm', overlayClassName, className)}
+            overlayClassName={clsx(`${$prefixCls}-popconfirm`, overlayClassName, className)}
         >
             {children}
         </Tooltip>
