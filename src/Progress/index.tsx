@@ -12,7 +12,7 @@ import Close from "@para-ui/icons/Close";
 import Steps from "./Steps";
 import Line from "./Line";
 import {validProgress} from "./utils";
-import {$prefixCls} from '../GlobalContext/constant';
+import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
 
 import "./index.scss";
 
@@ -202,6 +202,7 @@ export const Progress: FunctionComponent<ProgressProps> = (props: ProgressProps)
             trailWidth={6}
             strokeColor={strokeColorVal()}
             percent={renderPercent()}
+            prefixCls={`${$rcPrefixCls}-progress`}
             {...otherProps}
         />
     );
