@@ -202,6 +202,7 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
                 placeholder={placeholder}
                 value={handValue()}
                 rightIcon={clearIcon()}
+                hideErrorDom={true}
                 onClickIcon={clickRightIcon}
                 onChange={changeInput}
                 onBlur={onBlur}

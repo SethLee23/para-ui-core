@@ -16,10 +16,6 @@
 
       & > .single-box-text-field {
         width: calc(100% - 30px);
-
-        & > .#{$prefixCls}-helper-text {
-          display: none;
-        }
       }
 
       & > .single-box-content-item-svg {

@@ -5,6 +5,14 @@
   font-size: $small;
   font-weight: $normal;
 
+  &.#{$prefixCls}-form-item-checkGroup, &.#{$prefixCls}-form-item-radioGroup {
+    & .form-label {
+      .form-labe-text {
+        margin-bottom: 4px;
+      }
+    }
+  }
+
   & .form-label {
     display: inline-block;
   }
@@ -13,35 +21,6 @@
     & > div {
       padding: 0;
       width: 100%;
-
-      .#{$prefixCls}-helper-text {
-        display: none;
-      }
-    }
-
-    &-snack {
-      & > div {
-        .#{$prefixCls}-helper-text {
-          display: block;
-        }
-      }
-    }
-
-    .#{$prefixCls}-input-number {
-      .#{$prefixCls}-text-field {
-        padding: 0px;
-      }
-    }
-
-    .#{$prefixCls}-checkbox-group,
-    .#{$prefixCls}-radio-group {
-      & > label {
-        display: none;
-      }
-
-      & > div {
-        margin-top: 4px;
-      }
     }
   }
 

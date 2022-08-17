@@ -13,7 +13,7 @@ import DefaultCompoments from './compoments/defaultCompoments';
 
 export interface ItemTypeProps extends FormItemProps {
     /**
-     * 输入框类型 
+     * 输入框类型
      */
     ItemType?: formInputType
     /**
@@ -157,6 +157,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                     multiline={true}
                     rows={3}
                     name={name}
+                    hideErrorDom={true}
                     onChange={(e: any) => {
                         validateFunction(e.target.value);
                     }}
@@ -170,6 +171,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                         defaultValue={backData[name]}
                         disabled={disabled}
                         name={name}
+                        hideErrorDom={true}
                         onChange={(val: number | null) => {
                             validateFunction(val);
                         }}
@@ -213,6 +215,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                         validateFunction(e.target.value);
                     }}
                     name={name}
+                    hideErrorDom={true}
                     disabled={disabled}
                     {...inputProps}
                 />

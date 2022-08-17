@@ -87,7 +87,7 @@ const Menu: FunctionComponent<Props> = (props: Props) => {
                             <span>ParaUI Docs</span>
                         </div>
                         <div className="search-menu-box">
-                            <TextField placeholder={'搜索菜单'} value={searchValue} onChange={changeValue} className='search-menu-text-field'/>
+                            <TextField hideErrorDom={true} placeholder={'搜索菜单'} value={searchValue} onChange={changeValue} className='search-menu-text-field'/>
                         </div>
                     </>
                 }}

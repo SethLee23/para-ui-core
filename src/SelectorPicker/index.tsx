@@ -4,7 +4,7 @@
  * @description 选择器选择
  */
 import React, {useState, Fragment} from 'react';
-import HelperText from "../HelperText";
+import HelperText, {HelperTextDetailProps} from "../HelperText";
 import Label, {LabelTooltipProps} from "../Label";
 import clsx from 'clsx';
 import Dropdown from "../Dropdown";
@@ -14,9 +14,10 @@ import CloseCircle from "@para-ui/icons/CloseCircle";
 import Down from "@para-ui/icons/Down";
 import CloseIcon from "@para-ui/icons/Close";
 import './index.scss';
+import {$prefixCls} from "../GlobalContext/constant";
 
 //下拉选择器属性
-export interface SelectorPickerProps {
+export interface SelectorPickerProps extends HelperTextDetailProps {
     /** className */
     className?: string;
     /** label */
@@ -25,10 +26,6 @@ export interface SelectorPickerProps {
     labelTooltip?: LabelTooltipProps;
     /** 是否必填 */
     required?: boolean;
-    /** 错误状态 */
-    error?: boolean;
-    /** 辅助文本 */
-    helperText?: React.ReactNode;
     /** 尺寸 */
     size?: 'large' | 'medium' | 'small';
     /** 是否禁用 */
@@ -65,6 +62,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         required = false,
         labelTooltip,
         error = false,
+        hideErrorDom,
         helperText,
         size = 'medium',
         disabled = false,
@@ -81,7 +79,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
     const selectorFieldConfigHand: SelectorFieldConfigProps = {...fieldConfigHand, ...props.selectorProps?.backDataFieldConfig}; // 选中值字段配置,对应数据字段
     const [valueCom, setValueCom] = useState<Record<string, any>[] | Record<string, any>>(!defaultValue ? [] : defaultValue);
     const [open, setOpen] = useState<boolean>(false); // 显示下拉
-    const prefixCls = 'paraui-selector-picker';
+    const prefixCls = $prefixCls + '-selector-picker';
 
     /** 改变事件 val绑定值, node处理过的数据 rowData原始数据 */
     const onChangeCom = (val: Record<string, any>[] | Record<string, any> | null, node: Record<string, any>, rowData: Record<string, any>) => {
@@ -162,14 +160,14 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         const labelStr: string = selectorFieldConfigHand.mainTitle || '';
         const val: string = selectorFieldConfigHand.key || '';
         return (
-            <div className={`${prefixCls}-overflow-item`}>
-                <span className={`${prefixCls}-item`}>
-                    <span className={`${prefixCls}-item-content`}>
+            <div className={`selector-picker-overflow-item`}>
+                <span className={`selector-picker-item`}>
+                    <span className={`selector-picker-item-content`}>
                         {item[labelStr] || item[val]}
                     </span>
-                    <span className={`${prefixCls}-item-remove`}
-                          onClick={(e: React.MouseEvent) => handleTagRemove?.(item, index, e)}>
-                        <CloseIcon/>
+                    <span className={`selector-picker-item-remove`}
+                        onClick={(e: React.MouseEvent) => handleTagRemove?.(item, index, e)}>
+                        <CloseIcon />
                     </span>
                 </span>
             </div>
@@ -181,7 +179,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         const list = handComVal();
         if (!list.length) return;
         if (!multiple) { //单选
-            return <span className={`${prefixCls}-single-content`}>{list[0]?.label}</span>;
+            return <span className={`selector-picker-single-content`}>{list[0]?.label}</span>;
         }
         let realShowList: Record<string, any>[] = [...list]; //实际
         let overList: Record<string, any>[] = []; //超出显示
@@ -193,9 +191,9 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         }
         //超出部分
         const renderOverTag = (
-            overList?.length ? <div className={`${prefixCls}-overflow-item`}>
-                        <span className={`${prefixCls}-item`}>
-                            <span className={`${prefixCls}-item-content`}>
+            overList?.length ? <div className={`selector-picker-overflow-item`}>
+                        <span className={`selector-picker-item`}>
+                            <span className={`selector-picker-item-content`}>
                                 {`+${overList?.length}`}
                             </span>
                         </span>
@@ -247,7 +245,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         //清除图标
         const clearBtn = allowClear && list.length ? (
             <span className={`${prefixCls}-clear`} onClick={handleAllClear}>
-                <CloseCircle/>
+                <CloseCircle />
                 </span>
         ) : null;
 
@@ -256,7 +254,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
                 <div className={overflowCls}>
                     {tagMemo()}
                 </div>
-                <span className={`${prefixCls}-arrow`}><Down/></span>
+                <span className={`${prefixCls}-arrow`}><Down /></span>
                 {clearBtn}
                 {
                     !list.length && <span className={`${prefixCls}-placeholder`}>{placeholder}</span>
@@ -275,11 +273,11 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
                 placement={'bottomLeft'}
                 trigger={['click']}
                 onVisibleChange={(vis: boolean) => setOpen(vis)}
-                overlayClassName={'paraui-selector-picker-dropdown'}
+                overlayClassName={$prefixCls + '-selector-picker-dropdown'}
             >
                 {renderAnchor()}
             </Dropdown>
-            <HelperText error={error} helperText={helperText}/>
+            <HelperText error={error} helperText={helperText} hideErrorDom={hideErrorDom} />
         </div>
     );
 };

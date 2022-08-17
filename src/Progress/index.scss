@@ -10,10 +10,10 @@
       .progress-inner {
         width: 100%;
 
-        .rc-progress-line {
+        /*.#{$rcPrefixCls}-progress-line {
           height: 10px;
           width: 100%;
-        }
+        }*/
 
         .steps-outer {
           display: flex;

@@ -10,11 +10,11 @@ import Down from "@para-ui/icons/Down";
 import Minus from "@para-ui/icons/Minus";
 import Plus from "@para-ui/icons/Plus";
 import Label, {LabelTooltipProps} from "../Label";
-import HelperText from "../HelperText";
+import HelperText, {HelperTextDetailProps} from "../HelperText";
 import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
 import './index.scss'
 
-export interface InputNumberProps {
+export interface InputNumberProps extends HelperTextDetailProps {
     /** 样式class */
     className?: string;
     /** style */
@@ -47,10 +47,6 @@ export interface InputNumberProps {
     disabledReduce?: boolean;
     /** 是否必填 */
     required?: boolean;
-    /** 是否显示错误 */
-    error?: boolean;
-    /** 错误提示 */
-    helperText?: ReactNode;
     /** 是否启用键盘快捷行为 */
     keyboard?: boolean;
     /** 是否自动获取焦点 */
@@ -100,6 +96,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         disabledReduce = false,
         required = false,
         error = false,
+        hideErrorDom,
         helperText = '',
         keyboard = true,
         autoFocus = false,
@@ -301,7 +298,8 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                 {addonAfterDom()}
             </div>
             {/* 错误提示 */}
-            <HelperText className="input-number-error-text" error={error} helperText={helperText} />
+            <HelperText className="input-number-error-text" error={error} helperText={helperText}
+                hideErrorDom={hideErrorDom} />
         </div>
     )
 

@@ -6,7 +6,7 @@
 import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
 import TextField from '../TextField';
 import Label, {LabelTooltipProps} from "../Label";
-import HelperText from "../HelperText";
+import HelperText, {HelperTextDetailProps} from "../HelperText";
 import Plus from "@para-ui/icons/Plus";
 import Delete from "@para-ui/icons/Delete";
 import {$prefixCls} from '../GlobalContext/constant';
@@ -19,7 +19,7 @@ interface ReplaceFieldsProps {
     value?: string;
 }
 
-export interface MultiBoxProps {
+export interface MultiBoxProps extends HelperTextDetailProps {
     /** 样式class */
     className?: string;
     /** style */
@@ -40,10 +40,6 @@ export interface MultiBoxProps {
     disabled?: boolean;
     /** 是否必填 */
     required?: boolean;
-    /** 是否错误模式 */
-    error?: boolean;
-    /** 错误文本 */
-    helperText?: ReactNode;
     /** 默认值 不受控 */
     defaultValue?: any[];
     /** 选中值 多选时为数组 单选单值 */
@@ -71,6 +67,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
         disabled = false,
         required = false,
         error = false,
+        hideErrorDom,
         helperText = '',
         value,
         replaceFields,
@@ -185,6 +182,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
                                         disabled={disabled}
                                         placeholder={placeholderKey}
                                         value={item[replaceFieldsCom.key || '']}
+                                        hideErrorDom={true}
                                         onChange={changeValue(replaceFieldsCom.key || '', index)}
                                         fetchSuggestions={fetchSuggestionsKey ? fetchSuggestions('key') : undefined}
                                         onSelect={selectValue(replaceFieldsCom.key || '', index)}
@@ -196,6 +194,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
                                         disabled={disabled}
                                         placeholder={placeholderValue}
                                         value={item[replaceFieldsCom.value || '']}
+                                        hideErrorDom={true}
                                         onChange={changeValue(replaceFieldsCom.value || '', index)}
                                         fetchSuggestions={fetchSuggestionsValue ? fetchSuggestions('value') : undefined}
                                         onSelect={selectValue(replaceFieldsCom.value || '', index)}
@@ -214,7 +213,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
                 <Plus />
             </div>
             {/* 错误提示 */}
-            <HelperText className="multi-box-error-text" error={error} helperText={helperText} />
+            <HelperText className="multi-box-error-text" error={error} helperText={helperText} hideErrorDom={hideErrorDom}/>
         </div>
     )
 }

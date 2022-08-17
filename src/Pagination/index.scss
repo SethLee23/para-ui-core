@@ -55,10 +55,6 @@
       min-width: 80px;
       width: inherit;
       vertical-align: middle;
-
-      & > .#{$prefixCls}-helper-text {
-        display: none;
-      }
     }
   }
 
@@ -151,10 +147,6 @@
           display: none;
         }
 
-        &.#{$rcPrefixCls}-pagination-next {
-          display: none;
-        }
-
         &:hover {
           background-color: $B8;
           color: $A5;
@@ -202,10 +194,6 @@
             }
           }
         }
-      }
-
-      & > .#{$prefixCls}-helper-text {
-        display: none;
       }
     }
   }
