@@ -51,6 +51,8 @@ export interface SuccessProps {
 export interface ProgressProps {
     /** 自定义样式名 **/
     className?: string;
+    /** 样式 */
+    style?: React.CSSProperties;
     /** 类型，可选 line circle dashboard **/
     type?: ProgressType;
     /** 百分比 **/
@@ -96,6 +98,7 @@ export const Progress: FunctionComponent<ProgressProps> = (props: ProgressProps)
     const {
         type = "line",
         className,
+        style,
         children,
         status,
         width = 132,
@@ -218,7 +221,7 @@ export const Progress: FunctionComponent<ProgressProps> = (props: ProgressProps)
 
 
     return (
-        <div className={classString()}>
+        <div className={classString()} style={style}>
             <div className="progress-outer">
                 <div className="progress-inner" style={renderStyle}>
                     {
