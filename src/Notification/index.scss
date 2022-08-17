@@ -6,7 +6,7 @@
 
 @import "../Styles/theme";
 
-.paraui-notification {
+.#{$prefixCls}-notification {
   position: fixed;
   margin: 0 24px 0 0;
   padding: 0;

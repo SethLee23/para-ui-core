@@ -12,6 +12,7 @@ import CloseIcon from '@para-ui/icons/Close';
 import CloseCircleFilled from '@para-ui/icons/CloseCircleF';
 import WarningCircleF from "@para-ui/icons/WarningCircleF";
 import clsx from "clsx";
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 //通知框位置
@@ -121,7 +122,7 @@ function getNotificationInstance(args: ArgsProps, callback: (info: { prefixCls: 
         closeIcon = defaultCloseIcon,
     } = args;
 
-    const prefixCls = 'paraui-notification';
+    const prefixCls = `${$prefixCls}-notification`;
     const cacheKey = `${prefixCls}-${placement}`;
     const cacheInstance = notificationInstance[cacheKey];
     if (cacheInstance) {
