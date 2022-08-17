@@ -16,7 +16,7 @@
   border: 1px solid $B6;
 }
 
-@keyframes loadingSpin {
+@keyframes buttonLoadingSpin {
   0% {
     transform: rotate(0);
   }
@@ -99,7 +99,7 @@
     }
 
     &-loading {
-      animation: loadingSpin 1s infinite linear;
+      animation: buttonLoadingSpin 1s infinite linear;
     }
   }
 
@@ -219,7 +219,7 @@
 
     .button-loading-icon {
       display: inline-flex;
-      animation: loadingSpin 1s infinite linear;
+      animation: buttonLoadingSpin 1s infinite linear;
     }
   }
 
