@@ -22,7 +22,7 @@ const ErrorTips: FC<{ getSetError?: Function, errorMessage?: string, helperTextP
     }, [getSetError])
     return (
         <HelperText
-            className="para-error-tips"
+            className="error-tips"
             error={true}
             helperText={errorTips}
             {...helperTextProps}

@@ -1,6 +1,6 @@
 @import "../../Styles/theme";
 
-.transfer {
+.#{$prefixCls}-transfer {
   display: flex;
   font-size: 14px;
 

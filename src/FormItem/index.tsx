@@ -5,6 +5,7 @@ import clsx from 'clsx';
 import { validateFunctionType } from './validateFunction'
 import Label, { LabelProps } from '../Label';
 import { HelperTextProps } from '../HelperText';
+import {$prefixCls} from '../GlobalContext/constant';
 
 import './index.scss';
 
@@ -47,7 +48,7 @@ export interface FormItemProps {
      */
     type?: 'vertical' | 'horizontal' // 默认 horizontal
     /**
-     * 输入框类型 
+     * 输入框类型
      * 仅支持para-ui/code/里面有的数据组件
      */
     itemType?: formInputType
@@ -192,7 +193,7 @@ const FormItem: FC<FormItemProps> = (props) => {
     const TypeLayout: FC<any> = (props) => {
         return (type === 'vertical' ?
             <div
-                className={`para-form-content-vertical para-form-content-vertical-${name}`}
+                className={`form-content-vertical form-content-vertical-${name}`}
                 style={{ width: `calc(100% - ${labelWidth}px)` }}
             >
                 {props.children}
@@ -209,14 +210,14 @@ const FormItem: FC<FormItemProps> = (props) => {
         return typeof label === 'string' ? label : label(props);
     }, [label])
     return (
-        <div className={`para-form-item paraui-form-item paraui-form-item-${name} ${className}`}>
+        <div className={`${$prefixCls}-form-item ${$prefixCls}-form-item-${name} ${className}`}>
             {!hideLabel &&
                 <div
-                    className={clsx(`para-form-label para-form-label-${name}`, type === 'vertical' && 'para-form-label-vertical')}
+                    className={clsx(`form-label form-label-${name}`, type === 'vertical' && 'form-label-vertical')}
                     style={{ width: type === 'vertical' ? `${labelWidth}px` : '' }}
                 >
                     <Label
-                        className={clsx('para-form-labe-text', tips && 'para-form-labe-text-hastips')}
+                        className={clsx('form-labe-text', tips && 'form-labe-text-hastips')}
                         label={showLabel()}
                         required={!!props?.rules?.validate?.required}
                         tooltip={tips}
@@ -226,7 +227,7 @@ const FormItem: FC<FormItemProps> = (props) => {
                 </div>
             }
             <TypeLayout>
-                <div className={`para-form-edit para-form-edit-${name}`}>
+                <div className={`form-edit form-edit-${name}`}>
                     {!props.children ?
                         <ItemType setError={setError} error={!!errorMessage} ItemType={InputType}
                             backData={backData}  {...props} setValue={setValue} />
@@ -235,7 +236,7 @@ const FormItem: FC<FormItemProps> = (props) => {
                     }
                 </div>
                 {!hideError &&
-                    <div className={`para-form-error para-form-error-${name}`}>
+                    <div className={`form-error form-error-${name}`}>
                         <ErrorTips
                             getSetError={(fuc: Function) => setErrorTips.current = fuc}
                             helperTextProps={helperTextProps}
