@@ -6,7 +6,7 @@
   font-weight: $normal;
 
   &.#{$prefixCls}-form-item-checkGroup, &.#{$prefixCls}-form-item-radioGroup {
-    & > .form-label {
+    & .form-label {
       .form-labe-text {
         margin-bottom: 4px;
       }
