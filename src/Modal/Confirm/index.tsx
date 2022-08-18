@@ -116,13 +116,13 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = (props) => {
         if (!showActions) return null;
         if (actions) {
             return (
-                <div className={`${prefixCls}-content-actions`}>
+                <div className={'confirm-content-actions'}>
                     {actions}
                 </div>
             );
         }
         return (
-            <div className={`${prefixCls}-content-actions`}>
+            <div className={'confirm-content-actions'}>
                 {
                     showCancel && <Button
                         variant={'outlined'}
@@ -154,24 +154,24 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = (props) => {
             showActions={false}
             className={clsx(prefixCls, className)}
         >
-            <div className={`${prefixCls}-wrapper`}>
-                <div className={`${prefixCls}-content`}>
+            <div className={'confirm-wrapper'}>
+                <div className={'confirm-content'}>
                     {
                         closable && <Button.IconButton
                             variant={'outlined'}
                             size={'small'}
-                            className={`${prefixCls}-content-close`}
+                            className={'confirm-content-close'}
                             onClick={handleCancel}
                         >
                             <CloseIcon/>
                         </Button.IconButton>
                     }
-                    <span className={clsx(`${prefixCls}-content-icon`, `${prefixCls}-content-icon--${type}`)}>
+                    <span className={clsx('confirm-content-icon', `confirm-content-icon--${type}`)}>
                             {icon || iconMap[type]}
                     </span>
-                    <div className={`${prefixCls}-content-body`}>
-                        {title && <span className={`${prefixCls}-body-title`}>{title}</span>}
-                        <div className={`${prefixCls}-body-desc`}>{content}</div>
+                    <div className={'confirm-content-body'}>
+                        {title && <span className={'confirm-body-title'}>{title}</span>}
+                        <div className={'confirm-body-desc'}>{content}</div>
                     </div>
                     {renderActions()}
                 </div>
