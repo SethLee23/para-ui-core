@@ -5,7 +5,7 @@
 */
 @import "../../Styles/theme";
 
-.paraui-upload-error {
+.#{$prefixCls}-upload-error {
   position: absolute;
   left: 0;
   top: 100%;
@@ -27,11 +27,11 @@
     color: inherit;
   }
 
-  &--image {
+  &-image {
     margin-top: 8px;
   }
 
-  &--drag {
+  &-drag {
     top: 20px;
     left: 50%;
     margin-top: 0;

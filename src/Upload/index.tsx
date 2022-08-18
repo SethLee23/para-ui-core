@@ -12,6 +12,7 @@ import clsx from "clsx";
 import ErrorTip from "./ErroTip";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
+import {$prefixCls, $rcPrefixCls} from "../GlobalContext/constant";
 import './index.scss';
 
 //upload
@@ -48,7 +49,10 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
     const [showLoading, setShowLoading] = useState<boolean>(false); //upload loading
     const [errTip, setErrTip] = useState<boolean>(false); //upload error tip
     const {showRemoveIcon, removeIcon} = typeof showUploadList === 'boolean' ? ({} as IShowUploadList) : showUploadList; //显示上传列表
-    const {uploadErrorMsg = intl({id: 'uploadError'}), leaveDelay = 3000} = typeof showUploadError === 'boolean' ? {} : showUploadError; //错误信息提示
+    const {
+        uploadErrorMsg = intl({id: 'uploadError'}),
+        leaveDelay = 3000
+    } = typeof showUploadError === 'boolean' ? {} : showUploadError; //错误信息提示
     const [dragState, setDragState] = useState<string>('drop'); //拖拽状态
     const curFileRef = useRef<RcFile | null>(); //正上传文件
 
@@ -200,7 +204,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         }
         return (
             <Button variant={'outlined'} size={size} startIcon={icon}
-                    className={clsx(showLoading && 'paraui-button--loading')}>
+                    className={clsx(showLoading && `${$prefixCls}-button-loading`)}>
                 {text}
             </Button>
         );
@@ -213,10 +217,10 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         let hint: ReactNode = intl({id: 'dragFileUpload'});
         let {areaIcon = icon, areaText = text, areaDesc = hint} = dragArea ?? {};
         if (showLoading) {
-            areaIcon = <LoadingIcon className={'paraui-upload-drag-loading'}/>;
+            areaIcon = <LoadingIcon className={'upload-drag-loading'}/>;
             areaText = (
-                <span className={'paraui-upload-drag-text--loading'}>
-                    <span className='paraui-upload-drag-text-filename'>
+                <span className={'upload-drag-text-loading'}>
+                    <span className='upload-drag-text-filename'>
                         {curFileRef.current?.name}
                     </span>
                     {intl({id: 'uploading'})}...
@@ -225,17 +229,17 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         }
 
         return (
-            <div className={'paraui-upload-drag-container'}>
+            <div className={'upload-drag-container'}>
                 {
                     children ? children : <>
-                        <p className='paraui-upload-drag-icon'>
+                        <p className='upload-drag-icon'>
                             {areaIcon}
                         </p>
-                        <p className={'paraui-upload-drag-text'}>
+                        <p className={'upload-drag-text'}>
                             {areaText}
                         </p>
                         {
-                            !showLoading && <p className='paraui-upload-drag-hint'>
+                            !showLoading && <p className='upload-drag-hint'>
                                 {areaDesc}
                             </p>
                         }
@@ -247,11 +251,11 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
 
     //拖拽上传
     if (type === 'drag') {
-        const dragCls = clsx('paraui-upload-drag',
+        const dragCls = clsx(`${$prefixCls}-upload-drag`,
             className,
             {
-                'paraui-upload-drag--loading': showLoading,
-                'paraui-upload-drag--hover': dragState === 'dragover'
+                [`${$prefixCls}-upload-drag-loading`]: showLoading,
+                [`${$prefixCls}-upload-drag-hover`]: dragState === 'dragover'
             }
         );
         return (
@@ -260,18 +264,20 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
                 onDrop={onFileDrop}
                 onDragOver={onFileDrop}
                 onDragLeave={onFileDrop}>
-                <RcUpload {...(overrideProps as any)}>
+                <RcUpload {...(overrideProps as any)} prefixCls={`${$rcPrefixCls}-upload`}>
                     {renderDragArea()}
                 </RcUpload>
                 {renderUploadList()}
-                {errTip && <ErrorTip message={uploadErrorMsg} className={'paraui-upload-error--drag'}/>}
+                {errTip && <ErrorTip message={uploadErrorMsg} className={`${$prefixCls}-upload-error-drag`}/>}
             </div>
         );
     }
 
+    const makeCls = clsx(`${$prefixCls}-upload`, className, showLoading && `${$prefixCls}-upload-loading`)
+
     return (
-        <div className={clsx('paraui-upload', className, showLoading && 'paraui-upload--loading')} style={style}>
-            <RcUpload {...(overrideProps as any)}>
+        <div className={makeCls} style={style}>
+            <RcUpload {...(overrideProps as any)} prefixCls={`${$rcPrefixCls}-upload`}>
                 {renderButton()}
                 {errTip && <ErrorTip message={uploadErrorMsg}/>}
             </RcUpload>

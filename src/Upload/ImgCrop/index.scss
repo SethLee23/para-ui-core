@@ -5,7 +5,7 @@
 */
 @import "../../Styles/theme";
 
-$PREFIX: paraui-img-crop;
+$PREFIX: #{$prefixCls}-img-crop;
 
 .#{$PREFIX}-modal {
   .#{$PREFIX}-container {
