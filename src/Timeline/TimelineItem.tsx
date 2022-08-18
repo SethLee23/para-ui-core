@@ -5,6 +5,7 @@
  */
 import React, {ReactNode} from 'react';
 import clsx from 'clsx';
+import {$rcPrefixCls} from "../GlobalContext/constant";
 
 export interface TimelineItemProps {
     /** item cls */
@@ -42,7 +43,7 @@ const TimelineItem: React.FC<TimelineItemProps> = (props) => {
         ...restProps
     } = props;
 
-    const prefixCls = 'paraui-timeline';
+    const prefixCls = `${$rcPrefixCls}-timeline`;
     //item cls
     const itemClassName = clsx(
         {
