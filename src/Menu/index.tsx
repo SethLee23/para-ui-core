@@ -8,8 +8,8 @@ import Logo from './logo';
 import VerticalMenuList from './verticalMenuList';
 import FooterExpansion from './footerExpansion';
 import {MenuProps} from './interface';
-import './index.scss'
 import {$prefixCls} from "../GlobalContext/constant";
+import './index.scss'
 
 export const Menu: FunctionComponent<MenuProps> = (props: MenuProps) => {
     const {
@@ -59,7 +59,7 @@ export const Menu: FunctionComponent<MenuProps> = (props: MenuProps) => {
     /** 菜单memo */
     const MenuListMemo = useMemo(() => {
         return props.menuListProps &&
-            <VerticalMenuList {...menuListProps}
+            <VerticalMenuList {...props.menuListProps}
                 color={color}
                 expansion={expansionCom}
                 selectMenu={selectMenu}

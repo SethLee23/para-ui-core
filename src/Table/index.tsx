@@ -34,6 +34,16 @@ import './index.scss';
 
 // 常量配置
 interface TableConstDataProps {
+    /** 页码 */
+    page?: number;
+    size?: number;
+    search?: Anyjson | string;
+    url?: string;
+    orderTypeArr?: OrderType[];
+    orderFieldArr?: string[];
+    selectFilterCom?: string[];
+    data?: Anyjson | [];
+
     /** 用来判断加载更多请求是否放在表格里面 */
     loadMoreUrl?: any;
     /** 第一次初始化 */
@@ -106,7 +116,6 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     } = props;
     const dayNum: number = props.expirationTime ? props.expirationTime : 7; // 过期天数
     const [pageCom, setPageCom] = useState<number | null>(null); // 页数
-    const [pagePagination, setPagePagination] = useState<number | null>(null); // 分页显示的页数
     const [sizeCom, setSizeCom] = useState<number | null>(null); // 每页条数
     const [sizeArrCom, setSizeArrCom] = useState<number[]>(sizeArr); // 每页条数数组
     const [total, setTotal] = useState<number>(0); // 总数
@@ -131,23 +140,31 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const [posFixed, setPosFixed] = useState<PosFixedProps>({});
     const containerRef: any = useRef(); // 表格内容高度
     const tableRef: any = useRef(); // 表格
-    const [constData] = useState<TableConstDataProps>({}); // 存储常量
+    const constData = useRef<TableConstDataProps>({
+        page: props.page !== undefined ? props.page : 1
+    }); // 存储常量
 
-    constData.loadMoreUrl = loadMore && url; // 用来判断加载更多请求是否放在表格里面
+    constData.current.loadMoreUrl = loadMore && url; // 用来判断加载更多请求是否放在表格里面
+    constData.current.search = search;
+    constData.current.url = url;
+    constData.current.orderTypeArr = orderTypeArr;
+    constData.current.orderFieldArr = orderFieldArr;
+    constData.current.selectFilterCom = selectFilterCom;
+    constData.current.data = data;
 
     useEffect(() => {
         window.addEventListener('resize', changeResize);
         return () => {
-            clearTimeout(constData.reqTimer);
-            clearTimeout(constData.loadingTimer);
+            clearTimeout(constData.current.reqTimer);
+            clearTimeout(constData.current.loadingTimer);
             window.removeEventListener('resize', changeResize);
         }
     }, [])
 
     useEffect(() => {
         if (loading !== undefined) {
-            clearTimeout(constData.loadingTimer);
-            constData.loadingTimer = setTimeout(() => {
+            clearTimeout(constData.current.loadingTimer);
+            constData.current.loadingTimer = setTimeout(() => {
                 setLoadState(loading);
             }, 50)
         }
@@ -159,19 +176,16 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
 
     // 监听page
     useEffect(() => {
-        setPageCom(page);
+        if (props.page !== undefined) {
+            handPage(props.page);
+        }
     }, [page])
-
-    // 监听page
-    useEffect(() => {
-        setPagePagination(pageCom);
-    }, [pageCom])
 
     // 自动计算表格一页展示条数
     useEffect(() => {
-        if (!autoSize) return setSizeCom(size);
+        if (!autoSize) return handSize(size);
         if (props.size) {
-            setSizeCom(size);
+            handSize(size);
         } else {
             if (containerRef && containerRef.current) {
                 let height: number = containerRef.current.clientHeight - 50;
@@ -186,7 +200,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     })
                     setSizeArrCom(sizeArr);
                 }
-                setSizeCom(columnsNUmber);
+                handSize(columnsNUmber);
             }
         }
     }, [size, autoSize])
@@ -203,29 +217,31 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         if (data) {
             const handTotalDataJson = ArrayToObject(rowKey, data);
             setTotalDataJson(handTotalDataJson);
+            constData.current.data = data;
+            setRefreshCom(Math.random())
         }
     }, [data])
 
     useEffect(() => {
         // 第一次初始化不设置
-        if (!constData.initReq) return;
-        setPageCom(1);
-        constData.historyData = [];
+        if (!constData.current.initReq) return;
+        handPage(1);
+        constData.current.historyData = [];
     }, [search, url])
 
     // 表格数据获取赋值
     useEffect(() => {
-        clearTimeout(constData.reqTimer);
-        if (url) Cancel(reqId);
-        constData.reqTimer = setTimeout(() => {
-            constData.initReq = true;
-            if (url) {
+        clearTimeout(constData.current.reqTimer);
+        if (constData.current.url) Cancel(reqId);
+        constData.current.reqTimer = setTimeout(() => {
+            constData.current.initReq = true;
+            if (constData.current.url) {
                 // 提交参数
                 let postBody: any = {};
                 if (pagination) {
-                    if (pageCom === null || sizeCom === null) return;
-                    postBody.size = sizeCom;
-                    postBody.page = pageCom;
+                    if (constData.current.page === null || constData.current.size === null) return;
+                    postBody.size = constData.current.size;
+                    postBody.page = constData.current.page;
                 }
                 if (orderFieldArr.length > 0) {
                     postBody.orderField = orderFieldArr;
@@ -239,12 +255,12 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 if (selectFilterCom && Object.keys(selectFilterCom).length > 0) {
                     postBody.filter = handFilterReq();
                 }
-                if (search) {
-                    if (typeof search === 'object') {
-                        postBody = {...postBody, ...search};
+                if (constData.current.search) {
+                    if (typeof constData.current.search === 'object') {
+                        postBody = {...postBody, ...constData.current.search};
                     }
                 }
-                const obj: ReqProps = {url, ctx, method, data: postBody};
+                const obj: ReqProps = {url: constData.current.url!, ctx, method, data: postBody};
                 // get 请求
                 if (method === 'Get') {
                     if (paramsCallback) {
@@ -267,17 +283,17 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                         requestData(obj);
                 }
             }
-            if (data) {
+            if (constData.current.data) {
                 let dataT: any = [];
-                if (data instanceof Array) {
-                    dataT = data;
+                if (constData.current.data instanceof Array) {
+                    dataT = constData.current.data;
                 } else {
-                    dataT = data.list;
+                    dataT = constData.current.data.list;
                 }
                 if (pagination) {
-                    if (pageCom === null || sizeCom === null) return;
+                    if (constData.current.page === null || constData.current.size === null) return;
                     // 分页
-                    const sliceData = dataT.slice((pageCom - 1) * sizeCom, (pageCom - 1) * sizeCom + sizeCom);
+                    const sliceData = dataT.slice((constData.current.page! - 1) * constData.current.size!, (constData.current.page! - 1) * constData.current.size! + constData.current.size!);
                     setNowPageData(sliceData);
                     setTotal(dataT.length);
                 } else {
@@ -287,7 +303,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 if (props.loading === undefined) setLoadState(false);
             }
         }, 50)
-    }, [pageCom, sizeCom, orderTypeArr, orderFieldArr, refresh, data, selectFilterCom, search, url, refreshCom])
+    }, [refresh, refreshCom])
 
     // 单选赋值默认值
     useEffect(() => {
@@ -358,6 +374,13 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     useEffect(() => {
         tableBoxScroll({target: containerRef.current})
     })
+
+    /** 设置size */
+    const handSize = (num: number) => {
+        constData.current.size = num;
+        setSizeCom(num);
+        setRefreshCom(Math.random());
+    }
 
     /** 本地显示列key */
     const getTableHeadKey = (): string => {
@@ -462,7 +485,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         handHeadDataCom(headShowArr);
         setHeadDataCom(headShowArr);
         setShowHeadList(headArr);
-        constData.headDataJson = json;
+        constData.current.headDataJson = json;
     }
 
     // 计算左边的差量
@@ -599,7 +622,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const handFilterReq = () => {
         const json: any = {};
         const arr = Object.keys(selectFilterCom);
-        const headDataJson = constData.headDataJson || {};
+        const headDataJson = constData.current.headDataJson || {};
         for (let i = 0, l = arr.length; i < l; i++) {
             const name: string = arr[i];
             const itemValue: any[] = selectFilterCom[name];
@@ -676,7 +699,10 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             // 分页 data是对象
             setNowPageData(data.list || []);
             setTotal(data.total);
-            if (data.page !== undefined && data.page !== null) setPagePagination(Number(data.page));
+            if (data.page !== undefined && data.page !== null) {
+                constData.current.page = Number(data.page);
+                setPageCom(Number(data.page));
+            }
         } else {
             let handData1: any[] = [];
             if (data instanceof Array) {
@@ -694,14 +720,14 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
      */
     const setNowPageData = (nowPageData: any) => {
         // 加载更多请求放在里面
-        if (constData.loadMoreUrl) {
-            const historyData: any[] = constData.historyData || [];
+        if (constData.current.loadMoreUrl) {
+            const historyData: any[] = constData.current.historyData || [];
             if (historyData.length > 0) {
                 nowPageData = [...historyData, ...nowPageData];
             }
         }
         const handDataJson = ArrayToObject(rowKey, nowPageData);
-        constData.historyData = nowPageData;
+        constData.current.historyData = nowPageData;
         setRowDataJson(handDataJson);
         setRowData(nowPageData);
         // 设置总数对象
@@ -711,11 +737,20 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     }
 
     /**
+     * 处理page
+     * */
+    const handPage = (num: number) => {
+        constData.current.page = num;
+        setPageCom(num);
+        setRefreshCom(Math.random());
+    }
+
+    /**
      * 改变页数
      * @param num {number | undefined} 页数
      */
     const changePage = (num: number | undefined) => {
-        if (num !== undefined) setPageCom(num);
+        if (num !== undefined) handPage(num);
         clearCheckValue();
     }
 
@@ -724,8 +759,16 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
      * @param num {number | undefined} 条数
      */
     const changeRowsPerPage = (num: number | undefined) => {
-        if (num !== undefined) setSizeCom(num);
-        setPageCom(1);
+        if (num !== undefined) handSize(num);
+        handPage(1);
+    }
+
+    /**
+     * 加载更多,点击改变分页
+     */
+    const changePageMore = () => {
+        const pageHnad: number = Number(pageCom) + 1;
+        handPage(pageHnad);
     }
 
     /**
@@ -767,6 +810,9 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         }
         setOrderFieldArr(orderFieldArrHand);
         setOrderTypeArr(orderTypeArrHand);
+        constData.current.orderFieldArr = orderFieldArrHand;
+        constData.current.orderTypeArr = orderTypeArrHand;
+        setRefreshCom(Math.random());
     };
 
     /**
@@ -878,15 +924,9 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
      * 改变过滤
      */
     const changeFilter = (val: any) => {
+        constData.current.selectFilterCom = DeepClone(val);
         setSelectFilterCom(DeepClone(val));
-    }
-
-    /**
-     * 加载更多,点击改变分页
-     */
-    const changePageMore = () => {
-        const pageHnad: number = Number(pageCom) + 1;
-        setPageCom(pageHnad);
+        handPage(1);
     }
 
     // 表格头部memo
@@ -974,22 +1014,22 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
 
     // 表格分页memo
     const TablePaginationMemo = useMemo(() => {
-        if (pagePagination === null || sizeCom === null || loadMore) return;
+        if (constData.current.page === null || constData.current.size === null || loadMore) return;
         return (
             pagination && (
                 <TablePagination
                     paginationType={paginationType}
                     autoPagination={autoPagination}
                     total={total}
-                    page={pagePagination}
-                    currentRowsPerPage={sizeCom}
+                    page={pageCom!}
+                    currentRowsPerPage={sizeCom!}
                     rowsPerPage={sizeArrCom}
                     changePage={changePage}
                     changeRowsPerPage={changeRowsPerPage}
                 />
             )
         )
-    }, [total, pagePagination, sizeCom, sizeArrCom, pagination, loadMore, autoPagination, paginationType])
+    }, [total, pageCom, sizeCom, sizeArrCom, pagination, loadMore, autoPagination, paginationType])
 
     // 表格内容滚动
     const tableBoxScroll = (e: any) => {
