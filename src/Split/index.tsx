@@ -1,4 +1,5 @@
 import React, {FunctionComponent} from "react";
+import {$prefixCls} from '../GlobalContext/constant';
 import "./style/index.scss";
 
 interface SplitProps {
@@ -89,15 +90,15 @@ const Split: FunctionComponent<SplitProps> = (props) => {
     }, [children]);
 
     return (
-        <div className="para-split" ref={containerRef}>
-            <div className="para-split-left">
-                <div className="para-split-left-content" ref={scalableRef}>
+        <div className={$prefixCls + '-split'} ref={containerRef}>
+            <div className="split-left">
+                <div className="split-left-content" ref={scalableRef}>
                     {state.left}
                 </div>
-                <div className="para-split-separator" ref={separatorRef}><i/><i/></div>
+                <div className="split-separator" ref={separatorRef}><i /><i /></div>
             </div>
-            <div className="para-split-right">
-                <div className="para-split-right-content">
+            <div className="split-right">
+                <div className="split-right-content">
                     {state.right}
                 </div>
             </div>
