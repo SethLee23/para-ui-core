@@ -8,6 +8,7 @@ import RcSwitch from 'rc-switch';
 import clsx from "clsx";
 import LoadingOutlined from '@para-ui/icons/LoadingF';
 import Label, {LabelTooltipProps} from '../Label';
+import {$prefixCls, $rcPrefixCls} from "../GlobalContext/constant";
 import "./index.scss";
 
 type SwitchChangeEventHandler = (checked: boolean, event: React.MouseEvent | React.KeyboardEvent) => void;
@@ -97,20 +98,20 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
     } = props;
 
     //cls
-    const classes = clsx('paraui-switch',
+    const classes = clsx(`${$prefixCls}-switch`,
         {
-            // 'paraui-switch-small': size === 'small',
-            'paraui-switch-loading': loading,
-            // 'paraui-switch-compact': compact
+            // [`${$prefixCls}-switch-small`]: size === 'small',
+            [`${$prefixCls}-switch-loading`]: loading,
+            // [`${$prefixCls}-switch-compact`]: compact
         },
         className
     );
     //label cls
-    const labelClasses = clsx('paraui-switch-label', `paraui-switch-label-${labelPlacement}`);
+    const labelClasses = clsx(`${$prefixCls}-switch-label`, `${$prefixCls}-switch-label-${labelPlacement}`);
     //loading circle
     const loadingIcon = (
-        <div className={'paraui-switch-handle'}>
-            {loading && <LoadingOutlined className={'paraui-switch-loading-icon'}/>}
+        <div className={`${$rcPrefixCls}-switch-handle`}>
+            {loading && <LoadingOutlined className={`${$rcPrefixCls}-switch-loading-icon`}/>}
         </div>
     );
 
@@ -119,14 +120,14 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
             <span className={labelClasses}>
                 <RcSwitch
                     {...restProps}
-                    prefixCls={'paraui-switch'}
+                    prefixCls={`${$rcPrefixCls}-switch`}
                     className={classes}
                     disabled={disabled || loading}
                     loadingIcon={loadingIcon}
                 />
                 <Label label={label}
                        {...labelTooltip}
-                       className={'paraui-switch-text'}
+                       className={`${$rcPrefixCls}-switch-text`}
                 />
             </span>
         );
@@ -135,7 +136,7 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
     return (
         <RcSwitch
             {...restProps}
-            prefixCls={'paraui-switch'}
+            prefixCls={`${$rcPrefixCls}-switch`}
             className={classes}
             disabled={disabled || loading}
             loadingIcon={loadingIcon}
