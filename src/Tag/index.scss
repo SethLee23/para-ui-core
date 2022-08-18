@@ -5,7 +5,7 @@
 */
 @import '../Styles/theme';
 
-.paraui-tag {
+.#{$prefixCls}-tag {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -18,113 +18,90 @@
   background: $B7;
   border-radius: 4px;
 
-  &-bordered {
+  &.#{$prefixCls}-tag-bordered {
     border: 1px solid $B7;
     line-height: 22px;
   }
 
-  &-small {
+  /*&.#{$prefixCls}-tag-small {
     line-height: 24px;
 
-    &.paraui-tag-bordered {
+    &.#{$prefixCls}-tag-bordered {
       line-height: 22px;
     }
-  }
+  }*/
 
-  &-large {
+  &.#{$prefixCls}-tag-large {
     line-height: 28px;
 
-    &.paraui-tag-bordered {
+    &.#{$prefixCls}-tag-bordered {
       line-height: 26px;
     }
   }
 
-  & &-close-icon {
+  & .tag-close-icon {
     margin-left: 4px;
     color: inherit;
     font-size: $medium;
     cursor: pointer;
   }
 
-  &-close-icon:hover {
+  .tag-close-icon:hover {
     color: inherit;
   }
 
-  & > .paraui-icon {
+  & > svg {
     vertical-align: -4px;
     color: inherit;
     font-size: $medium;
   }
 
-  & > .paraui-icon + span {
+  & > svg + span {
     margin-left: 4px;
   }
 
-  &-has-color {
+  &.#{$prefixCls}-tag-has-color {
     //border-color: transparent;
   }
 
-  &-has-color,
-  &-has-color .paraui-icon,
-  &-has-color .paraui-icon:hover {
+  &.#{$prefixCls}-tag-has-color,
+  &.#{$prefixCls}-tag-has-color svg,
+  &.#{$prefixCls}-tag-has-color svg:hover {
     color: inherit;
   }
 
-  &-blue {
+  &.#{$prefixCls}-tag-blue {
     color: $A5;
     background-color: $B5;
   }
 
-  &-green {
+  &.#{$prefixCls}-tag-green {
     color: $C3;
     background-color: $C4;
   }
 
-  &-yellow {
+  &.#{$prefixCls}-tag-yellow {
     color: $C5;
     background-color: $C6;
   }
 
-  &-red {
+  &.#{$prefixCls}-tag-red {
     color: $C1;
     background-color: $C2;
   }
 
-  &-checkable {
-    background-color: transparent;
-    border-color: transparent;
-    cursor: pointer;
-  }
-
-  &-checkable:not(&-checkable-checked):hover {
-    color: #1890ff;
-  }
-
-  &-checkable:active,
-  .ant-tag-checkable-checked {
-    color: #fff;
-  }
-
-  &-checkable-checked {
-    background-color: #1890ff;
-  }
-
-  &-checkable:active {
-    background-color: #096dd9;
-  }
-
-  &-hidden {
+  &.#{$prefixCls}-tag-hidden {
     display: none;
   }
 }
 
 //tag group
-.paraui-tag-group {
+.#{$prefixCls}-tag-group {
   display: flex;
   align-items: center;
   flex-flow: row wrap;
 
-  &-input {
+  & .tag-group-input {
     width: 78px;
     height: 24px;
     font-size: $smallest;
@@ -133,13 +110,13 @@
     border: 1px solid $B6;
     border-radius: 4px;
 
-    &-large {
+    .tag-group-input-large {
       height: 28px;
     }
   }
 
-  &-new {
-    &-icon {
+  & .tag-group-new {
+    .tag-group-new-icon {
       padding: 0 5px;
     }
   }
