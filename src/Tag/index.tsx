@@ -7,6 +7,7 @@ import React, {FC, PropsWithChildren, useEffect, useState} from 'react';
 import CloseIcon from "@para-ui/icons/Close";
 import clsx from "clsx";
 import TagGroup, {TagGroupProps} from './TagGroup';
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 //预设颜色类型
@@ -79,14 +80,14 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
 
     //tag cls
     const tagClassName = clsx(
-        'paraui-tag',
+        `${$prefixCls}-tag`,
         className,
         {
-            'paraui-tag-has-color': color,
-            'paraui-tag-hidden': !visible,
-            'paraui-tag-bordered': bordered,
-            'paraui-tag-large': size === 'large',
-            [`paraui-tag-${color}`]: isPresetColor()
+            [`${$prefixCls}-tag-has-color`]: color,
+            [`${$prefixCls}-tag-hidden`]: !visible,
+            [`${$prefixCls}-tag-bordered`]: bordered,
+            [`${$prefixCls}-tag-large`]: size === 'large',
+            [`${$prefixCls}-tag-${color}`]: isPresetColor()
         }
     );
 
@@ -106,10 +107,10 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
     const renderCloseIcon = () => {
         if (!closable) return null;
         return closeIcon ? (
-            <span className={'paraui-tag-close-icon'} onClick={handleCloseClick}>
+            <span className={'tag-close-icon'} onClick={handleCloseClick}>
                 {closeIcon}
             </span>
-        ) : <CloseIcon className={'paraui-tag-close-icon'} onClick={handleCloseClick}/>;
+        ) : <CloseIcon className={'tag-close-icon'} onClick={handleCloseClick} />;
     };
 
     return (
