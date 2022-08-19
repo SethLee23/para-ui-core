@@ -4,20 +4,20 @@
 * @description
 */
 
-.paraui-tabs-small > .paraui-tabs-nav .paraui-tabs-tab {
+.#{$prefixCls}-tabs-small > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab {
   padding: 8px 0;
   font-size: $small;
 }
 
-.paraui-tabs-large > .paraui-tabs-nav .paraui-tabs-tab {
+.#{$prefixCls}-tabs-large > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab {
   padding: 16px 0;
   font-size: $medium;
 }
 
-.paraui-tabs-card.paraui-tabs-small > .paraui-tabs-nav .paraui-tabs-tab {
+.#{$prefixCls}-tabs-card.#{$prefixCls}-tabs-small > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab {
   padding: 6px 16px;
 }
 
-.paraui-tabs-card.paraui-tabs-large > .paraui-tabs-nav .paraui-tabs-tab {
+.#{$prefixCls}-tabs-card.#{$prefixCls}-tabs-large > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab {
   padding: 7px 16px 6px;
 }
