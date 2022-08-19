@@ -184,7 +184,7 @@ export const ImgCrop: FC<ImgCropProps> = forwardRef<Cropper, ImgCropProps>((prop
                     if (passedFile instanceof File || passedFile instanceof Blob) {
                         return resolveRef.current?.(passedFile);
                     }
-                    resolveRef.current?.(newFile);
+                    resolveRef.current?.(newFile, passedFile);
                 } catch (err) {
                     rejectRef.current?.(err as Error);
                 }
