@@ -241,23 +241,23 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
     //dropdown anchor
     const renderAnchor = () => {
         const list = handComVal();
-        const overflowCls = clsx(`${prefixCls}-overflow`, !multiple && `${prefixCls}-overflow-single`);
+        const overflowCls = clsx(`selector-picker-overflow`, !multiple && `selector-picker-overflow-single`);
         //清除图标
         const clearBtn = allowClear && list.length ? (
-            <span className={`${prefixCls}-clear`} onClick={handleAllClear}>
+            <span className={`selector-picker-clear`} onClick={handleAllClear}>
                 <CloseCircle />
                 </span>
         ) : null;
 
         return (
-            <div className={`${prefixCls}-wrapper`} onClick={openSelector}>
+            <div className={`selector-picker-wrapper`} onClick={openSelector}>
                 <div className={overflowCls}>
                     {tagMemo()}
                 </div>
-                <span className={`${prefixCls}-arrow`}><Down /></span>
+                <span className={`selector-picker-arrow`}><Down /></span>
                 {clearBtn}
                 {
-                    !list.length && <span className={`${prefixCls}-placeholder`}>{placeholder}</span>
+                    !list.length && <span className={`selector-picker-placeholder`}>{placeholder}</span>
                 }
             </div>
         );

@@ -5,10 +5,8 @@
 */
 @import "../Styles/theme";
 
-.paraui-selector-picker {
-  $pre: &;
-
-  &-wrapper {
+.#{$prefixCls}-selector-picker {
+  & > .selector-picker-wrapper {
     position: relative;
     display: flex;
     min-height: 36px;
@@ -23,7 +21,7 @@
       border-color: $B2;
     }
 
-    #{$pre}-placeholder {
+    & > .selector-picker-placeholder {
       position: absolute;
       top: 50%;
       left: 12px;
@@ -34,7 +32,7 @@
       white-space: nowrap;
     }
 
-    #{$pre}-arrow {
+    & > .selector-picker-arrow {
       position: absolute;
       top: 7px;
       right: 12px;
@@ -47,7 +45,7 @@
       }
     }
 
-    #{$pre}-clear {
+    & > .selector-picker-clear {
       position: absolute;
       top: 9px;
       right: 12px;
@@ -62,20 +60,21 @@
       }
     }
 
-    #{$pre}-overflow {
+    & > .selector-picker-overflow {
       position: relative;
       display: flex;
       width: 100%;
       flex: auto;
       flex-wrap: wrap;
       padding-top: 5px;
+
       //单选
-      &-single {
+      &.selector-picker-overflow-single {
         padding-top: 0;
         align-items: center;
         overflow: hidden;
 
-        #{$pre}-single-content {
+        & > .selector-picker-single-content {
           max-width: 100%;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -85,11 +84,11 @@
         }
       }
 
-      &-item {
+      & > .selector-picker-overflow-item {
         flex: none;
         max-width: 100%;
 
-        #{$pre}-item {
+        & > .selector-picker-item {
           display: inline-flex;
           align-items: center;
           padding: 0 12px;
@@ -104,7 +103,7 @@
           transition: .3s;
           cursor: default;
 
-          &-content {
+          & > .selector-picker-item-content {
             display: inline-block;
             margin-right: 4px;
             overflow: hidden;
@@ -113,7 +112,7 @@
             white-space: nowrap;
           }
 
-          #{$pre}-item-remove {
+          & > .selector-picker-item-remove {
             display: inline-flex;
             cursor: pointer;
 
@@ -127,29 +126,32 @@
     }
   }
 
-  &-focused {
-    #{$pre}-wrapper {
+  // 得到焦点
+  &.#{$prefixCls}-selector-picker-focused {
+    & > .selector-picker-wrapper {
       border-color: $A5;
 
-      #{$pre}-arrow {
+      & > .selector-picker-arrow {
         transform: rotate(180deg);
         color: $A5;
       }
     }
   }
 
-  &-disabled {
+  // 禁用
+  &.#{$prefixCls}-selector-picker-disabled {
     cursor: not-allowed;
 
-    #{$pre}-wrapper {
+    & > .selector-picker-wrapper {
       background-color: $B8;
       border-color: $B6;
       pointer-events: none;
     }
   }
 
-  &-error {
-    #{$pre}-wrapper {
+  // 错误
+  &.#{$prefixCls}-selector-picker-error {
+    & > .selector-picker-wrapper {
       border-color: $C1;
 
       &:hover {
@@ -158,32 +160,35 @@
     }
   }
 
-  &-clear {
-    #{$pre}-wrapper {
+  // 清除
+  &.#{$prefixCls}-selector-picker-clear {
+    & > .selector-picker-wrapper {
       &:hover {
-        #{$pre}-arrow {
+        & > .selector-picker-arrow {
           opacity: 0;
         }
 
-        #{$pre}-clear {
+        & > .selector-picker-clear {
           opacity: 1;
         }
       }
     }
   }
 
-  &-dropdown {
-    .paraui-selector {
-      border: 0;
-    }
-  }
-
-  &-large {
+  // 大
+  &.#{$prefixCls}-selector-picker-large {
 
   }
 
-  &-small {
+  // 小
+  &.#{$prefixCls}-selector-picker-small {
 
   }
 
+}
+
+.#{$prefixCls}-selector-picker-dropdown {
+  .#{$prefixCls}-selector {
+    border: 0;
+  }
 }
