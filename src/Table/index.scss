@@ -10,6 +10,64 @@
   font-size: $small;
   font-weight: $normal;
 
+  // 等分表格
+  &.#{$prefixCls}-table-fixed-table {
+    & > .table-contain {
+      & > table {
+        table-layout: fixed;
+      }
+    }
+  }
+
+  // 固定列
+  &.#{$prefixCls}-table-fixed-cloumn {
+    & > .table-contain {
+      & > table {
+        // 复选框
+        & .table-checkbox {
+          left: 0;
+        }
+
+        // 单选框
+        & .table-radio {
+          left: 0;
+        }
+
+        // 展开
+        & .table-expandable {
+          left: 0;
+        }
+      }
+    }
+
+    // 存在单选表格
+    &.#{$prefixCls}-table-radio {
+      // 有复选
+      &.#{$prefixCls}-table-check {
+        & .table-radio {
+          left: 48px;
+        }
+      }
+    }
+
+    // 存在嵌套表格
+    &.#{$prefixCls}-table-expandable {
+      // 有复选
+      &.#{$prefixCls}-table-check {
+        & .table-expandable {
+          left: 48px;
+        }
+
+        // 有单选
+        &.#{$prefixCls}-table-radio {
+          & .table-expandable {
+            left: 80px;
+          }
+        }
+      }
+    }
+  }
+
   // 暂无数据
   &.#{$prefixCls}-table-no-data {
     & > .table-container {
@@ -30,33 +88,6 @@
     }
   }
 
-  // 存在单选表格
-  &.#{$prefixCls}-table-radio {
-    // 有复选
-    &.#{$prefixCls}-table-check {
-      & .table-radio {
-        left: 48px;
-      }
-    }
-  }
-
-  // 存在嵌套表格
-  &.#{$prefixCls}-table-expandable {
-    // 有复选
-    &.#{$prefixCls}-table-check {
-      & .table-expandable {
-        left: 48px;
-      }
-
-      // 有单选
-      &.#{$prefixCls}-table-radio {
-        & .table-expandable {
-          left: 80px;
-        }
-      }
-    }
-  }
-
   & > .table-contain {
     height: 100%;
     position: relative;
@@ -66,8 +97,6 @@
 
       // 复选框
       & .table-checkbox {
-        left: 0;
-
         & > label {
           vertical-align: middle;
         }
@@ -81,8 +110,6 @@
 
       // 单选框
       & .table-radio {
-        left: 0;
-
         & > label {
           vertical-align: middle;
         }
@@ -96,8 +123,6 @@
 
       // 展开
       & .table-expandable {
-        left: 0;
-
         & > svg {
           vertical-align: middle;
         }
@@ -297,6 +322,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            width: 55px;
 
             & > svg {
               font-size: 24px;
@@ -330,8 +356,16 @@
           width: 32px;
           padding: 0;
 
+          & > .table-header-box {
+            width: 32px;
+          }
+
           &:first-child {
             width: 48px;
+
+            & > .table-header-box {
+              width: 48px;
+            }
           }
         }
       }
@@ -514,7 +548,7 @@
             }
 
             & > label {
-              .#{$prefixCls}-checkbox-box-inner {
+              .checkbox-box-inner {
                 border-color: $A5;
               }
             }
@@ -526,7 +560,7 @@
             }
 
             & > label {
-              .#{$prefixCls}-checkbox-box-inner {
+              .checkbox-box-inner {
                 border-color: $A5;
               }
             }
@@ -611,7 +645,7 @@
             }
 
             & > label {
-              .rc-checkbox-inner {
+              .checkbox-box-inner {
                 border-color: $A5;
               }
             }
@@ -623,7 +657,7 @@
             }
 
             & > label {
-              .rc-checkbox-inner {
+              .checkbox-box-inner {
                 border-color: $A5;
               }
             }

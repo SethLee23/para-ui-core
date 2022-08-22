@@ -26,194 +26,164 @@
   //box-shadow: inset -10px 0 8px -8px #00000026;
 }
 
-.#{$prefixCls}-table-element {
+// 固定的元素
+@mixin tableFixedDom {
+  // 固定的元素
+  &.table-fixed-dom-left {
+    z-index: 11;
+
+    &.table-fixed-dom-left-last {
+      &::after {
+        @include leftBoxshadow;
+      }
+    }
+  }
+
+  &.table-fixed-dom-right {
+    z-index: 11;
+
+    &.table-fixed-dom-right-first {
+      &::after {
+        @include rightBoxshadow;
+      }
+    }
+  }
+}
+
+// 左边阴影
+@mixin leftFixed {
+  &.table-fixed-dom-right {
+    &.table-fixed-dom-right-first {
+      &::after {
+        box-shadow: $boxShadowLeft;
+      }
+    }
+  }
+}
+
+// 右边阴影
+@mixin rightFixed {
+  &.table-fixed-dom-left {
+    &.table-fixed-dom-left-last {
+      &::after {
+        box-shadow: $boxShadowRight;
+      }
+    }
+  }
+}
+
+// 中间阴影
+@mixin middleFixed {
+  &.table-fixed-dom-left {
+    &.table-fixed-dom-left-last {
+      &::after {
+        box-shadow: $boxShadowRight;
+      }
+    }
+  }
+
+  &.table-fixed-dom-right {
+    &.table-fixed-dom-right-first {
+      &::after {
+        box-shadow: $boxShadowLeft;
+      }
+    }
+  }
+}
+
+.table-element {
   width: 100%;
   display: table;
   border-collapse: separate;
   border-spacing: 0;
 
-  &.#{$prefixCls}-table-element-sticky {
-    & > .#{$prefixCls}-table-head-element {
-      & > .#{$prefixCls}-tr-element {
-        & > .#{$prefixCls}-th-element {
+  // 固定列
+  &.table-element-fixed-column {
+    & > .table-body-element {
+      & > .tr-element {
+        & > .td-element {
           position: sticky;
-          z-index: 10;
           top: 0;
+        }
+      }
+    }
+  }
 
-          // 固定的元素
-          &.table-fixed-dom-left {
-            z-index: 11;
+  & > .table-head-element {
+    & > .tr-element {
+      & > .th-element {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        @include tableFixedDom;
+      }
+    }
+  }
 
-            &.table-fixed-dom-left-last {
-              &::after {
-                @include leftBoxshadow;
-              }
-            }
-          }
+  & > .table-body-element {
+    & > .tr-element {
+      & > .td-element {
+        z-index: 1;
+        @include tableFixedDom;
+      }
+    }
+  }
+}
 
-          &.table-fixed-dom-right {
-            z-index: 11;
-
-            &.table-fixed-dom-right-first {
-              &::after {
-                @include rightBoxshadow;
-              }
-            }
-          }
+.table-scroll-left {
+  .table-element {
+    & > .table-head-element {
+      & > .tr-element {
+        & > .th-element {
+          @include leftFixed;
         }
       }
     }
 
-    & > .#{$prefixCls}-table-body-element {
-      & > .#{$prefixCls}-tr-element {
-        & > .#{$prefixCls}-td-element {
-          position: sticky;
-          z-index: 1;
-          top: 0;
-
-          // 固定的元素
-          &.table-fixed-dom-left {
-            z-index: 2;
-
-            &.table-fixed-dom-left-last {
-              &::after {
-                @include leftBoxshadow;
-              }
-            }
-          }
-
-          &.table-fixed-dom-right {
-            z-index: 2;
-
-            &.table-fixed-dom-right-first {
-              &::after {
-                @include rightBoxshadow;
-              }
-            }
-          }
+    & > .table-body-element {
+      & > .tr-element {
+        & > .td-element {
+          @include leftFixed;
         }
       }
     }
   }
 }
 
-.#{$prefixCls}-table-scroll-left {
-  .#{$prefixCls}-table-element {
-    &.#{$prefixCls}-table-element-sticky {
-      & > .#{$prefixCls}-table-head-element {
-        & > .#{$prefixCls}-tr-element {
-          & > .#{$prefixCls}-th-element {
-            &.table-fixed-dom-right {
-              &.table-fixed-dom-right-first {
-                &::after {
-                  box-shadow: $boxShadowLeft;
-                }
-              }
-            }
-          }
+.table-scroll-right {
+  .table-element {
+    & > .table-head-element {
+      & > .tr-element {
+        & > .th-element {
+          @include rightFixed;
         }
       }
+    }
 
-      & > .#{$prefixCls}-table-body-element {
-        & > .#{$prefixCls}-tr-element {
-          & > .#{$prefixCls}-td-element {
-            &.table-fixed-dom-right {
-              &.table-fixed-dom-right-first {
-                &::after {
-                  box-shadow: $boxShadowLeft;
-                }
-              }
-            }
-          }
+    & > .table-body-element {
+      & > .tr-element {
+        & > .td-element {
+          @include rightFixed;
         }
       }
     }
   }
 }
 
-.#{$prefixCls}-table-scroll-right {
-  .#{$prefixCls}-table-element {
-    &.#{$prefixCls}-table-element-sticky {
-      & > .#{$prefixCls}-table-head-element {
-        & > .#{$prefixCls}-tr-element {
-          & > .#{$prefixCls}-th-element {
-            // 固定的元素
-            &.table-fixed-dom-left {
-              &.table-fixed-dom-left-last {
-                &::after {
-                  box-shadow: $boxShadowRight;
-                }
-              }
-            }
-          }
-        }
-      }
-
-      & > .#{$prefixCls}-table-body-element {
-        & > .#{$prefixCls}-tr-element {
-          & > .#{$prefixCls}-td-element {
-            // 固定的元素
-            &.table-fixed-dom-left {
-              &.table-fixed-dom-left-last {
-                &::after {
-                  box-shadow: $boxShadowRight;
-                }
-              }
-            }
-          }
+.table-scroll-middle {
+  .table-element {
+    & > .table-head-element {
+      & > .tr-element {
+        & > .th-element {
+          @include middleFixed;
         }
       }
     }
-  }
-}
 
-.#{$prefixCls}-table-scroll-middle {
-  .#{$prefixCls}-table-element {
-    &.#{$prefixCls}-table-element-sticky {
-      & > .#{$prefixCls}-table-head-element {
-        & > .#{$prefixCls}-tr-element {
-          & > .#{$prefixCls}-th-element {
-
-            // 固定的元素
-            &.table-fixed-dom-left {
-              &.table-fixed-dom-left-last {
-                &::after {
-                  box-shadow: $boxShadowRight;
-                }
-              }
-            }
-
-            &.table-fixed-dom-right {
-              &.table-fixed-dom-right-first {
-                &::after {
-                  box-shadow: $boxShadowLeft;
-                }
-              }
-            }
-          }
-        }
-      }
-
-      & > .#{$prefixCls}-table-body-element {
-        & > .#{$prefixCls}-tr-element {
-          & > .#{$prefixCls}-td-element {
-            // 固定的元素
-            &.table-fixed-dom-left {
-              &.table-fixed-dom-left-last {
-                &::after {
-                  box-shadow: $boxShadowRight;
-                }
-              }
-            }
-
-            &.table-fixed-dom-right {
-              &.table-fixed-dom-right-first {
-                &::after {
-                  box-shadow: $boxShadowLeft;
-                }
-              }
-            }
-          }
+    & > .table-body-element {
+      & > .tr-element {
+        & > .td-element {
+          @include middleFixed;
         }
       }
     }

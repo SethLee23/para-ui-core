@@ -4,7 +4,6 @@
  * @description 表格tr元素
  */
 import React, {FunctionComponent} from "react";
-import {$prefixCls} from '../../GlobalContext/constant';
 import './index.scss';
 
 export interface TrElementProps {
@@ -24,7 +23,7 @@ export const TrElement: FunctionComponent<TrElementProps> = (props: TrElementPro
     } = props;
 
     const handClass = () => {
-        let str: string = $prefixCls + '-tr-element';
+        let str: string = 'tr-element';
         if (className) str += ' ' + className;
         return str;
     }

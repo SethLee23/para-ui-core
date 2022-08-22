@@ -43,6 +43,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         operate,
         showColumns,
         fixedTable,
+        fixedColumn,
         posFixed,
         beyondText
     } = props;
@@ -241,10 +242,13 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     const TableCheckMemo = useMemo(() => {
         if (check) {
             const handCls = (): string => {
-                let str: string = 'table-checkbox table-head-btn table-fixed-dom-left';
-                // 左边没有定位,且没有单选,没有嵌套表格
-                if (!posFixed?.leftBol && !radio && !expandable) {
-                    str += ' table-fixed-dom-left-last';
+                let str: string = 'table-checkbox table-head-btn';
+                if (fixedColumn) {
+                    str += ' table-fixed-dom-left';
+                    // 左边没有定位,且没有单选,没有嵌套表格
+                    if (!posFixed?.leftBol && !radio && !expandable) {
+                        str += ' table-fixed-dom-left-last';
+                    }
                 }
                 return str;
             }
@@ -258,48 +262,57 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         <Checkbox
                             indeterminate={indeterminate}
                             checked={checked}
-                            onChange={onSelectAll} />
+                            onChange={onSelectAll}/>
                     </div>
                 </TableCell>
             )
         }
-    }, [check, indeterminate, checked, selectAll, posFixed, radio, expandable])
+    }, [check, indeterminate, checked, selectAll, posFixed, radio, expandable, fixedColumn])
 
     // 单选框memo
     const TableRadioMemo = useMemo(() => {
         if (radio) {
             const handCls = (): string => {
-                let str: string = 'table-radio table-head-btn table-fixed-dom-left';
-                // 左边没有定位,没有嵌套表格
-                if (!posFixed?.leftBol && !expandable) {
-                    str += ' table-fixed-dom-left-last';
+                let str: string = 'table-radio table-head-btn';
+                if (fixedColumn) {
+                    str += ' table-fixed-dom-left';
+                    // 左边没有定位,没有嵌套表格
+                    if (!posFixed?.leftBol && !expandable) {
+                        str += ' table-fixed-dom-left-last';
+                    }
                 }
                 return str;
             }
 
             return (
-                <TableCell align="center" className={handCls()}></TableCell>
+                <TableCell align="center" className={handCls()}>
+                    <div className='table-header-box'></div>
+                </TableCell>
             )
         }
-    }, [radio, posFixed, expandable])
+    }, [radio, posFixed, expandable, fixedColumn])
 
     // 嵌套表格memo
     const TableExpandableMemo = useMemo(() => {
         if (expandable) {
             const handCls = (): string => {
-                let str: string = 'table-expandable table-head-btn table-fixed-dom-left';
-                // 左边没有定位,没有嵌套表格
-                if (!posFixed?.leftBol) {
-                    str += ' table-fixed-dom-left-last';
+                let str: string = 'table-expandable table-head-btn';
+                if (fixedColumn) {
+                    str += ' table-fixed-dom-left';
+                    // 左边没有定位,没有嵌套表格
+                    if (!posFixed?.leftBol) {
+                        str += ' table-fixed-dom-left-last';
+                    }
                 }
                 return str;
             }
             return (
-                <TableCell align="center"
-                    className={handCls()}></TableCell>
+                <TableCell align="center" className={handCls()}>
+                    <div className='table-header-box'></div>
+                </TableCell>
             )
         }
-    }, [expandable, posFixed])
+    }, [expandable, posFixed, fixedColumn])
 
     // 过滤弹窗内容
     const filterPopoverContent = () => {
@@ -334,10 +347,10 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 <div className="filter-select-footer">
                     {/* 清空 */}
                     <Button onClick={filterFunc('reset')}
-                        variant="outlined">{intl({id: 'empty'})}</Button>
+                            variant="outlined">{intl({id: 'empty'})}</Button>
                     {/* 确定 */}
                     <Button onClick={filterFunc('confirm')}
-                        variant="outlined">{intl({id: 'determine'})}</Button>
+                            variant="outlined">{intl({id: 'determine'})}</Button>
                 </div>
             </div>
         )
@@ -354,7 +367,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         }
         const handCls = (item: HeadDataProps): string => {
             let str: string = '';
-            if (item.fixed) {
+            if (fixedColumn && item.fixed) {
                 str = 'table-fixed-dom-' + item.fixed;
                 // 固定左边,判断是否是最后一个
                 if (item.fixed === 'left' && item.paraui_fixed_left_last) {
@@ -371,7 +384,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             let json: any = {
                 width: item.width
             };
-            if (item.fixed && item.width) {
+            if (fixedColumn && item.fixed && item.width) {
                 if (item.fixed === 'left') {
                     json.left = item.paraui_left_width + 'px';
                 }
@@ -391,14 +404,14 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     onVisibleChange={clickHideFilter}
                     overlayClassName={`${$prefixCls}-filter-popover ${$prefixCls}-scrollbar-small`}
                 >
-                     <div
-                         className={handFilterClass(item)}
-                         onClick={clickShowFilter(item)}
-                     >
+                    <div
+                        className={handFilterClass(item)}
+                        onClick={clickShowFilter(item)}
+                    >
                          <span>
-                             <Screen />
+                             <Screen/>
                          </span>
-                     </div>
+                    </div>
                 </Popover>
             )
         }
@@ -426,8 +439,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                             sortTable && headCell.name && (headCell.sort !== false) && (
                                 <div className="table-sort-svg">
                                     <span onClick={createSortHandler(headCell.name, headCell)}>
-                                        <SolidArrowUp className="up-svg" />
-                                        <SolidArrowDown className="down-svg" />
+                                        <SolidArrowUp className="up-svg"/>
+                                        <SolidArrowDown className="down-svg"/>
                                     </span>
                                 </div>
                             )
@@ -436,24 +449,31 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 </TableCell>
             ))
         )
-    }, [headData, sortTable, filter, orderFieldArr, orderTypeArr, align, filterHead, selectFilterCom, beyondText, selectFilter])
+    }, [headData, sortTable, filter, orderFieldArr, orderTypeArr, align, filterHead, selectFilterCom, beyondText, selectFilter, fixedColumn])
 
     // 操作栏memo
     const TableOperateMemo = useMemo(() => {
         if (operate) {
             const handCls = (): string => {
-                let str: string = 'table-operate table-fixed-dom-right';
+                let str: string = 'table-operate';
                 if (operate.operateBtnRender) str += ' table-operate-small';
-                if (!posFixed?.rightBol) {
-                    str += ' table-fixed-dom-right-first';
+                if (fixedColumn) {
+                    str += ' table-fixed-dom-right';
+                    // 存在显示列,且没有右侧固定列
+                    if (!posFixed?.rightBol) {
+                        str += ' table-fixed-dom-right-first';
+                    }
                 }
                 return str;
             }
             const handStyle = () => {
                 let json: any = {
-                    width: operate.width,
-                    right: showColumns === "inside" ? '56px' : '0px'
+                    width: operate.width
                 };
+                if (fixedColumn) {
+                    json.right = showColumns === "inside" ? '56px' : '0px';
+
+                }
                 return {...json, ...operate.style};
             }
 
@@ -475,7 +495,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 </TableCell>
             )
         }
-    }, [operate, align, posFixed, showColumns, posFixed, beyondText])
+    }, [operate, align, posFixed, showColumns, posFixed, beyondText, fixedColumn])
 
     // 显示列弹窗内容
     const showListContent = () => {
@@ -517,7 +537,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     const TableShowList = useMemo(() => {
         const handCls = (): string => {
             let str: string = 'show-colums table-fixed-dom-right';
-            if (!operate && !posFixed?.rightBol) {
+            // 没有固定列参数 或者 没有操作栏且没有右侧固定列
+            if ((!fixedColumn) || !operate && !posFixed?.rightBol) {
                 str += ' table-fixed-dom-right-first';
             }
             return str;
@@ -537,7 +558,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         onClick={clickShowColums}
                     >
                         <div className='table-header-box'>
-                            <Panel />
+                            <Panel/>
                         </div>
                     </TableCell>
                 </Popover>
