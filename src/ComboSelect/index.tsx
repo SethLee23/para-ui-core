@@ -161,7 +161,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     const handleRemoveTagClick = (evt: React.MouseEvent, currItem: SelectOpt) => {
         evt.stopPropagation();
         if (currItem.closable === false) return; //tag 不可关闭
-        if (onTagRemove?.(currItem) === false) return; //返回false 或 void 不删除
+        if (onTagRemove?.(currItem) === false) return; //返回false不删除
         let newCheckList: SelectedOptions = [...checkList];
         let idx: number = newCheckList.findIndex((_: SelectOpt) => _[outputKey] === currItem[outputKey]);
         if (idx > -1) newCheckList.splice(idx, 1);
@@ -619,7 +619,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                 let temp: Record<string, any> = {};
                 temp[outputKey] = info.node[fieldKey] || '';
                 temp[outputTitle] = info.node[fieldTitle] || '';
-                if (onTagRemove?.(temp) === false) {//返回false 或 void 不删除
+                if (onTagRemove?.(temp) === false) {//返回false不删除
                     return;
                 }
             }

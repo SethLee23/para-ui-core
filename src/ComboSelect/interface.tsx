@@ -120,8 +120,8 @@ export interface ComboSelectProps extends HelperTextDetailProps {
     disablePopup?: boolean;
     /** 自定义渲染tag */
     tagRender?: (option: SelectOpt) => React.ReactNode;
-    /** tag 删除回调*/
-    onTagRemove?: (currentOpt?: SelectOpt) => boolean | void;
+    /** 删除tag与取消选中的回调，若返回 false 则无法删除与取消 */
+    onTagRemove?: (currentOpt?: SelectOpt) => void | boolean;
     /** 暴露给外部的行为，可扩展*/
     action?: React.Ref<{ closePopup(): void }>
     /** 标题 */
