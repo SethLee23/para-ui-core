@@ -4,27 +4,42 @@ import Title from 'src/Title';
 import APITable from '../../components/apiTable';
 import NavTitle from '../../components/title';
 import {
-    btnType,
+    basicUsage,
+    titleWithDesc,
+    titleWithLink,
+    titleIcon
 } from './codeString';
+import Docker from "@para-ui/icons/Docker";
+import apiData from './api';
 import './index.scss';
-import Copy from "@para-ui/icons/Copy";
 
 //标题
 const ParaTitle: FunctionComponent = () => {
-    const [loading, setLoading] = React.useState(false);
 
     return (
         <div className={'paraui-title-demo'}>
             <NavTitle name={'标题'}>代码演示</NavTitle>
-            <CodeBox code={btnType} title={'基本用法'} description={'基本用法'}>
-                <Title title={'标题文本'} link={{
-                    href: 'http://baidu.com',
-                    children: '点击跳转',
-                }}/>
+            <CodeBox code={basicUsage} title={'基本用法'} description={'基本用法'}>
+                <Title title={'标题文本'}/>
             </CodeBox>
-
-            {/*<APITable data={apiData}/>*/}
-            {/*<APITable data={splitApiData} showApi={false} subTitle={'分体式按钮'}/>*/}
+            <CodeBox code={titleWithDesc} title={'带有说明文案'} description={'带有描述'}>
+                <Title title={'标题文本'} subTitle={'简短的说明'}/>
+            </CodeBox>
+            <CodeBox code={titleWithLink} title={'链接'} description={'带有链接'}>
+                <Title title={'标题文本'}
+                       link={{
+                           href: 'http://fed.paraview.cn/fed/',
+                           text: '点击跳转'
+                       }}/>
+            </CodeBox>
+            <CodeBox code={titleIcon} title={'图标'} description={'自定义图标'}>
+                <Title title={'标题文本'} icon={<Docker/>} size={'large'}/>
+                <br/>
+                <Title title={'标题文本'} icon={<Docker/>}/>
+                <br/>
+                <Title title={'标题文本'} icon={<Docker/>} size={'small'}/>
+            </CodeBox>
+            <APITable data={apiData}/>
         </div>
     );
 };

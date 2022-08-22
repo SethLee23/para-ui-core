@@ -5,46 +5,51 @@
  */
 import React, {FC, ReactNode} from 'react';
 import clsx from 'clsx';
+import {$prefixCls} from "../GlobalContext/constant";
 import './index.scss';
 
 //标题属性
 interface TitleProps {
     /** 标题 **/
     title: ReactNode;
-    /** 子标题 **/
+    /** 副标题 **/
     subTitle?: ReactNode;
     /** 图标 **/
     icon?: ReactNode;
     /** 链接 **/
     link?: {
         href: string;
+        text: ReactNode;
         target?: string;
         onClick?: React.MouseEventHandler<HTMLElement>;
-        children?: ReactNode;
     };
     /** 尺寸，仅在 icon 存在时有效 **/
     size?: 'small' | 'medium' | 'large';
     /** cls */
     className?: string;
+    /** style */
+    style?: React.CSSProperties;
 }
 
 //标题
 export const Title: FC<TitleProps> = (props) => {
-    const {title, subTitle, icon, link, size = 'medium', className} = props;
+    const {title, subTitle, icon, link, size = 'medium', className, style} = props;
 
     //cls
     const makeCls = clsx(
-        'paraui-title',
+        `${$prefixCls}-title`,
         className,
-        icon && `paraui-title-${size}`
+        icon && `${$prefixCls}-title-${size}`
     );
 
     return (
-        <div className={makeCls}>
-            {icon ? <span className="paraui-title-icon">{icon}</span> : <span className="paraui-title-ink"/>}
-            <span className="paraui-title-text">{title}</span>
-            {subTitle && <span className="paraui-title-subtext">{subTitle}</span>}
-            {link && <a className="paraui-title-link" target="_blank" {...link}/>}
+        <div className={makeCls} style={style}>
+            {icon ? <span className={`${$prefixCls}-title-icon`}>{icon}</span> :
+                <span className={`${$prefixCls}-title-ink`}/>}
+            <span className={`${$prefixCls}-title-text`}>{title}</span>
+            {subTitle && <span className={`${$prefixCls}-title-subtext`}>{subTitle}</span>}
+            {link && <a className={`${$prefixCls}-title-link`} target={link.target || '_blank'} href={link.href}
+                        onClick={link.onClick}>{link.text}</a>}
         </div>
     );
 };

@@ -3,190 +3,37 @@
  * @date 2022/1/24 下午3:12
  * @description
  */
-export const btnType = `
-import Button from '@para-ui/core/Button';
+export const basicUsage = `
+import Title from '@para-ui/core/Title';
 
-<Button>
-    contained
-</Button>
-<Button variant="outlined">
-    outlined
-</Button>
-<Button variant="text">
-    text
-</Button>
+<Title title={'标题文本'}/>
 `;
 
-export const linkBtnType = `
-import Button from '@para-ui/core/Button';
-import Search from "@para-ui/icons/Search";
+export const titleWithDesc = `
+import Title from '@para-ui/core/Title';
 
-<Button variant="outlined" href={'http://fed.paraview.cn/fed'} target={'_blank'}>
-    链接
-</Button>
-<Button.IconButton variant="outlined" toolTipTitle={'search'} href={'http://fed.paraview.cn/fed'}>
-    <Search/>
-</Button.IconButton>
+<Title title={'标题文本'} subTitle={'简短的说明'}/>
 `;
 
-export const btnWithIcon = `
-import Button from '@para-ui/core/Button';
-import Search from "@para-ui/icons/Search";
+export const titleWithLink = `
+import Title from '@para-ui/core/Title';
 
-<Button variant="contained" startIcon={<Search/>}>
-    contained
-</Button>
-<Button variant="outlined" startIcon={<Search/>}>
-    outlined
-</Button>
-<Button.IconButton toolTipTitle={'search'}>
-    <Search/>
-</Button.IconButton>
-<Button.IconButton variant={'outlined'} toolTipTitle={'search'}>
-    <Search/>
-</Button.IconButton>
-<Button.IconButton variant={'text'} size={'small'} toolTipTitle={'search'}>
-    <Search/>
-</Button.IconButton>
+<Title title={'标题文本'}
+       link={{
+           href: 'http://fed.paraview.cn/fed/',
+           text: '点击跳转'
+       }}/>
 `;
 
-export const btnSize = `
-import Button from '@para-ui/core/Button';
-import Search from "@para-ui/icons/Search";
+export const titleIcon = `
+import Title from '@para-ui/core/Title';
+import Docker from "@para-ui/icons/Docker";
 
-<Button variant="contained" size={'large'}>
-    large
-</Button>
-<Button variant="contained" size={'medium'}>
-    medium
-</Button>
-<Button variant="contained" size={'small'}>
-    small
-</Button>
-<Button.IconButton toolTipTitle={'search'} size={'large'}>
-    <Search/>
-</Button.IconButton>
-<Button.IconButton toolTipTitle={'search'} size={'medium'}>
-    <Search/>
-</Button.IconButton>
-<Button.IconButton toolTipTitle={'search'} size={'small'}>
-    <Search/>
-</Button.IconButton>
-<Button.IconButton variant={'text'} toolTipTitle={'search'} size={'large'}>
-    <Search/>
-</Button.IconButton>
-<Button.IconButton variant={'text'} toolTipTitle={'search'} size={'medium'}>
-    <Search/>
-</Button.IconButton>
-<Button.IconButton variant={'text'} toolTipTitle={'search'} size={'small'}>
-    <Search/>
-</Button.IconButton>
-`;
-
-export const btnWithLoading = `
-import Button from '@para-ui/core/Button';
-import Off from "@para-ui/icons/Off";
-
-<Button loading>
-    loading
-</Button>
-<Button variant={'outlined'} loading>
-    loading
-</Button>
-<Button.IconButton loading>
-    <Off/>
-</Button.IconButton>
-<Button.IconButton variant={'outlined'} loading>
-    <Off/>
-</Button.IconButton>
-`;
-
-export const btnDisabled = `
-import Button from '@para-ui/core/Button';
-import Off from "@para-ui/icons/Off";
-
-<Button disabled>
-    disabled
-</Button>
-<Button disabled toolTipTitle={'disabled'}>
-    disabled tip
-</Button>
-<Button.IconButton disabled toolTipTitle={'disabled'}>
-    <Off/>
-</Button.IconButton>
-`;
-
-export const btnDanger = `
-import Button from '@para-ui/core/Button';
-import Off from "@para-ui/icons/Off";
-
-<Button danger>
-    contained danger
-</Button>
-<Button variant={'outlined'} danger>
-    outlined danger
-</Button>
-<Button.IconButton danger>
-    <Off/>
-</Button.IconButton>
-<Button.IconButton variant={'outlined'} danger>
-    <Off/>
-</Button.IconButton>
-`;
-
-export const splitButton = `
-import Button from '@para-ui/core/Button';
-
-<Button.SplitButton
-    options={[
-        {
-            value: '1',
-            label: 'btn1',
-            type: '1'
-        },
-        {
-            value: '2',
-            label: 'btn2',
-            type: '2',
-            disabled: true
-        },
-        {
-            value: '3',
-            label: 'btn3',
-            type: '3'
-        }
-    ]}
-    onClick={(option: any, evt?: any) => {
-        console.log(option);
-    }}
-/>
+<Title title={'标题文本'} icon={<Docker/>} size={'large'}/>
 <br/>
+<Title title={'标题文本'} icon={<Docker/>}/>
 <br/>
-<Button.SplitButton
-    iconButton={true}
-    buttonText={<Copy/>}
-    options={[
-        {
-            value: '1',
-            label: 'btn1',
-            type: '1'
-        },
-        {
-            value: '2',
-            label: 'btn2',
-            type: '2',
-            disabled: true
-        },
-        {
-            value: '3',
-            label: 'btn3',
-            type: '3'
-        }
-    ]}
-     onClick={(option: any, evt?: any) => {
-        console.log(option);
-    }}
-/>
+<Title title={'标题文本'} icon={<Docker/>} size={'small'}/>
 `;
 
 

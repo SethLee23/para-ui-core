@@ -6,12 +6,13 @@ import DateIcon from '@para-ui/icons/Calendar';
 import TimeIcon from '@para-ui/icons/Time';
 import {RangePicker as RCRangePicker} from 'rc-picker';
 import {GenerateConfig} from 'rc-picker/lib/generate/index';
-import {getPrefixCls, getRangePlaceholder, getTimeProps, formatPickerValue, mergedLocale} from '../util';
+import {getRangePlaceholder, getTimeProps, formatPickerValue, mergedLocale} from '../util';
 import {RangePickerProps, PickerLocale, Components, pickerFormatMap} from '.';
 import ELocale from '../lang';
 import GlobalContext from "@para-ui/core/GlobalContext";
 import Label from "../../Label";
 import HelperText from "../../HelperText";
+import {$prefixCls} from "../../GlobalContext/constant";
 
 //范围选择器
 export default function generateRangePicker<DateType>(generateConfig: GenerateConfig<DateType>): React.ComponentClass<RangePickerProps<DateType>> {
@@ -35,7 +36,6 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
 
         renderPicker = (locale: PickerLocale) => {
             const {
-                prefixCls: customizePrefixCls,
                 className,
                 size: customizeSize,
                 bordered = true,
@@ -52,7 +52,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                 ...restProps
             } = this.props;
             const {format, showTime, picker, use12Hours} = this.props as any;
-            const prefixCls = getPrefixCls('picker', customizePrefixCls);
+            const prefixCls = `${$prefixCls}-picker`;
 
             let additionalOverrideProps: any = {};
 
@@ -93,7 +93,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
             };
 
             return (
-                <div className={clsx('paraui-picker-wrapper', className)} style={style}>
+                <div className={clsx(`${prefixCls}-wrapper`, className)} style={style}>
                     {renderLabel()}
                     <RCRangePicker<DateType>
                         separator={
@@ -114,7 +114,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                         className={clsx(
                             {
                                 [`${prefixCls}-borderless`]: !bordered,
-                                'paraui-picker-error': error
+                                [`${prefixCls}-error`]: error
                             }
                         )}
                         locale={locale!.lang}
@@ -127,7 +127,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                         components={Components}
                         direction={'ltr'}
                         getPopupContainer={getPopupContainer}
-                        dropdownClassName={clsx(restProps.dropdownClassName, use12Hours && 'paraui-picker-use12Hours', 'paraui-scrollbar-small')}
+                        dropdownClassName={clsx(restProps.dropdownClassName, use12Hours && `${prefixCls}-use12Hours`, `${$prefixCls}-scrollbar-small`)}
                     />
                     <HelperText error={error} helperText={helperText}/>
                 </div>
