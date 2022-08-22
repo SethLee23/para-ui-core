@@ -14,6 +14,7 @@ import Help, {HelpProps} from '../Help';
 import clsx from "clsx";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
+import {$prefixCls, $rcPrefixCls} from "../GlobalContext/constant";
 import './index.scss';
 
 export type TabsType = 'line' | 'card' | 'editable-card' | 'track' | 'card-container';
@@ -99,7 +100,7 @@ export const Tabs: FC<TabsProps> = (props) => {
         ...restProps
     } = props;
     const intl = useFormatMessage('Tabs', localeJson);
-    const prefixCls = 'paraui-tabs';
+    const prefixCls = `${$prefixCls}-tabs`;
     const inType = type ?? mode;
 
     let inEditable: EditableConfig | undefined;
@@ -163,7 +164,7 @@ export const Tabs: FC<TabsProps> = (props) => {
         return data.map((item: TabProps) => {
             let {label, content, value, showHelp, helpProps, ...restTabProps} = item;
             const labelNode = showHelp ? (
-                <span className="paraui-tabs-tab-help">
+                <span className={`${$rcPrefixCls}-tabs-tab-help`}>
                     <Help {...helpProps} title={helpProps?.title ?? ''}/>
                     {label}
                 </span>
@@ -197,9 +198,10 @@ export const Tabs: FC<TabsProps> = (props) => {
     return (
         <RcTabs
             activeKey={getActiveKey()}
-            moreTransitionName={'paraui-tabs-slide-up'}
+            moreTransitionName={`${$rcPrefixCls}-tabs-slide-up`}
             {...restProps}
             className={clsx(
+                prefixCls,
                 {
                     [`${prefixCls}-${size}`]: size,
                     [`${prefixCls}-card`]: ['card', 'editable-card'].includes(inType as string),
@@ -214,7 +216,7 @@ export const Tabs: FC<TabsProps> = (props) => {
             )}
             editable={inEditable}
             moreIcon={moreIcon}
-            prefixCls={prefixCls}
+            prefixCls={`${$rcPrefixCls}-tabs`}
             onChange={handleChange}>
             {renderTab()}
         </RcTabs>

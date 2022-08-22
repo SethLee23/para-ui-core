@@ -17,7 +17,7 @@ const skipOpacityTransition: MotionEndEventHandler = (_, event) =>
     (event as TransitionEvent).propertyName === 'height';
 
 export const collapseMotion: CSSMotionProps = {
-    motionName: 'paraui-motion-collapse',
+    motionName: `${$prefixCls}-tree-motion-collapse`,
     onAppearStart: getCollapsedHeight,
     onEnterStart: getCollapsedHeight,
     onAppearActive: getRealHeight,
