@@ -411,18 +411,18 @@
         padding: 50px 0 72px 0;
       }
 
-      .#{$rcPrefixCls}-tree-treenode {
+      .#{$prefixCls}-tree-treenode {
         width: 100%;
 
-        .#{$rcPrefixCls}-tree-switcher {
+        .#{$prefixCls}-tree-switcher {
           display: none;
         }
 
-        .#{$rcPrefixCls}-tree-checkbox {
+        .#{$prefixCls}-tree-checkbox {
           display: none;
         }
 
-        .#{$rcPrefixCls}-tree-node-content-wrapper {
+        .#{$prefixCls}-tree-node-content-wrapper {
           width: 100%;
           margin: 0;
           padding: 6px 28px 6px 12px;
@@ -434,7 +434,7 @@
         }
 
         &-checkbox-checked {
-          .#{$rcPrefixCls}-tree-node-content-wrapper {
+          .#{$prefixCls}-tree-node-content-wrapper {
             position: relative;
             color: $A5;
 
@@ -455,7 +455,7 @@
         }
 
         &-disabled {
-          .#{$rcPrefixCls}-tree-node-content-wrapper {
+          .#{$prefixCls}-tree-node-content-wrapper {
             &:hover {
               background-color: transparent;
             }
@@ -464,8 +464,8 @@
       }
 
       &-single {
-        .#{$rcPrefixCls}-tree-treenode-checkbox-checked {
-          .#{$rcPrefixCls}-tree-node-content-wrapper {
+        .#{$prefixCls}-tree-treenode-checkbox-checked {
+          .#{$prefixCls}-tree-node-content-wrapper {
             &::after {
               display: none;
             }
