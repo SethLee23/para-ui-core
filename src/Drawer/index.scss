@@ -47,6 +47,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        flex: none;
         height: 60px;
         padding: 0 24px;
         font-size: $medium;
@@ -69,7 +70,7 @@
       }
 
       .drawer-body-content {
-        flex-grow: 1;
+        flex: 1;
         padding: 24px;
         overflow: auto;
         word-wrap: break-word;
@@ -78,6 +79,7 @@
       .drawer-body-footer {
         display: flex;
         align-items: center;
+        flex: none;
         padding: 16px 24px;
         font-size: $medium;
         color: $D1;
