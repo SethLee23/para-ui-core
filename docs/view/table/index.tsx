@@ -325,6 +325,7 @@ const ParaTable: FunctionComponent = () => {
                         data={dataSource}
                         headData={headData}
                         operate={operate}
+                        fixedTable={false}
                     />
                 </div>
             </CodeBox>

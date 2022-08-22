@@ -377,7 +377,6 @@
           tr {
             td {
               max-width: 240px;
-              color: $D2;
             }
           }
         }
@@ -387,6 +386,7 @@
 
           td {
             background-color: white;
+            color: $D2;
           }
 
           &:nth-of-type(2n) {

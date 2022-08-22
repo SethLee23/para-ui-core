@@ -570,7 +570,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     const handClass = (): string => {
         let str: string = 'table-head';
         if (showColumns === 'inside') str += ' table-head-inside';
-        if (!fixedTable) str += ' table-head-scroll';
+        if (!fixedTable) str += ' table-head-scroll'; // 防止长度过长
         // 没有 复选框,单选框,展开 按钮
         if (!check && !radio && !expandable) str += ' table-head-no-btn';
         return str;
