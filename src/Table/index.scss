@@ -514,7 +514,7 @@
             }
 
             & > label {
-              .paraui-checkbox-box-inner {
+              .#{$prefixCls}-checkbox-box-inner {
                 border-color: $A5;
               }
             }
@@ -526,7 +526,7 @@
             }
 
             & > label {
-              .paraui-checkbox-box-inner {
+              .#{$prefixCls}-checkbox-box-inner {
                 border-color: $A5;
               }
             }
