@@ -5,37 +5,37 @@
 */
 @import "../Styles/theme";
 
-.paraui-title {
+.#{$prefixCls}-title {
   display: flex;
   align-items: center;
   line-height: 20px;
 
-  .paraui-title-ink {
+  .#{$prefixCls}-title-ink {
     width: 4px;
     height: 14px;
     background-color: $A5;
     border-radius: 2px;
   }
 
-  .paraui-title-icon {
+  .#{$prefixCls}-title-icon {
     display: inline-flex;
   }
 
-  .paraui-title-text {
+  .#{$prefixCls}-title-text {
     margin-left: 8px;
     font-size: $small;
     font-weight: $bold;
     color: $A1;
   }
 
-  .paraui-title-subtext {
+  .#{$prefixCls}-title-subtext {
     margin-left: 12px;
     font-size: $small;
     font-weight: $normal;
     color: $D3;
   }
 
-  .paraui-title-link {
+  .#{$prefixCls}-title-link {
     margin-left: 12px;
     text-decoration: none;
     outline: none;
@@ -44,39 +44,39 @@
     color: $A5;
   }
 
-  &.paraui-title-large {
-    .paraui-title-icon {
+  &.#{$prefixCls}-title-large {
+    .#{$prefixCls}-title-icon {
       svg {
         font-size: 30px;
       }
     }
 
-    .paraui-title-text {
+    .#{$prefixCls}-title-text {
       font-size: $large;
     }
   }
 
-  &.paraui-title-medium {
-    .paraui-title-icon {
+  &.#{$prefixCls}-title-medium {
+    .#{$prefixCls}-title-icon {
       svg {
         font-size: 24px;
       }
     }
 
-    .paraui-title-text {
+    .#{$prefixCls}-title-text {
       font-size: $medium;
     }
 
   }
 
-  &.paraui-title-small {
-    .paraui-title-icon {
+  &.#{$prefixCls}-title-small {
+    .#{$prefixCls}-title-icon {
       svg {
         font-size: 20px;
       }
     }
 
-    .paraui-title-text {
+    .#{$prefixCls}-title-text {
       margin-left: 4px;
     }
   }
