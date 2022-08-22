@@ -201,7 +201,7 @@ const apiData: RowsData = [
     {
         name: 'handNodeInfo',
         desc: '处理节点信息',
-        type: '(item: SelectorAnyJson) => SelectorAnyJson'
+        type: '(item: SelectorAnyJson, isSearch: boolean) => SelectorAnyJson'
     },
     {
         name: 'handSelectorNodeInfo',

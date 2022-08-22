@@ -387,6 +387,11 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         onSearchCom(true);
     }
 
+    /** 点击清除按钮 */
+    const onClear = () => {
+        onSearchCom();
+    }
+
     /** 向外抛出搜索事件 */
     const onSearchCom = (bol?: boolean) => {
         clearTimeout(constData.current.searchTimer);
@@ -415,6 +420,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                             btnType="inside"
                             onChange={changeSearch}
                             onEnter={onEnterSearch}
+                            onClear={onClear}
                             placeholder={searchPlaceholder || intl({id: 'pleaseEnter'})}
                             onClickRightIcon={onClickRightIcon}
                         />
