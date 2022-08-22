@@ -267,12 +267,16 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
             halfChecked = e.halfCheckedKeys;
         }
         let mKeys = [...temp, ...unMatchKeys];
-        setInCheckedKeys(mKeys);
+        if (!('checkedKeys' in props)) {
+            setInCheckedKeys(mKeys);
+        }
         onCheck?.(mKeys, e, halfChecked);
     };
     //展开节点
     const internalExpand = (expandedKeys: any, e: any) => {
-        setInExpandedKeys([...expandedKeys]);
+        if (!('expandedKeys' in props)) {
+            setInExpandedKeys([...expandedKeys]);
+        }
         onExpand?.(expandedKeys, e);
     };
 
