@@ -1,4 +1,4 @@
-@keyframes paraSlideUpIn {
+@keyframes datePickerSlideUpIn {
   0% {
     transform: scaleY(0.8);
     transform-origin: 0% 0%;
@@ -11,7 +11,7 @@
   }
 }
 
-@keyframes paraSlideUpOut {
+@keyframes datePickerSlideUpOut {
   0% {
     transform: scaleY(1);
     transform-origin: 0% 0%;
@@ -24,7 +24,7 @@
   }
 }
 
-@keyframes paraSlideDownIn {
+@keyframes datePickerSlideDownIn {
   0% {
     transform: scaleY(0.8);
     transform-origin: 100% 100%;
@@ -37,7 +37,7 @@
   }
 }
 
-@keyframes paraSlideDownOut {
+@keyframes datePickerSlideDownOut {
   0% {
     transform: scaleY(1);
     transform-origin: 100% 100%;

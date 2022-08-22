@@ -13,6 +13,7 @@ import {
 } from './codeString';
 import apiData, {rangePickerExtraApi} from './api';
 import dayjs, {Dayjs} from 'dayjs';
+import {$prefixCls} from "../../../src/GlobalContext/constant";
 import './index.scss';
 
 //timePicker
@@ -24,7 +25,7 @@ const ParaTimePicker: FunctionComponent = () => {
     const format = 'HH:mm';
 
     return (
-        <div className={'paraui-timePicker-demo paraui-form'}>
+        <div className={`paraui-timePicker-demo ${$prefixCls}-form`}>
             <Title name={'时间选择框'}>代码演示</Title>
             <CodeBox code={basicTimePicker} title={'基本'} description={'点击 TimePicker，然后可以在浮层中选择或者输入某一时间。'}>
                 <section className={'timePicker-code'}>

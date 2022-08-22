@@ -6,7 +6,7 @@ import {GenerateConfig} from 'rc-picker/lib/generate/index';
 import CloseCircleOutlined from '@para-ui/icons/CloseCircle';
 import DateIcon from '@para-ui/icons/Calendar';
 import TimeIcon from '@para-ui/icons/Time';
-import {getPlaceholder, getPrefixCls, getTimeProps, formatPickerValue, mergedLocale} from '../util';
+import {getPlaceholder, getTimeProps, formatPickerValue, mergedLocale} from '../util';
 import {
     PickerProps,
     PickerLocale,
@@ -19,6 +19,7 @@ import ELocale from '../lang';
 import GlobalContext from "@para-ui/core/GlobalContext";
 import Label from "../../Label";
 import HelperText from "../../HelperText";
+import {$prefixCls} from "../../GlobalContext/constant";
 
 //picker
 export default function generatePicker<DateType>(generateConfig: GenerateConfig<DateType>) {
@@ -50,7 +51,6 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
             //渲染
             renderPicker = (locale: PickerLocale) => {
                 const {
-                    prefixCls: customizePrefixCls,
                     className,
                     size: customizeSize,
                     bordered = true,
@@ -67,7 +67,7 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     ...restProps
                 } = this.props;
                 const {format, showTime, use12Hours} = this.props as any;
-                const prefixCls = getPrefixCls('picker', customizePrefixCls);
+                const prefixCls = `${$prefixCls}-picker`;
 
                 const additionalProps = {
                     showToday: true,
@@ -116,7 +116,7 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                 };
 
                 return (
-                    <div className={clsx('paraui-picker-wrapper', className)} style={style}>
+                    <div className={clsx(`${prefixCls}-wrapper`, className)} style={style}>
                         {renderLabel()}
                         <RCPicker<DateType>
                             ref={this.pickerRef}
@@ -135,7 +135,7 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                             className={clsx(
                                 {
                                     [`${prefixCls}-borderless`]: !bordered,
-                                    'paraui-picker-error': error
+                                    [`${prefixCls}-error`]: error
                                 }
                             )}
                             prefixCls={prefixCls}
@@ -147,7 +147,7 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                             components={Components}
                             direction={'ltr'}
                             getPopupContainer={getPopupContainer}
-                            dropdownClassName={clsx(restProps.dropdownClassName, use12Hours && 'paraui-picker-use12Hours', 'paraui-scrollbar-small')}
+                            dropdownClassName={clsx(restProps.dropdownClassName, use12Hours && `${prefixCls}-use12Hours`, `${$prefixCls}-scrollbar-small`)}
                         />
                         <HelperText error={error} helperText={helperText}/>
                     </div>

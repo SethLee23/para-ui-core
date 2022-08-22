@@ -54,11 +54,6 @@ export function getRangePlaceholder(
     return locale.lang.rangePlaceholder;
 }
 
-export function getPrefixCls(suffixCls?: string, customizePrefixCls?: string) {
-    if (customizePrefixCls) return customizePrefixCls;
-    return suffixCls ? `paraui-${suffixCls}` : 'paraui';
-}
-
 function toArray<T>(list: T | T[]): T[] {
     if (!list) {
         return [];
