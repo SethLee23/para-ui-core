@@ -82,6 +82,8 @@ export interface ComboSelectProps extends HelperTextDetailProps {
     refresh?: number; //刷新标识
     /**位置*/
     placement?: Placement;
+    /** 清除回调 */
+    onClear?: () => void;
     /**搜索回调*/
     onSearch?: (searchKey: string) => void; //搜索事件
     /**footer actions 取消回调*/
@@ -91,7 +93,7 @@ export interface ComboSelectProps extends HelperTextDetailProps {
     /** 关闭选择器回调 */
     onClose?: () => void; //关闭选择器
     /**value发生变化时回调*/
-    onChange?: (options: SelectOpt[] | SelectOpt, prevOptions?: SelectOpt[] | SelectOpt, originData?: TreeNodeProps[] | TreeNodeProps) => void; //value onchange 事件
+    onChange?: (options: SelectOpt[] | SelectOpt, originData?: TreeNodeProps[] | TreeNodeProps) => void; //value onchange 事件
     /**table组件属性*/
     TableProps?: TableProps;
     /**tree组件属性*/
@@ -119,7 +121,7 @@ export interface ComboSelectProps extends HelperTextDetailProps {
     /** 自定义渲染tag */
     tagRender?: (option: SelectOpt) => React.ReactNode;
     /** tag 删除回调*/
-    onTagRemove?: (currentOpt?: SelectOpt) => void;
+    onTagRemove?: (currentOpt?: SelectOpt) => boolean | void;
     /** 暴露给外部的行为，可扩展*/
     action?: React.Ref<{ closePopup(): void }>
     /** 标题 */
@@ -130,7 +132,7 @@ export interface ComboSelectProps extends HelperTextDetailProps {
     required?: boolean;
     /** 空状态属性 */
     emptyProps?: EmptyProps;
-    /** 单选时可切换选中值 checkable 为 false 时有效 */
+    /** 单选时可切换选中值，checkable 为 false 时有效 */
     toggleSelectedOnSingle?: boolean;
     /** 自定义渲染列表option */
     optionRender?: (nodeData: TreeNodeProps) => React.ReactNode;

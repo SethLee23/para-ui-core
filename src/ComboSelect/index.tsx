@@ -45,6 +45,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         replaceFields = {key: 'key', title: 'title', children: 'children'},
         outputFields = {outputKey: 'key', outputTitle: 'label'},
         value,
+        onClear,
         onCancel,
         onOk,
         onClose,
@@ -160,13 +161,13 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     const handleRemoveTagClick = (evt: React.MouseEvent, currItem: SelectOpt) => {
         evt.stopPropagation();
         if (currItem.closable === false) return; //tag 不可关闭
+        if (onTagRemove?.(currItem) === false) return; //返回false 或 void 不删除
         let newCheckList: SelectedOptions = [...checkList];
         let idx: number = newCheckList.findIndex((_: SelectOpt) => _[outputKey] === currItem[outputKey]);
         if (idx > -1) newCheckList.splice(idx, 1);
         setCheckList(newCheckList);
         internalChange(currItem);
-        onTagRemove?.(currItem);
-        onChange?.(newCheckList, DeepClone(checkList));
+        onChange?.(newCheckList);
     };
 
     //输入框
@@ -275,12 +276,11 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
             if (diffValue) opts.push(...diffValue);
         }
         setCheckList(opts);
-        let cloneList = DeepClone(checkList);
         let vals = DeepClone(values || []);
         if (!checkable)  //单选
-            onChange?.(opts[0], cloneList[0], vals[0]);
+            onChange?.(opts[0], vals[0]);
         else
-            onChange?.(opts, cloneList, vals);
+            onChange?.(opts, vals);
     };
 
     //外部数据转换为内部状态
@@ -366,6 +366,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         clearSelectorData();
         handlePopoverClose(null);
         setOpenMore(false);
+        onClear?.();
         onChange?.(checkable ? [] : {});
     };
 
@@ -614,6 +615,14 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         };
         //处理tree nodes
         const handleTreeCheck = (checkedKeys: any, info: any) => {
+            if (!info.checked) {
+                let temp: Record<string, any> = {};
+                temp[outputKey] = info.node[fieldKey] || '';
+                temp[outputTitle] = info.node[fieldTitle] || '';
+                if (onTagRemove?.(temp) === false) {//返回false 或 void 不删除
+                    return;
+                }
+            }
             if (!checkable) { //单选时
                 handlePopoverClose(null);
                 if (!toggleSelectedOnSingle) {
