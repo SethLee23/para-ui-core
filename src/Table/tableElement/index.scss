@@ -30,8 +30,6 @@
 @mixin tableFixedDom {
   // 固定的元素
   &.table-fixed-dom-left {
-    z-index: 11;
-
     &.table-fixed-dom-left-last {
       &::after {
         @include leftBoxshadow;
@@ -40,7 +38,6 @@
   }
 
   &.table-fixed-dom-right {
-    z-index: 11;
 
     &.table-fixed-dom-right-first {
       &::after {
@@ -103,7 +100,6 @@
       & > .tr-element {
         & > .td-element {
           position: sticky;
-          top: 0;
         }
       }
     }
@@ -116,6 +112,15 @@
         top: 0;
         z-index: 10;
         @include tableFixedDom;
+
+        &.table-fixed-dom-left {
+          z-index: 11;
+        }
+
+        &.table-fixed-dom-right {
+
+          z-index: 11;
+        }
       }
     }
   }
@@ -125,6 +130,15 @@
       & > .td-element {
         z-index: 1;
         @include tableFixedDom;
+
+        &.table-fixed-dom-left {
+          z-index: 2;
+        }
+
+        &.table-fixed-dom-right {
+
+          z-index: 2;
+        }
       }
     }
   }

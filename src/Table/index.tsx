@@ -14,7 +14,7 @@ import {
     SelectStatus,
     TableProps
 } from './interface';
-import {ArrayToObject, Cancel, DeepClone} from "@paraview/lib";
+import {ArrayToObject, Cancel, DeepClone, GetBrowserClass} from "@paraview/lib";
 import {
     getLocalStorageSelectHead,
     getStringInNumber,
@@ -60,6 +60,11 @@ interface TableConstDataProps {
 
 const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const props: TableProps = useGlobalProps<TableProps>(propsInit, 'Table');
+    // 判断浏览器
+    const Browser = GetBrowserClass();
+    if (Browser === 'ie') { // IE浏览器没有固定列
+        props.fixedColumn = false;
+    }
     const {
         url,
         ctx,
