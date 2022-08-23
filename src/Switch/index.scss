@@ -50,7 +50,7 @@
   }
 
   &-loading,
-  &-disabled {
+  &.#{$rcPrefixCls}-switch-disabled {
     cursor: not-allowed;
     opacity: .4;
 
