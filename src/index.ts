@@ -178,6 +178,9 @@ export * from './TimePicker';
 export { default as Timeline } from './Timeline';
 export * from './Timeline';
 
+export { default as Title } from './Title';
+export * from './Title';
+
 export { default as ToggleButton } from './ToggleButton';
 export * from './ToggleButton';
 

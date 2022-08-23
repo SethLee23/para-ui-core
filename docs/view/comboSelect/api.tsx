@@ -212,8 +212,8 @@ const apiData: RowsData = [
     },
     {
         name: 'onTagRemove',
-        desc: 'tag 删除时回调',
-        type: '(option) => void'
+        desc: '删除tag与取消选中的回调，若返回 false 则无法删除与取消',
+        type: '(option) => void | boolean'
     },
     {
         name: 'optionRender',
