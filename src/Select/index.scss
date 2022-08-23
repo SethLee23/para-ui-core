@@ -207,21 +207,21 @@
 
   // 超出换行
   &.#{$prefixCls}-select-over-line {
-    &.select-small {
+    &.#{$prefixCls}-select-small {
       & > .select-content {
         height: inherit;
         min-height: 28px;
       }
     }
 
-    &.select-medium {
+    &.#{$prefixCls}-select-medium {
       & > .select-content {
         height: inherit;
         min-height: 32px;
       }
     }
 
-    &.select-large {
+    &.#{$prefixCls}-select-large {
       & > .select-content {
         height: inherit;
         min-height: 36px;

@@ -51,14 +51,14 @@ const ParaAutoBox: FunctionComponent = () => {
                 title={'基本'}
                 description={'基本。'}
             >
-                <AutoBox list={list} />
+                <AutoBox className='auto-box-demo' list={list} />
             </CodeBox>
             <CodeBox
                 code={showNumAutoBox}
                 title={'指定渲染个数'}
                 description={'指定渲染个数,将不触发自适应。'}
             >
-                <AutoBox list={list} showNum={3}/>
+                <AutoBox className='auto-box-demo' list={list} showNum={3}/>
             </CodeBox>
             <CodeBox
                 code={customContentAutoBox}
@@ -67,6 +67,7 @@ const ParaAutoBox: FunctionComponent = () => {
             >
                 <AutoBox
                     list={list}
+                    className='auto-box-demo'
                     moreCustomize={<Button variant={"outlined"}>更多</Button>}
                 />
             </CodeBox>
@@ -77,6 +78,7 @@ const ParaAutoBox: FunctionComponent = () => {
             >
                 <div className={'custom-parui-auto-box'}>
                     <AutoBox
+                        className='auto-box-demo'
                         list={list1}
                         anchorEl={posDom.current}
                         hideMore={true}
