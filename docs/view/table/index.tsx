@@ -310,33 +310,6 @@ const ParaTable: FunctionComponent = () => {
     }
 
     return (
-        <div style={{width: '100%', height: '600px'}}>
-            <Table
-                ctx={'demo'}
-                url={'/list'}
-                headData={headData4}
-                sortTable={true}
-                filter={true}
-                check={true}
-                radio={true}
-                expandable={() => <div>阿萨德</div>}
-                fixedColumn={false}
-                //fixedTable={false}
-                operate={operate}
-                /*operate={{
-                    label: '操作',
-                    operateBtnRender: (row: any) => {
-                        return {
-                            list: handBtnList(row),
-                            loadingMapping: loadingMapping[row.key]
-                        };
-                    }
-                }}*/
-            />
-        </div>
-    )
-
-    return (
         <div className={'paraui-table-demo'}>
             <Title name={'表格'}>代码演示</Title>
             <CodeBox
