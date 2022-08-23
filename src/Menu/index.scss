@@ -674,7 +674,7 @@
 }
 
 // 收缩起来只有一级
-@mixin paraui-vertical-menu-item-popper-tooltip {
+@mixin vertical-menu-item-popper-tooltip {
   &.#{$prefixCls}-vertical-menu-item-popper-tooltip {
     &.#{$prefixCls}-vertical-menu-item-popper {
       & .#{$prefixCls}-vertical-menu-item-popper, &.#{$prefixCls}-vertical-menu-item-popper {
@@ -709,7 +709,7 @@
 
 // 竖向 弹出菜单 深色
 .#{$prefixCls}-vertical-menu-item-popper-deep {
-  @include paraui-vertical-menu-item-popper-tooltip;
+  @include vertical-menu-item-popper-tooltip;
 
   &.#{$prefixCls}-vertical-menu-item-popper {
 
@@ -762,7 +762,7 @@
 
 // 竖向 弹出菜单 浅色
 .#{$prefixCls}-vertical-menu-item-popper-light {
-  @include paraui-vertical-menu-item-popper-tooltip;
+  @include vertical-menu-item-popper-tooltip;
 
   &.#{$prefixCls}-vertical-menu-item-popper {
     & .#{$prefixCls}-vertical-menu-item-popper, &.#{$prefixCls}-vertical-menu-item-popper {
