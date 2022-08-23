@@ -185,7 +185,8 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                             toolTipTitle={!openMoreCom && '更多'}
                             TooltipProps={
                                 {
-                                    placement
+                                    placement,
+                                    arrow: false
                                 }
                             }
                             onClick={clickMore}
@@ -233,7 +234,8 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                                 toolTipTitle={item.toolTipTitle || item.label || ''}
                                 TooltipProps={
                                     {
-                                        placement: item.placement || placement
+                                        placement: item.placement || placement,
+                                        arrow: false
                                     }
                                 }
                                 loading={handLoadStatus(item, index)}
