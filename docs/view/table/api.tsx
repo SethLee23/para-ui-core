@@ -45,6 +45,12 @@ const apiData: RowsData = [
         default: 'true'
     },
     {
+        name: 'fixedColumn',
+        desc: '固定列',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
         name: 'refresh',
         desc: '刷新表格',
         type: 'any'

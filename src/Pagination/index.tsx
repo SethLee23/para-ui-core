@@ -187,7 +187,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
         clearTimeout(constData.timerClass);
         const current: any = refDom.current;
         if (!current) return;
-        current.classList.add('paraui-pagination-over');
+        current.classList.add($prefixCls + '-pagination-over');
         constData.timer = setTimeout(() => {
             if (!current) return;
             const skipDom = current.querySelector('.skip-page-memo');
@@ -203,7 +203,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
                 changeSize();
             }
             constData.timerClass = setTimeout(() => {
-                current.classList.remove('paraui-pagination-over');
+                current.classList.remove($prefixCls + '-pagination-over');
             }, 200)
         }, 200)
     }

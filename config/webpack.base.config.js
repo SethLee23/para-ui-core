@@ -38,9 +38,9 @@ const baseConfig = {
         ]
         // usedExports: true,
     },
-    experiments: {
+    /*experiments: {
         outputModule: true
-    }
+    }*/
 };
 module.exports = baseConfig;
 

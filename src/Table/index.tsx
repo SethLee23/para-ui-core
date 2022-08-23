@@ -14,7 +14,7 @@ import {
     SelectStatus,
     TableProps
 } from './interface';
-import {ArrayToObject, Cancel, DeepClone} from "@paraview/lib";
+import {ArrayToObject, Cancel, DeepClone, GetBrowserClass} from "@paraview/lib";
 import {
     getLocalStorageSelectHead,
     getStringInNumber,
@@ -60,6 +60,11 @@ interface TableConstDataProps {
 
 const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const props: TableProps = useGlobalProps<TableProps>(propsInit, 'Table');
+    // 判断浏览器
+    const Browser = GetBrowserClass();
+    if (Browser === 'ie') { // IE浏览器没有固定列
+        props.fixedColumn = false;
+    }
     const {
         url,
         ctx,
@@ -96,6 +101,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         operate,
         showColumns = 'inside',
         fixedTable = true,
+        fixedColumn = true,
         formatter,
         lineHeight = 56,
         lineWidth = 80,
@@ -953,13 +959,14 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 showColumns={showColumns}
                 rowKey={rowKey}
                 fixedTable={fixedTable}
+                fixedColumn={fixedColumn}
                 posFixed={posFixed}
                 beyondText={beyondText}
             />
         )
     }, [totalDataJson, showColumns, rowKey, rowData, checkJson, disabledJson, orderTypeArr,
         orderFieldArr, sortTable, filter, expandable, check, headSelectStatus, radio, align, showHeadList,
-        headDataCom, selectFilterCom, operate, onClickColumns, sortTableRadio, fixedTable, posFixed, beyondText])
+        headDataCom, selectFilterCom, operate, onClickColumns, sortTableRadio, fixedTable, posFixed, beyondText, fixedColumn])
 
     // 表格内容memo
     const TableBodyMemo = useMemo(() => {
@@ -1004,13 +1011,15 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 onRefresh={() => setRefreshCom(Math.random())}
                 posFixed={posFixed}
                 beyondText={beyondText}
+                fixedColumn={fixedColumn}
+                fixedTable={fixedTable}
             />
         )
     }, [showColumns, formatter, rowKey, rowData, headDataCom, expandable, check, radio, checkJson, sortTable,
         orderTypeArr, orderFieldArr, radioValue, disabledJson, align, tableCell, operate, setRadio, setCheck,
         totalDataJson, loadMore, loadMoreRender, onClickMore, total, pageCom, sizeCom, loadMoreUrl, expandValue,
         expandMultiple, disabledExpand, onExpand, defaultExpandAllRows, loadState, emptyProps, url, disabledArrStatus,
-        posFixed, beyondText])
+        posFixed, beyondText, fixedTable, fixedColumn])
 
     // 表格分页memo
     const TablePaginationMemo = useMemo(() => {
@@ -1036,19 +1045,19 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         const dom: any = tableRef.current;
         const scrollDom: any = e.target;
         if (!dom || !scrollDom) return;
-        dom.classList.remove($prefixCls + '-table-scroll-left', $prefixCls + '-table-scroll-right', $prefixCls + '-table-scroll-middle');
+        dom.classList.remove('table-scroll-left', 'table-scroll-right', 'table-scroll-middle');
         if (scrollDom.scrollWidth <= scrollDom.clientWidth) return;
         // 最左边
         if (scrollDom.scrollLeft === 0) {
-            dom.classList.add($prefixCls + '-table-scroll-left');
+            dom.classList.add('table-scroll-left');
             return;
         }
         // 最右边
         if (scrollDom.scrollLeft + scrollDom.clientWidth === scrollDom.scrollWidth) {
-            dom.classList.add('paraui-table-scroll-right');
+            dom.classList.add('table-scroll-right');
             return;
         }
-        dom.classList.add('paraui-table-scroll-middle');
+        dom.classList.add('table-scroll-middle');
     }
 
     // 处理class
@@ -1057,7 +1066,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         if (showColumns === 'inside') str += ` ${$prefixCls}-table-columns-inside`;
         if (pagination) str += ` ${$prefixCls}-table-pagination`;
         if (loadMore) str += ` ${$prefixCls}-table-load-more`;
-        if (fixedTable) str += ` ${$prefixCls}-table-fixed`;
+        if (fixedTable) str += ` ${$prefixCls}-table-fixed-table`;
+        if (fixedColumn) str += ` ${$prefixCls}-table-fixed-cloumn`;
         if (check) str += ` ${$prefixCls}-table-check`;
         if (radio) str += ` ${$prefixCls}-table-radio`;
         if (expandable) str += ` ${$prefixCls}-table-expandable`;
@@ -1085,18 +1095,15 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 onScroll={tableBoxScroll}
             >
                 <TableElement
-                    sticky
-                    style={fixedTable ? {
-                        tableLayout: 'fixed',
-                        minWidth: tableMinWidth + 'px'
-                    } : {minWidth: tableMinWidth + 'px'}}>
+                    fixedColumn={fixedColumn}
+                    style={{minWidth: tableMinWidth + 'px'}}>
                     {/* 表格头部 */}
                     {TableHeadMemo}
                     {/* 表格内容 */}
                     {TableBodyMemo}
                 </TableElement>
                 {/* loading */}
-                {loadState && <Loading />}
+                {loadState && <Loading/>}
             </TableContainer>
             {/* 表格分页 */}
             {TablePaginationMemo}

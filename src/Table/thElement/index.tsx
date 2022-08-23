@@ -4,7 +4,6 @@
  * @description 表格th元素
  */
 import React, {FunctionComponent} from "react";
-import {$prefixCls} from '../../GlobalContext/constant';
 import './index.scss';
 
 export interface ThElementProps {
@@ -24,7 +23,7 @@ export const ThElement: FunctionComponent<ThElementProps> = (props: ThElementPro
     } = props;
 
     const handClass = () => {
-        let str: string = $prefixCls + '-th-element';
+        let str: string = 'th-element';
         if (className) str += ' ' + className;
         return str;
     }

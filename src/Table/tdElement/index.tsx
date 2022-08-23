@@ -24,7 +24,7 @@ export const TdElement: FunctionComponent<TdElementProps> = (props: TdElementPro
     } = props;
 
     const handClass = () => {
-        let str: string = $prefixCls + '-td-element';
+        let str: string = 'td-element';
         if (className) str += ' ' + className;
         return str;
     }

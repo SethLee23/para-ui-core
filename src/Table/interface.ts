@@ -119,6 +119,8 @@ export interface TableHeadBodyPublicProps {
     showColumns?: 'inside' | false;
     /** 是否等分表格,出滚动条 */
     fixedTable?: boolean;
+    /** 是否具有固定列 */
+    fixedColumn?: boolean;
     /** 排序字段 */
     orderFieldArr?: string[];
     /** 排序方式 */
