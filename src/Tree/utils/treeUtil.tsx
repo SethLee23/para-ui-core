@@ -8,6 +8,7 @@ import PlusSquareOutlined from '@para-ui/icons/DownTriangleF';
 import CaretDownFilled from '@para-ui/icons/DownTriangleF';
 import Radio from '../../Radio';
 import {TreeNodeProps} from '../interface';
+import {$prefixCls} from "../../GlobalContext/constant";
 
 const getCollapsedHeight: MotionEventHandler = () => ({height: 0, opacity: 0});
 const getRealHeight: MotionEventHandler = node => ({height: node.scrollHeight, opacity: 1});
@@ -16,7 +17,7 @@ const skipOpacityTransition: MotionEndEventHandler = (_, event) =>
     (event as TransitionEvent).propertyName === 'height';
 
 export const collapseMotion: CSSMotionProps = {
-    motionName: 'paraui-motion-collapse',
+    motionName: `${$prefixCls}-tree-motion-collapse`,
     onAppearStart: getCollapsedHeight,
     onEnterStart: getCollapsedHeight,
     onAppearActive: getRealHeight,
@@ -108,7 +109,7 @@ export function renderTreeNodeIcon(nodeProps: TreeNodeProps, radioable: boolean,
     const key: any = replaceFields.key;
     let isChecked: boolean = nodeProps.data?.[key] === checkedKey;
     return <Radio
-        className={'paraui-tree-node-radio'}
+        className={`${$prefixCls}-tree-node-radio`}
         checked={isChecked}
     />
 };

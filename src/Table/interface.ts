@@ -36,7 +36,7 @@ export interface HeadDataProps {
     /** 是否排序 */
     sort?: boolean;
     /** 渲染函数 (跟表格tableCell参数互斥) */
-    render?: (item: any) => ReactNode;
+    render?: (row: any, item?: any, val?: any, index?: number) => ReactNode;
     /** 渲染操作列按钮 */
     operateBtnRender?: (item: any) => OperateBtnProps;
     /** 对齐方式 */
@@ -54,7 +54,27 @@ export interface HeadDataProps {
     /** 宽度 */
     width?: string | number;
     /** 超出内容显示文字还是dom */
-    beyondText?: boolean,
+    beyondText?: boolean;
+    /** 排序,请求才有 */
+    orderNum?: number;
+
+    [name: string]: any;
+}
+
+/** 远程数据的表头显示列 */
+export interface HeadDataReqProps {
+    /** 宽度 */
+    width?: string | number;
+    /** 显示名 */
+    displayName?: string;
+    /** 是否显示过滤 */
+    filterFlag?: boolean;
+    /** 过滤是否单选 */
+    filterRadioFlag?: boolean;
+    /** 是否排序 */
+    orderFlag?: boolean;
+    /** 表头是否显示该字段 */
+    selectedFlag?: boolean;
 
     [name: string]: any;
 }
@@ -99,6 +119,8 @@ export interface TableHeadBodyPublicProps {
     showColumns?: 'inside' | false;
     /** 是否等分表格,出滚动条 */
     fixedTable?: boolean;
+    /** 是否具有固定列 */
+    fixedColumn?: boolean;
     /** 排序字段 */
     orderFieldArr?: string[];
     /** 排序方式 */
@@ -117,6 +139,12 @@ export interface TableProps extends TableHeadBodyPublicProps {
     className?: string;
     /** style */
     style?: React.CSSProperties;
+    /** 表格唯一id,用来存储数据做索引 */
+    tableKey?: string;
+    /** 过期时间/ 单位天 默认7天 */
+    expirationTime?: number;
+    /** 记住列,默认记住 */
+    rememberColumns?: boolean;
     /** 空状态属性 */
     emptyProps?: EmptyProps;
     /** 刷新表格 */
@@ -227,4 +255,22 @@ export interface ReqProps {
     data?: any;
 
     [name: string]: any;
+}
+
+/** 显示列LocalStorage item */
+export interface HeadLocalStorageItem {
+    /** 记住的列 */
+    headName: {
+        /** true显示,false在下拉里面 */
+        [name: string]: boolean;
+    };
+    /** 存储时间 */
+    storageTime: number;
+    /** 过期时间 */
+    validity: number;
+}
+
+/** 显示列LocalStorage */
+export interface HeadLocalStorage {
+    [name: string]: HeadLocalStorageItem
 }

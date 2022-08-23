@@ -1,6 +1,6 @@
 @import "../Styles/theme";
 
-.paraui-page-header {
+.#{$prefixCls}-page-header {
   width: 100%;
   height: 100%;
   font-family: $font-family;
@@ -13,7 +13,7 @@
   color: $D2;
 
   // 左侧
-  & > .paraui-page-header-left {
+  & > .page-header-left {
     white-space: nowrap;
     display: flex;
     justify-content: left;
@@ -140,7 +140,7 @@
   }
 
   // 右侧
-  .paraui-horizontal-meun-right {
+  .horizontal-meun-right {
     height: 100%;
     display: flex;
 
@@ -358,7 +358,7 @@
 }
 
 // 弹出菜单
-.paraui-horizontal-menu-popper {
+.#{$prefixCls}-horizontal-menu-popper {
   & .menu-item-popper, &.menu-item-popper {
     & > .menu-item-popper-content {
       color: $D2;
@@ -497,7 +497,7 @@
 }
 
 // 右边弹出菜单
-.paraui-horizontal-meun-right-popover {
+.#{$prefixCls}-horizontal-meun-right-popover {
   & .menu-popover-box {
     & > .menu-popover-item {
       height: 36px;

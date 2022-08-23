@@ -53,7 +53,6 @@ const ParaDrawer: FunctionComponent = () => {
                 </Button>
                 <Drawer onClose={onClose}
                         open={open}
-                        destroyOnClose={true}
                 >
                     <section style={{padding: 24}}>
                         <p>Some contents...</p>
@@ -93,6 +92,7 @@ const ParaDrawer: FunctionComponent = () => {
                         getContainer={false}
                         style={{position: 'absolute'}}
                         destroyOnClose={true}
+                        width={300}
                     >
                         <section style={{padding: 24}}>
                             <p>Some contents...</p>

@@ -16,6 +16,7 @@ import {reqFunc, ReqFuncProps} from "./util";
 import {ArrayToObject, Cancel} from "@paraview/lib";
 import useGlobalProps from "../Hooks/useGlobalProps";
 import useFormatMessage from "../GlobalContext/useFormatMessage";
+import {$prefixCls} from "../GlobalContext/constant";
 import localeJson from "../Selector/lang";
 import './index.scss';
 
@@ -214,7 +215,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
      * @param item 节点数据
      * @param bol 是否是搜索
      * */
-    const handNodeData = (item: SelectorAnyJson, bol?: boolean): SelectorAnyJson => {
+    const handNodeData = (item: SelectorAnyJson, bol: boolean): SelectorAnyJson => {
         let itemData: SelectorAnyJson = {
             key: item[rowKey],
             parentId: item[fieldConfigHand.parentId!],
@@ -232,16 +233,17 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             data: item
         }
         // 如果外部存在节点回调
-        if (props.handNodeInfo) itemData = props.handNodeInfo(itemData);
+        if (props.handNodeInfo) itemData = props.handNodeInfo(itemData, bol);
         return itemData;
     }
 
     /**
      * 转换树结构 记录原始数据,跟处理过的数据
      * @param arr 数据源
-     * @param bol true不生成树
+     * @param notTree true不生成树
+     * @param isSearch 是否搜索
      * */
-    const convertTree = (arr: SelectorAnyJson[], bol?: boolean) => {
+    const convertTree = (arr: SelectorAnyJson[], notTree: boolean, isSearch?: boolean) => {
         const handArr: SelectorAnyJson[] = [];
         const json: Record<string, SelectorAnyJson> = {};
         // 生成mappingd对象
@@ -249,7 +251,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             for (let i = 0, l = list.length; i < l; i++) {
                 const item: SelectorAnyJson = list[i];
                 const keyStr: string = item[rowKey];
-                const itemData: SelectorAnyJson = handNodeData(item);
+                const itemData: SelectorAnyJson = handNodeData(item, !!isSearch);
                 json[keyStr] = itemData;
                 const childrenName: string = fieldConfigHand.children!;
                 constData.current.jsonDataCopy[keyStr] = item; // 原始数据
@@ -266,7 +268,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             const keyStr: string = arrKey[i];
             const item: SelectorAnyJson = json[keyStr];
             const parentId: string = item.parentId || '';
-            if (bol) {
+            if (notTree) {
                 handArr.push(item);
                 continue;
             }
@@ -377,7 +379,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         const json = ArrayToObject(selectorFieldConfigHand.key!, handVal);
         constData.current.selectValueJson = json;
         setValueJsonCom(json);
-        setValueCom(handVal);
+        setValueCom([...handVal]);
     }
 
     /** 点击下级,添加面包屑 */
@@ -635,7 +637,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         if (onSearch) {
             setSearchLoading(true);
             const result = await onSearch(val);
-            const arr = convertTree(result || [], true);
+            const arr = convertTree(result || [], true, true);
             setSearchList(arr);
             setSearchLoading(false);
         }
@@ -683,11 +685,11 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
 
     // 处理className
     const handClass = () => {
-        let str: string = 'paraui-selector';
+        let str: string = `${$prefixCls}-selector`;
         if (className) str += ' ' + className;
-        if (layout) str += ' paraui-selector-' + layout;
-        if (selectMode) str += ' paraui-selector-' + selectMode;
-        if (disabled === true) str += ' paraui-selector-disabled';
+        if (layout) str += ` ${$prefixCls}-selector-${layout}`;
+        if (selectMode) str += ` ${$prefixCls}-selector-${selectMode}`;
+        if (disabled === true) str += ` ${$prefixCls}-selector-disabled`;
         return str;
     }
 

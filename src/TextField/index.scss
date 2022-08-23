@@ -1,6 +1,6 @@
 @import "../Styles/theme";
 
-.paraui-text-field {
+.#{$prefixCls}-text-field {
   font-family: $font-family;
   font-size: $small;
   font-weight: $normal;
@@ -176,12 +176,8 @@
     }
   }
 
-  // 存在清空按钮
-  &.text-field-clean-up {
-  }
-
   // 多行
-  &.text-field-multiline {
+  &.#{$prefixCls}-text-field-multiline {
     & > .text-field-content {
       & .text-field-content-within {
 
@@ -213,7 +209,7 @@
   }
 
   // 禁用
-  &.text-field-disabled {
+  &.#{$prefixCls}-text-field-disabled {
     & > .text-field-content {
       background-color: $B8;
 
@@ -256,7 +252,7 @@
   }
 
   // 错误样式
-  &.text-field-error {
+  &.#{$prefixCls}-text-field-error {
     & > .text-field-content {
       border-color: $C1 !important;
 
@@ -267,7 +263,7 @@
   }
 
   // 超出长度限制
-  &.text-field-limit {
+  &.#{$prefixCls}-text-field-limit {
     & > .text-field-content {
       border-color: $C1 !important;
 
@@ -278,7 +274,7 @@
   }
 
   // 存在长度限制
-  &.text-field-limit-length {
+  &.#{$prefixCls}-text-field-limit-length {
     & > .text-field-content {
       & > .text-field-content-within {
         & > .text-field-content-within-input {
@@ -291,14 +287,14 @@
   }
 
   // 得到焦点样式
-  &.text-field-focus {
+  &.#{$prefixCls}-text-field-focus {
     & > .text-field-content {
       border-color: $A5;
     }
   }
 
   // 小
-  &.text-field-small {
+  &.#{$prefixCls}-text-field-small {
     & > .text-field-content {
       height: 28px;
 
@@ -327,7 +323,7 @@
   }
 
   // 中
-  &.text-field-medium {
+  &.#{$prefixCls}-text-field-medium {
     & > .text-field-content {
       height: 32px;
 
@@ -356,7 +352,7 @@
   }
 
   // 大
-  &.text-field-large {
+  &.#{$prefixCls}-text-field-large {
     & > .text-field-content {
       height: 36px;
 
@@ -385,7 +381,7 @@
   }
 
   // 多文本可拖动
-  &.text-field-resize {
+  &.#{$prefixCls}-text-field-resize {
     & > .text-field-content {
       & > .text-field-content-within {
         & > .text-field-content-within-input {
@@ -399,8 +395,8 @@
 }
 
 // 下拉框搜索样式
-.paraui-text-field-select {
-  &.paraui-dropdown {
+.#{$prefixCls}-text-field-select {
+  &.#{$rcPrefixCls}-dropdown {
     & > .text-field-select-content {
       max-height: 300px;
       overflow: auto;
@@ -432,7 +428,7 @@
     }
 
     // 小
-    &.paraui-text-field-select-small {
+    &.#{$prefixCls}-text-field-select-small {
       & > .text-field-select-content {
         & > .text-field-select-content-item {
           line-height: 28px;
@@ -441,7 +437,7 @@
     }
 
     // 中
-    &.paraui-text-field-select-medium {
+    &.#{$prefixCls}-text-field-select-medium {
       & > .text-field-select-content {
         & > .text-field-select-content-item {
           line-height: 32px;
@@ -450,7 +446,7 @@
     }
 
     // 大
-    &.paraui-text-field-select-large {
+    &.#{$prefixCls}-text-field-select-large {
       & > .text-field-select-content {
         & > .text-field-select-content-item {
           line-height: 36px;
@@ -460,8 +456,8 @@
   }
 
   // 有下拉值
-  &.paraui-text-field-select-data {
-    &.paraui-tooltip {
+  &.#{$prefixCls}-text-field-select-data {
+    &.#{$rcPrefixCls}-tooltip {
       padding: 8px 0;
     }
   }

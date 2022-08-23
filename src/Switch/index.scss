@@ -5,7 +5,7 @@
 */
 @import "../Styles/theme";
 
-.paraui-switch {
+.#{$prefixCls}-switch {
   position: relative;
   display: inline-block;
   min-width: 32px;
@@ -35,7 +35,7 @@
     box-shadow: none;
   }
 
-  &-checked:focus {
+  &.#{$rcPrefixCls}-switch-checked:focus {
     box-shadow: none;
   }
 
@@ -43,14 +43,14 @@
     box-shadow: none;
   }
 
-  &-checked {
+  &.#{$rcPrefixCls}-switch-checked {
     &:before {
       background-color: $B4;
     }
   }
 
   &-loading,
-  &-disabled {
+  &.#{$rcPrefixCls}-switch-disabled {
     cursor: not-allowed;
     opacity: .4;
 
@@ -60,7 +60,7 @@
     }
   }
 
-  &-inner {
+  & .#{$rcPrefixCls}-switch-inner {
     display: block;
     margin: 0 7px 0 25px;
     color: $B10;
@@ -68,11 +68,11 @@
     transition: margin .2s;
   }
 
-  &-checked &-inner {
+  &.#{$rcPrefixCls}-switch-checked .#{$rcPrefixCls}-switch-inner {
     margin: 0 25px 0 7px;
   }
 
-  &-handle {
+  & .#{$rcPrefixCls}-switch-handle {
     position: absolute;
     top: 0;
     left: 0;
@@ -94,7 +94,7 @@
     }
   }
 
-  &-checked &-handle {
+  &.#{$rcPrefixCls}-switch-checked .#{$rcPrefixCls}-switch-handle {
     left: calc(100% - 18px);
 
     &::before {
@@ -103,28 +103,28 @@
   }
 
   &:not(&-disabled):active {
-    .paraui-switch-handle::before {
+    .#{$rcPrefixCls}-switch-handle::before {
       right: -30%;
       left: 0;
     }
 
-    &.paraui-switch-checked {
-      .paraui-switch-handle::before {
+    &.#{$rcPrefixCls}-switch-checked {
+      .#{$rcPrefixCls}-switch-handle::before {
         right: 0;
         left: -30%;
       }
     }
   }
 
-  &-loading-icon {
+  & .#{$rcPrefixCls}-switch-loading-icon {
     position: relative;
     top: 1px;
     color: $A5;
     vertical-align: top;
-    animation: loadingCircle 1s infinite linear;
+    animation: switchLoadingCircle 1s infinite linear;
   }
 
-  &-checked &-loading-icon {
+  &.#{$rcPrefixCls}-switch-checked .#{$rcPrefixCls}-switch-loading-icon {
     color: $B10;
   }
 
@@ -133,48 +133,46 @@
     height: 14px;
     line-height: 14px;
 
-    .paraui-switch-inner {
+    .#{$rcPrefixCls}-switch-inner {
       margin: 0 5px 0 18px;
       font-size: $small;
     }
 
-    .paraui-switch-handle {
+    .#{$rcPrefixCls}-switch-handle {
       width: 12px;
       height: 12px;
+      top: 3px;
+      left: 2px;
     }
 
-    .paraui-switch-loading-icon {
+    .#{$rcPrefixCls}-switch-loading-icon {
       top: 1.5px;
       font-size: 9px;
     }
 
-    &.paraui-switch-checked {
-      .paraui-switch-inner {
+    &.#{$rcPrefixCls}-switch-checked {
+      .#{$rcPrefixCls}-switch-inner {
         margin: 0 18px 0 5px;
       }
 
-      .paraui-switch-handle {
+      .#{$rcPrefixCls}-switch-handle {
         left: calc(100% - 12px - 2px);
       }
     }
   }
 
-  @keyframes loadingCircle {
+  @keyframes switchLoadingCircle {
     100% {
       transform: rotate(360deg);
     }
   }
 
-  &-compact {
-
-  }
-
 }
 
-.paraui-switch-label {
+.#{$prefixCls}-switch-label {
   display: inline-flex;
 
-  .paraui-switch-text {
+  .#{$rcPrefixCls}-switch-text {
     color: $D2;
     font-size: $small;
     font-weight: $normal;
@@ -184,7 +182,7 @@
     flex-direction: column-reverse;
     align-items: flex-start;
 
-    .paraui-switch-text {
+    .#{$rcPrefixCls}-switch-text {
       margin-bottom: 8px;
     }
   }
@@ -193,7 +191,7 @@
     flex-direction: column;
     align-items: flex-start;
 
-    .paraui-switch-text {
+    .#{$rcPrefixCls}-switch-text {
       margin-top: 8px;
       margin-bottom: 0;
     }
@@ -203,7 +201,7 @@
     flex-direction: row-reverse;
     align-items: center;
 
-    .paraui-switch-text {
+    .#{$rcPrefixCls}-switch-text {
       margin-right: 8px;
       margin-bottom: 0;
     }
@@ -213,7 +211,7 @@
     flex-direction: row;
     align-items: center;
 
-    .paraui-switch-text {
+    .#{$rcPrefixCls}-switch-text {
       margin-left: 8px;
       margin-bottom: 0;
     }

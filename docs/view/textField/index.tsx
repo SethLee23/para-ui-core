@@ -1,6 +1,7 @@
 import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import TextField from 'src/TextField';
+import {$prefixCls} from 'src/GlobalContext/constant';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import Users from "@para-ui/icons/Users";
@@ -75,7 +76,7 @@ const ParaTextField: FunctionComponent = () => {
     }
 
     return (
-        <div className={'paraui-text-field-demo paraui-form'}>
+        <div className={`paraui-text-field-demo ${$prefixCls}-form`}>
             <Title name={'输入框'}>代码演示</Title>
             <CodeBox
                 code={basicTextField}

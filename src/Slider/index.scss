@@ -6,7 +6,7 @@
 
 @import "../Styles/theme";
 
-.paraui-slider {
+.#{$prefixCls}-slider {
   position: relative;
   height: 8px;
   padding: 0;
@@ -16,240 +16,180 @@
   box-sizing: border-box;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 
-  & * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  & .#{$rcPrefixCls}-slider {
+    &-rail {
+      position: absolute;
+      width: 100%;
+      background-color: $B7;
+      height: 8px;
+      border-radius: 4px;
+    }
+
+    &-track {
+      position: absolute;
+      left: 0;
+      height: 8px;
+      border-radius: 4px;
+      background-color: $A5;
+    }
+
+    &-handle {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      margin-top: -4px;
+      border-radius: 50%;
+      border: solid 2px $A5;
+      background-color: $B10;
+      touch-action: pan-x;
+    }
+
+    &-handle-dragging {
+      border-color: $A5;
+      box-shadow: 0 0 5px $B4;
+      outline: 2px solid $B4;
+    }
+
+    &-handle:focus {
+      outline: none;
+    }
+
+    &-handle-click-focused:focus {
+      border-color: $A5;
+      box-shadow: unset;
+    }
+
+    &-handle:hover {
+      border-color: $A5;
+    }
+
+    &-handle:active {
+      border-color: $A5;
+      box-shadow: 0 0 5px $B4;
+      outline: 2px solid $B4;
+      cursor: grabbing;
+    }
+
+    &-mark {
+      position: absolute;
+      top: 18px;
+      left: 0;
+      width: 100%;
+      font-size: $smallest;
+    }
+
+    &-mark-text {
+      position: absolute;
+      display: inline-block;
+      vertical-align: middle;
+      text-align: center;
+      cursor: pointer;
+      color: #999;
+    }
+
+    &-mark-text-active {
+      color: #666;
+    }
+
+    &-step {
+      position: absolute;
+      width: 100%;
+      height: 8px;
+      background: transparent;
+    }
+
+    &-dot {
+      position: absolute;
+      bottom: -2px;
+      margin-left: -4px;
+      width: 12px;
+      height: 12px;
+      border: solid 2px $B6;
+      background-color: $B10;
+      cursor: pointer;
+      border-radius: 50%;
+      vertical-align: middle;
+    }
+
+    &-dot-active {
+      border-color: $A5;
+    }
+
+    &-dot-reverse {
+      margin-right: -4px;
+    }
   }
 
-  &-rail {
-    position: absolute;
-    width: 100%;
-    background-color: $B7;
-    height: 8px;
-    border-radius: 4px;
-  }
-
-  &-track {
-    position: absolute;
-    left: 0;
-    height: 8px;
-    border-radius: 4px;
-    background-color: $A5;
-  }
-
-  &-handle {
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    cursor: pointer;
-    margin-top: -4px;
-    border-radius: 50%;
-    border: solid 2px $A5;
-    background-color: $B10;
-    touch-action: pan-x;
-  }
-
-  &-handle-dragging {
-    border-color: $A5;
-    box-shadow: 0 0 5px $B4;
-    outline: 2px solid $B4;
-  }
-
-  &-handle:focus {
-    outline: none;
-  }
-
-  &-handle-click-focused:focus {
-    border-color: $A5;
-    box-shadow: unset;
-  }
-
-  &-handle:hover {
-    border-color: $A5;
-  }
-
-  &-handle:active {
-    border-color: $A5;
-    box-shadow: 0 0 5px $B4;
-    outline: 2px solid $B4;
-    cursor: grabbing;
-  }
-
-  &-mark {
-    position: absolute;
-    top: 18px;
-    left: 0;
-    width: 100%;
-    font-size: $smallest;
-  }
-
-  &-mark-text {
-    position: absolute;
-    display: inline-block;
-    vertical-align: middle;
-    text-align: center;
-    cursor: pointer;
-    color: #999;
-  }
-
-  &-mark-text-active {
-    color: #666;
-  }
-
-  &-step {
-    position: absolute;
-    width: 100%;
-    height: 8px;
-    background: transparent;
-  }
-
-  &-dot {
-    position: absolute;
-    bottom: -2px;
-    margin-left: -4px;
-    width: 12px;
-    height: 12px;
-    border: solid 2px $B6;
-    background-color: $B10;
-    cursor: pointer;
-    border-radius: 50%;
-    vertical-align: middle;
-  }
-
-  &-dot-active {
-    border-color: $A5;
-  }
-
-  &-dot-reverse {
-    margin-right: -4px;
-  }
-
-  &-disabled {
+  &.#{$rcPrefixCls}-slider-disabled {
     background-color: #e9e9e9;
   }
 
-  &-disabled &-track {
+  &.#{$rcPrefixCls}-slider-disabled .#{$rcPrefixCls}-slider-track {
     background-color: #ccc;
   }
 
-  &-disabled &-handle,
-  &-disabled &-dot {
+  &.#{$rcPrefixCls}-slider-disabled .#{$rcPrefixCls}-slider-handle,
+  &.#{$rcPrefixCls}-slider-disabled .#{$rcPrefixCls}-slider-dot {
     border-color: #ccc;
     box-shadow: none;
     background-color: $B10;
     cursor: not-allowed;
   }
 
-  &-disabled &-mark-text,
-  &-disabled &-dot {
+  &.#{$rcPrefixCls}-slider-disabled .#{$rcPrefixCls}-slider-mark-text,
+  &.#{$rcPrefixCls}-slider-disabled .#{$rcPrefixCls}-slider-dot {
     cursor: not-allowed !important;
   }
 
-  &-vertical {
+  &.#{$rcPrefixCls}-slider-vertical {
     width: 14px;
     height: 100%;
     padding: 0 5px;
   }
 
-  &-vertical &-rail {
+  &.#{$rcPrefixCls}-slider-vertical .#{$rcPrefixCls}-slider-rail {
     height: 100%;
     width: 4px;
   }
 
-  &-vertical &-track {
+  &.#{$rcPrefixCls}-slider-vertical .#{$rcPrefixCls}-slider-track {
     left: 5px;
     bottom: 0;
     width: 4px;
   }
 
-  &-vertical &-handle {
+  &.#{$rcPrefixCls}-slider-vertical .#{$rcPrefixCls}-slider-handle {
     margin-left: -6px;
     touch-action: pan-y;
   }
 
-  &-vertical &-mark {
+  &.#{$rcPrefixCls}-slider-vertical .#{$rcPrefixCls}-slider-mark {
     top: 0;
     left: 18px;
     height: 100%;
   }
 
-  &-vertical &-step {
+  &.#{$rcPrefixCls}-slider-vertical .#{$rcPrefixCls}-slider-step {
     height: 100%;
     width: 4px;
   }
 
-  &-vertical &-dot {
+  &.#{$rcPrefixCls}-slider-vertical .#{$rcPrefixCls}-slider-dot {
     left: 0px;
     margin-bottom: -4px;
   }
 
-  &-vertical &-dot:first-child {
+  &.#{$rcPrefixCls}-slider-vertical .#{$rcPrefixCls}-slider-dot:first-child {
     margin-bottom: -4px;
   }
 
-  &-vertical &-dot:last-child {
+  &.#{$rcPrefixCls}-slider-vertical .#{$rcPrefixCls}-slider-dot:last-child {
     margin-bottom: -4px;
   }
+}
 
-  &-tooltip-zoom-down-enter,
-  &-tooltip-zoom-down-appear {
-    animation-duration: 0.3s;
-    animation-fill-mode: both;
-    display: block !important;
-    animation-play-state: paused;
-  }
-
-  &-tooltip-zoom-down-leave {
-    animation-duration: 0.3s;
-    animation-fill-mode: both;
-    display: block !important;
-    animation-play-state: paused;
-  }
-
-  &-tooltip-zoom-down-enter#{&}-tooltip-zoom-down-enter-active,
-  &-tooltip-zoom-down-appear#{&}-tooltip-zoom-down-appear-active {
-    animation-name: rcSliderTooltipZoomDownIn;
-    animation-play-state: running;
-  }
-
-  &-tooltip-zoom-down-leave#{&}-tooltip-zoom-down-leave-active {
-    animation-name: rcSliderTooltipZoomDownOut;
-    animation-play-state: running;
-  }
-
-  &-tooltip-zoom-down-enter,
-  &-tooltip-zoom-down-appear {
-    transform: scale(0, 0);
-    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  &-tooltip-zoom-down-leave {
-    animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
-  }
-
-  @keyframes rcSliderTooltipZoomDownIn {
-    0% {
-      opacity: 0;
-      transform-origin: 50% 100%;
-      transform: scale(0, 0);
-    }
-    100% {
-      transform-origin: 50% 100%;
-      transform: scale(1, 1);
-    }
-  }
-  @keyframes rcSliderTooltipZoomDownOut {
-    0% {
-      transform-origin: 50% 100%;
-      transform: scale(1, 1);
-    }
-    100% {
-      opacity: 0;
-      transform-origin: 50% 100%;
-      transform: scale(0, 0);
-    }
-  }
-
+.#{$rcPrefixCls}-slider {
   &-tooltip {
     position: absolute;
     display: block;
@@ -262,17 +202,8 @@
     -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   }
 
-  &-tooltip * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-  }
-
   &-tooltip-hidden {
     display: none;
-  }
-
-  &-tooltip-placement-top {
-    //padding: 4px 0 8px 0;
   }
 
   &-tooltip-inner {
@@ -306,4 +237,63 @@
     border-top-color: #6c6c6c;
   }
 
+  &-tooltip-zoom-down-enter,
+  &-tooltip-zoom-down-appear {
+    animation-duration: 0.3s;
+    animation-fill-mode: both;
+    display: block !important;
+    animation-play-state: paused;
+  }
+
+  &-tooltip-zoom-down-leave {
+    animation-duration: 0.3s;
+    animation-fill-mode: both;
+    display: block !important;
+    animation-play-state: paused;
+  }
+
+  &-tooltip-zoom-down-enter#{&}-tooltip-zoom-down-enter-active,
+  &-tooltip-zoom-down-appear#{&}-tooltip-zoom-down-appear-active {
+    animation-name: sliderTooltipZoomDownIn;
+    animation-play-state: running;
+  }
+
+  &-tooltip-zoom-down-leave#{&}-tooltip-zoom-down-leave-active {
+    animation-name: sliderTooltipZoomDownOut;
+    animation-play-state: running;
+  }
+
+  &-tooltip-zoom-down-enter,
+  &-tooltip-zoom-down-appear {
+    transform: scale(0, 0);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  &-tooltip-zoom-down-leave {
+    animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+  }
+
+  @keyframes sliderTooltipZoomDownIn {
+    0% {
+      opacity: 0;
+      transform-origin: 50% 100%;
+      transform: scale(0, 0);
+    }
+    100% {
+      transform-origin: 50% 100%;
+      transform: scale(1, 1);
+    }
+  }
+  @keyframes sliderTooltipZoomDownOut {
+    0% {
+      transform-origin: 50% 100%;
+      transform: scale(1, 1);
+    }
+    100% {
+      opacity: 0;
+      transform-origin: 50% 100%;
+      transform: scale(0, 0);
+    }
+  }
 }
+

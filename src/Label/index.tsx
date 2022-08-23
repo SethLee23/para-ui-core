@@ -5,11 +5,14 @@
  */
 import React, {FunctionComponent, ReactNode} from 'react';
 import Help from '../Help';
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface LabelTooltipProps {
     /** 样式class */
     className?: string;
+    /** 帮组className */
+    helpClassName?: string;
     /** 样式 */
     style?: React.CSSProperties;
     /** 配置提示信息 */
@@ -51,6 +54,7 @@ export interface LabelProps extends LabelTooltipProps {
 const Label: FunctionComponent<LabelProps> = (props: LabelProps) => {
     const {
         className,
+        helpClassName,
         style,
         label,
         labelSign,
@@ -64,9 +68,9 @@ const Label: FunctionComponent<LabelProps> = (props: LabelProps) => {
 
     // 处理class
     const handClass = (): string => {
-        let str: string = 'paraui-label';
-        if (tooltipType) str += ' paraui-label-' + tooltipType;
-        if (tooltip) str += ' paraui-label-tooltip';
+        let str: string = $prefixCls + '-label';
+        if (tooltipType) str += ` ${$prefixCls}-label-${tooltipType}`;
+        if (tooltip) str += ` ${$prefixCls}-label-tooltip`;
         if (className) str += ' ' + className;
         return str;
     }
@@ -78,12 +82,13 @@ const Label: FunctionComponent<LabelProps> = (props: LabelProps) => {
                 tooltipType === 'icon' && (
                     <label className={handClass()} style={style}>
                         <>{label}</>
-                        {required && <span className="paraui-label-required">*</span>}
+                        {required && <span className="label-required">*</span>}
                         {labelSign && <span>{labelSign}</span>}
                         {tooltip && <Help
                             title={tooltip}
                             placement={placement}
                             arrow={arrow}
+                            className={helpClassName}
                         >{tooltipIcon}</Help>}
                     </label>
                 )
@@ -95,10 +100,11 @@ const Label: FunctionComponent<LabelProps> = (props: LabelProps) => {
                         title={tooltip || ''}
                         placement={placement}
                         arrow={arrow}
+                        className={helpClassName}
                     >
                         <label className={handClass()} style={style}>
                             <>{label}</>
-                            {required && <span className="paraui-label-required">*</span>}
+                            {required && <span className="label-required">*</span>}
                             {labelSign && <span>{labelSign}</span>}
                         </label>
                     </Help>

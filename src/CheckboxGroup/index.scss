@@ -1,47 +1,48 @@
 @import "../Styles/theme";
 
-.paraui-check-box-group {
+.#{$prefixCls}-checkbox-group {
   font-family: $font-family;
   font-size: $small;
   font-weight: $normal;
   width: 100%;
 
-  & > .check-box-group-content {
-    line-height: 0;
+  & > .checkbox-group-label {
+    margin-bottom: 4px;
   }
 
-  &.check-box-group-column {
-    & > .check-box-group-content {
+  & > .checkbox-group-content {
+    line-height: 0;
+
+    & > .#{$prefixCls}-checkbox {
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+  }
+
+  &.#{$prefixCls}-checkbox-group-column {
+    & > .checkbox-group-content {
       display: flex;
       flex-direction: column;
-
-      & > .paraui-check-box {
-        margin-bottom: 8px;
-
-        &:last-child {
-          margin-bottom: 0;
-        }
-      }
     }
   }
 
   // 错误
-  &.check-box-group-error {
+  &.#{$prefixCls}-checkbox-group-error {
 
   }
 
   // 小
-  &.check-box-group-small {
+  &.#{$prefixCls}-checkbox-group-small {
 
   }
 
   // 中
-  &.check-box-group-medium {
+  &.#{$prefixCls}-checkbox-group-medium {
 
   }
 
   // 大
-  &.check-box-group-large {
+  &.#{$prefixCls}-checkbox-group-large {
 
   }
 }

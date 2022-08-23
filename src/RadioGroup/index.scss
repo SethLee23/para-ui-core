@@ -1,46 +1,47 @@
 @import "../Styles/theme";
 
-.paraui-radio-group {
+.#{$prefixCls}-radio-group {
   font-family: $font-family;
   font-size: $small;
   font-weight: $normal;
   width: 100%;
 
-  & > .radio-group-content {
-    line-height: 0;
+  & > .radio-group-label {
+    margin-bottom: 4px;
   }
 
-  &.radio-group-column {
+  & > .radio-group-content {
+    line-height: 0;
+
+    & > .#{$prefixCls}-radio {
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+  }
+
+  &.#{$prefixCls}-radio-group-column {
     & > .radio-group-content {
       display: flex;
       flex-direction: column;
-
-      & > .paraui-radio {
-        margin-bottom: 8px;
-
-        &:last-child {
-          margin-bottom: 0;
-        }
-      }
     }
   }
 
   // 错误
-  &.radio-group-error {
+  &.#{$prefixCls}-radio-group-error {
   }
 
   // 小
-  &.radio-group-small {
+  &.#{$prefixCls}-radio-group-small {
 
   }
 
   // 中
-  &.radio-group-medium {
+  &.#{$prefixCls}-radio-group-medium {
 
   }
 
   // 大
-  &.radio-group-large {
+  &.#{$prefixCls}-radio-group-large {
 
   }
 }

@@ -1,6 +1,6 @@
 @import "../Styles/theme";
 
-.paraui-table {
+.#{$prefixCls}-table {
   width: 100%;
   height: 100%;
   display: inline-block;
@@ -10,9 +10,67 @@
   font-size: $small;
   font-weight: $normal;
 
+  // 等分表格
+  &.#{$prefixCls}-table-fixed-table {
+    & > .table-contain {
+      & > table {
+        table-layout: fixed;
+      }
+    }
+  }
+
+  // 固定列
+  &.#{$prefixCls}-table-fixed-cloumn {
+    & > .table-contain {
+      & > table {
+        // 复选框
+        & .table-checkbox {
+          left: 0;
+        }
+
+        // 单选框
+        & .table-radio {
+          left: 0;
+        }
+
+        // 展开
+        & .table-expandable {
+          left: 0;
+        }
+      }
+    }
+
+    // 存在单选表格
+    &.#{$prefixCls}-table-radio {
+      // 有复选
+      &.#{$prefixCls}-table-check {
+        & .table-radio {
+          left: 48px;
+        }
+      }
+    }
+
+    // 存在嵌套表格
+    &.#{$prefixCls}-table-expandable {
+      // 有复选
+      &.#{$prefixCls}-table-check {
+        & .table-expandable {
+          left: 48px;
+        }
+
+        // 有单选
+        &.#{$prefixCls}-table-radio {
+          & .table-expandable {
+            left: 80px;
+          }
+        }
+      }
+    }
+  }
+
   // 暂无数据
-  &.paraui-table-no-data {
-    & > .paraui-table-container {
+  &.#{$prefixCls}-table-no-data {
+    & > .table-container {
       & > table {
         height: 100%;
       }
@@ -20,38 +78,11 @@
   }
 
   // 请求中
-  &.paraui-table-load {
-    &.paraui-table-no-data {
-      & > .paraui-table-container {
+  &.#{$prefixCls}-table-load {
+    &.#{$prefixCls}-table-no-data {
+      & > .table-container {
         & > table {
           height: auto;
-        }
-      }
-    }
-  }
-
-  // 存在单选表格
-  &.paraui-table-radio {
-    // 有复选
-    &.paraui-table-check {
-      & .table-radio {
-        left: 48px;
-      }
-    }
-  }
-
-  // 存在嵌套表格
-  &.paraui-table-expandable {
-    // 有复选
-    &.paraui-table-check {
-      & .table-expandable {
-        left: 48px;
-      }
-
-      // 有单选
-      &.paraui-table-radio {
-        & .table-expandable {
-          left: 80px;
         }
       }
     }
@@ -66,8 +97,6 @@
 
       // 复选框
       & .table-checkbox {
-        left: 0;
-
         & > label {
           vertical-align: middle;
         }
@@ -81,8 +110,6 @@
 
       // 单选框
       & .table-radio {
-        left: 0;
-
         & > label {
           vertical-align: middle;
         }
@@ -96,8 +123,6 @@
 
       // 展开
       & .table-expandable {
-        left: 0;
-
         & > svg {
           vertical-align: middle;
         }
@@ -126,14 +151,13 @@
           line-height: 49px;
           position: relative;
           padding: 0 8px;
+          display: flex;
 
+          // 表头文字
           & > .table-header-title {
-            height: 100%;
-
-            & > span {
-              height: 100%;
-              display: inline-block;
-            }
+            max-width: 100%;
+            padding-right: 8px;
+            display: flex;
 
             & > .table-header-title-label {
               width: 100%;
@@ -141,15 +165,31 @@
               font-weight: 700;
               font-size: $small;
             }
+          }
 
-            & > .table-sort-svg {
-              line-height: 0;
-              width: 12px;
-              margin-left: 5px;
-              white-space: pre-wrap;
-              vertical-align: top;
-              height: inherit;
-              padding-top: 15px;
+          // 排序
+          & > .table-sort-svg {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            & > span {
+              width: 20px;
+              height: 20px;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              align-items: center;
+              cursor: pointer;
+              border-radius: 2px;
+
+              &:hover {
+                background-color: $Z3;
+
+                & > svg {
+                  color: $A5;
+                }
+              }
 
               & > svg {
                 font-size: 12px;
@@ -158,78 +198,101 @@
 
               & > .up-svg {
                 position: relative;
+                top: 2px;
               }
 
               & > .down-svg {
                 position: relative;
-                top: -5px
+                top: -3px;
               }
             }
           }
 
           // 筛选
           & > .table-header-filter {
-            position: absolute;
-            right: 0;
-            top: 0;
-            cursor: pointer;
-            width: 28px;
-            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-            &.table-header-filter-select {
+            & > span {
+              width: 20px;
+              height: 20px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              position: relative;
+              cursor: pointer;
+              border-radius: 2px;
+
+              &:hover {
+                background-color: $Z3;
+
+                & > svg {
+                  color: $A5;
+                }
+              }
+
               & > svg {
-                color: $A5;
+                font-size: 14px;
+                color: $D2;
               }
             }
+
 
             &.table-header-filter-show {
-              background-color: $B5;
-
-              & > svg {
-                color: $A5;
+              & > span {
+                & > svg {
+                  color: $A5;
+                }
               }
             }
 
-            &:hover {
-              background-color: $Z3;
+            &.table-header-filter-select {
 
-              & > svg {
-                color: $A5;
+              & > span {
+                & > svg {
+                  color: $A5;
+                }
+
+                &:after {
+                  position: absolute;
+                  width: 4px;
+                  height: 4px;
+                  border-radius: 50%;
+                  background-color: $C1;
+                  content: '';
+                  right: 3px;
+                  top: 2px;
+                }
               }
-            }
-
-            & > svg {
-              font-size: 14px;
-              color: $D2;
-              margin-left: 7px;
-              position: relative;
-              top: 2px;
             }
           }
 
-          // 排序
+          // 存在排序
           &.table-header-box-sort {
-            cursor: pointer;
-
             & > .table-header-title {
-              & > .table-header-title-label {
-                max-width: calc(100% - 18px);
-                width: auto;
-              }
+              max-width: calc(100% - 20px);
             }
           }
 
-          // 过滤
+          // 存在筛选
           &.table-header-box-filter {
             & > .table-header-title {
-              margin-right: 18px;
+              max-width: calc(100% - 20px);
+            }
+          }
+
+          // 存在排序/存在筛选
+          &.table-header-box-sort.table-header-box-filter {
+            & > .table-header-title {
+              max-width: calc(100% - 40px);
             }
           }
 
           // 升序
           &.table-header-box-sort-asc {
-            & > .table-header-title {
-              & > .table-sort-svg {
+            & > .table-sort-svg {
+              & > span {
                 & > .up-svg {
                   color: $A5;
                 }
@@ -239,8 +302,8 @@
 
           // 降序
           &.table-header-box-sort-desc {
-            & > .table-header-title {
-              & > .table-sort-svg {
+            & > .table-sort-svg {
+              & > span {
                 & > .down-svg {
                   color: $A5;
                 }
@@ -260,6 +323,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            width: 55px;
 
             & > svg {
               font-size: 24px;
@@ -293,8 +357,16 @@
           width: 32px;
           padding: 0;
 
+          & > .table-header-box {
+            width: 32px;
+          }
+
           &:first-child {
             width: 48px;
+
+            & > .table-header-box {
+              width: 48px;
+            }
           }
         }
       }
@@ -306,7 +378,6 @@
           tr {
             td {
               max-width: 240px;
-              color: $D2;
             }
           }
         }
@@ -316,6 +387,7 @@
 
           td {
             background-color: white;
+            color: $D2;
           }
 
           &:nth-of-type(2n) {
@@ -411,7 +483,7 @@
   }
 
   // 分页
-  & > .paraui-table-pagination {
+  & > .table-pagination {
     width: 100%;
     height: 60px;
     padding-right: 10px;
@@ -421,7 +493,7 @@
   }
 
   // 有分页
-  &.table-pagination {
+  &.#{$prefixCls}-table-pagination {
     & > .table-contain {
       height: calc(100% - 60px);
     }
@@ -435,13 +507,13 @@
   }
 
   // 显示列在表头
-  &.table-columns-inside {
+  &.#{$prefixCls}-table-columns-inside {
   }
 }
 
 // 表头显示列
-.paraui-table-show-colums-popover {
-  & > .paraui-popover-content {
+.#{$prefixCls}-table-show-colums-popover {
+  & > .#{$rcPrefixCls}-popover-content {
     width: 200px;
 
     & .show-colums-select {
@@ -477,7 +549,7 @@
             }
 
             & > label {
-              .paraui-checkbox-box-inner {
+              .checkbox-box-inner {
                 border-color: $A5;
               }
             }
@@ -489,7 +561,7 @@
             }
 
             & > label {
-              .paraui-checkbox-box-inner {
+              .checkbox-box-inner {
                 border-color: $A5;
               }
             }
@@ -537,8 +609,8 @@
 }
 
 // 过滤
-.paraui-filter-popover {
-  & > .paraui-popover-content {
+.#{$prefixCls}-filter-popover {
+  & > .#{$rcPrefixCls}-popover-content {
     width: 200px;
 
     & .filter-select {
@@ -574,7 +646,7 @@
             }
 
             & > label {
-              .rc-checkbox-inner {
+              .checkbox-box-inner {
                 border-color: $A5;
               }
             }
@@ -586,7 +658,7 @@
             }
 
             & > label {
-              .rc-checkbox-inner {
+              .checkbox-box-inner {
                 border-color: $A5;
               }
             }

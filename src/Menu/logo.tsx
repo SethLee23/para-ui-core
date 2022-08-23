@@ -26,9 +26,9 @@ export const Logo: FunctionComponent<LogoProps> = (props: LogoProps) => {
      * @return class名
      */
     const handClass = (): string => {
-        let str: string = 'logo paraui-logo';
+        let str: string = 'menu-logo';
         if (className) str += ' ' + className;
-        if (!expansion) str += ' logo-shrink';
+        if (!expansion) str += ' menu-logo-shrink';
         return str;
     }
 

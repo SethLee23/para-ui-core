@@ -1,48 +1,30 @@
 @import "../Styles/theme";
 
-.paraui-form-item {
+.#{$prefixCls}-form-item {
   font-family: $font-family;
   font-size: $small;
   font-weight: $normal;
 
-  & .para-form-label {
+  &.#{$prefixCls}-form-item-checkGroup, &.#{$prefixCls}-form-item-radioGroup {
+    & .form-label {
+      .form-labe-text {
+        margin-bottom: 4px;
+      }
+    }
+  }
+
+  & .form-label {
     display: inline-block;
   }
 
-  & .para-form-edit {
-    &>div {
+  & .form-edit {
+    & > div {
       padding: 0;
       width: 100%;
-      .paraui-helper-text{
-        display: none;
-      }
-    }
-    &-snack{
-      &>div {
-        .paraui-helper-text{
-          display: block;
-        }
-      }
-    }
-
-    .paraui-input-number {
-      .paraui-text-field {
-        padding: 0px;
-      }
-    }
-
-    .paraui-check-box-group,
-    .paraui-radio-group {
-      &>label {
-        display: none;
-      }
-
-      &>div {
-        margin-top: 4px;
-      }
     }
   }
-  & .para-form-content-vertical {
+
+  & .form-content-vertical {
     display: inline-block;
     width: 100%;
   }

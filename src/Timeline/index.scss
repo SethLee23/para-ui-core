@@ -5,195 +5,176 @@
 */
 @import "../Styles/theme";
 
-.paraui-timeline {
+.#{$prefixCls}-timeline {
   color: $D1;
   font-size: $small;
   line-height: 1.5715;
   list-style: none;
-}
 
-.paraui-timeline-item {
-  position: relative;
-  margin: 0;
-  min-height: 70px;
-  padding-bottom: 20px;
-  font-size: $small;
-  list-style: none;
+  .#{$rcPrefixCls}-timeline-item {
+    position: relative;
+    margin: 0;
+    min-height: 70px;
+    padding-bottom: 20px;
+    font-size: $small;
+    list-style: none;
 
-  &-disabled {
-    .paraui-timeline-item-head {
-      &:not(.paraui-timeline-item-head-custom) {
-        background-color: $B6;
+    &-disabled {
+      .#{$rcPrefixCls}-timeline-item-head {
+        &:not(.#{$rcPrefixCls}-timeline-item-head-custom) {
+          background-color: $B6;
+        }
+
+        svg {
+          color: $B6;
+        }
       }
 
-      .paraui-icon {
-        color: $B6;
+      .#{$rcPrefixCls}-timeline-item-content {
+        color: $D3;
       }
-    }
-
-    .paraui-timeline-item-content {
-      color: $D3;
     }
   }
+
+  .#{$rcPrefixCls}-timeline-item-tail {
+    position: absolute;
+    top: 16px;
+    bottom: 8px;
+    left: 3.5px;
+    border-left: 1px solid $B7;
+  }
+
+  .#{$rcPrefixCls}-timeline-item-pending .#{$rcPrefixCls}-timeline-item-head {
+    font-size: $smallest;
+    background-color: transparent;
+  }
+
+  .#{$rcPrefixCls}-timeline-item-pending .#{$rcPrefixCls}-timeline-item-tail {
+    display: none;
+  }
+
+  .#{$rcPrefixCls}-timeline-item-head {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: $A5;
+    border-radius: 100px;
+  }
+
+  .#{$rcPrefixCls}-timeline-item-head-custom {
+    position: absolute;
+    top: 5.5px;
+    left: 5px;
+    width: auto;
+    height: auto;
+    margin-top: 0;
+    padding: 3px 1px;
+    line-height: 1;
+    text-align: center;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    transform: translate(-50%, -50%);
+  }
+
+  .#{$rcPrefixCls}-timeline-item-content {
+    position: relative;
+    top: -7px;
+    margin: 0 0 0 22px;
+    word-break: break-word;
+  }
+
+  .#{$rcPrefixCls}-timeline-item-last > .#{$rcPrefixCls}-timeline-item-tail {
+    display: none;
+  }
+
+  .#{$rcPrefixCls}-timeline-item-last > .#{$rcPrefixCls}-timeline-item-content {
+    min-height: 48px;
+  }
+
 }
 
-.paraui-timeline-item-tail {
-  position: absolute;
-  top: 16px;
-  bottom: 8px;
-  left: 3.5px;
-  border-left: 1px solid $B7;
-}
-
-.paraui-timeline-item-pending .paraui-timeline-item-head {
-  font-size: $smallest;
-  background-color: transparent;
-}
-
-.paraui-timeline-item-pending .paraui-timeline-item-tail {
-  display: none;
-}
-
-.paraui-timeline-item-head {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background-color: $A5;
-  border-radius: 100px;
-}
-
-//
-//.paraui-timeline-item-head-blue {
-//  color: #1890ff;
-//  border-color: #1890ff;
-//}
-//
-//.paraui-timeline-item-head-red {
-//  color: #ff4d4f;
-//  border-color: #ff4d4f;
-//}
-//
-//.paraui-timeline-item-head-green {
-//  color: #52c41a;
-//  border-color: #52c41a;
-//}
-//
-//.paraui-timeline-item-head-gray {
-//  color: rgba(0, 0, 0, 0.25);
-//  border-color: rgba(0, 0, 0, 0.25);
-//}
-
-.paraui-timeline-item-head-custom {
-  position: absolute;
-  top: 5.5px;
-  left: 5px;
-  width: auto;
-  height: auto;
-  margin-top: 0;
-  padding: 3px 1px;
-  line-height: 1;
-  text-align: center;
-  border: 0;
-  border-radius: 0;
-  background-color: transparent;
-  transform: translate(-50%, -50%);
-}
-
-.paraui-timeline-item-content {
-  position: relative;
-  top: -7px;
-  margin: 0 0 0 22px;
-  word-break: break-word;
-}
-
-.paraui-timeline-item-last > .paraui-timeline-item-tail {
-  display: none;
-}
-
-.paraui-timeline-item-last > .paraui-timeline-item-content {
-  min-height: 48px;
-}
-
-.paraui-timeline.paraui-timeline-alternate .paraui-timeline-item-tail,
-.paraui-timeline.paraui-timeline-right .paraui-timeline-item-tail,
-.paraui-timeline.paraui-timeline-label .paraui-timeline-item-tail,
-.paraui-timeline.paraui-timeline-alternate .paraui-timeline-item-head,
-.paraui-timeline.paraui-timeline-right .paraui-timeline-item-head,
-.paraui-timeline.paraui-timeline-label .paraui-timeline-item-head,
-.paraui-timeline.paraui-timeline-alternate .paraui-timeline-item-head-custom,
-.paraui-timeline.paraui-timeline-right .paraui-timeline-item-head-custom,
-.paraui-timeline.paraui-timeline-label .paraui-timeline-item-head-custom {
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-alternate .#{$rcPrefixCls}-timeline-item-tail,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-right .#{$rcPrefixCls}-timeline-item-tail,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-label .#{$rcPrefixCls}-timeline-item-tail,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-alternate .#{$rcPrefixCls}-timeline-item-head,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-right .#{$rcPrefixCls}-timeline-item-head,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-label .#{$rcPrefixCls}-timeline-item-head,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-alternate .#{$rcPrefixCls}-timeline-item-head-custom,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-right .#{$rcPrefixCls}-timeline-item-head-custom,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-label .#{$rcPrefixCls}-timeline-item-head-custom {
   left: 50%;
 }
 
-.paraui-timeline.paraui-timeline-alternate .paraui-timeline-item-head,
-.paraui-timeline.paraui-timeline-right .paraui-timeline-item-head,
-.paraui-timeline.paraui-timeline-label .paraui-timeline-item-head {
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-alternate .#{$rcPrefixCls}-timeline-item-head,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-right .#{$rcPrefixCls}-timeline-item-head,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-label .#{$rcPrefixCls}-timeline-item-head {
   margin-left: -4px;
 }
 
-.paraui-timeline.paraui-timeline-alternate .paraui-timeline-item-head-custom,
-.paraui-timeline.paraui-timeline-right .paraui-timeline-item-head-custom,
-.paraui-timeline.paraui-timeline-label .paraui-timeline-item-head-custom {
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-alternate .#{$rcPrefixCls}-timeline-item-head-custom,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-right .#{$rcPrefixCls}-timeline-item-head-custom,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-label .#{$rcPrefixCls}-timeline-item-head-custom {
   margin-left: 1px;
 }
 
-.paraui-timeline.paraui-timeline-alternate .paraui-timeline-item-left .paraui-timeline-item-content,
-.paraui-timeline.paraui-timeline-right .paraui-timeline-item-left .paraui-timeline-item-content,
-.paraui-timeline.paraui-timeline-label .paraui-timeline-item-left .paraui-timeline-item-content {
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-alternate .#{$rcPrefixCls}-timeline-item-left .#{$rcPrefixCls}-timeline-item-content,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-right .#{$rcPrefixCls}-timeline-item-left .#{$rcPrefixCls}-timeline-item-content,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-label .#{$rcPrefixCls}-timeline-item-left .#{$rcPrefixCls}-timeline-item-content {
   left: calc(50% - 4px);
   width: calc(50% - 14px);
   text-align: left;
 }
 
-.paraui-timeline.paraui-timeline-alternate .paraui-timeline-item-right .paraui-timeline-item-content,
-.paraui-timeline.paraui-timeline-right .paraui-timeline-item-right .paraui-timeline-item-content,
-.paraui-timeline.paraui-timeline-label .paraui-timeline-item-right .paraui-timeline-item-content {
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-alternate .#{$rcPrefixCls}-timeline-item-right .#{$rcPrefixCls}-timeline-item-content,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-right .#{$rcPrefixCls}-timeline-item-right .#{$rcPrefixCls}-timeline-item-content,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-label .#{$rcPrefixCls}-timeline-item-right .#{$rcPrefixCls}-timeline-item-content {
   width: calc(50% - 12px);
   margin: 0;
   text-align: right;
 }
 
-.paraui-timeline.paraui-timeline-right .paraui-timeline-item-right .paraui-timeline-item-tail,
-.paraui-timeline.paraui-timeline-right .paraui-timeline-item-right .paraui-timeline-item-head,
-.paraui-timeline.paraui-timeline-right .paraui-timeline-item-right .paraui-timeline-item-head-custom {
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-right .#{$rcPrefixCls}-timeline-item-right .#{$rcPrefixCls}-timeline-item-tail,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-right .#{$rcPrefixCls}-timeline-item-right .#{$rcPrefixCls}-timeline-item-head,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-right .#{$rcPrefixCls}-timeline-item-right .#{$rcPrefixCls}-timeline-item-head-custom {
   left: calc(100% - 4px - 2px);
 }
 
-.paraui-timeline.paraui-timeline-right .paraui-timeline-item-right .paraui-timeline-item-content {
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-right .#{$rcPrefixCls}-timeline-item-right .#{$rcPrefixCls}-timeline-item-content {
   width: calc(100% - 18px);
 }
 
-.paraui-timeline.paraui-timeline-pending .paraui-timeline-item-last .paraui-timeline-item-tail {
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-pending .#{$rcPrefixCls}-timeline-item-last .#{$rcPrefixCls}-timeline-item-tail {
   display: block;
   height: calc(100% - 14px);
   border-left: 2px dotted #f0f0f0;
 }
 
-.paraui-timeline.paraui-timeline-reverse .paraui-timeline-item-last .paraui-timeline-item-tail {
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-reverse .#{$rcPrefixCls}-timeline-item-last .#{$rcPrefixCls}-timeline-item-tail {
   display: none;
 }
 
-.paraui-timeline.paraui-timeline-reverse .paraui-timeline-item-pending .paraui-timeline-item-tail {
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-reverse .#{$rcPrefixCls}-timeline-item-pending .#{$rcPrefixCls}-timeline-item-tail {
   top: 15px;
   display: block;
   height: calc(100% - 15px);
   border-left: 2px dotted #f0f0f0;
 }
 
-.paraui-timeline.paraui-timeline-reverse .paraui-timeline-item-pending .paraui-timeline-item-content {
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-reverse .#{$rcPrefixCls}-timeline-item-pending .#{$rcPrefixCls}-timeline-item-content {
   min-height: 48px;
 }
 
-.paraui-timeline.paraui-timeline-label .paraui-timeline-item-label {
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-label .#{$rcPrefixCls}-timeline-item-label {
   position: absolute;
   top: -7.001px;
   width: calc(50% - 12px);
   text-align: right;
 }
 
-.paraui-timeline.paraui-timeline-label .paraui-timeline-item-right .paraui-timeline-item-label {
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-label .#{$rcPrefixCls}-timeline-item-right .#{$rcPrefixCls}-timeline-item-label {
   left: calc(50% + 14px);
   width: calc(50% - 14px);
   text-align: left;
 }
+

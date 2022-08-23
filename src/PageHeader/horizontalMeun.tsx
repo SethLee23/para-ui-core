@@ -10,6 +10,7 @@ import * as iconList from "@para-ui/icons";
 import More from "@para-ui/icons/More";
 import {DeepClone, UUID} from '@paraview/lib';
 import {MenuListProps, MenuChildrenProps} from './interface';
+import {$prefixCls} from '../GlobalContext/constant';
 
 // 弹出菜单
 const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildrenProps) => {
@@ -204,7 +205,7 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
 
 export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuListProps) => {
     const {
-        list = [],
+        list,
         selectMenu = '',
         onClickMenu,
         className,
@@ -226,7 +227,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
     }, [selectMenu])
 
     useEffect(() => {
-        handList(list);
+        handList(list || []);
         changeSize();
         window.addEventListener("resize", changeSize);
         return () => {
@@ -240,7 +241,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
         clearTimeout(timerJson.timerResize);
         handleCloseMore();
         timerJson.timerResize = setTimeout(() => {
-            setMorePos(list.length);
+            setMorePos((list || []).length);
             handMultiline();
         }, 100)
     }
@@ -251,7 +252,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
      */
     const handMultiline = (index?: any) => {
         if (index === null || index === 0) return;
-        if (index === undefined) index = list.length;
+        if (index === undefined) index = (list || []).length;
         const boxDom: any = document.querySelector('.' + classOne);
         if (!boxDom) return;
         if (boxDom.scrollHeight > boxDom.clientHeight) {
@@ -261,7 +262,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
             handMultiline(num);
         } else {
             // 一行
-            if (list.length <= index) handleCloseMore();
+            if ((list || []).length <= index) handleCloseMore();
         }
     }
 
@@ -419,8 +420,8 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
     const mouseOverFuncMore = (e: any) => {
         clearTimeout(timerJson.leaveTimer);
         let childListHand: MenuListProps[] = [];
-        for (let i = Number(morePos), l = list.length; i < l; i++) {
-            childListHand.push(list[i]);
+        for (let i = Number(morePos), l = (list || []).length; i < l; i++) {
+            childListHand.push((list || [])[i]);
         }
         setOpenChildIndex(morePos);
         setChildPos(e.target);
@@ -448,7 +449,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
     return (
         <div className={handClass()}>
             {
-                list.map((item: MenuChildrenProps, index: number) => {
+                (list || []).map((item: MenuChildrenProps, index: number) => {
                     if (morePos !== null && morePos <= index) return null;
                     const icon: any = handIcon(item);
                     const arrow: any = handArrow(item);
@@ -458,7 +459,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
                             trigger={'hover'}
                             placement={"bottom-start"}
                             content={MenuItemPopperMemo}
-                            overlayClassName={'paraui-horizontal-menu-popper'}
+                            overlayClassName={$prefixCls + '-horizontal-menu-popper'}
                             onVisibleChange={onVisibleChange}
                             key={index}
                         >
@@ -484,14 +485,14 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
             {/* 更多 */}
             {
                 (() => {
-                    if (morePos !== null && list.length > morePos) {
+                    if (morePos !== null && (list || []).length > morePos) {
                         return (
                             <Popover
                                 visible={openChildIndex === morePos}
                                 trigger={'hover'}
                                 placement={"bottom-start"}
                                 content={MenuItemPopperMemo}
-                                overlayClassName={'paraui-horizontal-menu-popper'}
+                                overlayClassName={$prefixCls + '-horizontal-menu-popper'}
                                 onVisibleChange={onVisibleChange}
                             >
                                 <div

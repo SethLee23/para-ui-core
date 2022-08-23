@@ -8,6 +8,7 @@ import Button, {ButtonProps} from '../Button';
 import Tooltip from "../Tooltip";
 import clsx from "clsx";
 import Forbid from "@para-ui/icons/Forbid";
+import {$prefixCls} from "../GlobalContext/constant";
 import './index.scss';
 
 //按钮属性
@@ -103,10 +104,10 @@ export const ButtonGroup: FunctionComponent<ButtonGroupProps> = (props: ButtonGr
     };
 
     return (
-        <div className={clsx('paraui-button-group',
-            `paraui-button-group-${mode}`,
+        <div className={clsx(`${$prefixCls}-button-group`,
+            `${$prefixCls}-button-group-${mode}`,
             className,
-            showToolTip && 'paraui-button-group-tooltip'
+            showToolTip && `${$prefixCls}-button-group-tooltip`
         )} style={style}>
             {renderButtonGroup()}
         </div>

@@ -1,4 +1,6 @@
-export const PREFIX = 'paraui-img-crop';
+import {$prefixCls} from "../../GlobalContext/constant";
+
+export const PREFIX = `${$prefixCls}-img-crop`;
 
 export const INIT_ZOOM = 1;
 export const ZOOM_STEP = 0.1;

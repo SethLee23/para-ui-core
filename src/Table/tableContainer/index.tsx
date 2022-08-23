@@ -25,7 +25,7 @@ export const TableContainer: FunctionComponent<TableContainerProps> = (props: Ta
     } = props;
 
     const handClass = () => {
-        let str: string = 'paraui-table-container table-container';
+        let str: string = 'table-container';
         if (className) str += ' ' + className;
         return str;
     }

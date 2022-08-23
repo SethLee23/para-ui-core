@@ -5,7 +5,7 @@
 */
 @import "../Styles/theme";
 
-.paraui-auto-tips {
+.#{$prefixCls}-auto-tips {
   max-width: 100%;
   display: block;
   overflow: hidden;
@@ -21,7 +21,7 @@
   }
 }
 
-.paraui-auto-tips-tooltip {
+.#{$prefixCls}-auto-tips-tooltip {
   & > div {
     max-height: calc(100vh - 25px);
     overflow: auto;

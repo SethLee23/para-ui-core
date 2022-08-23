@@ -2,16 +2,16 @@
   width: 100%;
   height: 100%;
 
-  & > .para-container {
+  & > .paraui-v3-container {
 
-    & > .para-body {
+    & > .container-body {
 
-      & > .para-container-top {
+      /*& > .container-top {
         z-index: 1;
         position: relative;
-      }
+      }*/
 
-      & > .para-container-right {
+      & > .container-right {
         position: relative;
         padding: 32px 180px 32px 64px;
         height: calc(100% - 60px);

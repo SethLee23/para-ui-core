@@ -10,6 +10,7 @@ import clsx from "clsx";
 import Button, {ButtonProps} from "../../Button";
 import {UUID} from '@paraview/lib';
 import {getConfirmLocale} from '@para-ui/core/GlobalContext';
+import {$prefixCls} from '../../GlobalContext/constant';
 import './index.scss';
 
 //confirm type
@@ -95,6 +96,8 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = (props) => {
         ...restProps
     } = props;
 
+    const prefixCls = `${$prefixCls}-confirm`;
+
     //取消
     const handleCancel = () => {
         onCancel?.();
@@ -113,13 +116,13 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = (props) => {
         if (!showActions) return null;
         if (actions) {
             return (
-                <div className={'paraui-confirm-content-actions'}>
+                <div className={'confirm-content-actions'}>
                     {actions}
                 </div>
             );
         }
         return (
-            <div className={'paraui-confirm-content-actions'}>
+            <div className={'confirm-content-actions'}>
                 {
                     showCancel && <Button
                         variant={'outlined'}
@@ -149,26 +152,26 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = (props) => {
             size={'auto'}
             hideHeader={true}
             showActions={false}
-            className={clsx('paraui-confirm', className)}
+            className={clsx(prefixCls, className)}
         >
-            <div className={'paraui-confirm-wrapper'}>
-                <div className={'paraui-confirm-content'}>
+            <div className={'confirm-wrapper'}>
+                <div className={'confirm-content'}>
                     {
                         closable && <Button.IconButton
                             variant={'outlined'}
                             size={'small'}
-                            className={'paraui-confirm-content-close'}
+                            className={'confirm-content-close'}
                             onClick={handleCancel}
                         >
                             <CloseIcon/>
                         </Button.IconButton>
                     }
-                    <span className={clsx('paraui-confirm-content-icon', `paraui-confirm-content-icon--${type}`)}>
+                    <span className={clsx('confirm-content-icon', `confirm-content-icon--${type}`)}>
                             {icon || iconMap[type]}
                     </span>
-                    <div className={'paraui-confirm-content-body'}>
-                        {title && <span className={'paraui-confirm-body-title'}>{title}</span>}
-                        <div className={'paraui-confirm-body-desc'}>{content}</div>
+                    <div className={'confirm-content-body'}>
+                        {title && <span className={'confirm-body-title'}>{title}</span>}
+                        <div className={'confirm-body-desc'}>{content}</div>
                     </div>
                     {renderActions()}
                 </div>
@@ -179,6 +182,7 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = (props) => {
 
 //confirm 属性
 type ConfirmProps = Omit<ConfirmDialogProps, 'open' | 'resolveFn' | 'destroy' | 'callback'> & { uuid?: string };
+
 //confirm 方法
 interface ConfirmFn {
     (config: ConfirmProps | string, callback?: Function): void | Promise<any>;

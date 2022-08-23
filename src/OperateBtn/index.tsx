@@ -3,11 +3,12 @@
  * @date 2022/4/13 10:49 AM
  * @description 表格操作按钮
  */
-import React, {FunctionComponent, useRef, useState, useMemo, Fragment} from 'react';
+import React, {FunctionComponent, useState, Fragment} from 'react';
 import More from "@para-ui/icons/More";
 import Button from '../Button';
 import Popover from '../Popover';
 import AutoTips from '../AutoTips';
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 /** 按钮配置 */
@@ -131,7 +132,7 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
 
     // 处理handClassPopover
     const handClassPopover = () => {
-        let str: string = 'paraui-operate-btn-popover';
+        let str: string = $prefixCls + '-operate-btn-popover';
         if (popoverClassName) str += ' ' + popoverClassName;
         return str;
     }
@@ -140,15 +141,15 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
         const arr: OperateBtnListProps[] = list?.slice(showNum, list?.length) || [];
 
         const handPopoverClass = (item: OperateBtnListProps) => {
-            let str: string = 'paraui-operate-btn-list-item';
-            if (item.disabled) str += ' paraui-operate-btn-list-item-disabled';
-            if (item.danger) str += ' paraui-operate-btn-list-item-danger';
+            let str: string = 'operate-btn-list-item';
+            if (item.disabled) str += ' operate-btn-list-item-disabled';
+            if (item.danger) str += ' operate-btn-list-item-danger';
             if (item.className) str += ' ' + className;
             return str;
         }
 
         return (
-            <div className="paraui-operate-btn-list">
+            <div className="operate-btn-list">
                 {
                     arr.map((item: OperateBtnListProps, index: number) => {
                         return (
@@ -184,11 +185,12 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                             toolTipTitle={!openMoreCom && '更多'}
                             TooltipProps={
                                 {
-                                    placement
+                                    placement,
+                                    arrow: false
                                 }
                             }
                             onClick={clickMore}
-                            className={'paraui-operate-btn-more'}
+                            className={'operate-btn-more'}
                         >
                             <More />
                         </ Button.IconButton>
@@ -199,9 +201,9 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
     }
 
     const handClass = (): string => {
-        let str: string = 'paraui-operate-btn';
+        let str: string = $prefixCls + '-operate-btn';
         if (className) str += ' ' + className;
-        if (size) str += ' paraui-operate-btn-' + size;
+        if (size) str += ` ${$prefixCls}-operate-btn-${size}`;
         return str;
     }
 
@@ -232,7 +234,8 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                                 toolTipTitle={item.toolTipTitle || item.label || ''}
                                 TooltipProps={
                                     {
-                                        placement: item.placement || placement
+                                        placement: item.placement || placement,
+                                        arrow: false
                                     }
                                 }
                                 loading={handLoadStatus(item, index)}
@@ -243,7 +246,7 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                                 {item.icon}
                             </ Button.IconButton>
                             {
-                                bol && <span className={'paraui-operate-btn-line'}></span>
+                                bol && <span className={'operate-btn-line'}></span>
                             }
                         </Fragment>
                     )

@@ -5,11 +5,11 @@
 */
 @import "../../Styles/theme";
 
-.paraui-upload-image {
+.#{$prefixCls}-upload-image {
   display: inline-flex;
   align-items: center;
 
-  &-select {
+  .upload-image-select {
     position: relative;
     width: 100px;
     height: 100px;
@@ -18,11 +18,11 @@
     cursor: pointer;
     transition: .3s;
 
-    &--loading {
+    &-loading {
       pointer-events: none;
     }
 
-    .rc-upload {
+    .#{$rcPrefixCls}-upload {
       display: inline-block;
       width: 100%;
       height: 100%;
@@ -31,13 +31,13 @@
     &:hover {
       background-color: $B5;
 
-      .paraui-upload-image-picture-card {
+      .upload-image-picture-card {
         color: $A5;
       }
     }
   }
 
-  &-picture-card {
+  .upload-image-picture-card {
     display: inline-flex;
     flex-direction: column;
     width: 100%;
@@ -47,7 +47,7 @@
     color: $D1;
     font-size: $small;
 
-    .paraui-upload-img-wrapper {
+    .upload-img-wrapper {
       position: relative;
       width: 100%;
       height: 100%;
@@ -110,39 +110,39 @@
           opacity: 1;
         }
 
-        .paraui-upload-img-wrapper-name {
+        .upload-img-wrapper-name {
           opacity: 0;
         }
 
-        .paraui-upload-img-wrapper-action {
+        .upload-img-wrapper-action {
           opacity: 1;
         }
       }
     }
 
-    .paraui-upload-image-icon {
+    .upload-image-icon {
       color: $A5;
       font-size: 30px;
     }
 
-    .paraui-upload-image-loading {
+    .upload-image-loading {
       color: $A5;
       font-size: 30px;
-      animation: loadingCircle 1s infinite linear;
+      animation: imageLoadingCircle 1s infinite linear;
     }
 
-    .paraui-upload-image-text {
+    .upload-image-text {
       margin-top: 6px;
       color: inherit;
       transition: .3s;
 
-      &--loading {
+      &-loading {
         color: $A5;
       }
     }
   }
 
-  @keyframes loadingCircle {
+  @keyframes imageLoadingCircle {
     100% {
       transform: rotate(360deg);
     }

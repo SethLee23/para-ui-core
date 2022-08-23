@@ -5,27 +5,31 @@
 */
 @import "../Styles/theme";
 
-.paraui-toggle-button {
-  color: $D1;
+.#{$prefixCls}-toggle-button {
 
-  &.paraui-button {
+  &.#{$prefixCls}-button {
     height: 30px;
     padding: 0 20px;
+    color: $D1;
     line-height: 30px;
+
+    &:hover {
+      color: $A5;
+    }
   }
 
   &-wrap {
     display: inline-block;
   }
 
-  &-text {
+  .toggle-button-text {
     display: inline-block;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  &-selected {
+  &.#{$prefixCls}-toggle-button-selected {
     border-color: $A5;
     color: $A5;
 
@@ -76,26 +80,29 @@
   }
 
   &-disabled#{&} {
+    color: $D3;
     pointer-events: auto;
     cursor: not-allowed;
+
+    &:hover {
+      color: $D3;
+    }
   }
 }
 
-.paraui-togglebutton-group {
+.#{$prefixCls}-togglebutton-group {
   display: flex;
   flex-flow: row wrap;
 
-  .paraui-toggle-button {
+  .#{$prefixCls}-toggle-button {
     margin: 0 10px;
-    line-height: 30px;
   }
 
-  &--text {
+  &-text {
 
-    .paraui-toggle-button {
+    .#{$prefixCls}-toggle-button {
       margin: 0;
       padding: 0 16px;
-      line-height: 30px;
 
       &:hover {
         color: $B2;
@@ -103,9 +110,11 @@
 
       &[disabled] {
         color: $D3;
+        background-color: transparent;
+        border: 0;
       }
 
-      & ~ .paraui-toggle-button:before {
+      & ~ .#{$prefixCls}-toggle-button::before {
         position: absolute;
         left: 0;
         top: 50%;
@@ -118,10 +127,21 @@
 
       &-selected {
         color: $A5;
+        border: 0;
         font-weight: $bold;
 
         &:hover {
           color: $A5;
+        }
+
+        &[disabled] {
+          color: $D3;
+          background-color: transparent;
+          border: 0;
+
+          &:hover {
+            background-color: transparent;
+          }
         }
 
         &:first-child:before {

@@ -3,6 +3,7 @@
 * @date 2021/10/20 下午2:08
 * @description color
 */
+@import "../GlobalContext/constant";
 
 //导航&主题色
 $A1: rgba(28, 41, 60, 1);
@@ -64,4 +65,7 @@ $boxShadow: 0px 2px 8px 0px rgba(171, 176, 185, 0.40);
 $boxShadowLeft: inset -10px 0 10px -8px rgba(0, 0, 0, 0.1); // 表格固定列
 $boxShadowRight: inset 10px 0 10px -8px rgba(0, 0, 0, 0.1); // 表格固定列
 $radius: 4px;
+
+//全局弹窗index,往body里面插入的,比如toolTip,popover这类
+$ZIndexBody: 1500;
 

@@ -6,14 +6,15 @@
 import React, {FunctionComponent, ReactNode, useEffect, useState} from 'react';
 import Radio, {RadioProps} from '../Radio';
 import Label, {LabelTooltipProps} from "../Label";
-import HelperText from "../HelperText";
+import HelperText, {HelperTextDetailProps} from "../HelperText";
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface RadioListProps extends RadioProps {
     [name: string]: any;
 }
 
-export interface RadioGroupProps {
+export interface RadioGroupProps extends HelperTextDetailProps {
     /** 样式class */
     className?: string;
     /** style */
@@ -30,10 +31,6 @@ export interface RadioGroupProps {
     row?: boolean;
     /** 是否禁用 */
     disabled?: boolean;
-    /** 是否显示错误 */
-    error?: boolean;
-    /** 错误提示 */
-    helperText?: ReactNode;
     /** 默认值 不受控 */
     defaultValue?: any;
     /** 默认值 */
@@ -59,6 +56,7 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
         disabled = false,
         required = false,
         error = false,
+        hideErrorDom,
         helperText = '',
         id = 'name',
         value,
@@ -109,13 +107,13 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
 
     // 处理class
     const handClass = (): string => {
-        let str: string = 'paraui-radio-group';
+        let str: string = $prefixCls + '-radio-group';
         if (className) str += ' ' + className;
-        if (size) str += ' radio-group-' + size;
-        if (error) str += ' radio-group-error';
-        if (disabled) str += ' radio-group-disabled';
-        if (row) str += ' radio-group-row';
-        else str += ' radio-group-column';
+        if (size) str += ` ${$prefixCls}-radio-group-size`;
+        if (error) str += ` ${$prefixCls}-radio-group-error`;
+        if (disabled) str += ` ${$prefixCls}-radio-group-disabled`;
+        if (row) str += ` ${$prefixCls}-radio-group-row`;
+        else str += ` ${$prefixCls}-radio-group-column`;
         return str;
     }
 
@@ -139,7 +137,8 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
                 }
             </div>
             {/* 错误提示 */}
-            <HelperText className="radio-group-error-text" error={error} helperText={helperText} />
+            <HelperText className="radio-group-error-text" error={error} helperText={helperText}
+                hideErrorDom={hideErrorDom} />
         </div>
     );
 }

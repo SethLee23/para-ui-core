@@ -1,5 +1,5 @@
 .paraui-auto-box-demo {
-  .paraui-auto-box {
+  .auto-box-demo {
     & > button {
       margin-right: 10px;
     }
@@ -8,7 +8,7 @@
   .custom-parui-auto-box {
     display: flex;
 
-    .paraui-auto-box {
+    .auto-box-demo {
       width: calc(100% - 70px);
     }
   }

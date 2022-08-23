@@ -2,6 +2,7 @@ import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import Radio from 'src/Radio';
 import RadioGroup, {RadioListProps} from 'src/RadioGroup';
+import {$prefixCls} from "../../../src/GlobalContext/constant";
 import ButtonGroup from 'src/ButtonGroup';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
@@ -37,7 +38,7 @@ const ParaRadio: FunctionComponent = () => {
     }
 
     return (
-        <div className={'paraui-radio-demo paraui-form'}>
+        <div className={`paraui-radio-demo ${$prefixCls}-form`}>
             <Title name={'单选框'}>代码演示</Title>
             <CodeBox
                 code={basicRadio}

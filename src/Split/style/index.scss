@@ -1,16 +1,18 @@
-.para-split {
+@import "../../Styles/theme";
+
+.#{$prefixCls}-split {
   display: flex;
   min-height: 200px;
   -webkit-user-select: none;
   user-select: none;
 
   // left
-  &-left {
+  .split-left {
     background-color: #ffffff;
     position: relative;
     min-width: 201px;
 
-    .para-split-separator {
+    .split-separator {
       display: flex;
       justify-content: center;
       align-items: center;
@@ -24,7 +26,7 @@
       cursor: col-resize;
     }
 
-    .para-split-separator i {
+    .split-separator i {
       display: inline-block;
       height: 14px;
       width: 1px;
@@ -32,19 +34,19 @@
       margin: 0 1px;
     }
 
-    &-content {
+    .split-left-content {
       padding: 20px 34px 20px 20px;
     }
   }
 
 
   // right
-  .para-split-right {
+  .split-right {
     background-color: #ffffff;
     flex: 1;
   }
 
-  .para-split-right-content {
+  .split-right-content {
     padding: 20px;
   }
 }

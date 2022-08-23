@@ -7,6 +7,7 @@
  * @FilePath: \para-ui-core\src\Transfer\index.tsx
  */
 import React, {useState, useEffect, useCallback} from 'react';
+import clsx from "clsx";
 import {Checkbox} from '../Checkbox';
 import {Search} from '../Search';
 import SearchIcon from '@para-ui/icons/Search';
@@ -14,10 +15,13 @@ import Left from "@para-ui/icons/Left";
 import Right from "@para-ui/icons/Right";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
+import {$prefixCls} from '../GlobalContext/constant';
 import './style/index.scss'
 
 /**
  * @description: 穿梭框
+ * @param className{string} 类名
+ * @param style{string} 样式
  * @param data{Array} 数据源
  * @param value{Array} 当前选中的值
  * @param onChange{Function} 值改变时的回调
@@ -25,6 +29,8 @@ import './style/index.scss'
  *
  */
 interface TransferProps {
+    className?: string;
+    style?: React.CSSProperties;
     data?: Array<any>;
     value?: Array<any>;
     onChange?: (data: Array<any>) => void;
@@ -37,6 +43,8 @@ export const Transfer = (
         value = [],
         onChange,
         titles,
+        className,
+        style
     }: TransferProps
 ) => {
     const intl = useFormatMessage('Transfer', localeJson);
@@ -139,7 +147,7 @@ export const Transfer = (
 
         }
     }, [leftData, rightData])
-    return <div className="transfer">
+    return <div className={clsx(`${$prefixCls}-transfer`, className)} style={style}>
         <div className="box">
             <div className="box-header">
                 <Checkbox
@@ -160,7 +168,7 @@ export const Transfer = (
                 btnType="inside"
                 placeholder={intl({id: 'searchPlaceholder'})} // 请输入搜索内容
                 showBtn={false}
-                rightIcon={<SearchIcon/>}
+                rightIcon={<SearchIcon />}
                 onChange={(e) => {
                     let arr = e?.split('') ?? [];
                     onSearch(arr, 'left')
@@ -190,10 +198,10 @@ export const Transfer = (
         <div className="moveBtn">
             <div className={"btn " + actionLeftStyle} onClick={() => {
                 onMove('left')
-            }}><Left/></div>
+            }}><Left /></div>
             <div className={"btn " + actionRightStyle} onClick={() => {
                 onMove("right")
-            }}><Right/></div>
+            }}><Right /></div>
         </div>
         <div className="box">
             <div className="box-header">
@@ -214,7 +222,7 @@ export const Transfer = (
                 btnType="inside"
                 placeholder={intl({id: 'searchPlaceholder'})} // 请输入搜索内容
                 showBtn={false}
-                rightIcon={<SearchIcon/>}
+                rightIcon={<SearchIcon />}
                 onChange={(e) => {
                     let arr = e?.split('') ?? [];
                     onSearch(arr, 'right')

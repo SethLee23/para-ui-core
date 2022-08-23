@@ -8,6 +8,7 @@ import Logo from './logo';
 import VerticalMenuList from './verticalMenuList';
 import FooterExpansion from './footerExpansion';
 import {MenuProps} from './interface';
+import {$prefixCls} from "../GlobalContext/constant";
 import './index.scss'
 
 export const Menu: FunctionComponent<MenuProps> = (props: MenuProps) => {
@@ -43,27 +44,27 @@ export const Menu: FunctionComponent<MenuProps> = (props: MenuProps) => {
      * @return class名
      */
     const handClass = (): string => {
-        let str: string = 'vertical-menu paraui-vertical-menu';
+        let str: string = $prefixCls + '-vertical-menu';
         if (className) str += ' ' + className;
-        if (color) str += ' paraui-vertical-menu-' + color;
-        if (!expansion) str += ' vertical-menu-shrink';
+        if (color) str += ` ${$prefixCls}-vertical-menu-${color}`;
+        if (!expansion) str += ` ${$prefixCls}-vertical-menu-shrink`;
         return str;
     }
 
     /** 头像memo */
     const LogoMemo = useMemo(() => {
-        return props.logoProps && <Logo {...logoProps} expansion={expansionCom}/>
+        return props.logoProps && <Logo {...logoProps} expansion={expansionCom} />
     }, [logoProps, expansionCom])
 
     /** 菜单memo */
     const MenuListMemo = useMemo(() => {
         return props.menuListProps &&
-            <VerticalMenuList {...menuListProps}
-                              color={color}
-                              expansion={expansionCom}
-                              selectMenu={selectMenu}
-                              onClickMenu={onClickMenu}
-                              shrinkOthers={shrinkOthers}
+            <VerticalMenuList {...props.menuListProps}
+                color={color}
+                expansion={expansionCom}
+                selectMenu={selectMenu}
+                onClickMenu={onClickMenu}
+                shrinkOthers={shrinkOthers}
             />
     }, [menuListProps, expansionCom, selectMenu, onClickMenu, color])
 
@@ -71,7 +72,7 @@ export const Menu: FunctionComponent<MenuProps> = (props: MenuProps) => {
     const ExpansionMemo = useMemo(() => {
         if (!showExpansion) return null;
         return (
-            <FooterExpansion clickExpansion={clickExpansion} {...footerExpansionProps} expansion={expansionCom}/>
+            <FooterExpansion clickExpansion={clickExpansion} {...footerExpansionProps} expansion={expansionCom} />
         )
     }, [expansionCom, onClickExpansion, footerExpansionProps, onClickExpansion, showExpansion])
 

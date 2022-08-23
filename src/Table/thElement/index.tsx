@@ -23,7 +23,7 @@ export const ThElement: FunctionComponent<ThElementProps> = (props: ThElementPro
     } = props;
 
     const handClass = () => {
-        let str: string = 'paraui-th-element';
+        let str: string = 'th-element';
         if (className) str += ' ' + className;
         return str;
     }

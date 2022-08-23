@@ -1,14 +1,39 @@
-import React, { FC, ReactElement, ReactNode } from 'react';
-import ItemType, { ItemTypeProps } from './itemType';
+import React, {FC, ReactElement, ReactNode} from 'react';
+import ItemType, {ItemTypeProps} from './itemType';
 import ErrorTips from './errorTips';
 import clsx from 'clsx';
-import { validateFunctionType } from './validateFunction'
-import Label, { LabelProps } from '../Label';
-import { HelperTextProps } from '../HelperText';
+import {validateFunctionType} from './validateFunction'
+import Label, {LabelProps} from '../Label';
+import {HelperTextProps} from '../HelperText';
+import {$prefixCls} from '../GlobalContext/constant';
 
 import './index.scss';
 
-export type formInputType = 'checkGroup' | 'select' | 'radioGroup' | 'textarea' | 'default' | 'switch' | 'number' | 'file' | 'comboSelect' | ReactNode | string | FC<ItemTypeProps>
+export type formInputType =
+    'checkGroup'
+    | 'select'
+    | 'radioGroup'
+    | 'textarea'
+    | 'default'
+    | 'switch'
+    | 'number'
+    | 'file'
+    | 'comboSelect'
+    | ReactNode
+    | string
+    | FC<ItemTypeProps>
+
+const formInputTypeJson: Record<string, true> = {
+    checkGroup: true,
+    select: true,
+    radioGroup: true,
+    textarea: true,
+    default: true,
+    switch: true,
+    number: true,
+    file: true,
+    comboSelect: true
+}
 
 /**
  * 表单操作项的其他配置
@@ -47,7 +72,7 @@ export interface FormItemProps {
      */
     type?: 'vertical' | 'horizontal' // 默认 horizontal
     /**
-     * 输入框类型 
+     * 输入框类型
      * 仅支持para-ui/code/里面有的数据组件
      */
     itemType?: formInputType
@@ -61,12 +86,12 @@ export interface FormItemProps {
      */
     inputProps?: inputProps
     /**
-    * label props
-    */
+     * label props
+     */
     labelProps?: LabelProps
     /**
-    * 报错提示其他配置
-    */
+     * 报错提示其他配置
+     */
     helperTextProps?: HelperTextProps
     /**
      * 文字宽度， 只对 type === vertical，状态下生效
@@ -93,12 +118,12 @@ export interface FormItemProps {
      */
     label?: string | ((props: FormItemProps) => ReactNode)
     /**
-    * 隐藏 label
-    */
+     * 隐藏 label
+     */
     hideLabel?: boolean
     /**
-    * 隐藏 error
-    */
+     * 隐藏 error
+     */
     hideError?: boolean
     /**
      * name，一般对应后台属性，需要唯一性
@@ -121,29 +146,31 @@ export interface FormItemProps {
      */
     backData?: { [name: string]: any }
     /**
-    * 是否启用必填框，不允许输入纯空格
-    */
+     * 是否启用必填框，不允许输入纯空格
+     */
     disOnlySpace?: boolean
     /**
-    * 必填显示渲染方式
-    */
+     * 必填显示渲染方式
+     */
     requiredElement?: ReactElement | string
     /**
-    * 隐藏默认必填标记
-    */
+     * 隐藏默认必填标记
+     */
     disRequiredElement?: boolean
+
     /**
      * 其他配置
      */
     [name: string]: any;
+
     /**
-    * 自定义class
-    */
+     * 自定义class
+     */
     className?: string
     /**
-    * 默认值
-    * 会被backData，回填数据替换
-    */
+     * 默认值
+     * 会被backData，回填数据替换
+     */
     defaultValue?: any
 }
 
@@ -191,32 +218,43 @@ const FormItem: FC<FormItemProps> = (props) => {
      */
     const TypeLayout: FC<any> = (props) => {
         return (type === 'vertical' ?
-            <div
-                className={`para-form-content-vertical para-form-content-vertical-${name}`}
-                style={{ width: `calc(100% - ${labelWidth}px)` }}
-            >
-                {props.children}
-            </div>
-            :
-            props.children
+                <div
+                    className={`form-content-vertical form-content-vertical-${name}`}
+                    style={{width: `calc(100% - ${labelWidth}px)`}}
+                >
+                    {props.children}
+                </div>
+                :
+                props.children
         );
     };
     /**
-    * 展示label
-    */
+     * 展示label
+     */
     const showLabel = React.useCallback(() => {
         if (!label) return '';
         return typeof label === 'string' ? label : label(props);
     }, [label])
+
+    /** 处理className */
+    const handClass = () => {
+        let str: string = `${$prefixCls}-form-item ${$prefixCls}-form-item-${name}`;
+        if (className) str += ' ' + className;
+        if (typeof InputType === 'string' && formInputTypeJson[InputType]) {
+            str += ` ${$prefixCls}-form-item-${InputType}`
+        }
+        return str;
+    }
+
     return (
-        <div className={`para-form-item paraui-form-item paraui-form-item-${name} ${className}`}>
+        <div className={handClass()}>
             {!hideLabel &&
                 <div
-                    className={clsx(`para-form-label para-form-label-${name}`, type === 'vertical' && 'para-form-label-vertical')}
-                    style={{ width: type === 'vertical' ? `${labelWidth}px` : '' }}
+                    className={clsx(`form-label form-label-${name}`, type === 'vertical' && 'form-label-vertical')}
+                    style={{width: type === 'vertical' ? `${labelWidth}px` : ''}}
                 >
                     <Label
-                        className={clsx('para-form-labe-text', tips && 'para-form-labe-text-hastips')}
+                        className={clsx('form-labe-text', tips && 'form-labe-text-hastips')}
                         label={showLabel()}
                         required={!!props?.rules?.validate?.required}
                         tooltip={tips}
@@ -226,7 +264,7 @@ const FormItem: FC<FormItemProps> = (props) => {
                 </div>
             }
             <TypeLayout>
-                <div className={`para-form-edit para-form-edit-${name}`}>
+                <div className={`form-edit form-edit-${name}`}>
                     {!props.children ?
                         <ItemType setError={setError} error={!!errorMessage} ItemType={InputType}
                             backData={backData}  {...props} setValue={setValue} />
@@ -235,7 +273,7 @@ const FormItem: FC<FormItemProps> = (props) => {
                     }
                 </div>
                 {!hideError &&
-                    <div className={`para-form-error para-form-error-${name}`}>
+                    <div className={`form-error form-error-${name}`}>
                         <ErrorTips
                             getSetError={(fuc: Function) => setErrorTips.current = fuc}
                             helperTextProps={helperTextProps}

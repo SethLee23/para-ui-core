@@ -10,6 +10,7 @@ import Down from '@para-ui/icons/Down';
 import * as iconList from "@para-ui/icons";
 import {MenuListProps, MenuChildrenProps, MenuItemPopoverProps} from './interface';
 import {DeepClone, UUID} from '@paraview/lib';
+import {$prefixCls} from "../GlobalContext/constant";
 
 // 下拉展开
 const VerticalMenuListItem: FunctionComponent<MenuChildrenProps> = (props: MenuChildrenProps) => {
@@ -241,13 +242,13 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
      * @return {string}
      */
     const handPopoverClass = () => {
-        let str: string = 'vertical-menu-item-popper paraui-vertical-menu-item-popper';
-        if (color) str += ' paraui-vertical-menu-item-popper-' + color;
-        if (color === 'deep') str += ' paraui-scrollbar-small-deep';
-        else str += ' paraui-scrollbar-small';
+        let str: string = $prefixCls + '-vertical-menu-item-popper';
+        if (color) str += ` ${$prefixCls}-vertical-menu-item-popper-${color}`;
+        if (color === 'deep') str += ` ${$prefixCls}-scrollbar-small-deep`;
+        else str += ` ${$prefixCls}-scrollbar-small`;
         // 第一级,且只有一项
         if (handTooltip()) {
-            str += ' paraui-vertical-menu-item-popper-tooltip';
+            str += ` ${$prefixCls}-vertical-menu-item-popper-tooltip`;
         }
         if (className) str += ' ' + className;
         return str;
@@ -501,7 +502,7 @@ export type FlipDisable = { prev: boolean, next: boolean };
 
 export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuListProps) => {
     const {
-        list = [],
+        list,
         expansion = true,
         selectMenu = '',
         onClickMenu,
@@ -510,7 +511,7 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
         color
     } = props;
     // const classes: any = useStyles(props);
-    const [listCom, setListCom] = useState<MenuChildrenProps>([]); // 菜单数据
+    const [listCom, setListCom] = useState<MenuChildrenProps[]>([]); // 菜单数据
     const [openChild, setOpenChild] = useState<boolean>(false); // 侧边展开子菜单
     const [openChildIndex, setOpenChildIndex] = useState<number | null>(null); // 侧边菜单第几项
     const [childPos, setChildPos] = useState<string>(''); // 侧边子菜单定位
@@ -533,9 +534,10 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
 
     useEffect(() => {
         // 浅拷贝一层,防止数据外部使用用了同一份数据,导致收缩的时候定位错误
+        const listArr = list || [];
         const arr: MenuChildrenProps[] = [];
-        for (let i = 0, l = list.length; i < l; i++) {
-            const item: MenuChildrenProps = list[i]
+        for (let i = 0, l = listArr.length; i < l; i++) {
+            const item: MenuChildrenProps = listArr[i]
             arr.push({...item});
         }
         handList(arr);
@@ -776,7 +778,7 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
      * @return {string} class名
      */
     const handClass = (): string => {
-        let str: string = 'paraui-vertical-menu-list vertical-menu-list';
+        let str: string = 'vertical-menu-list';
         if (className) str += ' ' + className;
         return str;
     }

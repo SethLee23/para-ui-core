@@ -1,6 +1,6 @@
 @import "../Styles/theme";
 
-.paraui-auto-box {
+.#{$prefixCls}-auto-box {
   width: 100%;
   white-space: nowrap;
   overflow: hidden;
@@ -12,9 +12,39 @@
   }
 }
 
-.paraui-auto-box-popover {
+.#{$prefixCls}-auto-box-popover {
   .auto-box-popover-content {
     display: flex;
     flex-direction: column;
+  }
+}
+
+.#{$prefixCls}-protal-box {
+  position: fixed;
+  z-index: $ZIndexBody;
+  inset: 0px;
+
+  .protal-mask {
+    z-index: -1;
+    position: fixed;
+    inset: 0px;
+    background-color: transparent;
+  }
+
+  .protal-content {
+    border-radius: $radius;
+    box-shadow: $boxShadow;
+    background-color: white;
+    outline: 0;
+    position: absolute;
+    max-width: calc(100% - 32px);
+    min-width: 16px;
+    max-height: calc(100% - 32px);
+    min-height: 16px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    opacity: 0;
+    transform: none;
+    transition: opacity 243ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 162ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
   }
 }

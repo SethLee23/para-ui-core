@@ -3,6 +3,8 @@ import {BuildInPlacements} from 'rc-trigger';
 import React from "react";
 import clsx from "clsx";
 import {TooltipPlacement} from './interface';
+import {$rcPrefixCls} from '../GlobalContext/constant';
+
 //自动调整位置
 const autoAdjustOverflowEnabled = {
     adjustX: 1,
@@ -15,11 +17,13 @@ const autoAdjustOverflowDisabled = {
 };
 
 const targetOffset = [0, 0];
+
 //0:禁用，1:启用
 interface AdjustOverflow {
     adjustX?: 0 | 1;
     adjustY?: 0 | 1;
 }
+
 //位置配置项
 interface PlacementsConfig {
     arrowWidth?: number;
@@ -28,6 +32,7 @@ interface PlacementsConfig {
     arrowPointAtCenter?: boolean;
     autoAdjustOverflow?: boolean | AdjustOverflow;
 }
+
 //获得调整位置选项
 function getOverflowOptions(autoAdjustOverflow?: boolean | AdjustOverflow) {
     if (typeof autoAdjustOverflow === 'boolean') {
@@ -159,7 +164,7 @@ export function getDisabledCompatibleChildren(child: React.ReactNode) {
         return (
             <span
                 style={spanStyle}
-                className={clsx(element.props.className, `paraui-tooltip-disabled-compatible-wrapper`)}
+                className={clsx(element.props.className, `${$rcPrefixCls}-tooltip-disabled-compatible-wrapper`)}
             >
             {child}
             </span>

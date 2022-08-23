@@ -1,0 +1,27 @@
+.paraui-button-demo {
+  .code-box-demo {
+    .paraui-button, .paraui-icon-button {
+      margin-right: 10px;
+    }
+
+    .btn-disabled {
+      .paraui-button, .paraui-icon-button {
+        margin-right: 0;
+      }
+
+      > span {
+        margin-right: 10px;
+      }
+    }
+
+    .split-btn-code {
+      .paraui-button-split + .paraui-button-split {
+        margin-left: 50px;
+      }
+
+      button {
+        margin-right: 0;
+      }
+    }
+  }
+}

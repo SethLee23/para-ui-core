@@ -139,6 +139,11 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'hideErrorDom',
+        desc: '没有错误的时候,不渲染dom',
+        type: 'boolean'
+    },
+    {
         name: 'helperText',
         desc: '辅助文本',
         type: 'string',
@@ -207,8 +212,8 @@ const apiData: RowsData = [
     },
     {
         name: 'onTagRemove',
-        desc: 'tag 删除时回调',
-        type: '(option) => void'
+        desc: '删除tag与取消选中的回调，若返回 false 则无法删除与取消',
+        type: '(option) => void | boolean'
     },
     {
         name: 'optionRender',
@@ -225,6 +230,11 @@ const apiData: RowsData = [
         desc: '下拉匹配选择框宽度',
         type: 'boolean | number',
         default: 'true'
+    },
+    {
+        name: 'maxTagTextLength',
+        desc: '最大显示的tag文本长度',
+        type: 'number'
     },
     {
         name: 'onClose',

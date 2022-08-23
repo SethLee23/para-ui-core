@@ -6,6 +6,7 @@
 import React from 'react';
 import clsx from 'clsx';
 import TimelineItem, {TimelineItemProps} from './TimelineItem';
+import {$prefixCls, $rcPrefixCls} from "../GlobalContext/constant";
 import './index.scss';
 
 export interface TimelineProps {
@@ -46,7 +47,7 @@ export const Timeline: TimelineType = (props) => {
         data,
         ...restProps
     } = props;
-    const prefixCls = 'paraui-timeline';
+    const prefixCls = `${$prefixCls}-timeline`;
     const innerMode = align ?? mode; //时间轴和内容相对位置
     const pendingNode = typeof pending === 'boolean' ? null : pending; //是否有幽灵节点
 
@@ -65,19 +66,19 @@ export const Timeline: TimelineType = (props) => {
     //position cls
     const getPositionCls = (ele: React.ReactElement<any> | null, idx: number) => {
         if (innerMode === 'alternate') {
-            if (ele?.props?.position === 'right') return `${prefixCls}-item-right`;
-            if (ele?.props?.position === 'left') return `${prefixCls}-item-left`;
-            return idx % 2 === 0 ? `${prefixCls}-item-left` : `${prefixCls}-item-right`;
+            if (ele?.props?.position === 'right') return `${$rcPrefixCls}-timeline-item-right`;
+            if (ele?.props?.position === 'left') return `${$rcPrefixCls}-timeline-item-left`;
+            return idx % 2 === 0 ? `${$rcPrefixCls}-timeline-item-left` : `${$rcPrefixCls}-timeline-item-right`;
         }
-        if (innerMode === 'left') return `${prefixCls}-item-left`;
-        if (innerMode === 'right') return `${prefixCls}-item-right`;
-        if (ele?.props?.position === 'right') return `${prefixCls}-item-right`;
+        if (innerMode === 'left') return `${$rcPrefixCls}-timeline-item-left`;
+        if (innerMode === 'right') return `${$rcPrefixCls}-timeline-item-right`;
+        if (ele?.props?.position === 'right') return `${$rcPrefixCls}-timeline-item-right`;
         return '';
     };
     //实际渲染项
     const truthyItems = timeLineItems.filter(item => !!item);
     const itemsCount = React.Children.count(truthyItems);
-    const lastCls = `${prefixCls}-item-last`;
+    const lastCls = `${$rcPrefixCls}-timeline-item-last`;
     const items = React.Children.map(truthyItems as any, (ele: React.ReactElement<any>, idx) => {
         const pendingClass = idx === itemsCount - 2 ? lastCls : '';
         const readyClass = idx === itemsCount - 1 ? lastCls : '';
@@ -107,7 +108,7 @@ export const Timeline: TimelineType = (props) => {
     const renderItems = () => {
         if (!data?.length) return items;
         const itemsCount = data.length;
-        const lastCls = `${prefixCls}-item-last`;
+        const lastCls = `${$rcPrefixCls}-timeline-item-last`;
         return data.map((item: TimelineItemProps, idx: number) => {
             const {dotIcon, content, disabled = false, className} = item;
             const pendingClass = idx === itemsCount - 2 ? lastCls : '';
@@ -115,7 +116,7 @@ export const Timeline: TimelineType = (props) => {
             return (
                 <TimelineItem dot={dotIcon} className={clsx([
                     className,
-                    {[`${prefixCls}-item-disabled`]: disabled},
+                    {[`${$rcPrefixCls}-timeline-item-disabled`]: disabled},
                     !reverse && !!pending ? pendingClass : readyClass,
                     getPositionCls(null, idx)
                 ])}>

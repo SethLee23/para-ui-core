@@ -5,7 +5,7 @@
  */
 @import "../Styles/theme";
 
-.paraui-breadcrumbs {
+.#{$prefixCls}-breadcrumbs {
   display: inline-block;
   font-family: $font-family;
   font-size: $small;
@@ -13,7 +13,7 @@
   line-height: 0;
   height: 17px;
 
-  &.paraui-breadcrumbs-shrink {
+  &.#{$prefixCls}-breadcrumbs-shrink {
     white-space: nowrap;
   }
 
@@ -36,7 +36,7 @@
       color: $D2;
     }
 
-    .paraui-auto-tips {
+    .breadcrumbs-auto-tips {
       line-height: 0;
 
       .auto-tips-content {
@@ -84,9 +84,9 @@
   }
 }
 
-.paraui-breadcrumbs-popover {
-  & > .paraui-popover-content {
-    & > .paraui-popover-inner {
+.#{$prefixCls}-breadcrumbs-popover {
+  & > .#{$rcPrefixCls}-popover-content {
+    & > .#{$rcPrefixCls}-popover-inner {
       display: flex;
       align-items: center;
       height: 36px;

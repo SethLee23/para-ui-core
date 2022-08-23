@@ -1,0 +1,84 @@
+/**
+* @author Hanz
+* @date 2022/8/11 2:55 PM
+* @description 标题
+*/
+@import "../Styles/theme";
+
+.#{$prefixCls}-title {
+  display: flex;
+  align-items: center;
+  line-height: 20px;
+
+  .#{$prefixCls}-title-ink {
+    width: 4px;
+    height: 14px;
+    background-color: $A5;
+    border-radius: 2px;
+  }
+
+  .#{$prefixCls}-title-icon {
+    display: inline-flex;
+  }
+
+  .#{$prefixCls}-title-text {
+    margin-left: 8px;
+    font-size: $small;
+    font-weight: $bold;
+    color: $A1;
+  }
+
+  .#{$prefixCls}-title-subtext {
+    margin-left: 12px;
+    font-size: $small;
+    font-weight: $normal;
+    color: $D3;
+  }
+
+  .#{$prefixCls}-title-link {
+    margin-left: 12px;
+    text-decoration: none;
+    outline: none;
+    font-size: $small;
+    font-weight: $normal;
+    color: $A5;
+  }
+
+  &.#{$prefixCls}-title-large {
+    .#{$prefixCls}-title-icon {
+      svg {
+        font-size: 30px;
+      }
+    }
+
+    .#{$prefixCls}-title-text {
+      font-size: $large;
+    }
+  }
+
+  &.#{$prefixCls}-title-medium {
+    .#{$prefixCls}-title-icon {
+      svg {
+        font-size: 24px;
+      }
+    }
+
+    .#{$prefixCls}-title-text {
+      font-size: $medium;
+    }
+
+  }
+
+  &.#{$prefixCls}-title-small {
+    .#{$prefixCls}-title-icon {
+      svg {
+        font-size: 20px;
+      }
+    }
+
+    .#{$prefixCls}-title-text {
+      margin-left: 4px;
+    }
+  }
+
+}

@@ -5,12 +5,6 @@ interface RFiled {
     parentId: string;
 }
 
-//cls前缀
-export const getPrefixCls = (suffixCls?: string, customizePrefixCls?: string) => {
-    if (customizePrefixCls) return customizePrefixCls;
-    return suffixCls ? `paraui-${suffixCls}` : 'paraui';
-};
-
 //防抖
 export const debounce = (func: Function, wait: number = 0, options?: any) => {
     let lastArgs: any,

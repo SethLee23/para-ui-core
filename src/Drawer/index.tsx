@@ -10,6 +10,7 @@ import clsx from "clsx";
 import Button from "../Button";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
+import {$prefixCls, $rcPrefixCls} from "../GlobalContext/constant";
 import './index.scss';
 
 //drawer 抽屉
@@ -75,11 +76,11 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
 
     //标题节点
     const titleNode = (
-        <div className={'paraui-drawer-body-header'}>
-            <div className={'paraui-drawer-header-title'}>{title}</div>
+        <div className={'drawer-body-header'}>
+            <div className={'drawer-header-title'}>{title}</div>
             {
                 showExtra && <>
-                    <div className={'paraui-drawer-header-extra'}>
+                    <div className={'drawer-header-extra'}>
                         {
                             extra || <>
                                 <Button variant="outlined"
@@ -106,10 +107,10 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
     const renderContent = () => {
         if (!title && !footer) return children;
         return (
-            <div className={'paraui-drawer-content-body'}>
+            <div className={'drawer-content-body'}>
                 {title && titleNode}
-                <div className={'paraui-drawer-body-content'}>{children}</div>
-                {footer && <div className={'paraui-drawer-body-footer'}>{footer}</div>}
+                <div className={'drawer-body-content'}>{children}</div>
+                {footer && <div className={'drawer-body-footer'}>{footer}</div>}
             </div>
         );
     };
@@ -123,8 +124,8 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
             {...restProps}
             {...getOffsetStyle()}
             style={style}
-            prefixCls={'paraui-drawer'}
-            className={clsx('paraui-drawer', props.className)}
+            prefixCls={`${$rcPrefixCls}-drawer`}
+            className={clsx(`${$prefixCls}-drawer`, props.className)}
             onClose={handleClose}
             afterVisibleChange={(open: boolean) => {
                 if (open) {

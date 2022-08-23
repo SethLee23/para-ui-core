@@ -16,7 +16,7 @@ interface ComponentsProps {
     Table?: Partial<TableProps>;
     Empty?: Partial<EmptyProps>;
     Querying?: Partial<QueryingProps>;
-    Selector?: Partial<SelectorProps>
+    Selector?: Partial<SelectorProps>;
 
     [name: string]: any;
 }

@@ -41,6 +41,9 @@ const ParaButton: FunctionComponent = () => {
                 <Button variant="outlined" href={'http://fed.paraview.cn/fed'} target={'_blank'}>
                     链接
                 </Button>
+                <Button variant="outlined" href={'http://fed.paraview.cn/fed'} target={'_blank'} disabled>
+                    链接
+                </Button>
                 <Button.IconButton variant="outlined" toolTipTitle={'search'} href={'http://fed.paraview.cn/fed'}>
                     <Search/>
                 </Button.IconButton>

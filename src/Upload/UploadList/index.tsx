@@ -4,6 +4,7 @@ import TextIcon from "@para-ui/icons/Text";
 import PhotoIcon from "@para-ui/icons/Photo";
 import {UploadListProps, UploadFile} from '../interface';
 import clsx from "clsx";
+import {$prefixCls} from "../../GlobalContext/constant";
 import './index.scss';
 
 //UploadList
@@ -28,7 +29,7 @@ export const UploadList: FunctionComponent<UploadListProps> = (props: UploadList
     //渲染列表actions
     const renderActions = (file: UploadFile) => {
         return (
-            showRemoveIcon && <span className={'paraui-upload-list-actions'}
+            showRemoveIcon && <span className={'upload-list-actions'}
                                     onClick={(evt: React.MouseEvent) => handleRemove(file, evt)}>
                                     {removeIcon || <DeleteIcon/>}
                                 </span>
@@ -43,15 +44,15 @@ export const UploadList: FunctionComponent<UploadListProps> = (props: UploadList
                 return itemRender(file, uploadList);
             let isImage: boolean = !!file.type?.includes('image/');
             return (
-                <div className={'paraui-upload-list-item'} key={idx}>
-                    <div className={'paraui-upload-list-item-info'}>
-                        <span className={'paraui-upload-list-text'}>
+                <div className={'upload-list-item'} key={idx}>
+                    <div className={'upload-list-item-info'}>
+                        <span className={'upload-list-text'}>
                             <span
-                                className={clsx('paraui-upload-list-fileicon', showRemoveIcon && 'paraui-upload-list-fileicon--active')}>
+                                className={clsx('upload-list-fileicon', showRemoveIcon && 'upload-list-fileicon-active')}>
                                 {isImage ? <PhotoIcon/> : <TextIcon/>}
                             </span>
                             {renderActions(file)}
-                            <span className={"paraui-upload-list-text-name"}>{file.name}</span>
+                            <span className={"upload-list-text-name"}>{file.name}</span>
                         </span>
                     </div>
                 </div>
@@ -66,9 +67,9 @@ export const UploadList: FunctionComponent<UploadListProps> = (props: UploadList
             if (itemRender) //自定义渲染
                 return itemRender(file, uploadList);
             return (
-                <div className={'paraui-upload-list-picture-item'} key={idx}>
+                <div className={'upload-list-picture-item'} key={idx}>
                     <img src={file.dataUrl || file.url} alt={file.name}/>
-                    <span className={'paraui-upload-list-picture-name'} title={file.name}>{file.name}</span>
+                    <span className={'upload-list-picture-name'} title={file.name}>{file.name}</span>
                     {renderActions(file)}
                 </div>
             );
@@ -115,9 +116,9 @@ export const UploadList: FunctionComponent<UploadListProps> = (props: UploadList
     return (
         <>
             {
-                listType === 'text' ? <section className={'paraui-upload-list-text'}>
+                listType === 'text' ? <section className={`${$prefixCls}-upload-list-text`}>
                     {renderFileListText()}
-                </section> : <section className={'paraui-upload-list-picture'}>
+                </section> : <section className={`${$prefixCls}-upload-list-picture`}>
                     {renderFileListPicture()}
                 </section>
             }

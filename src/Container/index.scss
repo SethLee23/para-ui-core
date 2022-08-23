@@ -1,106 +1,90 @@
-.para-container {
+@import "../Styles/theme";
+
+.#{$prefixCls}-container {
   display: flex;
   width: 100%;
   height: 100%;
 
-  & > .para-body {
+  & > .container-body {
     overflow: auto;
   }
 
   // 上 左 右下
-  &.tlr {
+  &.#{$prefixCls}-tlr {
     flex-direction: column;
 
-    & > .para-container-top {
+    & > .container-top {
       flex: none;
     }
 
-    & > .para-body {
+    & > .container-body {
       display: flex;
       overflow: hidden;
 
-      & > .para-body-right {
+      & > .container-body-right {
         flex: 1;
         overflow: auto;
 
-        & > .para-container-right {
+        & > .container-right {
           height: 100%;
+          overflow: auto;
         }
       }
 
-      & > .para-container-left {
+      & > .container-left {
         flex: none;
       }
     }
   }
 
   // 上 左右 下
-  &.tlrb {
+  &.#{$prefixCls}-tlrb {
     flex-direction: column;
 
-    & > .para-container-top {
+    & > .container-top {
       flex: none;
     }
 
-    & > .para-body {
+    & > .container-body {
       display: flex;
       overflow: hidden;
 
-      & > .para-container-left {
+      & > .container-left {
         flex: none;
       }
 
-      & > .para-container-right {
+      & > .container-right {
         flex: 1;
+        overflow: auto;
       }
     }
   }
 
   //  左 上右下
-  &.ltrb {
-    & > .para-body {
+  &.#{$prefixCls}-ltrb {
+    & > .container-body {
       flex: 1;
       display: flex;
       flex-direction: column;
 
-      & > .para-container-right {
+      & > .container-right {
         flex: 1;
+        overflow: auto;
       }
     }
 
-    & > .para-container-left {
+    & > .container-left {
       flex: none;
     }
   }
 
   // 上 中 下
-  &.trb {
+  &.#{$prefixCls}-trb {
     flex-direction: column;
 
-    & > .para-container-right {
+    & > .container-right {
       flex: 1;
+      overflow: auto;
     }
-  }
-
-  // test
-  &-top {
-    //background-color: chocolate;
-    transition: width .3s, height .3s;
-  }
-
-  &-left {
-    //background-color: #5500e7;
-    transition: width .3s, height .3s;
-  }
-
-  &-right {
-    //background-color: #d21e39;
-    transition: width .3s, height .3s;
-    overflow: auto;
-  }
-
-  &-bottom {
-    transition: width .3s, height .3s;
-    //background-color: #39d21e;
   }
 }

@@ -9,6 +9,7 @@ import {TreeProps, TreeNodeProps} from '../Tree/interface';
 import {Placement} from "../Dropdown";
 import {LabelTooltipProps} from "../Label";
 import {EmptyProps} from '../Empty';
+import {HelperTextDetailProps} from "../HelperText";
 
 type TableProps = ITableProps & {
     /** table 参数 */
@@ -31,7 +32,7 @@ export type SelectedOptions = Array<SelectOpt>;
 export type {TreeNodeProps};
 
 //组合选择器属性
-export interface ComboSelectProps {
+export interface ComboSelectProps extends HelperTextDetailProps {
     /**选择器模式*/
     mode?: 'table' | 'tree' | 'list'; //模式
     /**占位符*/
@@ -81,6 +82,8 @@ export interface ComboSelectProps {
     refresh?: number; //刷新标识
     /**位置*/
     placement?: Placement;
+    /** 清除回调 */
+    onClear?: () => void;
     /**搜索回调*/
     onSearch?: (searchKey: string) => void; //搜索事件
     /**footer actions 取消回调*/
@@ -90,7 +93,7 @@ export interface ComboSelectProps {
     /** 关闭选择器回调 */
     onClose?: () => void; //关闭选择器
     /**value发生变化时回调*/
-    onChange?: (options: SelectOpt[] | SelectOpt, prevOptions?: SelectOpt[] | SelectOpt, originData?: TreeNodeProps[] | TreeNodeProps) => void; //value onchange 事件
+    onChange?: (options: SelectOpt[] | SelectOpt, originData?: TreeNodeProps[] | TreeNodeProps) => void; //value onchange 事件
     /**table组件属性*/
     TableProps?: TableProps;
     /**tree组件属性*/
@@ -107,10 +110,6 @@ export interface ComboSelectProps {
     checkable?: boolean; //单选、多选
     /**是否显示搜索*/
     showSearch?: boolean; // 显示搜索
-    /**错误状态*/
-    error?: boolean;
-    /**辅助文本*/
-    helperText?: React.ReactNode;
     /**参数处理回调*/
     paramsCallback?: (params: { [name: string]: any }) => any;
     /**路径字段*/
@@ -121,8 +120,8 @@ export interface ComboSelectProps {
     disablePopup?: boolean;
     /** 自定义渲染tag */
     tagRender?: (option: SelectOpt) => React.ReactNode;
-    /** tag 删除回调*/
-    onTagRemove?: (currentOpt?: SelectOpt) => void;
+    /** 删除tag与取消选中的回调，若返回 false 则无法删除与取消 */
+    onTagRemove?: (currentOpt?: SelectOpt) => void | boolean;
     /** 暴露给外部的行为，可扩展*/
     action?: React.Ref<{ closePopup(): void }>
     /** 标题 */
@@ -133,7 +132,7 @@ export interface ComboSelectProps {
     required?: boolean;
     /** 空状态属性 */
     emptyProps?: EmptyProps;
-    /** 单选时可切换选中值 checkable 为 false 时有效 */
+    /** 单选时可切换选中值，checkable 为 false 时有效 */
     toggleSelectedOnSingle?: boolean;
     /** 自定义渲染列表option */
     optionRender?: (nodeData: TreeNodeProps) => React.ReactNode;
@@ -143,4 +142,6 @@ export interface ComboSelectProps {
     dropdownMatchSelectWidth?: boolean | number;
     /** 浮层渲染容器，默认body */
     getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
+    /** 最大显示的 tag 文本长度 */
+    maxTagTextLength?: number;
 }

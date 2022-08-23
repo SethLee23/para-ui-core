@@ -52,15 +52,15 @@ const webpackDevConfig = {
                             decorators: true,
                             declaration: true
                         },
-                        target: 'es2016',
+                        target: 'es5',
                         keepClassNames: true,
                         transform: {
                             "legacyDecorator": true,
-                            "decoratorMetadata": true
-                            // react: {
-                            // development: true,
-                            // refresh: true
-                            // }
+                            "decoratorMetadata": true,
+                            react: {
+                                development: isDevEnv,
+                                refresh: isDevEnv
+                            }
                         }
                     },
                     module: {

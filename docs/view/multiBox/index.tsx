@@ -1,6 +1,7 @@
 import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import MultiBox from 'src/MultiBox';
+import {$prefixCls} from 'src/GlobalContext/constant';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicMultiBox, sizeMultiBox, selectMultiBox} from './codeString';
@@ -45,7 +46,7 @@ const ParaMultiBox: FunctionComponent = () => {
     }
 
     return (
-        <div className={'paraui-multi-box-demo paraui-form'}>
+        <div className={`paraui-multi-box-demo ${$prefixCls}-form`}>
             <Title name={'多值框'}>代码演示</Title>
             <CodeBox
                 code={basicMultiBox}

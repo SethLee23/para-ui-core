@@ -6,6 +6,7 @@
 import React, {FunctionComponent} from "react";
 import ToggleButton from "./index";
 import clsx from "clsx";
+import {$prefixCls} from "../GlobalContext/constant";
 import './index.scss';
 
 type Item = { label: string, value: any, selected?: boolean; disabled?: boolean; className?: string };
@@ -52,8 +53,8 @@ const ToggleButtonGroup: FunctionComponent<ToggleButtonGroupProps> = (props) => 
     if (type === 'text' && !('exclusive' in props)) {
         exclusive = true;
     }
-    const cls = clsx('paraui-togglebutton-group', className, {
-        'paraui-togglebutton-group--text': type === 'text'
+    const makeCls = clsx(`${$prefixCls}-togglebutton-group`, className, {
+        [`${$prefixCls}-togglebutton-group-text`]: type === 'text'
     });
 
     //多选
@@ -111,7 +112,7 @@ const ToggleButtonGroup: FunctionComponent<ToggleButtonGroupProps> = (props) => 
     };
 
     return (
-        <div className={cls}>
+        <div className={makeCls}>
             {renderGroup()}
         </div>
     );
