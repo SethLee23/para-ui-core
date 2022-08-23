@@ -10,6 +10,7 @@ import CompleteIcon from '@para-ui/icons/CheckCircleF';
 import CloseIcon from '@para-ui/icons/Close';
 import CloseCircleFilled from '@para-ui/icons/CloseCircleF';
 import WarningCircleF from "@para-ui/icons/WarningCircleF";
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 //消息类型
@@ -58,7 +59,7 @@ const template: Function = ({icon, text, id, type, html, close, desc, hideIcon}:
     let item: HTMLElement | null = document.createElement('div');
     item.className = `msg-item`;
     item.id = id;
-    item.innerHTML = `<div class="msg-wrapper para-message-fadeInDown msg-${type}">
+    item.innerHTML = `<div class="msg-wrapper message-fadeInDown msg-${type}">
                 ${icon ? `<div class="msg-icon"></div>` : ''}
                 <div class="msg-text"></div>
                 ${close ? `<div class="msg-close"></div>` : ''}
@@ -99,13 +100,22 @@ let parentId: string = 'msgbox_' + String(Math.random() * 100000 | 0 + new Date(
 
 //message mountNode
 export default () => {
-    return <div className={'para-message-box'} id={parentId}></div>;
+    return <div className={`${$prefixCls}-message-box`} id={parentId}></div>;
 };
 //内部消息配置
 type MsgConfig = Partial<Omit<InternalMsgConfig, 'id' | 'type'>>;
 
 //渲染msg 内容
-const renderContent = (box: any, {icon, text, id, type, html, close, desc, hideIcon}: InternalMsgConfig, removeTime: number, autoClose: boolean) => {
+const renderContent = (box: any, {
+    icon,
+    text,
+    id,
+    type,
+    html,
+    close,
+    desc,
+    hideIcon
+}: InternalMsgConfig, removeTime: number, autoClose: boolean) => {
     const item: HTMLElement = template({id, text, icon, type, html, close, desc, hideIcon});
     box?.appendChild(item);
     let iconDom = document.querySelector(`#${id} .msg-icon`);
@@ -166,7 +176,7 @@ const Msg = (config: string | MsgConfig, removeTime: number, type: MsgType, pare
         });
         if (arr.length) parent.setAttribute('style', arr.join(';'));
     }
-    parent.className = `para-message-box${className ? ' ' + className : ''}`;
+    parent.className = `${$prefixCls}-message-box${className ? ' ' + className : ''}`;
     const id: string = 'msgitem_' + String(Math.random() * 100000 | 0 + new Date().getTime());
     renderContent(parent, {id, text, icon, type, html, close, desc, hideIcon}, duration, autoClose);
     dropEleWhenExceedLimit(parent, maxCount);

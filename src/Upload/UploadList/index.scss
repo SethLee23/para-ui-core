@@ -5,10 +5,10 @@
 */
 @import "../../Styles/theme";
 
-.paraui-upload-list {
+.#{$prefixCls}-upload-list {
   //text
   &-text {
-    .paraui-upload-list-item {
+    .upload-list-item {
       margin-top: 8px;
 
       &-info {
@@ -21,12 +21,12 @@
         border-radius: 4px;
         transition: background-color .3s;
 
-        .paraui-upload-list-text {
+        .upload-list-text {
           position: relative;
           display: inline-flex;
           align-items: center;
 
-          .paraui-upload-list-fileicon {
+          .upload-list-fileicon {
             line-height: 0;
             opacity: 1;
             transition: opacity .3s;
@@ -41,7 +41,7 @@
             margin-left: 10px;
           }
 
-          .paraui-upload-list-actions {
+          .upload-list-actions {
             position: absolute;
             opacity: 0;
             visibility: hidden;
@@ -59,13 +59,13 @@
         &:hover {
           background-color: $B8;
 
-          .paraui-upload-list-text {
-            .paraui-upload-list-actions {
+          .upload-list-text {
+            .upload-list-actions {
               visibility: visible;
               opacity: 1;
             }
 
-            .paraui-upload-list-fileicon--active {
+            .upload-list-fileicon-active {
               opacity: 0;
             }
           }
@@ -79,7 +79,7 @@
     display: inline-flex;
     align-items: center;
 
-    &-item {
+    .upload-list-picture-item {
       position: relative;
       display: inline-block;
       width: 100px;
@@ -107,7 +107,7 @@
         border-radius: $radius;
       }
 
-      .paraui-upload-list-picture-name {
+      .upload-list-picture-name {
         position: absolute;
         bottom: 0;
         left: 0;
@@ -125,7 +125,7 @@
         transition: .3s;
       }
 
-      .paraui-upload-list-actions {
+      .upload-list-actions {
         position: absolute;
         top: 50%;
         left: 50%;
@@ -145,11 +145,11 @@
           opacity: 1;
         }
 
-        .paraui-upload-list-actions {
+        .upload-list-actions {
           opacity: 1;
         }
 
-        .paraui-upload-list-picture-name {
+        .upload-list-picture-name {
           opacity: 0;
         }
       }

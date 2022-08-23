@@ -5,29 +5,28 @@
 */
 @import "../../Styles/theme";
 
-$tree-prefix-cls: 'paraui-tree';
+$tree-prefix-cls: $prefixCls + '-tree';
 $tree-node-prefix-cls: '#{$tree-prefix-cls}-treenode';
-$select-tree-prefix-cls: 'paraui-select-tree';
+$select-tree-prefix-cls: $prefixCls + '-select-tree';
 
 @import './mixin';
 @import './rtl';
-@include paraCheckboxFn($checkbox-prefix-cls: 'paraui-tree-checkbox');
+@include paraCheckboxFn($tree-prefix-cls + '-checkbox');
 
-.#{$tree-prefix-cls} {
-  @include paraTreeFn($tree-prefix-cls);
+.#{$prefixCls}-tree-wrapper {
   //empty data
-  &-empty {
+  .#{$prefixCls}-tree-empty {
     display: flex;
     align-items: center;
     justify-content: center;
   }
+}
+
+.#{$tree-prefix-cls} {
+  @include paraTreeFn($tree-prefix-cls);
 
   &-node-content-wrapper {
-
-    &:hover {
-      background-color: transparent;
-    }
-
+    //加载更多
     .#{$tree-node-prefix-cls}-more-wrapper {
       color: $A5;
     }
@@ -37,12 +36,12 @@ $select-tree-prefix-cls: 'paraui-select-tree';
       border-radius: $radius !important;
 
       .sector-anchor {
-        opacity: 1;
+        opacity: 1 !important;
       }
     }
   }
 
-  &-title-wrapper {
+  & &-title-wrapper {
     display: inline-flex;
     align-items: center;
     margin: 0 -6px;
@@ -90,29 +89,31 @@ $select-tree-prefix-cls: 'paraui-select-tree';
   }
 
   //radio tree
-  &-radioable {
-    .paraui-tree-iconEle {
+  &.#{$prefixCls}-tree-radioable {
+
+    .#{$prefixCls}-tree-iconEle {
       position: absolute;
       left: -18px;
       top: 0;
     }
 
-    .paraui-tree-checkbox {
+    .#{$prefixCls}-tree-checkbox {
       display: none !important;
 
-      &-checked + .paraui-tree-node-content-wrapper {
+      &-checked + .#{$prefixCls}-tree-node-content-wrapper {
         color: $A5;
       }
     }
 
-    .paraui-tree-node-radio {
+    .#{$prefixCls}-tree-node-radio {
       width: 16px;
       height: 16px;
+      padding: 0;
       margin-top: 4px;
     }
 
     &-showradio {
-      .paraui-tree-node-content-wrapper {
+      .#{$prefixCls}-tree-node-content-wrapper {
         margin-left: 22px;
       }
     }
@@ -120,7 +121,7 @@ $select-tree-prefix-cls: 'paraui-select-tree';
 }
 
 //tree collapse animation
-.paraui-motion-collapse {
+.#{$prefixCls}-tree-motion-collapse {
   overflow: hidden;
   transition: height 0.2s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.2s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
 }

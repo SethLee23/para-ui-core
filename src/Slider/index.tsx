@@ -1,8 +1,8 @@
 /**
-* @author Hanz
-* @date 2022/3/7 下午3:52
-* @description
-*/
+ * @author Hanz
+ * @date 2022/3/7 下午3:52
+ * @description
+ */
 import React, {FunctionComponent} from 'react';
 import RcSlider, {Range as RcRange, Handle as RcHandle, SliderTooltip} from 'rc-slider';
 import {
@@ -12,6 +12,8 @@ import {
     HandleGeneratorInfo,
     TooltipPlacement
 } from './interface';
+import clsx from 'clsx';
+import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 //handle visible type
@@ -19,9 +21,9 @@ export type Visibles = { [index: number]: boolean };
 
 //slider 滑块
 export const Slider: FunctionComponent<SliderSingleProps | SliderRangeProps> = (props: SliderSingleProps | SliderRangeProps) => {
-    const {range, step, ...restProps} = props;
-    const prefixCls = 'paraui-slider';
-    const tooltipPrefixCls = 'paraui-slider-tooltip';
+    const {range, step, className, ...restProps} = props;
+    const prefixCls = `${$rcPrefixCls}-slider`;
+    const tooltipPrefixCls = `${$rcPrefixCls}-slider-tooltip`;
     let draggableTrack: boolean | undefined;
     if (typeof range === 'object') {
         draggableTrack = range.draggableTrack;
@@ -86,6 +88,7 @@ export const Slider: FunctionComponent<SliderSingleProps | SliderRangeProps> = (
         return (
             <RcRange
                 {...(restProps as SliderRangeProps)}
+                className={clsx(`${$prefixCls}-slider`, className)}
                 step={step}
                 pushable={(restProps as SliderRangeProps).pushable as boolean}
                 draggableTrack={draggableTrack}
@@ -103,6 +106,7 @@ export const Slider: FunctionComponent<SliderSingleProps | SliderRangeProps> = (
     return (
         <RcSlider
             {...(restProps as SliderSingleProps)}
+            className={clsx(`${$prefixCls}-slider`, className)}
             step={step}
             handle={(info: HandleGeneratorInfo) =>
                 handleWithTooltip({tooltipPrefixCls, info})

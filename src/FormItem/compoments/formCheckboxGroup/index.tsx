@@ -19,7 +19,7 @@ const FormCheckboxGroup: FC<FormCheckboxGroupProps> = (props) => {
         setSelectValue(value);
         change && change(value)
     }
-    return <ParaCheckboxGroup value={selectValue} onChange={changeValue} {...props} />
+    return <ParaCheckboxGroup value={selectValue} onChange={changeValue} hideErrorDom={true} {...props} />
 }
 
 export default FormCheckboxGroup;

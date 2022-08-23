@@ -7,483 +7,470 @@
 @import "./size";
 @import "./position";
 
-.paraui-tabs {
+.#{$prefixCls}-tabs {
   color: $D1;
   font-size: $small;
   line-height: 1.5715;
   display: flex;
   background-color: $B10;
-}
 
-.paraui-tabs > .paraui-tabs-nav,
-.paraui-tabs > div > .paraui-tabs-nav {
-  position: relative;
-  display: flex;
-  flex: none;
-  align-items: center;
-}
-
-.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-wrap,
-.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-wrap {
-  position: relative;
-  display: flex;
-  flex: auto;
-  align-self: stretch;
-  overflow: hidden;
-  white-space: nowrap;
-  transform: translate(0);
-}
-
-.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-wrap::before,
-.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-wrap::before,
-.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-wrap::after,
-.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-wrap::after {
-  position: absolute;
-  z-index: 1;
-  opacity: 0;
-  transition: opacity 0.3s;
-  content: '';
-  pointer-events: none;
-}
-
-.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-list,
-.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-list {
-  position: relative;
-  display: flex;
-  transition: transform 0.3s;
-}
-
-.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-operations,
-.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-operations {
-  display: flex;
-  align-self: stretch;
-}
-
-.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-operations-hidden,
-.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-operations-hidden {
-  position: absolute;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-more,
-.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-more {
-  position: relative;
-  padding: 8px 12px;
-  background: transparent;
-  border: 0;
-
-  .paraui-icon {
-    color: inherit;
-    font-size: $medium;
-  }
-}
-
-.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-more::after,
-.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-more::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 5px;
-  transform: translateY(100%);
-  content: '';
-}
-
-.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-add,
-.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-add {
-  min-width: 40px;
-  margin-left: 2px;
-  padding: 0 8px;
-  background-color: $B10;
-  border: 1px solid $B6;
-  color: $D2;
-  outline: none;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
-
-  .paraui-icon {
-    color: inherit;
-  }
-}
-
-.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-add:hover,
-.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-add:hover {
-  color: $B2;
-}
-
-.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-add:active,
-.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-add:active,
-.paraui-tabs > .paraui-tabs-nav .paraui-tabs-nav-add:focus,
-.paraui-tabs > div > .paraui-tabs-nav .paraui-tabs-nav-add:focus {
-  color: $A5;
-}
-
-.paraui-tabs-extra-content {
-  flex: none;
-}
-
-.paraui-tabs-centered > .paraui-tabs-nav .paraui-tabs-nav-wrap:not([class*='ant-tabs-nav-wrap-ping']),
-.paraui-tabs-centered > div > .paraui-tabs-nav .paraui-tabs-nav-wrap:not([class*='ant-tabs-nav-wrap-ping']) {
-  justify-content: center;
-}
-
-.paraui-tabs-ink-bar {
-  position: absolute;
-  background: $A5;
-  pointer-events: none;
-}
-
-.paraui-tabs-tab {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  height: 40px;
-  padding: 0 12px;
-  font-size: $small;
-  background: transparent;
-  border: 0;
-  outline: none;
-  cursor: pointer;
-}
-
-.paraui-tabs-tab-btn:focus,
-.paraui-tabs-tab-remove:focus,
-.paraui-tabs-tab-btn:active,
-.paraui-tabs-tab-remove:active {
-  color: $A5;
-}
-
-.paraui-tabs-tab-btn {
-  outline: none;
-  transition: all 0.3s;
-
-  .paraui-tabs-tab-help {
+  &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav,
+  &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav {
+    position: relative;
     display: flex;
-    flex-direction: row-reverse;
+    flex: none;
     align-items: center;
-
-    .paraui-help {
-      display: inline-flex;
-      margin-left: 4px;
-      font-size: $small;
-      color: $D2;
-
-      .paraui-icon {
-        margin-right: 0;
-        color: inherit;
-        font-size: inherit;
-      }
-
-      &:hover {
-        color: $A5;
-      }
-    }
-  }
-}
-
-.paraui-tabs-tab-remove {
-  display: inline-flex;
-  flex: none;
-  margin-right: -4px;
-  margin-left: 4px;
-  color: $D1;
-  font-size: $small;
-  background: transparent;
-  border: none;
-  outline: none;
-  cursor: pointer;
-  transition: all 0.3s;
-
-  .paraui-icon {
-    color: inherit;
-    font-size: inherit;
   }
 
-  span {
-    display: inline-flex;
-  }
-}
-
-.paraui-tabs-tab-remove:hover {
-  color: $B2;
-}
-
-.paraui-tabs-tab:hover {
-  color: $B2;
-
-  .paraui-help {
-    color: $A5;
+  &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap,
+  &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap {
+    position: relative;
+    display: flex;
+    flex: auto;
+    align-self: stretch;
+    overflow: hidden;
+    white-space: nowrap;
+    transform: translate(0);
   }
 
-  .paraui-tabs-tab-remove {
-    color: inherit;
+  &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::before,
+  &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::before,
+  &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::after,
+  &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::after {
+    position: absolute;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.3s;
+    content: '';
+    pointer-events: none;
   }
-}
 
-.paraui-tabs-tab.paraui-tabs-tab-active {
-  color: $A5;
-  font-weight: $normal;
-  text-shadow: 0 0 0.25px currentcolor;
-
-  .paraui-tabs-tab-btn {
-    color: inherit;
+  &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-list,
+  &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-list {
+    position: relative;
+    display: flex;
+    transition: transform 0.3s;
   }
-}
 
-.paraui-tabs-tab.paraui-tabs-tab-disabled {
-  color: $D3;;
-  cursor: not-allowed;
-}
-
-.paraui-tabs-tab.paraui-tabs-tab-disabled .paraui-tabs-tab-btn:focus,
-.paraui-tabs-tab.paraui-tabs-tab-disabled .paraui-tabs-tab-remove:focus,
-.paraui-tabs-tab.paraui-tabs-tab-disabled .paraui-tabs-tab-btn:active,
-.paraui-tabs-tab.paraui-tabs-tab-disabled .paraui-tabs-tab-remove:active {
-  color: $D3;;
-}
-
-.paraui-tabs-tab .paraui-tabs-tab-remove .paraui-icon {
-  margin: 0;
-}
-
-.paraui-tabs-tab .paraui-icon {
-  margin-right: 12px;
-}
-
-.paraui-tabs-tab + .paraui-tabs-tab {
-  margin: 0;
-}
-
-.paraui-tabs-content {
-  display: flex;
-  width: 100%;
-}
-
-.paraui-tabs-content-holder {
-  flex: auto;
-  min-width: 0;
-  min-height: 0;
-}
-
-.paraui-tabs-content-animated {
-  transition: margin 0.3s;
-}
-
-.paraui-tabs-tabpane {
-  flex: none;
-  width: 100%;
-  outline: none;
-}
-
-//editable line
-.paraui-tabs-editable-line, .paraui-tabs-track {
-
-  .paraui-tabs-nav .paraui-tabs-nav-add {
-    min-width: initial;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    align-self: center;
-    margin-left: 12px;
-    padding: 0;
-    background-color: $B9;
-    border-color: $B7;
-    border-radius: 2px;
+  &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-operations,
+  &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-operations {
+    display: flex;
+    align-self: stretch;
   }
-}
 
-//track
-.paraui-tabs-track {
-  display: inline-flex;
+  &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-operations-hidden,
+  &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-operations-hidden {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+  }
 
-  .paraui-tabs-nav {
-    height: 40px;
-    background-color: $B8;
-    border-radius: $radius;
+  &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-more,
+  &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-more {
+    position: relative;
+    padding: 8px 12px;
+    background: transparent;
+    border: 0;
 
-    .paraui-tabs-nav-add {
-      margin-right: 4px;
-    }
-
-    &:before {
-      display: none;
-    }
-
-    .paraui-tabs-ink-bar {
-      visibility: hidden;
-    }
-
-    .paraui-tabs-tab {
-      height: 28px;
-      margin: 6px 4px;
-      padding: 0 8px;
-      border-radius: $radius;
-      transition: .3s;
-
-      &.paraui-tabs-tab-active {
-        color: $A5;
-        text-shadow: none;
-        background-color: $B10;
-        font-weight: $normal;
-      }
-    }
-
-    .paraui-tabs-tab + .paraui-tabs-tab {
-      margin: 6px 4px;
+    svg {
+      color: inherit;
+      font-size: $medium;
     }
   }
 
-  &.paraui-tabs-left, &.paraui-tabs-right {
-    .paraui-tabs-nav {
-      height: auto;
-    }
-
-    .paraui-tabs-content-holder {
-      border-left: 0;
-      border-right: 0;
-    }
+  &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-more::after,
+  &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-more::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 5px;
+    transform: translateY(100%);
+    content: '';
   }
 
-  & .paraui-tabs-content-holder > .paraui-tabs-content > .paraui-tabs-tabpane {
-    padding: 0;
-  }
-}
+  &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add,
+  &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add {
+    min-width: 40px;
+    margin-left: 2px;
+    padding: 0 8px;
+    background-color: $B10;
+    border: 1px solid $B6;
+    color: $D2;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
 
-//card
-.paraui-tabs-card > .paraui-tabs-nav .paraui-tabs-tab,
-.paraui-tabs-card > div > .paraui-tabs-nav .paraui-tabs-tab {
-  margin: 0;
-  padding: 0 12px;
-  background: $B10;
-  border: 1px solid $B6;
-  //transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
-  &:hover {
-    .paraui-tabs-tab-remove {
+    svg {
       color: inherit;
     }
   }
 
-  .paraui-tabs-tab-remove {
-    margin-left: 8px;
+  &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add:hover,
+  &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add:hover {
+    color: $B2;
+  }
+
+  &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add:active,
+  &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add:active,
+  &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add:focus,
+  &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add:focus {
+    color: $A5;
+  }
+
+  .#{$rcPrefixCls}-tabs-extra-content {
+    flex: none;
+  }
+
+  &.#{$prefixCls}-tabs-centered > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap,
+  &.#{$prefixCls}-tabs-centered > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap {
+    justify-content: center;
+  }
+
+  .#{$rcPrefixCls}-tabs-ink-bar {
+    position: absolute;
+    background: $A5;
+    pointer-events: none;
+  }
+
+  .#{$rcPrefixCls}-tabs-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 12px;
     font-size: $small;
+    background: transparent;
+    border: 0;
+    outline: none;
+    cursor: pointer;
   }
-}
 
-.paraui-tabs-card > .paraui-tabs-nav .paraui-tabs-tab-active,
-.paraui-tabs-card > div > .paraui-tabs-nav .paraui-tabs-tab-active {
-  color: $A5;
-  background: $B10;
-}
-
-.paraui-tabs-card > .paraui-tabs-nav .paraui-tabs-ink-bar,
-.paraui-tabs-card > div > .paraui-tabs-nav .paraui-tabs-ink-bar {
-  visibility: hidden;
-}
-
-.paraui-tabs-card.paraui-tabs-top > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab,
-.paraui-tabs-card.paraui-tabs-bottom > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab,
-.paraui-tabs-card.paraui-tabs-top > div > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab,
-.paraui-tabs-card.paraui-tabs-bottom > div > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab {
-  margin-left: 0;
-  border-left: 0;
-}
-
-.paraui-tabs-card.paraui-tabs-top > .paraui-tabs-nav .paraui-tabs-tab,
-.paraui-tabs-card.paraui-tabs-top > div > .paraui-tabs-nav .paraui-tabs-tab {
-  //border-radius: 2px 2px 0 0;
-}
-
-.paraui-tabs-card.paraui-tabs-top > .paraui-tabs-nav .paraui-tabs-tab-active,
-.paraui-tabs-card.paraui-tabs-top > div > .paraui-tabs-nav .paraui-tabs-tab-active {
-  border-bottom-color: $B10;
-}
-
-.paraui-tabs-card.paraui-tabs-bottom > .paraui-tabs-nav .paraui-tabs-tab,
-.paraui-tabs-card.paraui-tabs-bottom > div > .paraui-tabs-nav .paraui-tabs-tab {
-  //border-radius: 0 0 2px 2px;
-}
-
-.paraui-tabs-card.paraui-tabs-bottom > .paraui-tabs-nav .paraui-tabs-tab-active,
-.paraui-tabs-card.paraui-tabs-bottom > div > .paraui-tabs-nav .paraui-tabs-tab-active {
-  border-top-color: $B10;
-}
-
-.paraui-tabs-card.paraui-tabs-left > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab,
-.paraui-tabs-card.paraui-tabs-right > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab,
-.paraui-tabs-card.paraui-tabs-left > div > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab,
-.paraui-tabs-card.paraui-tabs-right > div > .paraui-tabs-nav .paraui-tabs-tab + .paraui-tabs-tab {
-  margin-top: 0;
-  border-top: 0;
-}
-
-.paraui-tabs-card.paraui-tabs-left > .paraui-tabs-nav .paraui-tabs-tab,
-.paraui-tabs-card.paraui-tabs-left > div > .paraui-tabs-nav .paraui-tabs-tab {
-  //border-radius: 2px 0 0 2px;
-  margin-left: 0;
-  margin-top: 2px;
-}
-
-.paraui-tabs-card.paraui-tabs-left > .paraui-tabs-nav .paraui-tabs-tab-active,
-.paraui-tabs-card.paraui-tabs-left > div > .paraui-tabs-nav .paraui-tabs-tab-active {
-  border-right-color: $B10;
-}
-
-.paraui-tabs-card.paraui-tabs-right > .paraui-tabs-nav .paraui-tabs-tab,
-.paraui-tabs-card.paraui-tabs-right > div > .paraui-tabs-nav .paraui-tabs-tab {
-  //border-radius: 0 2px 2px 0;
-}
-
-.paraui-tabs-card.paraui-tabs-right > .paraui-tabs-nav .paraui-tabs-tab-active,
-.paraui-tabs-card.paraui-tabs-right > div > .paraui-tabs-nav .paraui-tabs-tab-active {
-  border-left-color: $B10;
-}
-
-.paraui-tabs-card.paraui-tabs-right {
-  .paraui-tabs-nav .paraui-tabs-nav-add {
-    margin-left: 0;
-    margin-top: 2px;
+  .#{$rcPrefixCls}-tabs-tab-btn:focus,
+  .#{$rcPrefixCls}-tabs-tab-remove:focus,
+  .#{$rcPrefixCls}-tabs-tab-btn:active,
+  .#{$rcPrefixCls}-tabs-tab-remove:active {
+    color: $A5;
   }
-}
 
-.paraui-tabs-card.paraui-tabs-left {
-  .paraui-tabs-nav .paraui-tabs-nav-add {
-    margin-left: 0;
-    margin-top: 2px;
-  }
-}
+  .#{$rcPrefixCls}-tabs-tab-btn {
+    outline: none;
+    transition: all 0.3s;
 
-//card-container
-.paraui-tabs-card-container {
-  > .paraui-tabs-nav {
+    .#{$rcPrefixCls}-tabs-tab-help {
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: center;
 
-    &:before {
-      display: none;
-    }
+      .#{$prefixCls}-help {
+        display: inline-flex;
+        margin-left: 4px;
+        font-size: $small;
+        color: $D2;
 
-    .paraui-tabs-tab {
-      border: 0;
-      transition: .3s;
+        svg {
+          margin-right: 0;
+          color: inherit;
+          font-size: inherit;
+        }
 
-      &.paraui-tabs-tab-active {
-        border-radius: 4px 4px 0 0;
-        background-color: $Z1;
+        &:hover {
+          color: $A5;
+        }
       }
     }
   }
 
-  .paraui-tabs-content {
-    margin-top: -16px;
-    padding: 16px;
-    background-color: $Z1;
-    border-radius: 0 0 4px 4px;
+  .#{$rcPrefixCls}-tabs-tab-remove {
+    display: inline-flex;
+    flex: none;
+    margin-right: -4px;
+    margin-left: 4px;
+    color: $D1;
+    font-size: $small;
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s;
+
+    svg {
+      color: inherit;
+      font-size: inherit;
+    }
+
+    span {
+      display: inline-flex;
+    }
   }
+
+  .#{$rcPrefixCls}-tabs-tab-remove:hover {
+    color: $B2;
+  }
+
+  .#{$rcPrefixCls}-tabs-tab:hover {
+    color: $B2;
+
+    .#{$prefixCls}-help {
+      color: $A5;
+    }
+
+    .#{$rcPrefixCls}-tabs-tab-remove {
+      color: inherit;
+    }
+  }
+
+  .#{$rcPrefixCls}-tabs-tab.#{$rcPrefixCls}-tabs-tab-active {
+    color: $A5;
+    font-weight: $normal;
+    text-shadow: 0 0 0.25px currentcolor;
+
+    .#{$rcPrefixCls}-tabs-tab-btn {
+      color: inherit;
+    }
+  }
+
+  .#{$rcPrefixCls}-tabs-tab.#{$rcPrefixCls}-tabs-tab-disabled {
+    color: $D3;;
+    cursor: not-allowed;
+  }
+
+  .#{$rcPrefixCls}-tabs-tab.#{$rcPrefixCls}-tabs-tab-disabled .#{$rcPrefixCls}-tabs-tab-btn:focus,
+  .#{$rcPrefixCls}-tabs-tab.#{$rcPrefixCls}-tabs-tab-disabled .#{$rcPrefixCls}-tabs-tab-remove:focus,
+  .#{$rcPrefixCls}-tabs-tab.#{$rcPrefixCls}-tabs-tab-disabled .#{$rcPrefixCls}-tabs-tab-btn:active,
+  .#{$rcPrefixCls}-tabs-tab.#{$rcPrefixCls}-tabs-tab-disabled .#{$rcPrefixCls}-tabs-tab-remove:active {
+    color: $D3;;
+  }
+
+  .#{$rcPrefixCls}-tabs-tab .#{$rcPrefixCls}-tabs-tab-remove svg {
+    margin: 0;
+  }
+
+  .#{$rcPrefixCls}-tabs-tab svg {
+    margin-right: 12px;
+  }
+
+  .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab {
+    margin: 0;
+  }
+
+  .#{$rcPrefixCls}-tabs-content {
+    display: flex;
+    width: 100%;
+  }
+
+  .#{$rcPrefixCls}-tabs-content-holder {
+    flex: auto;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .#{$rcPrefixCls}-tabs-content-animated {
+    transition: margin 0.3s;
+  }
+
+  .#{$rcPrefixCls}-tabs-tabpane {
+    flex: none;
+    width: 100%;
+    outline: none;
+  }
+
+  //editable line
+  &.#{$prefixCls}-tabs-editable-line, &.#{$prefixCls}-tabs-track {
+
+    .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add {
+      min-width: initial;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      align-self: center;
+      margin-left: 12px;
+      padding: 0;
+      background-color: $B9;
+      border-color: $B7;
+      border-radius: 2px;
+    }
+  }
+
+  //track
+  &.#{$prefixCls}-tabs-track {
+    display: inline-flex;
+
+    .#{$rcPrefixCls}-tabs-nav {
+      height: 40px;
+      background-color: $B8;
+      border-radius: $radius;
+
+      .#{$rcPrefixCls}-tabs-nav-add {
+        margin-right: 4px;
+      }
+
+      &:before {
+        display: none;
+      }
+
+      .#{$rcPrefixCls}-tabs-ink-bar {
+        visibility: hidden;
+      }
+
+      .#{$rcPrefixCls}-tabs-tab {
+        height: 28px;
+        margin: 6px 4px;
+        padding: 0 8px;
+        border-radius: $radius;
+        transition: .3s;
+
+        &.#{$rcPrefixCls}-tabs-tab-active {
+          color: $A5;
+          text-shadow: none;
+          background-color: $B10;
+          font-weight: $normal;
+        }
+      }
+
+      .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab {
+        margin: 6px 4px;
+      }
+    }
+
+    &.#{$rcPrefixCls}-tabs-left, &.#{$rcPrefixCls}-tabs-right {
+      .#{$rcPrefixCls}-tabs-nav {
+        height: auto;
+      }
+
+      .#{$rcPrefixCls}-tabs-content-holder {
+        border-left: 0;
+        border-right: 0;
+      }
+    }
+
+    & .#{$rcPrefixCls}-tabs-content-holder > .#{$rcPrefixCls}-tabs-content > .#{$rcPrefixCls}-tabs-tabpane {
+      padding: 0;
+    }
+  }
+
+  //card
+  &.#{$prefixCls}-tabs-card > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab,
+  &.#{$prefixCls}-tabs-card > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab {
+    margin: 0;
+    padding: 0 12px;
+    background: $B10;
+    border: 1px solid $B6;
+
+    &:hover {
+      .#{$rcPrefixCls}-tabs-tab-remove {
+        color: inherit;
+      }
+    }
+
+    .#{$rcPrefixCls}-tabs-tab-remove {
+      margin-left: 8px;
+      font-size: $small;
+    }
+  }
+
+  &.#{$prefixCls}-tabs-card > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active,
+  &.#{$prefixCls}-tabs-card > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active {
+    color: $A5;
+    background: $B10;
+  }
+
+  &.#{$prefixCls}-tabs-card > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-ink-bar,
+  &.#{$prefixCls}-tabs-card > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-ink-bar {
+    visibility: hidden;
+  }
+
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-top > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-bottom > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-top > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-bottom > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab {
+    margin-left: 0;
+    border-left: 0;
+  }
+
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-top > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-top > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active {
+    border-bottom-color: $B10;
+  }
+
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-bottom > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-bottom > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active {
+    border-top-color: $B10;
+  }
+
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-right > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-right > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab {
+    margin-top: 0;
+    border-top: 0;
+  }
+
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab {
+    margin-left: 0;
+    margin-top: 2px;
+  }
+
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active {
+    border-right-color: $B10;
+  }
+
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-right > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-right > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active {
+    border-left-color: $B10;
+  }
+
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-right {
+    .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add {
+      margin-left: 0;
+      margin-top: 2px;
+    }
+  }
+
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left {
+    .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add {
+      margin-left: 0;
+      margin-top: 2px;
+    }
+  }
+
+  //card-container
+  &.#{$prefixCls}-tabs-card-container {
+    > .#{$rcPrefixCls}-tabs-nav {
+
+      &:before {
+        display: none;
+      }
+
+      .#{$rcPrefixCls}-tabs-tab {
+        border: 0;
+        transition: .3s;
+
+        &.#{$rcPrefixCls}-tabs-tab-active {
+          border-radius: 4px 4px 0 0;
+          background-color: $Z1;
+        }
+      }
+    }
+
+    .#{$rcPrefixCls}-tabs-content {
+      margin-top: -16px;
+      padding: 16px;
+      background-color: $Z1;
+      border-radius: 0 0 4px 4px;
+    }
+  }
+
+  &.#{$prefixCls}-tabs-no-child:not(.#{$prefixCls}-tabs-card-container) {
+    .#{$rcPrefixCls}-tabs-nav {
+      margin: 0;
+    }
+  }
+
 }
 
-.paraui-tabs.paraui-tabs-no-child:not(.paraui-tabs-card-container) {
-  .paraui-tabs-nav {
-    margin-bottom: 0;
-  }
-}
+

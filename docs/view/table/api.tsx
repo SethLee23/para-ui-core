@@ -17,6 +17,22 @@ const apiData: RowsData = [
         type: 'CSSProperties'
     },
     {
+        name: 'tableKey',
+        desc: '表格唯一id,用来存储数据做索引',
+        type: 'string'
+    },
+    {
+        name: 'expirationTime',
+        desc: '过期时间/ 单位天 默认7天',
+        type: 'number'
+    },
+    {
+        name: 'rememberColumns',
+        desc: '记住列,默认记住。加载表格的时候,获取本地储存的表格列信息,不过期,会重置过期时间。并且会删除掉已过期的其他表格记录本地表格列的信息。',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
         name: 'align',
         desc: '对齐方式',
         type: 'left | center | right',
@@ -25,6 +41,12 @@ const apiData: RowsData = [
     {
         name: 'fixedTable',
         desc: '是否等分表格,出滚动条',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'fixedColumn',
+        desc: '固定列',
         type: 'boolean',
         default: 'true'
     },
@@ -94,6 +116,12 @@ const apiData: RowsData = [
         desc: '是否分页',
         type: 'boolean',
         default: 'true'
+    },
+    {
+        name: 'paginationType',
+        desc: '分页模式',
+        type: 'simple | complex',
+        default: 'complex'
     },
     {
         name: 'autoPagination',
@@ -290,7 +318,7 @@ export const apiHeadData: RowsData = [
     {
         name: 'render',
         desc: '渲染函数 (跟表格tableCell参数互斥)',
-        type: '(item: any) => ReactNode'
+        type: '(row: any, item?: any, val?: any, index?: number) => ReactNode'
     },
     {
         name: 'operateBtnRender',

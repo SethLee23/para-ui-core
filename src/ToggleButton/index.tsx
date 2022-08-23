@@ -9,6 +9,7 @@ import ToggleButtonGroup, {ToggleButtonGroupProps} from './ToggleButtonGroup';
 import Tooltip from '../Tooltip';
 import {UUID} from '@paraview/lib';
 import clsx from "clsx";
+import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 //切换按钮属性
@@ -67,11 +68,12 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
     } = props;
     const [hasTip, setHasTip] = useState<boolean>(false);
     const id = useRef<string>(UUID()).current;
+    const prefixCls = `${$prefixCls}-toggle-button`;
 
     //className
-    const cls = clsx('paraui-toggle-button', className, {
-        'paraui-toggle-button-selected': selected,
-        'paraui-toggle-button-disabled': disabled
+    const makeCls = clsx(prefixCls, className, {
+        [`${prefixCls}-selected`]: selected,
+        [`${prefixCls}-disabled`]: disabled
     });
 
     //点击事件
@@ -102,11 +104,11 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
                 size={'medium'}
                 {...restProps}
                 style={{width, ...style}}
-                className={cls}
+                className={makeCls}
                 disabled={disabled}
                 value={value}
                 onClick={handleClick}>
-                    <span className={'paraui-toggle-button-text'}>
+                    <span className={'toggle-button-text'}>
                         {children}
                     </span>
             </Button>
@@ -114,7 +116,7 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
         if (hasTip) {
             return (
                 <Tooltip title={children as string}>
-                    <span className={'paraui-toggle-button-wrap'}>
+                    <span className={`${prefixCls}-wrap`}>
                         {btn}
                     </span>
                 </Tooltip>
@@ -131,5 +133,6 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
 };
 
 export type {ToggleButtonGroupProps};
+
 export {ToggleButtonGroup};
 export default ToggleButton;

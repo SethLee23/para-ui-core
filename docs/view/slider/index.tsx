@@ -41,7 +41,7 @@ const ParaSlider: FunctionComponent = () => {
             <Title name={'滑动输入条'}>代码演示</Title>
             <CodeBox code={basicSlider} title={'基本'} description={'基本滑动条。当range为true时，渲染为双滑块。' +
             '当disabled为true时，滑块处于不可用状态'}>
-                <Slider defaultValue={30} tooltipVisible/>
+                <Slider defaultValue={30} tooltipVisible disabled={false}/>
                 <Slider range defaultValue={[20, 50]}/>
                 <Slider defaultValue={60} disabled={true}/>
             </CodeBox>

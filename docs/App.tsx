@@ -261,6 +261,9 @@ function App(props: IProps) {
                         },
                         Empty: {
                             className: 'linhaidong'
+                        },
+                        Table: {
+                            //rememberColumns: false
                         }
                     }}*/
                 >

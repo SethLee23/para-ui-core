@@ -1,6 +1,6 @@
 @import "../Styles/theme";
 
-.paraui-select {
+.#{$prefixCls}-select {
   font-family: $font-family;
   font-size: $small;
   font-weight: $normal;
@@ -180,13 +180,13 @@
   }
 
   // 显示清空按钮
-  &.paraui-select-allow-clear {
+  &.#{$prefixCls}-select-allow-clear {
     & > .select-content {
       padding-right: 40px;
     }
 
     // 有值
-    &.paraui-select-value {
+    &.#{$prefixCls}-select-value {
       & > .select-content {
         &:hover {
           & > .select-svg {
@@ -206,22 +206,22 @@
   }
 
   // 超出换行
-  &.select-over-line {
-    &.select-small {
+  &.#{$prefixCls}-select-over-line {
+    &.#{$prefixCls}-select-small {
       & > .select-content {
         height: inherit;
         min-height: 28px;
       }
     }
 
-    &.select-medium {
+    &.#{$prefixCls}-select-medium {
       & > .select-content {
         height: inherit;
         min-height: 32px;
       }
     }
 
-    &.select-large {
+    &.#{$prefixCls}-select-large {
       & > .select-content {
         height: inherit;
         min-height: 36px;
@@ -230,7 +230,7 @@
   }
 
   // 显示下拉
-  &.select-show-select {
+  &.#{$prefixCls}-select-show-select {
     & > .select-content {
       padding-right: 40px;
 
@@ -243,7 +243,7 @@
   }
 
   // 禁用
-  &.select-disabled {
+  &.#{$prefixCls}-select-disabled {
     & > .select-content {
       background-color: $B8;
       cursor: not-allowed;
@@ -269,19 +269,19 @@
   }
 
   // 错误
-  &.select-error {
+  &.#{$prefixCls}-select-error {
     & > .select-content {
       border-color: $C1 !important;
     }
   }
 
   // 多选
-  &.select-multiple {
+  &.#{$prefixCls}-select-multiple {
 
   }
 
   // 下拉
-  &.select-open {
+  &.#{$prefixCls}-select-open {
     & > .select-content {
       border-color: $A5;
 
@@ -301,7 +301,7 @@
   }
 
   // 小
-  &.select-small {
+  &.#{$prefixCls}-select-small {
     & > .select-content {
       height: 28px;
 
@@ -340,7 +340,7 @@
   }
 
   // 中
-  &.select-medium {
+  &.#{$prefixCls}-select-medium {
     & > .select-content {
       height: 32px;
 
@@ -379,7 +379,7 @@
   }
 
   // 大
-  &.select-large {
+  &.#{$prefixCls}-select-large {
     & > .select-content {
       height: 36px;
 
@@ -418,8 +418,8 @@
   }
 }
 
-.paraui-select-popover {
-  &.paraui-dropdown {
+.#{$prefixCls}-select-popover {
+  &.#{$rcPrefixCls}-dropdown {
     & .select-popover-content {
       &.select-popover-content-search {
         & > .select-popover-list {
@@ -553,7 +553,7 @@
       }
     }
 
-    &.paraui-select-popover-radio {
+    &.#{$prefixCls}-select-popover-radio {
       & > .select-popover-content {
         & > .select-popover-list {
           & .select-popover-list-item {
@@ -566,7 +566,7 @@
     }
 
     // 小
-    &.paraui-select-popover-small {
+    &.#{$prefixCls}-select-popover-small {
       & > .select-popover-content {
         & > .select-popover-search {
           height: 28px;
@@ -589,7 +589,7 @@
     }
 
     // 中
-    &.paraui-select-popover-medium {
+    &.#{$prefixCls}-select-popover-medium {
       & > .select-popover-content {
         & > .select-popover-search {
           height: 32px;
@@ -612,7 +612,7 @@
     }
 
     // 大
-    &.paraui-select-popover-large {
+    &.#{$prefixCls}-select-popover-large {
       & > .select-popover-content {
         & > .select-popover-search {
           height: 36px;
@@ -636,7 +636,7 @@
   }
 }
 
-.paraui-select-more-popover {
+.#{$prefixCls}-select-more-popover {
   padding-left: 16px;
 
   & .select-more {
@@ -679,7 +679,7 @@
   }
 
   // 小
-  &.paraui-select-more-popover-small {
+  &.#{$prefixCls}-select-more-popover-small {
     & .select-more {
       & > .select-more-title {
         line-height: 28px;
@@ -694,7 +694,7 @@
   }
 
   // 中
-  &.paraui-select-more-popover-medium {
+  &.#{$prefixCls}-select-more-popover-medium {
     & .select-more {
       & > .select-more-title {
         line-height: 32px;
@@ -709,7 +709,7 @@
   }
 
   // 大
-  &.paraui-select-more-popover-large {
+  &.#{$prefixCls}-select-more-popover-large {
     & .select-more {
       & > .select-more-title {
         line-height: 36px;

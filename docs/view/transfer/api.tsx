@@ -7,6 +7,16 @@ import {RowsData} from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
+        name: 'className',
+        desc: 'class样式名',
+        type: 'string'
+    },
+    {
+        name: 'style',
+        desc: 'style',
+        type: 'CSSProperties'
+    },
+    {
         name: 'data',
         desc: '数据源',
         type: 'Array<any>',

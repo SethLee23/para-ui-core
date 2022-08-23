@@ -5,7 +5,7 @@
 */
 @import "../Styles/theme";
 
-.paraui-pagination {
+.#{$prefixCls}-pagination {
   font-family: $font-family;
   font-size: $small;
   color: $D2;
@@ -14,7 +14,7 @@
   flex-wrap: wrap;
   opacity: 1;
 
-  &.paraui-pagination-over {
+  &.#{$prefixCls}-pagination-over {
     overflow: hidden;
     height: 32px;
     opacity: 0;
@@ -51,14 +51,10 @@
       vertical-align: middle;
     }
 
-    .paraui-select {
+    .page-line-select {
       min-width: 80px;
       width: inherit;
       vertical-align: middle;
-
-      & > .paraui-helper-text {
-        display: none;
-      }
     }
   }
 
@@ -128,7 +124,7 @@
       margin-right: 8px;
     }
 
-    & > .rc-pagination {
+    & > .#{$rcPrefixCls}-pagination {
       height: 100%;
       display: inline-block;
       box-shadow: none;
@@ -147,11 +143,7 @@
         padding: 0 5px;
         margin: 0 3px;
 
-        &:first-child, &:last-child {
-          display: none;
-        }
-
-        &.rc-pagination-next {
+        &:first-child, &:last-child, &.#{$rcPrefixCls}-pagination-next {
           display: none;
         }
 
@@ -160,7 +152,7 @@
           color: $A5;
         }
 
-        &.rc-pagination-item-active {
+        &.#{$rcPrefixCls}-pagination-item-active {
           background-color: $B8;
           color: $A5;
         }
@@ -182,7 +174,7 @@
       margin-right: 8px;
     }
 
-    & > .paraui-text-field {
+    & > .skip-page-text-field {
       width: 58px;
 
       .right-icon {
@@ -202,10 +194,6 @@
             }
           }
         }
-      }
-
-      & > .paraui-helper-text {
-        display: none;
       }
     }
   }

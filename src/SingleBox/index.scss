@@ -1,6 +1,6 @@
 @import "../Styles/theme";
 
-.paraui-single-box {
+.#{$prefixCls}-single-box {
   display: inline-block;
   width: 100%;
   font-family: $font-family;
@@ -14,12 +14,8 @@
       padding-bottom: 15px;
       display: flex;
 
-      & > .text-field {
+      & > .single-box-text-field {
         width: calc(100% - 30px);
-
-        & > .paraui-helper-text {
-          display: none;
-        }
       }
 
       & > .single-box-content-item-svg {
@@ -54,32 +50,32 @@
   }
 
   // 小
-  &.single-box-small {
+  &.#{$prefixCls}-single-box-small {
     & > .single-box-add {
       height: 28px;
     }
   }
 
   // 中
-  &.single-box-medium {
+  &.#{$prefixCls}-single-box-medium {
     & > .single-box-add {
       height: 32px;
     }
   }
 
   // 大
-  &.single-box-large {
+  &.#{$prefixCls}-single-box-large {
     & > .single-box-add {
       height: 36px;
     }
   }
 
   // 错误
-  &.single-box-error {
+  &.#{$prefixCls}-single-box-error {
   }
 
   // 禁用
-  &.single-box-disabled {
+  &.#{$prefixCls}-single-box-disabled {
     & > .single-box-content {
       & > .single-box-content-item {
         & > .single-box-content-item-svg {

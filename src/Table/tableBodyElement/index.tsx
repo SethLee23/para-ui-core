@@ -23,7 +23,7 @@ export const TableBodyElement: FunctionComponent<TableBodyElementProps> = (props
     } = props;
 
     const handClass = () => {
-        let str: string = 'paraui-table-body-element';
+        let str: string = 'table-body-element';
         if (className) str += ' ' + className;
         return str;
     }

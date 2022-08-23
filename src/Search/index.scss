@@ -1,10 +1,10 @@
 @import "../Styles/theme";
 
-.paraui-search {
+.#{$prefixCls}-search {
   display: flex;
   width: 100%;
 
-  & > .paraui-text-field {
+  & > .search-text-field {
     padding: 0;
 
     & > .text-field-content {
@@ -33,20 +33,16 @@
         padding: 0;
         background-color: white;
 
-        .paraui-button {
+        .search-button {
           border: 0;
         }
       }
     }
-
-    & > .paraui-helper-text {
-      display: none;
-    }
   }
 
   // 一直存在右侧图标
-  &.paraui-search-right-icon-exist {
-    & > .paraui-text-field {
+  &.#{$prefixCls}-search-right-icon-exist {
+    & > .search-text-field {
       & > .text-field-content {
         & > .text-field-content-within {
           & > .right-icon {
@@ -58,8 +54,8 @@
   }
 
   // 有值
-  &.paraui-search-value {
-    & > .paraui-text-field {
+  &.#{$prefixCls}-search-value {
+    & > .search-text-field {
       & > .text-field-content {
         & > .text-field-content-within {
           & > .right-icon {
@@ -70,8 +66,8 @@
     }
   }
 
-  & .paraui-button {
-    & > .paraui-button-icon {
+  & .search-button {
+    & > .#{$prefixCls}-button-icon {
       margin-right: 0;
 
       & > svg {
@@ -79,21 +75,21 @@
       }
     }
 
-    & > .paraui-button-label {
+    & > .#{$prefixCls}-button-label {
       margin-left: 4px;
     }
   }
 
   // 分离按钮
-  &.search-outside {
-    & > .paraui-button {
+  &.#{$prefixCls}-search-outside {
+    & > .search-button {
       margin-left: 16px;
     }
   }
 
   // 内置按钮
-  &.search-inside {
-    & .paraui-button {
+  &.#{$prefixCls}-search-inside {
+    & .search-button {
       padding: 0 8px;
 
       svg {
@@ -103,20 +99,16 @@
   }
 
   // 存在按钮
-  &.search-showbtn {
+  &.#{$prefixCls}-search-showbtn {
     // 内置按钮
-    &.search-inside {
-      & > .paraui-text-field {
-        & > .text-field-content {
+    &.#{$prefixCls}-search-inside {
 
-        }
-      }
     }
   }
 
   // 存在按钮文字
-  &.search-btntext {
-    & .paraui-button {
+  &.#{$prefixCls}-search-btntext {
+    & .search-button {
       svg {
         font-size: 16px;
       }
@@ -124,11 +116,11 @@
   }
 
   // 小
-  &.search-small {
-    & > .paraui-text-field {
+  &.#{$prefixCls}-search-small {
+    & > .search-text-field {
       & > .text-field-content {
         & > .text-field-content-after {
-          .paraui-button {
+          .search-button {
             height: 26px;
           }
         }
@@ -136,10 +128,10 @@
     }
 
     // 内置按钮
-    &.search-inside {
+    &.#{$prefixCls}-search-inside {
       // 无按钮文字
-      &.no-search-btntext {
-        & .paraui-button {
+      &.#{$prefixCls}-search-no-btntext {
+        & .search-button {
           svg {
             font-size: 16px;
           }
@@ -148,8 +140,8 @@
     }
 
     // 一直存在右侧图标
-    &.paraui-search-right-icon-exist {
-      & > .paraui-text-field {
+    &.#{$prefixCls}-search-right-icon-exist {
+      & > .search-text-field {
         & > .text-field-content {
           & > .text-field-content-within {
             & > .right-icon {
@@ -168,11 +160,11 @@
   }
 
   // 中
-  &.search-medium {
-    & > .paraui-text-field {
+  &.#{$prefixCls}-search-medium {
+    & > .search-text-field {
       & > .text-field-content {
         & > .text-field-content-after {
-          .paraui-button {
+          .search-button {
             height: 30px;
           }
         }
@@ -180,10 +172,10 @@
     }
 
     // 内置按钮
-    &.search-inside {
+    &.#{$prefixCls}-search-inside {
       // 无按钮文字
-      &.no-search-btntext {
-        & .paraui-button {
+      &.search-no-btntext {
+        & .search-button {
           svg {
             font-size: 18px;
           }
@@ -192,8 +184,8 @@
     }
 
     // 一直存在右侧图标
-    &.paraui-search-right-icon-exist {
-      & > .paraui-text-field {
+    &.#{$prefixCls}-search-right-icon-exist {
+      & > .search-text-field {
         & > .text-field-content {
           & > .text-field-content-within {
             & > .right-icon {
@@ -212,11 +204,11 @@
   }
 
   // 大
-  &.search-large {
-    & > .paraui-text-field {
+  &.#{$prefixCls}-search-large {
+    & > .search-text-field {
       & > .text-field-content {
         & > .text-field-content-after {
-          .paraui-button {
+          .search-button {
             height: 34px;
           }
         }
@@ -224,10 +216,10 @@
     }
 
     // 内置按钮
-    &.search-inside {
+    &.#{$prefixCls}-search-inside {
       // 无按钮文字
-      &.no-search-btntext {
-        & .paraui-button {
+      &.search-no-btntext {
+        & .search-button {
           svg {
             font-size: 20px;
           }
@@ -236,8 +228,8 @@
     }
 
     // 一直存在右侧图标
-    &.paraui-search-right-icon-exist {
-      & > .paraui-text-field {
+    &.#{$prefixCls}-search-right-icon-exist {
+      & > .search-text-field {
         & > .text-field-content {
           & > .text-field-content-within {
             & > .right-icon {

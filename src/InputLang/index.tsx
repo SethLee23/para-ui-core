@@ -5,19 +5,20 @@
  */
 import React, {FunctionComponent, useState, useEffect, ReactNode, useMemo} from 'react';
 import TextField from '../TextField';
-import HelperText from '../HelperText';
+import HelperText, {HelperTextDetailProps} from '../HelperText';
 import MultiBox from '../MultiBox';
 import {LabelTooltipProps} from "../Label";
 import Popover from '../Popover';
 import Application from "@para-ui/icons/Application";
 import {ArrayToObject, GetLanguage} from '@paraview/lib';
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 interface valueProps {
     [name: string]: string;
 }
 
-export interface InputLangProps {
+export interface InputLangProps extends HelperTextDetailProps {
     /** 样式class */
     className?: string;
     /** style */
@@ -36,10 +37,6 @@ export interface InputLangProps {
     placeholderValue?: string;
     /** 是否禁用 */
     disabled?: boolean;
-    /** 是否错误模式 */
-    error?: boolean;
-    /** 错误文本 */
-    helperText?: ReactNode;
     /** 是否必填 */
     required?: boolean;
     /** 弹出框样式class */
@@ -65,6 +62,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
         placeholderKey = '',
         placeholderValue = '',
         error = false,
+        hideErrorDom,
         helperText = '',
         required = false,
         popoverClassName,
@@ -178,7 +176,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
 
     /** 处理弹出框className */
     const popoverHandClass = (): string => {
-        let str: string = 'paraui-input-lang-popover';
+        let str: string = $prefixCls + '-input-lang-popover';
         if (popoverClassName) str += ' ' + popoverClassName;
         return str;
     }
@@ -188,6 +186,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
         return (
             <div className="input-lang-list">
                 <MultiBox
+                    className={'input-lang-multi-box'}
                     size={size}
                     disabled={disabled}
                     value={valueListLang}
@@ -205,9 +204,9 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
      * @return {string}
      */
     const handClass = (): string => {
-        let str: string = 'paraui-input-lang input-lang';
-        if (size) str += ' input-lang-' + size;
-        if (error) str += ' paraui-input-lang-error';
+        let str: string = $prefixCls + '-input-lang';
+        if (size) str += ` ${$prefixCls}-input-lang-${size}`;
+        if (error) str += ` ${$prefixCls}-input-lang-error`;
         if (className) str += ' ' + className;
         return str;
     }
@@ -222,6 +221,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                 overlayClassName={popoverHandClass()}
             >
                 <TextField
+                    className={'input-lang-text-field'}
                     size={size}
                     error={error}
                     disabled={disabled}
@@ -232,11 +232,13 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                     value={valueCom[lang]}
                     addonAfter={AddonAfterMemo}
                     addonBefore={AddonBeforeMemo}
+                    hideErrorDom={true}
                     onClickAddonAfter={clickAfter}
                     onChange={changeValue}
                 />
             </Popover>
-            <HelperText className="paraui-lang-error-text" error={error} helperText={helperText} />
+            <HelperText className="input-lang-error-text" error={error} helperText={helperText}
+                hideErrorDom={hideErrorDom} />
         </div>
     );
 }

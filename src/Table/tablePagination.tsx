@@ -31,7 +31,7 @@ export const TableHead: FunctionComponent<TablePaginationProps> = (props: TableP
 
     return (
         <div
-            className={'table-pagination paraui-table-pagination'}
+            className={'table-pagination'}
         >
             <Pagination
                 type={paginationType}

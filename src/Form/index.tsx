@@ -5,6 +5,7 @@ import React, { FC, FormHTMLAttributes, ReactElement } from 'react';
 import FormItem, { FormItemProps } from '../FormItem';
 import { ItemTypeProps } from '../FormItem/itemType';
 import validate from '../FormItem/validateFunction';
+import {$prefixCls} from '../GlobalContext/constant';
 
 /**
  * form 表单原始属性
@@ -384,14 +385,14 @@ const Form: FC<FormProps> = (props) => {
         }
     }, [form]);
     return (
-        <form {...FormProps} className={'paraui-form'}>
-            <div className={`para-form-content ${className}`}>
+        <form {...FormProps} className={`${$prefixCls}-form`}>
+            <div className={`form-content ${className}`}>
                 {itemsConfig && itemsConfig.length > 0 && itemsConfig.map((item, idx: number) => {
                     // 不显示则提前保存最后值
                     item.hide && setValue(item.name, 'item', item);
                     return (!item.hide &&
                         <FormItem
-                            key={`para-form-item-${idx}-${refresh}`}
+                            key={`form-item-${idx}-${refresh}`}
                             type={type}
                             disabled={disabled}
                             disOnlySpace={disOnlySpace}

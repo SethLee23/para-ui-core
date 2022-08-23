@@ -4,6 +4,7 @@ const path = require('path');
 const {merge} = require("webpack-merge");
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const CopyWebpackPlugin = require('copy-webpack-plugin');
 const baseConfig = require("./webpack.base.config.js");
 
 const argv = minimist(process.argv.slice(2));
@@ -51,15 +52,15 @@ const webpackDevConfig = {
                             decorators: true,
                             declaration: true
                         },
-                        target: 'es2016',
+                        target: 'es5',
                         keepClassNames: true,
                         transform: {
                             "legacyDecorator": true,
-                            "decoratorMetadata": true
-                            // react: {
-                            // development: true,
-                            // refresh: true
-                            // }
+                            "decoratorMetadata": true,
+                            react: {
+                                development: isDevEnv,
+                                refresh: isDevEnv
+                            }
                         }
                     },
                     module: {
@@ -86,6 +87,17 @@ const webpackDevConfig = {
     },
     plugins: [
         new HtmlWebpackPlugin({template: path.resolve(__dirname, '../public/index.html')}),
+        new CopyWebpackPlugin({
+            patterns: [
+                {
+                    from: path.posix.join(path.resolve(__dirname, "../public").replace(/\\/g, "/")),
+                    to: path.join(__dirname, '../dist'),
+                    globOptions: {
+                        ignore: [path.posix.join(path.resolve(__dirname, "../public/index.html").replace(/\\/g, "/"))]
+                    }
+                }
+            ]
+        })
     ],
     devServer: {
         client: {

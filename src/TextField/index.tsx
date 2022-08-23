@@ -11,12 +11,13 @@ import Visibility from "@para-ui/icons/PreviewOpen";
 import CloseCircle from "@para-ui/icons/CloseCircle";
 import AutoTips from "../AutoTips";
 import Loading from "../Loading";
-import HelperText from "../HelperText";
+import HelperText, {HelperTextDetailProps} from "../HelperText";
 import useGlobalProps from "../Hooks/useGlobalProps";
 import Dropdown from '../Dropdown';
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss'
 
-export interface TextFieldProps {
+export interface TextFieldProps extends HelperTextDetailProps {
     /** 样式class */
     className?: string;
     /** style */
@@ -39,10 +40,6 @@ export interface TextFieldProps {
     disabled?: boolean;
     /** 多行 */
     multiline?: boolean;
-    /** 是否显示错误 */
-    error?: boolean;
-    /** 错误提示 */
-    helperText?: ReactNode;
     /** 前缀 */
     addonBefore?: ReactNode;
     /** 后缀 */
@@ -123,6 +120,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         labelSign,
         rows = 2,
         error = false,
+        hideErrorDom,
         helperText = '',
         addonBefore = '',
         addonAfter = '',
@@ -426,10 +424,10 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
 
     // 处理下拉框样式
     const handleClassPopover = () => {
-        let str: string = 'paraui-text-field-select paraui-scrollbar-small';
-        if (size) str += ' paraui-text-field-select-' + size;
+        let str: string = `${$prefixCls}-text-field-select ${$prefixCls}-scrollbar-small`;
+        if (size) str += ` ${$prefixCls}-text-field-select-${size}`;
         if (selectPopoverClass) str += ' ' + selectPopoverClass;
-        if (selectData.length > 0) str += ' paraui-text-field-select-data';
+        if (selectData.length > 0) str += ` ${$prefixCls}-text-field-select-data`;
         return str;
     }
 
@@ -647,19 +645,18 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
 
     // 处理class
     const handClass = (): string => {
-        let str: string = 'paraui-text-field';
-        str += ' text-field';
-        if (size && !multiline) str += ' text-field-' + size;
+        let str: string = `${$prefixCls}-text-field`;
         if (className) str += ' ' + className;
-        if (error) str += ' text-field-error';
-        if (isFocus) str += ' text-field-focus';
-        if (disabled) str += ' text-field-disabled';
-        if (multiline) str += ' text-field-multiline';
-        if (IsNaN(props.limitLength)) str += ' text-field-limit-length';
-        if (IsNaN(props.limitLength) && valueCom && ((valueCom.toString()).length > Number(props.limitLength))) str += ' text-field-limit';
-        if (resize) str += ' text-field-resize';
-        if (handValue()) str += ' text-field-value';
-        if (allowClear) str += ' text-field-allow-clear';
+        if (size && !multiline) str += ` ${$prefixCls}-text-field-${size}`;
+        if (error) str += ` ${$prefixCls}-text-field-error`;
+        if (isFocus) str += ` ${$prefixCls}-text-field-focus`;
+        if (disabled) str += ` ${$prefixCls}-text-field-disabled`;
+        if (multiline) str += ` ${$prefixCls}-text-field-multiline`;
+        if (IsNaN(props.limitLength)) str += ` ${$prefixCls}-text-field-limit-length`;
+        if (IsNaN(props.limitLength) && valueCom && ((valueCom.toString()).length > Number(props.limitLength))) str += ` ${$prefixCls}-text-field-limit`;
+        if (resize) str += ` ${$prefixCls}-text-field-resize`;
+        if (handValue()) str += ` ${$prefixCls}-text-field-value`;
+        if (allowClear) str += ` ${$prefixCls}-text-field-allow-clear`;
         return str;
     }
 
@@ -690,7 +687,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 }
             </div>
             {/* 错误提示 */}
-            <HelperText className="text-field-error-text" error={error} helperText={helperText} />
+            <HelperText className="text-field-error-text" error={error} helperText={helperText} hideErrorDom={hideErrorDom}/>
         </div>
     );
 }

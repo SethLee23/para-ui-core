@@ -9,6 +9,7 @@ import ErrorTip from "../ErroTip";
 import useFormatMessage from '../../GlobalContext/useFormatMessage';
 import localeJson from '../lang';
 import EditOutline from "@para-ui/icons/EditOutline";
+import {$prefixCls, $rcPrefixCls} from "../../GlobalContext/constant";
 import './index.scss';
 
 export type ImageUploadProps = Omit<UploadProps, 'type'> & {
@@ -52,7 +53,10 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
     const [errTip, setErrTip] = useState<boolean>(false); //upload error tip
     const [avatar, setAvatar] = useState<{ imageUrl: string; imageName?: string; }>({imageUrl: ''}); //不显示列表时上传头像
     const {showRemoveIcon, removeIcon} = typeof showUploadList === 'boolean' ? ({} as IShowUploadList) : showUploadList; //显示上传列表
-    const {uploadErrorMsg = intl({id: 'uploadError'}), leaveDelay = 2000} = typeof showUploadError === 'boolean' ? {} : showUploadError; //错误信息提示
+    const {
+        uploadErrorMsg = intl({id: 'uploadError'}),
+        leaveDelay = 2000
+    } = typeof showUploadError === 'boolean' ? {} : showUploadError; //错误信息提示
     const cropFileRef = useRef<RcFile>(); //裁剪文件
 
     //复写属性
@@ -224,10 +228,10 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
     const renderUploadContent = () => {
         if (!showUploadList && avatar.imageUrl && !showLoading) {
             return (
-                <div className={'paraui-upload-img-wrapper'}>
+                <div className={'upload-img-wrapper'}>
                     <img src={avatar.imageUrl} alt={avatar.imageName ?? ''}/>
-                    {avatar.imageName && <span className={"paraui-upload-img-wrapper-name"}>{avatar.imageName}</span>}
-                    <span className={'paraui-upload-img-wrapper-action'}>
+                    {avatar.imageName && <span className={"upload-img-wrapper-name"}>{avatar.imageName}</span>}
+                    <span className={'upload-img-wrapper-action'}>
                          <EditOutline/>
                     </span>
                 </div>
@@ -236,10 +240,10 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         return (
             <>
                 {
-                    showLoading ? <LoadingIcon className={'paraui-upload-image-loading'}/> :
-                        <UploadIcon className={'paraui-upload-image-icon'}/>
+                    showLoading ? <LoadingIcon className={'upload-image-loading'}/> :
+                        <UploadIcon className={'upload-image-icon'}/>
                 }
-                <span className={clsx('paraui-upload-image-text', showLoading && 'paraui-upload-image-text--loading')}>
+                <span className={clsx('upload-image-text', showLoading && 'upload-image-text-loading')}>
                         {showLoading ? intl({id: 'uploading'}) : children}
                     </span>
             </>
@@ -249,20 +253,19 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
     //渲染上传控件
     const renderUploadSelector = () => {
         return (
-            <div className={clsx('paraui-upload-image-select',
-                showLoading && 'paraui-upload-image-select--loading')}>
-                <RcUpload {...(overrideProps as any)}>
-                    <div className={'paraui-upload-image-picture-card'}>
+            <div className={clsx('upload-image-select', showLoading && 'upload-image-select-loading')}>
+                <RcUpload {...(overrideProps as any)} prefixCls={`${$rcPrefixCls}-upload`}>
+                    <div className={'upload-image-picture-card'}>
                         {renderUploadContent()}
                     </div>
                 </RcUpload>
-                {errTip && <ErrorTip message={uploadErrorMsg} className={'paraui-upload-error--image'}/>}
+                {errTip && <ErrorTip message={uploadErrorMsg} className={`${$prefixCls}-upload-error-image`}/>}
             </div>
         );
     };
 
     return (
-        <div className={clsx('paraui-upload-image', className)} style={style}>
+        <div className={clsx(`${$prefixCls}-upload-image`, className)} style={style}>
             {renderUploadList()}
             {renderUploadSelector()}
         </div>

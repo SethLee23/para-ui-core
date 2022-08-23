@@ -12,7 +12,8 @@ import Right from "@para-ui/icons/Right";
 import Loading from "@para-ui/icons/Loading";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
-import './style/index.scss'
+import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
+import './style/index.scss';
 
 /**
  * @description: 级联选择器
@@ -46,6 +47,7 @@ interface Option {
  * @param disabled{ Boolean }: 是否禁用
  * @param placeholder{ String }: 占位符
  * @param loadData{ Function }: 加载数据的方法
+ * @param children{ React.ReactNode }: 子节点
  */
 interface Props {
     data: Option[];
@@ -62,6 +64,7 @@ interface Props {
     size?: 'small' | 'medium' | 'large';
     loadData?: (selectedOptions: Option[], setState?: React.Dispatch<React.SetStateAction<Option[]>>) => void;
     loadingIcon?: React.ReactNode;
+    children?: React.ReactNode;
 }
 
 export const Cascader = (
@@ -80,6 +83,7 @@ export const Cascader = (
         loadData = async () => {
         },
         loadingIcon = <Loading />,
+        children,
     }: Props
 ) => {
     const intl = useFormatMessage('Cascader', localeJson);
@@ -97,7 +101,7 @@ export const Cascader = (
         setOption([...data])
     }
 
-    return <div className="cascader">
+    return <div className={$prefixCls + '-cascader'}>
         <RcCascader
             options={option}
             onChange={onStateChange as any}
@@ -109,9 +113,13 @@ export const Cascader = (
             loadingIcon={loadingIcon}
             onDropdownVisibleChange={onDropdownVisibleChange}
             value={inputValue}
+            prefixCls={$rcPrefixCls + '-cascader'}
+            dropdownClassName={$prefixCls + '-cascader'}
         >
-            <input value={inputLabel} readOnly disabled={disabled}
-                placeholder={placeholder || intl({id: 'placeholder'})} />
+
+            {children ? <button disabled={disabled}>{children}</button> :
+                <input value={inputLabel} readOnly disabled={disabled}
+                    placeholder={placeholder || intl({id: 'placeholder'})} />}
         </RcCascader>
     </div>
 }

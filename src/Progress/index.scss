@@ -1,7 +1,7 @@
 @import "../Styles/theme";
 
-.paraui-progress {
-  &-line {
+.#{$prefixCls}-progress {
+  &.#{$prefixCls}-progress-line {
     .progress-outer {
       display: flex;
       margin-right: 8px;
@@ -10,10 +10,10 @@
       .progress-inner {
         width: 100%;
 
-        .rc-progress-line {
+        /*.#{$rcPrefixCls}-progress-line {
           height: 10px;
           width: 100%;
-        }
+        }*/
 
         .steps-outer {
           display: flex;
@@ -82,7 +82,7 @@
     }
   }
 
-  &-circle, &-dashboard {
+  &.#{$prefixCls}-progress-circle, &.#{$prefixCls}-progress-dashboard {
     display: inline-block;
     position: relative;
     margin: 0 5px;
@@ -116,22 +116,21 @@
         }
       }
     }
-
   }
 
-  &-success-status {
+  &.#{$prefixCls}-progress-success-status {
     .progress-text {
       color: $C3 !important;
     }
   }
 
-  &-exception-status {
+  &.#{$prefixCls}-progress-exception-status {
     .progress-text {
       color: $C1 !important;
     }
   }
 
-  &-active-status {
+  &.#{$prefixCls}-progress-active-status {
     .active-bar:before {
       position: absolute;
       inset: 0;

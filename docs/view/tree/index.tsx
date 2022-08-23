@@ -17,7 +17,6 @@ import {
 } from './codeString';
 import apiData, {treeNodeApi} from './api';
 import ProjectIcon from "@para-ui/icons/Project";
-// import BlacklistAdd from "@para-ui/icons/BlacklistAdd";
 import './index.scss';
 
 //tree
@@ -238,28 +237,14 @@ const ParaTree: FunctionComponent = () => {
         <div className={'paraui-tree-demo'}>
             <Title name={'树形控件'}>代码演示</Title>
             <CodeBox code={basicTree} title={'基本'} description={'最简单的用法，展示可勾选，可选中，禁用，默认展开等功能。'}>
-                {/*<Tree*/}
-                {/*    checkable*/}
-                {/*    defaultExpandedKeys={['0-0-0', '0-0-1']}*/}
-                {/*    defaultSelectedKeys={['0-0-0', '0-0-1']}*/}
-                {/*    defaultCheckedKeys={['0-0-0', '0-0-1']}*/}
-                {/*    onSelect={onSelect}*/}
-                {/*    onCheck={onCheck}*/}
-                {/*    treeData={treeData}*/}
-                {/*/>*/}
                 <Tree
-                    method="Post"
-                    url={'/group/tree'}
-                    ctx={'yaum'}
-                    asyncLoad={true}
-                    replaceFields={{title: "groupName", key: "id", loadKey: 'parentId'}}
-                    pagination={true}
-                    paramsCallback={(params: { [name: string]: any }) => {
-                        //接口请求之前，处理参数
-                        params.metadata = true;
-                        params.searchKey = '';
-                        return params;
-                    }}
+                    checkable
+                    defaultExpandedKeys={['0-0-0', '0-0-1']}
+                    defaultSelectedKeys={['0-0-0', '0-0-1']}
+                    defaultCheckedKeys={['0-0-0', '0-0-1']}
+                    onSelect={onSelect}
+                    onCheck={onCheck}
+                    treeData={treeData}
                 />
             </CodeBox>
             <CodeBox code={controlTree} title={'受控操作示例'} description={'受控操作示例。'}>

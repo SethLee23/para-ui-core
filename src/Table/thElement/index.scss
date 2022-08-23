@@ -1,6 +1,6 @@
 @import "../../Styles/theme";
 
-.paraui-th-element {
+.th-element {
   letter-spacing: 0.01071em;
   line-height: 1.43;
   padding: 0;
@@ -25,6 +25,10 @@
   &.table-operate {
     &.table-operate-small {
       width: 112px;
+
+      & > .table-header-box {
+        width: 112px;
+      }
     }
   }
 }

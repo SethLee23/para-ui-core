@@ -1,11 +1,11 @@
 .paraui-button-demo {
   .code-box-demo {
-    .paraui-button, .paraui-icon-button {
+    button, a {
       margin-right: 10px;
     }
 
     .btn-disabled {
-      .paraui-button, .paraui-icon-button {
+      button {
         margin-right: 0;
       }
 
@@ -15,7 +15,7 @@
     }
 
     .split-btn-code {
-      .paraui-button-split + .paraui-button-split {
+      div + div {
         margin-left: 50px;
       }
 

@@ -93,7 +93,7 @@ const ParaComboSelect: FunctionComponent = () => {
 
     const listData = [
         {
-            title: '0-0',
+            title: '弹出一个下拉菜单给用户选择操作，用于代替原生的选择给用户选择操作，用于代替原生的选择给用户选择操作',
             key: '0-0',
         },
         {
@@ -231,7 +231,6 @@ const ParaComboSelect: FunctionComponent = () => {
                     TreeProps={{
                         treeData: listData
                     }}
-                    maxCount={3}
                     value={listValue}
                     onChange={onListChange}
                 />
@@ -288,6 +287,8 @@ const ParaComboSelect: FunctionComponent = () => {
                         treeData: listData
                     }}
                     maxCount={3}
+                    allowClear={true}
+                    maxTagTextLength={10}
                 />
             </CodeBox>
 

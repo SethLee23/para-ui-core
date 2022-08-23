@@ -5,6 +5,7 @@
  */
 import React, {FunctionComponent, useEffect, useRef} from 'react';
 import LoadingF from "@para-ui/icons/LoadingF";
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface LoadingProps {
@@ -34,17 +35,17 @@ export const Loading: FunctionComponent<LoadingProps> = (props: LoadingProps) =>
 
     // 处理class
     const handClass = () => {
-        let str: string = 'paraui-loading';
+        let str: string = `${$prefixCls}-loading`;
         if (className) str += ' ' + className;
         return str;
     }
 
     return (
         <div className={handClass()} style={style} ref={dom}>
-            <div className="paraui-loading-box">
+            <div className="loading-box">
                 <LoadingF />
             </div>
-            <div className="paraui-loading-mask" style={{opacity: opacity}}></div>
+            <div className="loading-mask" style={{opacity: opacity}}></div>
         </div>
     )
 }

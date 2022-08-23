@@ -3,11 +3,12 @@
  * @date 2021/8/3 10:59
  * @description 面包屑
  */
-import React, {FunctionComponent, useState, useEffect, useRef, useMemo, ReactNode, Fragment} from 'react';
+import React, {FunctionComponent, useState, useEffect, useRef, ReactNode, Fragment} from 'react';
 import Popover from '../Popover';
 import AutoTips from '../AutoTips';
 import More from '@para-ui/icons/More';
 import {UUID} from '@paraview/lib';
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface listOptions {
@@ -58,7 +59,7 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
         onClickItem,
         style
     } = props;
-    const [classStr] = useState<string>('breadcrumbs-' + UUID());
+    const [classStr] = useState<string>($prefixCls + '-breadcrumbs-' + UUID());
     const [listCom, setListCom] = useState<any[]>([]);
     const [oneNum, setOneNum] = useState<number>(0);
     const [open, setOpen] = useState<boolean>(false);
@@ -121,7 +122,7 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
 
     // 处理弹出框className
     const popoverHandClass = (): string => {
-        let str: string = 'paraui-breadcrumbs-popover';
+        let str: string = $prefixCls + '-breadcrumbs-popover';
         if (popoverClassName) str += ' ' + popoverClassName;
         return str;
     }
@@ -133,8 +134,8 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
 
     // 处理className
     const handClass = (): string => {
-        let str: string = 'paraui-breadcrumbs ' + classStr;
-        if (isShrink) str += ' paraui-breadcrumbs-shrink';
+        let str: string = $prefixCls + '-breadcrumbs ' + classStr;
+        if (isShrink) str += ` ${$prefixCls}-breadcrumbs-shrink`;
         if (className) str += ' ' + className;
         return str;
     }
@@ -197,7 +198,7 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
                                         onClick={handleClick(item)}
                                         className="more-breadcrumbs"
                                     >
-                                        <More/>
+                                        <More />
                                     </div>
                                     {showSeparator && <div className="breadcrumbs-separator">{separator}</div>}
                                 </Fragment>
@@ -210,7 +211,7 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
                                     onClick={handleClick(item)}
                                     className={handClassItem(item, index, listCom)}
                                 >
-                                    <AutoTips>{item.label}</AutoTips>
+                                    <AutoTips className='breadcrumbs-auto-tips'>{item.label}</AutoTips>
                                 </div>
                                 {showSeparator && <div className="breadcrumbs-separator">{separator}</div>}
                             </Fragment>

@@ -1,15 +1,17 @@
-.para-desktop {
+@import "../Styles/theme";
+
+.#{$prefixCls}-desktop {
   width: 100%;
   height: 100%;
 
-  .para-desktop-title {
+  .desktop-title {
     display: flex;
     height: 40px;
     line-height: 40px;
     font-size: 17px;
     margin: 15px 0;
 
-    & > .para-desktop-backlist {
+    & > .desktop-backlist {
       float: left;
       width: 110px;
       margin: 5px;
@@ -26,7 +28,7 @@
     }
   }
 
-  .para-desktop-box {
+  .desktop-box {
     position: relative;
     width: 100%;
     height: calc(100% - 50px);

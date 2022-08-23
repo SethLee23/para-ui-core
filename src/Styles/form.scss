@@ -1,5 +1,5 @@
-.paraui-form {
-  .paraui-helper-text {
+.#{$prefixCls}-form {
+  .#{$prefixCls}-helper-text {
     min-height: 20px;
   }
 }

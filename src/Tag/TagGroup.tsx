@@ -7,6 +7,7 @@ import React, {FunctionComponent, useEffect, useRef, useState} from "react";
 import Tag, {TagProps} from "./index";
 import clsx from "clsx";
 import Plus from "@para-ui/icons/Plus";
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 //tag item
@@ -169,8 +170,8 @@ const TagGroup: FunctionComponent<TagGroupProps> = (props) => {
     //动态增加tag
     const renderNewInput = () => {
         if (inputVisible) {
-            let inputCls = clsx('paraui-tag-group-input', {
-                'paraui-tag-group-input-large': size === 'large'
+            let inputCls = clsx('tag-group-input', {
+                'tag-group-input-large': size === 'large'
             });
             return (
                 <input type="text"
@@ -189,8 +190,8 @@ const TagGroup: FunctionComponent<TagGroupProps> = (props) => {
             icon = increasedTag.icon || <Plus/>;
             text = increasedTag.text ?? 'New Tag';
         }
-        let newCls = clsx('paraui-tag-group-new', {
-            'paraui-tag-group-new-icon': !text
+        let newCls = clsx('tag-group-new', {
+            'tag-group-new-icon': !text
         });
         return (
             <Tag
@@ -206,7 +207,7 @@ const TagGroup: FunctionComponent<TagGroupProps> = (props) => {
     };
 
     return (
-        <div className={clsx('paraui-tag-group', className)} style={style}>
+        <div className={clsx(`${$prefixCls}-tag-group`, className)} style={style}>
             {renderTagGroup()}
             {increased && renderNewInput()}
         </div>

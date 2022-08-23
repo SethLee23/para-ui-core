@@ -5,7 +5,7 @@
 */
 @import "../Styles/theme";
 
-.paraui-dropdown {
+.#{$prefixCls}-dropdown {
   position: absolute;
   left: -9999px;
   top: -9999px;
@@ -18,14 +18,73 @@
   background-color: $B10;
   box-shadow: $boxShadow;
   border-radius: $radius;
+
+  &.#{$rcPrefixCls}-dropdown-hidden {
+    display: none;
+  }
+
+  & .#{$rcPrefixCls}-dropdown-arrow {
+    position: absolute;
+    border-width: 4px;
+    border-color: transparent;
+    box-shadow: $boxShadow;
+    border-style: solid;
+    transform: rotate(45deg);
+  }
+
+  &.#{$rcPrefixCls}-dropdown-show-arrow.#{$rcPrefixCls}-dropdown-placement-top,
+  &.#{$rcPrefixCls}-dropdown-show-arrow.#{$rcPrefixCls}-dropdown-placement-topLeft,
+  &.#{$rcPrefixCls}-dropdown-show-arrow.#{$rcPrefixCls}-dropdown-placement-topRight {
+    padding-bottom: 6px;
+  }
+
+  &.#{$rcPrefixCls}-dropdown-show-arrow.#{$rcPrefixCls}-dropdown-placement-bottom,
+  &.#{$rcPrefixCls}-dropdown-show-arrow.#{$rcPrefixCls}-dropdown-placement-bottomLeft,
+  &.#{$rcPrefixCls}-dropdown-show-arrow.#{$rcPrefixCls}-dropdown-placement-bottomRight {
+    padding-top: 6px;
+  }
+
+  &.#{$rcPrefixCls}-dropdown-placement-top .#{$rcPrefixCls}-dropdown-arrow,
+  &.#{$rcPrefixCls}-dropdown-placement-topLeft .#{$rcPrefixCls}-dropdown-arrow,
+  &.#{$rcPrefixCls}-dropdown-placement-topRight .#{$rcPrefixCls}-dropdown-arrow {
+    bottom: 4px;
+    border-top-color: $B10;
+  }
+
+  &.#{$rcPrefixCls}-dropdown-placement-top .#{$rcPrefixCls}-dropdown-arrow {
+    left: 50%;
+  }
+
+  &.#{$rcPrefixCls}-dropdown-placement-topLeft .#{$rcPrefixCls}-dropdown-arrow {
+    left: 15%;
+  }
+
+  &.#{$rcPrefixCls}-dropdown-placement-topRight .#{$rcPrefixCls}-dropdown-arrow {
+    right: 15%;
+  }
+
+  &.#{$rcPrefixCls}-dropdown-placement-bottom .#{$rcPrefixCls}-dropdown-arrow,
+  &.#{$rcPrefixCls}-dropdown-placement-bottomLeft .#{$rcPrefixCls}-dropdown-arrow,
+  &.#{$rcPrefixCls}-dropdown-placement-bottomRight .#{$rcPrefixCls}-dropdown-arrow {
+    top: 4px;
+    border-bottom-color: $B10;
+  }
+
+  &.#{$rcPrefixCls}-dropdown-placement-bottom .#{$rcPrefixCls}-dropdown-arrow {
+    left: 50%;
+  }
+
+  &.#{$rcPrefixCls}-dropdown-placement-bottomLeft .#{$rcPrefixCls}-dropdown-arrow {
+    left: 15%;
+  }
+
+  &.#{$rcPrefixCls}-dropdown-placement-bottomRight .#{$rcPrefixCls}-dropdown-arrow {
+    right: 15%;
+  }
 }
 
-.paraui-dropdown-hidden {
-  display: none;
-}
-
-.paraui-dropdown-slide-up-enter,
-.paraui-dropdown-slide-up-appear {
+.#{$rcPrefixCls}-dropdown-slide-up-enter,
+.#{$rcPrefixCls}-dropdown-slide-up-appear {
   animation-duration: 0.3s;
   animation-fill-mode: both;
   transform-origin: 0 0;
@@ -35,7 +94,7 @@
   animation-play-state: paused;
 }
 
-.paraui-dropdown-slide-up-leave {
+.#{$rcPrefixCls}-dropdown-slide-up-leave {
   animation-duration: 0.3s;
   animation-fill-mode: both;
   transform-origin: 0 0;
@@ -45,41 +104,41 @@
   animation-play-state: paused;
 }
 
-.paraui-dropdown-slide-up-enter.paraui-dropdown-slide-up-enter-active.paraui-dropdown-placement-bottomLeft,
-.paraui-dropdown-slide-up-appear.paraui-dropdown-slide-up-appear-active.paraui-dropdown-placement-bottomLeft,
-.paraui-dropdown-slide-up-enter.paraui-dropdown-slide-up-enter-active.paraui-dropdown-placement-bottomCenter,
-.paraui-dropdown-slide-up-appear.paraui-dropdown-slide-up-appear-active.paraui-dropdown-placement-bottomCenter,
-.paraui-dropdown-slide-up-enter.paraui-dropdown-slide-up-enter-active.paraui-dropdown-placement-bottomRight,
-.paraui-dropdown-slide-up-appear.paraui-dropdown-slide-up-appear-active.paraui-dropdown-placement-bottomRight {
-  animation-name: parauiDropdownSlideUpIn;
+.#{$rcPrefixCls}-dropdown-slide-up-enter.#{$rcPrefixCls}-dropdown-slide-up-enter-active.#{$rcPrefixCls}-dropdown-placement-bottomLeft,
+.#{$rcPrefixCls}-dropdown-slide-up-appear.#{$rcPrefixCls}-dropdown-slide-up-appear-active.#{$rcPrefixCls}-dropdown-placement-bottomLeft,
+.#{$rcPrefixCls}-dropdown-slide-up-enter.#{$rcPrefixCls}-dropdown-slide-up-enter-active.#{$rcPrefixCls}-dropdown-placement-bottomCenter,
+.#{$rcPrefixCls}-dropdown-slide-up-appear.#{$rcPrefixCls}-dropdown-slide-up-appear-active.#{$rcPrefixCls}-dropdown-placement-bottomCenter,
+.#{$rcPrefixCls}-dropdown-slide-up-enter.#{$rcPrefixCls}-dropdown-slide-up-enter-active.#{$rcPrefixCls}-dropdown-placement-bottomRight,
+.#{$rcPrefixCls}-dropdown-slide-up-appear.#{$rcPrefixCls}-dropdown-slide-up-appear-active.#{$rcPrefixCls}-dropdown-placement-bottomRight {
+  animation-name: #{$rcPrefixCls}DropdownSlideUpIn;
   animation-play-state: running;
 }
 
-.paraui-dropdown-slide-up-enter.paraui-dropdown-slide-up-enter-active.paraui-dropdown-placement-topLeft,
-.paraui-dropdown-slide-up-appear.paraui-dropdown-slide-up-appear-active.paraui-dropdown-placement-topLeft,
-.paraui-dropdown-slide-up-enter.paraui-dropdown-slide-up-enter-active.paraui-dropdown-placement-topCenter,
-.paraui-dropdown-slide-up-appear.paraui-dropdown-slide-up-appear-active.paraui-dropdown-placement-topCenter,
-.paraui-dropdown-slide-up-enter.paraui-dropdown-slide-up-enter-active.paraui-dropdown-placement-topRight,
-.paraui-dropdown-slide-up-appear.paraui-dropdown-slide-up-appear-active.paraui-dropdown-placement-topRight {
-  animation-name: parauiDropdownSlideDownIn;
+.#{$rcPrefixCls}-dropdown-slide-up-enter.#{$rcPrefixCls}-dropdown-slide-up-enter-active.#{$rcPrefixCls}-dropdown-placement-topLeft,
+.#{$rcPrefixCls}-dropdown-slide-up-appear.#{$rcPrefixCls}-dropdown-slide-up-appear-active.#{$rcPrefixCls}-dropdown-placement-topLeft,
+.#{$rcPrefixCls}-dropdown-slide-up-enter.#{$rcPrefixCls}-dropdown-slide-up-enter-active.#{$rcPrefixCls}-dropdown-placement-topCenter,
+.#{$rcPrefixCls}-dropdown-slide-up-appear.#{$rcPrefixCls}-dropdown-slide-up-appear-active.#{$rcPrefixCls}-dropdown-placement-topCenter,
+.#{$rcPrefixCls}-dropdown-slide-up-enter.#{$rcPrefixCls}-dropdown-slide-up-enter-active.#{$rcPrefixCls}-dropdown-placement-topRight,
+.#{$rcPrefixCls}-dropdown-slide-up-appear.#{$rcPrefixCls}-dropdown-slide-up-appear-active.#{$rcPrefixCls}-dropdown-placement-topRight {
+  animation-name: #{$rcPrefixCls}DropdownSlideDownIn;
   animation-play-state: running;
 }
 
-.paraui-dropdown-slide-up-leave.paraui-dropdown-slide-up-leave-active.paraui-dropdown-placement-bottomLeft,
-.paraui-dropdown-slide-up-leave.paraui-dropdown-slide-up-leave-active.paraui-dropdown-placement-bottomCenter,
-.paraui-dropdown-slide-up-leave.paraui-dropdown-slide-up-leave-active.paraui-dropdown-placement-bottomRight {
-  animation-name: parauiDropdownSlideUpOut;
+.#{$rcPrefixCls}-dropdown-slide-up-leave.#{$rcPrefixCls}-dropdown-slide-up-leave-active.#{$rcPrefixCls}-dropdown-placement-bottomLeft,
+.#{$rcPrefixCls}-dropdown-slide-up-leave.#{$rcPrefixCls}-dropdown-slide-up-leave-active.#{$rcPrefixCls}-dropdown-placement-bottomCenter,
+.#{$rcPrefixCls}-dropdown-slide-up-leave.#{$rcPrefixCls}-dropdown-slide-up-leave-active.#{$rcPrefixCls}-dropdown-placement-bottomRight {
+  animation-name: #{$rcPrefixCls}DropdownSlideUpOut;
   animation-play-state: running;
 }
 
-.paraui-dropdown-slide-up-leave.paraui-dropdown-slide-up-leave-active.paraui-dropdown-placement-topLeft,
-.paraui-dropdown-slide-up-leave.paraui-dropdown-slide-up-leave-active.paraui-dropdown-placement-topCenter,
-.paraui-dropdown-slide-up-leave.paraui-dropdown-slide-up-leave-active.paraui-dropdown-placement-topRight {
-  animation-name: parauiDropdownSlideDownOut;
+.#{$rcPrefixCls}-dropdown-slide-up-leave.#{$rcPrefixCls}-dropdown-slide-up-leave-active.#{$rcPrefixCls}-dropdown-placement-topLeft,
+.#{$rcPrefixCls}-dropdown-slide-up-leave.#{$rcPrefixCls}-dropdown-slide-up-leave-active.#{$rcPrefixCls}-dropdown-placement-topCenter,
+.#{$rcPrefixCls}-dropdown-slide-up-leave.#{$rcPrefixCls}-dropdown-slide-up-leave-active.#{$rcPrefixCls}-dropdown-placement-topRight {
+  animation-name: #{$rcPrefixCls}DropdownSlideDownOut;
   animation-play-state: running;
 }
 
-@keyframes parauiDropdownSlideUpIn {
+@keyframes #{$rcPrefixCls}DropdownSlideUpIn {
   0% {
     opacity: 0;
     transform-origin: 0% 0%;
@@ -92,7 +151,7 @@
   }
 }
 
-@keyframes parauiDropdownSlideUpOut {
+@keyframes #{$rcPrefixCls}DropdownSlideUpOut {
   0% {
     opacity: 1;
     transform-origin: 0% 0%;
@@ -105,7 +164,7 @@
   }
 }
 
-@keyframes parauiDropdownSlideDownIn {
+@keyframes #{$rcPrefixCls}DropdownSlideDownIn {
   0% {
     opacity: 0;
     transform-origin: 0% 100%;
@@ -118,7 +177,7 @@
   }
 }
 
-@keyframes parauiDropdownSlideDownOut {
+@keyframes #{$rcPrefixCls}DropdownSlideDownOut {
   0% {
     opacity: 1;
     transform-origin: 0% 100%;
@@ -129,63 +188,4 @@
     transform-origin: 0% 100%;
     transform: scaleY(0);
   }
-}
-
-.paraui-dropdown-arrow {
-  position: absolute;
-  border-width: 4px;
-  border-color: transparent;
-  box-shadow: $boxShadow;
-  border-style: solid;
-  transform: rotate(45deg);
-}
-
-.paraui-dropdown-show-arrow.paraui-dropdown-placement-top,
-.paraui-dropdown-show-arrow.paraui-dropdown-placement-topLeft,
-.paraui-dropdown-show-arrow.paraui-dropdown-placement-topRight {
-  padding-bottom: 6px;
-}
-
-.paraui-dropdown-show-arrow.paraui-dropdown-placement-bottom,
-.paraui-dropdown-show-arrow.paraui-dropdown-placement-bottomLeft,
-.paraui-dropdown-show-arrow.paraui-dropdown-placement-bottomRight {
-  padding-top: 6px;
-}
-
-.paraui-dropdown-placement-top .paraui-dropdown-arrow,
-.paraui-dropdown-placement-topLeft .paraui-dropdown-arrow,
-.paraui-dropdown-placement-topRight .paraui-dropdown-arrow {
-  bottom: 4px;
-  border-top-color: $B10;
-}
-
-.paraui-dropdown-placement-top .paraui-dropdown-arrow {
-  left: 50%;
-}
-
-.paraui-dropdown-placement-topLeft .paraui-dropdown-arrow {
-  left: 15%;
-}
-
-.paraui-dropdown-placement-topRight .paraui-dropdown-arrow {
-  right: 15%;
-}
-
-.paraui-dropdown-placement-bottom .paraui-dropdown-arrow,
-.paraui-dropdown-placement-bottomLeft .paraui-dropdown-arrow,
-.paraui-dropdown-placement-bottomRight .paraui-dropdown-arrow {
-  top: 4px;
-  border-bottom-color: $B10;
-}
-
-.paraui-dropdown-placement-bottom .paraui-dropdown-arrow {
-  left: 50%;
-}
-
-.paraui-dropdown-placement-bottomLeft .paraui-dropdown-arrow {
-  left: 15%;
-}
-
-.paraui-dropdown-placement-bottomRight .paraui-dropdown-arrow {
-  right: 15%;
 }

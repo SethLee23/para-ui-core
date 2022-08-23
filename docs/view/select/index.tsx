@@ -1,6 +1,7 @@
 import React, {FunctionComponent, useEffect, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import Select from 'src/Select';
+import {$prefixCls} from 'src/GlobalContext/constant';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicSelect, searchSelect} from './codeString';
@@ -116,7 +117,7 @@ const ParaSelect: FunctionComponent = () => {
     }
 
     return (
-        <div className={'paraui-select-demo paraui-form'}>
+        <div className={`paraui-select-demo ${$prefixCls}-form`}>
             <Title name={'下拉框'}>代码演示</Title>
             <CodeBox
                 code={basicSelect}

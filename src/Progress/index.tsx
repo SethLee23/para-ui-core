@@ -12,6 +12,7 @@ import Close from "@para-ui/icons/Close";
 import Steps from "./Steps";
 import Line from "./Line";
 import {validProgress} from "./utils";
+import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
 
 import "./index.scss";
 
@@ -50,6 +51,8 @@ export interface SuccessProps {
 export interface ProgressProps {
     /** 自定义样式名 **/
     className?: string;
+    /** 样式 */
+    style?: React.CSSProperties;
     /** 类型，可选 line circle dashboard **/
     type?: ProgressType;
     /** 百分比 **/
@@ -95,6 +98,7 @@ export const Progress: FunctionComponent<ProgressProps> = (props: ProgressProps)
     const {
         type = "line",
         className,
+        style,
         children,
         status,
         width = 132,
@@ -114,13 +118,13 @@ export const Progress: FunctionComponent<ProgressProps> = (props: ProgressProps)
      * @return {string}
      */
     const classString = (): string => {
-        let str: string = `paraui-progress paraui-progress-${type || "default"}`;
+        let str: string = `${$prefixCls}-progress ${$prefixCls}-progress-${type || "default"}`;
         // 添加成功状态的class
-        if (isSuccessStatus) str += " paraui-progress-success-status";
+        if (isSuccessStatus) str += ` ${$prefixCls}-progress-success-status`;
         // 添加错误状态下的class
-        if (status === "exception") str += " paraui-progress-exception-status";
+        if (status === "exception") str += ` ${$prefixCls}-progress-exception-status`;
         // 添加active状态下的class
-        if (status === "active") str += " paraui-progress-active-status";
+        if (status === "active") str += ` ${$prefixCls}-progress-active-status`;
         if (className) str += " " + className;
         return str;
     };
@@ -198,6 +202,7 @@ export const Progress: FunctionComponent<ProgressProps> = (props: ProgressProps)
             trailWidth={6}
             strokeColor={strokeColorVal()}
             percent={renderPercent()}
+            prefixCls={`${$rcPrefixCls}-progress`}
             {...otherProps}
         />
     );
@@ -217,7 +222,7 @@ export const Progress: FunctionComponent<ProgressProps> = (props: ProgressProps)
 
 
     return (
-        <div className={classString()}>
+        <div className={classString()} style={style}>
             <div className="progress-outer">
                 <div className="progress-inner" style={renderStyle}>
                     {

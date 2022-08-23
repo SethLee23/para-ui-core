@@ -14,6 +14,7 @@ import TextField from '../TextField';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import GlobalContext from "@para-ui/core/GlobalContext";
+import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface PaginationProps {
@@ -186,7 +187,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
         clearTimeout(constData.timerClass);
         const current: any = refDom.current;
         if (!current) return;
-        current.classList.add('paraui-pagination-over');
+        current.classList.add($prefixCls + '-pagination-over');
         constData.timer = setTimeout(() => {
             if (!current) return;
             const skipDom = current.querySelector('.skip-page-memo');
@@ -202,7 +203,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
                 changeSize();
             }
             constData.timerClass = setTimeout(() => {
-                current.classList.remove('paraui-pagination-over');
+                current.classList.remove($prefixCls + '-pagination-over');
             }, 200)
         }, 200)
     }
@@ -291,9 +292,11 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
                 {/* 每页行数 */}
                 <span>{intl({id: 'linePerPage'})}</span>
                 <Select
+                    className={'page-line-select'}
                     size={"medium"}
                     value={currentRowsPerPageCom}
                     list={rowsPerPageCom}
+                    hideErrorDom={true}
                     onChange={clickRowsPerPage}
                     allowClear={false}
                 />
@@ -331,6 +334,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
                 </div>
                 {
                     typeCom === 'complex' && <PaginationCom
+                        prefixCls={$rcPrefixCls + '-pagination'}
                         current={pageCom}
                         pageSize={currentRowsPerPageCom}
                         total={total}
@@ -359,11 +363,13 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
                 {/* 跳转到 */}
                 <span>{intl({id: 'jumpTo'})}</span>
                 <TextField
+                    className={'skip-page-text-field'}
                     size={"medium"}
                     type="number"
                     value={skipValue || ''}
                     onChange={changeSkipValue}
                     rightIcon={intl({id: 'page'})}
+                    hideErrorDom={true}
                     onKeyDown={keyPress}
                     onKeyUp={keyUp}
                 />
@@ -373,7 +379,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
 
     // 处理class
     const handClass = (): string => {
-        let str: string = 'paraui-pagination';
+        let str: string = $prefixCls + '-pagination';
         if (className) str += ' ' + className;
         return str;
     }

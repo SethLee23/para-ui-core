@@ -5,7 +5,7 @@
 */
 @import "../Styles/theme";
 
-.paraui-help {
+.#{$prefixCls}-help {
   display: inline-block;
   font-size: $medium;
   color: $D2;
@@ -14,7 +14,7 @@
     color: $A5;
   }
 
-  .paraui-icon {
+  svg {
     font-size: inherit;
     color: inherit;
   }

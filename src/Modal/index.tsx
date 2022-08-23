@@ -6,6 +6,7 @@ import useFormatMessage from "../GlobalContext/useFormatMessage";
 import localeJson from "../Modal/lang";
 import {Confirm, ConfirmObject} from "./Confirm";
 import clsx from 'clsx';
+import {$prefixCls} from "../GlobalContext/constant";
 import './index.scss';
 
 //鼠标位置内部使用
@@ -152,6 +153,7 @@ export const Modal: React.FC<ModalProps> = (props) => {
 
     const isFullScreen: boolean = fullScreen || size === 'fullScreen'; //是否全屏
     const intl = useFormatMessage('Modal', localeJson);
+    const prefixCls = `${$prefixCls}-modal`;
 
     //关闭回调
     const handleCancel = (e: React.SyntheticEvent) => {
@@ -164,11 +166,11 @@ export const Modal: React.FC<ModalProps> = (props) => {
     //modal size class
     const makeSizeCls = () => {
         const sizeMap: Record<ModalSize, string> = {
-            sm: 'paraui-modal-sm',
-            md: 'paraui-modal-md',
-            lg: 'paraui-modal-lg',
-            auto: 'paraui-modal-auto',
-            fullScreen: 'paraui-modal-fullscreen'
+            sm: `${prefixCls}-sm`,
+            md: `${prefixCls}-md`,
+            lg: `${prefixCls}-lg`,
+            auto: `${prefixCls}-auto`,
+            fullScreen: `${prefixCls}-fullscreen`
         };
         if (contentWidth || contentHeight || contentStyle) return;
         if (isFullScreen) return sizeMap['fullScreen'];
@@ -190,10 +192,10 @@ export const Modal: React.FC<ModalProps> = (props) => {
         //
         const closeNode = closable && (
             <Button.IconButton onClick={handleCancel}
-                               className={'paraui-modal-close'}
+                               className={`${prefixCls}-close`}
                                variant={'outlined'}
                                size={'small'}>
-                {closeIcon || <CloseIcon className={'paraui-modal-close-icon'}/>}
+                {closeIcon || <CloseIcon className={`${prefixCls}-close-icon`}/>}
             </Button.IconButton>
         );
         return (
@@ -250,13 +252,12 @@ export const Modal: React.FC<ModalProps> = (props) => {
         );
     };
 
-    const prefixCls = 'paraui-modal';
     //wrap cls
     const makeWrapClassName = clsx(props.wrapClassName, {
         [`${prefixCls}-centered`]: centered
     });
     //modal cls
-    const makeModalClassName = clsx(props.className, 'paraui-scrollbar-small', makeSizeCls())
+    const makeModalClassName = clsx(props.className, `${$prefixCls}-scrollbar-small`, makeSizeCls());
 
     return (
         <Dialog
@@ -276,8 +277,8 @@ export const Modal: React.FC<ModalProps> = (props) => {
             maskClosable={!disableBackdropClick || maskClosable}
             keyboard={!disableEscapeKeyDown || keyboard}
             focusTriggerAfterClose={focusTriggerAfterClose}
-            transitionName={'paraui-modal-zoom'}
-            maskTransitionName={'paraui-modal-fade'}
+            transitionName={`${prefixCls}-zoom`}
+            maskTransitionName={`${prefixCls}-fade`}
         >
             {children}
         </Dialog>

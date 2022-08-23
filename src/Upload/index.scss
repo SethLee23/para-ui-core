@@ -6,17 +6,17 @@
 
 @import "../Styles/theme";
 
-.paraui-upload {
-  .rc-upload {
+.#{$prefixCls}-upload {
+  .#{$rcPrefixCls}-upload {
     position: relative;
     display: inline-block;
   }
 
-  &--loading {
+  &-loading {
     pointer-events: none;
   }
 
-  .paraui-button {
+  .#{$prefixCls}-button {
     color: $A5;
     border-color: $A5;
 
@@ -25,15 +25,9 @@
       color: $B2;
     }
 
-    &--loading {
-      .start-icon {
-        animation: loadingCircle 1s infinite linear;
-      }
-    }
-
-    @keyframes loadingCircle {
-      100% {
-        transform: rotate(360deg);
+    &-loading {
+      .button-icon {
+        animation: uploadLoadingCircle 1s infinite linear;
       }
     }
   }
@@ -41,35 +35,23 @@
   //拖拽上传
   &-drag {
     position: relative;
-    //width: 960px;
-    //height: 280px;
-    //border: 2px dashed $B6;
-    //background-color: $B8;
-    //border-radius: $radius;
-    //cursor: pointer;
-    //transition: .3s;
 
-    .rc-upload {
+    .#{$rcPrefixCls}-upload {
       display: block;
     }
 
-    &--loading {
+    &-loading {
       pointer-events: none;
     }
 
-    //&:hover {
-    //  border-color: $B3;
-    //  background-color: $B5;
-    //}
-
-    &--hover {
-      .paraui-upload-drag-container {
+    &-hover {
+      .upload-drag-container {
         border-color: $B3;
         background-color: $B5;
       }
     }
 
-    &-container {
+    .upload-drag-container {
       display: inline-flex;
       width: 100%;
       max-width: 960px;
@@ -90,7 +72,7 @@
         background-color: $B5;
       }
 
-      .paraui-upload-drag-icon {
+      .upload-drag-icon {
         line-height: 0;
 
         svg {
@@ -98,16 +80,16 @@
           color: $A5;
         }
 
-        .paraui-upload-drag-loading {
-          animation: loadingCircle 1s infinite linear;
+        .upload-drag-loading {
+          animation: uploadLoadingCircle 1s infinite linear;
         }
       }
 
-      .paraui-upload-drag-text {
+      .upload-drag-text {
         margin: 20px 0 12px 0;
         color: $D1;
 
-        &--loading {
+        &-loading {
           color: $A5;
         }
 
@@ -117,18 +99,17 @@
         }
       }
 
-      .paraui-upload-drag-hint {
+      .upload-drag-hint {
         color: $D2;
         padding: 0 20px;
         text-align: center;
       }
     }
-
-    @keyframes loadingCircle {
-      100% {
-        transform: rotate(360deg);
-      }
-    }
   }
 
+  @keyframes uploadLoadingCircle {
+    100% {
+      transform: rotate(360deg);
+    }
+  }
 }

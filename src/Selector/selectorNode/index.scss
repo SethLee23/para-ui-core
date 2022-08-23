@@ -1,6 +1,6 @@
 @import "../../Styles/theme";
 
-.paraui-selector-node {
+.#{$prefixCls}-selector-node {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -21,29 +21,31 @@
   }
 
   // 分支 / 叶子 公用
-  & > .paraui-selector-node-left {
+  & > .selector-node-left {
     display: flex;
     align-items: center;
     flex: 1;
     overflow: hidden;
     padding-right: 16px;
 
-    & > .paraui-radio {
+    & > .selector-node-radio {
       margin-right: 8px;
       display: flex;
       align-items: center;
+      padding: 0;
 
-      .paraui-radio-box {
+      .radio-box {
         top: 0;
       }
     }
 
-    & > .paraui-check-box {
+    & > .selector-node-check {
       margin-right: 8px;
       display: flex;
       align-items: center;
+      padding: 0;
 
-      .paraui-checkbox-box {
+      .checkbox-box {
         top: 0;
       }
     }
@@ -63,11 +65,11 @@
   }
 
   // 分支
-  &.paraui-selector-node-branch {
+  &.#{$prefixCls}-selector-node-branch {
     height: 36px;
     padding: 0 16px;
 
-    & > .paraui-selector-node-left {
+    & > .selector-node-left {
       & > .main-title {
         font-size: 14px;
         color: $D1;
@@ -101,11 +103,11 @@
   }
 
   // 叶子节点
-  &.paraui-selector-node-leaf {
+  &.#{$prefixCls}-selector-node-leaf {
     padding: 6px 16px;
     height: 48px;
 
-    & > .paraui-selector-node-left {
+    & > .selector-node-left {
       & > .title-box {
         flex: 1;
         overflow: hidden;
@@ -145,7 +147,7 @@
   }
 
   // 分支 / 叶子 公用
-  & > .paraui-selector-node-right {
+  & > .selector-node-right {
     display: flex;
     align-items: center;
     height: 100%;
@@ -197,8 +199,8 @@
   }
 
   // 分支 / 叶子 公用
-  &.paraui-selector-node-edit {
-    & > .paraui-selector-node-right {
+  &.#{$prefixCls}-selector-node-edit {
+    & > .selector-node-right {
       & > .detail, & > .lower-child {
         color: $D2;
 
@@ -210,12 +212,12 @@
   }
 
   // 禁用
-  &.paraui-selector-node-disabled {
+  &.#{$prefixCls}-selector-node-disabled {
     cursor: not-allowed;
 
     // 分支
-    &.paraui-selector-node-branch {
-      & > .paraui-selector-node-left {
+    &.#{$prefixCls}-selector-node-branch {
+      & > .selector-node-left {
         & > .main-title {
           color: $D3;
         }
@@ -223,8 +225,8 @@
     }
 
     // 叶子节点
-    &.paraui-selector-node-leaf {
-      & > .paraui-selector-node-left {
+    &.#{$prefixCls}-selector-node-leaf {
+      & > .selector-node-left {
         & > .title-box {
           & > .main-title-box {
             & > .main-title {
@@ -236,7 +238,7 @@
     }
 
     // 分支 / 叶子 公用
-    & > .paraui-selector-node-right {
+    & > .selector-node-right {
 
       & > .lower-child {
         cursor: not-allowed;
@@ -247,9 +249,11 @@
 }
 
 // 分支 / 叶子 公用
-.paraui-selector-detail-popover-content {
-  &.paraui-selector-detail-popover-content-loading {
-    min-width: 100px;
-    min-height: 50px;
+.#{$prefixCls}-selector-detail {
+  .selector-detail-popover-content {
+    &.selector-detail-popover-content-loading {
+      min-width: 100px;
+      min-height: 50px;
+    }
   }
 }

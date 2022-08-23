@@ -183,8 +183,60 @@ const handleChange = (value: any, selectItem: any): void => {
 };
 
 <section style={{width: '500px'}}>
-    <Tabs data={dataScroll} value={value} onChange={handleChange} variant={'scrollable'}/>
+    <Tabs data={dataScroll} value={value} onChange={handleChange}/>
 </section>
+`;
+
+export const tabsPosition = `
+import Tabs from '@para-ui/core/Tabs';
+import RadioGroup from '@para-ui/core/RadioGroup';
+
+const tabsData = [
+    {
+        label: 'Tab1',
+        value: 0
+    },
+    {
+        label: 'Tab2',
+        value: 1
+    },
+    {
+        label: 'Tab3',
+        value: 2
+    }
+];
+
+const [place, setPlace] = React.useState<string>('left');
+
+const onRadioChange = (val: string) => {
+    setPlace(val);
+};
+
+<RadioGroup
+    list={[
+        {
+            label: 'left',
+            name: 'left'
+        },
+        {
+            label: 'right',
+            name: 'right'
+        },
+        {
+            label: 'top',
+            name: 'top'
+        },
+        {
+            label: 'bottom',
+            name: 'bottom'
+        }
+    ]}
+    onChange={onRadioChange}
+    value={place}
+/>
+<br/>
+<br/>
+<Tabs data={tabsData} tabPosition={place}/>
 `;
 
 export const cardTabs = `

@@ -1,12 +1,12 @@
 @import "../../../Styles/theme";
 
-.paraui-file-box {
+.form-file {
   padding: 6px;
   font-family: $font-family;
   font-size: $small;
   font-weight: $normal;
 
-  .para-file-tips {
+  .file-tips {
     &-disabled {
       & .file-tips-context, & .svg-icon-primary {
         //color: ;

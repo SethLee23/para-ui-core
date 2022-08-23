@@ -7,6 +7,7 @@ import React, {FunctionComponent, useMemo} from 'react';
 import {PageHeaderProps} from './interface';
 import HorizontalMenu from './horizontalMeun';
 import HorizontalMeunRight from './horizontalMeunRight';
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export const PageHeader: FunctionComponent<PageHeaderProps> = (props: PageHeaderProps) => {
@@ -21,7 +22,7 @@ export const PageHeader: FunctionComponent<PageHeaderProps> = (props: PageHeader
     } = props;
 
     const LeftMemo = useMemo(() => {
-        return leftRender && <div className='paraui-page-header-left'>{leftRender}</div>
+        return leftRender && <div className='page-header-left'>{leftRender}</div>
     }, [leftRender])
 
     const MenuMemo = useMemo(() => {
@@ -38,7 +39,7 @@ export const PageHeader: FunctionComponent<PageHeaderProps> = (props: PageHeader
      * 处理class
      */
     const handClass = () => {
-        let str: string = 'paraui-page-header';
+        let str: string = $prefixCls + '-page-header';
         if (className) str += ' ' + className;
         return str;
     }

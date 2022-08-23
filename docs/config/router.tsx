@@ -215,6 +215,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         // 场景组件
         {label: '场景', type: 'level', path: '/scene'},
         {label: '文件夹功能', type: 'router', path: '/scene/deskTop', component: lazy(() => import('../view/deskTop'))},
+        {label: '标题', type: 'router', path: '/scene/title', component: lazy(() => import('../view/title'))},
         // 其它
         {label: '其它', type: 'level', path: '/other',},
         {label: 'loading', type: 'router', path: '/other/loading', component: lazy(() => import('../view/loading'))}

@@ -7,7 +7,7 @@
 @import "./animation";
 @import "./mixin";
 
-$picker-prefix-cls: 'paraui-picker';
+$picker-prefix-cls: '#{$prefixCls}-picker';
 
 .#{$picker-prefix-cls} {
   @include reset-component;
@@ -261,24 +261,24 @@ $picker-prefix-cls: 'paraui-picker';
     &.slide-up-enter.slide-up-enter-active#{$drop}-placement-topRight,
     &.slide-up-appear.slide-up-appear-active#{$drop}-placement-topLeft,
     &.slide-up-appear.slide-up-appear-active#{$drop}-placement-topRight {
-      animation-name: paraSlideDownIn;
+      animation-name: datePickerSlideDownIn;
     }
 
     &.slide-up-enter.slide-up-enter-active#{$drop}-placement-bottomLeft,
     &.slide-up-enter.slide-up-enter-active#{$drop}-placement-bottomRight,
     &.slide-up-appear.slide-up-appear-active#{$drop}-placement-bottomLeft,
     &.slide-up-appear.slide-up-appear-active#{$drop}-placement-bottomRight {
-      animation-name: paraSlideUpIn;
+      animation-name: datePickerSlideUpIn;
     }
 
     &.slide-up-leave.slide-up-leave-active#{$drop}-placement-topLeft,
     &.slide-up-leave.slide-up-leave-active#{$drop}-placement-topRight {
-      animation-name: paraSlideDownOut;
+      animation-name: datePickerSlideDownOut;
     }
 
     &.slide-up-leave.slide-up-leave-active#{$drop}-placement-bottomLeft,
     &.slide-up-leave.slide-up-leave-active#{$drop}-placement-bottomRight {
-      animation-name: paraSlideUpOut;
+      animation-name: datePickerSlideUpOut;
     }
   }
 
@@ -307,14 +307,6 @@ $picker-prefix-cls: 'paraui-picker';
     > li {
       display: inline-block;
     }
-
-    // https://github.com/ant-design/ant-design/issues/23687
-    //.#{$picker-prefix-cls}-preset > .#{$ant-prefix}-tag-blue {
-    //  color: #1890ff;
-    //  background: #e6f7ff;
-    //  border-color: #91d5ff;
-    //  cursor: pointer;
-    //}
 
     .#{$picker-prefix-cls}-ok {
       float: right;

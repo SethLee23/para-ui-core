@@ -37,6 +37,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         operate,
         showColumns,
         fixedTable,
+        fixedColumn,
         formatter,
         orderFieldArr = [],
         orderTypeArr = [],
@@ -243,10 +244,13 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                 }
             }
             const handCls = (): string => {
-                let str: string = 'table-checkbox table-body-btn paraui-table-fixed-dom-left';
-                // 左边没有定位,且没有单选,没有嵌套表格
-                if (!posFixed?.leftBol && !radio && !expandable) {
-                    str += ' paraui-table-fixed-dom-left-last';
+                let str: string = 'table-checkbox table-body-btn';
+                if (fixedColumn) {
+                    str += ' table-fixed-dom-left';
+                    // 左边没有定位,且没有单选,没有嵌套表格
+                    if (!posFixed?.leftBol && !radio && !expandable) {
+                        str += ' table-fixed-dom-left-last';
+                    }
                 }
                 return str;
             }
@@ -259,12 +263,12 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                             checked={checkHand}
                             onChange={(event: React.ChangeEvent<HTMLInputElement>, bol: boolean) => {
                                 selectCheck && selectCheck(event, bol, row[rowKey])
-                            }} />
+                            }}/>
                     )
                 }
             </TableCell>
         }
-    }, [check, disabledJson, rowKey, checkJson, selectCheck, disabledArrStatus, posFixed, expandable, radio])
+    }, [check, disabledJson, rowKey, checkJson, selectCheck, disabledArrStatus, posFixed, expandable, radio, fixedColumn])
 
     // 单选框useCallback
     const TableRadioCallback = useCallback((row: any) => {
@@ -289,10 +293,13 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
             }
 
             const handCls = (): string => {
-                let str: string = 'table-radio table-body-btn paraui-table-fixed-dom-left';
-                // 左边没有定位,没有嵌套表格
-                if (!posFixed?.leftBol && !expandable) {
-                    str += ' paraui-table-fixed-dom-left-last';
+                let str: string = 'table-radio table-body-btn';
+                if (fixedColumn) {
+                    str += ' table-fixed-dom-left';
+                    // 左边没有定位,没有嵌套表格
+                    if (!posFixed?.leftBol && !expandable) {
+                        str += ' table-fixed-dom-left-last';
+                    }
                 }
                 return str;
             }
@@ -311,7 +318,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                 }
             </TableCell>
         }
-    }, [radio, disabledJson, radioValue, rowKey, selectRadio, disabledArrStatus, expandable, posFixed])
+    }, [radio, disabledJson, radioValue, rowKey, selectRadio, disabledArrStatus, expandable, posFixed, fixedColumn])
 
     // 嵌套加减useCallback
     const TableExpandableMemo = useCallback((row: any) => {
@@ -320,10 +327,13 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         // 禁用一行表格展开 或者 展开表格返回值为false,返回空列
         if (disabledExpandJson[row[rowKey]] || expandableDemo === false) return <TableCell></TableCell>;
         const handCls = (): string => {
-            let str: string = 'table-expandable table-body-btn paraui-table-fixed-dom-left';
-            // 左边没有定位,没有嵌套表格
-            if (!posFixed?.leftBol) {
-                str += ' paraui-table-fixed-dom-left-last';
+            let str: string = 'table-expandable table-body-btn';
+            if (fixedColumn) {
+                str += ' table-fixed-dom-left';
+                // 左边没有定位,没有嵌套表格
+                if (!posFixed?.leftBol) {
+                    str += ' table-fixed-dom-left-last';
+                }
             }
             return str;
         }
@@ -333,7 +343,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                 onClick={handClickNestTable(row)}
             />
         </TableCell>
-    }, [expandable, expandableRow, rowKey, disabledExpandJson, onExpand])
+    }, [expandable, expandableRow, rowKey, disabledExpandJson, onExpand, fixedColumn])
 
     // 表格一行内容useCallback
     const TableContentUseCallback = useCallback((row: any) => {
@@ -358,15 +368,15 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                     }
                 }
             }
-            if (item.fixed) {
-                str = 'paraui-table-fixed-dom-' + item.fixed;
+            if (item.fixed && fixedColumn) {
+                str = 'table-fixed-dom-' + item.fixed;
                 // 固定左边,判断是否是最后一个
                 if (item.fixed === 'left' && item.paraui_fixed_left_last) {
-                    str += ' paraui-table-fixed-dom-left-last';
+                    str += ' table-fixed-dom-left-last';
                 }
                 // 固定右边,判断是否是第一个
                 if (item.fixed === 'right' && item.paraui_fixed_right_first) {
-                    str += ' paraui-table-fixed-dom-right-first';
+                    str += ' table-fixed-dom-right-first';
                 }
             }
             return str;
@@ -374,7 +384,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
 
         const handStyle = (item: HeadDataProps) => {
             let json: any = {};
-            if (item.fixed && item.width) {
+            if (fixedColumn && item.fixed && item.width) {
                 if (item.fixed === 'left') {
                     json.left = item.paraui_left_width + 'px';
                 }
@@ -389,7 +399,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
             tableCell ? tableCell(row, params) : headData.map((item: any, index: number) => {
                 let text: any = row[item.name];
                 let colSpan = 1;
-                if (item.render) text = item.render(row);
+                if (item.render) text = item.render(row, item, row[item.name], index);
                 if (formatter) text = formatter(row, item, row[item.name], index);
                 // 存在显示列,最后一列占两格
                 if (showColumns === 'inside' && !operate && index === headData.length - 1) {
@@ -408,7 +418,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                 </TableCell>;
             })
         )
-    }, [tableCell, headData, align, formatter, orderFieldArr, orderTypeArr, sortTable, showColumns, operate, beyondText])
+    }, [tableCell, headData, align, formatter, orderFieldArr, orderTypeArr, sortTable, showColumns, operate, beyondText, fixedColumn])
 
     // 操作栏useCallback
     const TableOperateUseCallback = useCallback((row: any) => {
@@ -432,9 +442,12 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
             }
 
             const handCls = (): string => {
-                let str: string = 'table-operate paraui-table-fixed-dom-right';
-                if (!posFixed?.rightBol) {
-                    str += ' paraui-table-fixed-dom-right-first';
+                let str: string = 'table-operate';
+                if (fixedColumn) {
+                    str += ' table-fixed-dom-right';
+                    if (!posFixed?.rightBol) {
+                        str += ' table-fixed-dom-right-first';
+                    }
                 }
                 return str;
             }
@@ -448,7 +461,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                 {handOperate()}
             </TableCell>
         }
-    }, [operate, align, showColumns, posFixed])
+    }, [operate, align, showColumns, posFixed, fixedColumn])
 
     // 嵌套表格useCallback
     const TableExpandableContentUseCallback = useCallback((row: any) => {

@@ -32,13 +32,13 @@ export interface SelectorAnyJson {
     /** 类型 */
     type?: string;
     /** 图片 */
-    img?: string;
+    img?: ReactNode;
     /** 主标题, 默认label */
-    mainTitle?: string;
+    mainTitle?: ReactNode;
     /** 辅助信息 */
-    subTitle?: string;
+    subTitle?: ReactNode;
     /** 标签 */
-    tag?: string;
+    tag?: ReactNode;
     /** 下级字段 */
     children?: SelectorAnyJson[];
 
@@ -342,8 +342,8 @@ export interface SelectorProps {
     fieldConfig?: SelectorFieldConfigProps;
     /** 返回数据字段配置,对应数据字段 */
     backDataFieldConfig?: SelectorFieldConfigProps;
-    /** 处理节点信息 */
-    handNodeInfo?: (item: SelectorAnyJson) => SelectorAnyJson;
+    /** 处理节点信息 isSearch是否搜索 */
+    handNodeInfo?: (item: SelectorAnyJson, isSearch: boolean) => SelectorAnyJson;
     /** 处理选中数据的节点信息 */
     handSelectorNodeInfo?: (item: SelectorAnyJson) => SelectorAnyJson;
     /** 处理请求参数 */

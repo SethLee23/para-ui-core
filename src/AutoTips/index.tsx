@@ -5,6 +5,7 @@
  */
 import React, {FunctionComponent, useRef, useState, useEffect} from 'react';
 import Tooltip from '../Tooltip';
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface AutoTipsProps {
@@ -60,7 +61,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
 
     // 处理class
     const handClass = (): string => {
-        let str: string = 'paraui-auto-tips';
+        let str: string = $prefixCls + '-auto-tips';
         if (className) str += ' ' + className;
         return str;
     }
@@ -78,7 +79,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
                 placement={placement}
                 interactive={interactive}
                 boundariesElement={'viewport'}
-                className={'paraui-auto-tips-tooltip'}
+                className={$prefixCls + '-auto-tips-tooltip'}
             >
                 <div className="auto-tips-content">
                     {children}

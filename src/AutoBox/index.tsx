@@ -3,10 +3,12 @@
  * @date 2021/8/9 16:16
  * @description 超出自适应盒子
  */
-import React, {FunctionComponent, useEffect, useState, useMemo, Fragment, ReactNode, useRef} from 'react';
+import React, {FunctionComponent, useEffect, useState, Fragment, ReactNode, useRef} from 'react';
 import Popover from '../Popover';
+import Protal from "./protal";
 import More from "@para-ui/icons/More";
 import {UUID} from '@paraview/lib';
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface AutoBoxProps {
@@ -52,7 +54,6 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
     const [classOne] = useState<string>('auto-box-' + UUID()); // 唯一class
     const [morePos, setMorePos] = useState<number | null>(null); // 超出在原始位置
     const [openMoreCom, setOpenMoreCom] = useState<boolean>(false); // 显示更多
-    const [anchorElCom, setAnchorElCom] = useState<any>(null); // 更多定位元素
     const [timer] = useState<any>({});
     const posDom = useRef<any>();
 
@@ -62,11 +63,6 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
             setOpenMoreCom(props.openMore);
         }
     }, [props.openMore])
-
-    // 监听更多定位元素
-    useEffect(() => {
-        if (anchorEl) setAnchorElCom(anchorEl);
-    }, [anchorEl])
 
     useEffect(() => {
         if (props.showNum !== undefined) return;
@@ -93,16 +89,15 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
         }
     }, [list, morePos, onShowMore])
 
+    const onVisibleChange = (bol: boolean) => {
+        if (bol) return setOpenMoreCom(true);
+        closeMore();
+    }
+
     // 关闭显示更多
     const closeMore = () => {
         setOpenMoreCom(false);
         onCloseMore && onCloseMore();
-    }
-
-    // 点击显示更多
-    const clickMore = (e: any) => {
-        setOpenMoreCom(true);
-        setAnchorElCom(posDom.current);
     }
 
     // 关闭显示更多
@@ -139,7 +134,7 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
 
     // 处理class
     const handClass = () => {
-        let str: string = 'auto-box paraui-auto-box';
+        let str: string = $prefixCls + '-auto-box';
         if (classOne) str += ' ' + classOne;
         if (className) str += ' ' + className;
         return str;
@@ -147,43 +142,63 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
 
     // 处理handClassPopover
     const handClassPopover = () => {
-        let str: string = 'auto-box-popover paraui-auto-box-popover';
+        let str: string = $prefixCls + '-auto-box-popover';
         if (popoverClassName) str += ' ' + popoverClassName;
         return str;
     }
 
-    /* 更多下拉 */
-    const MoreMemo = useMemo(() => {
+    // 处理更多内容
+    const handMoreDom = () => {
         return (
-            openMoreCom && (
+            <div className="auto-box-popover-content">
+                {
+                    list && list.map((item: any, index: number) => {
+                        if (morePos !== null && morePos > index) return null;
+                        return <Fragment key={index}>
+                            {item}
+                        </Fragment>
+                    })
+                }
+            </div>
+        )
+    }
+
+    /** 处理更多按钮 */
+    const handMoreBtn = () => {
+        if (morePos !== null && list.length > morePos && !hideMore) {
+            return (
                 <Popover
                     open={openMoreCom}
-                    anchorEl={anchorElCom}
-                    onClose={closeMore}
-                    anchorOrigin={{
-                        vertical: 'bottom',
-                        horizontal: 'left',
-                    }}
-                    transformOrigin={{
-                        vertical: 'top',
-                        horizontal: 'left',
-                    }}
-                    className={handClassPopover()}
+                    content={handMoreDom()}
+                    overlayClassName={handClassPopover()}
+                    placement={"bottomLeft"}
+                    onVisibleChange={onVisibleChange}
                 >
-                    <div className="auto-box-popover-content">
+                    <div className="auto-box-more"
+                        ref={posDom}>
                         {
-                            list && list.map((item: any, index: number) => {
-                                if (morePos !== null && morePos > index) return null;
-                                return <Fragment key={index}>
-                                    {item}
-                                </Fragment>
-                            })
+                            moreCustomize ? moreCustomize : <More />
                         }
                     </div>
                 </Popover>
             )
-        )
-    }, [openMoreCom, anchorElCom, list, morePos, popoverClassName])
+        }
+    }
+
+    /** 自定义更多按钮 */
+    const handCustomDialog = () => {
+        if (anchorEl && openMoreCom) {
+            return (
+                <Protal
+                    className={handClassPopover()}
+                    anchorEl={anchorEl}
+                    onClose={closeMore}
+                >
+                    {handMoreDom()}
+                </Protal>
+            )
+        }
+    }
 
     return (
         <div className={handClass()} style={style}>
@@ -196,23 +211,9 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
                 })
             }
             {/* 更多按钮 */}
-            {
-                (() => {
-                    if (morePos !== null && list.length > morePos && !hideMore) {
-                        return (
-                            <div className="auto-box-more"
-                                ref={posDom}
-                                onClick={clickMore}>
-                                {
-                                    moreCustomize ? moreCustomize : <More />
-                                }
-                            </div>
-                        )
-                    }
-                })()
-            }
-            {/* 更多 */}
-            {MoreMemo}
+            {handMoreBtn()}
+            {/* 自定义更多按钮弹窗 */}
+            {handCustomDialog()}
         </div>
     )
 }
