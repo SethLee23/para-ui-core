@@ -472,7 +472,6 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 };
                 if (fixedColumn) {
                     json.right = showColumns === "inside" ? '56px' : '0px';
-
                 }
                 return {...json, ...operate.style};
             }
