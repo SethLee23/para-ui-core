@@ -92,6 +92,8 @@ export interface SelectorConstData {
     reqTimer: any;
     /** 页码 */
     page: number;
+    /** 搜索值 */
+    searchVal: string;
 
     [name: string]: any;
 }

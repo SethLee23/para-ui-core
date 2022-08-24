@@ -107,7 +107,9 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         /** 更改数据定时器 */
         reqTimer: null,
         /** 页数 */
-        page: 1
+        page: 1,
+        /** 搜索值 */
+        searchVal: ''
     }) // 常量
 
     constData.current.reqParams.size = size;
@@ -624,8 +626,11 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         handInitCurrent();
     }
 
-    /** 搜索回调 */
+    /** 搜索回调
+     * @param bol 搜索框为空的情况下,触发搜索
+     * */
     const onSearchCom = async (val: string, bol: boolean) => {
+        constData.current.searchVal = val;
         if (val === '') {
             setSearchList([]);
             setSearchLoading(false);
@@ -637,7 +642,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         if (onSearch) {
             setSearchLoading(true);
             const result = await onSearch(val);
-            const arr = convertTree(result || [], true, true);
+            const arr = convertTree(result || [], false, true);
             setSearchList(arr);
             setSearchLoading(false);
         }

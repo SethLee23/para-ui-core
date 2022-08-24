@@ -8,12 +8,17 @@ import SelectorReqAllData from './demo/selectorReqAllData';
 import SelectorReqLazy from './demo/selectorReqLazy';
 import SelectorReqLazyPagination from './demo/selectorReqLazyPagination';
 import SelectorReqAll from './demo/selectorReqAll';
+import SelectorSearch from './demo/selectorSearch';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import apiData from './api';
 import './index.scss';
 
 const ParaSelector: FunctionComponent = () => {
+
+    return (
+        <SelectorSearch />
+    )
 
     return (
         <div className={'paraui-selector-demo paraui-form'}>
