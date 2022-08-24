@@ -30,7 +30,7 @@ export type EasyCropHandle = {
 };
 
 interface EasyCropProps extends Required<Pick<ImgCropProps,
-    'aspect' | 'shape' | 'grid' | 'zoom' | 'rotate' | 'minZoom' | 'maxZoom' | 'cropperProps'>> {
+    'aspect' | 'shape' | 'grid' | 'zoom' | 'rotate' | 'minZoom' | 'maxZoom' | 'cropperProps' | 'fixedCropSize'>> {
     cropperRef: ForwardedRef<Cropper>;
     image: string;
 }
@@ -46,6 +46,7 @@ const EasyCrop = forwardRef<EasyCropHandle, EasyCropProps>((props, ref) => {
         rotate,
         minZoom,
         maxZoom,
+        fixedCropSize,
         cropperProps,
     } = props;
 
@@ -57,9 +58,9 @@ const EasyCrop = forwardRef<EasyCropHandle, EasyCropProps>((props, ref) => {
 
     //media 加载完成回调
     const onMediaLoaded = useCallback((mediaSize) => {
+        if (fixedCropSize) return;
         const {width, height} = mediaSize;
         const ratioWidth = height * aspect;
-
         if (width > ratioWidth) {
             setCropSize({width: ratioWidth, height});
         } else {
@@ -87,7 +88,7 @@ const EasyCrop = forwardRef<EasyCropHandle, EasyCropProps>((props, ref) => {
                 ref={cropperRef}
                 image={image}
                 crop={crop}
-                cropSize={cropSize}
+                cropSize={!fixedCropSize ? cropSize : fixedCropSize}
                 onCropChange={onCropChange}
                 aspect={aspect}
                 cropShape={shape}
