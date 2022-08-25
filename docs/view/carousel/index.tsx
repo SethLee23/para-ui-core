@@ -88,6 +88,7 @@ const ParaCarousel: FunctionComponent = () => {
                     onChange={onPositionChange}
                     value={dotPosition}
                 />
+                <br/>
                 <Carousel dotPosition={dotPosition}>
                     <div>
                         <h3 style={contentStyle}>1</h3>

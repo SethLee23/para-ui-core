@@ -14,17 +14,21 @@ import './index.scss';
 //tooltip
 export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>((props, ref) => {
     const [visible, setVisible] = React.useState<boolean>(props.defaultVisible!); //是否显示
+    const wrapRef = React.useRef<any>();
+    const [targetOffset, setTargetOffset] = React.useState<number[]>([0, 0]);
 
     React.useEffect(() => {
         if ('visible' in props || 'open' in props) {
             setVisible(!!(props.visible ?? props.open));
         }
     }, [props.visible ?? props.open]);
+
     //no title
     const isUntitled = () => {
         const {title} = props;
         return !title && title !== 0;
     };
+
     //浮层切换时回调
     const onVisibleChange = (vis: boolean) => {
         if (!('visible' in props || 'open' in props)) {
@@ -35,6 +39,7 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
             props.onVisibleChange?.(vis);
         }
     };
+
     //tooltip 弹出位置
     const getTooltipPlacements = () => {
         const {builtinPlacements, arrowPointAtCenter, autoAdjustOverflow} = props;
@@ -75,6 +80,18 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
         domNode.style.transformOrigin = `${transformOrigin.left} ${transformOrigin.top}`;
     };
 
+    //跟随光标
+    const handleMouseMove = (e: React.MouseEvent) => {
+        if (wrapRef.current) {
+            const {x, y, width} = wrapRef.current.getBoundingClientRect();
+            let newX = e.clientX - (x + width / 2);
+            let newY = e.clientY - y;
+            setTimeout(() => {
+                setTargetOffset([-newX, -newY]);
+            });
+        }
+    };
+
     const {
         prefixCls = `${$rcPrefixCls}-tooltip`,
         getTooltipContainer,
@@ -85,6 +102,7 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
         title,
         placement,
         isPopover,
+        followCursor,
         ...restProps
     } = props;
 
@@ -102,13 +120,14 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
         <RcTooltip
             {...restProps}
             prefixCls={prefixCls}
-            placement={mapLegacyPlacement(placement!)}
+            placement={followCursor ? 'top' : mapLegacyPlacement(placement!)}
             overlayClassName={overlayCls}
             getTooltipContainer={getPopupContainer || getTooltipContainer}
             ref={ref}
             builtinPlacements={getTooltipPlacements()}
             overlay={title}
             visible={tempVisible}
+            align={{targetOffset}}
             onVisibleChange={onVisibleChange}
             onPopupAlign={onPopupAlign}
             overlayInnerStyle={overlayInnerStyle}
@@ -118,7 +137,15 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
                 motionDeadline: 1000,
             }}
         >
-            {getDisabledCompatibleChildren(children)}
+            {
+                followCursor ? (
+                    <div style={{display: 'inline-block'}}
+                         ref={wrapRef}
+                         onMouseMove={handleMouseMove}>
+                        {getDisabledCompatibleChildren(children)}
+                    </div>
+                ) : getDisabledCompatibleChildren(children)
+            }
         </RcTooltip>
     );
 });
@@ -132,7 +159,8 @@ Tooltip.defaultProps = {
     arrowPointAtCenter: false,
     autoAdjustOverflow: true,
     arrow: true,
-    defaultVisible: false
+    defaultVisible: false,
+    followCursor: false
 };
 
 export type {TooltipProps};

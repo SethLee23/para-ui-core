@@ -4,7 +4,7 @@ import Tooltip from 'src/Tooltip';
 import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicTooltip, tooltipPlacement, tooltipArrow, tooltipArrowAtCenter} from './codeString';
+import {basicTooltip, tooltipPlacement, tooltipArrow, tooltipArrowAtCenter, tooltipFollowCursor} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -83,6 +83,12 @@ const ParaTooltip: FunctionComponent = () => {
                         <Button variant='outlined'>箭头指向中心</Button>
                     </Tooltip>
                 </div>
+            </CodeBox>
+            <CodeBox code={tooltipFollowCursor} title={'跟随光标'} description={'跟随光标移动。'}>
+                <Tooltip title="文字提示" followCursor={true} arrow={false}>
+                    <div style={{width: '200px', height: '100px', backgroundColor: 'rgb(248, 249, 251)'}}>
+                    </div>
+                </Tooltip>
             </CodeBox>
             <APITable data={apiData}/>
         </div>

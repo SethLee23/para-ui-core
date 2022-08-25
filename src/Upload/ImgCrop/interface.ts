@@ -18,6 +18,11 @@ export interface ImgCropProps {
     zoom?: boolean;
     /** 是否支持旋转 */
     rotate?: boolean;
+    /** 固定裁剪大小 */
+    fixedCropSize?: {
+        width: number;
+        height: number;
+    };
     /** 最小缩放值 */
     minZoom?: number;
     /** 最大缩放值 */
