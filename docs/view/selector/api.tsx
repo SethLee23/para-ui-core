@@ -140,6 +140,12 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'searchBreadcrumbs',
+        desc: '搜索结果面包屑文案',
+        type: 'ReactNode',
+        default: '搜索结果'
+    },
+    {
         name: 'searchPlaceholder',
         desc: '搜索Placeholder',
         type: 'ReactNode',
