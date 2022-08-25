@@ -85,4 +85,13 @@ import Tooltip from '@para-ui/core/Tooltip';
 </Tooltip>
 `;
 
+export const tooltipFollowCursor = `
+import Tooltip from '@para-ui/core/Tooltip';
+
+<Tooltip title="文字提示" followCursor={true} arrow={false}>
+    <div style={{width: '200px', height: '100px', backgroundColor: 'rgb(248, 249, 251)'}}>
+    </div>
+</Tooltip>
+`;
+
 
