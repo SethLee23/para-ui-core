@@ -131,7 +131,25 @@ const ParaUpload: FunctionComponent = () => {
                 </ImageUpload>
             </CodeBox>
             <CodeBox code={cropImage} title={'上传前裁切图片'} description={'配合 ImgCrop 实现上传前裁切图片。'}>
+                <p style={{marginBottom: 10}}>1. 基本用法</p>
                 <ImgCrop rotate>
+                    <ImageUpload
+                        showUploadList={false}
+                        stash={true}
+                        beforeUpload={(file) => false}
+                        onChange={onChange}
+                    >
+                        裁切图片
+                    </ImageUpload>
+                </ImgCrop>
+                <br/>
+                <br/>
+                <p style={{marginBottom: 10}}>2. 无限制拖动与指定裁剪大小</p>
+                <ImgCrop rotate
+                         minZoom={0}
+                         cropperProps={{restrictPosition: false}}
+                         fixedCropSize={{width: 120, height: 120}}
+                >
                     <ImageUpload
                         showUploadList={false}
                         stash={true}

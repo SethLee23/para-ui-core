@@ -84,7 +84,24 @@ const onChange = (files: UploadFile[]) => {
     console.log('onChange:::', files);
 };
 
+// 1. 基本用法
 <ImgCrop rotate>
+    <ImageUpload
+        showUploadList={false}
+        stash={true}
+        beforeUpload={(file) => false}
+        onChange={onChange}
+    >
+        裁切图片
+    </ImageUpload>
+</ImgCrop>
+
+// 2. 无限制拖动与指定裁剪大小
+<ImgCrop rotate
+         minZoom={0}
+         cropperProps={{restrictPosition: false}}
+         fixedCropSize={{width: 120, height: 120}}
+>
     <ImageUpload
         showUploadList={false}
         stash={true}

@@ -1,13 +1,16 @@
+## 版本: 3.0.2
+
+     para-ui/core@3.0.2 发布
+        【Selector】修改选择器搜索可以点击下级
+        【Tooltip】增加followCursor属性
+        【Upload.ImgCrop】裁剪时开启无限制拖动，增加fixedCropSize属性
+
 ## 版本: 3.0.2-beta
 
      para-ui/core@3.0.2-beta 发布
         验证样式隔离问题
-
-## 版本: 3.0.2
-
-     para-ui/core@3.0.2 发布
         【AutoBox】修改下拉浮层
-        【Selectot】选择器修改自定义id,数据渲染失败
+        【Selector】选择器修改自定义id,数据渲染失败
         【Table】表格新增记住列
         【Table】修改表格表头样式
         【Table】允许全局统一改变参数

@@ -3,5 +3,6 @@ export default {
     selectAll: '全选',
     seeMore: '查看更多',
     selected: '已选',
-    pleaseEnter: '请输入'
+    pleaseEnter: '请输入',
+    searchResult: '搜索结果'
 };

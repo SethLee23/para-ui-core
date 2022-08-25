@@ -12,6 +12,7 @@ const onChange = (date: Dayjs | null, dateString: string) => {
 };
 
 <DatePicker onChange={onChange}/>
+<DatePicker onChange={onChange} showTime placeholder={'请选择日期时间'}/>
 <DatePicker onChange={onChange} picker="week"/>
 <DatePicker onChange={onChange} picker="month"/>
 <DatePicker onChange={onChange} picker="quarter"/>
