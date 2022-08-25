@@ -585,7 +585,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         // 具有搜索结果的上下级
         if (constData.current.searchVal) {
             arr.unshift({
-                label: '搜索结果',
+                label: props.searchBreadcrumbs ? props.searchBreadcrumbs : intl({id: 'searchResult'}), // 搜索结果
                 value: '_paraui_search'
             });
         }

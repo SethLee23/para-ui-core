@@ -190,6 +190,8 @@ export interface SelectorMainProps {
     breadcrumbsList?: BreadcrumbsListItem[];
     /** 搜索 */
     search?: boolean;
+    /** 搜索面包屑 */
+    searchBreadcrumbs?: ReactNode;
     /** 搜索值 */
     searchVal?: { val: string };
     /** 搜索Placeholder */
