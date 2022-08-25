@@ -34,11 +34,12 @@ const SelectorSearch: FunctionComponent = () => {
 
     /** 搜索事件 */
     const onSearch = async (val: string) => {
-        console.log(val);
         const {data, err} = await Get({
             url: '/selector/lazy/pagination/list',
             ctx: 'demo',
-            data: {}
+            params: {
+                parentId: val
+            }
         })
         if (err) return [];
         return data.data.list;
@@ -87,6 +88,7 @@ const SelectorSearch: FunctionComponent = () => {
                         }
                     ]}
                     search={true}
+                    searchTrigger={"onEnter"}
                     selectMode={"check"}
                     onSearch={onSearch}
                     onChange={onchange}

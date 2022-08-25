@@ -78,6 +78,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
     const [valueJsonCom, setValueJsonCom] = useState<Record<string, SelectorAnyJson>>({}); // 绑定的值,json
     const [breadcrumbsList, setBreadcrumbsList] = useState<BreadcrumbsListItem[]>([]); // 面包屑
     const [searchLoading, setSearchLoading] = useState<boolean>(false); // 搜索loading
+    const [searchVal, setSearchVal] = useState<{ val: string }>({val: ''}); // 搜索值
     const [searchList, setSearchList] = useState<SelectorAnyJson[]>([]); // 搜索数据
     const [loadingCom, setLoadingCom] = useState<boolean>(true);
     const [refreshCom, setRefreshCom] = useState<number>();
@@ -92,7 +93,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         currentSourceData: [],
         /** 当前选中值的mapping */
         selectValueJson: {},
-        /** 面包屑数据 */
+        /** 面包屑数据 带根/搜索 */
         breadcrumbsList: [],
         /** 接口id */
         reqId: Math.random().toString(),
@@ -109,7 +110,9 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         /** 页数 */
         page: 1,
         /** 搜索值 */
-        searchVal: ''
+        searchVal: '',
+        /** 搜索点了下级,记录搜索前的面包屑,null说明没有储存过 */
+        beforeSearchBreadcrumbs: null
     }) // 常量
 
     constData.current.reqParams.size = size;
@@ -385,17 +388,24 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
     }
 
     /** 点击下级,添加面包屑 */
-    const onLevelAddBreadcrumbs = (item: SelectorAnyJson) => {
-        breadcrumbsList.push({
+    const onLevelAddBreadcrumbs = (item: SelectorAnyJson, isSearch?: boolean) => {
+        let arr: BreadcrumbsListItem[] = [...breadcrumbsList];
+        if (isSearch) {
+            arr = [];
+            if (constData.current.beforeSearchBreadcrumbs === null) { // 记录搜索之前的面包屑
+                constData.current.beforeSearchBreadcrumbs = [...breadcrumbsList];
+            }
+        }
+        arr.push({
             label: item.mainTitle,
             value: item.key || ''
         })
-        setBreadcrumbsList([...breadcrumbsList]);
+        setBreadcrumbsList(arr);
     }
 
     /** 点击下级 */
-    const onLevelCom = (item: SelectorAnyJson) => {
-        onLevelAddBreadcrumbs(item);
+    const onLevelCom = (item: SelectorAnyJson, isSearch?: boolean) => {
+        onLevelAddBreadcrumbs(item, isSearch);
         if (isReqLocalData) {
             // 本地数据
             constData.current.currentSourceData = item.children || [];
@@ -567,9 +577,17 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
     /** 处理面包屑数组 */
     const handBreadcrumbsList = () => {
         const arr: BreadcrumbsListItem[] = [...breadcrumbsList];
+        // 根路径
         const oneItem = breadcrumbsHead || {
             label: intl({id: 'root'}), // 根
             value: '_paraui_first_floor'
+        }
+        // 具有搜索结果的上下级
+        if (constData.current.searchVal) {
+            arr.unshift({
+                label: '搜索结果',
+                value: '_paraui_search'
+            });
         }
         if (showbreadcrumbsHead) arr.unshift(oneItem);
         constData.current.breadcrumbsList = arr;
@@ -598,6 +616,20 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         }
         const keyStr: string = item.value || '';
         const oneValue = breadcrumbsHead ? breadcrumbsHead.value : '_paraui_first_floor';
+        // 点击搜索结果,显示上一次的搜索
+        if (item.value === '_paraui_search') {
+            setSearchVal({val: constData.current.searchVal});
+            setBreadcrumbsList([...(constData.current.beforeSearchBreadcrumbs || [])]);
+            return;
+        }
+        // 点击根路径且具有搜索面包屑
+        if (constData.current.beforeSearchBreadcrumbs && (item.value === oneValue)) {
+            // 清空搜索态
+            constData.current.searchVal = '';
+            constData.current.beforeSearchBreadcrumbs = null;
+            setSearchVal({val: ''});
+            handBreadcrumbsList();
+        }
         // 设置面包屑
         if (keyStr === oneValue) { // 第一层
             setBreadcrumbsList([]);
@@ -634,6 +666,12 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         if (val === '') {
             setSearchList([]);
             setSearchLoading(false);
+            if (constData.current.beforeSearchBreadcrumbs) { // 从搜索恢复到正常列表
+                constData.current.breadcrumbsList = [...constData.current.beforeSearchBreadcrumbs];
+                setBreadcrumbsList([...constData.current.beforeSearchBreadcrumbs]);
+                constData.current.beforeSearchBreadcrumbs = null;
+                refreshFunc();
+            }
             if (bol) { // 当前页刷新
                 refreshFunc();
             }
@@ -721,6 +759,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 searchTrigger={searchTrigger}
                 searchPlaceholder={searchPlaceholder}
                 searchLoading={searchLoading}
+                searchVal={searchVal}
                 disabled={disabled}
                 loading={loadingCom}
                 searchList={searchList}
