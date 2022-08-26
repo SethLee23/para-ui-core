@@ -51,6 +51,8 @@ export interface TooltipProps extends Partial<Omit<RcTooltipProps, 'children'>> 
     arrow?: boolean;
     /** 控制浮层是否显示 */
     open?: boolean;
+    /** 跟随光标移动 */
+    followCursor?: boolean;
 
     [name: string]: any;
 }

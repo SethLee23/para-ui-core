@@ -346,6 +346,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         groupType,
         groupRange,
         search,
+        searchVal = '',
         searchPlaceholder,
         searchTrigger,
         searchLoading,
@@ -369,6 +370,13 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         searchTimer: null,
         searchStr: ''
     });
+
+    useEffect(() => {
+        if (!searchVal) return;
+        constData.current.searchStr = searchVal.val;
+        setSearchStr(searchVal.val);
+        if (searchVal.val !== '') setShowSearch(true);
+    }, [searchVal])
 
     /** 改变搜索框 */
     const changeSearch = (val: string) => {
@@ -430,6 +438,18 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         )
     }
 
+    /** 点击下级
+     * @param isSearch {boolean}
+     * */
+    const onLevelCom = (isSearch: boolean) => (item: SelectorAnyJson) => {
+        if (isSearch) {
+            constData.current.searchStr = '';
+            setSearchStr('');
+            setShowSearch(false);
+        }
+        onLevel && onLevel(item, isSearch);
+    }
+
     /** 渲染列表 */
     const handListDom = () => {
         return (
@@ -454,7 +474,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                 breadcrumbsList={breadcrumbsList}
                 fieldConfig={fieldConfig}
                 onClickBreadcrumbs={onClickBreadcrumbs}
-                onLevel={onLevel}
+                onLevel={onLevelCom(false)}
                 onSelect={onSelect}
                 onLoad={onLoad}
                 onAllCheck={onAllCheck}
@@ -484,6 +504,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                 fieldConfig={fieldConfig}
                 loading={searchLoading}
                 onSelect={onSelect}
+                onLevel={onLevelCom(true)}
             />
         )
     }

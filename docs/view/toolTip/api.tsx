@@ -63,6 +63,12 @@ const apiData: RowsData = [
         default: 'true'
     },
     {
+        name: 'followCursor',
+        desc: '跟随光标移动',
+        type: 'Boolean',
+        default: 'false'
+    },
+    {
         name: 'defaultVisible',
         desc: '默认是否显示',
         type: 'boolean',

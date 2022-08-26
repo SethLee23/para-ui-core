@@ -299,6 +299,22 @@
           }
         }
       }
+
+      .comboselect-table {
+        padding-bottom: 10px;
+
+        .#{$prefixCls}-table {
+          box-shadow: none;
+        }
+      }
+
+      .comboselect-tree {
+        padding: 6px 7px;
+
+        .#{$prefixCls}-tree-empty {
+          padding: 52px 0 73px 0;
+        }
+      }
     }
   }
 

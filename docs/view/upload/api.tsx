@@ -237,6 +237,14 @@ export const imgCropApi: RowsData = [
         default: 'false'
     },
     {
+        name: 'fixedCropSize',
+        desc: '指定裁剪区域大小',
+        type: `{
+            width: number;
+            height: number;
+        }`,
+    },
+    {
         name: 'minZoom',
         desc: '最小缩放',
         type: 'number',

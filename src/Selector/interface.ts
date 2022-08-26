@@ -92,6 +92,10 @@ export interface SelectorConstData {
     reqTimer: any;
     /** 页码 */
     page: number;
+    /** 搜索值 */
+    searchVal: string;
+    /** 搜索点了下级,记录搜索前的面包屑 null说明没有储存过 */
+    beforeSearchBreadcrumbs: BreadcrumbsListItem[] | null;
 
     [name: string]: any;
 }
@@ -186,6 +190,10 @@ export interface SelectorMainProps {
     breadcrumbsList?: BreadcrumbsListItem[];
     /** 搜索 */
     search?: boolean;
+    /** 搜索面包屑 */
+    searchBreadcrumbs?: ReactNode;
+    /** 搜索值 */
+    searchVal?: { val: string };
     /** 搜索Placeholder */
     searchPlaceholder?: ReactNode;
     /** 搜索触发方式 */
@@ -221,7 +229,7 @@ export interface SelectorMainProps {
     /** 选择事件 */
     onSelect?: (item: SelectorAnyJson) => void;
     /** 点击下级 */
-    onLevel?: (item: SelectorAnyJson) => void;
+    onLevel?: (item: SelectorAnyJson, isSearch?: boolean) => void;
     /** 查看更多 */
     onLoad?: () => void;
     /** 点击全选 */
