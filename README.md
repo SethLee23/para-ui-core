@@ -1,6 +1,7 @@
 ## 版本: 3.0.2
 
      para-ui/core@3.0.2 发布
+         样式隔离问题已验证
         【Selector】修改选择器搜索可以点击下级
         【Tooltip】增加followCursor属性
         【Upload.ImgCrop】裁剪时开启无限制拖动，增加fixedCropSize属性
