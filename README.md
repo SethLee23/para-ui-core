@@ -1,3 +1,9 @@
+## 版本: 3.0.3
+
+     para-ui/core@3.0.3 发布
+        【Table】修复表格第1页不显示问题
+        【Tooltip】使用followCursor属性时，提示内容位于光标下方
+
 ## 版本: 3.0.2
 
      para-ui/core@3.0.2 发布

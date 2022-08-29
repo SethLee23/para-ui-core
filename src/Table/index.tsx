@@ -121,7 +121,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         loading
     } = props;
     const dayNum: number = props.expirationTime ? props.expirationTime : 7; // 过期天数
-    const [pageCom, setPageCom] = useState<number | null>(null); // 页数
+    const [pageCom, setPageCom] = useState<number | null>(props.page !== undefined ? props.page : 1); // 页数
     const [sizeCom, setSizeCom] = useState<number | null>(null); // 每页条数
     const [sizeArrCom, setSizeArrCom] = useState<number[]>(sizeArr); // 每页条数数组
     const [total, setTotal] = useState<number>(0); // 总数
