@@ -14,7 +14,8 @@ import './index.scss';
 //tooltip
 export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>((props, ref) => {
     const [visible, setVisible] = React.useState<boolean>(props.defaultVisible!); //是否显示
-    const wrapRef = React.useRef<any>();
+    const wrapRef = React.useRef<any>(); //锚点
+    const tRef = React.useRef<any>(); //实例
     const [targetOffset, setTargetOffset] = React.useState<number[]>([0, 0]);
 
     React.useEffect(() => {
@@ -83,9 +84,11 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
     //跟随光标
     const handleMouseMove = (e: React.MouseEvent) => {
         if (wrapRef.current) {
+            let popupHeight = tRef.current?.popupRef?.current?.getElement()?.offsetHeight || 0;
+            let cursorSpace = popupHeight === 0 ? 60 : 30;
             const {x, y, width} = wrapRef.current.getBoundingClientRect();
             let newX = e.clientX - (x + width / 2);
-            let newY = e.clientY - y;
+            let newY = e.clientY - y + popupHeight + cursorSpace;
             setTimeout(() => {
                 setTargetOffset([-newX, -newY]);
             });
@@ -123,7 +126,7 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
             placement={followCursor ? 'top' : mapLegacyPlacement(placement!)}
             overlayClassName={overlayCls}
             getTooltipContainer={getPopupContainer || getTooltipContainer}
-            ref={ref}
+            ref={tRef}
             builtinPlacements={getTooltipPlacements()}
             overlay={title}
             visible={tempVisible}

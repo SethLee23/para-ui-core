@@ -87,6 +87,34 @@
     }
   }
 
+  // 有分页
+  &.#{$prefixCls}-table-pagination {
+    & > .table-contain {
+      height: calc(100% - 60px);
+    }
+
+    // 加载更多
+    &.table-load-more {
+      & > .table-contain {
+        height: 100%;
+      }
+    }
+  }
+
+  // 加载更多
+  &.#{$prefixCls}-table-load-more {
+    // 有分页
+    &.#{$prefixCls}-table-pagination {
+      & > .table-contain {
+        height: 100%;
+      }
+    }
+  }
+
+  // 显示列在表头
+  &.#{$prefixCls}-table-columns-inside {
+  }
+
   & > .table-contain {
     height: 100%;
     position: relative;
@@ -427,6 +455,12 @@
             color: $A5;
             font-size: $small;
           }
+
+          & > .td-element {
+            bottom: 0;
+            background: white;
+            box-shadow: 4px -4px 8px 0px $B8;
+          }
         }
 
         // 没有 复选框,单选框,展开 按钮
@@ -489,24 +523,6 @@
     display: flex;
     align-items: flex-end;
     justify-content: flex-end
-  }
-
-  // 有分页
-  &.#{$prefixCls}-table-pagination {
-    & > .table-contain {
-      height: calc(100% - 60px);
-    }
-
-    // 加载更多
-    &.table-load-more {
-      & > .table-contain {
-        height: 100%;
-      }
-    }
-  }
-
-  // 显示列在表头
-  &.#{$prefixCls}-table-columns-inside {
   }
 }
 
