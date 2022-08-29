@@ -258,11 +258,11 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     align="center"
                     className={handCls()}
                 >
-                    <div className='table-header-box'>
+                    <div className="table-header-box">
                         <Checkbox
                             indeterminate={indeterminate}
                             checked={checked}
-                            onChange={onSelectAll}/>
+                            onChange={onSelectAll} />
                     </div>
                 </TableCell>
             )
@@ -286,7 +286,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
 
             return (
                 <TableCell align="center" className={handCls()}>
-                    <div className='table-header-box'></div>
+                    <div className="table-header-box"></div>
                 </TableCell>
             )
         }
@@ -308,7 +308,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             }
             return (
                 <TableCell align="center" className={handCls()}>
-                    <div className='table-header-box'></div>
+                    <div className="table-header-box"></div>
                 </TableCell>
             )
         }
@@ -347,10 +347,10 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 <div className="filter-select-footer">
                     {/* 清空 */}
                     <Button onClick={filterFunc('reset')}
-                            variant="outlined">{intl({id: 'empty'})}</Button>
+                        variant="outlined">{intl({id: 'empty'})}</Button>
                     {/* 确定 */}
                     <Button onClick={filterFunc('confirm')}
-                            variant="outlined">{intl({id: 'determine'})}</Button>
+                        variant="outlined">{intl({id: 'determine'})}</Button>
                 </div>
             </div>
         )
@@ -367,6 +367,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         }
         const handCls = (item: HeadDataProps): string => {
             let str: string = '';
+            if (item.className) str += item.className;
             if (fixedColumn && item.fixed) {
                 str = 'table-fixed-dom-' + item.fixed;
                 // 固定左边,判断是否是最后一个
@@ -409,7 +410,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         onClick={clickShowFilter(item)}
                     >
                          <span>
-                             <Screen/>
+                             <Screen />
                          </span>
                     </div>
                 </Popover>
@@ -439,8 +440,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                             sortTable && headCell.name && (headCell.sort !== false) && (
                                 <div className="table-sort-svg">
                                     <span onClick={createSortHandler(headCell.name, headCell)}>
-                                        <SolidArrowUp className="up-svg"/>
-                                        <SolidArrowDown className="down-svg"/>
+                                        <SolidArrowUp className="up-svg" />
+                                        <SolidArrowDown className="down-svg" />
                                     </span>
                                 </div>
                             )
@@ -556,8 +557,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         className={handCls()}
                         onClick={clickShowColums}
                     >
-                        <div className='table-header-box'>
-                            <Panel/>
+                        <div className="table-header-box">
+                            <Panel />
                         </div>
                     </TableCell>
                 </Popover>

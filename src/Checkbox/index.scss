@@ -192,7 +192,7 @@
     }
 
     // 选中
-    &.#{$prefixCls}-check-box-checked {
+    &.#{$prefixCls}-checkbox-checked {
       &:hover {
         & > .checkbox-box {
           & > .checkbox-box-inner {
@@ -212,7 +212,7 @@
     }
 
     // 半选
-    &.#{$prefixCls}-check-box-indeterminate {
+    &.#{$prefixCls}-checkbox-indeterminate {
       &:hover {
         & > .checkbox-box {
           & > .checkbox-box-inner {

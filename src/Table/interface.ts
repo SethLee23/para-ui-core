@@ -29,6 +29,8 @@ export type AlignType = 'left' | 'center' | 'right';
 
 /** 渲染数据参数 */
 export interface HeadDataProps {
+    /** 样式class */
+    className?: string;
     /** 数据属性 */
     name?: string;
     /** 显示名 */
