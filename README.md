@@ -7,6 +7,7 @@
         【Table】内容列新增自定义className
         【Checkbox】修复选中样式错误
         【Transfer】穿梭款补全状态,优化
+        【Tooltip】使用followCursor属性时，提示内容位于光标下方
 
 ## 版本: 3.0.2
 
