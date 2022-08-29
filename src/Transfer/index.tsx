@@ -10,6 +10,8 @@ import React, {useState, useEffect, useCallback} from 'react';
 import clsx from "clsx";
 import {Checkbox} from '../Checkbox';
 import {Search} from '../Search';
+import AutoTips from '../AutoTips';
+import Button from '../Button';
 import SearchIcon from '@para-ui/icons/Search';
 import Left from "@para-ui/icons/Left";
 import Right from "@para-ui/icons/Right";
@@ -57,12 +59,11 @@ export const Transfer = (
     const [actionLeftStyle, setActionLeftStyle] = useState('');
     const [actionRightStyle, setActionRightStyle] = useState('');
     const onchange = useCallback((e: any, bol: boolean, index: number, direction: 'left' | 'right') => {
-
         if (direction === 'left') {
-            leftData[index].checked = e.target.checked;
+            leftData[index].checked = bol;
             setLeftData([...leftData]);
         } else {
-            rightData[index].checked = e.target.checked;
+            rightData[index].checked = bol;
             setRightData([...rightData]);
         }
     }, [leftData, rightData])
@@ -174,34 +175,65 @@ export const Transfer = (
                     onSearch(arr, 'left')
 
                 }}
-                // onEnter={onEnter}
                 allowClear={false}
             />
             <div className="context">
                 {
                     leftData.map((item, index) => {
-                        return <div className="item" key={item.name}>
-                            <Checkbox
-                                label={item.name}
-                                size="medium"
-                                checked={item.checked}
-                                disabled={item.disabled}
-                                onChange={(e, bol) => {
-                                    onchange(e, bol, index, 'left')
+                        return (
+                            <div
+                                className={clsx('item', item.disabled && 'item-disabled')}
+                                key={item.name}
+                                onClick={(e) => {
+                                    if (item.disabled) return;
+                                    onchange(e, !item.checked, index, 'left')
                                 }}
-                            />
-                        </div>
+                            >
+                                <Checkbox
+                                    size="medium"
+                                    checked={item.checked}
+                                    disabled={item.disabled}
+                                />
+                                <div className="item-label">
+                                    <AutoTips>{item.name}</AutoTips>
+                                </div>
+                            </div>
+                        )
                     })
                 }
             </div>
         </div>
         <div className="moveBtn">
-            <div className={"btn " + actionLeftStyle} onClick={() => {
-                onMove('left')
-            }}><Left /></div>
-            <div className={"btn " + actionRightStyle} onClick={() => {
-                onMove("right")
-            }}><Right /></div>
+            <Button.IconButton
+                className={'btn btn-right'}
+                variant={'outlined'}
+                disabled={actionRightStyle !== 'on'}
+                toolTipTitle={actionRightStyle !== 'on' ? intl({id: 'rightBtnTips'}) : ''}
+                TooltipProps={{
+                    arrow: false,
+                    placement: 'bottomRight'
+                }}
+                onClick={() => {
+                    onMove("right")
+                }}
+            >
+                <Right />
+            </Button.IconButton>
+            <Button.IconButton
+                className={'btn btn-left'}
+                variant={'outlined'}
+                disabled={actionLeftStyle !== 'on'}
+                toolTipTitle={actionLeftStyle !== 'on' ? intl({id: 'leftBtnTips'}) : ''}
+                TooltipProps={{
+                    arrow: false,
+                    placement: 'bottomRight'
+                }}
+                onClick={() => {
+                    onMove('left')
+                }}
+            >
+                <Left />
+            </Button.IconButton>
         </div>
         <div className="box">
             <div className="box-header">
@@ -229,22 +261,29 @@ export const Transfer = (
 
                 }}
                 allowClear={false}
-                // onEnter={onEnter}
             />
             <div className="context">
                 {
                     rightData.map((item, index) => {
-                        return <div className="item" key={item.name}>
-                            <Checkbox
-                                label={item.name}
-                                size="medium"
-                                checked={item.checked}
-                                disabled={item.disabled}
-                                onChange={(e, bol) => {
-                                    onchange(e, bol, index, 'right')
+                        return (
+                            <div
+                                className={clsx('item', item.disabled && 'item-disabled')}
+                                key={item.name}
+                                onClick={(e) => {
+                                    if (item.disabled) return;
+                                    onchange(e, !item.checked, index, 'right')
                                 }}
-                            />
-                        </div>
+                            >
+                                <Checkbox
+                                    size="medium"
+                                    checked={item.checked}
+                                    disabled={item.disabled}
+                                />
+                                <div className="item-label">
+                                    <AutoTips>{item.name}</AutoTips>
+                                </div>
+                            </div>
+                        )
                     })
                 }
             </div>

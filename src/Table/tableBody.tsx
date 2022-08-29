@@ -15,6 +15,7 @@ import OperateBtn, {OperateBtnProps} from '../OperateBtn';
 import Down from '@para-ui/icons/Down';
 import {Anyjson, ExpandableRow, ExpandableStatus, ExpandableRowItem, HeadDataProps} from './interface';
 import {TableBodyProps} from './tableBodyInterface';
+import {classNames} from "react-easy-crop/helpers";
 
 export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyProps) => {
     const {
@@ -263,7 +264,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                             checked={checkHand}
                             onChange={(event: React.ChangeEvent<HTMLInputElement>, bol: boolean) => {
                                 selectCheck && selectCheck(event, bol, row[rowKey])
-                            }}/>
+                            }} />
                     )
                 }
             </TableCell>
@@ -354,6 +355,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
 
         const handContentClass = (item: any) => {
             let str = 'table-content-columms';
+            if (item.className) str += ' ' + item.className;
             // 排序
             if (sortTable && item.name && (item.sort !== false)) {
                 const index: number = orderFieldArr.indexOf(item.name);

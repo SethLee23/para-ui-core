@@ -3,6 +3,10 @@
      para-ui/core@3.0.3 发布
          样式隔离问题已验证
         【Table】修复表格第1页不显示问题
+        【Table】加载更多定位到底部
+        【Table】内容列新增自定义className
+        【Checkbox】修复选中样式错误
+        【Transfer】穿梭款补全状态,优化
 
 ## 版本: 3.0.2
 
