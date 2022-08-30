@@ -10,27 +10,18 @@
   font-size: $small;
   font-weight: $normal;
   display: flex;
+  height: 24px;
+  line-height: 24px;
 
   & > .breadcrumbs-list {
     display: flex;
     align-items: center;
-    height: 24px;
-    line-height: 24px;
-
-    & > li {
-      display: flex;
-      align-items: center;
-      height: 100%;
-    }
 
     & > .breadcrumbs-item {
       padding: 0 4px;
       border-radius: 2px;
 
       .breadcrumbs-item-content {
-        display: flex;
-        align-items: center;
-        flex-wrap: nowrap;
         white-space: nowrap;
         color: $D2;
 
@@ -38,6 +29,7 @@
           color: $D2;
           font-size: 14px;
           margin-right: 4px;
+          vertical-align: -2px;
         }
       }
 
@@ -55,6 +47,11 @@
     }
 
     & > .breadcrumbs-item-more {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      padding: 0 4px;
+
       svg {
         color: $D2;
       }

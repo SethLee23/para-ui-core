@@ -39,11 +39,17 @@ export interface BreadcrumbsProps {
     popoverClassName?: string;
     /** 是否收缩 */
     isShrink?: boolean;
+    /** 是否显示back */
+    isBack?: boolean;
     /**
      * 点击菜单
      * @param ops 当前点击菜单数据
      */
     onClickItem?: (ops: listOptions) => void;
+    /**
+     * 点击返回
+     * */
+    onBack?: () => void;
 }
 
 interface ConstDataProps {
@@ -58,10 +64,11 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
         separator = '/',
         popoverClassName,
         isShrink = true,
+        isBack = false,
         onClickItem,
         style
     } = props;
-
+    const [showMore, setShowMore] = useState<boolean>(false); // 是否显示更多按钮
 
     const constData = useRef<ConstDataProps>({
         classStr: $prefixCls + '-breadcrumbs-' + UUID()
@@ -93,29 +100,33 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
                 <li className={'separator'}>{separator}</li>
                 <li className={'breadcrumbs-item'}>
                     <AutoTips>
-                    <span className={'breadcrumbs-item-content'}>
-                        <AdvancedSet />
-                        <span>首级菜单</span>
-                    </span>
+                        <span className={'breadcrumbs-item-content'}>
+                            <AdvancedSet />
+                            <span>首级菜单</span>
+                        </span>
                     </AutoTips>
                 </li>
                 <li className={'separator'}>{separator}</li>
-                <li className={'breadcrumbs-item'}>
+                <li className={'breadcrumbs-item'} style={{width: '100px'}}>
                     <AutoTips>
-                    <span className={'breadcrumbs-item-content'}>
-                        <AdvancedSet />
-                        <span>首级菜单</span>
-                    </span>
+                        <span className={'breadcrumbs-item-content'}>
+                            首级菜单首级菜单首级菜单首级菜单首级菜单
+                        </span>
                     </AutoTips>
                 </li>
             </ul>
-            <div className={'breadcrumbs-back'}>
-                <span className={'line'}></span>
-                <div className={'breadcrumbs-back-content'}>
-                    <ArrowLeft />
-                    <span>返回</span>
-                </div>
-            </div>
+            {/* 返回 */}
+            {
+                isBack && (
+                    <div className={'breadcrumbs-back'}>
+                        <span className={'line'}></span>
+                        <div className={'breadcrumbs-back-content'}>
+                            <ArrowLeft />
+                            <span>返回</span>
+                        </div>
+                    </div>
+                )
+            }
         </div>
     )
 }

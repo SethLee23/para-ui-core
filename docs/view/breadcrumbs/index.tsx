@@ -111,7 +111,7 @@ const ParaBreadcrumbs: FunctionComponent = () => {
             description={'基本。'}
         >
             <div style={{width: '100%'}}>
-                <Breadcrumbs list={list} />
+                <Breadcrumbs list={list} isBack={true}/>
             </div>
         </CodeBox>
     )
