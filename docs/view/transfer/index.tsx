@@ -14,7 +14,8 @@ for (let i = 0; i < 4; i++) {
         key: i.toString(),
         name: `content${i + 1}`,
         description: `description of content${i + 1}`,
-        checked: false
+        checked: false,
+        disabled: i === 1
     });
 }
 for (let i = 0; i < 5; i++) {
@@ -27,6 +28,8 @@ for (let i = 0; i < 5; i++) {
 }
 
 const ParaTransfer: FunctionComponent = () => {
+    const [val, setVal] = useState<any>([]);
+
     return (
         <div className={'paraui-transfer-demo'}>
             <Title name={'穿梭框'}>代码演示</Title>
@@ -37,9 +40,11 @@ const ParaTransfer: FunctionComponent = () => {
             >
                 <Transfer
                     data={mockData}
+                    value={val}
                     onChange={(val) => {
                         console.log(val)
-                    }} />
+                        setVal(val)
+                    }}/>
             </CodeBox>
             <CodeBox
                 code={valueTransfer}
@@ -49,9 +54,9 @@ const ParaTransfer: FunctionComponent = () => {
                 <Transfer data={mockData2} onChange={(val) => {
                     //val 就是选中的值
                     console.log(val)
-                }} />
+                }}/>
             </CodeBox>
-            <APITable data={apiData} />
+            <APITable data={apiData}/>
         </div>
     );
 };

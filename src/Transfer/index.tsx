@@ -42,7 +42,7 @@ interface TransferProps {
 export const Transfer = (
     {
         data = [],
-        value = [],
+        value,
         onChange,
         titles,
         className,
@@ -51,13 +51,18 @@ export const Transfer = (
 ) => {
     const intl = useFormatMessage('Transfer', localeJson);
     const [leftData, setLeftData] = useState(data);
-    const [rightData, setRightData] = useState(value);
+    const [rightData, setRightData] = useState([]);
     const [leftChecked, setleftChecked] = useState('');
     const [rightChecked, setrightChecked] = useState('');
     const [leftCount, setLeftCount] = useState(0);
     const [rightCount, setRightCount] = useState(0);
     const [actionLeftStyle, setActionLeftStyle] = useState('');
     const [actionRightStyle, setActionRightStyle] = useState('');
+
+    useEffect(() => {
+        if (value) setRightData([...value])
+    }, [value])
+
     const onchange = useCallback((e: any, bol: boolean, index: number, direction: 'left' | 'right') => {
         if (direction === 'left') {
             leftData[index].checked = bol;
@@ -67,22 +72,24 @@ export const Transfer = (
             setRightData([...rightData]);
         }
     }, [leftData, rightData])
+
     const queryAll = useCallback((e, direction) => {
         if (direction === 'left') {
             leftData.forEach(item => {
-                item.checked = e.target.checked;
+                if (!item.disabled) item.checked = e.target.checked;
             })
             setLeftData([...leftData]);
         } else {
             rightData.forEach(item => {
-                item.checked = e.target.checked;
+                if (!item.disabled) item.checked = e.target.checked;
             })
             setRightData([...rightData]);
         }
         //console.log(e.target.checked)
         setleftChecked(e.target.checked);
     }, [leftData, rightData])
-    const onMove = useCallback((direction: 'left' | 'right') => {
+
+    const onMove = (direction: 'left' | 'right') => {
         let newData = [];
         if (direction === 'left') {
             newData = [...rightData];
@@ -107,10 +114,11 @@ export const Transfer = (
         setLeftData([...leftData]);
         setRightData([...rightData]);
         onChange && onChange(rightData);
-    }, [])
-    const onSearch = useCallback((e, direction) => {
+    }
+
+    const onSearch = (e, direction) => {
         const str = ['', ...e, ''].join('.*');
-        const reg = new RegExp(str);
+        const reg = new RegExp(str, 'i');
         let result = [];
         if (direction === 'left') {
             result = leftData.filter(item => reg.test(item.name) || reg.test(item.description));
@@ -119,35 +127,44 @@ export const Transfer = (
             result = rightData.filter(item => reg.test(item.name) || reg.test(item.description));
             setRightData(result)
         }
-    }, [])
+    }
+
+    /**
+     * 计算全选,半选
+     * @return {'' | 'checked' | 'indeterminate'} 全不选 / 全选 / 半选
+     * */
+    const calculationStatus = (arr): ('' | 'checked' | 'indeterminate') => {
+        if (arr.length === 0) return ''; // 全不选
+        let checked = false;
+        let noChecked = false;
+        for (let i = 0, l = arr.length; i < l; i++) {
+            if (checked && noChecked) break;
+            const item = arr[i];
+            if (item.disabled) continue;
+            if (item.checked) {
+                checked = true;
+            } else {
+                noChecked = true;
+            }
+        }
+        if (checked && !noChecked) return 'checked'; // 全选
+        if (checked && noChecked) return 'indeterminate'; // 半选
+        return '';
+    }
+
     useEffect(() => {
         const arr = leftData.filter((item) => item.checked)
         setLeftCount(arr.length);
-        if (arr.length && arr.length !== leftData.length) {
-            setleftChecked('indeterminate')
-            setActionRightStyle('on')
-        } else if (arr.length && arr.length === leftData.length) {
-            setleftChecked('checked')
-            setActionRightStyle('on')
-        } else {
-            setleftChecked('')
-            setActionRightStyle('')
-        }
+        const leftType = calculationStatus(leftData);
+        setleftChecked(leftType);
+        setActionRightStyle(leftType === 'indeterminate' || leftType === 'checked' ? 'on' : '')
         const rArr = rightData.filter((item) => item.checked)
         setRightCount(rArr.length);
-        if (rArr.length && rArr.length !== rightData.length) {
-            setrightChecked('indeterminate')
-            setActionLeftStyle('on')
-        } else if (rArr.length && rArr.length === rightData.length) {
-            setrightChecked('checked')
-            setActionLeftStyle('on')
-
-        } else {
-            setrightChecked('')
-            setActionLeftStyle('')
-
-        }
+        const rightType = calculationStatus(rightData);
+        setrightChecked(rightType);
+        setActionLeftStyle(rightType === 'indeterminate' || rightType === 'checked' ? 'on' : '')
     }, [leftData, rightData])
+
     return <div className={clsx(`${$prefixCls}-transfer`, className)} style={style}>
         <div className="box">
             <div className="box-header">
@@ -169,7 +186,7 @@ export const Transfer = (
                 btnType="inside"
                 placeholder={intl({id: 'searchPlaceholder'})} // 请输入搜索内容
                 showBtn={false}
-                rightIcon={<SearchIcon />}
+                rightIcon={<SearchIcon/>}
                 onChange={(e) => {
                     let arr = e?.split('') ?? [];
                     onSearch(arr, 'left')
@@ -217,7 +234,7 @@ export const Transfer = (
                     onMove("right")
                 }}
             >
-                <Right />
+                <Right/>
             </Button.IconButton>
             <Button.IconButton
                 className={'btn btn-left'}
@@ -232,7 +249,7 @@ export const Transfer = (
                     onMove('left')
                 }}
             >
-                <Left />
+                <Left/>
             </Button.IconButton>
         </div>
         <div className="box">
@@ -254,7 +271,7 @@ export const Transfer = (
                 btnType="inside"
                 placeholder={intl({id: 'searchPlaceholder'})} // 请输入搜索内容
                 showBtn={false}
-                rightIcon={<SearchIcon />}
+                rightIcon={<SearchIcon/>}
                 onChange={(e) => {
                     let arr = e?.split('') ?? [];
                     onSearch(arr, 'right')
