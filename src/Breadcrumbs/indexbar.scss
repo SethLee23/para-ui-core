@@ -1,0 +1,97 @@
+/**
+ * @author linhd
+ * @date 2021年10月25日 14:58:12
+ * @description 面包屑
+ */
+@import "../Styles/theme";
+
+.#{$prefixCls}-breadcrumbs {
+  display: inline-block;
+  font-family: $font-family;
+  font-size: $small;
+  font-weight: $normal;
+  line-height: 0;
+  height: 17px;
+
+  &.#{$prefixCls}-breadcrumbs-shrink {
+    white-space: nowrap;
+  }
+
+  & > div {
+    display: inline-block;
+    line-height: 17px;
+    vertical-align: middle;
+    color: $D2;
+
+    svg {
+      font-size: $small;
+      vertical-align: middle;
+      color: $D2;
+    }
+
+    span {
+      display: inline-block;
+      line-height: 0;
+      vertical-align: middle;
+      color: $D2;
+    }
+
+    .breadcrumbs-auto-tips {
+      line-height: 0;
+
+      .auto-tips-content {
+        line-height: 17px;
+      }
+
+      span {
+        line-height: 17px;
+      }
+    }
+  }
+
+  & > .breadcrumbs-separator {
+    user-select: none;
+    margin: 0 8px;
+  }
+
+  & > .breadcrumbs-item-click {
+    cursor: pointer;
+
+    &:hover {
+      color: $A5;
+
+      svg {
+        color: $A5;
+      }
+
+      span {
+        color: $A5;
+      }
+    }
+  }
+
+  & > .breadcrumbs-item-disabled {
+    color: $D3;
+  }
+
+  & > .more-breadcrumbs {
+    cursor: pointer;
+  }
+
+  & > .current-breadcrumbs {
+    color: $D2;
+    font-weight: $bold;
+  }
+}
+
+.#{$prefixCls}-breadcrumbs-popover {
+  & > .#{$rcPrefixCls}-popover-content {
+    & > .#{$rcPrefixCls}-popover-inner {
+      display: flex;
+      align-items: center;
+      height: 36px;
+      line-height: 0;
+      padding: 0 12px;
+    }
+  }
+}

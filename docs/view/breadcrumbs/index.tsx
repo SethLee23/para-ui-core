@@ -105,6 +105,18 @@ const ParaBreadcrumbs: FunctionComponent = () => {
     }
 
     return (
+        <CodeBox
+            code={basicBreadcrumbs}
+            title={'基本'}
+            description={'基本。'}
+        >
+            <div style={{width: '100%'}}>
+                <Breadcrumbs list={list} />
+            </div>
+        </CodeBox>
+    )
+
+    return (
         <div className={'paraui-breadcrumbs-demo'}>
             <Title name={'面包屑'}>代码演示</Title>
             <CodeBox
