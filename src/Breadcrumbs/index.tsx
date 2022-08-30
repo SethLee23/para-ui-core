@@ -5,11 +5,13 @@
  */
 import React, {FunctionComponent, useState, useEffect, useRef, ReactNode, Fragment} from 'react';
 import Popover from '../Popover';
+import ArrowLeft from "@para-ui/icons/ArrowLeft";
 import AutoTips from '../AutoTips';
 import More from '@para-ui/icons/More';
 import {UUID} from '@paraview/lib';
 import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
+import AdvancedSet from "@para-ui/icons/AdvancedSet";
 
 export interface listOptions {
     /** 每一项显示名 */
@@ -45,7 +47,7 @@ export interface BreadcrumbsProps {
 }
 
 interface ConstDataProps {
-    scroll?: boolean;
+    classStr: string;
 }
 
 export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: BreadcrumbsProps) => {
@@ -59,185 +61,62 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
         onClickItem,
         style
     } = props;
-    const [classStr] = useState<string>($prefixCls + '-breadcrumbs-' + UUID());
-    const [listCom, setListCom] = useState<any[]>([]);
-    const [oneNum, setOneNum] = useState<number>(0);
-    const [open, setOpen] = useState<boolean>(false);
-    const [constData] = useState<ConstDataProps>({});
-    const ref: any = useRef();
 
-    useEffect(() => {
-        setTimeout(() => {
-            const dom: any = document.querySelector('.' + classStr);
-            if (dom) setOneNum(dom.offsetWidth);
-        })
-        setListCom([...list]);
-    }, [list])
 
-    useEffect(() => {
-        if (isShrink) {
-            setTimeout(() => {
-                changeSize();
-            })
-            window.addEventListener("resize", changeSize);
-        } else window.removeEventListener("resize", changeSize);
-        return () => {
-            window.removeEventListener("resize", changeSize);
-        }
-    }, [listCom, oneNum, isShrink]);
-
-    const changeSize = () => {
-        if (list.length <= 2 || oneNum === 0) return;
-        const refDom: any = document.querySelector('.' + classStr);
-        if (refDom && oneNum) {
-            if (refDom.parentNode && refDom.parentNode.offsetWidth >= oneNum) {
-                if (!constData.scroll) return;
-                constData.scroll = false;
-                setListCom([...list]);
-                setOpen(false);
-            } else {
-                if (constData.scroll) return;
-                constData.scroll = true;
-                // 滚动
-                const arr: any = [];
-                arr.push(list[0]);
-                arr.push({
-                    more: 'more-breadcrumbs'
-                });
-                arr.push(list[list.length - 1]);
-                setListCom([...arr]);
-            }
-        }
-    }
-
-    // 点击菜单
-    const handleClick = (item: listOptions) => () => {
-        if (item.disabled) return;
-        if (item.more === 'more-breadcrumbs') {
-            setOpen(true);
-        } else {
-            if (onClickItem) onClickItem(item);
-        }
-    }
-
-    // 处理弹出框className
-    const popoverHandClass = (): string => {
-        let str: string = $prefixCls + '-breadcrumbs-popover';
-        if (popoverClassName) str += ' ' + popoverClassName;
-        return str;
-    }
-
-    // 关闭弹出菜单
-    const handleClose = (bol: boolean) => {
-        if (!bol) setOpen(false);
-    }
+    const constData = useRef<ConstDataProps>({
+        classStr: $prefixCls + '-breadcrumbs-' + UUID()
+    })
 
     // 处理className
     const handClass = (): string => {
-        let str: string = $prefixCls + '-breadcrumbs ' + classStr;
+        let str: string = $prefixCls + '-breadcrumbs ' + constData.current.classStr;
         if (isShrink) str += ` ${$prefixCls}-breadcrumbs-shrink`;
         if (className) str += ' ' + className;
         return str;
     }
 
-    const handClassItem = (item: listOptions, index: number, arr: listOptions[]) => {
-        let str = ' breadcrumbs-item';
-        if (index === (arr.length - 1)) str += ' current-breadcrumbs';
-        if (!item.disabled) str += ' breadcrumbs-item-click';
-        else str += ' breadcrumbs-item-disabled';
-        return str;
-    }
-
-    const popoverContent = () => {
-        return (
-            <div
-                className={handClass()}
-            >
-                {
-                    list.map((item: any, index: number) => {
-                        const showSeparator: boolean = list.length - 1 !== index;
-                        return (
-                            <Fragment key={index}>
-                                <div
-                                    onClick={handleClick(item)}
-                                    className={handClassItem(item, index, list)}
-                                >
-                                    {item.label}
-                                </div>
-                                {showSeparator && <div className="breadcrumbs-separator">{separator}</div>}
-                            </Fragment>
-                        )
-                    })
-                }
-            </div>
-        )
-    }
-
-    const handStyle = (item: listOptions) => {
-        const obj: any = {};
-        if (maxWidth) obj.maxWidth = maxWidth;
-        if (item.maxWidth) obj.maxWidth = item.maxWidth;
-        return obj;
-    }
-
-    const handContent = () => {
-        return (
-            <div
-                className={handClass()}
-                style={style}
-                ref={ref}
-            >
-                {
-                    listCom.map((item: any, index: number) => {
-                        const showSeparator: boolean = listCom.length - 1 !== index;
-                        if (item.more === 'more-breadcrumbs') {
-                            // 更多
-                            return (
-                                <Fragment key={index}>
-                                    <div
-                                        onClick={handleClick(item)}
-                                        className="more-breadcrumbs"
-                                    >
-                                        <More />
-                                    </div>
-                                    {showSeparator && <div className="breadcrumbs-separator">{separator}</div>}
-                                </Fragment>
-                            )
-                        }
-                        return (
-                            <Fragment key={index}>
-                                <div
-                                    style={handStyle(item)}
-                                    onClick={handleClick(item)}
-                                    className={handClassItem(item, index, listCom)}
-                                >
-                                    <AutoTips className='breadcrumbs-auto-tips'>{item.label}</AutoTips>
-                                </div>
-                                {showSeparator && <div className="breadcrumbs-separator">{separator}</div>}
-                            </Fragment>
-                        )
-                    })
-                }
-            </div>
-        )
-    }
-
     return (
-        <>
-            {
-                isShrink ? (
-                    <Popover
-                        placement={'bottom-start'}
-                        visible={open}
-                        content={popoverContent()}
-                        onVisibleChange={handleClose}
-                        overlayClassName={popoverHandClass()}
-                    >
-                        {handContent()}
-                    </Popover>
-                ) : handContent()
-            }
-        </>
+        <div className={handClass()} style={style}>
+            <ul className="breadcrumbs-list">
+                <li className={'breadcrumbs-item'} style={{width: '100px'}}>
+                    <AutoTips>
+                        <span className={'breadcrumbs-item-content'}>
+                            <AdvancedSet />
+                            <span>首级菜单首级菜单首级菜单首级菜单首级菜单</span>
+                        </span>
+                    </AutoTips>
+                </li>
+                <li className={'separator'}>{separator}</li>
+                <li className={'breadcrumbs-item-more'}>
+                    <More />
+                </li>
+                <li className={'separator'}>{separator}</li>
+                <li className={'breadcrumbs-item'}>
+                    <AutoTips>
+                    <span className={'breadcrumbs-item-content'}>
+                        <AdvancedSet />
+                        <span>首级菜单</span>
+                    </span>
+                    </AutoTips>
+                </li>
+                <li className={'separator'}>{separator}</li>
+                <li className={'breadcrumbs-item'}>
+                    <AutoTips>
+                    <span className={'breadcrumbs-item-content'}>
+                        <AdvancedSet />
+                        <span>首级菜单</span>
+                    </span>
+                    </AutoTips>
+                </li>
+            </ul>
+            <div className={'breadcrumbs-back'}>
+                <span className={'line'}></span>
+                <div className={'breadcrumbs-back-content'}>
+                    <ArrowLeft />
+                    <span>返回</span>
+                </div>
+            </div>
+        </div>
     )
 }
 

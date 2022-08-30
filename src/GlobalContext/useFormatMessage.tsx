@@ -13,7 +13,9 @@ const useFormatMessage = (comName: string, defI18nData: I18nData) => {
     } = React.useContext(GlobalContext);
 
     defI18nData.zh_CN = defI18nData.zh;
+    defI18nData['zh-CN'] = defI18nData.zh;
     defI18nData.en_US = defI18nData.en;
+    defI18nData['en-US'] = defI18nData.en;
 
     const intl = intlFormat && intlFormat(comName, defI18nData)
 
