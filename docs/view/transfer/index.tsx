@@ -13,7 +13,7 @@ for (let i = 0; i < 4; i++) {
     mockData.push({
         key: i.toString(),
         name: `content${i + 1}`,
-        description: `description of content${i + 1}`,
+        //description: `description of content${i + 1}`,
         checked: false,
         disabled: i === 1
     });
@@ -22,7 +22,7 @@ for (let i = 0; i < 5; i++) {
     mockData2.push({
         key: i.toString(),
         name: `content${i + 1}`,
-        description: `description of content${i + 1}`,
+        //description: `description of content${i + 1}`,
         checked: i % 2 === 0
     });
 }

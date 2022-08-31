@@ -18,7 +18,25 @@ import Right from "@para-ui/icons/Right";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import {$prefixCls} from '../GlobalContext/constant';
+import {ArrayToObject} from '@paraview/lib';
 import './style/index.scss'
+
+interface ItemDataProps {
+    /** 唯一值,用来过滤 */
+    key?: string;
+    /** 显示名 */
+    name?: string;
+    /** 描述 */
+    description?: string;
+    /** 是否选中 */
+    checked?: boolean;
+    /** 是否禁用 */
+    disabled?: boolean;
+    /** 是否隐藏 */
+    hide?: boolean;
+
+    [name: string]: any;
+}
 
 /**
  * @description: 穿梭框
@@ -33,25 +51,24 @@ import './style/index.scss'
 interface TransferProps {
     className?: string;
     style?: React.CSSProperties;
-    data?: Array<any>;
-    value?: Array<any>;
-    onChange?: (data: Array<any>) => void;
+    data?: Array<ItemDataProps>;
+    value?: Array<ItemDataProps>;
+    onChange?: (data: Array<ItemDataProps>) => void;
     titles?: Array<string>;
 }
 
-export const Transfer = (
-    {
+export const Transfer = (props: TransferProps) => {
+    const {
         data = [],
         value,
         onChange,
         titles,
         className,
         style
-    }: TransferProps
-) => {
+    } = props;
     const intl = useFormatMessage('Transfer', localeJson);
-    const [leftData, setLeftData] = useState(data);
-    const [rightData, setRightData] = useState([]);
+    const [leftData, setLeftData] = useState<ItemDataProps[]>(data);
+    const [rightData, setRightData] = useState<ItemDataProps[]>([]);
     const [leftChecked, setleftChecked] = useState('');
     const [rightChecked, setrightChecked] = useState('');
     const [leftCount, setLeftCount] = useState(0);
@@ -60,8 +77,29 @@ export const Transfer = (
     const [actionRightStyle, setActionRightStyle] = useState('');
 
     useEffect(() => {
-        if (value) setRightData([...value])
+        if (value) {
+            setRightData([...value]);
+            filterLeftData([...value]);
+        }
     }, [value])
+
+    /**
+     * @description 过滤左边数据
+     * @param arr {ItemDataProps} 右边数据源
+     * */
+    const filterLeftData = (arr: ItemDataProps[]) => {
+        const keyJson: Record<string, ItemDataProps> = ArrayToObject('key', arr);
+        const nameJson: Record<string, ItemDataProps> = ArrayToObject('name', arr);
+        const handArr: ItemDataProps[] = [];
+        const leftArr: ItemDataProps[] = props.data || []
+        for (let i = 0, l = leftArr.length; i < l; i++) {
+            const item: ItemDataProps = leftArr[i];
+            const key: string = item.key || item.name || '';
+            if (key && (keyJson[key] || nameJson[key])) continue;
+            handArr.push(item)
+        }
+        setLeftData(handArr);
+    }
 
     const onchange = useCallback((e: any, bol: boolean, index: number, direction: 'left' | 'right') => {
         if (direction === 'left') {
@@ -76,12 +114,12 @@ export const Transfer = (
     const queryAll = useCallback((e, direction) => {
         if (direction === 'left') {
             leftData.forEach(item => {
-                if (!item.disabled) item.checked = e.target.checked;
+                if (!item.disabled && !item.hide) item.checked = e.target.checked;
             })
             setLeftData([...leftData]);
         } else {
             rightData.forEach(item => {
-                if (!item.disabled) item.checked = e.target.checked;
+                if (!item.disabled && !item.hide) item.checked = e.target.checked;
             })
             setRightData([...rightData]);
         }
@@ -94,7 +132,7 @@ export const Transfer = (
         if (direction === 'left') {
             newData = [...rightData];
             newData.forEach(item => {
-                if (item.checked) {
+                if (item.checked && !item.hide) {
                     item.checked = false;
                     leftData.push(item);
                     rightData.splice(rightData.indexOf(item), 1);
@@ -104,7 +142,7 @@ export const Transfer = (
         } else {
             newData = [...leftData];
             newData.forEach(item => {
-                if (item.checked) {
+                if (item.checked && !item.hide) {
                     item.checked = false;
                     rightData.push(item);
                     leftData.splice(leftData.indexOf(item), 1);
@@ -116,16 +154,28 @@ export const Transfer = (
         onChange && onChange(rightData);
     }
 
-    const onSearch = (e, direction) => {
-        const str = ['', ...e, ''].join('.*');
-        const reg = new RegExp(str, 'i');
-        let result = [];
+    const onSearch = (e: string, direction: 'left' | 'right') => {
+        const str = e.toUpperCase();
         if (direction === 'left') {
-            result = leftData.filter(item => reg.test(item.name) || reg.test(item.description));
-            setLeftData(result)
+            leftData.forEach((item: ItemDataProps) => {
+                item.hide = false;
+                const name: string = (item.name || '').toUpperCase()
+                const description: string = (item.description || '').toUpperCase()
+                if (!(name.indexOf(str) !== -1 || description.indexOf(str) !== -1)) {
+                    item.hide = true;
+                }
+            });
+            setLeftData([...leftData])
         } else {
-            result = rightData.filter(item => reg.test(item.name) || reg.test(item.description));
-            setRightData(result)
+            rightData.filter((item: ItemDataProps) => {
+                item.hide = false;
+                const name: string = (item.name || '').toUpperCase()
+                const description: string = (item.description || '').toUpperCase()
+                if (!(name.indexOf(str) !== -1 || description.indexOf(str) !== -1)) {
+                    item.hide = true;
+                }
+            });
+            setRightData([...rightData])
         }
     }
 
@@ -133,14 +183,14 @@ export const Transfer = (
      * 计算全选,半选
      * @return {'' | 'checked' | 'indeterminate'} 全不选 / 全选 / 半选
      * */
-    const calculationStatus = (arr): ('' | 'checked' | 'indeterminate') => {
+    const calculationStatus = (arr: ItemDataProps): ('' | 'checked' | 'indeterminate') => {
         if (arr.length === 0) return ''; // 全不选
         let checked = false;
         let noChecked = false;
         for (let i = 0, l = arr.length; i < l; i++) {
             if (checked && noChecked) break;
             const item = arr[i];
-            if (item.disabled) continue;
+            if (item.disabled || item.hide) continue;
             if (item.checked) {
                 checked = true;
             } else {
@@ -153,12 +203,12 @@ export const Transfer = (
     }
 
     useEffect(() => {
-        const arr = leftData.filter((item) => item.checked)
+        const arr = leftData.filter((item) => item.checked && !item.hide)
         setLeftCount(arr.length);
         const leftType = calculationStatus(leftData);
         setleftChecked(leftType);
         setActionRightStyle(leftType === 'indeterminate' || leftType === 'checked' ? 'on' : '')
-        const rArr = rightData.filter((item) => item.checked)
+        const rArr = rightData.filter((item) => item.checked && !item.hide)
         setRightCount(rArr.length);
         const rightType = calculationStatus(rightData);
         setrightChecked(rightType);
@@ -169,7 +219,6 @@ export const Transfer = (
         <div className="box">
             <div className="box-header">
                 <Checkbox
-                    key={1}
                     label={titles !== undefined ? titles[0] : intl({id: 'left'})} // 左侧
                     size="medium"
                     checked={leftChecked === 'checked'}
@@ -186,21 +235,21 @@ export const Transfer = (
                 btnType="inside"
                 placeholder={intl({id: 'searchPlaceholder'})} // 请输入搜索内容
                 showBtn={false}
-                rightIcon={<SearchIcon/>}
-                onChange={(e) => {
-                    let arr = e?.split('') ?? [];
-                    onSearch(arr, 'left')
+                rightIcon={<SearchIcon />}
+                onChange={(val: string) => {
+                    onSearch(val, 'left')
 
                 }}
                 allowClear={false}
             />
             <div className="context">
                 {
-                    leftData.map((item, index) => {
+                    leftData.map((item: ItemDataProps, index: number) => {
+                        if (item.hide) return null;
                         return (
                             <div
                                 className={clsx('item', item.disabled && 'item-disabled')}
-                                key={item.name}
+                                key={item.key || item.name}
                                 onClick={(e) => {
                                     if (item.disabled) return;
                                     onchange(e, !item.checked, index, 'left')
@@ -212,7 +261,7 @@ export const Transfer = (
                                     disabled={item.disabled}
                                 />
                                 <div className="item-label">
-                                    <AutoTips>{item.name}</AutoTips>
+                                    <AutoTips>{item.name || item.key}</AutoTips>
                                 </div>
                             </div>
                         )
@@ -234,7 +283,7 @@ export const Transfer = (
                     onMove("right")
                 }}
             >
-                <Right/>
+                <Right />
             </Button.IconButton>
             <Button.IconButton
                 className={'btn btn-left'}
@@ -249,7 +298,7 @@ export const Transfer = (
                     onMove('left')
                 }}
             >
-                <Left/>
+                <Left />
             </Button.IconButton>
         </div>
         <div className="box">
@@ -271,21 +320,21 @@ export const Transfer = (
                 btnType="inside"
                 placeholder={intl({id: 'searchPlaceholder'})} // 请输入搜索内容
                 showBtn={false}
-                rightIcon={<SearchIcon/>}
-                onChange={(e) => {
-                    let arr = e?.split('') ?? [];
-                    onSearch(arr, 'right')
+                rightIcon={<SearchIcon />}
+                onChange={(val: string) => {
+                    onSearch(val, 'right')
 
                 }}
                 allowClear={false}
             />
             <div className="context">
                 {
-                    rightData.map((item, index) => {
+                    rightData.map((item: ItemDataProps, index: number) => {
+                        if (item.hide) return null;
                         return (
                             <div
                                 className={clsx('item', item.disabled && 'item-disabled')}
-                                key={item.name}
+                                key={item.key || item.name}
                                 onClick={(e) => {
                                     if (item.disabled) return;
                                     onchange(e, !item.checked, index, 'right')
@@ -297,7 +346,7 @@ export const Transfer = (
                                     disabled={item.disabled}
                                 />
                                 <div className="item-label">
-                                    <AutoTips>{item.name}</AutoTips>
+                                    <AutoTips>{item.name || item.key}</AutoTips>
                                 </div>
                             </div>
                         )

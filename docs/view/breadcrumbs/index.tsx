@@ -18,13 +18,22 @@ import './index.scss';
 
 const list: listOptions[] = [
     {
-        label: '主页',
+        label: '首级菜单',
     },
     {
-        label: '管理',
+        label: <>
+            <AdvancedSet />
+            <span>二级菜单</span>
+        </>,
     },
     {
-        label: '新建'
+        label: '三级菜单三级菜单三级菜单'
+    },
+    {
+        label: '四级菜单'
+    },
+    {
+        label: '五级菜单'
     }
 ];
 

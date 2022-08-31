@@ -41,12 +41,12 @@ const Header: FunctionComponent<Props> = (props: Props) => {
     return (
         <div className="para-header">
             <PageHeader
-                leftRender={
+                /*leftRender={
                     <ParaBreadcrumbs
                         list={[]}
                         separator=">"
                         onClickItem={clickBreadcrumbs}/>
-                }
+                }*/
                 footerProps={
                     {
                         languageProps: {
