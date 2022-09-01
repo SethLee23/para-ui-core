@@ -54,8 +54,8 @@ export default function renderSwitcherIcon(
     }
     const switcherCls = `${prefixCls}-switcher-icon`;
     if (isValidElement(switcherIcon)) {
-        return cloneElement(switcherIcon, {
-            className: clsx(switcherIcon.props.className || '', switcherCls),
+        return cloneElement<any>(switcherIcon, {
+            className: clsx(switcherIcon.props.className || '', switcherCls)
         });
     }
 
