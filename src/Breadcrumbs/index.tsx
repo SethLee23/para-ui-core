@@ -39,16 +39,16 @@ export interface BreadcrumbsProps {
     popoverClassName?: string;
     /** 是否收缩 */
     isShrink?: boolean;
-    /** 是否显示back */
-    isBack?: boolean;
     /** 最后最少显示数 */
     minNum?: number;
-    /** 弹窗方式 */
-    trigger?: 'hover' | 'click';
+    /** 是否显示返回 */
+    isBack?: boolean;
     /** 自定义返回内容 */
     backRender?: ReactNode;
+    /** 弹窗方式 */
+    trigger?: 'hover' | 'click';
     /** 弹窗方向 */
-    placement?: | 'top'
+    placement?: 'top'
         | 'left'
         | 'right'
         | 'bottom'
