@@ -4,6 +4,7 @@
         【RangePicker】增加shortcuts与shortcutsPlacement属性，支持快捷选择
         【Button】禁用时提示文字无箭头且位于下方
         【国际化】国际化支持zh-CN/en-US
+        【Breadcrumbs】重构面包屑
 
 ## 版本: 3.0.3
 
