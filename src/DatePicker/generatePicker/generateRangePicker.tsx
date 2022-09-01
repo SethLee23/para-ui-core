@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {ReactElement} from 'react';
 import clsx from 'clsx';
 import CloseCircleOutlined from '@para-ui/icons/CloseCircle';
 import PickerArrowIcon from '@para-ui/icons/SortRight';
@@ -49,6 +49,9 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                 labelTooltip,
                 required = false,
                 getPopupContainer: customizePopupContainer,
+                shortcuts,
+                ranges,
+                shortcutsPlacement = 'right',
                 ...restProps
             } = this.props;
             const {format, showTime, picker, use12Hours} = this.props as any;
@@ -92,6 +95,39 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                 return container;
             };
 
+            //预设时间快捷选择
+            const rangesObj: Record<string, any> = {...ranges};
+            if (shortcuts) {
+                shortcuts.forEach(({text, value}) => {
+                    rangesObj[text] = value;
+                });
+            }
+            const hasShortcuts: boolean = !!Object.keys(rangesObj).length;
+            //dropdown cls
+            const dropdownCls = clsx(restProps.dropdownClassName,
+                `${$prefixCls}-scrollbar-small`,
+                {
+                    [`${prefixCls}-use12Hours`]: use12Hours,
+                    [`${prefixCls}-shortcuts-${shortcutsPlacement}`]: hasShortcuts
+                }
+            );
+            //自定义面板渲染
+            const customPanelRender = (originPanel: ReactElement) => {
+                if (!hasShortcuts || shortcutsPlacement === 'bottom' || !showTime) return originPanel;
+                return React.Children.map(originPanel, (panel: ReactElement) => {
+                    return React.Children.map(panel.props.children, (child: ReactElement, idx: number) => {
+                        const [, c2] = panel.props.children;
+                        if (idx === 0) { //picker-panels
+                            return <div className={'range-picker-panels-wrap'}>
+                                {child}
+                                {c2}
+                            </div>
+                        }
+                        return child;
+                    })
+                });
+            };
+
             return (
                 <div className={clsx(`${prefixCls}-wrapper`, className)} style={style}>
                     {renderLabel()}
@@ -111,10 +147,12 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                         {...additionalOverrideProps}
                         defaultValue={getValue(defaultValue)}
                         value={getValue(value)}
+                        ranges={rangesObj}
                         className={clsx(
                             {
                                 [`${prefixCls}-borderless`]: !bordered,
-                                [`${prefixCls}-error`]: error
+                                [`${prefixCls}-error`]: error,
+                                [`${prefixCls}-shortcuts-${shortcutsPlacement}`]: error,
                             }
                         )}
                         locale={locale!.lang}
@@ -127,7 +165,8 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                         components={Components}
                         direction={'ltr'}
                         getPopupContainer={getPopupContainer}
-                        dropdownClassName={clsx(restProps.dropdownClassName, use12Hours && `${prefixCls}-use12Hours`, `${$prefixCls}-scrollbar-small`)}
+                        dropdownClassName={dropdownCls}
+                        panelRender={customPanelRender}
                     />
                     <HelperText error={error} helperText={helperText}/>
                 </div>
