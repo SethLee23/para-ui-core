@@ -63,7 +63,6 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     label = '',
                     labelTooltip,
                     required = false,
-                    getPopupContainer: customizePopupContainer,
                     ...restProps
                 } = this.props;
                 const {format, showTime, use12Hours} = this.props as any;
@@ -104,16 +103,6 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     }
                     return null;
                 };
-                //浮层渲染容器
-                const getPopupContainer = (triggerNode: HTMLElement) => {
-                    let container: HTMLElement;
-                    if (!customizePopupContainer) {
-                        container = document.body;
-                    } else {
-                        container = customizePopupContainer(triggerNode) || document.body;
-                    }
-                    return container;
-                };
 
                 return (
                     <div className={clsx(`${prefixCls}-wrapper`, className)} style={style}>
@@ -146,7 +135,6 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                             superNextIcon={<span className={`${prefixCls}-super-next-icon`}/>}
                             components={Components}
                             direction={'ltr'}
-                            getPopupContainer={getPopupContainer}
                             dropdownClassName={clsx(restProps.dropdownClassName, use12Hours && `${prefixCls}-use12Hours`, `${$prefixCls}-scrollbar-small`)}
                         />
                         <HelperText error={error} helperText={helperText}/>

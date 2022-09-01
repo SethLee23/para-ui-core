@@ -298,9 +298,13 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
 
     //渲染搜索
     const renderSearch = () => {
-        const {width, minWidth, maxWidth} = setPopoverWH();
+        let styObj: React.CSSProperties = {};
+        if (!disablePopup) {
+            const {width, minWidth, maxWidth} = setPopoverWH();
+            styObj = {width, minWidth, maxWidth};
+        }
         return (
-            <div className={'comboselect-search'} style={{width, minWidth, maxWidth}}>
+            <div className={'comboselect-search'} style={styObj}>
                 <span className={'comboselect-search-icon'} onClick={() => handleEnterSearch(null, 'click')}>
                     <SearchIcon/>
                 </span>

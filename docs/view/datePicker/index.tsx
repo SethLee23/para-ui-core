@@ -159,16 +159,48 @@ const ParaDatePicker: FunctionComponent = () => {
                      description={'可以预设常用的日期范围以提高用户体验。'}>
                 <section className={'datePicker-code'}>
                     <RangePicker
-                        ranges={{
-                            Today: [dayjs(), dayjs()],
-                            'This Month': [dayjs().startOf('month'), dayjs().endOf('month')],
-                        }}
+                        shortcuts={[
+                            {
+                                text: 'Today',
+                                value: [dayjs(), dayjs()]
+                            },
+                            {
+                                text: 'a week later',
+                                value: [dayjs(), dayjs().add(1, 'week')],
+                            },
+                            {
+                                text: 'This Month',
+                                value: [dayjs().startOf('month'), dayjs().endOf('month')]
+                            }
+                        ]}
                     />
                     <RangePicker
-                        ranges={{
-                            Today: [dayjs(), dayjs()],
-                            'This Month': [dayjs().startOf('month'), dayjs().endOf('month')],
-                        }}
+                        shortcuts={[
+                            {
+                                text: 'next 2 days',
+                                value: () => [dayjs(), dayjs().add(2, 'day')],
+                            },
+                            {
+                                text: 'next 7 days',
+                                value: () => [dayjs(), dayjs().add(1, 'week')],
+                            },
+                            {
+                                text: 'next 30 days',
+                                value: () => [dayjs(), dayjs().add(1, 'month')],
+                            },
+                            {
+                                text: 'next 6 months',
+                                value: () => [dayjs(), dayjs().add(6, 'month')],
+                            },
+                            {
+                                text: 'next 12 months',
+                                value: () => [dayjs(), dayjs().add(1, 'year')],
+                            },
+                            {
+                                text: 'next 10 years',
+                                value: () => [dayjs(), dayjs().add(10, 'year')],
+                            }
+                        ]}
                         showTime
                         format="YYYY/MM/DD HH:mm:ss"
                     />

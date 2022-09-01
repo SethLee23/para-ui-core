@@ -206,7 +206,8 @@ const ParaUpload: FunctionComponent = () => {
                 </Button>
             </CodeBox>
             <CodeBox code={dragUpload} title={'拖拽上传'}
-                     description={'把文件拖入指定区域，完成上传，同样支持点击上传。设置 multiple 后，可以一次上传多个文件'}>
+                     description={`把文件拖入指定区域，完成上传，同样支持点击上传。设置 multiple 后，可以一次上传多个文件;
+                     dragArea 属性可配置拖拽区域元素`}>
                 <Dragger
                     action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
                     multiple={true}

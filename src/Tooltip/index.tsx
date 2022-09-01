@@ -97,7 +97,6 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
 
     const {
         prefixCls = `${$rcPrefixCls}-tooltip`,
-        getTooltipContainer,
         getPopupContainer,
         overlayClassName,
         overlayInnerStyle,
@@ -125,7 +124,7 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
             prefixCls={prefixCls}
             placement={followCursor ? 'top' : mapLegacyPlacement(placement!)}
             overlayClassName={overlayCls}
-            getTooltipContainer={getPopupContainer || getTooltipContainer}
+            getTooltipContainer={getPopupContainer}
             ref={tRef}
             builtinPlacements={getTooltipPlacements()}
             overlay={title}
