@@ -5,6 +5,7 @@
         【Button】禁用时提示文字无箭头且位于下方
         【国际化】国际化支持zh-CN/en-US
         【Breadcrumbs】重构面包屑
+        【Transfer】增加禁用逻辑,修改value改变不生效
 
 ## 版本: 3.0.3
 
