@@ -230,6 +230,20 @@ export const rangePickerApiData: RowsData = [
         default: 'YYYY-MM-DD HH:mm:ss'
     },
     {
+        name: 'shortcutsPlacement',
+        desc: '快捷选择位置',
+        type: `'left' | 'right' | 'bottom'`,
+        default: 'right'
+    },
+    {
+        name: 'shortcuts',
+        desc: '预设时间范围快捷选择',
+        type: `{
+            text: string;
+            value: Dayjs[] | (() => Dayjs[]);
+        }[]`
+    },
+    {
         name: 'ranges',
         desc: '预设时间范围快捷选择',
         type: '{ [range: string]: dayjs[] } | { [range: string]: () => dayjs[] }'
