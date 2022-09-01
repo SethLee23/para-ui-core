@@ -200,6 +200,7 @@ const ParaComboSelect: FunctionComponent = () => {
                         ],
                         sortTable: true,
                         filter: true,
+                        checkRememberPage: true
                     }}
                     allowClear={true}
                     value={value}
