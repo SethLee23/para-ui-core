@@ -5,26 +5,34 @@ import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import AdvancedSet from "@para-ui/icons/AdvancedSet";
+import ArrowLeft from "@para-ui/icons/ArrowLeft";
 import {
     basicBreadcrumbs,
-    iconBreadcrumbs,
-    separatorBreadcrumbs,
-    maxWidtnBreadcrumbs,
-    moreBreadcrumbs,
-    disabledBreadcrumbs
+    numBreadcrumbs,
+    separatorIconBreadcrumbs,
+    shrinkBreadcrumbs,
+    widthBreadcrumbs,
+    disabledBreadcrumbs,
+    backBreadcrumbs
 } from './codeString';
 import apiData, {apiDataList} from './api';
 import './index.scss';
 
 const list: listOptions[] = [
     {
-        label: '主页',
+        label: '首级菜单',
     },
     {
-        label: '管理',
+        label: '二级菜单二级菜单二级菜单二级菜单',
     },
     {
-        label: '新建'
+        label: '三级菜单'
+    },
+    {
+        label: '四级菜单'
+    },
+    {
+        label: '当前菜单'
     }
 ];
 
@@ -32,68 +40,42 @@ const list1: listOptions[] = [
     {
         label: <>
             <AdvancedSet />
-            <span>主页</span>
-        </>
+            <span>首页菜单</span>
+        </>,
+    },
+    {
+        label: '二级菜单二级菜单二级菜单',
     },
     {
         label: <>
             <AdvancedSet />
-            <span>管理</span>
+            <span>首页菜单</span>
         </>
     },
     {
-        label: <>
-            <AdvancedSet />
-            <span>新建</span>
-        </>
-    }
-];
-
-const list2: listOptions[] = [
-    {
-        label: '主页主页主页主页主页'
-    },
-    {
-        label: '主页主页主页主页主页',
-        maxWidth: '150px'
-    },
-    {
-        label: '新建新建'
-    }
-];
-
-const list3: listOptions[] = [
-    {
-        label: '主页'
-    },
-    {
-        label: '组织部门'
-    },
-    {
-        label: '用户管理'
-    },
-    {
-        label: '新建用户表单'
-    },
-    {
-        label: '新建组织表单'
+        label: '四级菜单'
     },
     {
         label: '当前菜单'
     }
 ];
 
-const list4: listOptions[] = [
+const list2: listOptions[] = [
     {
-        label: '主页主页主页主页主页',
-        disabled: true
+        label: '首级菜单',
+        disabled: true,
     },
     {
-        label: '管理管理管理',
-        disabled: true
+        label: '二级菜单二级菜单二级菜单二级菜单',
     },
     {
-        label: '新建新建'
+        label: '三级菜单'
+    },
+    {
+        label: '四级菜单'
+    },
+    {
+        label: '当前菜单'
     }
 ];
 
@@ -104,17 +86,9 @@ const ParaBreadcrumbs: FunctionComponent = () => {
         setSeparator(type);
     }
 
-    return (
-        <CodeBox
-            code={basicBreadcrumbs}
-            title={'基本'}
-            description={'基本。'}
-        >
-            <div style={{width: '100%'}}>
-                <Breadcrumbs list={list} />
-            </div>
-        </CodeBox>
-    )
+    const clickItem = (item: listOptions) => {
+        console.log(item)
+    }
 
     return (
         <div className={'paraui-breadcrumbs-demo'}>
@@ -122,24 +96,32 @@ const ParaBreadcrumbs: FunctionComponent = () => {
             <CodeBox
                 code={basicBreadcrumbs}
                 title={'基本'}
-                description={'基本。'}
+                description={<div>
+                    <p>1. 默认超过3个菜单,才会自动收缩</p>
+                    <p>2. isBack 来控制是否显示返回按钮,默认点击返回按钮相当于点击面包屑倒数第二个,所以list长度必须大于2,否则点击返回不生效</p>
+                    <p>3. 如果传入 onBack 事件, 返回事件就自己控制</p>
+                    <p>4. 默认收缩到保留第一个,跟最后两个, 可以通过minNum来控制最后保留几个</p>
+                    <p>5. 默认每个面包屑的最大宽度为160px, 可以通过 maxWidth 自定义</p>
+                </div>}
             >
                 <div style={{width: '100%'}}>
-                    <Breadcrumbs list={list} />
+                    <Breadcrumbs list={list} isBack={true} onClickItem={clickItem} />
                 </div>
             </CodeBox>
             <CodeBox
-                code={iconBreadcrumbs}
-                title={'带图标'}
-                description={'带图标。'}
+                code={numBreadcrumbs}
+                title={'控制收缩个数'}
+                description={<div>
+                    <p>1. 可以通过 minNum 来控制最后保留几个面包屑</p>
+                </div>}
             >
                 <div style={{width: '100%'}}>
-                    <Breadcrumbs list={list1} />
+                    <Breadcrumbs list={list} minNum={0} isBack={true} onClickItem={clickItem} />
                 </div>
             </CodeBox>
             <CodeBox
-                code={separatorBreadcrumbs}
-                title={'中间符号'}
+                code={separatorIconBreadcrumbs}
+                title={'带图标, 中间符号'}
                 description={'中间符号。'}
             >
                 <div className="para-breadcrumbs-item-btn">
@@ -148,32 +130,62 @@ const ParaBreadcrumbs: FunctionComponent = () => {
                     <Button variant="outlined" onClick={clickBtn('-')}>-</Button>
                 </div>
                 <div style={{width: '100%'}}>
-                    <Breadcrumbs list={list} separator={separator} />
+                    <Breadcrumbs list={list1} separator={separator} isBack={true} onClickItem={clickItem} />
                 </div>
             </CodeBox>
             <CodeBox
-                code={maxWidtnBreadcrumbs}
-                title={'最大宽度'}
-                description={'最大宽度, 设置maxWidth属性,控制没一项的最大宽度,超出鼠标移上去显示全部内容,也可以设置item每一项的maxWidth,来具体控制没一项宽度。'}
+                code={shrinkBreadcrumbs}
+                title={'不自动收缩'}
+                description={<div>
+                    <p>1. isShrink 来控制是否自动收缩 </p>
+                </div>}
             >
-                <Breadcrumbs list={list2} maxWidth={'100px'} />
+                <div style={{width: '100%'}}>
+                    <Breadcrumbs list={list} isShrink={false} isBack={true} onClickItem={clickItem} />
+                </div>
             </CodeBox>
             <CodeBox
-                code={moreBreadcrumbs}
-                title={'超出...'}
-                description={'缩小屏幕,可看到缩小模式。注意外部需要设置一个宽度,否则会出现问题。'}
+                code={widthBreadcrumbs}
+                title={'自定义宽度'}
+                description={<div>
+                    <p>1. 通过设置maxWidth控制长度 </p>
+                    <p>2. 也可以设置list里面每一项的maxWidth来控制(优先级大于全局的maxWidth) </p>
+                </div>}
             >
-                <div className="para-breadcrumbs-more-box">
-                    <Breadcrumbs list={list3}></Breadcrumbs>
+                <div style={{width: '100%'}}>
+                    <Breadcrumbs list={list} isBack={true} maxWidth={'100px'} onClickItem={clickItem} />
                 </div>
             </CodeBox>
             <CodeBox
                 code={disabledBreadcrumbs}
-                title={'禁用某一项'}
-                description={'默认都可点击,item增加disabled属性,变成不可点击。'}
+                title={'禁用项'}
+                description={<div>
+                    <p>2. 可以设置list里面每一项的disabled来控制是否禁用 </p>
+                </div>}
             >
                 <div style={{width: '100%'}}>
-                    <Breadcrumbs list={list4} />
+                    <Breadcrumbs list={list2} isBack={true} onClickItem={clickItem} />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={backBreadcrumbs}
+                title={'自定义返回内容'}
+                description={<div>
+                    <p>1. 可以通过 minNum 来控制最后保留几个面包屑</p>
+                </div>}
+            >
+                <div style={{width: '100%'}}>
+                    <Breadcrumbs
+                        list={list}
+                        isBack={true}
+                        onClickItem={clickItem}
+                        backRender={(
+                            <>
+                                <ArrowLeft />
+                                <span>返回上级</span>
+                            </>
+                        )}
+                    />
                 </div>
             </CodeBox>
             <APITable data={apiData} />

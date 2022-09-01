@@ -44,9 +44,54 @@ const apiData: RowsData = [
         default: 'true'
     },
     {
+        name: 'minNum',
+        desc: '最后最少显示数',
+        type: 'number',
+        default: '2'
+    },
+    {
+        name: 'isBack',
+        desc: '是否显示返回',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'backRender',
+        desc: '自定义返回内容',
+        type: 'ReactNode'
+    },
+    {
+        name: 'trigger',
+        desc: '弹窗方式',
+        type: '\'hover\' | \'click\'',
+        default: 'hover'
+    },
+    {
+        name: 'placement',
+        desc: '弹窗方向',
+        type: '\'top\'\n' +
+            '        | \'left\'\n' +
+            '        | \'right\'\n' +
+            '        | \'bottom\'\n' +
+            '        | \'topLeft\'\n' +
+            '        | \'topRight\'\n' +
+            '        | \'bottomLeft\'\n' +
+            '        | \'bottomRight\'\n' +
+            '        | \'leftTop\'\n' +
+            '        | \'leftBottom\'\n' +
+            '        | \'rightTop\'\n' +
+            '        | \'rightBottom\'',
+        default: 'bottomLeft'
+    },
+    {
         name: 'onClickItem',
         desc: '点击菜单',
         type: '(ops: listOptions) => void'
+    },
+    {
+        name: 'onBack',
+        desc: '点击返回',
+        type: '() => void'
     }
 ];
 
