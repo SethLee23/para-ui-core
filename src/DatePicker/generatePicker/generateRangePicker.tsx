@@ -48,7 +48,6 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                 label = '',
                 labelTooltip,
                 required = false,
-                getPopupContainer: customizePopupContainer,
                 shortcuts,
                 ranges,
                 shortcutsPlacement = 'right',
@@ -83,16 +82,6 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                     );
                 }
                 return null;
-            };
-            //浮层渲染容器
-            const getPopupContainer = (triggerNode: HTMLElement) => {
-                let container: HTMLElement;
-                if (!customizePopupContainer) {
-                    container = document.body;
-                } else {
-                    container = customizePopupContainer(triggerNode) || document.body;
-                }
-                return container;
             };
 
             //预设时间快捷选择
@@ -164,7 +153,6 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                         superNextIcon={<span className={`${prefixCls}-super-next-icon`}/>}
                         components={Components}
                         direction={'ltr'}
-                        getPopupContainer={getPopupContainer}
                         dropdownClassName={dropdownCls}
                         panelRender={customPanelRender}
                     />
