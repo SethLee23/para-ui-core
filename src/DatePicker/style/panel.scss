@@ -7,7 +7,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     flex-direction: column;
     text-align: center;
     background: #fff;
-    border: 1px solid #f0f0f0;
+    border: 1px solid $B7;
     border-radius: 2px;
     outline: none;
 
@@ -430,7 +430,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
       text-align: left;
 
       &:not(:last-child) {
-        border-bottom: 1px solid #f0f0f0;
+        border-bottom: 1px solid $B7;
       }
     }
   }
@@ -598,7 +598,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     display: flex;
 
     .#{$picker-prefix-cls}-time-panel {
-      border-left: 1px solid #f0f0f0;
+      border-left: 1px solid $B7;
     }
 
     .#{$picker-prefix-cls}-date-panel,
@@ -661,7 +661,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
       }
 
       &:not(:first-child) {
-        border-left: 1px solid #f0f0f0;
+        border-left: 1px solid $B7;
       }
 
       &-active {
