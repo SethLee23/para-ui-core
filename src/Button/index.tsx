@@ -169,7 +169,7 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
 
     return (
         (disabled && toolTipTitle) ?
-            <Tooltip {...TooltipProps} title={generateTooltipTitle()}>
+            <Tooltip arrow={false} placement={'bottom'} {...TooltipProps} title={generateTooltipTitle()}>
                 <span className={`${$prefixCls}-button--disabled`}>{renderButton()}</span>
             </Tooltip>
             : renderButton()
@@ -254,6 +254,8 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
         !!toolTipTitle ?
             <Tooltip
                 key={+hasLoading}
+                arrow={false}
+                placement={'bottom'}
                 {...TooltipProps}
                 title={generateTooltipTitle()}>
                 {disabled ?

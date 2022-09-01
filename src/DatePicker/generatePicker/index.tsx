@@ -15,8 +15,14 @@ import PickerButton from '../PickerButton';
 import PickerTag from '../PickerTag';
 import generateSinglePicker from './generateSinglePicker';
 import generateRangePicker from './generateRangePicker';
-import { Dayjs } from 'dayjs';
+import {Dayjs} from 'dayjs';
 import {LabelTooltipProps} from "../../Label";
+
+//shortcut 类型
+export type ShortcutType = {
+    text: string;
+    value: Dayjs[] | (() => Dayjs[]);
+};
 
 //大小
 type SizeType = 'small' | 'medium' | 'large' | undefined;
@@ -25,6 +31,7 @@ export interface TimePickerLocale {
     placeholder?: string;
     rangePlaceholder?: [string, string];
 }
+
 //非空value
 export type NullableDateType<DateType> = DateType | null | undefined | string;
 export type Value<DateType> = NullableDateType<DateType>;
@@ -44,7 +51,7 @@ type InjectDefaultProps<Props, Type> = Omit<Props, | 'locale' | 'generateConfig'
     /** 显示错误 */
     error?: boolean;
     /** 帮助文本 */
-    helperText?: React.ReactNode;
+    helperText?: ReactNode;
     /** value */
     value?: Type extends 'range' ? RangeValue<Dayjs> : NullableDateType<Dayjs>;
     /** 默认值 */
@@ -105,9 +112,14 @@ export type RangePickerDateProps<DateType> = InjectDefaultProps<RCRangePickerDat
 export type RangePickerTimeProps<DateType> = InjectDefaultProps<RCRangePickerTimeProps<DateType>, 'range'>;
 // range picker 联合属性
 export type RangePickerProps<DateType> =
-    | RangePickerBaseProps<DateType>
-    | RangePickerDateProps<DateType>
-    | RangePickerTimeProps<DateType>;
+    (RangePickerBaseProps<DateType>
+        | RangePickerDateProps<DateType>
+        | RangePickerTimeProps<DateType>) & {
+    /** 预设时间范围快捷选择 */
+    shortcuts?: ShortcutType[];
+    /** 预设范围选择面板位置 */
+    shortcutsPlacement?: 'left' | 'right' | 'bottom';
+};
 
 //picker 生成器
 function generatePicker<DateType>(generateConfig: GenerateConfig<DateType>) {

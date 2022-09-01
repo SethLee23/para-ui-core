@@ -290,6 +290,86 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
     }
   }
 
+  //shortcuts placement
+  &-shortcuts-left, &-shortcuts-right {
+    .#{$picker-prefix-cls}-panel-container {
+      .#{$picker-prefix-cls}-panel {
+        border-bottom: 0;
+      }
+
+      > .#{$picker-prefix-cls}-footer {
+        max-width: 126px;
+        max-height: 310px;
+        flex: 1;
+        min-width: auto;
+        line-height: initial;
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        .#{$picker-prefix-cls}-ranges {
+          line-height: initial;
+
+          > li {
+            width: 100%;
+            margin: 5px 0;
+
+            &:not([class $= picker-preset]) {
+              display: none;
+            }
+          }
+        }
+
+        .#{$prefixCls}-tag {
+          width: 100%;
+          padding: 0 10px;
+          margin-right: 0;
+        }
+      }
+
+      //自定义footer
+      .range-picker-panels-wrap {
+        .#{$picker-prefix-cls}-footer {
+          border-top: 1px solid $B7;
+
+          [class $= picker-preset] {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+
+  &-shortcuts-left {
+    .#{$picker-prefix-cls}-panel-container {
+      display: flex;
+      flex-direction: row-reverse;
+
+      > .#{$picker-prefix-cls}-footer {
+        border-right: 1px solid $B7;
+      }
+    }
+  }
+
+  &-shortcuts-right {
+    .#{$picker-prefix-cls}-panel-container {
+      display: flex;
+
+      > .#{$picker-prefix-cls}-footer {
+        border-left: 1px solid $B7;
+      }
+    }
+  }
+
+  &-shortcuts-bottom {
+    .#{$picker-prefix-cls}-panel-container {
+      > .#{$picker-prefix-cls}-footer {
+        .#{$prefixCls}-tag {
+          padding: 0 10px;
+        }
+      }
+    }
+  }
+
   // Time picker with additional style
   &-dropdown &-panel > &-time-panel {
     padding-top: 4px;
@@ -334,7 +414,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
       right: 1px;
       width: 10px;
       height: 10px;
-      border: 5px solid #f0f0f0;
+      border: 5px solid $B7;
       border-color: #fff #fff transparent transparent;
       content: '';
     }
@@ -361,7 +441,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
       border-radius: 0;
 
       &-focused {
-        border-color: #f0f0f0;
+        border-color: $B7;
       }
     }
   }

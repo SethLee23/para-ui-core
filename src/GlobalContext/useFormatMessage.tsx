@@ -1,8 +1,8 @@
 /**
-* @author linhd
-* @date 2022/3/15 4:03 PM
-* @description 国际化钩子
-*/
+ * @author linhd
+ * @date 2022/3/15 4:03 PM
+ * @description 国际化钩子
+ */
 import React from 'react';
 import GlobalContext from '@para-ui/core/GlobalContext';
 import {I18nData} from "./intl";
