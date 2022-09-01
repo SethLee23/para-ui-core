@@ -175,7 +175,6 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
             setHideArr(arr);
             setShowMore(false);
         }
-        console.log(props.list, props.list.length)
         if (props.list.length <= constData.current.minNum + 1) return hideMask();
         // 面包屑数组长度必须大于最少显示数
         if (constData.current.hidePos === props.list.length - constData.current.minNum - 1) return hideMask();
