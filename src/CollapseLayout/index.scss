@@ -1,0 +1,151 @@
+@import "../Styles/theme";
+
+$timeNum: .5s;
+
+@mixin click-box($top, $left, $width, $height, $marginTop, $transitionDirection) {
+  position: absolute;
+  top: $top;
+  left: $left;
+  width: $width;
+  height: $height;
+  background: rgba(171, 176, 185, .12);
+  text-align: center;
+  cursor: pointer;
+  line-height: 23px;
+  margin-top: $marginTop;
+  z-index: 1;
+  display: grid;
+  transition: $transitionDirection $timeNum;
+
+  & > svg {
+    align-self: center;
+    justify-self: center;
+  }
+}
+
+.#{$prefixCls}-collapse-layout {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+
+  .collapse-layout-icon-transform-top {
+    transform: rotate(90deg);
+  }
+
+  .collapse-layout-icon-transform-bottom {
+    transform: rotate(-90deg);
+  }
+
+  .collapse-layout-icon-transform-right {
+    transform: rotate(180deg);
+  }
+
+  .collapse-layout-display {
+    overflow: hidden;
+  }
+
+  &.#{$prefixCls}-collapse-layout-right {
+    .collapse-layout-click {
+      @include click-box(50%, '', 20px, 72px, -36px, right);
+      right: 0px;
+      border-radius: 4px 0 0 4px;
+      border-right: 1px solid #3666D6;
+
+      span {
+        font-size: 12px;
+        font-weight: 400;
+        text-align: center;
+        color: rgb(54, 102, 214);
+      }
+    }
+
+    .collapse-layout-display-shadow {
+      transition: margin-right $timeNum;
+    }
+  }
+
+  &.#{$prefixCls}-collapse-layout-left {
+    .collapse-layout-click {
+      @include click-box(50%, 0, 20px, 72px, -36px, left);
+      border-left: 1px solid #3666D6;
+      border-radius: 0 4px 4px 0;
+
+      span {
+        font-size: 12px;
+        font-weight: 400;
+        text-align: center;
+        color: rgb(54, 102, 214);
+      }
+    }
+
+    .collapse-layout-display-shadow {
+      transition: margin-left $timeNum;
+    }
+  }
+
+  &.#{$prefixCls}-collapse-layout-left,
+  &.#{$prefixCls}-collapse-layout-right {
+    & > div {
+      display: inline-block;
+      vertical-align: middle;
+      height: 100%;
+      position: relative;
+    }
+
+    .collapse-layout-display-shadow {
+      height: 100%;
+    }
+
+    .collapse-layout-display,
+    .collapse-layout-default {
+      transition: width $timeNum;
+    }
+  }
+
+  &.#{$prefixCls}-collapse-layout-top {
+    .collapse-layout-click {
+      @include click-box(0, 50%, 72px, 20px, 0, top);
+      margin-left: -36px;
+      border-top: 1px solid #3666D6;
+      border-radius: 0 0 4px 4px;
+    }
+
+    .collapse-layout-display-shadow {
+      transition: margin-top $timeNum;
+    }
+  }
+
+  &.#{$prefixCls}-collapse-layout-bottom {
+    .collapse-layout-click {
+      @include click-box('', 50%, 72px, 20px, 0, bottom);
+      margin-left: -36px;
+      bottom: 0px;
+      border-bottom: 1px solid #3666D6;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .collapse-layout-display-shadow {
+      transition: margin-bottom $timeNum;
+    }
+  }
+
+  &.#{$prefixCls}-collapse-layout-top,
+  &.#{$prefixCls}-collapse-layout-bottom {
+
+    .collapse-layout-display,
+    .collapse-layout-default {
+      transition: height $timeNum;
+    }
+
+    .collapse-layout-display-shadow {
+      width: 100%;
+    }
+
+    & > div {
+      display: block;
+      width: 100%;
+      position: relative;
+    }
+  }
+}
