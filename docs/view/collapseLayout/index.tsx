@@ -1,4 +1,4 @@
-import React, {FunctionComponent, useRef, useState} from 'react';
+import React, {FunctionComponent} from 'react';
 import CodeBox from '../../components/codeBox';
 import CollapseLayout from 'src/CollapseLayout';
 import APITable from '../../components/apiTable';
