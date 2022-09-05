@@ -70,13 +70,13 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
         className = ''
     } = props;
 
-    const displayRef: any = useRef();
+    const displayRef = useRef<HTMLDivElement>(null);
 
     /**
      * 处理动画时间
      * */
     const handTime = () => {
-        const dom: Element = displayRef.current;
+        const dom: HTMLDivElement | null = displayRef.current;
         if (!dom) return 0;
         const rect = dom.getBoundingClientRect();
         const durationHand = getAutoHeightDuration(rect.width);
