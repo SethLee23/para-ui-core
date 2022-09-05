@@ -1,8 +1,9 @@
-import React, {FC, useState, useEffect} from 'react';
+import React, {FC, useState, useEffect, useRef} from 'react';
 import DoubleLeft from "@para-ui/icons/DoubleLeft";
 import DoubleRight from "@para-ui/icons/DoubleRight";
 import {$prefixCls} from "../GlobalContext/constant";
 import clsx from "clsx";
+import {getAutoHeightDuration} from "../CollapseBox/util";
 
 import './index.scss';
 
@@ -68,6 +69,22 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
         style,
         className = ''
     } = props;
+
+    const displayRef: any = useRef();
+
+    /**
+     * 处理动画时间
+     * */
+    const handTime = () => {
+        const dom: Element = displayRef.current;
+        if (!dom) return 0;
+        const rect = dom.getBoundingClientRect();
+        const durationHand = getAutoHeightDuration(rect.width);
+        return durationHand;
+    }
+
+    const duration = handTime(); // 动画时间
+
     /**
      * 当前为收起还是展开
      */
@@ -104,6 +121,7 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
         const collapseL = (showBox ? zoomLength : 0) + unit; // 收缩长度
         let wH: 'width' | 'height' = hangWH();
         json[wH] = collapseL;
+        json['transitionDuration'] = duration + 'ms';
         return json;
     }
 
@@ -114,6 +132,7 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
         let wH: 'width' | 'height' = hangWH();
         json[wH] = zoomLength + unit;
         json[direction] = (showBox ? 0 : zoomLength) + unit;
+        json['transitionDuration'] = duration + 'ms';
         return json;
     }
 
@@ -125,6 +144,7 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
         json[wH] = `calc(100% - ${collapseL + spacing}${unit}`;
         const direction: TypeDirection = `margin${formatterType(type)}` as TypeDirection;
         json[direction] = spacing + unit;
+        json['transitionDuration'] = duration + 'ms';
         return json;
     }
 
@@ -142,7 +162,9 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
                             >
                                 <div
                                     className={`collapse-layout-display-shadow`}
-                                    style={handDisplayShowStyle()}>
+                                    style={handDisplayShowStyle()}
+                                    ref={displayRef}
+                                >
                                     {props.displayContent}
                                 </div>
                             </div>
@@ -176,6 +198,7 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
                 className={`collapse-layout-click collapse-layout-click-label-${!!computeLabel}`}
                 style={{
                     [type]: `${showBox ? zoomLength : 0}${unit}`,
+                    transitionDuration: duration + 'ms'
                 }}
                 onClick={() => setShowBox(!showBox)}
             >

@@ -1,8 +1,12 @@
 @import "../Styles/theme";
 
-$timeNum: .5s;
+@mixin animation-collapse-layout($transitionProperty) {
+  transition-property: $transitionProperty;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: 0ms;
+}
 
-@mixin click-box($top, $left, $width, $height, $marginTop, $transitionDirection) {
+@mixin click-box($top, $left, $width, $height, $marginTop, $transitionProperty) {
   position: absolute;
   top: $top;
   left: $left;
@@ -15,7 +19,7 @@ $timeNum: .5s;
   margin-top: $marginTop;
   z-index: 1;
   display: grid;
-  transition: $transitionDirection $timeNum;
+  @include animation-collapse-layout($transitionProperty);
 
   & > svg {
     align-self: center;
@@ -45,42 +49,42 @@ $timeNum: .5s;
     overflow: hidden;
   }
 
+  &.#{$prefixCls}-collapse-layout-left,
+  &.#{$prefixCls}-collapse-layout-right,
+  &.#{$prefixCls}-collapse-layout-top,
+  &.#{$prefixCls}-collapse-layout-bottom {
+    .collapse-layout-click {
+      span {
+        font-size: 12px;
+        font-weight: 400;
+        text-align: center;
+        color: $A5;
+      }
+    }
+  }
+
   &.#{$prefixCls}-collapse-layout-right {
     .collapse-layout-click {
       @include click-box(50%, '', 20px, 72px, -36px, right);
       right: 0px;
       border-radius: 4px 0 0 4px;
-      border-right: 1px solid #3666D6;
-
-      span {
-        font-size: 12px;
-        font-weight: 400;
-        text-align: center;
-        color: rgb(54, 102, 214);
-      }
+      border-right: 1px solid $A5;
     }
 
     .collapse-layout-display-shadow {
-      transition: margin-right $timeNum;
+      @include animation-collapse-layout(margin-right);
     }
   }
 
   &.#{$prefixCls}-collapse-layout-left {
     .collapse-layout-click {
       @include click-box(50%, 0, 20px, 72px, -36px, left);
-      border-left: 1px solid #3666D6;
+      border-left: 1px solid $A5;
       border-radius: 0 4px 4px 0;
-
-      span {
-        font-size: 12px;
-        font-weight: 400;
-        text-align: center;
-        color: rgb(54, 102, 214);
-      }
     }
 
     .collapse-layout-display-shadow {
-      transition: margin-left $timeNum;
+      @include animation-collapse-layout(margin-left);
     }
   }
 
@@ -99,7 +103,7 @@ $timeNum: .5s;
 
     .collapse-layout-display,
     .collapse-layout-default {
-      transition: width $timeNum;
+      transition: width;
     }
   }
 
@@ -107,12 +111,12 @@ $timeNum: .5s;
     .collapse-layout-click {
       @include click-box(0, 50%, 72px, 20px, 0, top);
       margin-left: -36px;
-      border-top: 1px solid #3666D6;
+      border-top: 1px solid $A5;
       border-radius: 0 0 4px 4px;
     }
 
     .collapse-layout-display-shadow {
-      transition: margin-top $timeNum;
+      transition-property: margin-top;
     }
   }
 
@@ -121,12 +125,12 @@ $timeNum: .5s;
       @include click-box('', 50%, 72px, 20px, 0, bottom);
       margin-left: -36px;
       bottom: 0px;
-      border-bottom: 1px solid #3666D6;
+      border-bottom: 1px solid $A5;
       border-radius: 4px 4px 0 0;
     }
 
     .collapse-layout-display-shadow {
-      transition: margin-bottom $timeNum;
+      @include animation-collapse-layout(margin-bottom);
     }
   }
 
@@ -135,7 +139,7 @@ $timeNum: .5s;
 
     .collapse-layout-display,
     .collapse-layout-default {
-      transition: height $timeNum;
+      @include animation-collapse-layout(height);
     }
 
     .collapse-layout-display-shadow {
