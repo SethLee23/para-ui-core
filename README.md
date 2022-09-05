@@ -1,3 +1,8 @@
+## 版本: 3.0.5
+
+     para-ui/core@3.0.5 发布
+        【CollapseLayout】分栏收缩容器
+
 ## 版本: 3.0.4
 
      para-ui/core@3.0.4 发布
