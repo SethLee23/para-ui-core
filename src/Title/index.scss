@@ -10,32 +10,32 @@
   align-items: center;
   line-height: 20px;
 
-  .#{$prefixCls}-title-ink {
+  .title-ink {
     width: 4px;
     height: 14px;
     background-color: $A5;
     border-radius: 2px;
   }
 
-  .#{$prefixCls}-title-icon {
+  .title-icon {
     display: inline-flex;
   }
 
-  .#{$prefixCls}-title-text {
+  .title-text {
     margin-left: 8px;
     font-size: $small;
     font-weight: $bold;
     color: $A1;
   }
 
-  .#{$prefixCls}-title-subtext {
+  .title-subtext {
     margin-left: 12px;
     font-size: $small;
     font-weight: $normal;
     color: $D3;
   }
 
-  .#{$prefixCls}-title-link {
+  .title-link {
     margin-left: 12px;
     text-decoration: none;
     outline: none;
@@ -45,40 +45,39 @@
   }
 
   &.#{$prefixCls}-title-large {
-    .#{$prefixCls}-title-icon {
+    .title-icon {
       svg {
         font-size: 30px;
       }
     }
 
-    .#{$prefixCls}-title-text {
+    .title-text {
       font-size: $large;
     }
   }
 
   &.#{$prefixCls}-title-medium {
-    .#{$prefixCls}-title-icon {
+    .title-icon {
       svg {
         font-size: 24px;
       }
     }
 
-    .#{$prefixCls}-title-text {
+    .title-text {
       font-size: $medium;
     }
 
   }
 
   &.#{$prefixCls}-title-small {
-    .#{$prefixCls}-title-icon {
+    .title-icon {
       svg {
         font-size: 20px;
       }
     }
 
-    .#{$prefixCls}-title-text {
+    .title-text {
       margin-left: 4px;
     }
   }
-
 }

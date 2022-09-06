@@ -1,3 +1,8 @@
+## 版本: 3.0.5
+
+     para-ui/core@3.0.5 发布
+        【CollapseLayout】分栏收缩容器
+
 ## 版本: 3.0.4
 
      para-ui/core@3.0.4 发布
@@ -5,6 +10,7 @@
         【Button】禁用时提示文字无箭头且位于下方
         【国际化】国际化支持zh-CN/en-US
         【Breadcrumbs】重构面包屑
+        【Transfer】增加禁用逻辑,修改value改变不生效
 
 ## 版本: 3.0.3
 

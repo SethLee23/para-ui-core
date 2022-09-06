@@ -31,6 +31,9 @@ export * from './Collapse';
 export { default as CollapseBox } from './CollapseBox';
 export * from './CollapseBox';
 
+export { default as CollapseLayout } from './CollapseLayout';
+export * from './CollapseLayout';
+
 export { default as ColorPicker } from './ColorPicker';
 export * from './ColorPicker';
 
