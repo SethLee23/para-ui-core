@@ -44,11 +44,11 @@ export const Title: FC<TitleProps> = (props) => {
 
     return (
         <div className={makeCls} style={style}>
-            {icon ? <span className={`${$prefixCls}-title-icon`}>{icon}</span> :
-                <span className={`${$prefixCls}-title-ink`}/>}
-            <span className={`${$prefixCls}-title-text`}>{title}</span>
-            {subTitle && <span className={`${$prefixCls}-title-subtext`}>{subTitle}</span>}
-            {link && <a className={`${$prefixCls}-title-link`} target={link.target || '_blank'} href={link.href}
+            {icon ? <span className={`title-icon`}>{icon}</span> :
+                <span className={`title-ink`}/>}
+            <span className={`title-text`}>{title}</span>
+            {subTitle && <span className={`title-subtext`}>{subTitle}</span>}
+            {link && <a className={`title-link`} target={link.target || '_blank'} href={link.href}
                         onClick={link.onClick}>{link.text}</a>}
         </div>
     );
