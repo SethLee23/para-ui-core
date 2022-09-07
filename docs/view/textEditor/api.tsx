@@ -3,7 +3,7 @@
  * @date 2022/2/14 2:04 PM
  * @description api
  */
-import {RowsData} from '../../components/apiTable';
+import { RowsData } from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
@@ -17,51 +17,121 @@ const apiData: RowsData = [
         type: 'CSSProperties'
     },
     {
-        name: 'list',
-        desc: '选项',
-        type: 'any[]'
+        name: 'toolbarStyle',
+        desc: '工具栏样式',
+        type: 'CSSProperties',
+        default:"{ borderBottom: '1px solid #ccc' }"
     },
     {
-        name: 'showNum',
-        desc: '指定渲染几项,存在这个参数,则不自适应',
+        name: 'editorStyle',
+        desc: '编辑器样式',
+        type: 'CSSProperties',
+        default:"{ height: '500px', overflowY: 'hidden' }"
+    },
+    {
+        name: 'max',
+        desc: '富文本的最大长度',
         type: 'number'
     },
     {
-        name: 'popoverClassName',
-        desc: '下拉框样式',
+        name: 'label',
+        desc: '标题',
         type: 'string'
     },
     {
-        name: 'moreCustomize',
-        desc: '自定义更多内容',
-        type: 'ReactNode'
+        name: 'labelSign',
+        desc: '标题提示',
+        type: 'ReactNode',
+        default: 'false'
     },
     {
-        name: 'hideMore',
-        desc: '隐藏更多按钮',
+        name: 'labelTooltip',
+        desc: '帮组提示信息',
+        type: 'LabelTooltipProps',
+    },
+    {
+        name: 'placeholder',
+        desc: '编辑器提示语',
+        type: 'string',
+        default: '请输入内容'
+    },
+    {
+        name: 'autoFocus',
+        desc: '编辑器是否默认聚焦',
         type: 'boolean',
         default: 'false'
     },
     {
-        name: 'openMore',
-        desc: '打开下拉框',
+        name: 'readOnly',
+        desc: '编辑器是否只读',
         type: 'boolean',
-        default: 'false'
+        default: "false"
     },
     {
-        name: 'anchorEl',
-        desc: '定位元素',
-        type: 'any'
+        name: 'required',
+        desc: '是否必填',
+        type: 'boolean',
+        default: "false"
     },
     {
-        name: 'onCloseMore',
-        desc: '关闭弹窗',
-        type: '() => void'
+        name: 'defaultValue',
+        desc: '默认值 不受控',
+        type: 'string',
     },
     {
-        name: 'onShowMore',
-        desc: '显示更多',
-        type: '(bol: boolean) => void'
-    }
+        name: 'value',
+        desc: '默认值 受控',
+        type: 'string',
+    },
+    {
+        name: 'toolbarKeys',
+        desc: '工具栏菜单配置',
+        type: 'Array<string | IMenuGroup>',
+    },
+    {
+        name: 'excludeKeys',
+        desc: '工具栏不需要的配置',
+        type: 'string[]',
+    },
+    {
+        name: 'insertKeys',
+        desc: '工具栏插入新菜单',
+        type: '{index: number; keys: string | Array<string | IMenuGroup>;}',
+    },
+    {
+        name: 'server',
+        desc: '视频和图片上传的服务端地址',
+        type: 'string',
+    },
+    {
+        name: 'uploadImage',
+        desc: '上传图片配置',
+        type: 'UpLoadImgConfig',
+    },
+    {
+        name: 'uploadVideo',
+        desc: '上传视频配置',
+        type: 'UpLoadVideoConfig',
+    },
+    {
+        name: 'onChange',
+        desc: '编辑器内容改变事件',
+        type: '(value: string, text: string) => void;',
+    },
+    {
+        name: 'onBlur',
+        desc: '编辑器失去焦点',
+        type: '(editor: IDomEditor) => void',
+    },
+    {
+        name: 'onFocus',
+        desc: '编辑器聚焦',
+        type: '(editor: IDomEditor) => void',
+    },
+    {
+        name: 'onDestroyed',
+        desc: '编辑器销毁钩子',
+        type: '(editor: IDomEditor) => void',
+    },
 ];
 export default apiData;

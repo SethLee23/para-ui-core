@@ -6,7 +6,7 @@
 import React, { useState, useEffect, forwardRef, useImperativeHandle, ReactNode, useMemo } from 'react';
 import Label, { LabelTooltipProps } from "../Label";
 import { Editor, Toolbar } from '@wangeditor/editor-for-react';
-import { IDomEditor, IEditorConfig, IToolbarConfig, DomEditor } from '@wangeditor/editor';
+import { IDomEditor, IEditorConfig, IToolbarConfig } from '@wangeditor/editor';
 import HelperText, { HelperTextDetailProps } from "../HelperText";
 import { $prefixCls } from '../GlobalContext/constant';
 import { TOOL_BAR_CONFIG } from './common';
@@ -53,12 +53,17 @@ export interface UpLoadImgConfig {
   onFailed: (file: File, res: any) => void;
   // 上传进度回调
   onProgress: (progress: number) => void;
+  // 上传之前触发
+  onBeforeUpload: (file: File) => any;
+  // 上传错误，或者触发 timeout 超时
+  onError: (file: File, err: any, res: any) => void;
   // 用户自定义图片上传
   customUpload: (file: File, insertFn: InsertFnType) => void;
   // 用户自定义图片插入
   customInsert: (res: any, insertFn: InsertFnType) => void;
 }
 
+export type UpLoadVideoConfig = Omit<UpLoadImgConfig, 'base64LimitSize'>;
 
 
 export interface TextEditorProps extends HelperTextDetailProps {
@@ -72,8 +77,6 @@ export interface TextEditorProps extends HelperTextDetailProps {
   editorStyle?: React.CSSProperties;
   /** 富文本的最大长度 */
   max?: number;
-  /** 标题在外,还是在内 */
-  labelMode?: 'outside' | 'inside';
   /** 标题 */
   label?: ReactNode;
   /** 标题提示 */
@@ -101,10 +104,14 @@ export interface TextEditorProps extends HelperTextDetailProps {
     index: number;
     keys: string | Array<string | IMenuGroup>;
   };
+  /** 文件上传的服务地址 */
+  server:string
   /** 上传图片配置 */
   uploadImage?: Partial<UpLoadImgConfig>;
-  /** 改变事件 number / null */
-  onChange?: (value: string) => void;
+  /** 上传视频配置 */
+  uploadVideo?: Partial<UpLoadVideoConfig>;
+  /** 改变事件 */
+  onChange?: (value: string, text: string) => void;
   /** 失去焦点 */
   onBlur?: (editor: IDomEditor) => void;
   /** 得到焦点 */
@@ -135,11 +142,11 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     hideErrorDom,
     className,
     error,
+    server,
     helperText,
     required,
     labelSign,
     label,
-    labelMode = 'outside',
     labelTooltip,
     placeholder = '请输入内容',
     onChange,
@@ -155,7 +162,11 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     excludeKeys,
     insertKeys,
     uploadImage = {
-      base64LimitSize: 5 * 1024 // 5kb
+      base64LimitSize: 2 * 1024 * 1024, // 2M,
+      timeout: 15 * 1000
+    },
+    uploadVideo = {
+      timeout: 15 * 1000
     }
   } = props;
 
@@ -251,9 +262,17 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     autoFocus,
     maxLength: max,
     MENU_CONF: {
-      uploadImage
+      uploadImage:{
+        ...uploadImage,
+        server
+      },
+      uploadVideo: {
+        ...uploadVideo,
+        server
+      }
     }
   };
+  console.log('editorConfig',editorConfig)
 
   useEffect(() => {
     if (props.defaultValue !== undefined) {
@@ -272,8 +291,8 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
 
   /** 改变事件 */
   const onChangeCom = (editor: IDomEditor) => {
-    if (defaultValue && !value) { return; }
-    onChange && onChange(editor.getHtml());
+    setValueCom(editor.getHtml());
+    onChange && onChange(editor.getHtml(), editor.getText());
   };
 
   /**
@@ -304,7 +323,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
         className={handLabelClass()}
       />
     );
-  }, [labelMode, label, labelSign, required, labelTooltip]);
+  }, [label, labelSign, required, labelTooltip]);
 
   // 工具栏
   const toolbarMemo = useMemo(() => {
