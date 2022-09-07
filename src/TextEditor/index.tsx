@@ -1,0 +1,353 @@
+/**
+ * @author xh
+ * @date 2022/09/06 11:26
+ * @description 基于wangEditor的富文本编辑器
+ */
+import React, { useState, useEffect, forwardRef, useImperativeHandle, ReactNode, useMemo } from 'react';
+import Label, { LabelTooltipProps } from "../Label";
+import { Editor, Toolbar } from '@wangeditor/editor-for-react';
+import { IDomEditor, IEditorConfig, IToolbarConfig, DomEditor } from '@wangeditor/editor';
+import HelperText, { HelperTextDetailProps } from "../HelperText";
+import { $prefixCls } from '../GlobalContext/constant';
+import { TOOL_BAR_CONFIG } from './common';
+import './index.scss';
+import '@wangeditor/editor/dist/css/style.css';
+
+type InsertFnType = (url: string, alt: string, href: string) => void;
+
+export interface IMenuGroup {
+  key: string;
+  title: string;
+  iconSvg?: string;
+  menuKeys: string[];
+}
+
+
+export interface UpLoadImgConfig {
+  // form-data fieldName ，默认值 'wangeditor-uploaded-image'
+  fieldName: string;
+  // 单个文件的最大体积限制，默认为 2M
+  // 1 * 1024 * 1024（1M）
+  maxFileSize: number;
+  // 最多可上传几个文件，默认为 100
+  maxNumberOfFiles: number;
+  // 选择文件时的类型限制，默认为 ['image/*'] 。如不想限制，则设置为 []
+  allowedFileTypes: string[];
+  // 自定义上传参数，例如传递验证的 token 等。参数会被添加到 formData 中，一起上传到服务端。
+  meta: object;
+  // 将 meta 拼接到 url 参数中，默认 false
+  metaWithUrl: boolean,
+  // 自定义增加 http  header
+  headers: object;
+  // 跨域是否传递 cookie ，默认为 false
+  withCredentials: boolean;
+  // 超时时间，默认为 10 秒
+  // 5 * 1000(5秒)
+  timeout: number;
+  // 小于该值就插入 base64 格式（而不上传），默认为 0
+  // 5 * 1024(5kb)
+  base64LimitSize: number;
+  // 单个文件上传成功之后
+  onSuccess: (file: File, res: any) => void;
+  // 单个文件上传失败
+  onFailed: (file: File, res: any) => void;
+  // 上传进度回调
+  onProgress: (progress: number) => void;
+  // 用户自定义图片上传
+  customUpload: (file: File, insertFn: InsertFnType) => void;
+  // 用户自定义图片插入
+  customInsert: (res: any, insertFn: InsertFnType) => void;
+}
+
+
+
+export interface TextEditorProps extends HelperTextDetailProps {
+  /** 样式class */
+  className?: string;
+  /** style */
+  style?: React.CSSProperties;
+  /** toolbarStyle */
+  toolbarStyle?: React.CSSProperties;
+  /** editorStyle */
+  editorStyle?: React.CSSProperties;
+  /** 富文本的最大长度 */
+  max?: number;
+  /** 标题在外,还是在内 */
+  labelMode?: 'outside' | 'inside';
+  /** 标题 */
+  label?: ReactNode;
+  /** 标题提示 */
+  labelSign?: ReactNode;
+  /** 帮组提示信息 */
+  labelTooltip?: LabelTooltipProps;
+  /** 提示语 */
+  placeholder?: string;
+  /** 编辑器是否默认聚焦 */
+  autoFocus?: boolean;
+  /** 只读 */
+  readOnly?: boolean;
+  /** 是否必填 */
+  required?: boolean;
+  /** 默认值 不受控 */
+  defaultValue?: string;
+  /** 默认值 受控 */
+  value?: string;
+  /** 工具栏菜单配置*/
+  toolbarKeys?: Array<string | IMenuGroup>;
+  /** 工具栏不需要的配置 */
+  excludeKeys?: string[];
+  /** 工具栏插入新菜单 */
+  insertKeys?: {
+    index: number;
+    keys: string | Array<string | IMenuGroup>;
+  };
+  /** 上传图片配置 */
+  uploadImage?: Partial<UpLoadImgConfig>;
+  /** 改变事件 number / null */
+  onChange?: (value: string) => void;
+  /** 失去焦点 */
+  onBlur?: (editor: IDomEditor) => void;
+  /** 得到焦点 */
+  onFocus?: (editor: IDomEditor) => void;
+  /** 编辑器销毁钩子 */
+  onDestroyed?: (editor: IDomEditor) => void;
+  [name: string]: any;
+}
+
+export interface TextEditorRef {
+  /** 获取html内容 */
+  getContent: () => string | undefined;
+  /** 获取纯文本内容 */
+  getText: () => string | undefined;
+  /** 清空编辑器 */
+  clearEditor: () => void;
+  /** 设置content */
+  setContent: (content: string) => void;
+  /** 获取编辑器实例 */
+  getEditor: () => IDomEditor | null;
+}
+
+const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
+  const {
+    style,
+    toolbarStyle = { borderBottom: '1px solid #ccc' },
+    editorStyle = { height: '500px', overflowY: 'hidden' },
+    hideErrorDom,
+    className,
+    error,
+    helperText,
+    required,
+    labelSign,
+    label,
+    labelMode = 'outside',
+    labelTooltip,
+    placeholder = '请输入内容',
+    onChange,
+    onFocus,
+    onBlur,
+    onDestroyed,
+    readOnly = false,
+    autoFocus = false,
+    max,
+    defaultValue,
+    value,
+    toolbarKeys = TOOL_BAR_CONFIG,
+    excludeKeys,
+    insertKeys,
+    uploadImage = {
+      base64LimitSize: 5 * 1024 // 5kb
+    }
+  } = props;
+
+  // editor 实例
+  const [editor, setEditor] = useState<IDomEditor | null>(null);
+
+  // 编辑器内容
+  const [valueCom, setValueCom] = useState<string | undefined>(''); // 组件值
+
+  useEffect(() => {
+    if (props.defaultValue !== undefined) {
+      setValueCom(props.defaultValue);
+    }
+  }, []);
+
+  // 获取html格式的内容
+  const getContent = () => {
+    if (!editor) return;
+    return editor.getHtml();
+  };
+
+  // 获取纯文本
+  const getText = () => {
+    if (!editor) return;
+    return editor.getText();
+  };
+
+  // 清空编辑器
+  const clearEditor = () => {
+    if (!editor) return;
+    editor.clear();
+  };
+
+  //设置值
+  const setContent = (content: string) => {
+    if (!editor) return;
+    editor.setHtml(content);
+    // 重新聚焦放到下一次事件队列，否则会有bug
+    setTimeout(() => {
+      editor.focus(true);
+    });
+  };
+
+  // 获取富文本实例
+  const getEditor = () => {
+    return editor;
+  };
+
+  useImperativeHandle(ref, () => ({
+    getContent,
+    getText,
+    clearEditor,
+    setContent,
+    getEditor
+  }));
+
+
+  // 监听value
+  useEffect(() => {
+    if (value !== undefined) {
+      setValueCom(value);
+    }
+  }, [value]);
+
+  /** 聚焦 */
+  const onFocusCom = (editor: IDomEditor) => {
+    onFocus && onFocus(editor);
+  };
+
+  /** 失去焦点 */
+  const onBlurCom = (editor: IDomEditor) => {
+    onBlur && onBlur(editor);
+  };
+
+  /** 销毁钩子 */
+  const onDestroyedCom = (editor: IDomEditor) => {
+    onDestroyed && onDestroyed(editor);
+  };
+  // 工具栏配置
+  const toolbarConfig: Partial<IToolbarConfig> = {
+    toolbarKeys,
+    excludeKeys,
+    insertKeys
+  };
+
+  // 编辑器配置
+  const editorConfig: Partial<IEditorConfig> = {
+    placeholder: placeholder,
+    onFocus: onFocusCom,
+    onBlur: onBlurCom,
+    onDestroyed: onDestroyedCom,
+    readOnly: readOnly,
+    autoFocus,
+    maxLength: max,
+    MENU_CONF: {
+      uploadImage
+    }
+  };
+
+  useEffect(() => {
+    if (props.defaultValue !== undefined) {
+      setValueCom(defaultValue);
+    }
+  }, []);
+
+  // 销毁 editor
+  useEffect(() => {
+    return () => {
+      if (editor == null) return;
+      editor.destroy();
+      setEditor(null);
+    };
+  }, [editor]);
+
+  /** 改变事件 */
+  const onChangeCom = (editor: IDomEditor) => {
+    if (defaultValue && !value) { return; }
+    onChange && onChange(editor.getHtml());
+  };
+
+  /**
+  * 处理class
+  * @return {string}
+  */
+  const handClass = (): string => {
+    let str: string = $prefixCls + '-editor';
+    if (className) str += ' ' + className;
+    return str;
+  };
+
+  /** 标题 */
+  const labelMemo = useMemo(() => {
+    const handLabelClass = () => {
+      let str = 'editor-label';
+      if (labelTooltip && labelTooltip.className) {
+        str += ' ' + labelTooltip.className;
+      }
+      return str;
+    };
+    return (
+      <Label
+        label={label}
+        required={required}
+        labelSign={labelSign}
+        {...labelTooltip}
+        className={handLabelClass()}
+      />
+    );
+  }, [labelMode, label, labelSign, required, labelTooltip]);
+
+  // 工具栏
+  const toolbarMemo = useMemo(() => {
+    return <Toolbar
+      editor={editor}
+      defaultConfig={toolbarConfig}
+      mode="default"
+      style={toolbarStyle}
+    />;
+
+  }, [editor, toolbarConfig, toolbarStyle]);
+
+  // 编辑器
+  const editorMemo = useMemo(() => {
+    return <Editor
+      defaultConfig={editorConfig}
+      value={valueCom}
+      onCreated={setEditor}
+      onChange={onChangeCom}
+      mode="default"
+      style={editorStyle}
+    />;
+  }, [editorConfig, valueCom, editorStyle, onChangeCom]);
+
+
+
+  /** 编辑器 */
+
+  return (
+    <div className={handClass()} style={style}>
+      {labelMemo}
+      <div className='editor-content'>
+        {toolbarMemo}
+        {editorMemo}
+      </div>
+      {/* 错误提示 */}
+      <HelperText className="input-number-error-text" error={error} helperText={helperText}
+        hideErrorDom={hideErrorDom} />
+    </div>);
+});
+
+export default TextEditor;
+
+
+
+
