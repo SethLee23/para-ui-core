@@ -1,6 +1,6 @@
-import React, { FunctionComponent, useRef, useState, useEffect } from 'react';
+import React, {FunctionComponent, useRef, useState, useEffect} from 'react';
 import CodeBox from '../../components/codeBox';
-import TextEditor, { TextEditorRef,UpLoadImgConfig,UpLoadVideoConfig } from 'src/TextEditor';
+import TextEditor, {TextEditorRef, UpLoadImgConfig, UpLoadVideoConfig} from 'src/TextEditor';
 import Title from '../../components/title';
 import {
     controltEditor,
@@ -12,11 +12,6 @@ import APITable from '../../components/apiTable';
 import apiData from './api';
 
 
-const IMG_UPLOAD_DES = `
-    插入图片和视频相关配置较为繁琐，组件内置默认超过2M图片以下转为Base64格式，超过2M则上传到服务器，视频暂不支持转base64,可通过uploadImage和uploadVideo参数进行具体配置，
-    具体配置可查看https://www.wangeditor.com/v5/menu-config.html#%E4%B8%8A%E4%BC%A0%E5%9B%BE%E7%89%87
-`
-
 const ParaEditor: FunctionComponent = () => {
 
     const [value, setValue] = useState<string>('<p>hellow</p>');
@@ -25,13 +20,12 @@ const ParaEditor: FunctionComponent = () => {
         setValue(value);
     };
 
-    const uploadImage:Partial<UpLoadImgConfig> = {
-        base64LimitSize:5*1024 // 超过5kb的图片上传到服务器
+    const uploadImage: Partial<UpLoadImgConfig> = {
+        base64LimitSize: 5 * 1024 // 超过5kb的图片上传到服务器
     }
 
     // 视频暂不支持转base64
-    const uploadVideo:Partial<UpLoadVideoConfig> = {
-    }
+    const uploadVideo: Partial<UpLoadVideoConfig> = {}
 
 
     useEffect(() => {
@@ -68,7 +62,15 @@ const ParaEditor: FunctionComponent = () => {
                 max={1000}
             />
         </CodeBox>
-        <CodeBox code={uploadImgEditor} title={'图片和视频上传相关配置'} description={IMG_UPLOAD_DES}>
+        <CodeBox code={uploadImgEditor}
+            title={'图片和视频上传相关配置'}
+            description={<>
+                <p>插入图片和视频相关配置较为繁琐，组件内置默认超过2M图片以下转为Base64格式，超过2M则上传到服务器，
+                   视频暂不支持转base64,可通过uploadImage和uploadVideo参数进行具体配置，
+                    <a href="https://www.wangeditor.com/v5/menu-config.html#%E4%B8%8A%E4%BC%A0%E5%9B%BE%E7%89%87"
+                        target="_blank">具体配置可查看</a></p>
+            </>}
+        >
             <TextEditor
                 label="富文本编辑器"
                 value={value}
@@ -79,7 +81,7 @@ const ParaEditor: FunctionComponent = () => {
                 onChange={handleChange}
             />
         </CodeBox>
-        <APITable data={apiData}/>
+        <APITable data={apiData} />
     </>;
 
 };
