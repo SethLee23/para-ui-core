@@ -27,7 +27,7 @@ return (
 
 
 export const unControltEditor = `
-import TextEditor from '@para-ui/core/TextEditor';
+import TextEditor,{TextEditorRef} from '@para-ui/core/TextEditor';
 
 const ref = useRef<TextEditorRef>(null)
 
@@ -57,7 +57,7 @@ return (
 
 
 export const uploadImgEditor = `
-import TextEditor,{UpLoadImgConfig} from '@para-ui/core/TextEditor';
+import TextEditor,{UpLoadImgConfig,UpLoadVideoConfig} from '@para-ui/core/TextEditor';
 
 const uploadImage:Partial<UpLoadImgConfig> = {
     server:'/api/xxxxx',
@@ -66,6 +66,12 @@ const uploadImage:Partial<UpLoadImgConfig> = {
 
 const uploadVideo:Partial<UpLoadVideoConfig> = {
     server:'/api/xxxxx',
+}
+
+const handleChange = (value:string,text:string) => {
+    setValue(value)
+    console.log('value....',value)
+    console.log('text.....',text)
 }
 
 return (

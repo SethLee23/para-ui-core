@@ -15,10 +15,14 @@ import apiData from './api';
 const ParaEditor: FunctionComponent = () => {
 
     const [value, setValue] = useState<string>('<p>hellow</p>');
+    const [value2,setValue2] = useState<string>('<p>hellow</p>')
     const ref = useRef<TextEditorRef>(null);
     const handleChange = (value: string, text: string) => {
         setValue(value);
     };
+    const handleChange2 = (value:string,text:string) => {
+        setValue2(value)
+    }
 
     const uploadImage: Partial<UpLoadImgConfig> = {
         base64LimitSize: 5 * 1024 // 超过5kb的图片上传到服务器
@@ -73,12 +77,12 @@ const ParaEditor: FunctionComponent = () => {
         >
             <TextEditor
                 label="富文本编辑器"
-                value={value}
+                value={value2}
                 server={'/api/xxxx'}
                 max={1000}
                 uploadImage={uploadImage}
                 uploadVideo={uploadVideo}
-                onChange={handleChange}
+                onChange={handleChange2}
             />
         </CodeBox>
         <APITable data={apiData} />

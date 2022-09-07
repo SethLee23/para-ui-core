@@ -105,7 +105,7 @@ export interface TextEditorProps extends HelperTextDetailProps {
     keys: string | Array<string | IMenuGroup>;
   };
   /** 文件上传的服务地址 */
-  server:string
+  server: string;
   /** 上传图片配置 */
   uploadImage?: Partial<UpLoadImgConfig>;
   /** 上传视频配置 */
@@ -154,7 +154,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     onBlur,
     onDestroyed,
     readOnly = false,
-    autoFocus = false,
+    autoFocus = true,
     max,
     defaultValue,
     value,
@@ -176,11 +176,19 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
   // 编辑器内容
   const [valueCom, setValueCom] = useState<string | undefined>(''); // 组件值
 
+  // 非受控组件赋值
   useEffect(() => {
     if (props.defaultValue !== undefined) {
       setValueCom(props.defaultValue);
     }
   }, []);
+
+  // 受控组件监听value变化赋值
+  useEffect(() => {
+    if (value !== undefined) {
+      setValueCom(value);
+    }
+  }, [value]);
 
   // 获取html格式的内容
   const getContent = () => {
@@ -223,14 +231,6 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     getEditor
   }));
 
-
-  // 监听value
-  useEffect(() => {
-    if (value !== undefined) {
-      setValueCom(value);
-    }
-  }, [value]);
-
   /** 聚焦 */
   const onFocusCom = (editor: IDomEditor) => {
     onFocus && onFocus(editor);
@@ -262,7 +262,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     autoFocus,
     maxLength: max,
     MENU_CONF: {
-      uploadImage:{
+      uploadImage: {
         ...uploadImage,
         server
       },
@@ -272,12 +272,6 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
       }
     }
   };
-
-  useEffect(() => {
-    if (props.defaultValue !== undefined) {
-      setValueCom(defaultValue);
-    }
-  }, []);
 
   // 销毁 editor
   useEffect(() => {
@@ -290,7 +284,6 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
 
   /** 改变事件 */
   const onChangeCom = (editor: IDomEditor) => {
-    setValueCom(editor.getHtml());
     onChange && onChange(editor.getHtml(), editor.getText());
   };
 
