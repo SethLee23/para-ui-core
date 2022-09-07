@@ -272,7 +272,6 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
       }
     }
   };
-  console.log('editorConfig',editorConfig)
 
   useEffect(() => {
     if (props.defaultValue !== undefined) {

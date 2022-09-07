@@ -35,7 +35,7 @@ const ParaEditor: FunctionComponent = () => {
 
 
     useEffect(() => {
-        console.log('ref', ref.current);
+        // console.log('ref', ref.current);
         // 清空编辑器
         // ref.current?.clearEditor
         // 获取编辑器内容(html)
