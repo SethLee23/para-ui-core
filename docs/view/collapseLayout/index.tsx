@@ -3,7 +3,7 @@ import CodeBox from '../../components/codeBox';
 import CollapseLayout from 'src/CollapseLayout';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicAutoBox} from './codeString';
+import {BottomDemo, LeltDemo, RightDemo, TopDemo} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -13,7 +13,7 @@ const ParaCollapseLayout: FunctionComponent = () => {
         <div className={'paraui-collapse-layout-demo'}>
             <Title name={'分栏收缩容器'}>代码演示</Title>
             <CodeBox
-                code={basicAutoBox}
+                code={LeltDemo}
                 title={'基本'}
                 description={
                     <div>
@@ -40,7 +40,7 @@ const ParaCollapseLayout: FunctionComponent = () => {
                 </div>
             </CodeBox>
             <CodeBox
-                code={basicAutoBox}
+                code={RightDemo}
                 title={'向右收缩'}
                 description={'向右收缩'}
             >
@@ -63,7 +63,7 @@ const ParaCollapseLayout: FunctionComponent = () => {
                 </div>
             </CodeBox>
             <CodeBox
-                code={basicAutoBox}
+                code={TopDemo}
                 title={'向上收缩'}
                 description={'向上收缩'}
             >
@@ -86,7 +86,7 @@ const ParaCollapseLayout: FunctionComponent = () => {
                 </div>
             </CodeBox>
             <CodeBox
-                code={basicAutoBox}
+                code={BottomDemo}
                 title={'向下收缩'}
                 description={'向下收缩'}
             >

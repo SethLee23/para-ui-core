@@ -1,3 +1,8 @@
+## 版本: 3.0.6
+
+     para-ui/core@3.0.6 发布
+        【TextEditor】新增富文本编辑器
+
 ## 版本: 3.0.5
 
      para-ui/core@3.0.5 发布
