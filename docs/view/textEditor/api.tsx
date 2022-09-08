@@ -20,13 +20,13 @@ const apiData: RowsData = [
         name: 'toolbarStyle',
         desc: '工具栏样式',
         type: 'CSSProperties',
-        default:"{ borderBottom: '1px solid #ccc' }"
+        default: "{ borderBottom: '1px solid #ccc' }"
     },
     {
         name: 'editorStyle',
         desc: '编辑器样式',
         type: 'CSSProperties',
-        default:"{ height: '500px', overflowY: 'hidden' }"
+        default: "{ height: '300px', overflowY: 'hidden' }"
     },
     {
         name: 'max',
@@ -99,9 +99,29 @@ const apiData: RowsData = [
         type: '{index: number; keys: string | Array<string | IMenuGroup>;}',
     },
     {
-        name: 'server',
-        desc: '视频和图片上传的服务端地址',
-        type: 'string',
+        name: 'getContent',
+        desc: '非受控组件暴露给外部的方法，获取编辑器值（html）',
+        type: '() => string | undefined'
+    },
+    {
+        name: 'getText',
+        desc: '非受控组件暴露给外部的方法，获取编辑器值（text）',
+        type: '() => string | undefined',
+    },
+    {
+        name: 'clearEditor',
+        desc: '非受控组件暴露给外部的方法，清空编辑器',
+        type: '() => string | undefined',
+    },
+    {
+        name: 'setContent',
+        desc: '非受控组件暴露给外部的方法，设置组件的值',
+        type: '() => string | undefined',
+    },
+    {
+        name: 'getEditor',
+        desc: '非受控组件暴露给外部的方法，获取编辑器实例',
+        type: '() => string | undefined',
     },
     {
         name: 'uploadImage',

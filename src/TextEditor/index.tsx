@@ -138,7 +138,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
   const {
     style,
     toolbarStyle = { borderBottom: '1px solid #ccc' },
-    editorStyle = { height: '500px', overflowY: 'hidden' },
+    editorStyle = { height: '300px', overflowY: 'hidden' },
     hideErrorDom,
     className,
     error,
@@ -158,9 +158,9 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     max,
     defaultValue,
     value,
-    toolbarKeys = TOOL_BAR_CONFIG,
     excludeKeys,
     insertKeys,
+    toolbarKeys=TOOL_BAR_CONFIG,
     uploadImage = {
       base64LimitSize: 2 * 1024 * 1024, // 2M,
       timeout: 15 * 1000
@@ -176,10 +176,11 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
   // 编辑器内容
   const [valueCom, setValueCom] = useState<string | undefined>(''); // 组件值
 
+
   // 非受控组件赋值
   useEffect(() => {
-    if (props.defaultValue !== undefined) {
-      setValueCom(props.defaultValue);
+    if (defaultValue !== undefined) {
+      setValueCom(defaultValue);
     }
   }, []);
 
@@ -223,6 +224,17 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     return editor;
   };
 
+
+  // 销毁 editor
+  useEffect(() => {
+    return () => {
+      if (editor == null) return;
+      editor.destroy();
+      setEditor(null);
+    };
+  }, [editor]);
+
+
   useImperativeHandle(ref, () => ({
     getContent,
     getText,
@@ -247,8 +259,8 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
   };
   // 工具栏配置
   const toolbarConfig: Partial<IToolbarConfig> = {
-    toolbarKeys,
     excludeKeys,
+    toolbarKeys,
     insertKeys
   };
 
@@ -273,18 +285,9 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     }
   };
 
-  // 销毁 editor
-  useEffect(() => {
-    return () => {
-      if (editor == null) return;
-      editor.destroy();
-      setEditor(null);
-    };
-  }, [editor]);
-
   /** 改变事件 */
   const onChangeCom = (editor: IDomEditor) => {
-    if(props.value === undefined) setValueCom(editor.getHtml());
+    if (props.value === undefined) setValueCom(editor.getHtml());
     onChange && onChange(editor.getHtml(), editor.getText());
   };
 
@@ -326,7 +329,6 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
       mode="default"
       style={toolbarStyle}
     />;
-
   }, [editor, toolbarConfig, toolbarStyle]);
 
   // 编辑器
