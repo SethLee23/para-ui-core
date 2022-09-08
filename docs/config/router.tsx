@@ -53,6 +53,12 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             path: '/dataEntry/textField',
             component: lazy(() => import('../view/textField'))
         },
+        {
+            label: '富文本编辑器',
+            type: 'router',
+            path: '/dataEntry/textEditor',
+            component: lazy(() => import('../view/textEditor'))
+        },
         {label: '下拉框', type: 'router', path: '/dataEntry/select', component: lazy(() => import('../view/select'))},
         {label: '选择器', type: 'router', path: '/dataEntry/selector', component: lazy(() => import('../view/selector'))},
         {label: '下拉选择器', type: 'router', path: '/dataEntry/selectorPicker', component: lazy(() => import('../view/selectorPicker'))},

@@ -1,0 +1,8 @@
+@import "../Styles/theme";
+
+.#{$prefixCls}-text-editor {
+  .text-editor-content {
+    border: 1px solid $B6;
+    z-index: 100
+  }
+}
