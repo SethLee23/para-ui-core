@@ -369,7 +369,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             let str: string = '';
             if (item.className) str += item.className;
             if (fixedColumn && item.fixed) {
-                str = 'table-fixed-dom-' + item.fixed;
+                str += 'table-fixed-dom-' + item.fixed;
                 // 固定左边,判断是否是最后一个
                 if (item.fixed === 'left' && item.paraui_fixed_left_last) {
                     str += ' table-fixed-dom-left-last';

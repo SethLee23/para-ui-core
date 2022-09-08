@@ -488,6 +488,16 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 return Number(a.orderNum) - Number(b.orderNum);
             })
         }
+        headShowArr.unshift({
+            label: '序号',
+            selected: true,
+            width: 45,
+            fixed: 'left',
+            className: 'table-serial-number',
+            render: (row: any, item?: any, val?: any, index?: number, rowIndex?: number) => {
+                return Number(rowIndex) + 1;
+            }
+        })
         handHeadDataCom(headShowArr);
         setHeadDataCom(headShowArr);
         setShowHeadList(headArr);
@@ -1103,7 +1113,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     {TableBodyMemo}
                 </TableElement>
                 {/* loading */}
-                {loadState && <Loading/>}
+                {loadState && <Loading />}
             </TableContainer>
             {/* 表格分页 */}
             {TablePaginationMemo}

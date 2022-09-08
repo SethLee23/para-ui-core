@@ -180,6 +180,13 @@
           padding: 0 8px;
           display: flex;
 
+          // 序号
+          &.table-serial-number {
+            & > .table-header-title {
+              padding-right: 0;
+            }
+          }
+
           // 表头文字
           & > .table-header-title {
             max-width: 100%;

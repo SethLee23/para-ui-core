@@ -347,7 +347,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
     }, [expandable, expandableRow, rowKey, disabledExpandJson, onExpand, fixedColumn])
 
     // 表格一行内容useCallback
-    const TableContentUseCallback = useCallback((row: any) => {
+    const TableContentUseCallback = useCallback((row: any, rowIndex: number) => {
         const params: any = {
             orderFieldArr,
             orderTypeArr
@@ -371,7 +371,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                 }
             }
             if (item.fixed && fixedColumn) {
-                str = 'table-fixed-dom-' + item.fixed;
+                str += 'table-fixed-dom-' + item.fixed;
                 // 固定左边,判断是否是最后一个
                 if (item.fixed === 'left' && item.paraui_fixed_left_last) {
                     str += ' table-fixed-dom-left-last';
@@ -401,8 +401,8 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
             tableCell ? tableCell(row, params) : headData.map((item: any, index: number) => {
                 let text: any = row[item.name];
                 let colSpan = 1;
-                if (item.render) text = item.render(row, item, row[item.name], index);
-                if (formatter) text = formatter(row, item, row[item.name], index);
+                if (item.render) text = item.render(row, item, row[item.name], index, rowIndex);
+                if (formatter) text = formatter(row, item, row[item.name], index, rowIndex);
                 // 存在显示列,最后一列占两格
                 if (showColumns === 'inside' && !operate && index === headData.length - 1) {
                     colSpan = 2;
@@ -517,7 +517,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                                     tableCell: 函数型
                                     render
                                 */}
-                                {TableContentUseCallback(row)}
+                                {TableContentUseCallback(row, index)}
                                 {/* 操作栏 */}
                                 {TableOperateUseCallback(row)}
                                 {/* 显示列 */}
