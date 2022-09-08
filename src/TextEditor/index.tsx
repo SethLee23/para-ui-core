@@ -284,6 +284,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
 
   /** 改变事件 */
   const onChangeCom = (editor: IDomEditor) => {
+    if(props.value === undefined) setValueCom(editor.getHtml());
     onChange && onChange(editor.getHtml(), editor.getText());
   };
 
@@ -292,7 +293,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
   * @return {string}
   */
   const handClass = (): string => {
-    let str: string = $prefixCls + '-editor';
+    let str: string = $prefixCls + '-text-editor';
     if (className) str += ' ' + className;
     return str;
   };
@@ -300,7 +301,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
   /** 标题 */
   const labelMemo = useMemo(() => {
     const handLabelClass = () => {
-      let str = 'editor-label';
+      let str = 'text-editor-label';
       if (labelTooltip && labelTooltip.className) {
         str += ' ' + labelTooltip.className;
       }
@@ -340,19 +341,15 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     />;
   }, [editorConfig, valueCom, editorStyle, onChangeCom]);
 
-
-
-  /** 编辑器 */
-
   return (
     <div className={handClass()} style={style}>
       {labelMemo}
-      <div className='editor-content'>
+      <div className='text-editor-content'>
         {toolbarMemo}
         {editorMemo}
       </div>
       {/* 错误提示 */}
-      <HelperText className="input-number-error-text" error={error} helperText={helperText}
+      <HelperText className="text-editor-error-text" error={error} helperText={helperText}
         hideErrorDom={hideErrorDom} />
     </div>);
 });
