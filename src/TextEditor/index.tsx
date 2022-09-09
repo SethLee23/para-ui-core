@@ -134,7 +134,7 @@ export interface TextEditorRef {
   getEditor: () => IDomEditor | null;
 }
 
-const TextEditor = (props: TextEditorProps) => {
+const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
   const {
     style,
     toolbarStyle = { borderBottom: '1px solid #ccc' },
@@ -235,13 +235,13 @@ const TextEditor = (props: TextEditorProps) => {
   }, [editor]);
 
 
-  // useImperativeHandle(ref, () => ({
-  //   getContent,
-  //   getText,
-  //   clearEditor,
-  //   setContent,
-  //   getEditor
-  // }));
+  useImperativeHandle(ref, () => ({
+    getContent,
+    getText,
+    clearEditor,
+    setContent,
+    getEditor
+  }));
 
   /** 聚焦 */
   const onFocusCom = (editor: IDomEditor) => {
@@ -321,6 +321,7 @@ const TextEditor = (props: TextEditorProps) => {
     );
   }, [label, labelSign, required, labelTooltip]);
 
+
   return (
     <div className={handClass()} style={style}>
       {labelMemo}
@@ -331,22 +332,20 @@ const TextEditor = (props: TextEditorProps) => {
           mode="default"
           style={toolbarStyle}
         />}
-        {
-          <Editor
-            defaultConfig={editorConfig}
-            value={valueCom}
-            onCreated={setEditor}
-            onChange={onChangeCom}
-            mode="default"
-            style={editorStyle}
-          />
-        }
+        {<Editor
+          defaultConfig={editorConfig}
+          value={valueCom}
+          onCreated={setEditor}
+          onChange={onChangeCom}
+          mode="default"
+          style={editorStyle}
+        />}
       </div>
       {/* 错误提示 */}
       <HelperText className="text-editor-error-text" error={error} helperText={helperText}
         hideErrorDom={hideErrorDom} />
     </div>);
-};
+});
 
 export default TextEditor;
 
