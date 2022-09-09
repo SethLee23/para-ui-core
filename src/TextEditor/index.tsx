@@ -134,7 +134,7 @@ export interface TextEditorRef {
   getEditor: () => IDomEditor | null;
 }
 
-const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
+const TextEditor = (props: TextEditorProps) => {
   const {
     style,
     toolbarStyle = { borderBottom: '1px solid #ccc' },
@@ -154,13 +154,13 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     onBlur,
     onDestroyed,
     readOnly = false,
-    autoFocus = true,
+    autoFocus = false,
     max,
     defaultValue,
     value,
     excludeKeys,
     insertKeys,
-    toolbarKeys=TOOL_BAR_CONFIG,
+    toolbarKeys = TOOL_BAR_CONFIG,
     uploadImage = {
       base64LimitSize: 2 * 1024 * 1024, // 2M,
       timeout: 15 * 1000
@@ -235,13 +235,13 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
   }, [editor]);
 
 
-  useImperativeHandle(ref, () => ({
-    getContent,
-    getText,
-    clearEditor,
-    setContent,
-    getEditor
-  }));
+  // useImperativeHandle(ref, () => ({
+  //   getContent,
+  //   getText,
+  //   clearEditor,
+  //   setContent,
+  //   getEditor
+  // }));
 
   /** 聚焦 */
   const onFocusCom = (editor: IDomEditor) => {
@@ -321,40 +321,32 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     );
   }, [label, labelSign, required, labelTooltip]);
 
-  // 工具栏
-  const toolbarMemo = useMemo(() => {
-    return <Toolbar
-      editor={editor}
-      defaultConfig={toolbarConfig}
-      mode="default"
-      style={toolbarStyle}
-    />;
-  }, [editor, toolbarConfig, toolbarStyle]);
-
-  // 编辑器
-  const editorMemo = useMemo(() => {
-    return <Editor
-      defaultConfig={editorConfig}
-      value={valueCom}
-      onCreated={setEditor}
-      onChange={onChangeCom}
-      mode="default"
-      style={editorStyle}
-    />;
-  }, [editorConfig, valueCom, editorStyle, onChangeCom]);
-
   return (
     <div className={handClass()} style={style}>
       {labelMemo}
       <div className='text-editor-content'>
-        {toolbarMemo}
-        {editorMemo}
+        {<Toolbar
+          editor={editor}
+          defaultConfig={toolbarConfig}
+          mode="default"
+          style={toolbarStyle}
+        />}
+        {
+          <Editor
+            defaultConfig={editorConfig}
+            value={valueCom}
+            onCreated={setEditor}
+            onChange={onChangeCom}
+            mode="default"
+            style={editorStyle}
+          />
+        }
       </div>
       {/* 错误提示 */}
       <HelperText className="text-editor-error-text" error={error} helperText={helperText}
         hideErrorDom={hideErrorDom} />
     </div>);
-});
+};
 
 export default TextEditor;
 
