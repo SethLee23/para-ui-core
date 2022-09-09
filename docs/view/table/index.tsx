@@ -310,25 +310,6 @@ const ParaTable: FunctionComponent = () => {
     }
 
     return (
-        <CodeBox
-            code={basicTable}
-            title={'基本'}
-            description={<div>
-                <p>1. 会根据外容器的高,自动算出最合适的条数。autoSize=false 可关闭自动算出最适合条数功能,默认是true。</p>
-                <p>2. 要想显示出那列,必须在这个 headData 每一项中增加 selected: true, 否则当前列不会显示。或者增加 showColumns=false ,则会全部显示所有的列。 </p>
-            </div>}
-        >
-            <div style={{width: '100%', height: '600px'}}>
-                <Table
-                    data={dataSource}
-                    headData={headData}
-                    operate={operate}
-                />
-            </div>
-        </CodeBox>
-    )
-
-    return (
         <div className={'paraui-table-demo'}>
             <Title name={'表格'}>代码演示</Title>
             <CodeBox

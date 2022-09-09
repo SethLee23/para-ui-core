@@ -30,6 +30,8 @@ import TableElement from "./tableElement";
 import Loading from "../Loading";
 import useGlobalProps from "../Hooks/useGlobalProps";
 import {$prefixCls} from '../GlobalContext/constant';
+import useFormatMessage from "../GlobalContext/useFormatMessage";
+import localeJson from "./lang";
 import './index.scss';
 
 // 常量配置
@@ -120,6 +122,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         beyondText = true,
         loading
     } = props;
+    const intl = useFormatMessage('Table', localeJson);
     const dayNum: number = props.expirationTime ? props.expirationTime : 7; // 过期天数
     const [pageCom, setPageCom] = useState<number | null>(props.page !== undefined ? props.page : 1); // 页数
     const [sizeCom, setSizeCom] = useState<number | null>(null); // 每页条数
@@ -381,6 +384,27 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         tableBoxScroll({target: containerRef.current})
     })
 
+    /** 处理序号 */
+    const handSerial = (arr: HeadDataProps[]) => {
+        const defaultVal: HeadDataProps = {
+            label: intl({id: 'serial'}), // 序号
+            selected: true,
+            width: props.radio || props.check || props.expandable ? 45 : 55,
+            fixed: 'left',
+            className: 'table-serial-number',
+            render: (row: any, item?: any, val?: any, index?: number, rowIndex?: number) => {
+                return Number(rowIndex) + 1;
+            }
+        }
+        if (props.serialNumber) {
+            if (typeof props.serialNumber === 'boolean') {
+                arr.unshift(defaultVal);
+            } else {
+                arr.unshift({...defaultVal, ...props.serialNumber});
+            }
+        }
+    }
+
     /** 设置size */
     const handSize = (num: number) => {
         constData.current.size = num;
@@ -488,17 +512,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 return Number(a.orderNum) - Number(b.orderNum);
             })
         }
-        headShowArr.unshift({
-            label: '序号',
-            selected: true,
-            width: 45,
-            fixed: 'left',
-            className: 'table-serial-number',
-            render: (row: any, item?: any, val?: any, index?: number, rowIndex?: number) => {
-                return Number(rowIndex) + 1;
-            }
-        })
-        handHeadDataCom(headShowArr);
+        handSerial(headShowArr); // 处理序号
+        handHeadDataCom(headShowArr); // 处理显示列宽度
         setHeadDataCom(headShowArr);
         setShowHeadList(headArr);
         constData.current.headDataJson = json;
@@ -920,8 +935,10 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const changeShowList = (headShowArr: any, bol?: boolean, item?: any) => {
         if (bol) {
             const arr: any[] = [];
-            for (let i = 0, l = showHeadList.length; i < l; i++) {
-                const item: any = showHeadList[i];
+            const arrShow = [...showHeadList];
+            handSerial(arrShow);
+            for (let i = 0, l = arrShow.length; i < l; i++) {
+                const item: any = arrShow[i];
                 if (item && item.selected) { // 当前显示字段
                     arr.push(item);
                 }
