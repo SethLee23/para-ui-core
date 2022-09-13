@@ -1,6 +1,6 @@
 import React, {FunctionComponent, useRef, useState, useEffect} from 'react';
 import CodeBox from '../../components/codeBox';
-import TextEditor, {TextEditorRef,TextEditorProps, UpLoadImgConfig, UpLoadVideoConfig} from 'src/TextEditor';
+import TextEditor, {TextEditorRef, UpLoadImgConfig, UpLoadVideoConfig} from 'src/TextEditor';
 import Title from '../../components/title';
 import {
     controltEditor,

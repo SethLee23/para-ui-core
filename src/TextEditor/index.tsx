@@ -13,6 +13,7 @@ import { TOOL_BAR_CONFIG } from './common';
 import './index.scss';
 import '@wangeditor/editor/dist/css/style.css';
 
+
 type InsertFnType = (url: string, alt: string, href: string) => void;
 
 export interface IMenuGroup {
@@ -137,7 +138,7 @@ export interface TextEditorRef {
 const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
   const {
     style,
-    toolbarStyle = { borderBottom: '1px solid #ccc' },
+    toolbarStyle = {},
     editorStyle = { height: '300px', overflowY: 'hidden' },
     hideErrorDom,
     className,
