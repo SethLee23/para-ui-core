@@ -6,10 +6,11 @@
 import React, { useState, useEffect, forwardRef, useImperativeHandle, ReactNode, useMemo } from 'react';
 import Label, { LabelTooltipProps } from "../Label";
 import { Editor, Toolbar } from '@wangeditor/editor-for-react';
-import { IDomEditor, IEditorConfig, IToolbarConfig } from '@wangeditor/editor';
+import { IDomEditor, IEditorConfig, IToolbarConfig, i18nChangeLanguage } from '@wangeditor/editor';
 import HelperText, { HelperTextDetailProps } from "../HelperText";
 import { $prefixCls } from '../GlobalContext/constant';
 import { TOOL_BAR_CONFIG } from './common';
+import { UUID } from '@paraview/lib';
 import './index.scss';
 import '@wangeditor/editor/dist/css/style.css';
 
@@ -111,6 +112,8 @@ export interface TextEditorProps extends HelperTextDetailProps {
   uploadImage?: Partial<UpLoadImgConfig>;
   /** 上传视频配置 */
   uploadVideo?: Partial<UpLoadVideoConfig>;
+  /** 国际化 */
+  in18?:'en'|'zh-CN'
   /** 改变事件 */
   onChange?: (value: string, text: string) => void;
   /** 失去焦点 */
@@ -157,13 +160,14 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     readOnly = false,
     autoFocus = false,
     max,
+    in18,
     defaultValue,
     value,
     excludeKeys,
     insertKeys,
     toolbarKeys = TOOL_BAR_CONFIG,
     uploadImage = {
-      base64LimitSize: 2 * 1024 * 1024, // 2M,
+      base64LimitSize: 5 * 1024 * 1024, // 5M,
       timeout: 15 * 1000
     },
     uploadVideo = {
@@ -177,6 +181,68 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
   // 编辑器内容
   const [valueCom, setValueCom] = useState<string | undefined>(''); // 组件值
 
+  // 强制更新ToolBar变量
+  const [toolBarKey, setToolBarKey] = useState<string>(UUID);
+
+  /** 聚焦 */
+  const onFocusCom = (editor: IDomEditor) => {
+    onFocus && onFocus(editor);
+  };
+
+  /** 失去焦点 */
+  const onBlurCom = (editor: IDomEditor) => {
+    onBlur && onBlur(editor);
+  };
+
+  /** 销毁钩子 */
+  const onDestroyedCom = (editor: IDomEditor) => {
+    onDestroyed && onDestroyed(editor);
+  };
+
+
+  /** 改变事件 */
+  const onChangeCom = (editor: IDomEditor) => {
+    if (props.value === undefined) setValueCom(editor.getHtml());
+    onChange && onChange(editor.getHtml(), editor.getText());
+  };
+
+
+  // 工具栏配置
+  const toolbarConfig: Partial<IToolbarConfig> = {
+    excludeKeys,
+    toolbarKeys,
+    insertKeys
+  };
+
+  // 编辑器配置
+  const editorConfig: Partial<IEditorConfig> = {
+    placeholder: placeholder,
+    onFocus: onFocusCom,
+    onBlur: onBlurCom,
+    onDestroyed: onDestroyedCom,
+    readOnly: readOnly,
+    autoFocus,
+    maxLength: max,
+    MENU_CONF: {
+      uploadImage: {
+        ...uploadImage,
+        server
+      },
+      uploadVideo: {
+        ...uploadVideo,
+        server
+      }
+    }
+  };
+
+  // 检测工具栏变化销毁组件重新render
+  useEffect(() => {
+    if(in18){
+      console.log(in18)
+      i18nChangeLanguage(in18)
+    }
+    setToolBarKey(Math.random().toString(36).slice(-8));
+  }, [excludeKeys, toolbarKeys, insertKeys,in18]);
 
   // 非受控组件赋值
   useEffect(() => {
@@ -225,7 +291,6 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     return editor;
   };
 
-
   // 销毁 editor
   useEffect(() => {
     return () => {
@@ -243,54 +308,6 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     setContent,
     getEditor
   }));
-
-  /** 聚焦 */
-  const onFocusCom = (editor: IDomEditor) => {
-    onFocus && onFocus(editor);
-  };
-
-  /** 失去焦点 */
-  const onBlurCom = (editor: IDomEditor) => {
-    onBlur && onBlur(editor);
-  };
-
-  /** 销毁钩子 */
-  const onDestroyedCom = (editor: IDomEditor) => {
-    onDestroyed && onDestroyed(editor);
-  };
-  // 工具栏配置
-  const toolbarConfig: Partial<IToolbarConfig> = {
-    excludeKeys,
-    toolbarKeys,
-    insertKeys
-  };
-
-  // 编辑器配置
-  const editorConfig: Partial<IEditorConfig> = {
-    placeholder: placeholder,
-    onFocus: onFocusCom,
-    onBlur: onBlurCom,
-    onDestroyed: onDestroyedCom,
-    readOnly: readOnly,
-    autoFocus,
-    maxLength: max,
-    MENU_CONF: {
-      uploadImage: {
-        ...uploadImage,
-        server
-      },
-      uploadVideo: {
-        ...uploadVideo,
-        server
-      }
-    }
-  };
-
-  /** 改变事件 */
-  const onChangeCom = (editor: IDomEditor) => {
-    if (props.value === undefined) setValueCom(editor.getHtml());
-    onChange && onChange(editor.getHtml(), editor.getText());
-  };
 
   /**
   * 处理class
@@ -331,6 +348,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
           editor={editor}
           defaultConfig={toolbarConfig}
           mode="default"
+          key={toolBarKey}
           style={toolbarStyle}
         />}
         {<Editor

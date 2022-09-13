@@ -134,6 +134,11 @@ const apiData: RowsData = [
         type: 'UpLoadVideoConfig',
     },
     {
+        name: 'in18',
+        desc: '国际化',
+        type: 'en|zh-CN',
+    },
+    {
         name: 'onChange',
         desc: '编辑器内容改变事件',
         type: '(value: string, text: string) => void;',
