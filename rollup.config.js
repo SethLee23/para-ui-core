@@ -125,7 +125,9 @@ export default [
             'rc-notification',
             'rc-collapse',
             'rc-input-number',
-            'rc-tabs'
+            'rc-tabs',
+            '@wangeditor/editor',
+            '@wangeditor/editor-for-react'
         ],
     },
 ]
