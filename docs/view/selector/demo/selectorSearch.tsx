@@ -25,7 +25,6 @@ const SelectorSearch: FunctionComponent = () => {
         return item;
     }
 
-
     /** 渲染详情 */
     const detailRender = async (item: SelectorAnyJson) => {
         await Delay(1000);
@@ -68,8 +67,11 @@ const SelectorSearch: FunctionComponent = () => {
                     value={val}
                     ctx={'demo'}
                     url={'/selector/lazy/pagination/list'}
+                    nodeMode={"leaf"}
                     isLazy={true}
                     pagination={true}
+                    //size={3}
+                    //showbreadcrumbsHead={false}
                     breadcrumbsHead={{
                         label: '上海派拉',
                         value: ''
