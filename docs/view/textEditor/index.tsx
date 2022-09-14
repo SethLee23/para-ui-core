@@ -1,6 +1,6 @@
 import React, {FunctionComponent, useRef, useState, useEffect} from 'react';
 import CodeBox from '../../components/codeBox';
-import TextEditor, {TextEditorRef,TextEditorProps, UpLoadImgConfig, UpLoadVideoConfig} from 'src/TextEditor';
+import TextEditor, {TextEditorRef, UpLoadImgConfig, UpLoadVideoConfig} from 'src/TextEditor';
 import Title from '../../components/title';
 import {
     controltEditor,
@@ -23,6 +23,8 @@ const ParaEditor: FunctionComponent = () => {
     const handleChange2 = (value:string,text:string) => {
         setValue2(value)
     }
+
+
 
     const uploadImage: Partial<UpLoadImgConfig> = {
         base64LimitSize: 5 * 1024 // 超过5kb的图片上传到服务器

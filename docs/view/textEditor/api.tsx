@@ -1,6 +1,6 @@
 /**
- * @author linhd
- * @date 2022/2/14 2:04 PM
+ * @author xh
+ * @date 2022/9/13 3:05 PM
  * @description api
  */
 import { RowsData } from '../../components/apiTable';
@@ -132,6 +132,11 @@ const apiData: RowsData = [
         name: 'uploadVideo',
         desc: '上传视频配置',
         type: 'UpLoadVideoConfig',
+    },
+    {
+        name: 'in18',
+        desc: '国际化',
+        type: 'en|zh-CN',
     },
     {
         name: 'onChange',
