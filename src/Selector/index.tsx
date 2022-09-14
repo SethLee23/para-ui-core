@@ -8,7 +8,7 @@ import {
     SelectorFieldConfigProps,
     SelectorProps,
     SelectorAnyJson,
-    SelectorConstData, BreadcrumbsListItem
+    SelectorConstData, BreadcrumbsListItem, SearchFuncProps, SearchReqDataProps
 } from './interface';
 import SelectorMain from './selectorMain';
 import SelectorData from './selectorData';
@@ -52,6 +52,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         isLazy = false,
         isAllCheck = true,
         disabled,
+        disabledChild,
         detail,
         detailRender,
         backDataFieldConfig,
@@ -80,6 +81,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
     const [searchLoading, setSearchLoading] = useState<boolean>(false); // 搜索loading
     const [searchVal, setSearchVal] = useState<{ val: string }>({val: ''}); // 搜索值
     const [searchList, setSearchList] = useState<SelectorAnyJson[]>([]); // 搜索数据
+    const [searchLoadMore, setSearchLoadMore] = useState<boolean>(false); // 是否显示搜索的加载更多按钮
     const [loadingCom, setLoadingCom] = useState<boolean>(true);
     const [refreshCom, setRefreshCom] = useState<number>();
     const constData: React.MutableRefObject<SelectorConstData> = useRef<SelectorConstData>({
@@ -112,7 +114,15 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         /** 搜索值 */
         searchVal: '',
         /** 搜索点了下级,记录搜索前的面包屑,null说明没有储存过 */
-        beforeSearchBreadcrumbs: null
+        beforeSearchBreadcrumbs: null,
+        /** 搜索配置 */
+        searchConfig: {
+            page: 1,
+            size: 10,
+            reqId: Math.random().toString(),
+            /** 当前页数据源 本地数据为当前页所有的数据,请求数据为当前展示的数据 */
+            currentSourceData: []
+        }
     }) // 常量
 
     constData.current.reqParams.size = size;
@@ -299,33 +309,29 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
     }
 
     /** 请求 */
-    const handReq = async (obj: any) => {
+    const handReq = async (obj: ReqFuncProps) => {
         setLoadingCom(true);
         const {data, err}: any = await reqFunc(obj);
         if (err) {
             setLoadingCom(false);
-            // cancel的接口不清除上次展示的数据
-            if (!err.__CANCEL__) {
-                if (constData.current.reqParams.isLazy) {
-                    // 懒加载
-                    if (constData.current.reqParams.pagination) {
-                        // 分页 第一页不处理
-                        if (constData.current.page !== 1) constData.current.page = constData.current.page - 1;
-                    } else {
-                        // 不分页 必须返回平铺的数组
-
-                    }
+            if (constData.current.reqParams.isLazy) {
+                // 懒加载
+                if (constData.current.reqParams.pagination) {
+                    // 分页 第一页不处理
+                    if (constData.current.page !== 1) constData.current.page = constData.current.page - 1;
                 } else {
-                    // 不是懒加载 只请求一次
+                    // 不分页 必须返回平铺的数组
 
                 }
+            } else {
+                // 不是懒加载 只请求一次
             }
             return;
         }
         if (props.requestCallback) {
             props.requestCallback(data, (handData: any) => {
                 setLoadingCom(false);
-                handReqData(data);
+                handReqData(handData);
             })
             return;
         }
@@ -569,7 +575,12 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
     }
 
     /** 点击查看更多 */
-    const onLoadCom = () => {
+    const onLoadCom = (isSearch?: boolean) => {
+        if (isSearch) { // 搜索
+            constData.current.searchConfig.page = constData.current.searchConfig.page + 1;
+            reqSearch();
+            return;
+        }
         constData.current.page = constData.current.page + 1;
         setRefreshCom(Math.random());
     }
@@ -658,6 +669,87 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         handInitCurrent();
     }
 
+    /** 处理搜索的请求 */
+    const handSearchData = (resultData: any) => {
+        if (constData.current.reqParams.pagination) {
+            // 分页
+            const result = resultData.data || {};
+            const arr = result.list || [];
+            const total = result.total;
+            const arrHand = convertTree(arr, true, true);
+            const currentD = [...constData.current.searchConfig.currentSourceData, ...arrHand];
+            constData.current.searchConfig.currentSourceData = currentD;
+            setSearchList(currentD);
+            if (constData.current.searchConfig.page * constData.current.searchConfig.size >= total) {
+                setSearchLoadMore(false);
+            } else {
+                setSearchLoadMore(true);
+            }
+        } else {
+            // 不分页 必须返回平铺的数组
+            const arr = resultData.data || [];
+            const treeData = convertTree(arr, true, true);
+            constData.current.currentSourceData = treeData;
+            setSearchList(treeData);
+        }
+    }
+
+    /** 处理搜索接口 */
+    const handReqSearchResult = (result: SearchReqDataProps) => {
+        const {data, err} = result;
+        if (err) {
+            setSearchLoading(false);
+            if (constData.current.reqParams.pagination) {
+                // 分页 第一页不处理
+                if (constData.current.searchConfig.page !== 1)
+                    constData.current.searchConfig.page = constData.current.searchConfig.page - 1;
+            }
+            return;
+        }
+        if (props.requestCallback) {
+            props.requestCallback(data, (handData: any) => {
+                setSearchLoading(false);
+                handSearchData(handData);
+            }, true)
+            return;
+        }
+        setSearchLoading(false);
+        handSearchData(data);
+    }
+
+    /** 搜索请求 */
+    const reqSearch = async () => {
+        if (onSearch) {
+            setSearchLoading(true);
+            const reqParams: SearchFuncProps = {}
+            if (constData.current.reqParams.pagination) {
+                reqParams.size = constData.current.searchConfig.size;
+                reqParams.page = constData.current.searchConfig.page;
+            }
+            const result = await onSearch(constData.current.searchVal, reqParams);
+            handReqSearchResult(result);
+            return;
+        }
+        let obj: ReqFuncProps = {
+            method,
+            url: props.url || '',
+            ctx,
+            uuid: constData.current.reqId,
+            data: {
+                searchKey: constData.current.searchVal,
+                ...props.params
+            }
+        }
+        if (constData.current.reqParams.pagination) {
+            obj.data.size = constData.current.searchConfig.size;
+            obj.data.page = constData.current.searchConfig.page;
+        }
+        obj = props.paramsCallback ? props.paramsCallback(obj, true) : obj;
+        setSearchLoadMore(true);
+        const result = await reqFunc(obj);
+        handReqSearchResult(result as SearchReqDataProps)
+    }
+
     /** 搜索回调
      * @param bol 搜索框为空的情况下,触发搜索
      * */
@@ -677,13 +769,9 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             }
             return;
         }
-        if (onSearch) {
-            setSearchLoading(true);
-            const result = await onSearch(val);
-            const arr = convertTree(result || [], false, true);
-            setSearchList(arr);
-            setSearchLoading(false);
-        }
+        constData.current.searchConfig.page = 1;
+        constData.current.searchConfig.currentSourceData = [];
+        reqSearch();
     }
 
     /** 删除数据 */
@@ -761,7 +849,9 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 searchLoading={searchLoading}
                 searchVal={searchVal}
                 disabled={disabled}
+                disabledChild={disabledChild}
                 loading={loadingCom}
+                searchLoadMore={searchLoadMore}
                 searchList={searchList}
                 breadcrumbs={breadcrumbs}
                 breadcrumbsSeparator={breadcrumbsSeparator}

@@ -6,8 +6,8 @@
 import React, {FunctionComponent, useState} from 'react';
 import Selector from 'src/Selector';
 import CodeBox from '../../../components/codeBox';
-import {SelectorReqLazyPaginationDemo} from '../codeString';
-import {SelectorAnyJson} from "../../../../src/Selector/interface";
+import {SelectorSearchDemo} from '../codeString';
+import {SearchFuncProps, SelectorAnyJson} from "../../../../src/Selector/interface";
 import {Delay, Get} from "@paraview/lib";
 
 const SelectorSearch: FunctionComponent = () => {
@@ -32,28 +32,26 @@ const SelectorSearch: FunctionComponent = () => {
     }
 
     /** 搜索事件 */
-    const onSearch = async (val: string) => {
-        const {data, err} = await Get({
+    const onSearch = async (val: string, param: SearchFuncProps) => {
+        const result: any = await Get({
             url: '/selector/lazy/pagination/list',
             ctx: 'demo',
             params: {
                 parentId: val
             }
         })
-        if (err) return [];
-        return data.data.list;
+        return result;
     }
 
     return (
         <CodeBox
-            code={SelectorReqLazyPaginationDemo}
-            title={'远程数据懒加载分页'}
+            code={SelectorSearchDemo}
+            title={'远程数据自带搜索'}
             description={
                 <div>
-                    <p>1. 远程数据懒加载必须传入 isLazy=true 来告诉组件是懒加载。</p>
-                    <p>2. 懒加载如果需要下级,必须通过 handNodeInfo 修改里面的item.child来告诉组件这一条数据是否具有下级。</p>
-                    <p>3. 可以通过 params 来增加请求参数。</p>
-                    <p>4. 可以结合本地数据的列子观看。</p>
+                    <p>1. 默认搜索会取url做搜索地址, 搜索值为searchKey</p>
+                    <p>2. 可以通过 paramsCallback 来修改请求参数</p>
+                    <p>3. 可以通过 onSearch 自定义搜索 </p>
                 </div>
             }
         >
@@ -70,8 +68,6 @@ const SelectorSearch: FunctionComponent = () => {
                     nodeMode={"leaf"}
                     isLazy={true}
                     pagination={true}
-                    //size={3}
-                    //showbreadcrumbsHead={false}
                     breadcrumbsHead={{
                         label: '上海派拉',
                         value: ''
@@ -79,20 +75,10 @@ const SelectorSearch: FunctionComponent = () => {
                     handNodeInfo={handNodeInfo}
                     detail={true}
                     detailRender={detailRender}
-                    groupType={[
-                        {
-                            label: '组织',
-                            value: 'org'
-                        },
-                        {
-                            label: '用户',
-                            value: 'user'
-                        }
-                    ]}
                     search={true}
                     searchTrigger={"onEnter"}
                     selectMode={"check"}
-                    onSearch={onSearch}
+                    //onSearch={onSearch}
                     onChange={onchange}
                 />
             </div>

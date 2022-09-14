@@ -4,5 +4,7 @@ export default {
     seeMore: 'See more',
     selected: 'Selected',
     pleaseEnter: 'Please enter',
-    searchResult: 'Search result'
+    searchResult: 'Search result',
+    detail: 'Details',
+    child: 'Level'
 }
