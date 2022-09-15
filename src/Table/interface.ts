@@ -38,7 +38,7 @@ export interface HeadDataProps {
     /** 是否排序 */
     sort?: boolean;
     /** 渲染函数 (跟表格tableCell参数互斥) */
-    render?: (row: any, item?: any, val?: any, index?: number) => ReactNode;
+    render?: (row: any, item?: any, val?: any, index?: number, rowIndex?: number) => ReactNode;
     /** 渲染操作列按钮 */
     operateBtnRender?: (item: any) => OperateBtnProps;
     /** 对齐方式 */
@@ -194,7 +194,9 @@ export interface TableProps extends TableHeadBodyPublicProps {
         [name: string]: true | false | null
     };
     /** 超出内容显示文字还是dom */
-    beyondText?: boolean,
+    beyondText?: boolean;
+    /** 是否显示序号 true显示 HeadDataProps配置详情,跟配置列一样 */
+    serialNumber?: boolean | HeadDataProps;
     /** 是否过滤 */
     filter?: boolean;
     /** 排序 多个/单个 */
@@ -202,7 +204,7 @@ export interface TableProps extends TableHeadBodyPublicProps {
     /** 处理请求参数 */
     paramsCallback?: (data: any, cb: (handObj: ReqProps) => void) => void;
     /** 用来格式化内容 */
-    formatter?: (row: any, item: any, val: any, index: number) => ReactNode;
+    formatter?: (row: any, item: any, val: any, index: number, rowIndex: number) => ReactNode;
     /** 用来计算表格行数 */
     lineHeight?: number;
     /** 表格每列没设置宽度的默认宽度, 默认80 */

@@ -1,6 +1,6 @@
 /**
- * @author linhd
- * @date 2022/2/14 2:04 PM
+ * @author xh
+ * @date 2022/9/13 3:05 PM
  * @description 源码字符串
  */
 export const controltEditor = `

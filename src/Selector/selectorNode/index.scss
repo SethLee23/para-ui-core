@@ -239,7 +239,17 @@
 
     // 分支 / 叶子 公用
     & > .selector-node-right {
+      & > .lower-child {
+        cursor: not-allowed;
+        color: $D3;
+      }
+    }
+  }
 
+  // 禁用下级
+  &.#{$prefixCls}-selector-node-disabled-child {
+    // 分支 / 叶子 公用
+    & > .selector-node-right {
       & > .lower-child {
         cursor: not-allowed;
         color: $D3;

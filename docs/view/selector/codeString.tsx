@@ -986,7 +986,7 @@ const clickSearch = (evt: React.MouseEvent, type: boolean) => {
 const onSearch = async (val: string) => {
     console.log(val);
     await Delay(1000);
-    return data1;
+    return {data: {data: data1}};
 }
 
 /** 点击分组 */
@@ -1407,7 +1407,7 @@ const clickSearch = (evt: React.MouseEvent, type: boolean) => {
 const onSearch = async (val: string) => {
     console.log(val);
     await Delay(1000);
-    return data;
+    return {data: {data: data}};
 }
 
 /** 点击分组 */
@@ -1748,7 +1748,7 @@ const clickSearch = (evt: React.MouseEvent, type: boolean) => {
 const onSearch = async (val: string) => {
     console.log(val);
     await Delay(1000);
-    return data;
+    return {data: {data: data}};
 }
 
 /** 点击分组 */
@@ -1952,6 +1952,71 @@ const onSelect = async (item: SelectorAnyJson | SelectorAnyJson[]) => {
         search={search}
         onSearch={onSearch}
         onSelect={selectTip ? onSelect : undefined}
+        onChange={onchange}
+    />
+</div>
+`;
+
+export const SelectorSearchDemo = `
+import Selector from '@para-ui/core/Selector';
+import {SearchFuncProps, SelectorAnyJson} from '@para-ui/core/Selector/interface';
+
+const [val, setVal] = useState<any>([]);
+
+/** 改变 */
+const onchange = (val: any, node: any, rawData: any) => {
+    setVal(val);
+    console.log(val, node, rawData, 'onchange');
+}
+
+/** 处理节点信息 */
+const handNodeInfo = (item: SelectorAnyJson) => {
+    item.child = item.data.child;
+    return item;
+}
+
+/** 渲染详情 */
+const detailRender = async (item: SelectorAnyJson) => {
+    await Delay(1000);
+    return item.mainTitle;
+}
+
+/** 搜索事件 */
+const onSearch = async (val: string, param: SearchFuncProps) => {
+    const result: any = await Get({
+        url: '/selector/lazy/pagination/list',
+        ctx: 'demo',
+        params: {
+            parentId: val
+        }
+    })
+    return result;
+}
+
+<div style={{width: '100%', height: '500px'}}>
+    <Selector
+        fieldConfig={{
+            img: 'img',
+            subTitle: 'subTitle',
+            tag: 'tag'
+        }}
+        value={val}
+        ctx={'demo'}
+        url={'/selector/lazy/pagination/list'}
+        nodeMode={"leaf"}
+        isLazy={true}
+        pagination={true}
+        breadcrumbsHead={{
+            label: '上海派拉',
+            value: ''
+        }}
+        handNodeInfo={handNodeInfo}
+        detail={true}
+        detailRender={detailRender}
+        search={true}
+        searchTrigger={"onEnter"}
+        selectMode={"check"}
+        //onSearch={onSearch}
         onChange={onchange}
     />
 </div>

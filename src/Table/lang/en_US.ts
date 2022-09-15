@@ -1,5 +1,6 @@
 export default {
     empty: 'Empty',
     determine: 'Ok',
-    restoreDefault: 'Restore default'
+    restoreDefault: 'Restore default',
+    serial: 'Sort'
 }

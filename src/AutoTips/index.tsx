@@ -79,7 +79,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
                 placement={placement}
                 interactive={interactive}
                 boundariesElement={'viewport'}
-                className={$prefixCls + '-auto-tips-tooltip'}
+                overlayClassName={$prefixCls + '-auto-tips-tooltip'}
             >
                 <div className="auto-tips-content">
                     {children}
