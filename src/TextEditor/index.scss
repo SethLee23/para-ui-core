@@ -1,8 +1,24 @@
 @import "../Styles/theme";
 
 .#{$prefixCls}-text-editor {
+
   .text-editor-content {
     border: 1px solid $B6;
-    z-index: 100
+    z-index: 100;
+    border-radius: $radius;
+
+    &>div:nth-child(1) {
+      border-bottom: 1px solid $B6;
+    }
+
+    div[contenteditable=false] {
+      background-color: $B8;
+
+      &:hover {
+        border-color: $B6;
+        cursor: not-allowed;
+      }
+
+    }
   }
 }

@@ -24,6 +24,8 @@ const ParaEditor: FunctionComponent = () => {
         setValue2(value)
     }
 
+
+
     const uploadImage: Partial<UpLoadImgConfig> = {
         base64LimitSize: 5 * 1024 // 超过5kb的图片上传到服务器
     }

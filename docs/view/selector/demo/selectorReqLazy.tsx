@@ -145,7 +145,7 @@ const SelectorReqLazy: FunctionComponent = () => {
     const onSearch = async (val: string) => {
         console.log(val);
         await Delay(1000);
-        return data;
+        return {data: {data: data}};
     }
 
     /** 点击分组 */

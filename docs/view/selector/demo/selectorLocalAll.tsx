@@ -285,7 +285,7 @@ const SelectorLocal: FunctionComponent = () => {
     const onSearch = async (val: string) => {
         console.log(val);
         await Delay(1000);
-        return data1;
+        return {data: {data: data1}};
     }
 
     /** 点击分组 */

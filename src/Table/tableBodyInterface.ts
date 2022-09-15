@@ -34,7 +34,7 @@ export interface TableBodyProps extends TableHeadBodyPublicProps {
     /** 单选 - 选择 */
     selectRadio?: (event: React.ChangeEvent<HTMLInputElement>, val: any) => void;
     /** 用来格式化内容 */
-    formatter?: (row: any, item: any, val: any, index: number) => ReactNode;
+    formatter?: (row: any, item: any, val: any, index: number, rowIndex: number) => ReactNode;
     /** 加载 */
     loadState?: boolean;
     /** 加载更多 */

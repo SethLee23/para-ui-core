@@ -173,6 +173,15 @@
           }
         }
 
+        // 序号
+        & .table-serial-number {
+          & .table-header-box {
+            & .table-header-title {
+              padding-right: 0;
+            }
+          }
+        }
+
         & .table-header-box {
           height: 49px;
           line-height: 49px;

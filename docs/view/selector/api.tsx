@@ -181,6 +181,12 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'disabledChild',
+        desc: '禁用下级',
+        type: 'string[] | boolean',
+        default: 'false'
+    },
+    {
         name: 'fieldConfig',
         desc: '字段配置,对应数据字段',
         type: 'SelectorFieldConfigProps',
