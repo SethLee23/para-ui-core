@@ -172,6 +172,9 @@ export * from './Tabs';
 export { default as Tag } from './Tag';
 export * from './Tag';
 
+export { default as TextEditor } from './TextEditor';
+export * from './TextEditor';
+
 export { default as TextField } from './TextField';
 export * from './TextField';
 

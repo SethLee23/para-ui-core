@@ -29,21 +29,26 @@
         line-height: 0;
       }
 
+      // 空状态
+      & > .selector-main-list-no-data {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
       & > .selector-main-list {
         flex: 1;
-        overflow-y: auto;
+        overflow-y: hidden;
         padding-bottom: 16px;
+        display: flex;
+        flex-direction: column;
 
-        // 空状态
-        & > .selector-main-list-no-data {
-          width: 100%;
-          height: 100%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
+        // 全选
         & > .selector-all-check {
+          position: relative;
+
           & + .selector-group-title {
             &.selector-group-title-first {
               margin-top: 4px;
@@ -51,18 +56,77 @@
           }
         }
 
-        & > .selector-group-title {
-          padding: 0 12px;
-          margin-top: 24px;
-          margin-bottom: 12px;
-          font-size: 14px;
-          color: $D3;
+        // 内容
+        & > .selector-main-list-content {
+          overflow-y: hidden;
+          position: relative;
 
-          &.selector-group-title-first {
-            margin-top: 0;
+          &:before {
+            content: '';
+            position: absolute;
+            height: 36px;
+            width: 100%;
+            pointer-events: none;
+            top: 0;
+            left: 0;
+            z-index: 1;
+          }
+
+          &:after {
+            content: '';
+            position: absolute;
+            height: 36px;
+            width: 100%;
+            pointer-events: none;
+            bottom: 0;
+            left: 0;
+            z-index: 1;
+          }
+
+          // 滚动条在上
+          &.selector-main-list-scroll-top {
+            &:after {
+              box-shadow: inset 0px -10px 10px -8px rgba(0, 0, 0, 0.05);
+            }
+          }
+
+          // 滚动条在中间
+          &.selector-main-list-scroll-middle {
+            &:before {
+              box-shadow: inset 0px 10px 10px -8px rgba(0, 0, 0, 0.05);
+            }
+
+            &:after {
+              box-shadow: inset 0px -10px 10px -8px rgba(0, 0, 0, 0.05);
+            }
+          }
+
+          // 滚动条在最下面
+          &.selector-main-list-scroll-bottom {
+            &:before {
+              box-shadow: inset 0px 10px 10px -8px rgba(0, 0, 0, 0.05);
+            }
+          }
+
+          & > .selector-main-list-content-box {
+            height: 100%;
+            overflow-y: auto;
+
+            & > .selector-group-title {
+              padding: 0 12px;
+              margin-top: 24px;
+              margin-bottom: 12px;
+              font-size: 14px;
+              color: $D3;
+
+              &.selector-group-title-first {
+                margin-top: 0;
+              }
+            }
           }
         }
 
+        // 查看更多
         & > .selector-main-list-more {
           padding: 0 16px;
           cursor: pointer;
@@ -87,6 +151,33 @@
 
         & > .selector-main-list {
           padding-bottom: 16px;
+        }
+      }
+
+      // 具有全选
+      &.selector-main-content-all-check {
+        & > .selector-main-list {
+          & > .selector-main-list-content {
+            max-height: calc(100% - 36px);
+          }
+        }
+      }
+
+      // 具有加载更多
+      &.selector-main-content-load-more {
+        & > .selector-main-list {
+          & > .selector-main-list-content {
+            max-height: calc(100% - 36px);
+          }
+        }
+      }
+
+      // 具有全选 具有加载更多
+      &.selector-main-content-all-check.selector-main-content-load-more {
+        & > .selector-main-list {
+          & > .selector-main-list-content {
+            max-height: calc(100% - 36px - 36px);
+          }
         }
       }
     }

@@ -1,5 +1,20 @@
 import React, {ReactNode} from "react";
 import {EmptyProps} from "../Empty";
+import {ReqFuncProps} from "./util";
+
+/** 搜索方法 */
+export interface SearchFuncProps {
+    page?: number;
+    size?: number;
+
+    [name: string]: any
+}
+
+/** 搜索接口返回数据 */
+export interface SearchReqDataProps {
+    data?: any;
+    err?: any;
+}
 
 /** 面包屑 */
 export interface BreadcrumbsListItem {
@@ -44,6 +59,8 @@ export interface SelectorAnyJson {
 
     /** 禁用 */
     disabled?: boolean;
+    /** 禁用下级 */
+    disabledChild?: boolean;
     /** 是否可选 */
     choice?: boolean;
     /** 是否具有详情 */
@@ -68,9 +85,9 @@ export interface SelectorConstData {
     /** 浅拷贝对象 */
     jsonDataCopy: Record<string, any>;
     /** 第一层数据 */
-    oneDataList: SelectorAnyJson[],
+    oneDataList: SelectorAnyJson[];
     /** 当前页数据源 */
-    currentSourceData: SelectorAnyJson[],
+    currentSourceData: SelectorAnyJson[];
     /** 当前选中值的mapping */
     selectValueJson: Record<string, any>;
     /** 面包屑数组 */
@@ -96,6 +113,17 @@ export interface SelectorConstData {
     searchVal: string;
     /** 搜索点了下级,记录搜索前的面包屑 null说明没有储存过 */
     beforeSearchBreadcrumbs: BreadcrumbsListItem[] | null;
+    /** 搜索配置 */
+    searchConfig: {
+        /** 页码 */
+        page: number;
+        /** 每页条数 */
+        size: number;
+        /** 请求id */
+        reqId: string;
+        /** 当前页数据源 */
+        currentSourceData: SelectorAnyJson[];
+    }
 
     [name: string]: any;
 }
@@ -150,6 +178,8 @@ export interface SelectorNodeProps {
     close?: boolean;
     /** 禁用 */
     disabled?: boolean;
+    /** 禁用下级 */
+    disabledChild?: boolean;
     /** 选中 */
     checked?: boolean;
     /** 半选 */
@@ -218,12 +248,16 @@ export interface SelectorMainProps {
     detailRender?: (item: SelectorAnyJson, bol: boolean) => ReactNode;
     /** 加载更多 */
     loadMore?: boolean;
+    /** 搜索模块加载更多 */
+    searchLoadMore?: boolean;
     /** 是否全选 */
     isAllCheck?: boolean;
     /** 渲染数据 */
     list?: SelectorAnyJson[];
     /** 禁用 */
     disabled?: string[] | boolean;
+    /** 禁用下级 */
+    disabledChild?: string[] | boolean;
     /** 字段配置,对应数据字段 */
     fieldConfig?: SelectorFieldConfigProps;
     /** 选择事件 */
@@ -231,7 +265,7 @@ export interface SelectorMainProps {
     /** 点击下级 */
     onLevel?: (item: SelectorAnyJson, isSearch?: boolean) => void;
     /** 查看更多 */
-    onLoad?: () => void;
+    onLoad?: (isSearch?: boolean) => void;
     /** 点击全选 */
     onAllCheck?: (bol?: boolean) => void;
     /** 点击面包屑 */
@@ -312,7 +346,7 @@ export interface SelectorProps {
     pagination?: boolean;
     /** 一页条数 */
     size?: number;
-    /** 是否懒加载 true为全量数据 */
+    /** 是否懒加载 false为全量数据 */
     isLazy?: boolean;
     /** 请求参数 */
     params?: Record<string, any>;
@@ -346,6 +380,8 @@ export interface SelectorProps {
     isAllCheck?: boolean;
     /** 禁用 */
     disabled?: string[] | boolean;
+    /** 禁用下级 */
+    disabledChild?: string[] | boolean;
     /** 字段配置,对应数据字段 */
     fieldConfig?: SelectorFieldConfigProps;
     /** 返回数据字段配置,对应数据字段 */
@@ -355,9 +391,9 @@ export interface SelectorProps {
     /** 处理选中数据的节点信息 */
     handSelectorNodeInfo?: (item: SelectorAnyJson) => SelectorAnyJson;
     /** 处理请求参数 */
-    paramsCallback?: (data: any) => Record<string, any>;
+    paramsCallback?: (data: ReqFuncProps, isSearch?: boolean) => ReqFuncProps;
     /** 请求回调参数 requestCallback(data, cb) cb(data) 需要回调数据回来 */
-    requestCallback?: (data: any, cb: (data: any) => void) => void;
+    requestCallback?: (data: any, cb: (data: any) => void, isSearch?: boolean) => void;
     /** 选中数据标题render */
     selectDataTitleRender?: (list?: SelectorAnyJson[]) => ReactNode;
     /** 空状态属性 */
@@ -367,7 +403,7 @@ export interface SelectorProps {
      * @param val 搜索框的值
      * @return [] 返回平铺数组
      * */
-    onSearch?: (val: string) => (Promise<SelectorAnyJson[]> | SelectorAnyJson[]);
+    onSearch?: (val: string, reqParams: SearchFuncProps) => (Promise<SearchReqDataProps> | SearchReqDataProps);
     /** 选择事件 返回true不触发onChange事件
      *  item 点击数据, 全选时候的数据
      *  bol 选中/不选中

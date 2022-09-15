@@ -11,6 +11,8 @@ import Loading from '../../Loading';
 import Close from "@para-ui/icons/Close";
 import {SelectorNodeProps} from '../interface';
 import {$prefixCls} from "../../GlobalContext/constant";
+import useFormatMessage from "../../GlobalContext/useFormatMessage";
+import localeJson from "../lang";
 import './index.scss';
 
 const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeProps) => {
@@ -31,11 +33,12 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
         checked,
         indeterminate,
         disabled,
+        disabledChild,
         onLevel,
         onSelect,
         onClose
     } = props
-
+    const intl = useFormatMessage('Selector', localeJson);
     const [detailDom, setDetailDom] = useState<ReactNode>(); // 详情内容
     const [detailDomLoading, setDetailDomLoading] = useState<boolean>(false); // 详情loading
     const detailRef = useRef<any>();
@@ -49,7 +52,7 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
     /** 点击下级 */
     const onLevelBtn = (e: React.MouseEvent<HTMLSpanElement>) => {
         e.stopPropagation();
-        if (disabled) return;
+        if (disabled || disabledChild) return;
         onLevel && onLevel();
     }
 
@@ -89,8 +92,10 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
 
     /** 处理选择框 */
     const handSelectDom = () => {
-        if (selectMode === 'radio') return <Radio size={"small"} className={'selector-node-radio'} checked={checked} disabled={disabled} />;
-        if (selectMode === 'check') return <Checkbox size={"small"} className={'selector-node-check'} checked={checked} disabled={disabled}
+        if (selectMode === 'radio') return <Radio size={"small"} className={'selector-node-radio'} checked={checked}
+            disabled={disabled} />;
+        if (selectMode === 'check') return <Checkbox size={"small"} className={'selector-node-check'} checked={checked}
+            disabled={disabled}
             indeterminate={indeterminate} />;
         return null;
     }
@@ -116,7 +121,7 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
                 overlayClassName={$prefixCls + '-selector-detail'}
                 onVisibleChange={onVisibleChange}
             >
-                <span className="detail" onClick={onClickDetail}>详情</span>
+                <span className="detail" onClick={onClickDetail}>{intl({id: 'detail'})}</span>
             </Popover>
         )
     }
@@ -151,6 +156,7 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
         str += ` ${$prefixCls}-selector-node-${useCase}`;
         str += ` ${$prefixCls}-selector-node-${nodeMode}`;
         if (disabled) str += ` ${$prefixCls}-selector-node-disabled`;
+        if (disabledChild) str += ` ${$prefixCls}-selector-node-disabled-child`;
         if (className) str += ' ' + className;
         return str;
     }
@@ -172,7 +178,7 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
             <div className="selector-node-right">
                 {handDetail()}
                 {detail && child && <span className="line"></span>}
-                {child && <span className="lower-child" onClick={onLevelBtn}>下级</span>}
+                {child && <span className="lower-child" onClick={onLevelBtn}>{intl({id: 'child'})}</span>}
                 {detail && close && <span className="line"></span>}
                 {close && <span className="close" onClick={onCloseCom}><Close /></span>}
             </div>

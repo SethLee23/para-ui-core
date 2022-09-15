@@ -26,8 +26,12 @@ import {$prefixCls} from "../../GlobalContext/constant";
 import './index.scss';
 
 interface SelectorMainContentConstDataProps {
+    /** 分组信息 */
     listTypeJson: Record<string, SelectorListTypeItem>;
-    fieldConfig: SelectorFieldConfigProps
+    /** 字段配置 */
+    fieldConfig: SelectorFieldConfigProps;
+    /** 改变屏幕定时器 */
+    resizeTimer: any;
 }
 
 interface SelectorMainConstDataProps {
@@ -54,6 +58,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         breadcrumbsList = [],
         fieldConfig,
         disabled,
+        disabledChild,
         emptyProps,
         loading,
         onClickBreadcrumbs,
@@ -66,10 +71,20 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
     const [listCom, setListCom] = useState<Record<string, SelectorAnyJson[]>>({});
     const constData = useRef<SelectorMainContentConstDataProps>({
         listTypeJson: {},
-        fieldConfig: {}
+        fieldConfig: {},
+        resizeTimer: null
     });
+    const scrolltRef = useRef(null);
+    const contentRef = useRef(null);
     constData.current.listTypeJson = ArrayToObject('value', groupType);
     constData.current.fieldConfig = fieldConfig || {};
+
+    useEffect(() => {
+        changeResize();
+        return () => {
+            clearTimeout(constData.current.resizeTimer);
+        }
+    }, [])
 
     useEffect(() => {
         if (list && groupType && groupType.length > 0) {
@@ -83,6 +98,35 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
             setListCom(json);
         }
     }, [list])
+
+    /** 屏幕发生改变 */
+    const changeResize = () => {
+        clearTimeout(constData.current.resizeTimer);
+        constData.current.resizeTimer = setTimeout(() => {
+            onScroll();
+        }, 100)
+    }
+
+    /** 滚动 */
+    const onScroll = () => {
+        if (!contentRef.current || !scrolltRef.current) return;
+        const scrollBox: HTMLDivElement = scrolltRef.current;
+        const contentBox: HTMLDivElement = contentRef.current;
+        contentBox.classList.remove('selector-main-list-scroll-top', 'selector-main-list-scroll-bottom', 'selector-main-list-scroll-middle');
+        if (scrollBox.scrollHeight <= scrollBox.clientHeight) return;
+        // 滚动条初始化
+        if (scrollBox.scrollTop === 0) {
+            contentBox.classList.add('selector-main-list-scroll-top');
+            return;
+        }
+        // 滚动到底部
+        if (scrollBox.clientHeight + scrollBox.scrollTop === scrollBox.scrollHeight) {
+            contentBox.classList.add('selector-main-list-scroll-bottom');
+            return;
+        }
+        // 滚动条在中间
+        contentBox.classList.add('selector-main-list-scroll-middle');
+    }
 
     /** 判断是否全选,半选 */
     const handAllCheckFunc = () => {
@@ -130,6 +174,19 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
             }
         }
         if (item.disabled) return true;
+        return false;
+    }
+
+    /** 处理禁用下级状态 */
+    const handDisabledChild = (item: SelectorAnyJson) => {
+        if (disabledChild) {
+            if (disabledChild === true) return true;
+            if (disabledChild instanceof Array) {
+                if (item.key && disabledChild.indexOf(item.key) !== -1) {
+                    return true;
+                }
+            }
+        }
         return false;
     }
 
@@ -186,6 +243,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
             detail,
             nodeMode,
             disabled: handDisabled(item),
+            disabledChild: handDisabledChild(item),
             onLevel: () => onLevel && onLevel(item),
             onSelect: () => onSelect && onSelect(item),
             checked: handCheck(item)
@@ -299,14 +357,25 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
             )
         }
         return (
-            <>
+            <div className="selector-main-list">
                 {/* 全选 */}
                 {handAllCheck()}
                 {/* 处理节点 */}
-                {handNode()}
+                <div
+                    className="selector-main-list-content"
+                    ref={contentRef}
+                >
+                    <div
+                        className="selector-main-list-content-box"
+                        ref={scrolltRef}
+                        onScroll={onScroll}
+                    >
+                        {handNode()}
+                    </div>
+                </div>
                 {/* 查看更多 */}
                 {handLoadMore()}
-            </>
+            </div>
         )
     }
 
@@ -314,16 +383,19 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         let str: string = 'selector-main-content';
         if (className) str += ' ' + className;
         if (disabled) str += ' selector-main-content-disabled';
+        if (isAllCheck && selectMode === "check") str += ' selector-main-content-all-check';
+        if (loadMore) str += ' selector-main-content-load-more';
         return str;
     }
+
+    changeResize();
 
     return (
         <div className={handClass()}>
             {/* 面包屑 */}
             {handBreadcrumbs()}
-            <div className="selector-main-list">
-                {handContent()}
-            </div>
+            {/* 内容 */}
+            {handContent()}
         </div>
     )
 }
@@ -337,8 +409,10 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         nodeMode = 'branch',
         selectMode,
         loadMore = false,
+        searchLoadMore = false,
         isAllCheck = false,
         disabled,
+        disabledChild,
         detail,
         detailRender,
         isLazy,
@@ -450,6 +524,14 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         onLevel && onLevel(item, isSearch);
     }
 
+    /**
+     * 加载更多
+     * @param isSearch {boolean} 是否搜索
+     * */
+    const onLoadCom = (isSearch: boolean) => () => {
+        onLoad && onLoad(isSearch);
+    }
+
     /** 渲染列表 */
     const handListDom = () => {
         return (
@@ -463,6 +545,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                 loadMore={loadMore}
                 isAllCheck={isAllCheck}
                 disabled={disabled}
+                disabledChild={disabledChild}
                 detail={detail}
                 detailRender={detailRender}
                 isLazy={isLazy}
@@ -476,7 +559,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                 onClickBreadcrumbs={onClickBreadcrumbs}
                 onLevel={onLevelCom(false)}
                 onSelect={onSelect}
-                onLoad={onLoad}
+                onLoad={onLoadCom(false)}
                 onAllCheck={onAllCheck}
             />
         )
@@ -493,18 +576,20 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                 rowKey={rowKey}
                 nodeMode={nodeMode}
                 selectMode={selectMode}
-                loadMore={false}
+                loadMore={searchLoadMore}
                 isAllCheck={false}
                 disabled={disabled}
+                disabledChild={disabledChild}
                 detail={detail}
                 detailRender={detailRender}
-                isLazy={false}
+                isLazy={isLazy}
                 list={searchList}
                 groupType={(groupRange === 'search' || groupRange === 'searchList') ? groupType : undefined}
                 fieldConfig={fieldConfig}
                 loading={searchLoading}
                 onSelect={onSelect}
                 onLevel={onLevelCom(true)}
+                onLoad={onLoadCom(true)}
             />
         )
     }
