@@ -241,6 +241,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             tag: item[fieldConfigHand.tag!],
             children: [],
             disabled: false,
+            disabledChild: false,
             choice: selectMode !== undefined,
             detail: detail,
             leaf: nodeMode === 'leaf',
