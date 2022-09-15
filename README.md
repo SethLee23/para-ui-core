@@ -1,6 +1,6 @@
-## 版本: 3.0.7
+## 版本: 3.0.8
 
-     para-ui/core@3.0.7 发布
+     para-ui/core@3.0.8 发布
         【Table】增加表格序号
         【Selector】选择器修改搜索逻辑
         【AutoTips】修改超出...文字
