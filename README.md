@@ -4,6 +4,7 @@
         【Table】增加表格序号
         【Selector】选择器修改搜索逻辑
         【AutoTips】修改超出...文字
+        【Modal】z-index 修改为1500, 与弹出层一致
 
 ## 版本: 3.0.6
 
