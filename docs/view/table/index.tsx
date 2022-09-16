@@ -310,6 +310,39 @@ const ParaTable: FunctionComponent = () => {
     }
 
     return (
+        <CodeBox
+            code={filterSortTable}
+            title={'过滤与筛选'}
+            description={<div>
+                <p>1. paramsCallback 处理请求参数。</p>
+                <p>2. sortTableRadio=true 单个排序。</p>
+                <p>3. headData里面可以设置filterRadio=true 过滤单选。</p>
+            </div>}
+        >
+            {/*<div style={{width: '100%', height: '600px'}}>
+                <Table
+                    ctx={'demo'}
+                    url={'/list'}
+                    headData={headData4}
+                    sortTable={true}
+                    dragColumn={true}
+                    filter={true}
+                />
+            </div>*/}
+            <div style={{width: '100%', height: '600px'}}>
+                <Table
+                    data={dataSource}
+                    headData={headData}
+                    operate={operate}
+                    check={true}
+                    dragColumn={true}
+                    serialNumber={true}
+                />
+            </div>
+        </CodeBox>
+    )
+
+    return (
         <div className={'paraui-table-demo'}>
             <Title name={'表格'}>代码演示</Title>
             <CodeBox

@@ -9,6 +9,13 @@
   font-size: $small;
   font-weight: $normal;
 
+  // 拖动列
+  &.#{$prefixCls}-table-draggable {
+    * {
+      user-select: none !important;
+    }
+  }
+
   // 等分表格
   &.#{$prefixCls}-table-fixed-table {
     & > .table-contain {
@@ -192,7 +199,6 @@
           // 表头文字
           & > .table-header-title {
             max-width: 100%;
-            padding-right: 8px;
             display: flex;
 
             & > .table-header-title-label {
@@ -307,6 +313,7 @@
           // 存在排序
           &.table-header-box-sort {
             & > .table-header-title {
+              padding-right: 8px;
               max-width: calc(100% - 20px);
             }
           }
@@ -314,6 +321,7 @@
           // 存在筛选
           &.table-header-box-filter {
             & > .table-header-title {
+              padding-right: 8px;
               max-width: calc(100% - 20px);
             }
           }
@@ -521,6 +529,15 @@
           }
         }
       }
+    }
+
+    & > .table-pos-line {
+      position: absolute;
+      top: 0;
+      width: 1px;
+      //height: 100%;
+      background-color: $A5;
+      z-index: 1000;
     }
   }
 

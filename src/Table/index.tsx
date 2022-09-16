@@ -32,6 +32,7 @@ import useGlobalProps from "../Hooks/useGlobalProps";
 import {$prefixCls} from '../GlobalContext/constant';
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 import localeJson from "./lang";
+import {DragResultProps} from "./thElement";
 import './index.scss';
 
 // 常量配置
@@ -54,10 +55,16 @@ interface TableConstDataProps {
     historyData?: any[];
     /** 请求定时器 */
     reqTimer?: any;
-    /** 所有标头对象 */
+    /** 所有表头对象 */
     headDataJson?: any;
     /** loading定时器 */
     loadingTimer?: any;
+    /** 表头配置 */
+    headDataConfig: {
+        [name: string]: {
+            width?: number
+        }
+    }
 }
 
 const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
@@ -120,7 +127,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         className,
         style,
         beyondText = true,
-        loading
+        loading,
+        dragColumn
     } = props;
     const intl = useFormatMessage('Table', localeJson);
     const dayNum: number = props.expirationTime ? props.expirationTime : 7; // 过期天数
@@ -150,7 +158,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const containerRef: any = useRef(); // 表格内容高度
     const tableRef: any = useRef(); // 表格
     const constData = useRef<TableConstDataProps>({
-        page: props.page !== undefined ? props.page : 1
+        page: props.page !== undefined ? props.page : 1,
+        headDataConfig: {}
     }); // 存储常量
 
     constData.current.loadMoreUrl = loadMore && url; // 用来判断加载更多请求是否放在表格里面
@@ -384,27 +393,6 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         tableBoxScroll({target: containerRef.current})
     })
 
-    /** 处理序号 */
-    const handSerial = (arr: HeadDataProps[]) => {
-        const defaultVal: HeadDataProps = {
-            label: intl({id: 'serial'}), // 序号
-            selected: true,
-            width: props.radio || props.check || props.expandable ? 45 : 55,
-            fixed: 'left',
-            className: 'table-serial-number',
-            render: (row: any, item?: any, val?: any, index?: number, rowIndex?: number) => {
-                return Number(rowIndex) + 1;
-            }
-        }
-        if (props.serialNumber) {
-            if (typeof props.serialNumber === 'boolean') {
-                arr.unshift(defaultVal);
-            } else {
-                arr.unshift({...defaultVal, ...props.serialNumber});
-            }
-        }
-    }
-
     /** 设置size */
     const handSize = (num: number) => {
         constData.current.size = num;
@@ -486,6 +474,28 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         }
     }
 
+    /** 处理序号 */
+    const handSerial = (arr: HeadDataProps[]) => {
+        const defaultVal: HeadDataProps = {
+            label: intl({id: 'serial'}), // 序号
+            selected: true,
+            width: props.radio || props.check || props.expandable ? 45 : 55,
+            fixed: 'left',
+            className: 'table-serial-number',
+            name: 'table-serial-number',
+            render: (row: any, item?: any, val?: any, index?: number, rowIndex?: number) => {
+                return Number(rowIndex) + 1;
+            }
+        }
+        if (props.serialNumber) {
+            if (typeof props.serialNumber === 'boolean') {
+                arr.unshift(defaultVal);
+            } else {
+                arr.unshift({...defaultVal, ...props.serialNumber});
+            }
+        }
+    }
+
     /**
      * 初始化设置表头
      * @param arr {(HeadDataProps | HeadDataReqProps)[]} 表头数据
@@ -497,12 +507,13 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         const json: { [name: string]: HeadDataProps } = {};
         const localHead: HeadLocalStorageItem = getLocalStorageHeadCom();
         for (let i = 0, l = arr.length; i < l; i++) {
-            const item: any = arr[i];
-            if (typeof item.width === 'number') item.width += 'px';
+            const item: HeadDataProps = arr[i];
+            const name: string = item.name || '';
+            if (typeof item.width === 'number') item.width = item.width + 'px';
             if (!bol) item.orderNum = i;
             handHeadShow(item, headShowArr, localHead);
             headArr.push(item);
-            json[item.name] = item;
+            json[name] = item;
         }
         if (bol) {
             headShowArr.sort((a: HeadDataProps, b: HeadDataProps) => {
@@ -514,8 +525,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         }
         handSerial(headShowArr); // 处理序号
         handHeadDataCom(headShowArr); // 处理显示列宽度
-        setHeadDataCom(headShowArr);
-        setShowHeadList(headArr);
+        setHeadDataCom(headShowArr); // 表格当前显示列 集合本地数据
+        setShowHeadList(headArr); // 显示列下拉值 所有头部的配置
         constData.current.headDataJson = json;
     }
 
@@ -918,8 +929,11 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         }
     }
 
-    /** 改变选择列 */
-    const changeSelectHead = (arr: any[], item: any) => {
+    /**
+     * 改变选择列
+     * @param arr {HeadDataProps[]} 当前显示列
+     * */
+    const changeSelectHead = (arr: HeadDataProps[], item: any) => {
         handHeadDataCom(arr);
         setHeadDataCom(arr);
         setLocalStorageHeadCom(arr);
@@ -962,6 +976,14 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         handPage(1);
     }
 
+    /** 改变拖拽列width */
+    const changeColumnWidth = (headCell: HeadDataProps, result: DragResultProps) => {
+        const name = headCell.name || '';
+        constData.current.headDataConfig[name] = {
+            width: result.width
+        }
+    }
+
     // 表格头部memo
     const TableHeadMemo = useMemo(() => {
         return (
@@ -989,11 +1011,15 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 fixedColumn={fixedColumn}
                 posFixed={posFixed}
                 beyondText={beyondText}
+                lineWidth={lineWidth}
+                dragColumn={dragColumn}
+                changeColumnWidth={changeColumnWidth}
             />
         )
     }, [totalDataJson, showColumns, rowKey, rowData, checkJson, disabledJson, orderTypeArr,
         orderFieldArr, sortTable, filter, expandable, check, headSelectStatus, radio, align, showHeadList,
-        headDataCom, selectFilterCom, operate, onClickColumns, sortTableRadio, fixedTable, posFixed, beyondText, fixedColumn])
+        headDataCom, selectFilterCom, operate, onClickColumns, sortTableRadio, fixedTable, posFixed, beyondText, fixedColumn,
+        lineWidth, dragColumn])
 
     // 表格内容memo
     const TableBodyMemo = useMemo(() => {

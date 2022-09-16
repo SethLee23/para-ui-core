@@ -4,10 +4,15 @@
  * @description 表格头部参数
  */
 import React from 'react';
-import {TableHeadBodyPublicProps, SelectStatus} from './interface';
+import {TableHeadBodyPublicProps, SelectStatus, HeadDataProps} from './interface';
+import {DragResultProps} from "./thElement";
 
 /** 表格头部参数 */
 export interface TableHeadProps extends TableHeadBodyPublicProps {
+    /** 是否拖动列 */
+    dragColumn?: boolean;
+    /** 表格每列没设置宽度的默认宽度, 默认80 */
+    lineWidth?: number;
     /** 排序触发事件 property: 属性名 */
     onRequestSort?: (event: React.MouseEvent<unknown>, property: string) => void;
     /** 全选事件 */
@@ -24,4 +29,6 @@ export interface TableHeadProps extends TableHeadBodyPublicProps {
     selectFilter: any;
     /** 改变过滤 */
     changeFilter?: (val: any) => void;
+    /** 改变拖拽列width */
+    changeColumnWidth?: (headCell: HeadDataProps, result: DragResultProps) => void;
 }

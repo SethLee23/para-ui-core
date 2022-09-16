@@ -35,6 +35,8 @@ export interface HeadDataProps {
     name?: string;
     /** 显示名 */
     label?: string;
+    /** 是否拖拽列 */
+    drag?: boolean;
     /** 是否排序 */
     sort?: boolean;
     /** 渲染函数 (跟表格tableCell参数互斥) */
@@ -55,6 +57,8 @@ export interface HeadDataProps {
     fixed?: 'left' | 'right';
     /** 宽度 */
     width?: string | number;
+    /** 拖拽处理过得width */
+    dragWidth?: number;
     /** 超出内容显示文字还是dom */
     beyondText?: boolean;
     /** 排序,请求才有 */
@@ -197,6 +201,8 @@ export interface TableProps extends TableHeadBodyPublicProps {
     beyondText?: boolean;
     /** 是否显示序号 true显示 HeadDataProps配置详情,跟配置列一样 */
     serialNumber?: boolean | HeadDataProps;
+    /** 是否拖动列 */
+    dragColumn?: boolean;
     /** 是否过滤 */
     filter?: boolean;
     /** 排序 多个/单个 */
