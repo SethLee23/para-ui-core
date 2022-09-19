@@ -48,7 +48,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         beyondText,
         lineWidth,
         dragColumn,
-        changeColumnWidth
+        changeColumnWidth,
+        headDataConfig
     } = props;
     const [indeterminate, setIndeterminate] = useState<boolean>(false); // 半选中
     const [checked, setChecked] = useState<boolean>(false); // 选中
@@ -365,6 +366,15 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         changeColumnWidth && changeColumnWidth(headCell, result);
     }
 
+    // 获取宽度
+    const getWidth = (item: HeadDataProps): string => {
+        let w: string = (item.width as string) || '';
+        const name = item.name || '';
+        const wDrag = headDataConfig[name] && headDataConfig[name].width;
+        if (wDrag) w = wDrag + 'px';
+        return w;
+    }
+
     // 内容列memo
     const TableContentMemo = useMemo(() => {
         // 处理过滤的class
@@ -391,8 +401,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             return str;
         }
         const handStyle = (item: HeadDataProps) => {
-            let json: any = {
-                width: item.width
+            let json: React.CSSProperties = {
+                width: getWidth(item)
             };
             if (fixedColumn && item.fixed && item.width) {
                 if (item.fixed === 'left') {
@@ -470,8 +480,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 </TableCell>
             ))
         )
-    }, [headData, sortTable, filter, orderFieldArr, orderTypeArr, align, filterHead,
-        selectFilterCom, beyondText, selectFilter, fixedColumn, lineWidth, dragColumn, changeColumnWidth])
+    }, [headData, sortTable, filter, orderFieldArr, orderTypeArr, align, filterHead, selectFilterCom,
+        beyondText, selectFilter, fixedColumn, lineWidth, dragColumn, changeColumnWidth, headDataConfig])
 
     // 操作栏memo
     const TableOperateMemo = useMemo(() => {

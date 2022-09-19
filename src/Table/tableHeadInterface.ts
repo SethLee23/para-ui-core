@@ -27,6 +27,8 @@ export interface TableHeadProps extends TableHeadBodyPublicProps {
     changeShowList: (headShowArr: any, bol?: boolean, item?: any) => void;
     /** 过滤值 */
     selectFilter: any;
+    /** 表格列配置 */
+    headDataConfig: HeadDataProps;
     /** 改变过滤 */
     changeFilter?: (val: any) => void;
     /** 改变拖拽列width */

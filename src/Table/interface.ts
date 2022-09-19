@@ -57,8 +57,6 @@ export interface HeadDataProps {
     fixed?: 'left' | 'right';
     /** 宽度 */
     width?: string | number;
-    /** 拖拽处理过得width */
-    dragWidth?: number;
     /** 超出内容显示文字还是dom */
     beyondText?: boolean;
     /** 排序,请求才有 */
@@ -85,7 +83,7 @@ export interface HeadDataReqProps {
     [name: string]: any;
 }
 
-/** 固定列位置信息 */
+/** 固定列/拖拽 位置信息 */
 export interface PosFixedProps {
     /** 是否存在左边定位 */
     leftBol?: boolean;
@@ -147,7 +145,7 @@ export interface TableProps extends TableHeadBodyPublicProps {
     style?: React.CSSProperties;
     /** 表格唯一id,用来存储数据做索引 */
     tableKey?: string;
-    /** 过期时间/ 单位天 默认7天 */
+    /** 过期时间/ 单位天 默认7天 0表示永久 */
     expirationTime?: number;
     /** 记住列,默认记住 */
     rememberColumns?: boolean;
@@ -274,6 +272,8 @@ export interface HeadLocalStorageItem {
         /** true显示,false在下拉里面 */
         [name: string]: boolean;
     };
+    /** 拖拽记住的列信息 */
+    headDataConfig: HeadDataConfigProps,
     /** 存储时间 */
     storageTime: number;
     /** 过期时间 */
@@ -283,4 +283,19 @@ export interface HeadLocalStorageItem {
 /** 显示列LocalStorage */
 export interface HeadLocalStorage {
     [name: string]: HeadLocalStorageItem
+}
+
+/** 表格头部配置 */
+export interface HeadDataConfigProps {
+    [name: string]: {
+        width?: number;
+    }
+}
+
+/** 设置本地数据 */
+export interface SetLocalStorageProps {
+    headArr?: HeadDataProps[],
+    headDataConfig?: HeadDataConfigProps,
+    setFixed?: boolean,
+    setDrag?: boolean
 }

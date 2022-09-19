@@ -5,13 +5,13 @@
  */
 import React, {FunctionComponent, useEffect, useMemo, useRef, useState} from 'react';
 import {
-    Anyjson,
+    Anyjson, HeadDataConfigProps,
     HeadDataProps, HeadDataReqProps,
     HeadLocalStorageItem,
     OrderType,
     PosFixedProps,
     ReqProps,
-    SelectStatus,
+    SelectStatus, SetLocalStorageProps,
     TableProps
 } from './interface';
 import {ArrayToObject, Cancel, DeepClone, GetBrowserClass} from "@paraview/lib";
@@ -60,11 +60,7 @@ interface TableConstDataProps {
     /** loading定时器 */
     loadingTimer?: any;
     /** 表头配置 */
-    headDataConfig: {
-        [name: string]: {
-            width?: number
-        }
-    }
+    headDataConfig: HeadDataConfigProps
 }
 
 const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
@@ -111,6 +107,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         showColumns = 'inside',
         fixedTable = true,
         fixedColumn = true,
+        dragColumn = true,
         formatter,
         lineHeight = 56,
         lineWidth = 80,
@@ -127,11 +124,10 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         className,
         style,
         beyondText = true,
-        loading,
-        dragColumn
+        loading
     } = props;
     const intl = useFormatMessage('Table', localeJson);
-    const dayNum: number = props.expirationTime ? props.expirationTime : 7; // 过期天数
+    const dayNum: number = props.expirationTime ? (props.expirationTime === 0 ? 100000000 : props.expirationTime) : 7; // 过期天数
     const [pageCom, setPageCom] = useState<number | null>(props.page !== undefined ? props.page : 1); // 页数
     const [sizeCom, setSizeCom] = useState<number | null>(null); // 每页条数
     const [sizeArrCom, setSizeArrCom] = useState<number[]>(sizeArr); // 每页条数数组
@@ -154,7 +150,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const [reqId] = useState<string>(Math.random().toString());
     const [refreshCom, setRefreshCom] = useState<any>();
     const [tableMinWidth, setTableMinWidth] = useState<number>(0); // 表格最小width
-    const [posFixed, setPosFixed] = useState<PosFixedProps>({});
+    const [posFixed, setPosFixed] = useState<PosFixedProps>({}); // 固定位置
+    const [headDataConfig, setHeadDataConfig] = useState<HeadDataConfigProps>({}); // 表头配置
     const containerRef: any = useRef(); // 表格内容高度
     const tableRef: any = useRef(); // 表格
     const constData = useRef<TableConstDataProps>({
@@ -424,22 +421,34 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         return json;
     }
 
-    /** 设置本地表格列 */
-    const setLocalStorageHeadCom = (headArr: HeadDataProps[]) => {
+    /**
+     * 设置本地表格列
+     *
+     * */
+    const setLocalStorageHeadCom = (obj: SetLocalStorageProps) => {
         if (props.rememberColumns === false) return;
-        const selectHeadJson = ArrayToObject('name', headArr);
+        const localStorageData: HeadLocalStorageItem = getLocalStorageHeadCom();
         const json: HeadLocalStorageItem = {
-            headName: {},
+            headName: localStorageData.headName || {},
+            headDataConfig: localStorageData.headDataConfig || {},
             storageTime: new Date().getTime(),
             validity: dayNum * (60 * 60 * 24)
         };
-        for (let i = 0, l = showHeadList.length; i < l; i++) {
-            const item: HeadDataProps = showHeadList[i];
-            const name: string = item.name || '';
-            json.headName[name] = false;
-            if (selectHeadJson[name]) {
-                json.headName[name] = true;
+        // 设置固定列
+        if (obj.setFixed) {
+            const selectHeadJson = ArrayToObject('name', obj.headArr || []);
+            for (let i = 0, l = showHeadList.length; i < l; i++) {
+                const item: HeadDataProps = showHeadList[i];
+                const name: string = item.name || '';
+                json.headName[name] = false;
+                if (selectHeadJson[name]) {
+                    json.headName[name] = true;
+                }
             }
+        }
+        // 设置拖动列
+        if (obj.setDrag) {
+            json.headDataConfig = obj.headDataConfig || {};
         }
         setLocalStorageSelectHead(getTableHeadKey(), json);
     }
@@ -506,6 +515,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         const headArr: HeadDataProps[] = []; // 显示列列表
         const json: { [name: string]: HeadDataProps } = {};
         const localHead: HeadLocalStorageItem = getLocalStorageHeadCom();
+        constData.current.headDataConfig = localHead.headDataConfig || {};
         for (let i = 0, l = arr.length; i < l; i++) {
             const item: HeadDataProps = arr[i];
             const name: string = item.name || '';
@@ -527,6 +537,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         handHeadDataCom(headShowArr); // 处理显示列宽度
         setHeadDataCom(headShowArr); // 表格当前显示列 集合本地数据
         setShowHeadList(headArr); // 显示列下拉值 所有头部的配置
+        setHeadDataConfig({...constData.current.headDataConfig});
         constData.current.headDataJson = json;
     }
 
@@ -578,6 +589,15 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         return rightNum;
     }
 
+    // 获取宽度
+    const getWidth = (item: HeadDataProps): (string | number) => {
+        let w: string | number = item.width || '';
+        const name = item.name || '';
+        const wDrag = constData.current.headDataConfig[name] && constData.current.headDataConfig[name].width;
+        if (wDrag) w = wDrag;
+        return w;
+    }
+
     /**
      * 处理显示列宽度
      * */
@@ -602,16 +622,17 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         for (let i = 0, l = arr.length; i < l; i++) {
             const item: HeadDataProps = arr[i];
             let itemWidth: number = 0;
-            if (item.width) {
-                itemWidth = getStringInNumber(item.width);
+            const handW: string | number = getWidth(item); // 获取宽度,有拖动过后宽度,就用拖动的
+            if (handW) {
+                itemWidth = getStringInNumber(handW);
                 tableMinWidth += itemWidth;
             } else {
                 tableMinWidth += lineWidth;
             }
-            if (item.fixed === 'left' && item.width) {
+            if (item.fixed === 'left' && item.width) { // 固定列必须具有宽度
                 leftArr.push(item);
             }
-            if (item.fixed === 'right' && item.width) {
+            if (item.fixed === 'right' && item.width) { // 固定列必须具有宽度
                 rightArr.push(item);
             }
         }
@@ -622,7 +643,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             for (let i = 0, l = leftArr.length; i < l; i++) {
                 const item: HeadDataProps = leftArr[i];
                 if (item.width) {
-                    const itemWidth = getStringInNumber(item.width);
+                    const handW: string | number = getWidth(item); // 获取宽度,有拖动过后宽度,就用拖动的
+                    const itemWidth = getStringInNumber(handW);
                     item.paraui_left_width = leftOps;
                     leftOps += itemWidth;
                     // 最后一个
@@ -632,7 +654,6 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                         item.paraui_fixed_left_last = false;
                     }
                 }
-
             }
         }
         if (rightArr.length > 0) {
@@ -642,7 +663,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             for (let i = rightArr.length - 1; i >= 0; i--) {
                 const item: HeadDataProps = rightArr[i];
                 if (item.width) {
-                    const itemWidth = getStringInNumber(item.width);
+                    const handW: string | number = getWidth(item); // 获取宽度,有拖动过后宽度,就用拖动的
+                    const itemWidth = getStringInNumber(handW);
                     item.paraui_right_width = rightOps;
                     rightOps += itemWidth;
                     // 最后一个
@@ -654,8 +676,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 }
             }
         }
-        setTableMinWidth(tableMinWidth);
-        setPosFixed(posJson);
+        setTableMinWidth(tableMinWidth); // 表格最小宽度
+        setPosFixed(posJson); // 定位信息
     }
 
     /**
@@ -936,7 +958,11 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const changeSelectHead = (arr: HeadDataProps[], item: any) => {
         handHeadDataCom(arr);
         setHeadDataCom(arr);
-        setLocalStorageHeadCom(arr);
+        // 本地记住选择列
+        setLocalStorageHeadCom({
+            setFixed: true,
+            headArr: arr
+        });
         onClickColumns && onClickColumns(arr, item);
     }
 
@@ -948,6 +974,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
      */
     const changeShowList = (headShowArr: any, bol?: boolean, item?: any) => {
         if (bol) {
+            constData.current.headDataConfig = {}
+            setHeadDataConfig({}); // 重置拖拽列
             const arr: any[] = [];
             const arrShow = [...showHeadList];
             handSerial(arrShow);
@@ -982,6 +1010,13 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         constData.current.headDataConfig[name] = {
             width: result.width
         }
+        setHeadDataConfig({...constData.current.headDataConfig}); // 设置表格列配置,被拖动的width
+        handHeadDataCom([...headData]); // 重新计算表格的最小宽度
+        // 本地记住拖动列宽度
+        setLocalStorageHeadCom({
+            headDataConfig: constData.current.headDataConfig,
+            setDrag: true
+        })
     }
 
     // 表格头部memo
@@ -1013,13 +1048,14 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 beyondText={beyondText}
                 lineWidth={lineWidth}
                 dragColumn={dragColumn}
+                headDataConfig={headDataConfig}
                 changeColumnWidth={changeColumnWidth}
             />
         )
     }, [totalDataJson, showColumns, rowKey, rowData, checkJson, disabledJson, orderTypeArr,
         orderFieldArr, sortTable, filter, expandable, check, headSelectStatus, radio, align, showHeadList,
         headDataCom, selectFilterCom, operate, onClickColumns, sortTableRadio, fixedTable, posFixed, beyondText, fixedColumn,
-        lineWidth, dragColumn])
+        lineWidth, dragColumn, headDataConfig])
 
     // 表格内容memo
     const TableBodyMemo = useMemo(() => {
@@ -1121,6 +1157,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         if (loadMore) str += ` ${$prefixCls}-table-load-more`;
         if (fixedTable) str += ` ${$prefixCls}-table-fixed-table`;
         if (fixedColumn) str += ` ${$prefixCls}-table-fixed-cloumn`;
+        if (dragColumn) str += ` ${$prefixCls}-table-drag-column`;
         if (check) str += ` ${$prefixCls}-table-check`;
         if (radio) str += ` ${$prefixCls}-table-radio`;
         if (expandable) str += ` ${$prefixCls}-table-expandable`;

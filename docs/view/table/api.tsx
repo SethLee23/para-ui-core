@@ -23,7 +23,7 @@ const apiData: RowsData = [
     },
     {
         name: 'expirationTime',
-        desc: '过期时间/ 单位天 默认7天',
+        desc: '过期时间/ 单位天 默认7天 0为永久',
         type: 'number'
     },
     {
@@ -47,6 +47,12 @@ const apiData: RowsData = [
     {
         name: 'fixedColumn',
         desc: '固定列',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'dragColumn',
+        desc: '拖动列',
         type: 'boolean',
         default: 'true'
     },

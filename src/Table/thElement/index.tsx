@@ -4,10 +4,10 @@
  * @description 表格th元素
  */
 import React, {FunctionComponent, useRef} from "react";
-import './index.scss';
 import {closest, getStringInNumber} from "../util";
 import {$prefixCls} from "../../GlobalContext/constant";
 import {HeadDataProps} from "../interface";
+import './index.scss';
 
 export interface DragResultProps {
     width: number;
