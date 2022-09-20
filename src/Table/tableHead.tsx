@@ -6,7 +6,7 @@
 import React, {FunctionComponent, useEffect, useState, useMemo} from 'react';
 import TableHeadElement from './tableHeadElement';
 import TableRow from './trElement';
-import TableCell from './thElement';
+import TableCell, {DragResultProps} from './thElement';
 import Popover from '../Popover';
 import Checkbox from '../Checkbox';
 import Button from '../Button';
@@ -45,7 +45,11 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         fixedTable,
         fixedColumn,
         posFixed,
-        beyondText
+        beyondText,
+        lineWidth,
+        dragColumn,
+        changeColumnWidth,
+        headDataConfig
     } = props;
     const [indeterminate, setIndeterminate] = useState<boolean>(false); // 半选中
     const [checked, setChecked] = useState<boolean>(false); // 选中
@@ -257,6 +261,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 <TableCell
                     align="center"
                     className={handCls()}
+                    draggable={false}
                 >
                     <div className="table-header-box">
                         <Checkbox
@@ -285,7 +290,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             }
 
             return (
-                <TableCell align="center" className={handCls()}>
+                <TableCell align="center" className={handCls()} draggable={false}>
                     <div className="table-header-box"></div>
                 </TableCell>
             )
@@ -307,7 +312,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 return str;
             }
             return (
-                <TableCell align="center" className={handCls()}>
+                <TableCell align="center" className={handCls()} draggable={false}>
                     <div className="table-header-box"></div>
                 </TableCell>
             )
@@ -356,6 +361,20 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         )
     }
 
+    // 表格列拖拽放下
+    const onDragDown = (headCell: HeadDataProps) => (result: DragResultProps) => {
+        changeColumnWidth && changeColumnWidth(headCell, result);
+    }
+
+    // 获取宽度
+    const getWidth = (item: HeadDataProps): string => {
+        let w: string = (item.width as string) || '';
+        const name = item.name || '';
+        const wDrag = headDataConfig[name] && headDataConfig[name].width;
+        if (wDrag) w = wDrag + 'px';
+        return w;
+    }
+
     // 内容列memo
     const TableContentMemo = useMemo(() => {
         // 处理过滤的class
@@ -382,8 +401,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             return str;
         }
         const handStyle = (item: HeadDataProps) => {
-            let json: any = {
-                width: item.width
+            let json: React.CSSProperties = {
+                width: getWidth(item)
             };
             if (fixedColumn && item.fixed && item.width) {
                 if (item.fixed === 'left') {
@@ -416,13 +435,24 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 </Popover>
             )
         }
+        // 处理拖拽
+        const handDrag = (item: HeadDataProps) => {
+            if (item.name === 'table-serial-number') return false; // 序号不拖拽
+            if (dragColumn && item.drag !== false) return true;
+            return false;
+        }
         return (
             headData.map((headCell: HeadDataProps, index: number) => (
                 <TableCell
                     className={handCls(headCell)}
                     key={headCell.name || index}
                     align={headCell.align || align}
-                    style={handStyle(headCell)}>
+                    style={handStyle(headCell)}
+                    draggable={handDrag(headCell)}
+                    headCell={headCell}
+                    onDragDown={onDragDown(headCell)}
+                    lineWidth={lineWidth}
+                >
                     <div className={handCellClass(headCell)}>
                         <div className="table-header-title">
                             <span className="table-header-title-label">
@@ -450,7 +480,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 </TableCell>
             ))
         )
-    }, [headData, sortTable, filter, orderFieldArr, orderTypeArr, align, filterHead, selectFilterCom, beyondText, selectFilter, fixedColumn])
+    }, [headData, sortTable, filter, orderFieldArr, orderTypeArr, align, filterHead, selectFilterCom,
+        beyondText, selectFilter, fixedColumn, lineWidth, dragColumn, changeColumnWidth, headDataConfig])
 
     // 操作栏memo
     const TableOperateMemo = useMemo(() => {
@@ -482,6 +513,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     align={operate.align || align}
                     style={handStyle()}
                     className={handCls()}
+                    draggable={false}
                 >
                     <div className="table-header-box">
                         <div className="table-header-title">
@@ -556,6 +588,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         align="center"
                         className={handCls()}
                         onClick={clickShowColums}
+                        draggable={false}
                     >
                         <div className="table-header-box">
                             <Panel />

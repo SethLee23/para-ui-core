@@ -22,7 +22,7 @@
 }
 
 .#{$prefixCls}-auto-tips-tooltip {
-  & > div {
+  & .#{$rcPrefixCls}-tooltip-inner {
     max-height: calc(100vh - 25px);
     overflow: auto;
   }
