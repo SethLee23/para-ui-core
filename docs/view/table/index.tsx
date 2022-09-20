@@ -24,6 +24,7 @@ import {
     operateTable
 } from './codeString';
 import apiData, {apiHeadData} from './api';
+import DragTable from './demo/dragTable';
 import './index.scss';
 
 const ParaTable: FunctionComponent = () => {
@@ -523,6 +524,8 @@ const ParaTable: FunctionComponent = () => {
                     />
                 </div>
             </CodeBox>
+            {/* 表格拖动列 */}
+            <DragTable />
             <CodeBox
                 code={nullTable}
                 title={'空状态'}
