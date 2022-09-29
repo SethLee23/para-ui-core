@@ -13,6 +13,7 @@
   // 自定义图片
   & > .querying-image {
     line-height: 0;
+    overflow: hidden; // ie表格滚动
 
     img {
       width: 100%;
