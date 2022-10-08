@@ -18,6 +18,7 @@ import MoreOutlinedIcon from "@para-ui/icons/MoreCircle";
 import {TreeProps, TreeNodeProps, PageInfo, ICheckedKeys} from './interface';
 import Empty from "../Empty";
 import Loading from '../Loading';
+import AutoTips from "../AutoTips";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import {$prefixCls} from "../GlobalContext/constant";
@@ -144,8 +145,12 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         return (
             <span className={`${$prefixCls}-tree-title-wrapper`}
                   onMouseEnter={handleTreeNodeMEnter}
-                  onMouseLeave={handleTreeNodeMLeave}>
-                {getTitleNode()}
+                  onMouseLeave={handleTreeNodeMLeave}
+                  title={blockNode ? '' : undefined}
+            >
+                <AutoTips>
+                    {getTitleNode()}
+                </AutoTips>
                 {
                     !!showActions && (
                         <div className="sector-anchor"

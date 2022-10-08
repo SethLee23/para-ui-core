@@ -83,7 +83,7 @@ const Empty: FC<EmptyProps> = (props: EmptyProps) => {
                         {imageNode}
                     </div>
                     {des && <div className={'empty-description'}>
-                        {des}
+                        <>{des}</>
                         {refreshNode}
                     </div>}
                 </>

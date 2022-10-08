@@ -23,6 +23,7 @@
     top: 0;
     left: 0;
     transition: opacity 0.3s linear, height 0s ease 0.3s;
+    pointer-events: none;
   }
 
   & .#{$rcPrefixCls}-drawer-content-wrapper {

@@ -675,6 +675,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         return (
             <div className={treeCls}>
                 <Tree
+                    blockNode={mode === 'list'}
                     {...reqOpts}
                     {...TreeProps}
                     wrapperStyle={{position: 'static'}}
