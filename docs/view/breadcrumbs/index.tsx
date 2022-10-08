@@ -171,7 +171,7 @@ const ParaBreadcrumbs: FunctionComponent = () => {
                 code={backBreadcrumbs}
                 title={'自定义返回内容'}
                 description={<div>
-                    <p>1. 可以通过 minNum 来控制最后保留几个面包屑</p>
+                    <p>1. 可以通过 backRender 来自定义返回内容</p>
                 </div>}
             >
                 <div style={{width: '100%'}}>

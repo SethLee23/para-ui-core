@@ -15,16 +15,12 @@
   background: rgba(171, 176, 185, .12);
   text-align: center;
   cursor: pointer;
-  line-height: 23px;
   margin-top: $marginTop;
   z-index: 1;
-  display: grid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   @include animation-collapse-layout($transitionProperty);
-
-  & > svg {
-    align-self: center;
-    justify-self: center;
-  }
 }
 
 .#{$prefixCls}-collapse-layout {
@@ -104,6 +100,10 @@
     .collapse-layout-display,
     .collapse-layout-default {
       transition: width;
+    }
+
+    .collapse-layout-click {
+      flex-direction: column;
     }
   }
 

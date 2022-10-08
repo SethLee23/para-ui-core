@@ -7,6 +7,7 @@ import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {
     basicTree,
+    overflowTree,
     controlTree,
     asyncLoadTree,
     showLineTree,
@@ -48,6 +49,41 @@ const ParaTree: FunctionComponent = () => {
                     children: [{title: <span style={{color: '#3666d6'}}>custom node</span>, key: '0-0-1-0'}],
                 },
             ],
+        },
+    ];
+
+    const treeDataOverflow = [
+        {
+            title: 'parent 1parent 1parent 1parent 1parent 1parent 1parent 1',
+            key: '0-0',
+            children: [
+                {
+                    title: 'parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0',
+                    key: '0-0-0',
+                    children: [
+                        {
+                            title: 'leaf',
+                            key: '0-0-0-0',
+                        }
+                    ],
+                }
+            ]
+        },
+        {
+            title: 'parent 2',
+            key: '0-1',
+            children: [
+                {
+                    title: 'parent 2-0parent 2-0parent 2-0parent 2-0parent 2-0',
+                    key: '0-1-0',
+                    children: [
+                        {
+                            title: 'leaf',
+                            key: '0-1-0-0',
+                        }
+                    ]
+                }
+            ]
         },
     ];
 
@@ -246,6 +282,14 @@ const ParaTree: FunctionComponent = () => {
                     onCheck={onCheck}
                     treeData={treeData}
                 />
+            </CodeBox>
+            <CodeBox code={overflowTree} title={'文字溢出显示'} description={'添加 blockNode 属性，文字超出容器时鼠标悬浮显示。'}>
+                <div style={{width: 300}}>
+                    <Tree
+                        treeData={treeDataOverflow}
+                        blockNode={true}
+                    />
+                </div>
             </CodeBox>
             <CodeBox code={controlTree} title={'受控操作示例'} description={'受控操作示例。'}>
                 <Tree
