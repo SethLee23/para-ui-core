@@ -26,6 +26,13 @@ $select-tree-prefix-cls: $prefixCls + '-select-tree';
   @include paraTreeFn($tree-prefix-cls);
 
   &-node-content-wrapper {
+    overflow: hidden;
+
+    .#{$tree-prefix-cls}-title {
+      display: flex;
+      align-items: center;
+    }
+
     //加载更多
     .#{$tree-node-prefix-cls}-more-wrapper {
       color: $A5;
@@ -41,11 +48,17 @@ $select-tree-prefix-cls: $prefixCls + '-select-tree';
     }
   }
 
+  &.#{$tree-prefix-cls}-block-node .#{$tree-prefix-cls}-list-holder-inner .#{$tree-prefix-cls}-node-content-wrapper {
+    flex-grow: 0;
+    flex-shrink: 1;
+  }
+
   & &-title-wrapper {
     display: inline-flex;
     align-items: center;
     margin: 0 -6px;
     padding: 0 6px;
+    overflow: hidden;
 
     .sector-anchor {
       position: relative;

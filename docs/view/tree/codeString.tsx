@@ -56,6 +56,52 @@ const onCheck = (checkedKeys: React.Key[], info: any) => {
 />
 `;
 
+export const overflowTree = `
+import Tree from '@para-ui/core/Tree';
+
+ const treeData = [
+        {
+            title: 'parent 1parent 1parent 1parent 1parent 1parent 1parent 1',
+            key: '0-0',
+            children: [
+                {
+                    title: 'parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0',
+                    key: '0-0-0',
+                    children: [
+                        {
+                            title: 'leaf',
+                            key: '0-0-0-0',
+                        }
+                    ],
+                }
+            ]
+        },
+        {
+            title: 'parent 2',
+            key: '0-1',
+            children: [
+                {
+                    title: 'parent 2-0parent 2-0parent 2-0parent 2-0parent 2-0',
+                    key: '0-1-0',
+                    children: [
+                        {
+                            title: 'leaf',
+                            key: '0-1-0-0',
+                        }
+                    ]
+                }
+            ]
+        },
+    ];
+
+<div style={{width: 300}}>
+    <Tree
+        treeData={treeData}
+        blockNode={true}
+    />
+</div>
+`;
+
 export const controlTree = `
 import Tree from '@para-ui/core/Tree';
 
