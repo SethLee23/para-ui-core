@@ -103,7 +103,7 @@ export const Stepper: StepsType = (props) => {
             let icon: React.ReactNode = null;
             if (mode === 'number') {
                 label = item;
-                icon = IconsMap[index];
+                icon = IconsMap[index + 1];
             } else if (typeof item === 'object') {
                 label = item.label;
                 icon = item.icon;
