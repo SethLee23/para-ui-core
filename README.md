@@ -1,3 +1,17 @@
+## 版本: 3.0.13
+
+     para-ui/core@3.0.13 发布
+        【表格-Table】分页下拉浮层渲染到body
+        【日期选择框-DatePicker
+          时间选择框-TimePicker
+         下拉框-Select
+         下拉选择器-SelectorPicker
+         下拉输入-SelectInput
+         组合选择器-ComboSelect
+         气泡确认框-PopConfirm
+         弹出框-Popover
+         】以上组件弹出浮层，默认渲染到最近的祖先滚动容器，若不满足或出现其他情况，可使用 getPopupContainer 复写
+
 ## 版本: 3.0.12
 
      para-ui/core@3.0.12 发布
