@@ -7,6 +7,7 @@ import React, {FC} from 'react';
 import Tooltip from '../Tooltip';
 import {TooltipProps} from '../Tooltip/interface';
 import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
+import usePopupContainer from '../GlobalContext/usePopupContainer';
 import clsx from 'clsx';
 import './index.scss'
 
@@ -20,6 +21,8 @@ export interface PopoverProps extends TooltipProps {
 //popover
 export const Popover: FC<PopoverProps> = React.forwardRef<unknown, PopoverProps>((props, ref) => {
         const {title, content, ...restProps} = props;
+        const wrapRef = React.useRef<any>();
+        const getPopupContainer = usePopupContainer(wrapRef, props.getPopupContainer);
 
         //浮层
         const getOverlay = (prefixCls: string) => {
@@ -39,9 +42,10 @@ export const Popover: FC<PopoverProps> = React.forwardRef<unknown, PopoverProps>
                 isPopover={true}
                 prefixCls={prefixCls}
                 overlayClassName={clsx(`${$prefixCls}-popover`, props.overlayClassName)}
-                ref={ref}
+                ref={wrapRef}
                 title={getOverlay(prefixCls)}
                 transitionName={`${$rcPrefixCls}-popover-zoom-big`}
+                getPopupContainer={getPopupContainer}
             />
         );
     }

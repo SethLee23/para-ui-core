@@ -13,12 +13,14 @@ import GlobalContext from "@para-ui/core/GlobalContext";
 import Label from "../../Label";
 import HelperText from "../../HelperText";
 import {$prefixCls} from "../../GlobalContext/constant";
+import {getNearestOverflowAncestor} from "../../GlobalContext/usePopupContainer";
 
 //范围选择器
 export default function generateRangePicker<DateType>(generateConfig: GenerateConfig<DateType>): React.ComponentClass<RangePickerProps<DateType>> {
     class RangePicker extends React.Component<RangePickerProps<DateType>> {
-
         pickerRef = React.createRef<RCRangePicker<DateType>>();
+        wrapRef = React.createRef<any>();
+        popupRecord: HTMLElement | null = null;
 
         static contextType = GlobalContext;
 
@@ -32,6 +34,10 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
             if (this.pickerRef.current) {
                 this.pickerRef.current.blur();
             }
+        };
+
+        componentWillUnmount() {
+            if (this.popupRecord) this.popupRecord.style.position = '';
         };
 
         renderPicker = (locale: PickerLocale) => {
@@ -51,6 +57,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                 shortcuts,
                 ranges,
                 shortcutsPlacement = 'right',
+                getPopupContainer: customizeContainer,
                 ...restProps
             } = this.props;
             const {format, showTime, picker, use12Hours} = this.props as any;
@@ -116,9 +123,28 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                     })
                 });
             };
+            //浮层渲染容器
+            const getPopupContainer = (triggerNode: HTMLElement) => {
+                let container: HTMLElement;
+                if (!customizeContainer) {
+                    let rootNode = this.wrapRef.current;
+                    if (rootNode) {
+                        container = getNearestOverflowAncestor(rootNode);
+                    } else {
+                        container = document.body;
+                    }
+                    if (!container.style.position) {
+                        container.style.position = 'relative';
+                    }
+                    this.popupRecord = container;
+                } else {
+                    container = customizeContainer(triggerNode) || document.body;
+                }
+                return container;
+            };
 
             return (
-                <div className={clsx(`${prefixCls}-wrapper`, className)} style={style}>
+                <div ref={this.wrapRef} className={clsx(`${prefixCls}-wrapper`, className)} style={style}>
                     {renderLabel()}
                     <RCRangePicker<DateType>
                         separator={
@@ -155,6 +181,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                         direction={'ltr'}
                         dropdownClassName={dropdownCls}
                         panelRender={customPanelRender}
+                        getPopupContainer={getPopupContainer}
                     />
                     <HelperText error={error} helperText={helperText}/>
                 </div>

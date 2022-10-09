@@ -20,6 +20,7 @@ import GlobalContext from "@para-ui/core/GlobalContext";
 import Label from "../../Label";
 import HelperText from "../../HelperText";
 import {$prefixCls} from "../../GlobalContext/constant";
+import {getNearestOverflowAncestor} from "../../GlobalContext/usePopupContainer";
 
 //picker
 export default function generatePicker<DateType>(generateConfig: GenerateConfig<DateType>) {
@@ -29,6 +30,8 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
     function getPicker<InnerPickerProps extends DatePickerProps>(picker?: PickerMode, displayName?: string) {
         class Picker extends React.Component<InnerPickerProps> {
             pickerRef = React.createRef<RCPicker<DateType>>();
+            wrapRef = React.createRef<any>();
+            popupRecord: HTMLElement | null = null;
 
             constructor(props: InnerPickerProps) {
                 super(props);
@@ -48,6 +51,10 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                 }
             };
 
+            componentWillUnmount() {
+                if (this.popupRecord) this.popupRecord.style.position = '';
+            };
+
             //渲染
             renderPicker = (locale: PickerLocale) => {
                 const {
@@ -63,6 +70,7 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     label = '',
                     labelTooltip,
                     required = false,
+                    getPopupContainer: customizeContainer,
                     ...restProps
                 } = this.props;
                 const {format, showTime, use12Hours} = this.props as any;
@@ -104,8 +112,28 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     return null;
                 };
 
+                //浮层渲染容器
+                const getPopupContainer = (triggerNode: HTMLElement) => {
+                    let container: HTMLElement;
+                    if (!customizeContainer) {
+                        let rootNode = this.wrapRef.current;
+                        if (rootNode) {
+                            container = getNearestOverflowAncestor(rootNode);
+                        } else {
+                            container = document.body;
+                        }
+                        if (!container.style.position) {
+                            container.style.position = 'relative';
+                        }
+                        this.popupRecord = container;
+                    } else {
+                        container = customizeContainer(triggerNode) || document.body;
+                    }
+                    return container;
+                };
+
                 return (
-                    <div className={clsx(`${prefixCls}-wrapper`, className)} style={style}>
+                    <div ref={this.wrapRef} className={clsx(`${prefixCls}-wrapper`, className)} style={style}>
                         {renderLabel()}
                         <RCPicker<DateType>
                             ref={this.pickerRef}
@@ -136,6 +164,7 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                             components={Components}
                             direction={'ltr'}
                             dropdownClassName={clsx(restProps.dropdownClassName, use12Hours && `${prefixCls}-use12Hours`, `${$prefixCls}-scrollbar-small`)}
+                            getPopupContainer={getPopupContainer}
                         />
                         <HelperText error={error} helperText={helperText}/>
                     </div>

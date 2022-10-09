@@ -6,6 +6,7 @@
 import React, {FC} from 'react';
 import RcDropdown from 'rc-dropdown';
 import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
+import usePopupContainer from '../GlobalContext/usePopupContainer';
 import clsx from "clsx";
 import './index.scss';
 
@@ -65,58 +66,10 @@ const getDropdownOffset = (place: Placement) => {
     return offsetMap[place]?.offset ?? [0, 0];
 };
 
-function isOverflowElement(element: HTMLElement): boolean {
-    const {overflow, overflowX, overflowY} = window.getComputedStyle(element);
-    return /auto|scroll|overlay/.test(overflow + overflowY + overflowX);
-}
-
-//最近祖先元素
-function getNearestOverflowAncestor(node: Node): HTMLElement {
-    const parentNode = node.parentNode || node.ownerDocument;
-    const nodeName = parentNode?.nodeName?.toLowerCase() || '';
-
-    if (['html', 'body', '#document'].includes(nodeName)) {
-        return node?.ownerDocument?.body as HTMLElement;
-    }
-    if (parentNode instanceof window.HTMLElement && isOverflowElement(parentNode)) {
-        return parentNode;
-    }
-
-    return getNearestOverflowAncestor(parentNode as HTMLElement);
-}
-
 //dropdown
 export const Dropdown: FC<DropdownProps> = (props) => {
     const wrapRef = React.useRef<any>();
-    const popupRef = React.useRef<any>();
-
-    //浮层渲染容器
-    const getPopupContainer = (triggerNode: HTMLElement) => {
-        let container: HTMLElement;
-        if (!props.getPopupContainer) {
-            let rootNode = wrapRef.current?.getRootDomNode?.();
-            if (rootNode) {
-                container = getNearestOverflowAncestor(rootNode);
-            } else {
-                container = document.body;
-            }
-            if (!container.style.position) {
-                container.style.position = 'relative';
-            }
-            popupRef.current = container;
-        } else {
-            container = props.getPopupContainer(triggerNode) || document.body;
-        }
-
-        return container;
-    };
-
-    React.useEffect(() => {
-        return () => {
-            if (popupRef.current)
-                popupRef.current.style.position = '';
-        }
-    }, []);
+    const getPopupContainer = usePopupContainer(wrapRef, props.getPopupContainer);
 
     return (
         <RcDropdown {...props}
