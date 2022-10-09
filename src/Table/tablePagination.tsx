@@ -1,8 +1,8 @@
 /**
-* @author linhd
-* @date 2021/8/6 11:07
-* @description 表格分页
-*/
+ * @author linhd
+ * @date 2021/8/6 11:07
+ * @description 表格分页
+ */
 import React, {FunctionComponent} from 'react';
 import Pagination from '../Pagination';
 import {TablePaginationProps} from './tablePaginationInterFace';
@@ -42,6 +42,7 @@ export const TableHead: FunctionComponent<TablePaginationProps> = (props: TableP
                 currentRowsPerPage={currentRowsPerPage}
                 changePage={changePageCom}
                 changeRowsPerPage={changeRowsPerPageCom}
+                getPopupContainer={() => document.body}
             />
         </div>
     )
