@@ -72,6 +72,7 @@
       padding: 4px 30px 0 0;
       //单选
       &-single.comboselect-overflow {
+        height: 30px;
         padding: 0 30px 0 0;
         align-items: center;
         overflow: hidden;
@@ -179,6 +180,11 @@
             line-height: 24px;
           }
         }
+
+        //单选
+        &-single.comboselect-overflow {
+          height: 34px;
+        }
       }
 
       .comboselect-arrow {
@@ -200,6 +206,11 @@
             margin-bottom: 3px;
             line-height: 20px;
           }
+        }
+
+        //单选
+        &-single.comboselect-overflow {
+          height: 26px;
         }
       }
 
