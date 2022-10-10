@@ -36,6 +36,8 @@ export interface PaginationProps {
     page?: number;
     /** 跳转页数 */
     skipFunc?: (num?: number, skipValue?: number) => void;
+    /** 下拉框弹窗内容 */
+    getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
     /** 改变页数 */
     changePage?: (num?: number) => void;
     /** 改变每页行数 */
@@ -74,7 +76,8 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
         page = 1,
         skipFunc,
         changePage,
-        changeRowsPerPage
+        changeRowsPerPage,
+        getPopupContainer
     } = props;
     const {
         language,
@@ -299,10 +302,11 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
                     hideErrorDom={true}
                     onChange={clickRowsPerPage}
                     allowClear={false}
+                    getPopupContainer={getPopupContainer}
                 />
             </div>
         )
-    }, [rowsPerPageCom, currentRowsPerPageCom, language, locale]);
+    }, [rowsPerPageCom, currentRowsPerPageCom, getPopupContainer, language, locale]);
 
     /* 当前页面 */
     const CurrentPageMemo = useMemo(() => {

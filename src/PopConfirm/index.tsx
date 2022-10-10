@@ -14,6 +14,7 @@ import clsx from "clsx";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import {$prefixCls} from "../GlobalContext/constant";
+import usePopupContainer from '../GlobalContext/usePopupContainer';
 import './index.scss';
 
 //confirm type
@@ -104,10 +105,13 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
         bubble = true,
         actions,
         onClose,
+        getPopupContainer: customizeContainer,
         ...restProps
     } = props;
 
     const intl = useFormatMessage('PopConfirm', localeJson);
+    const wrapRef = React.useRef<any>();
+    const getPopupContainer = usePopupContainer(wrapRef, customizeContainer);
 
     //打开
     const [inOpen, setInOpen] = useState(false);
@@ -191,6 +195,7 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
     return (
         <Tooltip
             {...restProps}
+            ref={wrapRef}
             trigger={trigger}
             open={inOpen}
             arrow={false}
@@ -198,6 +203,7 @@ export const PopConfirm: FunctionComponent<PopConfirmProps> = (props: PopConfirm
             title={renderOverlay()}
             onVisibleChange={onVisibleChange}
             overlayClassName={clsx(`${$prefixCls}-popconfirm`, overlayClassName, className)}
+            getPopupContainer={getPopupContainer}
         >
             {children}
         </Tooltip>
