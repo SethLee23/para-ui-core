@@ -11,6 +11,7 @@
          气泡确认框-PopConfirm
          弹出框-Popover
          】以上组件弹出浮层，默认渲染到最近的祖先滚动容器，若不满足或出现其他情况，可使用 getPopupContainer 复写
+        【上传组件-Upload】ImgCrop裁剪图片时默认底色为透明
 
 ## 版本: 3.0.12
 
