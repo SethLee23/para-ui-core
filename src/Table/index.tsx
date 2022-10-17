@@ -954,15 +954,22 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     /**
      * 改变选择列
      * @param arr {HeadDataProps[]} 当前显示列
+     * @param item 当前点击项
+     * @param isRest 是否重置
      * */
-    const changeSelectHead = (arr: HeadDataProps[], item: any) => {
+    const changeSelectHead = (arr: HeadDataProps[], item: any, isRest?: boolean) => {
         handHeadDataCom(arr);
         setHeadDataCom(arr);
-        // 本地记住选择列
-        setLocalStorageHeadCom({
+        const obj: SetLocalStorageProps = {
             setFixed: true,
             headArr: arr
-        });
+        }
+        if (isRest) {
+            obj.setDrag = true;
+            obj.headDataConfig = {};
+        }
+        // 本地记住选择列
+        setLocalStorageHeadCom(obj);
         onClickColumns && onClickColumns(arr, item);
     }
 
@@ -985,7 +992,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     arr.push(item);
                 }
             }
-            changeSelectHead(arr, item);
+            changeSelectHead(arr, item, true);
             return;
         }
         headShowArr.sort((a: HeadDataProps, b: HeadDataProps) => {

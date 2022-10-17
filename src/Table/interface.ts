@@ -294,8 +294,12 @@ export interface HeadDataConfigProps {
 
 /** 设置本地数据 */
 export interface SetLocalStorageProps {
-    headArr?: HeadDataProps[],
-    headDataConfig?: HeadDataConfigProps,
-    setFixed?: boolean,
-    setDrag?: boolean
+    /** 显示列 */
+    headArr?: HeadDataProps[];
+    /** 列配置 */
+    headDataConfig?: HeadDataConfigProps;
+    /** 设置固定列 */
+    setFixed?: boolean;
+    /** 设置拖动列 */
+    setDrag?: boolean;
 }
