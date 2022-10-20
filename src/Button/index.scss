@@ -173,6 +173,7 @@
       color: $D3;
       background-color: transparent;
       border: none;
+      pointer-events: none;
 
       &:hover {
         background-color: transparent;
@@ -297,6 +298,7 @@
 
     &[disabled] {
       color: $D3;
+      pointer-events: none;
 
       &:hover {
         background-color: transparent;
