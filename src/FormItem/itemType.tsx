@@ -15,7 +15,7 @@ export interface ItemTypeProps extends FormItemProps {
     /**
      * 输入框类型
      */
-    ItemType?: formInputType
+    itemType?: formInputType
     /**
      * 状态
      */
@@ -50,7 +50,7 @@ export interface ItemTypeProps extends FormItemProps {
  * form 表单操作项 类型
  */
 const ItemType: FC<ItemTypeProps> = (props) => {
-    const { ItemType, error, placeholder, label, inputProps, name, rules, setValue, setError, backData, disabled, change } = props;
+    const { itemType, error, placeholder, label, inputProps, name, rules, setValue, setError, backData, disabled, change } = props;
     const tipsStr = placeholder || `${label}`;
     /**
      * 报错信息
@@ -93,11 +93,11 @@ const ItemType: FC<ItemTypeProps> = (props) => {
      */
     const selectType = () => {
 
-        if (ItemType && typeof ItemType !== 'string' && (!(ItemType as any).name || (ItemType as any).name === 'InputType')) {
+        if (itemType && typeof itemType !== 'string' && (!(itemType as any).name || (itemType as any).name === 'InputType')) {
             const item = { ...props, setErrorMsg, setAndValidateValue }
-            return (ItemType as any)(item);
+            return (itemType as any)(item);
         }
-        switch (ItemType) {
+        switch (itemType) {
             case 'file':
                 return <FormFile
                     {...props}
@@ -192,10 +192,10 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                     />
                 )
             default:
-                if (ItemType && typeof ItemType !== 'string') {
+                if (itemType && typeof itemType !== 'string') {
                     return (
                         <DefaultCompoments
-                            moudle={ItemType}
+                            moudle={itemType}
                             error={errorStatus}
                             placeholder={tipsStr}
                             defaultValue={backData[name]}
