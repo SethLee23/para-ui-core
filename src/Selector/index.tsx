@@ -721,7 +721,6 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
     /** 搜索请求 */
     const reqSearch = async () => {
         if (onSearch) {
-            setSearchLoading(true);
             const reqParams: SearchFuncProps = {}
             if (constData.current.reqParams.pagination) {
                 reqParams.size = constData.current.searchConfig.size;
@@ -746,7 +745,6 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             obj.data.page = constData.current.searchConfig.page;
         }
         obj = props.paramsCallback ? props.paramsCallback(obj, true) : obj;
-        setSearchLoadMore(true);
         const result = await reqFunc(obj);
         handReqSearchResult(result as SearchReqDataProps)
     }
@@ -755,6 +753,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
      * @param bol 搜索框为空的情况下,触发搜索
      * */
     const onSearchCom = async (val: string, bol: boolean) => {
+        setSearchLoading(true);
         constData.current.searchVal = val;
         if (val === '') {
             setSearchList([]);

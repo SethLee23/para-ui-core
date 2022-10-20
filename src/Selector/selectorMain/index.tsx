@@ -439,7 +439,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         onSearch
     } = props
     const intl = useFormatMessage('Selector', localeJson);
-    const [showSearch, setShowSearch] = useState<boolean>(false);
+    const [showSearch, setShowSearch] = useState<boolean>(false); // 显示搜索/
     const [searchStr, setSearchStr] = useState<string>('');
     const constData = useRef<SelectorMainConstDataProps>({
         searchTimer: null,
@@ -481,7 +481,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         constData.current.searchTimer = setTimeout(() => {
             setShowSearch(!!constData.current.searchStr);
             onSearch && onSearch(constData.current.searchStr, !!bol);
-        }, 100)
+        }, 300)
     }
 
     /** 搜索dom */
