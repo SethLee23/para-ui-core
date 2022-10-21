@@ -118,6 +118,51 @@ const ParaTree: FunctionComponent = () => {
         }
     ];
 
+    const treeDataSearch = [
+        {
+            title: '0-0',
+            key: '0-0',
+            children: [
+                {
+                    title: '0-0-0',
+                    key: '0-0-0',
+                    parentId: '0-0',
+                    children: [
+                        {title: '0-0-0-0', key: '0-0-0-0', parentId: '0-0-0'},
+                        {title: '0-0-0-1', key: '0-0-0-1', parentId: '0-0-0'},
+                        {title: '0-0-0-2', key: '0-0-0-2', parentId: '0-0-0'},
+                    ],
+                },
+                {
+                    title: '0-0-1',
+                    key: '0-0-1',
+                    children: [
+                        {title: '0-0-1-0', key: '0-0-1-0', parentId: '0-0-1'},
+                        {title: '0-0-1-1', key: '0-0-1-1', parentId: '0-0-1'},
+                        {title: '0-0-1-2', key: '0-0-1-2', parentId: '0-0-1'},
+                    ],
+                },
+                {
+                    title: '0-0-2',
+                    key: '0-0-2',
+                },
+            ],
+        },
+        {
+            title: '0-1',
+            key: '0-1',
+            children: [
+                {title: '0-1-0-0', key: '0-1-0-0', parentId: '0-1'},
+                {title: '0-1-0-1', key: '0-1-0-1', parentId: '0-1'},
+                {title: '0-1-0-2', key: '0-1-0-2', parentId: '0-1'},
+            ],
+        },
+        {
+            title: '0-2',
+            key: '0-2',
+        }
+    ];
+
     const onSelect = (selectedKeys: React.Key[], info: any) => {
         console.log('selected', selectedKeys, info);
     };
@@ -125,7 +170,7 @@ const ParaTree: FunctionComponent = () => {
     const onCheck = (checkedKeys: React.Key[], info: any) => {
         console.log('onCheck', checkedKeys, info);
     };
-
+    const treeDateSearchRef = React.useRef(treeDataSearch);
     const [expandedKeys, setExpandedKeys] = React.useState<React.Key[]>(['0-0-0', '0-0-1']);
     const [checkedKeys, setCheckedKeys] = React.useState<React.Key[]>(['0-0-0']);
     const [selectedKeys, setSelectedKeys] = React.useState<React.Key[]>([]);
@@ -177,14 +222,6 @@ const ParaTree: FunctionComponent = () => {
                 return;
             }
             setTimeout(() => {
-                // if (key === '0-0-0') {
-                //     setLoadTreeData((origin: DataNode[]) =>
-                //         updateTreeData(origin, key, []),
-                //     );
-                //     resolve();
-                //     return;
-                // }
-
                 setLoadTreeData((origin: DataNode[]) =>
                     updateTreeData(origin, key, [
                         {title: 'Child Node', key: `${key}-0`},
@@ -209,57 +246,16 @@ const ParaTree: FunctionComponent = () => {
     const onSetShowLine = (checked: boolean) => {
         setShowLine(checked ? {showLeafIcon} : false);
     };
-
-    const treeDataSearch = [
-        {
-            title: '0-0',
-            key: '0-0',
-            children: [
-                {
-                    title: '0-0-0',
-                    key: '0-0-0',
-                    parentId: '0-0',
-                    children: [
-                        {title: '0-0-0-0', key: '0-0-0-0', parentId: '0-0-0'},
-                        {title: '0-0-0-1', key: '0-0-0-1', parentId: '0-0-0'},
-                        {title: '0-0-0-2', key: '0-0-0-2', parentId: '0-0-0'},
-                    ],
-                },
-                {
-                    title: '0-0-1',
-                    key: '0-0-1',
-                    children: [
-                        {title: '0-0-1-0', key: '0-0-1-0', parentId: '0-0-1'},
-                        {title: '0-0-1-1', key: '0-0-1-1', parentId: '0-0-1'},
-                        {title: '0-0-1-2', key: '0-0-1-2', parentId: '0-0-1'},
-                    ],
-                },
-                {
-                    title: '0-0-2',
-                    key: '0-0-2',
-                },
-            ],
-        },
-        {
-            title: '0-1',
-            key: '0-1',
-            children: [
-                {title: '0-1-0-0', key: '0-1-0-0', parentId: '0-1'},
-                {title: '0-1-0-1', key: '0-1-0-1', parentId: '0-1'},
-                {title: '0-1-0-2', key: '0-1-0-2', parentId: '0-1'},
-            ],
-        },
-        {
-            title: '0-2',
-            key: '0-2',
-        }
-    ];
-
     const [value, setValue] = React.useState<string>('');
     const [valueR, setValueR] = React.useState<string>('');
-
+    const [localParam, setLocalParam] = React.useState({searchKey: 'title', searchValue: value});
+    const timerRef = React.useRef(-1);
     const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setValue(e.target.value);
+        window.clearTimeout(timerRef.current);
+        timerRef.current = window.setTimeout(() => {
+            setLocalParam({searchKey: 'title', searchValue: e.target.value});
+        }, 1000);
     };
     const onChangeR = (e: React.ChangeEvent<HTMLInputElement>) => {
         setValueR(e.target.value);
@@ -353,9 +349,13 @@ const ParaTree: FunctionComponent = () => {
                     onChange={onChange}
                     placeholder="Search"
                 />
-                <Tree treeData={treeDataSearch}
+                <Tree treeData={treeDateSearchRef.current}
                       localFilter={true}
-                      localParams={{searchKey: 'title', searchValue: value}}
+                      localParams={localParam}
+                      selectedKeys={selectedKeys}
+                      onSelect={(selectedKeys: any) => {
+                          setSelectedKeys(selectedKeys);
+                      }}
                 />
             </CodeBox>
             <CodeBox code={showActionsTree} title={'节点内置操作'} description={`showActions 可开启树节点内置操作按钮。`}>
