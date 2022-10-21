@@ -169,7 +169,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
         clearTimeout(constData.changePagination)
         constData.changePagination = setTimeout(() => {
             const current: any = refDom.current;
-            const skipDom = current.querySelector('.skip-page-memo');
+            const skipDom = current && current.querySelector('.skip-page-memo');
             // 简单模式,不存在跳转
             if (skipDom) {
                 // 复杂模式,换行了 -> 变成简单模式
