@@ -15,7 +15,8 @@ import OperateBtn, {OperateBtnProps} from '../OperateBtn';
 import Down from '@para-ui/icons/Down';
 import {Anyjson, ExpandableRow, ExpandableStatus, ExpandableRowItem, HeadDataProps} from './interface';
 import {TableBodyProps} from './tableBodyInterface';
-import {classNames} from "react-easy-crop/helpers";
+import useFormatMessage from "../GlobalContext/useFormatMessage";
+import localeJson from "./lang";
 
 export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyProps) => {
     const {
@@ -65,6 +66,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
     const [expandableRow, setExpandableRow] = useState<ExpandableRow>({}); // 当前哪行展开表格嵌套
     const [showMoreBtn, setShowMoreBtn] = useState<boolean>(true); // 加载更多
     const [disabledExpandJson, setDisabledExpand] = useState<{ [name: string]: boolean }>({}); // 禁用加减部分嵌套
+    const intl = useFormatMessage('Table', localeJson);
 
     // 默认是否展开所有
     useEffect(() => {
@@ -490,7 +492,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
             <TableRow className="more-table-row" onClick={clickMore}>
                 {/* 加载更多 */}
                 <TableCell align="center" colSpan={expandableColSpan}>
-                    {loadMoreRender ? loadMoreRender : <span className="more-btn">加载更多</span>}
+                    {loadMoreRender ? loadMoreRender : <span className="more-btn">{intl({id: 'loadMore'})}</span>}
                 </TableCell>
             </TableRow>
         )
