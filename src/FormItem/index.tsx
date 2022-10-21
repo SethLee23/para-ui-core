@@ -185,7 +185,8 @@ const FormItem: FC<FormItemProps> = (props) => {
         labelWidth,
         tips,
         label,
-        InputType,
+        itemType,
+        InputType = itemType,
         setValue,
         errorMessage,
         hideLabel,
@@ -266,7 +267,7 @@ const FormItem: FC<FormItemProps> = (props) => {
             <TypeLayout>
                 <div className={`form-edit form-edit-${name}`}>
                     {!props.children ?
-                        <ItemType setError={setError} error={!!errorMessage} ItemType={InputType}
+                        <ItemType setError={setError} error={!!errorMessage} itemType={InputType}
                             backData={backData}  {...props} setValue={setValue} />
                         :
                         props.children

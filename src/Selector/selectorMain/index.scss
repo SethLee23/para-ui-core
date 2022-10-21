@@ -36,6 +36,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        padding-bottom: 16px;
       }
 
       & > .selector-main-list {
@@ -142,9 +143,9 @@
 
       // 搜索列表
       &.selector-main-search-content {
-        position: absolute;
+        /*position: absolute;
         left: 0;
-        top: 0;
+        top: 0;*/
         width: 100%;
         height: 100%;
         background-color: white;

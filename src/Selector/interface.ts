@@ -12,7 +12,16 @@ export interface SearchFuncProps {
 
 /** 搜索接口返回数据 */
 export interface SearchReqDataProps {
-    data?: any;
+    data?: {
+        /**
+         * 分页
+         * data => {list: any[], total: number}
+         *
+         * 不分页
+         *  data => any[]
+         * */
+        data?: any;
+    };
     err?: any;
 }
 
