@@ -876,6 +876,10 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         setOrderTypeArr(orderTypeArrHand);
         constData.current.orderFieldArr = orderFieldArrHand;
         constData.current.orderTypeArr = orderTypeArrHand;
+        if (constData.current.loadMoreUrl) {
+            constData.current.historyData = [];
+            handPage(1);
+        }
         setRefreshCom(Math.random());
     };
 
