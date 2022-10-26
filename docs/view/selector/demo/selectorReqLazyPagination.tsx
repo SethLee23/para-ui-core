@@ -145,7 +145,7 @@ const SelectorReqLazyPagination: FunctionComponent = () => {
     const onSearch = async (val: string) => {
         console.log(val);
         await Delay(1000);
-        return {data: {data: data}};
+        return {data: {data: {list: data}}};
     }
 
     /** 点击分组 */

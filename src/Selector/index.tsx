@@ -672,12 +672,13 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
 
     /** 处理搜索的请求 */
     const handSearchData = (resultData: any) => {
+        const isTree = resultData.isTree;
         if (constData.current.reqParams.pagination) {
             // 分页
             const result = resultData.data || {};
             const arr = result.list || [];
             const total = result.total;
-            const arrHand = convertTree(arr, true, true);
+            const arrHand = convertTree(arr, !isTree, true); // 搜索默认不生成树
             const currentD = [...constData.current.searchConfig.currentSourceData, ...arrHand];
             constData.current.searchConfig.currentSourceData = currentD;
             setSearchList(currentD);
@@ -689,8 +690,8 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         } else {
             // 不分页 必须返回平铺的数组
             const arr = resultData.data || [];
-            const treeData = convertTree(arr, true, true);
-            constData.current.currentSourceData = treeData;
+            const treeData = convertTree(arr, !isTree, true); // 搜索默认不生成树
+            constData.current.searchConfig.currentSourceData = treeData;
             setSearchList(treeData);
         }
     }
@@ -749,6 +750,24 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         handReqSearchResult(result as SearchReqDataProps)
     }
 
+    /**
+     * 递归寻找子级
+     * */
+    const convertChild = (id: string, arr: SelectorAnyJson[]) => {
+        let arrHnad: SelectorAnyJson[] = arr;
+        const recurrence = (arrItem: SelectorAnyJson[]) => {
+            for (let i = 0, l = arrItem.length; i < l; i++) {
+                const item = arrItem[i];
+                const rowId = item[rowKey];
+                if (rowId === id) {
+                    arrHnad = item.children || [];
+                }
+            }
+        }
+        recurrence(arr);
+        return arrHnad;
+    }
+
     /** 搜索回调
      * @param bol 搜索框为空的情况下,触发搜索
      * */
@@ -762,6 +781,14 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 constData.current.breadcrumbsList = [...constData.current.beforeSearchBreadcrumbs];
                 setBreadcrumbsList([...constData.current.beforeSearchBreadcrumbs]);
                 constData.current.beforeSearchBreadcrumbs = null;
+                if (isReqLocalData) {
+                    // 本地全量数据
+                    // 搜索点过下级,修改了当前显示的数据
+                    // 从搜索恢复到正常列表, 需要从原始数据,取出当前层级对应的数据
+                    const parentId = handParentId();
+                    const arr = convertChild(parentId!, constData.current.oneDataList);
+                    constData.current.currentSourceData = arr;
+                }
                 refreshFunc();
             }
             if (bol) { // 当前页刷新

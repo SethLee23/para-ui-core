@@ -241,7 +241,7 @@
     }
 
     // 多行
-    &.text-field-multiline {
+    &.#{$prefixCls}-text-field-multiline {
       & > .text-field-content {
         & .text-field-content-within {
           & > .length-limit {
