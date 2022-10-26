@@ -228,6 +228,7 @@ const ParaTextField: FunctionComponent = () => {
                     placeholder="请输入"
                     multiline={true}
                     rows={5}
+                    disabled={true}
                     limitLength={256}
                 />
             </CodeBox>

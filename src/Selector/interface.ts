@@ -21,6 +21,11 @@ export interface SearchReqDataProps {
          *  data => any[]
          * */
         data?: any;
+        /**
+         * 接口数据是否生成树, 默认false,不生成树,平铺数据
+         * 一般用户传死数据这种情况
+         * */
+        isTree?: boolean;
     };
     err?: any;
 }
