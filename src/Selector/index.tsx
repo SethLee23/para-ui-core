@@ -759,9 +759,12 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             for (let i = 0, l = arrItem.length; i < l; i++) {
                 const item = arrItem[i];
                 const rowId = item[rowKey];
+                const arrChild = item.children || [];
                 if (rowId === id) {
-                    arrHnad = item.children || [];
+                    arrHnad = arrChild;
+                    return;
                 }
+                recurrence(arrChild);
             }
         }
         recurrence(arr);
