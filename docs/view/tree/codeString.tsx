@@ -343,6 +343,7 @@ export const localSearchTree = `
 import Tree from '@para-ui/core/Tree';
 import TextField from '@para-ui/core/TextField';
 
+//全量数据
 const treeData = [
     {
         title: '0-0',
@@ -388,10 +389,14 @@ const treeData = [
     }
 ];
 
+const treeDataSourceRef = React.useRef(treeData);  //避免重复渲染
 const [value, setValue] = React.useState<string>('');
-
+const [localParam, setLocalParam] = React.useState({searchKey: 'title', searchValue: value});
+const [selectedKeys, setSelectedKeys] = React.useState<React.Key[]>([]);
+ 
 const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setValue(e.target.value);
+    setLocalParam({searchKey: 'title', searchValue: e.target.value});
 };
 
 <TextField
@@ -399,9 +404,13 @@ const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onChange={onChange}
     placeholder="Search"
 />
-<Tree treeData={treeData}
+<Tree treeData={treeDataSourceRef.current}
       localFilter={true}
-      localParams={{searchKey: 'title', searchValue: value}}
+      localParams={localParam}
+      selectedKeys={selectedKeys}
+      onSelect={(selectedKeys: React.Key[]) => {
+          setSelectedKeys(selectedKeys);
+      }}
 />
 `;
 
