@@ -6,14 +6,16 @@
 @import "../Styles/theme";
 
 .#{$prefixCls}-popconfirm {
-  position: absolute;
-  max-width: 600px;
-  padding: 0;
-  font-size: $small;
-  color: initial;
-  background-color: $B10;
-  box-shadow: $boxShadow;
-  border-radius: $radius;
+  &.#{$prefixCls}-tooltip {
+    position: absolute;
+    max-width: 600px;
+    padding: 0;
+    font-size: $small;
+    color: initial;
+    background-color: $B10;
+    box-shadow: $boxShadow;
+    border-radius: $radius;
+  }
 
   &.#{$prefixCls}-tooltip .#{$rcPrefixCls}-tooltip-inner {
     min-width: auto;
