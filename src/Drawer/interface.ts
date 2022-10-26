@@ -1,4 +1,5 @@
 import React from "react";
+import {ButtonProps} from "../Button";
 
 /**
  * @author Hanz
@@ -80,6 +81,10 @@ export interface DrawerProps {
     onOk?: () => void;
     /** 取消回调 */
     onCancel?: () => void;
+    /** 确定按钮属性*/
+    okButtonProps?: ButtonProps;
+    /** 取消按钮属性*/
+    cancelButtonProps?: ButtonProps
 
     [name: string]: any;
 }

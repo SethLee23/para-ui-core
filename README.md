@@ -2,6 +2,7 @@
 
      para-ui/core@3.0.17 发布
         【选择器-Selector】修复本地回车搜索,回不到上一次状态
+        【抽屉-Drawer】增加okButtonProps和cancelButtonProps属性，透传给右上角按钮
 
 ## 版本: 3.0.16
 
