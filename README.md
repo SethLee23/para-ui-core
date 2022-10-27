@@ -5,6 +5,8 @@
         【抽屉-Drawer】增加okButtonProps和cancelButtonProps属性，透传给右上角按钮
         【选择器-Selector】增加刷新事件
         【折叠容器-CollaspeBox】修复默认显示时候,内容没有设置高度
+        【组合选择器-ComboSelect】修复树懒加载时清空loadedKeys
+        【树控件-Tree】增加可控loadedKeys
 
 ## 版本: 3.0.16
 
