@@ -6,7 +6,7 @@
  * @Description: 穿梭框
  * @FilePath: \para-ui-core\src\Transfer\index.tsx
  */
-import React, {useState, useEffect, useCallback} from 'react';
+import React, {useState, useEffect, useCallback,CSSProperties} from 'react';
 import clsx from "clsx";
 import {Checkbox} from '../Checkbox';
 import {Search} from '../Search';
@@ -15,6 +15,8 @@ import Button from '../Button';
 import SearchIcon from '@para-ui/icons/Search';
 import Left from "@para-ui/icons/Left";
 import Right from "@para-ui/icons/Right";
+import Up from "@para-ui/icons/Up";
+import Down from "@para-ui/icons/Down";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import {$prefixCls} from '../GlobalContext/constant';
@@ -50,7 +52,7 @@ interface ItemDataProps {
  */
 interface TransferProps {
     className?: string;
-    style?: React.CSSProperties;
+    style?: CSSProperties;
     data?: Array<ItemDataProps>;
     value?: Array<ItemDataProps>;
     onChange?: (data: Array<ItemDataProps>) => void;
@@ -227,9 +229,6 @@ export const Transfer = (props: TransferProps) => {
                         queryAll(e, 'left')
                     }}
                 />
-                <div className="count">
-                    {leftCount}/{leftData.length}
-                </div>
             </div>
             <Search
                 btnType="inside"
@@ -268,8 +267,20 @@ export const Transfer = (props: TransferProps) => {
                     })
                 }
             </div>
+            <div className='footer'>
+              <Button variant="text" onClick={()=>queryAll({target: {}},'left',)}>
+                全选
+              </Button>
+              <Button variant="text">
+                反选
+              </Button>
+              <div className="count">
+                    {leftCount}/{leftData.length}
+                </div>
+            </div>
         </div>
         <div className="moveBtn">
+            
             <Button.IconButton
                 className={'btn btn-right'}
                 variant={'outlined'}
@@ -298,6 +309,36 @@ export const Transfer = (props: TransferProps) => {
                     onMove('left')
                 }}
             >
+                <Up />
+            </Button.IconButton>
+            <Button.IconButton
+                className={'btn btn-left'}
+                variant={'outlined'}
+                disabled={actionLeftStyle !== 'on'}
+                toolTipTitle={actionLeftStyle !== 'on' ? intl({id: 'leftBtnTips'}) : ''}
+                TooltipProps={{
+                    arrow: false,
+                    placement: 'bottomRight'
+                }}
+                onClick={() => {
+                    onMove('left')
+                }}
+            >
+                <Down />
+            </Button.IconButton>
+            <Button.IconButton
+                className={'btn btn-left'}
+                variant={'outlined'}
+                disabled={actionLeftStyle !== 'on'}
+                toolTipTitle={actionLeftStyle !== 'on' ? intl({id: 'leftBtnTips'}) : ''}
+                TooltipProps={{
+                    arrow: false,
+                    placement: 'bottomRight'
+                }}
+                onClick={() => {
+                    onMove('left')
+                }}
+            >
                 <Left />
             </Button.IconButton>
         </div>
@@ -312,9 +353,6 @@ export const Transfer = (props: TransferProps) => {
                         queryAll(e, 'right')
                     }}
                 />
-                <div className="count">
-                    {rightCount}/{rightData.length}
-                </div>
             </div>
             <Search
                 btnType="inside"
@@ -352,6 +390,17 @@ export const Transfer = (props: TransferProps) => {
                         )
                     })
                 }
+            </div>
+            <div className='footer'>
+              <Button variant="text">
+                全选
+              </Button>
+              <Button variant="text">
+                反选
+              </Button>
+              <div className="count">
+                    {rightCount}/{rightData.length}
+                </div>
             </div>
         </div>
     </div>
