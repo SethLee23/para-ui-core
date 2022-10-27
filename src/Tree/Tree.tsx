@@ -54,6 +54,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         defaultCheckedKeys,
         expandedKeys,
         defaultExpandedKeys,
+        loadedKeys,
         onCheck,
         onExpand,
         asyncLoad = false,
@@ -90,6 +91,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     const intl = useFormatMessage('Tree', localeJson);
     const [loading, setLoading] = useState<boolean>(false);
     const firstRender = useRef<boolean>(true); //是否第一次渲染
+    const [inLoadedKeys, setInLoadKeys] = useState<Key[]>([]);
 
     //新属性
     const newProps = {
@@ -364,7 +366,9 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     //异步数据加载 [moreFlag]:加载更多标识
     const onLoadData = (dataNode: any) => {
         const {key, children, parentId, moreFlag} = dataNode;
+        setInLoadKeys([...inLoadedKeys, key]);
         onLoadedKey?.(key, dataNode);
+
         return new Promise<void>(async resolve => {
             if (children) {
                 resolve();
@@ -500,7 +504,15 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         if (expandedKeys) { //展开keys
             setInExpandedKeys([...expandedKeys]);
         }
-    }, [checkedKeys, expandedKeys]);
+        if (loadedKeys) { //loadedKeys
+            if (loadedKeys.length === 0) {
+                setInLoadKeys([]);
+                setInExpandedKeys([]);
+            } else {
+                setInLoadKeys([...loadedKeys]);
+            }
+        }
+    }, [checkedKeys, expandedKeys, loadedKeys]);
 
     useEffect(() => {
         //默认展开所有
@@ -614,6 +626,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
                 treeData={treeData}
                 checkedKeys={tCheckedKeys}
                 expandedKeys={inExpandedKeysKeys}
+                loadedKeys={inLoadedKeys}
                 onCheck={internalCheck}
                 onExpand={internalExpand}
                 icon={(nodeProps: TreeNodeProps) => {
@@ -629,7 +642,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
                 }}
             />
         );
-    }, [treeData, inCheckedKeys, inExpandedKeysKeys, newProps.selectedKeys, newProps.loadedKeys]);
+    }, [treeData, inCheckedKeys, inExpandedKeysKeys, newProps.selectedKeys, inLoadedKeys]);
 
     //OperateBar render
     const renderOperateBar = () => {

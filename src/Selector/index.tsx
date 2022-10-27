@@ -68,7 +68,8 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         emptyProps,
         onChange,
         onSelect,
-        onSearch
+        onSearch,
+        onRefresh
     } = useGlobalProps<SelectorProps>(props, 'Selector');
     const intl = useFormatMessage('Selector', localeJson);
     const fieldConfigHand: SelectorFieldConfigProps = handFieldConfig(props.fieldConfig, rowKey); // 字段配置,对应数据字段
@@ -759,9 +760,12 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             for (let i = 0, l = arrItem.length; i < l; i++) {
                 const item = arrItem[i];
                 const rowId = item[rowKey];
+                const arrChild = item.children || [];
                 if (rowId === id) {
-                    arrHnad = item.children || [];
+                    arrHnad = arrChild;
+                    return;
                 }
+                recurrence(arrChild);
             }
         }
         recurrence(arr);
@@ -793,6 +797,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             }
             if (bol) { // 当前页刷新
                 refreshFunc();
+                onRefresh && onRefresh();
             }
             return;
         }

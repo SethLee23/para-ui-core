@@ -29,6 +29,8 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
         onOk,
         onCancel,
         afterVisibleChange,
+        okButtonProps,
+        cancelButtonProps,
         ...restProps
     } = props;
 
@@ -86,12 +88,14 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
                                 <Button variant="outlined"
                                         size="medium"
                                         onClick={handleCancel}
+                                        {...cancelButtonProps}
                                 >
                                     {intl({id: 'cancel'})}
                                 </Button>
                                 <Button variant="contained"
                                         size="medium"
                                         onClick={handleOk}
+                                        {...okButtonProps}
                                 >
                                     {intl({id: 'ok'})}
                                 </Button>

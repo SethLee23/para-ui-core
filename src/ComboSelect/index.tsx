@@ -108,6 +108,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     const {outputKey = 'key', outputTitle = 'label'} = outputFields || {};
     const intl = useFormatMessage('ComboSelect', localeJson);
     const isRemoteLoadRef = useRef<boolean>(isRemoteLoad(mode, mode === 'table' ? TableProps : TreeProps)); //是否远程加载数据
+    const [loadedKeys, setLoadKeys] = useState<string[]>([]); //加载过的key
 
     //选择框点击
     const handleSelectorClick = (event: React.ChangeEvent<{}>) => {
@@ -192,6 +193,8 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
             } else {
                 onSearch(inputValue);
             }
+            if (isRemoteLoadRef.current)
+                setLoadKeys([]);
         };
         if (type === 'click') {
             searchFn();
@@ -685,6 +688,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                     radioable={!checkable}
                     showRadio={false}
                     selectable={mode !== 'list'}
+                    loadedKeys={loadedKeys}
                     checkedKeys={checkKeys}
                     onCheck={handleTreeCheck}
                     onSelect={handleSelect}
@@ -693,7 +697,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                 />
             </div>
         );
-    }, [checkKeys, refresh, params, inRefresh, open]);
+    }, [checkKeys, refresh, params, inRefresh, open, loadedKeys]);
 
     //组合选择器输入框
     const comboSelectorInput = (
@@ -819,7 +823,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                 </Popover>
             </Dropdown>
         );
-    }, [open, checkKeys, inputValue, refresh, params, fullPath, inRefresh, hasAllClear, helperText, language, locale, openMore, moreTagList]);
+    }, [open, checkKeys, inputValue, refresh, params, fullPath, inRefresh, hasAllClear, helperText, language, locale, openMore, moreTagList, loadedKeys]);
 
     return (
         <div className={makeSelectCls()} style={style}>

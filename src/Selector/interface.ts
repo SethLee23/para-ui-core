@@ -418,6 +418,8 @@ export interface SelectorProps {
      * @return [] 返回平铺数组
      * */
     onSearch?: (val: string, reqParams: SearchFuncProps) => (Promise<SearchReqDataProps> | SearchReqDataProps);
+    /** 刷新事件 */
+    onRefresh?: () => void;
     /** 选择事件 返回true不触发onChange事件
      *  item 点击数据, 全选时候的数据
      *  bol 选中/不选中

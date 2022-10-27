@@ -16,6 +16,7 @@ export const FooterExpansion: FunctionComponent<FooterExpansionProps> = (props: 
         customizeContent,
         clickExpansion,
         version,
+        render,
         className
     } = props;
 
@@ -29,6 +30,7 @@ export const FooterExpansion: FunctionComponent<FooterExpansionProps> = (props: 
      * @return {ReactNode}
      */
     const handContent = () => {
+        if (render) return render;
         if (customizeContent) return customizeContent;
         const handIcon = () => {
             if (expansion) {
