@@ -3,7 +3,7 @@
  * @date 2022/5/23 2:19 PM
  * @description 折叠容器
  */
-import React, {FunctionComponent, useRef, useEffect} from 'react';
+import React, {FunctionComponent, useRef, useEffect, useState} from 'react';
 import {Transition} from 'react-transition-group';
 import {getTransitionProps, getAutoHeightDuration} from './util';
 import {$prefixCls} from '../GlobalContext/constant';
@@ -30,7 +30,7 @@ const CollapseBox: FunctionComponent<CollapseBoxProps> = (props: CollapseBoxProp
     const {
         className,
         style,
-        in: inProp,
+        in: open,
         collapsedHeight: collapsedHeightProp = '0px',
         timeout = 'auto',
         unmountOnExit,
@@ -47,12 +47,17 @@ const CollapseBox: FunctionComponent<CollapseBoxProps> = (props: CollapseBoxProp
     // 下拉收起的高度
     const collapsedHeight =
         typeof collapsedHeightProp === 'number' ? `${collapsedHeightProp}px` : collapsedHeightProp;
+    const [inProp, setInProp] = useState<boolean>(false);
 
     useEffect(() => {
         return () => {
             clearTimeout(timer.current);
         }
     }, [])
+
+    useEffect(() => {
+        setInProp(open)
+    }, [open])
 
     // 处理节点
     const normalizedTransitionCallback = (callback: any) => (nodeOrAppearing: any) => {
@@ -84,7 +89,6 @@ const CollapseBox: FunctionComponent<CollapseBoxProps> = (props: CollapseBoxProp
             node.style.transitionDuration =
                 typeof transitionDuration === 'string' ? transitionDuration : `${transitionDuration}ms`;
         }
-
         node.style.height = `${wrapperHeight}px`;
     });
 
@@ -116,7 +120,6 @@ const CollapseBox: FunctionComponent<CollapseBoxProps> = (props: CollapseBoxProp
             node.style.transitionDuration =
                 typeof transitionDuration === 'string' ? transitionDuration : `${transitionDuration}ms`;
         }
-
         node.style.height = collapsedHeight;
     });
 

@@ -68,7 +68,8 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         emptyProps,
         onChange,
         onSelect,
-        onSearch
+        onSearch,
+        onRefresh
     } = useGlobalProps<SelectorProps>(props, 'Selector');
     const intl = useFormatMessage('Selector', localeJson);
     const fieldConfigHand: SelectorFieldConfigProps = handFieldConfig(props.fieldConfig, rowKey); // 字段配置,对应数据字段
@@ -796,6 +797,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             }
             if (bol) { // 当前页刷新
                 refreshFunc();
+                onRefresh && onRefresh();
             }
             return;
         }
