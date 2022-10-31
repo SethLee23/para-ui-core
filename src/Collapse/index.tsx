@@ -109,7 +109,7 @@ export const Collapse: CollapseInterface = props => {
     /** 处理className */
     const handClass = () => {
         let str: string = $prefixCls + '-collapse';
-        if (className) str += className;
+        if (className) str += ' ' + className;
         if (expandIconPosition) str += ` ${$prefixCls}-collapse-svg-${expandIconPosition}`;
         return str;
     }
