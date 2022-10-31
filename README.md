@@ -1,6 +1,13 @@
-## 版本: 3.0.17
+## 版本: 3.0.19
 
-     para-ui/core@3.0.17 发布
+     para-ui/core@3.0.19 发布
+        【下拉框-Select】修复在windows上面搜索宽不显示下划线
+        【表格-Table】修复表格loading位置
+        【超出文字隐藏-AutoTips】精确计算文字超出...
+
+## 版本: 3.0.18
+
+     para-ui/core@3.0.18 发布
         【选择器-Selector】修复本地回车搜索,回不到上一次状态
         【抽屉-Drawer】增加okButtonProps和cancelButtonProps属性，透传给右上角按钮
         【选择器-Selector】增加刷新事件

@@ -1203,9 +1203,9 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     {/* 表格内容 */}
                     {TableBodyMemo}
                 </TableElement>
-                {/* loading */}
-                {loadState && <Loading />}
             </TableContainer>
+            {/* loading */}
+            {loadState && <Loading />}
             {/* 表格分页 */}
             {TablePaginationMemo}
         </div>
