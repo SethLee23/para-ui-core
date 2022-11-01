@@ -8,11 +8,7 @@
  */
 import React, {useState, useEffect, useCallback,CSSProperties} from 'react';
 import clsx from "clsx";
-import {Checkbox} from '../Checkbox';
-import {Search} from '../Search';
-import AutoTips from '../AutoTips';
 import Button from '../Button';
-import SearchIcon from '@para-ui/icons/Search';
 import Left from "@para-ui/icons/Left";
 import Right from "@para-ui/icons/Right";
 import Up from "@para-ui/icons/Up";
@@ -21,7 +17,6 @@ import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import {$prefixCls} from '../GlobalContext/constant';
 import {ArrayToObject} from '@paraview/lib';
-import Drag from "@para-ui/icons/Drag";
 import Sortable from 'sortablejs';
 
 import Box, {ItemDataProps} from './box'
@@ -64,12 +59,8 @@ export const Transfer = (props: TransferProps) => {
     const intl = useFormatMessage('Transfer', localeJson);
     const [leftData, setLeftData] = useState<ItemDataProps[]>(data);
     const [rightData, setRightData] = useState<ItemDataProps[]>([]);
-    const [leftChecked, setleftChecked] = useState<string | boolean>(false);
-    const [rightChecked, setrightChecked] = useState<string | boolean>(false);
     const [leftCount, setLeftCount] = useState<number[]>([]);
     const [rightCount, setRightCount] = useState<number[]>([]);
-    const [actionLeftStyle, setActionLeftStyle] = useState('');
-    const [actionRightStyle, setActionRightStyle] = useState('');
 
     const [fluctuationPosition, setFluctuationPosition] = useState<number | undefined>();
     const [fluctuationOrther, setFluctuationOrther] = useState<number | undefined>();
@@ -100,7 +91,7 @@ export const Transfer = (props: TransferProps) => {
         setLeftData(handArr);
     }
 
-    const onchange = useCallback((e: any, bol: boolean, index: number, direction: 'left' | 'right') => {
+    const onchange = useCallback((e: any, bol: boolean, index: number, direction: 'left' | 'right',multiple: boolean) => {
         if (direction === 'left') {
             !multiple && leftData.forEach((item)=> item.checked = false)
             leftData[index].checked = bol;
@@ -163,7 +154,7 @@ export const Transfer = (props: TransferProps) => {
         }
         setLeftData([...leftData]);
         setRightData([...rightData]);
-        onChange && onChange(rightData);
+        onChange?.(rightData);
     }
     // 上下移动
     const fluctuation = (direction: 'up' | 'down')=>{
@@ -177,6 +168,8 @@ export const Transfer = (props: TransferProps) => {
             setFluctuationOrther(undefined)
             pre.splice(rightCount[0]-1,0, ...pre.splice(rightCount[0],1))
             setAnimationLock(false)
+            onSort?.([...pre]);
+            onChange?.([...pre])
             return [...pre]
           })
         },400)
@@ -189,6 +182,8 @@ export const Transfer = (props: TransferProps) => {
             setFluctuationOrther(undefined)
             pre.splice(rightCount[0]+1,0, ...pre.splice(rightCount[0],1) )
             setAnimationLock(false)
+            onSort?.([...pre]);
+            onChange?.([...pre])
             return [...pre]
           })
         },400)
@@ -220,33 +215,11 @@ export const Transfer = (props: TransferProps) => {
         }
     }
 
-    /**
-     * 计算全选,半选
-     * @return {'' | 'checked' | 'indeterminate'} 全不选 / 全选 / 半选
-     * */
-    const calculationStatus = (arr: ItemDataProps): ('' | 'checked' | 'indeterminate') => {
-        if (arr.length === 0) return ''; // 全不选
-        let checked = false;
-        let noChecked = false;
-        for (let i = 0, l = arr.length; i < l; i++) {
-            if (checked && noChecked) break;
-            const item = arr[i];
-            if (item.disabled || item.hide) continue;
-            if (item.checked) {
-                checked = true;
-            } else {
-                noChecked = true;
-            }
-        }
-        if (checked && !noChecked) return 'checked'; // 全选
-        if (checked && noChecked) return 'indeterminate'; // 半选
-        return '';
-    }
-
     const onEndSort = useCallback((oldIndex,newIndex)=>{
       setRightData((pre)=>{
         pre.splice(newIndex,0 ,...pre.splice(oldIndex,1));
         onSort?.(pre);
+        onChange?.(pre)
         return [...pre]
       })
     },[])
@@ -259,10 +232,6 @@ export const Transfer = (props: TransferProps) => {
           }
         })
         setLeftCount(arr);
-        const leftType = calculationStatus(leftData);
-        setleftChecked(leftType);
-        setActionRightStyle(leftType === 'indeterminate' || leftType === 'checked' ? 'on' : '')
-        
         const rArr: number[] = []
         rightData.forEach((item,index) => {
           if(item.checked && !item.hide){
@@ -270,54 +239,13 @@ export const Transfer = (props: TransferProps) => {
           }
         })
         setRightCount(rArr);
-        const rightType = calculationStatus(rightData);
-        setrightChecked(rightType);
-        setActionLeftStyle(rightType === 'indeterminate' || rightType === 'checked' ? 'on' : '')
     }, [leftData, rightData])
-
-    useEffect(() =>{
-      var elRight = document.getElementById('ctx-right') as HTMLElement;
-      var elLeft = document.getElementById('ctx-left') as HTMLElement;
-      // new Sortable(elLeft,{
-      //   animation: 150,
-      //   sort: false,
-      //   group: {
-      //     name: 'shared',
-      //     put: false,
-      //   },
-      //   onEnd: (evt)=>{
-      //     console.log(555,evt.to === elRight)
-      //     if(evt.to === elRight){
-      //       let tmp: ItemDataProps[];
-      //       setLeftData((pre)=>{
-      //         tmp = pre.splice(evt.oldIndex as number, 1)
-      //         console.log('left',pre)
-      //         return pre
-      //       })
-      //       setRightData((pre)=>{
-      //         pre.splice(evt.newIndex as number,0,...tmp)
-      //         console.log('right',pre)
-      //         return pre
-      //       })
-      //     }
-      //   }
-      // })
-      new Sortable(elRight, {
-        animation: 180,
-        ghostClass: 'blue-background-class',
-        handle: '.handle',
-        group: 'shared',
-        onEnd: (evt)=>{
-          onEndSort(evt.oldIndex, evt.newIndex)
-        }
-      });
-    },[])
-
 
     return <div className={clsx(`${$prefixCls}-transfer`, className)} style={style}>
         <Box title={titles[0]} queryAll={queryAll} data={leftData} 
           direction='left'
           onchange={onchange}
+          multiple={multiple}
           onMove={onMove}
           inverse={inverse}
           onSearch={onSearch}/>
@@ -325,8 +253,8 @@ export const Transfer = (props: TransferProps) => {
             <Button.IconButton
                 className={'btn btn-right'}
                 variant={'outlined'}
-                disabled={actionRightStyle !== 'on'}
-                toolTipTitle={actionRightStyle !== 'on' ? intl({id: 'rightBtnTips'}) : ''}
+                disabled={leftCount.length<=0}
+                toolTipTitle={leftCount.length<=0 ? intl({id: 'rightBtnTips'}) : ''}
                 TooltipProps={{
                     arrow: false,
                     placement: 'bottomRight'
@@ -341,7 +269,7 @@ export const Transfer = (props: TransferProps) => {
                 className={'btn btn-left'}
                 variant={'outlined'}
                 disabled={rightCount.length <= 0 || rightData[0]?.checked || animationsLock}
-                toolTipTitle={actionLeftStyle !== 'on' ? intl({id: 'leftBtnTips'}) : ''}
+                toolTipTitle={rightCount.length <= 0 || rightData[0]?.checked ? intl({id: 'leftBtnTips'}) : ''}
                 TooltipProps={{
                     arrow: false,
                     placement: 'bottomRight'
@@ -356,7 +284,7 @@ export const Transfer = (props: TransferProps) => {
                 className={'btn btn-left'}
                 variant={'outlined'}
                 disabled={rightCount.length <= 0 || rightData[rightData.length-1]?.checked || animationsLock}
-                toolTipTitle={actionLeftStyle !== 'on' ? intl({id: 'leftBtnTips'}) : ''}
+                toolTipTitle={rightCount.length <= 0 || rightData[rightData.length-1]?.checked ? intl({id: 'leftBtnTips'}) : ''}
                 TooltipProps={{
                     arrow: false,
                     placement: 'bottomRight'
@@ -370,8 +298,8 @@ export const Transfer = (props: TransferProps) => {
             <Button.IconButton
                 className={'btn btn-left'}
                 variant={'outlined'}
-                disabled={actionLeftStyle !== 'on'}
-                toolTipTitle={actionLeftStyle !== 'on' ? intl({id: 'leftBtnTips'}) : ''}
+                disabled={rightCount.length <= 0}
+                toolTipTitle={rightCount.length <= 0 ? intl({id: 'leftBtnTips'}) : ''}
                 TooltipProps={{
                     arrow: false,
                     placement: 'bottomRight'
@@ -386,10 +314,12 @@ export const Transfer = (props: TransferProps) => {
         <Box title={titles[1]} queryAll={queryAll} data={rightData} 
           direction='right'
           onchange={onchange}
+          multiple={multiple}
           onMove={onMove}
           inverse={inverse}
           fluctuationPosition={fluctuationPosition}
           fluctuationOrther={fluctuationOrther}
+          onEndSort={onEndSort}
           onSearch={onSearch}/>
     </div>
 }
