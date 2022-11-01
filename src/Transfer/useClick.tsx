@@ -11,7 +11,7 @@ export const useClick = (callback: Iclick, doubleCallback: Function) => {
     clickRef.current.time = Date.now()
     clickRef.current.timer = setTimeout(() => {
       if (
-        Date.now() - clickRef.current.time <= 400 &&
+        Date.now() - clickRef.current.time <= 200 &&
         clickRef.current.clickCount === 2
       ) {
         doubleCallback && doubleCallback.apply(null, args)
@@ -24,15 +24,3 @@ export const useClick = (callback: Iclick, doubleCallback: Function) => {
     }, 200)
   }
 }
-// const onLabelClick = useClick(
-//   () => {
-//     console.log('单击事件触发了')
-//   },
-//   () => {
-//     console.log('双击事件触发了')
-//   }
-// )
-// ;<label onClick={() => onLabelClick(item)} htmlFor={item.id}>
-//   {' '}
-//   {item.name}{' '}
-// </label>

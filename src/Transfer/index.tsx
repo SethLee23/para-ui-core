@@ -23,28 +23,9 @@ import {$prefixCls} from '../GlobalContext/constant';
 import {ArrayToObject} from '@paraview/lib';
 import Drag from "@para-ui/icons/Drag";
 import Sortable from 'sortablejs';
-import { useClick } from './useClick';
+
+import Box, {ItemDataProps} from './box'
 import './style/index.scss'
-
-interface ItemDataProps {
-    /** 唯一值,用来过滤 */
-    key?: string;
-    /** 显示名 */
-    name?: string;
-    /** 描述 */
-    description?: string;
-    /** 是否选中 */
-    checked?: boolean;
-    /** 是否禁用 */
-    disabled?: boolean;
-    /** 是否隐藏 */
-    hide?: boolean;
-    // 选项颜色
-    tagColor?: string
-    //
-
-    [name: string]: any;
-}
 
 /**
  * @description: 穿梭框
@@ -73,12 +54,12 @@ export const Transfer = (props: TransferProps) => {
         data = [],
         value,
         onChange,
-        titles, 
+        titles=['左侧','右侧'], 
         className,
         style,
         onSort,
         trim = false,
-        multiple = false
+        multiple = true
     } = props;
     const intl = useFormatMessage('Transfer', localeJson);
     const [leftData, setLeftData] = useState<ItemDataProps[]>(data);
@@ -131,19 +112,18 @@ export const Transfer = (props: TransferProps) => {
         }
     }, [leftData, rightData])
 
-    const queryAll = useCallback((e, direction) => {
+    const queryAll = useCallback((checked, direction) => {
         if (direction === 'left') {
             leftData.forEach(item => {
-                if (!item.disabled && !item.hide) item.checked = e.target.checked;
+                if (!item.disabled && !item.hide) item.checked = checked;
             })
             setLeftData([...leftData]);
         } else {
             rightData.forEach(item => {
-                if (!item.disabled && !item.hide) item.checked = e.target.checked;
+                if (!item.disabled && !item.hide) item.checked = checked;
             })
             setRightData([...rightData]);
         }
-        setleftChecked(e.target.checked);
     }, [leftData, rightData]);
 
     const inverse = useCallback((direction) => {
@@ -332,85 +312,15 @@ export const Transfer = (props: TransferProps) => {
         }
       });
     },[])
-    const handler = useClick((e:Event,index: number,item:ItemDataProps)=>{
-      if (item.disabled) return;
-      onchange(e, !item.checked, index, 'left')
-    },(e:Event,index: number)=>{
-      // console.log(e, index)
-      onchange(e, true, index, 'left')
-      onMove("right")
-    })
+
 
     return <div className={clsx(`${$prefixCls}-transfer`, className)} style={style}>
-        <div className="box">
-            <div className="box-header">
-                <Checkbox
-                    label={titles !== undefined ? titles[0] : intl({id: 'left'})} // 左侧
-                    size="medium"
-                    checked={leftChecked === 'checked'}
-                    indeterminate={leftChecked === 'indeterminate'}
-                    onChange={(e) => {
-                        queryAll(e, 'left')
-                    }}
-                />
-            </div>
-            <Search
-                btnType="inside"
-                placeholder={intl({id: 'searchPlaceholder'})} // 请输入搜索内容
-                showBtn={false}
-                rightIcon={<SearchIcon />}
-                onChange={(val: string) => {
-                    onSearch(val, 'left')
-                }}
-                allowClear={false}
-            />
-            <div className="context" id='ctx-left'>
-                {
-                    leftData.map((item: ItemDataProps, index: number) => {
-                        if (item.hide) return null;
-                        return (
-                            <div
-                                className={clsx('item', item.disabled && 'item-disabled',item.checked && 'item-checked',)}
-                                style={{borderLeft: `4px solid ${item.tagColor || '#fff'}`}}
-                                key={item.key || item.name}
-                                onClick={(e) => {
-                                 
-                                  handler(e,index,item);
-                                }}
-                            >
-                                <Checkbox
-                                    size="medium"
-                                    checked={item?.checked}
-                                    disabled={item.disabled}
-                                />
-                                <div className='item-label'>
-                                    <AutoTips>{item.name || item.key}</AutoTips>
-                                </div>
-                            </div>
-                        )
-                    })
-                }
-            </div>
-            <div className='footer'>
-              <Button variant="text" className={`${leftChecked !== 'checked' ? '': 'btn-on'}`} 
-                onClick={()=>{
-                setleftChecked(!!!leftChecked)
-                queryAll({target: {checked: !!!leftChecked}},'left',)
-              }}>
-                全选
-              </Button>
-              <Button variant="text" className={`${leftChecked !== 'indeterminate' ? 'btn-off': ''}`}
-              disabled={leftChecked !== 'indeterminate'}
-              onClick={()=>{
-                  inverse('left')
-              }}>
-                反选
-              </Button>
-              <div className="count">
-                    {leftCount.length}/{leftData.length}
-                </div>
-            </div>
-        </div>
+        <Box title={titles[0]} queryAll={queryAll} data={leftData} 
+          direction='left'
+          onchange={onchange}
+          onMove={onMove}
+          inverse={inverse}
+          onSearch={onSearch}/>
         <div className="moveBtn">
             <Button.IconButton
                 className={'btn btn-right'}
@@ -473,76 +383,14 @@ export const Transfer = (props: TransferProps) => {
                 <Left />
             </Button.IconButton>
         </div>
-        <div className="box">
-            <div className="box-header">
-                <Checkbox
-                    label={titles !== undefined ? titles[1] : intl({id: 'right'})} // 右侧
-                    size="medium"
-                    checked={rightChecked === 'checked'}
-                    indeterminate={rightChecked === 'indeterminate'}
-                    onChange={(e) => {
-                        queryAll(e, 'right')
-                    }}
-                />
-            </div>
-            <Search
-                btnType="inside"
-                placeholder={intl({id: 'searchPlaceholder'})} // 请输入搜索内容
-                showBtn={false}
-                rightIcon={<SearchIcon />}
-                onChange={(val: string) => {
-                    onSearch(val, 'right')
-
-                }}
-                allowClear={false}
-            />
-            <div className="context" id='ctx-right'>
-                {
-                    rightData.map((item: ItemDataProps, index: number) => {
-                        if (item.hide) return null;
-                        return (
-                            <div className={clsx('item', item.disabled && 'item-dis|abled',item.checked && 'item-checked',fluctuationPosition===index && 'item-fluctuation', fluctuationOrther === index && 'item-fluctuationOrther')}
-                                style={{borderLeft: `4px solid ${item.tagColor || '#FFF'}`}}
-                                key={item.key || item.name}
-                                onClick={(e) => {
-                                    if (item.disabled) return;
-                                    onchange(e, !item.checked, index, 'right')
-                                }}
-                            >
-                                <Checkbox
-                                    size="medium"
-                                    checked={item.checked}
-                                    disabled={item.disabled}
-                                />
-                                <div className="item-label">
-                                    <AutoTips>{item.name || item.key}</AutoTips>
-                                </div>
-                                <div className='handle'><Drag/></div>
-                            </div>
-                        )
-                    })
-                }
-            </div>
-            <div className='footer'>
-              <Button variant="text" className={`${rightChecked !== 'checked'? '': 'btn-on'}`} 
-              onClick={()=>{
-                setrightChecked(!!!rightChecked)
-                queryAll({target: {checked: !!!rightChecked}},'right',)
-              }}>
-                全选
-              </Button>
-              <Button variant="text" className={`${rightChecked !== 'indeterminate' ? 'btn-off': ''}`}
-              disabled={rightChecked !== 'indeterminate'}
-              onClick={()=>{
-                  inverse('right')
-              }}>
-                反选
-              </Button>
-              <div className="count">
-                    {rightCount.length}/{rightData.length}
-                </div>
-            </div>
-        </div>
+        <Box title={titles[1]} queryAll={queryAll} data={rightData} 
+          direction='right'
+          onchange={onchange}
+          onMove={onMove}
+          inverse={inverse}
+          fluctuationPosition={fluctuationPosition}
+          fluctuationOrther={fluctuationOrther}
+          onSearch={onSearch}/>
     </div>
 }
 

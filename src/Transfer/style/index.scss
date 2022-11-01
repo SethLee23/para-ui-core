@@ -4,19 +4,17 @@
   display: flex;
   font-size: 14px;
   user-select: none;
-
+  width: 700px;
+  .blue-background-class{
+    background-color: $B3;
+  }
   .box {
-    width: 289px;
     border-radius: $radius;
     border: 1px solid #abb0b95e;
     overflow: hidden;
-
-    .checkbox-box{
-      display: none;
-    }
-
+    flex-grow: 1;
     .box-header {
-      background: #abb0b946;
+      background: #F5F6F7;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -117,6 +115,12 @@
     flex-direction: column;
     justify-content: center;
     margin: 0 24px;
+    >button{
+      &:hover{
+        color: #fff;
+        background: #3666D6;
+      }
+    }
     .btn-left {
       margin-top: 20px;
     }
