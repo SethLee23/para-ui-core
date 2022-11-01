@@ -1,3 +1,8 @@
+## 版本: 3.0.20
+
+     para-ui/core@3.0.20 发布
+        【全局】过滤sortablejs
+
 ## 版本: 3.0.19
 
      para-ui/core@3.0.19 发布
