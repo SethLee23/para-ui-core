@@ -1,6 +1,18 @@
-## 版本: 3.0.17
+## 版本: 3.0.19
 
-     para-ui/core@3.0.17 发布
+     para-ui/core@3.0.19 发布
+        【下拉框-Select】修复在windows上面搜索宽不显示下划线
+        【表格-Table】修复表格loading位置
+        【超出文字隐藏-AutoTips】精确计算文字超出...
+        【折叠面板-Collapse】修复自定义className错误
+        【树控件-Tree】修改加载更多节点不应显示操作栏
+        【标签-Tag】增加marginBottom:8px,增加溢出鼠标悬浮显示
+        【标签组-TagGroup】增加marginBottom:8px,增加溢出鼠标悬浮显示
+        【穿梭款-Transfer】重构穿梭款
+
+## 版本: 3.0.18
+
+     para-ui/core@3.0.18 发布
         【选择器-Selector】修复本地回车搜索,回不到上一次状态
         【抽屉-Drawer】增加okButtonProps和cancelButtonProps属性，透传给右上角按钮
         【选择器-Selector】增加刷新事件

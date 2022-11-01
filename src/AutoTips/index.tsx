@@ -40,6 +40,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
         style
     } = props;
     const tipsElm: any = useRef<any>();
+    const textElm: any = useRef<any>();
     const [tTips, setTTips] = useState<React.ReactNode>('');
 
     useEffect(() => {
@@ -49,7 +50,9 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
     // 鼠标移入事件
     const mouseHover = () => {
         let val: any = '';
-        if (tipsElm.current && tipsElm.current.scrollWidth > tipsElm.current.offsetWidth) {
+        const outBox = tipsElm.current.getBoundingClientRect();
+        const innerBox = textElm.current.getBoundingClientRect();
+        if (tipsElm.current && innerBox.width > outBox.width) {
             if (tips) {
                 val = tips;
             } else {
@@ -81,7 +84,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
                 boundariesElement={'viewport'}
                 overlayClassName={$prefixCls + '-auto-tips-tooltip'}
             >
-                <div className="auto-tips-content">
+                <div className="auto-tips-content" ref={textElm}>
                     {children}
                 </div>
             </Tooltip>
