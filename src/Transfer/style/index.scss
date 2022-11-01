@@ -19,7 +19,8 @@
       justify-content: space-between;
       align-items: center;
       padding-left: 10px;
-      height: 44px;
+      height: 36px;
+      border-bottom: 1px solid #abb0b95e;
     }
     .count {
       margin: 0 10px 0 0;
@@ -33,9 +34,9 @@
       overflow: auto;
       scrollbar-base-color: red;
       .item-checked {
-        background-color: $B4;
+        background-color: $B5;
         &:hover {
-          background-color: $B4 !important;
+          background-color: $B5 !important;
         }
       }
       .item-fluctuation{
@@ -74,6 +75,11 @@
   
           & > .item-label {
             color: $D3;
+          }
+        }
+        .handle{
+          &:hover {
+            background-color: $B5;
           }
         }
       }
