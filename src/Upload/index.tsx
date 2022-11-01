@@ -55,6 +55,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
     } = typeof showUploadError === 'boolean' ? {} : showUploadError; //错误信息提示
     const [dragState, setDragState] = useState<string>('drop'); //拖拽状态
     const curFileRef = useRef<RcFile | null>(); //正上传文件
+    const recordNonAcceptFileRef = useRef<any>(); //记录非accept推荐文件
 
     //复写属性
     const overrideProps = {
@@ -97,6 +98,10 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         onBatchStart(fileList: { file: RcFile; parsedFile: Exclude<BeforeUploadFileType, boolean> }[]) {
             if (stash) {
                 const arr = fileList.map((_: any) => _.file);
+                if (type === 'drag' && restProps.accept && recordNonAcceptFileRef.current) {
+                    arr.push(recordNonAcceptFileRef.current);
+                    recordNonAcceptFileRef.current = null;
+                }
                 const mList = mergedFileList(arr);
                 onInternalChange(mList);
             }
@@ -143,7 +148,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
                 name: file.name,
                 size: file.size,
                 type: file.type,
-                uid: file.uid,
+                uid: file.uid || `rc-upload-${Date.now()}`,
                 originFileObj: file
             }
         });
@@ -164,7 +169,19 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
     //拖拽区域
     const onFileDrop = (e: React.DragEvent<HTMLDivElement>) => {
         setDragState(e.type);
-        if (e.type === 'drop') onDrop?.(e);
+        if (e.type === 'drop') {
+            onDrop?.(e);
+            //拖拽且设置accept
+            if (type === 'drag' && restProps.accept) {
+                let dropFile = e.dataTransfer?.files?.[0] as RcFile;
+                if (dropFile) {
+                    const reg = new RegExp(restProps.accept, 'ig');
+                    if (!reg.test(dropFile.type)) {
+                        recordNonAcceptFileRef.current = dropFile;
+                    }
+                }
+            }
+        }
     };
 
     //显示错误提示

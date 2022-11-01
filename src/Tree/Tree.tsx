@@ -134,16 +134,13 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
 
     //内部 tree title render
     const internalTitleRender = (nodeData: DataNode) => {
-        const getTitleNode = () => {
-            if (typeof titleRender === 'function') {
-                if ((nodeData as any).moreFlag) { //过滤加载更多节点
-                    return nodeData.title;
-                }
-                return titleRender(nodeData);
-            }
-            return nodeData.title;
-        };
-
+        if ((nodeData as any).moreFlag) { //加载更多节点
+            return <span className={`${$prefixCls}-tree-title-wrapper`} title={''}>
+                <AutoTips>
+                    {nodeData.title}
+                </AutoTips>
+            </span>
+        }
         return (
             <span className={`${$prefixCls}-tree-title-wrapper`}
                   onMouseEnter={handleTreeNodeMEnter}
@@ -151,7 +148,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
                   title={blockNode ? '' : undefined}
             >
                 <AutoTips>
-                    {getTitleNode()}
+                    {typeof titleRender === 'function' ? titleRender(nodeData) : nodeData.title}
                 </AutoTips>
                 {
                     !!showActions && (
@@ -162,7 +159,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
                         </div>
                     )
                 }
-                </span>
+            </span>
         );
     };
     //tree node mouse enter
