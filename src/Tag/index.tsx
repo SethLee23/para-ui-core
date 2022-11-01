@@ -8,6 +8,7 @@ import CloseIcon from "@para-ui/icons/Close";
 import clsx from "clsx";
 import TagGroup, {TagGroupProps} from './TagGroup';
 import {$prefixCls} from '../GlobalContext/constant';
+import AutoTips from "../AutoTips";
 import './index.scss';
 
 //预设颜色类型
@@ -110,19 +111,19 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
             <span className={'tag-close-icon'} onClick={handleCloseClick}>
                 {closeIcon}
             </span>
-        ) : <CloseIcon className={'tag-close-icon'} onClick={handleCloseClick} />;
+        ) : <CloseIcon className={'tag-close-icon'} onClick={handleCloseClick}/>;
     };
 
     return (
         <span {...restProps} className={tagClassName} style={tagStyle}>
-            {
-                icon ? (
-                    <>
-                        {icon}
-                        {children && <span>{children}</span>}
-                    </>
-                ) : children
-            }
+                {
+                    icon ? (
+                        <>
+                            {icon}
+                            {children && <AutoTips><span>{children}</span></AutoTips>}
+                        </>
+                    ) : children ? <AutoTips>{children}</AutoTips> : null
+                }
             {renderCloseIcon()}
         </span>
     );
