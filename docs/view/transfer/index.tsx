@@ -15,6 +15,7 @@ for (let i = 0; i < 4; i++) {
         name: `content${i + 1}`,
         //description: `description of content${i + 1}`,
         checked: false,
+        tagColor: `rgb(${Math.floor(Math.random() * 256)},${Math.floor(Math.random() * 256)},${Math.floor(Math.random() * 256)})`,
         disabled: i === 1
     });
 }
