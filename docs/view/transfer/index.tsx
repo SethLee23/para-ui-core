@@ -44,7 +44,6 @@ const ParaTransfer: FunctionComponent = () => {
                     value={val}
                     onChange={(val) => {
                         console.log(val)
-                        setVal(val)
                     }}/>
             </CodeBox>
             <CodeBox
