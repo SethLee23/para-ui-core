@@ -23,7 +23,7 @@ interface IBox {
   fluctuationPosition?: number;
   fluctuationOrther?: number;
   onEndSort?: (oldIndex: any, newIndex: any) => void
-  
+
 }
 export interface ItemDataProps {
   /** 唯一值,用来过滤 */
@@ -129,18 +129,20 @@ export const Box = (props:IBox)=>{
             }
         </div>
         <div className='footer'>
-          <Button variant="text" className={`${checkCount.length === data.length-disabledCount && data.length >  0 ? 'btn-on': ''}`} 
+          <Button variant="text" className={`${checkCount.length === data.length-disabledCount && data.length >  0 ? 'btn-on': ''}`}
             onClick={()=>{
             queryAll(checkCount.length !== data.length - disabledCount,direction)
           }}>
-            全选
+            {/*全选*/}
+            {intl({id: 'allCheck'})}
           </Button>
           <Button variant="text" className={`${checkCount.length ===0 || checkCount.length === data.length - disabledCount ? 'btn-off': ''}`}
           disabled={checkCount.length ===0 || checkCount.length === data.length - disabledCount}
           onClick={()=>{
               inverse(direction)
           }}>
-            反选
+            {/*反选*/}
+            {intl({id: 'inVertCheck'})}
           </Button>
           <div className="count">
                 {checkCount.length}/{data.length}

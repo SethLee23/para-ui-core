@@ -4,7 +4,8 @@
         【下拉框-Select】修复在windows上面搜索宽不显示下划线
         【表格-Table】修复表格loading位置
         【超出文字隐藏-AutoTips】精确计算文字超出...
-        【折叠面板-collapse】修复自定义className错误
+        【折叠面板-Collapse】修复自定义className错误
+        【穿梭款-Transfer】重构穿梭款
 
 ## 版本: 3.0.18
 

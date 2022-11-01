@@ -6,7 +6,7 @@
  * @Description: 穿梭框
  * @FilePath: \para-ui-core\src\Transfer\index.tsx
  */
-import React, {useState, useEffect, useCallback,CSSProperties} from 'react';
+import React, {useState, useEffect, useCallback, CSSProperties} from 'react';
 import clsx from "clsx";
 import Button from '../Button';
 import Left from "@para-ui/icons/Left";
@@ -17,7 +17,6 @@ import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import {$prefixCls} from '../GlobalContext/constant';
 import {ArrayToObject} from '@paraview/lib';
-import Sortable from 'sortablejs';
 
 import Box, {ItemDataProps} from './box'
 import './style/index.scss'
@@ -45,18 +44,18 @@ interface TransferProps {
 }
 
 export const Transfer = (props: TransferProps) => {
+    const intl = useFormatMessage('Transfer', localeJson);
     const {
         data = [],
         value,
         onChange,
-        titles=['左侧','右侧'], 
+        titles = [intl({id: 'left'}), intl({id: 'right'})], // ['左侧', '右侧']
         className,
         style,
         onSort,
         trim = false,
         multiple = true
     } = props;
-    const intl = useFormatMessage('Transfer', localeJson);
     const [leftData, setLeftData] = useState<ItemDataProps[]>(data);
     const [rightData, setRightData] = useState<ItemDataProps[]>([]);
     const [leftCount, setLeftCount] = useState<number[]>([]);
@@ -91,13 +90,13 @@ export const Transfer = (props: TransferProps) => {
         setLeftData(handArr);
     }
 
-    const onchange = useCallback((e: any, bol: boolean, index: number, direction: 'left' | 'right',multiple: boolean) => {
+    const onchange = useCallback((e: any, bol: boolean, index: number, direction: 'left' | 'right', multiple: boolean) => {
         if (direction === 'left') {
-            !multiple && leftData.forEach((item)=> item.checked = false)
+            !multiple && leftData.forEach((item) => item.checked = false)
             leftData[index].checked = bol;
             setLeftData([...leftData]);
         } else {
-            !multiple && rightData.forEach((item)=> item.checked = false)
+            !multiple && rightData.forEach((item) => item.checked = false)
             rightData[index].checked = bol;
             setRightData([...rightData]);
         }
@@ -118,19 +117,19 @@ export const Transfer = (props: TransferProps) => {
     }, [leftData, rightData]);
 
     const inverse = useCallback((direction) => {
-      if (direction === 'left') {
-          leftData.forEach(item => {
-              if (!item.disabled && !item.hide) item.checked = !item.checked;
-          })
-          setLeftData([...leftData]);
-      } else {
-          rightData.forEach(item => {
-              if (!item.disabled && !item.hide) item.checked = !item.checked;
-          })
-          setRightData([...rightData]);
-      }
-  }, [leftData, rightData]);
-    
+        if (direction === 'left') {
+            leftData.forEach(item => {
+                if (!item.disabled && !item.hide) item.checked = !item.checked;
+            })
+            setLeftData([...leftData]);
+        } else {
+            rightData.forEach(item => {
+                if (!item.disabled && !item.hide) item.checked = !item.checked;
+            })
+            setRightData([...rightData]);
+        }
+    }, [leftData, rightData]);
+
     const onMove = (direction: 'left' | 'right') => {
         let newData = [];
         if (direction === 'left') {
@@ -144,7 +143,7 @@ export const Transfer = (props: TransferProps) => {
             })
         } else {
             newData = [...leftData];
-            newData.forEach((item,index) => {
+            newData.forEach((item, index) => {
                 if (item?.checked && !item?.hide) {
                     item.checked = false;
                     rightData.push(item);
@@ -157,41 +156,41 @@ export const Transfer = (props: TransferProps) => {
         onChange?.(rightData);
     }
     // 上下移动
-    const fluctuation = (direction: 'up' | 'down')=>{
-      setAnimationLock(true)
-      if(direction == 'up'){
-        setFluctuationPosition(rightCount[0]-1)
-        setFluctuationOrther(rightCount[0])
-        setTimeout(()=>{
-          setRightData((pre)=>{
-            setFluctuationPosition(undefined)
-            setFluctuationOrther(undefined)
-            pre.splice(rightCount[0]-1,0, ...pre.splice(rightCount[0],1))
-            setAnimationLock(false)
-            onSort?.([...pre]);
-            onChange?.([...pre])
-            return [...pre]
-          })
-        },400)
-      }else{
-        setFluctuationPosition(rightCount[0])
-        setFluctuationOrther(rightCount[0]+1)
-        setTimeout(()=>{
-          setRightData((pre)=>{
-            setFluctuationPosition(undefined)
-            setFluctuationOrther(undefined)
-            pre.splice(rightCount[0]+1,0, ...pre.splice(rightCount[0],1) )
-            setAnimationLock(false)
-            onSort?.([...pre]);
-            onChange?.([...pre])
-            return [...pre]
-          })
-        },400)
-      }
+    const fluctuation = (direction: 'up' | 'down') => {
+        setAnimationLock(true)
+        if (direction == 'up') {
+            setFluctuationPosition(rightCount[0] - 1)
+            setFluctuationOrther(rightCount[0])
+            setTimeout(() => {
+                setRightData((pre) => {
+                    setFluctuationPosition(undefined)
+                    setFluctuationOrther(undefined)
+                    pre.splice(rightCount[0] - 1, 0, ...pre.splice(rightCount[0], 1))
+                    setAnimationLock(false)
+                    onSort?.([...pre]);
+                    onChange?.([...pre])
+                    return [...pre]
+                })
+            }, 400)
+        } else {
+            setFluctuationPosition(rightCount[0])
+            setFluctuationOrther(rightCount[0] + 1)
+            setTimeout(() => {
+                setRightData((pre) => {
+                    setFluctuationPosition(undefined)
+                    setFluctuationOrther(undefined)
+                    pre.splice(rightCount[0] + 1, 0, ...pre.splice(rightCount[0], 1))
+                    setAnimationLock(false)
+                    onSort?.([...pre]);
+                    onChange?.([...pre])
+                    return [...pre]
+                })
+            }, 400)
+        }
     }
 
     const onSearch = (e: string, direction: 'left' | 'right') => {
-        const str =trim?e.toUpperCase().trim(): e.toUpperCase();
+        const str = trim ? e.toUpperCase().trim() : e.toUpperCase();
         if (direction === 'left') {
             leftData.forEach((item: ItemDataProps) => {
                 item.hide = false;
@@ -215,46 +214,46 @@ export const Transfer = (props: TransferProps) => {
         }
     }
 
-    const onEndSort = useCallback((oldIndex,newIndex)=>{
-      setRightData((pre)=>{
-        pre.splice(newIndex,0 ,...pre.splice(oldIndex,1));
-        onSort?.(pre);
-        onChange?.(pre)
-        return [...pre]
-      })
-    },[])
+    const onEndSort = useCallback((oldIndex, newIndex) => {
+        setRightData((pre) => {
+            pre.splice(newIndex, 0, ...pre.splice(oldIndex, 1));
+            onSort?.(pre);
+            onChange?.(pre)
+            return [...pre]
+        })
+    }, [])
 
     useEffect(() => {
         const arr: number[] = []
-         leftData.forEach((item,index) => {
-          if(item.checked && !item.hide){
-            arr.push(index);
-          }
+        leftData.forEach((item, index) => {
+            if (item.checked && !item.hide) {
+                arr.push(index);
+            }
         })
         setLeftCount(arr);
         const rArr: number[] = []
-        rightData.forEach((item,index) => {
-          if(item.checked && !item.hide){
-            rArr.push(index);
-          }
+        rightData.forEach((item, index) => {
+            if (item.checked && !item.hide) {
+                rArr.push(index);
+            }
         })
         setRightCount(rArr);
     }, [leftData, rightData])
 
     return <div className={clsx(`${$prefixCls}-transfer`, className)} style={style}>
-        <Box title={titles[0]} queryAll={queryAll} data={leftData} 
-          direction='left'
-          onchange={onchange}
-          multiple={multiple}
-          onMove={onMove}
-          inverse={inverse}
-          onSearch={onSearch}/>
+        <Box title={titles[0]} queryAll={queryAll} data={leftData}
+            direction="left"
+            onchange={onchange}
+            multiple={multiple}
+            onMove={onMove}
+            inverse={inverse}
+            onSearch={onSearch} />
         <div className="moveBtn">
             <Button.IconButton
                 className={'btn btn-right'}
                 variant={'outlined'}
-                disabled={leftCount.length<=0}
-                toolTipTitle={leftCount.length<=0 ? intl({id: 'rightBtnTips'}) : ''}
+                disabled={leftCount.length <= 0}
+                toolTipTitle={leftCount.length <= 0 ? intl({id: 'rightBtnTips'}) : ''}
                 TooltipProps={{
                     arrow: false,
                     placement: 'bottomRight'
@@ -275,7 +274,7 @@ export const Transfer = (props: TransferProps) => {
                     placement: 'bottomRight'
                 }}
                 onClick={() => {
-                  fluctuation('up')
+                    fluctuation('up')
                 }}
             >
                 <Up />
@@ -283,14 +282,14 @@ export const Transfer = (props: TransferProps) => {
             <Button.IconButton
                 className={'btn btn-left'}
                 variant={'outlined'}
-                disabled={rightCount.length <= 0 || rightData[rightData.length-1]?.checked || animationsLock}
-                toolTipTitle={rightCount.length <= 0 || rightData[rightData.length-1]?.checked ? intl({id: 'leftBtnTips'}) : ''}
+                disabled={rightCount.length <= 0 || rightData[rightData.length - 1]?.checked || animationsLock}
+                toolTipTitle={rightCount.length <= 0 || rightData[rightData.length - 1]?.checked ? intl({id: 'leftBtnTips'}) : ''}
                 TooltipProps={{
                     arrow: false,
                     placement: 'bottomRight'
                 }}
                 onClick={() => {
-                  fluctuation('down')
+                    fluctuation('down')
                 }}
             >
                 <Down />
@@ -311,16 +310,16 @@ export const Transfer = (props: TransferProps) => {
                 <Left />
             </Button.IconButton>
         </div>
-        <Box title={titles[1]} queryAll={queryAll} data={rightData} 
-          direction='right'
-          onchange={onchange}
-          multiple={multiple}
-          onMove={onMove}
-          inverse={inverse}
-          fluctuationPosition={fluctuationPosition}
-          fluctuationOrther={fluctuationOrther}
-          onEndSort={onEndSort}
-          onSearch={onSearch}/>
+        <Box title={titles[1]} queryAll={queryAll} data={rightData}
+            direction="right"
+            onchange={onchange}
+            multiple={multiple}
+            onMove={onMove}
+            inverse={inverse}
+            fluctuationPosition={fluctuationPosition}
+            fluctuationOrther={fluctuationOrther}
+            onEndSort={onEndSort}
+            onSearch={onSearch} />
     </div>
 }
 
