@@ -5,6 +5,7 @@
         【日期选择框-DatePicker】增加isolationPopupOnHide属性，弹框关闭时隔离dom污染，默认为false
         【时间选择框-TimePicker】增加isolationPopupOnHide属性，弹框关闭时隔离dom污染，默认为false
         【上传裁剪组件-ImgCrop】修复裁剪后图片大小与预设值不一致问题，支持裁剪svg格式且输出为png格式
+        【穿梭框-Transfer】优化穿梭框，修改拖拽样式，支持自定义图标
 
 ## 版本: 3.0.19
 
@@ -16,7 +17,7 @@
         【树控件-Tree】修改加载更多节点不应显示操作栏
         【标签-Tag】增加marginBottom:8px,增加溢出鼠标悬浮显示
         【标签组-TagGroup】增加marginBottom:8px,增加溢出鼠标悬浮显示
-        【穿梭款-Transfer】重构穿梭款
+        【穿梭框-Transfer】重构穿梭框
 
 ## 版本: 3.0.18
 
