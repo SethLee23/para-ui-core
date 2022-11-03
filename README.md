@@ -2,6 +2,8 @@
 
      para-ui/core@3.0.20 发布
         【全局】过滤sortablejs
+        【日期选择框-DatePicker】增加isolationPopupOnHide属性，弹框关闭时隔离dom污染，默认为false
+        【时间选择框-TimePicker】增加isolationPopupOnHide属性，弹框关闭时隔离dom污染，默认为false
 
 ## 版本: 3.0.19
 
