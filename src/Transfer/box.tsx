@@ -1,4 +1,4 @@
-import React, {useState,useEffect,useRef,LegacyRef} from 'react';
+import React, {useState,useEffect,useRef,LegacyRef, ReactNode,CSSProperties} from 'react';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import {Search} from '../Search';
@@ -9,21 +9,34 @@ import AutoTips from '../AutoTips';
 import Button from '../Button';
 import Drag from "@para-ui/icons/Drag";
 import Sortable from 'sortablejs';
-
 interface IBox {
   title: string;
   data: ItemDataProps[];
+  // 是否支持多选
   multiple: boolean;
+  // 搜索句柄
   onSearch: (e: string, direction: 'left' | 'right') => void;
+  // 右侧框内值修改后回调
   onchange:(e: any, bol: boolean, index: number, direction: 'left' | 'right', multiple: boolean) => void;
+  // 移动触发句柄
   onMove: (direction: 'left' | 'right') => void;
+  // 全选函数
   queryAll:(e: any, direction: any) => void;
+  //反选函数
   inverse: (direction: any) => void;
+  //穿梭方向
   direction: 'left' | 'right';
+  //拖动动画
   fluctuationPosition?: number;
   fluctuationOrther?: number;
+  //拖动后触发
   onEndSort?: (oldIndex: any, newIndex: any) => void
-
+  //右侧icon
+  rightIcon: ReactNode
+  //icon点击回调
+  onRightClick: (event: any) => void;
+  //自定义样式
+  style: CSSProperties | undefined;
 }
 export interface ItemDataProps {
   /** 唯一值,用来过滤 */
@@ -40,7 +53,6 @@ export interface ItemDataProps {
   hide?: boolean;
   // 选项颜色
   tagColor?: string
-  //
 
   [name: string]: any;
 }
@@ -48,7 +60,7 @@ export interface ItemDataProps {
 export const Box = (props:IBox)=>{
   const {
     title,data,onSearch,onchange,onMove,queryAll,inverse,direction,fluctuationPosition,
-    fluctuationOrther,onEndSort,multiple
+    fluctuationOrther,onEndSort,multiple,rightIcon,onRightClick,style
   } = props
   const intl = useFormatMessage('Transfer', localeJson);
   const [checkCount, setCheckCount] = useState<number[]>([]);
@@ -93,7 +105,7 @@ export const Box = (props:IBox)=>{
     onMove(direction === "right"? 'left': 'right')
   })
 
-  return <div className="box">
+  return <div className="box" style={style}>
       <div className="box-header">{title}</div>
         <Search
             btnType="inside"
@@ -122,6 +134,11 @@ export const Box = (props:IBox)=>{
                             <div className='item-label'>
                                 <AutoTips>{item.name || item.key}</AutoTips>
                             </div>
+                            {rightIcon ? 
+                              <div className='right-icon' onClick={()=>{!item.disabled && onRightClick(item)}}>
+                                {rightIcon}
+                              </div>
+                             :null}
                             {direction === 'right' ?<div className='handle'><Drag/></div>: null}
                         </div>
                     )
