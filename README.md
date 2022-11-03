@@ -4,6 +4,7 @@
         【全局】过滤sortablejs
         【日期选择框-DatePicker】增加isolationPopupOnHide属性，弹框关闭时隔离dom污染，默认为false
         【时间选择框-TimePicker】增加isolationPopupOnHide属性，弹框关闭时隔离dom污染，默认为false
+        【上传裁剪组件-ImgCrop】修复裁剪后图片大小与预设值不一致问题，支持裁剪svg格式且输出为png格式
 
 ## 版本: 3.0.19
 
