@@ -67,6 +67,12 @@ const apiData: RowsData = [
         default: '() => document.body'
     },
     {
+        name: 'isolationPopupOnHide',
+        desc: `关闭时是否把弹框定位至屏幕之外，隔离dom污染，默认false`,
+        type: 'boolean',
+        default: 'false'
+    },
+    {
         name: 'inputReadOnly',
         desc: '设置输入框为只读（避免在移动设备上打开虚拟键盘）',
         type: 'boolean',

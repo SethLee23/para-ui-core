@@ -6,7 +6,7 @@ import {GenerateConfig} from 'rc-picker/lib/generate/index';
 import CloseCircleOutlined from '@para-ui/icons/CloseCircle';
 import DateIcon from '@para-ui/icons/Calendar';
 import TimeIcon from '@para-ui/icons/Time';
-import {getPlaceholder, getTimeProps, formatPickerValue, mergedLocale} from '../util';
+import {getPlaceholder, getTimeProps, formatPickerValue, mergedLocale, isolationPopupPollution} from '../util';
 import {
     PickerProps,
     PickerLocale,
@@ -21,6 +21,7 @@ import Label from "../../Label";
 import HelperText from "../../HelperText";
 import {$prefixCls} from "../../GlobalContext/constant";
 import {getNearestOverflowAncestor} from "../../GlobalContext/usePopupContainer";
+import {UUID} from '@paraview/lib';
 
 //picker
 export default function generatePicker<DateType>(generateConfig: GenerateConfig<DateType>) {
@@ -32,9 +33,11 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
             pickerRef = React.createRef<RCPicker<DateType>>();
             wrapRef = React.createRef<any>();
             popupRecord: HTMLElement | null = null;
+            uuidRef: string = '';
 
             constructor(props: InnerPickerProps) {
                 super(props);
+                this.uuidRef = UUID();
             }
 
             static contextType = GlobalContext;
@@ -71,6 +74,7 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     labelTooltip,
                     required = false,
                     getPopupContainer: customizeContainer,
+                    isolationPopupOnHide = false,
                     ...restProps
                 } = this.props;
                 const {format, showTime, use12Hours} = this.props as any;
@@ -131,6 +135,13 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     }
                     return container;
                 };
+                //open change
+                const handleOpenChange = (open: boolean) => {
+                    restProps.onOpenChange?.(open);
+                    if (isolationPopupOnHide) { //关闭时隔离dom污染
+                        isolationPopupPollution(open, this.uuidRef);
+                    }
+                };
 
                 return (
                     <div ref={this.wrapRef} className={clsx(`${prefixCls}-wrapper`, className)} style={style}>
@@ -163,8 +174,9 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                             superNextIcon={<span className={`${prefixCls}-super-next-icon`}/>}
                             components={Components}
                             direction={'ltr'}
-                            dropdownClassName={clsx(restProps.dropdownClassName, use12Hours && `${prefixCls}-use12Hours`, `${$prefixCls}-scrollbar-small`)}
+                            dropdownClassName={clsx(this.uuidRef, restProps.dropdownClassName, use12Hours && `${prefixCls}-use12Hours`, `${$prefixCls}-scrollbar-small`)}
                             getPopupContainer={getPopupContainer}
+                            onOpenChange={handleOpenChange}
                         />
                         <HelperText error={error} helperText={helperText}/>
                     </div>
