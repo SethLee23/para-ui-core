@@ -6,6 +6,7 @@
         【时间选择框-TimePicker】增加isolationPopupOnHide属性，弹框关闭时隔离dom污染，默认为false
         【上传裁剪组件-ImgCrop】修复裁剪后图片大小与预设值不一致问题，支持裁剪svg格式且输出为png格式
         【穿梭框-Transfer】优化穿梭框，修改拖拽样式，支持自定义图标
+        【下拉框-Select】修改搜索去除空格
 
 ## 版本: 3.0.19
 
