@@ -62,6 +62,8 @@ type InjectDefaultProps<Props, Type> = Omit<Props, | 'locale' | 'generateConfig'
     labelTooltip?: LabelTooltipProps;
     /** 是否必填 */
     required?: boolean;
+    /** 关闭时是否把弹框定位至屏幕之外，隔离dom污染，默认false */
+    isolationPopupOnHide?: boolean;
 };
 //format map
 export const pickerFormatMap: { [index: string]: string } = {

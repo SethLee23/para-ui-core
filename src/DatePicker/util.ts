@@ -114,3 +114,42 @@ export function mergedLocale(locale: { lang: any; timeLang: any }, defaultLocale
     let timePickerLocale = {...defaultLocale?.timePickerLocale, ...locale?.timeLang};
     return {lang, timePickerLocale}
 }
+
+//最近的绝对定位滚动元素
+export function getNearestAbsoluteAncestor(node: Node, pos: string): HTMLElement | null {
+    const parentNode = node.parentNode;
+    const nodeName = parentNode?.nodeName?.toLowerCase() || '';
+    if (['html', 'body', '#document'].includes(nodeName)) {
+        return null;
+    }
+    if (parentNode instanceof window.HTMLElement) {
+        const {position} = window.getComputedStyle(parentNode);
+        if (new RegExp(pos).test(position))
+            return parentNode;
+    }
+    return getNearestAbsoluteAncestor(parentNode as HTMLElement, pos);
+}
+
+//下拉弹出框关闭时，隔离dom污染
+export function isolationPopupPollution(open: boolean, uniqueCls: string) {
+    let popupDom = document.getElementsByClassName(`${uniqueCls}`)[0];
+    if (!open) { //关闭弹框
+        if (popupDom) {
+            let nearestDom = getNearestAbsoluteAncestor(popupDom, 'absolute');
+            if (nearestDom) {
+                nearestDom.style.position = 'fixed';
+                nearestDom.style.left = '-9999px';
+                nearestDom.style.top = '-9999px';
+            }
+        }
+    } else { //打开弹框
+        if (popupDom) {
+            let nearestDom = getNearestAbsoluteAncestor(popupDom, 'fixed');
+            if (nearestDom) {
+                nearestDom.style.position = 'absolute';
+                nearestDom.style.left = '0';
+                nearestDom.style.top = '0';
+            }
+        }
+    }
+}

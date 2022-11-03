@@ -24,7 +24,7 @@ const webpackProdConfig = {
   mode: 'production',
   devtool: false,
   // target: ['es2015','web'],
-  entry: 
+  entry:
   {
     index: path.join(__dirname, '../src/index.ts'),
   },
@@ -134,7 +134,8 @@ const webpackProdConfig = {
     'rc-notification',
     'rc-collapse',
     'rc-input-number',
-    'rc-tabs'
+    'rc-tabs',
+    'sortablejs'
   ],
   // optimization: {
   //   // minimize: true,
