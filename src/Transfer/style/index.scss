@@ -4,7 +4,6 @@
   display: flex;
   font-size: 14px;
   user-select: none;
-  width: 680px;
 
   .blue-background-class {
     background-color: $B5;
@@ -14,7 +13,6 @@
     border-radius: $radius;
     border: 1px solid $B6;
     overflow: hidden;
-    flex-grow: 1;
 
     .box-header {
       background: $B8;
@@ -88,9 +86,18 @@
           }
         }
 
-        .handle {
+        .handle,.right-icon {
+          margin-left: 14px;
+          display: flex;
+          align-content: center;
+          svg{
+            color: $A1;
+          }
           &:hover {
             background-color: $B5;
+            svg{
+              color: $B2;
+            }
           }
         }
       }

@@ -6,7 +6,7 @@
  * @Description: 穿梭框
  * @FilePath: \para-ui-core\src\Transfer\index.tsx
  */
-import React, {useState, useEffect, useCallback, CSSProperties} from 'react';
+import React, {useState, useEffect, useCallback, CSSProperties, ReactNode} from 'react';
 import clsx from "clsx";
 import Button from '../Button';
 import Left from "@para-ui/icons/Left";
@@ -17,6 +17,7 @@ import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import {$prefixCls} from '../GlobalContext/constant';
 import {ArrayToObject} from '@paraview/lib';
+import Accelerate from "@para-ui/icons/Accelerate";
 
 import Box, {ItemDataProps} from './box'
 import './style/index.scss'
@@ -41,6 +42,8 @@ interface TransferProps {
     titles?: Array<string>;
     trim?: boolean;
     multiple?: boolean;
+    rightIcon? : ReactNode;
+    onRightClick?: (data: ItemDataProps) => void;
 }
 
 export const Transfer = (props: TransferProps) => {
@@ -51,10 +54,14 @@ export const Transfer = (props: TransferProps) => {
         onChange,
         titles = [intl({id: 'left'}), intl({id: 'right'})], // ['左侧', '右侧']
         className,
-        style,
+        style={width: '298px'},
         onSort,
         trim = false,
-        multiple = true
+        multiple = true,
+        rightIcon = '',
+        onRightClick=(item)=> {
+          console.log(item)
+        }
     } = props;
     const [leftData, setLeftData] = useState<ItemDataProps[]>(data);
     const [rightData, setRightData] = useState<ItemDataProps[]>([]);
@@ -134,7 +141,7 @@ export const Transfer = (props: TransferProps) => {
         let newData = [];
         if (direction === 'left') {
             newData = [...rightData];
-            newData.forEach(item => {
+            newData.forEach((item) => {
                 if (item?.checked && !item?.hide) {
                     item.checked = false;
                     leftData.push(item);
@@ -143,11 +150,11 @@ export const Transfer = (props: TransferProps) => {
             })
         } else {
             newData = [...leftData];
-            newData.forEach((item, index) => {
+            newData.forEach((item) => {
                 if (item?.checked && !item?.hide) {
                     item.checked = false;
                     rightData.push(item);
-                    leftData.splice(index, 1);
+                    leftData.splice(leftData.indexOf(item), 1);
                 }
             })
         }
@@ -240,9 +247,11 @@ export const Transfer = (props: TransferProps) => {
         setRightCount(rArr);
     }, [leftData, rightData])
 
-    return <div className={clsx(`${$prefixCls}-transfer`, className)} style={style}>
-        <Box title={titles[0]} queryAll={queryAll} data={leftData}
+    return <div className={clsx(`${$prefixCls}-transfer`, className)}>
+        <Box title={titles[0]} queryAll={queryAll} data={leftData} style={style}
             direction="left"
+            rightIcon={rightIcon}
+            onRightClick={onRightClick}
             onchange={onchange}
             multiple={multiple}
             onMove={onMove}
@@ -310,8 +319,10 @@ export const Transfer = (props: TransferProps) => {
                 <Left />
             </Button.IconButton>
         </div>
-        <Box title={titles[1]} queryAll={queryAll} data={rightData}
+        <Box title={titles[1]} queryAll={queryAll} data={rightData} style={style}
             direction="right"
+            rightIcon={rightIcon}
+            onRightClick={onRightClick}
             onchange={onchange}
             multiple={multiple}
             onMove={onMove}
