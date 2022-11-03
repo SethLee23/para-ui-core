@@ -59,12 +59,6 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
-        name: 'error',
-        desc: '是否错误模式',
-        type: 'boolean',
-        default: 'false'
-    },
-    {
         name: 'hideErrorDom',
         desc: '没有错误的时候,不渲染dom',
         type: 'boolean'
@@ -72,7 +66,7 @@ const apiData: RowsData = [
     {
         name: 'helperText',
         desc: '错误文本',
-        type: 'ReactNode'
+        type: 'ReactNode | ReactNode[]'
     },
     {
         name: 'required',
