@@ -6,7 +6,13 @@ import DateIcon from '@para-ui/icons/Calendar';
 import TimeIcon from '@para-ui/icons/Time';
 import {RangePicker as RCRangePicker} from 'rc-picker';
 import {GenerateConfig} from 'rc-picker/lib/generate/index';
-import {getRangePlaceholder, getTimeProps, formatPickerValue, mergedLocale} from '../util';
+import {
+    getRangePlaceholder,
+    getTimeProps,
+    formatPickerValue,
+    mergedLocale,
+    isolationPopupPollution
+} from '../util';
 import {RangePickerProps, PickerLocale, Components, pickerFormatMap} from '.';
 import ELocale from '../lang';
 import GlobalContext from "@para-ui/core/GlobalContext";
@@ -14,6 +20,7 @@ import Label from "../../Label";
 import HelperText from "../../HelperText";
 import {$prefixCls} from "../../GlobalContext/constant";
 import {getNearestOverflowAncestor} from "../../GlobalContext/usePopupContainer";
+import {UUID} from "@paraview/lib";
 
 //范围选择器
 export default function generateRangePicker<DateType>(generateConfig: GenerateConfig<DateType>): React.ComponentClass<RangePickerProps<DateType>> {
@@ -21,6 +28,12 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
         pickerRef = React.createRef<RCRangePicker<DateType>>();
         wrapRef = React.createRef<any>();
         popupRecord: HTMLElement | null = null;
+        uuidRef: string = '';
+
+        constructor(props: RangePickerProps<DateType>) {
+            super(props);
+            this.uuidRef = UUID();
+        }
 
         static contextType = GlobalContext;
 
@@ -58,6 +71,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                 ranges,
                 shortcutsPlacement = 'right',
                 getPopupContainer: customizeContainer,
+                isolationPopupOnHide = false,
                 ...restProps
             } = this.props;
             const {format, showTime, picker, use12Hours} = this.props as any;
@@ -100,7 +114,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
             }
             const hasShortcuts: boolean = !!Object.keys(rangesObj).length;
             //dropdown cls
-            const dropdownCls = clsx(restProps.dropdownClassName,
+            const dropdownCls = clsx(this.uuidRef, restProps.dropdownClassName,
                 `${$prefixCls}-scrollbar-small`,
                 {
                     [`${prefixCls}-use12Hours`]: use12Hours,
@@ -142,6 +156,13 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                 }
                 return container;
             };
+            //open change
+            const handleOpenChange = (open: boolean) => {
+                restProps.onOpenChange?.(open);
+                if (isolationPopupOnHide) { //关闭时隔离dom污染
+                    isolationPopupPollution(open, this.uuidRef);
+                }
+            };
 
             return (
                 <div ref={this.wrapRef} className={clsx(`${prefixCls}-wrapper`, className)} style={style}>
@@ -182,6 +203,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                         dropdownClassName={dropdownCls}
                         panelRender={customPanelRender}
                         getPopupContainer={getPopupContainer}
+                        onOpenChange={handleOpenChange}
                     />
                     <HelperText error={error} helperText={helperText}/>
                 </div>
