@@ -427,7 +427,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         let bol: boolean = true;
         // 按显示名来
         const name: any = item[showName];
-        if (name && typeof name === 'string' && (name.toLowerCase()).indexOf(searchValue.toLowerCase()) === -1) bol = false;
+        if (name && typeof name === 'string' && (name.toLowerCase()).indexOf(searchValue.trim().toLowerCase()) === -1) bol = false;
         return bol;
     }
 
