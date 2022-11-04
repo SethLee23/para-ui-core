@@ -8,11 +8,11 @@ import TextField from '../TextField';
 import Label, {LabelTooltipProps} from "../Label";
 import HelperText, {HelperTextDetailProps} from "../HelperText";
 import Delete from "@para-ui/icons/Delete";
+import PlusCircleF from "@para-ui/icons/PlusCircleF";
 import {$prefixCls} from '../GlobalContext/constant';
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 import localeJson from "./lang";
 import './index.scss'
-import PlusCircleF from "@para-ui/icons/PlusCircleF";
 
 interface ReplaceFieldsProps {
     /** key索引 */
@@ -53,7 +53,7 @@ export interface MultiBoxProps extends HelperTextDetailProps {
     /** 没有错误的时候,不渲染 */
     hideErrorDom?: boolean;
     /** 错误提示 */
-    helperText?: ReactNode | ReactNode[];
+    helperText?: ReactNode | Record<string, ReactNode>[];
     /** 改变值 */
     onChange?: (val: any[]) => void;
     /** 键值索引匹配 */

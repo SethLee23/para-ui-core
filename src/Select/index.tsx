@@ -362,7 +362,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
      * */
     const handSelectList = (listData: any[]) => {
         const arr: any[] = [];
-        const listDeep: any = DeepClone(listData);
+        const listDeep: any = [...listData];
         for (let i = 0, l = listDeep.length; i < l; i++) {
             const item: any = listDeep[i];
             if (item[childrenName] && item[childrenName].length > 0) {
@@ -428,6 +428,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         // 按显示名来
         const name: any = item[showName];
         if (name && typeof name === 'string' && (name.toLowerCase()).indexOf(searchValue.trim().toLowerCase()) === -1) bol = false;
+        console.log(name, bol)
         return bol;
     }
 
