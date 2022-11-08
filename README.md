@@ -1,3 +1,7 @@
+## 版本: 3.0.21
+     para-ui/core@3.0.21 发布
+        【穿梭框-Transfer】优化穿梭框，修改onChange返回值，增加render方法
+
 ## 版本: 3.0.20
 
      para-ui/core@3.0.20 发布

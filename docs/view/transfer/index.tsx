@@ -1,14 +1,14 @@
 import React, {FunctionComponent, useEffect, useState} from 'react';
 import CodeBox from '../../components/codeBox';
-import Transfer from 'src/Transfer';
+import Transfer,{IItemDataProps} from 'src/Transfer';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicTransfer, valueTransfer} from './codeString';
 import apiData from './api';
 import './index.scss';
 
-const mockData: object[] = [];
-const mockData2: object[] = [];
+const mockData: IItemDataProps[] = [];
+const mockData2: IItemDataProps[] = [];
 for (let i = 0; i < 4; i++) {
     mockData.push({
         key: i.toString(),
@@ -42,6 +42,9 @@ const ParaTransfer: FunctionComponent = () => {
                 <Transfer
                     data={mockData}
                     value={val}
+                    render={(item)=>{
+                      item.name = item.name+'render'
+                    }}
                     onChange={(val) => {
                         console.log(val)
                     }}/>
