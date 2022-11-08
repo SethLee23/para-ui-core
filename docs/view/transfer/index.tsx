@@ -42,11 +42,14 @@ const ParaTransfer: FunctionComponent = () => {
                 <Transfer
                     data={mockData}
                     value={val}
+                    render={(item)=>{
+                      item.name = item.name+'render'
+                    }}
                     onChange={(val) => {
                         console.log(val)
                     }}/>
             </CodeBox>
-            {/* <CodeBox
+            <CodeBox
                 code={valueTransfer}
                 title={'默认选中值'}
                 description={'默认选中值。'}
@@ -55,7 +58,7 @@ const ParaTransfer: FunctionComponent = () => {
                     //val 就是选中的值
                     console.log(val)
                 }}/>
-            </CodeBox> */}
+            </CodeBox>
             <APITable data={apiData}/>
         </div>
     );

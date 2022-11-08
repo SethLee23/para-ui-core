@@ -45,15 +45,15 @@ interface TransferProps {
     rightIcon? : ReactNode;
     onRightClick?: (data: ItemDataProps) => void;
     render?: (data: ItemDataProps) => void;
-    custonKey?: string;
+    customKey?: string;
 }
 
 export const Transfer = (props: TransferProps) => {
     const intl = useFormatMessage('Transfer', localeJson);
     const {
         data = [],
-        value= [],
-        custonKey='key',
+        value,
+        customKey='key',
         onChange,
         titles = [intl({id: 'left'}), intl({id: 'right'})], // ['左侧', '右侧']
         className,
@@ -143,7 +143,7 @@ export const Transfer = (props: TransferProps) => {
         setRightData([...rightData]);
         const rArr: string[] = []
         rightData.forEach((item) => {
-          rArr.push(item[custonKey]);
+          rArr.push(item[customKey]);
         })
         onChange?.(rArr);
     }
@@ -161,7 +161,7 @@ export const Transfer = (props: TransferProps) => {
                     setAnimationLock(false)
                     const rArr: string[] = []
                     pre.forEach((item) => {
-                      rArr.push(item[custonKey]);
+                      rArr.push(item[customKey]);
                     })
                     onSort?.([...rArr]);
                     onChange?.([...rArr])
@@ -179,7 +179,7 @@ export const Transfer = (props: TransferProps) => {
                     setAnimationLock(false)
                     const rArr: string[] = []
                     pre.forEach((item) => {
-                      rArr.push(item[custonKey]);
+                      rArr.push(item[customKey]);
                     })
                     onSort?.([...rArr]);
                     onChange?.([...rArr])
@@ -219,7 +219,7 @@ export const Transfer = (props: TransferProps) => {
             pre.splice(newIndex, 0, ...pre.splice(oldIndex, 1));
             const rArr: string[] = []
             pre.forEach((item) => {
-              rArr.push(item[custonKey]);
+              rArr.push(item[customKey]);
             })
             onSort?.([...rArr]);
             onChange?.([...rArr])
@@ -231,7 +231,8 @@ export const Transfer = (props: TransferProps) => {
       if(data.length){
         let leftData:any = {} 
         data.forEach((item)=>{
-          let key = item[custonKey];
+          let key = item[customKey];
+          render(item)
           leftData[key] = item;
          })
          setTransData({...leftData})
@@ -239,15 +240,17 @@ export const Transfer = (props: TransferProps) => {
     },[data])
 
     useEffect(() => {
+      const rData = [];
+      const lData = [];
       for(let key in transData){
-        if(value.indexOf(key)>=0){
-          rightData.push(transData[key])
+        if(value && value.indexOf(key)>=0){
+          rData.push(transData[key])
         }else{
-          leftData.push(transData[key])
+          lData.push(transData[key])
         }
       }
-      setRightData([...rightData]);
-      setLeftData([...leftData]);
+      setRightData([...rData]);
+      setLeftData([...lData]);
   }, [value,transData])
 
     useEffect(() => {
@@ -267,16 +270,16 @@ export const Transfer = (props: TransferProps) => {
         setRightCount(rArr);
     }, [leftData, rightData])
 
-    return <div className={clsx(`${$prefixCls}-transfer`, className)}>
+    return <div className={clsx(`${$prefixCls}-transfer`, className)}>123
         <Box title={titles[0]} queryAll={queryAll} data={leftData} style={style}
             direction="left"
+            customKey={customKey}
             rightIcon={rightIcon}
             onRightClick={onRightClick}
             onchange={onchange}
             multiple={multiple}
             onMove={onMove}
             inverse={inverse}
-            render={render}
             onSearch={onSearch} />
         <div className="moveBtn">
             <Button.IconButton
@@ -342,6 +345,7 @@ export const Transfer = (props: TransferProps) => {
         </div>
         <Box title={titles[1]} queryAll={queryAll} data={rightData} style={style}
             direction="right"
+            customKey={customKey}
             rightIcon={rightIcon}
             onRightClick={onRightClick}
             onchange={onchange}
@@ -351,7 +355,6 @@ export const Transfer = (props: TransferProps) => {
             fluctuationPosition={fluctuationPosition}
             fluctuationOrther={fluctuationOrther}
             onEndSort={onEndSort}
-            render={render}
             onSearch={onSearch} />
     </div>
 }

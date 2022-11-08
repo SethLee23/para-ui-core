@@ -37,8 +37,8 @@ interface IBox {
   onRightClick: (event: any) => void;
   //自定义样式
   style: CSSProperties | undefined;
-  //
-  render: (item: ItemDataProps)=>void;
+  //自定义key
+  customKey: string;
 }
 export interface ItemDataProps {
   /** 唯一值,用来过滤 */
@@ -62,7 +62,7 @@ export interface ItemDataProps {
 export const Box = (props:IBox)=>{
   const {
     title,data,onSearch,onchange,onMove,queryAll,inverse,direction,fluctuationPosition,
-    fluctuationOrther,onEndSort,multiple,rightIcon,onRightClick,style,render
+    fluctuationOrther,onEndSort,multiple,rightIcon,onRightClick,style,customKey
   } = props
   const intl = useFormatMessage('Transfer', localeJson);
   const [checkCount, setCheckCount] = useState<number[]>([]);
@@ -73,15 +73,15 @@ export const Box = (props:IBox)=>{
     const arr: number[] = []
     let count = 0
     data.forEach((item,index) => {
-        if(item.checked && !item.hide){
-          arr.push(index);
-        }
-        if(item.disabled || item.hide){
-          count ++
-        }
-      })
-      setDisabledCount(count)
-   setCheckCount(arr);
+      if(item.checked && !item.hide){
+        arr.push(index);
+      }
+      if(item.disabled || item.hide){
+        count ++
+      }
+    })
+    setDisabledCount(count)
+    setCheckCount(arr);
   },[data])
 
   useEffect(() =>{
@@ -124,18 +124,17 @@ export const Box = (props:IBox)=>{
             {
                 data.map((item: ItemDataProps, index: number) => {
                     if (item.hide) return null;
-                    render(item);
                     return (
                         <div
                             className={clsx('item', item.disabled && 'item-disabled',item.checked && 'item-checked',fluctuationPosition===index && 'item-fluctuation', fluctuationOrther === index && 'item-fluctuationOrther')}
                             style={item.tagColor ? {borderLeft: `4px solid ${item.tagColor}`}: undefined}
-                            key={item.key || item.name}
+                            key={item[item[customKey]] || item.name}
                             onClick={(e) => {
                               handler(e,index,item);
                             }}
                         >
                             <div className='item-label'>
-                                <AutoTips>{item.name || item.key}</AutoTips>
+                                <AutoTips>{item.name || item[item[customKey]]}</AutoTips>
                             </div>
                             {rightIcon ? 
                               <div className='right-icon' onClick={()=>{!item.disabled && onRightClick(item)}}>
