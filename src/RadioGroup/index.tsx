@@ -19,6 +19,8 @@ export interface RadioGroupProps extends HelperTextDetailProps {
     className?: string;
     /** style */
     style?: React.CSSProperties;
+    /** 间距 */
+    spacing?: string;
     /** 标题 */
     label?: ReactNode;
     /** 帮组提示信息 */

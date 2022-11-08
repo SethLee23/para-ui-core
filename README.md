@@ -1,6 +1,9 @@
 ## 版本: 3.0.21
      para-ui/core@3.0.21 发布
         【穿梭框-Transfer】优化穿梭框，修改onChange返回值，增加render方法
+        【搜索框-Search】修改内置按钮,无按钮文字,图标间距
+        【页头-PageHeader】修改页头右侧按钮间距,悬浮背景色
+        【下拉框-Select】支持传入ReactNode
 
 ## 版本: 3.0.20
 
