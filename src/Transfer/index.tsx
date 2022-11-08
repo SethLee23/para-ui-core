@@ -19,7 +19,7 @@ import {$prefixCls} from '../GlobalContext/constant';
 import {ArrayToObject} from '@paraview/lib';
 import Accelerate from "@para-ui/icons/Accelerate";
 
-import Box, {ItemDataProps} from './box'
+import Box, {ItemDataProps,Sortablejs} from './box'
 import './style/index.scss'
 
 /**
@@ -36,21 +36,24 @@ interface TransferProps {
     className?: string;
     style?: CSSProperties;
     data?: Array<ItemDataProps>;
-    value?: Array<ItemDataProps>;
-    onChange?: (data: Array<ItemDataProps>) => void;
-    onSort?: (data: Array<ItemDataProps>) => void;
+    value?: Array<string>;
+    onChange?: (data: Array<string>) => void;
+    onSort?: (data: Array<string>) => void;
     titles?: Array<string>;
     trim?: boolean;
     multiple?: boolean;
     rightIcon? : ReactNode;
     onRightClick?: (data: ItemDataProps) => void;
+    render?: (data: ItemDataProps) => void;
+    custonKey?: string;
 }
 
 export const Transfer = (props: TransferProps) => {
     const intl = useFormatMessage('Transfer', localeJson);
     const {
         data = [],
-        value,
+        value= [],
+        custonKey='key',
         onChange,
         titles = [intl({id: 'left'}), intl({id: 'right'})], // ['左侧', '右侧']
         className,
@@ -61,9 +64,12 @@ export const Transfer = (props: TransferProps) => {
         rightIcon = '',
         onRightClick=(item)=> {
           console.log(item)
-        }
+        },
+        render=(item)=>{},
     } = props;
-    const [leftData, setLeftData] = useState<ItemDataProps[]>(data);
+
+    const [transData, setTransData] = useState<{[name:string]: ItemDataProps}>({});  
+    const [leftData, setLeftData] = useState<ItemDataProps[]>([]);
     const [rightData, setRightData] = useState<ItemDataProps[]>([]);
     const [leftCount, setLeftCount] = useState<number[]>([]);
     const [rightCount, setRightCount] = useState<number[]>([]);
@@ -71,31 +77,6 @@ export const Transfer = (props: TransferProps) => {
     const [fluctuationPosition, setFluctuationPosition] = useState<number | undefined>();
     const [fluctuationOrther, setFluctuationOrther] = useState<number | undefined>();
     const [animationsLock, setAnimationLock] = useState(false)
-
-    useEffect(() => {
-        if (value) {
-            setRightData([...value]);
-            filterLeftData([...value]);
-        }
-    }, [value])
-
-    /**
-     * @description 过滤左边数据
-     * @param arr {ItemDataProps} 右边数据源
-     * */
-    const filterLeftData = (arr: ItemDataProps[]) => {
-        const keyJson: Record<string, ItemDataProps> = ArrayToObject('key', arr);
-        const nameJson: Record<string, ItemDataProps> = ArrayToObject('name', arr);
-        const handArr: ItemDataProps[] = [];
-        const leftArr: ItemDataProps[] = props.data || []
-        for (let i = 0, l = leftArr.length; i < l; i++) {
-            const item: ItemDataProps = leftArr[i];
-            const key: string = item.key || item.name || '';
-            if (key && (keyJson[key] || nameJson[key])) continue;
-            handArr.push(item)
-        }
-        setLeftData(handArr);
-    }
 
     const onchange = useCallback((e: any, bol: boolean, index: number, direction: 'left' | 'right', multiple: boolean) => {
         if (direction === 'left') {
@@ -160,7 +141,11 @@ export const Transfer = (props: TransferProps) => {
         }
         setLeftData([...leftData]);
         setRightData([...rightData]);
-        onChange?.(rightData);
+        const rArr: string[] = []
+        rightData.forEach((item) => {
+          rArr.push(item[custonKey]);
+        })
+        onChange?.(rArr);
     }
     // 上下移动
     const fluctuation = (direction: 'up' | 'down') => {
@@ -174,8 +159,12 @@ export const Transfer = (props: TransferProps) => {
                     setFluctuationOrther(undefined)
                     pre.splice(rightCount[0] - 1, 0, ...pre.splice(rightCount[0], 1))
                     setAnimationLock(false)
-                    onSort?.([...pre]);
-                    onChange?.([...pre])
+                    const rArr: string[] = []
+                    pre.forEach((item) => {
+                      rArr.push(item[custonKey]);
+                    })
+                    onSort?.([...rArr]);
+                    onChange?.([...rArr])
                     return [...pre]
                 })
             }, 400)
@@ -188,8 +177,12 @@ export const Transfer = (props: TransferProps) => {
                     setFluctuationOrther(undefined)
                     pre.splice(rightCount[0] + 1, 0, ...pre.splice(rightCount[0], 1))
                     setAnimationLock(false)
-                    onSort?.([...pre]);
-                    onChange?.([...pre])
+                    const rArr: string[] = []
+                    pre.forEach((item) => {
+                      rArr.push(item[custonKey]);
+                    })
+                    onSort?.([...rArr]);
+                    onChange?.([...rArr])
                     return [...pre]
                 })
             }, 400)
@@ -224,11 +217,38 @@ export const Transfer = (props: TransferProps) => {
     const onEndSort = useCallback((oldIndex, newIndex) => {
         setRightData((pre) => {
             pre.splice(newIndex, 0, ...pre.splice(oldIndex, 1));
-            onSort?.(pre);
-            onChange?.(pre)
-            return [...pre]
+            const rArr: string[] = []
+            pre.forEach((item) => {
+              rArr.push(item[custonKey]);
+            })
+            onSort?.([...rArr]);
+            onChange?.([...rArr])
+    return [...pre]
         })
     }, [])
+
+    useEffect(()=>{
+      if(data.length){
+        let leftData:any = {} 
+        data.forEach((item)=>{
+          let key = item[custonKey];
+          leftData[key] = item;
+         })
+         setTransData({...leftData})
+      }
+    },[data])
+
+    useEffect(() => {
+      for(let key in transData){
+        if(value.indexOf(key)>=0){
+          rightData.push(transData[key])
+        }else{
+          leftData.push(transData[key])
+        }
+      }
+      setRightData([...rightData]);
+      setLeftData([...leftData]);
+  }, [value,transData])
 
     useEffect(() => {
         const arr: number[] = []
@@ -256,6 +276,7 @@ export const Transfer = (props: TransferProps) => {
             multiple={multiple}
             onMove={onMove}
             inverse={inverse}
+            render={render}
             onSearch={onSearch} />
         <div className="moveBtn">
             <Button.IconButton
@@ -330,8 +351,11 @@ export const Transfer = (props: TransferProps) => {
             fluctuationPosition={fluctuationPosition}
             fluctuationOrther={fluctuationOrther}
             onEndSort={onEndSort}
+            render={render}
             onSearch={onSearch} />
     </div>
 }
 
 export default Transfer;
+export type IItemDataProps =  ItemDataProps;
+export const SSortablejs = Sortablejs

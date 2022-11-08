@@ -37,10 +37,12 @@ interface IBox {
   onRightClick: (event: any) => void;
   //自定义样式
   style: CSSProperties | undefined;
+  //
+  render: (item: ItemDataProps)=>void;
 }
 export interface ItemDataProps {
   /** 唯一值,用来过滤 */
-  key?: string;
+  key: string;
   /** 显示名 */
   name?: string;
   /** 描述 */
@@ -60,7 +62,7 @@ export interface ItemDataProps {
 export const Box = (props:IBox)=>{
   const {
     title,data,onSearch,onchange,onMove,queryAll,inverse,direction,fluctuationPosition,
-    fluctuationOrther,onEndSort,multiple,rightIcon,onRightClick,style
+    fluctuationOrther,onEndSort,multiple,rightIcon,onRightClick,style,render
   } = props
   const intl = useFormatMessage('Transfer', localeJson);
   const [checkCount, setCheckCount] = useState<number[]>([]);
@@ -122,6 +124,7 @@ export const Box = (props:IBox)=>{
             {
                 data.map((item: ItemDataProps, index: number) => {
                     if (item.hide) return null;
+                    render(item);
                     return (
                         <div
                             className={clsx('item', item.disabled && 'item-disabled',item.checked && 'item-checked',fluctuationPosition===index && 'item-fluctuation', fluctuationOrther === index && 'item-fluctuationOrther')}
@@ -166,6 +169,7 @@ export const Box = (props:IBox)=>{
             </div>
         </div>
       </div>
-    }
+}
 
 export default Box;
+export const Sortablejs = Sortable
