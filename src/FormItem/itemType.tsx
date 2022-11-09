@@ -157,7 +157,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                     multiline={true}
                     rows={3}
                     name={name}
-                    hideErrorDom={true}
+                    hideErrorDom={null}
                     onChange={(e: any) => {
                         validateFunction(e.target.value);
                     }}
@@ -171,7 +171,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                         defaultValue={backData[name]}
                         disabled={disabled}
                         name={name}
-                        hideErrorDom={true}
+                        hideErrorDom={null}
                         onChange={(val: number | null) => {
                             validateFunction(val);
                         }}
@@ -215,7 +215,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                         validateFunction(e.target.value);
                     }}
                     name={name}
-                    hideErrorDom={true}
+                    hideErrorDom={null}
                     disabled={disabled}
                     {...inputProps}
                 />

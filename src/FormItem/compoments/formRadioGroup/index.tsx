@@ -19,7 +19,7 @@ const FormRadioGroup: FC<FormRadioGroupProps> = (props) => {
         setSelectValue(value);
         change && change(value)
     }
-    return <ParaRadioGroup value={selectValue}  onChange={changeValue} hideErrorDom={true} {...props}/>
+    return <ParaRadioGroup value={selectValue}  onChange={changeValue} hideErrorDom={null} {...props}/>
 }
 
 export default FormRadioGroup;

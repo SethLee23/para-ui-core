@@ -29,7 +29,7 @@ const DefaultCompoments: FC<DefaultCompomentsProps> = (props) => {
         placeholder: placeholder,
         value: dValue,
         disabled: disabled,
-        hideErrorDom: true,
+        hideErrorDom: null,
         ...inputProps,
         onChange: (e: any) => {
             const tVal = e?.target?.value || e;
