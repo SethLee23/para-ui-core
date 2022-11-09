@@ -130,27 +130,11 @@ const changeCheck1 = (val: any, e: any) => {
     setValueCheck1(val);
 }
 
-const list1: any[] = [
-    {
-        label: '选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1',
-        value: 1
-    },
-    {
-        label: 'casd234',
-        value: 'casd234'
-    },
-    {
-        label: 'casd434',
-        value: 'casd434'
-    },
-];
-
 <div className="paraui-select-input-demo-item">
     <h3>单选</h3>
     <SelectInput
         label="下拉输入"
         placeholder="请选择"
-        list={list1}
         value={valueRadio1}
         onChange={changeRadio1}
         showSelect={false}
@@ -161,7 +145,6 @@ const list1: any[] = [
     <SelectInput
         label="下拉输入"
         placeholder="请选择"
-        list={list1}
         value={valueCheck1}
         onChange={changeCheck1}
         multiple={true}
