@@ -1,3 +1,7 @@
+## 版本: 3.0.22
+     para-ui/core@3.0.22 发布
+        【选择器-Selector】增加自定义渲染选中数据
+
 ## 版本: 3.0.21
      para-ui/core@3.0.21 发布
         【穿梭框-Transfer】优化穿梭框，修改onChange返回值，增加render方法

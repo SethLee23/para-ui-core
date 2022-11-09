@@ -57,10 +57,12 @@
           background-color: $B7;
           margin-right: 8px;
           margin-top: 6px;
+          max-width: calc(100% - 8px);
 
           & > span {
             font-size: 12px;
             color: $D1;
+            overflow: hidden;
           }
 
           & > svg {
