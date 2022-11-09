@@ -5,6 +5,8 @@
         【页头-PageHeader】修改页头右侧按钮间距,悬浮背景色
         【下拉框-Select】支持传入ReactNode
         【菜单-Menu】菜单增加收缩菜单选中色
+        【单选框组-RadioGroup】增加spacing间距参数,又有在横向布局生效
+        【复选框组-CheckboxGroup】增加spacing间距参数,又有在横向布局生效
 
 ## 版本: 3.0.20
 

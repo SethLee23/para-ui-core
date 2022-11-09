@@ -83,6 +83,12 @@ export const apiDataGroup: RowsData = [
         type: 'LabelTooltipProps'
     },
     {
+        name: 'spacing',
+        desc: '间距 只有在横向布局的时候生效',
+        type: 'string',
+        default: '28px'
+    },
+    {
         name: 'size',
         desc: '尺寸',
         type: 'small | medium | large',
