@@ -83,6 +83,12 @@ export const apiDataGroup: RowsData = [
         type: 'LabelTooltipProps'
     },
     {
+        name: 'spacing',
+        desc: '间距 只有在横向布局的时候生效',
+        type: 'string',
+        default: '28px'
+    },
+    {
         name: 'size',
         desc: '尺寸',
         type: 'small | medium | large',
@@ -114,8 +120,8 @@ export const apiDataGroup: RowsData = [
     },
     {
         name: 'hideErrorDom',
-        desc: '没有错误的时候,不渲染dom',
-        type: 'boolean'
+        desc: 'true 没有错误的时候,不渲染; false 都渲染;null 不渲染,直接返回null',
+        type: 'boolean | null'
     },
     {
         name: 'helperText',

@@ -4,41 +4,105 @@
  * @description 源码字符串
  */
 export const basicTransfer = `
-import Transfer from '@para-ui/core/Transfer';
-const mockData: object[] = [];
+import Transfer,{IItemDataProps} from "@para-ui/icons/Transfer";
+
+const mockData: IItemDataProps[] = [];
 for (let i = 0; i < 4; i++) {
     mockData.push({
         key: i.toString(),
-        name: \`content\${i + 1}\`,
-        description: \`description of content\${i + 1}\`,
-        checked: false
+        name: 'content\${i + 1}',
+        disabled: i === 1
     });
 }
 
 <Transfer
-data={mockData}
-onChange={(val) => {
-    console.log(val)
-}} />
+    data={mockData}
+    value={val}
+    onChange={(val) => {
+        console.log(val)
+    }} 
+/>
 `;
 
-export const valueTransfer = `
-import Transfer from '@para-ui/core/Transfer';
-const mockData: object[] = [];
+export const colorTransfer = `
+import Transfer,{IItemDataProps} from "@para-ui/icons/Transfer";
+
+const mockData: IItemDataProps[] = [];
 for (let i = 0; i < 5; i++) {
-        mockData.push({
-            key: i.toString(),
-            name: \`content\${i + 1}\`,
-            description: \`description of content\${i + 1}\`,
-            checked: i % 2 === 0
-        });
-    }
+    mockData.push({
+        key: i.toString(),
+        name: \`content\${i + 1}\`,
+        tagColor: \`rgb(\${Math.floor(Math.random() * 256)},\${Math.floor(Math.random() * 256)},\${Math.floor(Math.random() * 256)})\`,
+    });
+}
 
 <Transfer
-data={mockData}
-onChange={(val) => {
-    //val 就是选中的值
-    console.log(val)
-}} />
+    data={mockData}
+    value={val}
+    onChange={(val) => {
+        console.log(val)
+    }} 
+/>
+`;
+
+
+export const helpTransfer = `
+import Transfer,{IItemDataProps} from "@para-ui/icons/Transfer";
+import Help from "@para-ui/icons/Help";
+
+const mockData: IItemDataProps[] = [];
+for (let i = 0; i < 5; i++) {
+    mockData.push({
+        key: i.toString(),
+        name: \`content\${i + 1}\`,
+        tagColor: \`rgb(\${Math.floor(Math.random() * 256)},\${Math.floor(Math.random() * 256)},\${Math.floor(Math.random() * 256)})\`,
+    });
+}
+
+<Transfer
+    data={mockData}
+    value={val}
+    rightIcon={(item: IItemDataProps) => {
+        return (
+            <Popover
+                content={(
+                    <div style={{width: '60px', height: '60px'}}></div>
+                )}
+                placement={'bottomLeft'}
+                getPopupContainer={() => document.body}
+            >
+                <span className="help-box" onClick={(e: any) => {
+                    e.stopPropagation()
+                }}>
+                    <Help />
+                </span>
+            </Popover>
+        )
+    }}
+    onChange={(val) => {
+        console.log(val)
+    }} 
+/>
+
+.help-box {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 2px;
+
+    svg {
+      color: rgba(46, 55, 67, 0.7);
+    }
+
+    &:hover {
+      background: rgba(54, 102, 214, 0.05);
+
+      svg {
+        color: rgba(54, 102, 214, 1);
+      }
+    }
+  }
 `;
 

@@ -1,0 +1,22 @@
+.paraui-transfer-demo {
+  .help-box {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 2px;
+
+    svg {
+      color: rgba(46, 55, 67, 0.7);
+    }
+
+    &:hover {
+      background: rgba(54, 102, 214, 0.05);
+
+      svg {
+        color: rgba(54, 102, 214, 1);
+      }
+    }
+  }
+}

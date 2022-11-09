@@ -37,14 +37,6 @@
       overflow: auto;
       scrollbar-base-color: red;
 
-      .item-checked {
-        background-color: $B5;
-
-        &:hover {
-          background-color: $B5 !important;
-        }
-      }
-
       .item-fluctuation {
         animation: flucturation .4s forwards;
       }
@@ -60,6 +52,18 @@
         align-items: center;
         cursor: pointer;
 
+        &.item-checked {
+          background-color: $B5;
+
+          &:hover {
+            background-color: $B5 !important;
+          }
+
+          & > .item-label {
+            color: $A5;
+          }
+        }
+
         & > .item-label {
           margin-left: 8px;
           flex: 1;
@@ -69,10 +73,6 @@
 
         &:hover {
           background-color: $B8;
-
-          & > .item-label {
-            color: $A5;
-          }
         }
 
         &.item-disabled {
@@ -86,7 +86,7 @@
           }
         }
 
-        .handle,.right-icon {
+        .handle {
           margin-left: 14px;
           display: flex;
           align-content: center;

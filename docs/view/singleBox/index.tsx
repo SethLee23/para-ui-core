@@ -62,8 +62,12 @@ const ParaSingleBox: FunctionComponent = () => {
                 />
                 <SingleBox
                     label={'单值框'}
-                    error={true}
                     helperText={'请输入'}
+                />
+                <SingleBox
+                    label={'单值框(指定错误)'}
+                    helperText={['请输入']}
+                    defaultValue={['']}
                 />
                 <SingleBox
                     label={'单值框'}

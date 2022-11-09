@@ -96,6 +96,14 @@
         font-size: 20px;
       }
     }
+
+    &.#{$prefixCls}-search-no-btntext {
+      & .search-button {
+        & > span {
+          margin-right: 0;
+        }
+      }
+    }
   }
 
   // 存在按钮

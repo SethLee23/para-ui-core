@@ -32,7 +32,7 @@ const FormSelect: FC<FormSelectProps> = (props) => {
     React.useEffect(() => {
         setSelectValue(value);
     }, [value]);
-    return <ParaSelect labelMode="inside" onChange={changeValue} hideErrorDom={true} {...props} value={selectValue} />
+    return <ParaSelect labelMode="inside" onChange={changeValue} hideErrorDom={null} {...props} value={selectValue} />
 }
 
 export default FormSelect;

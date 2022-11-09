@@ -83,6 +83,11 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'hideErrorDom',
+        desc: 'true 没有错误的时候,不渲染; false 都渲染;null 不渲染,直接返回null',
+        type: 'boolean | null'
+    },
+    {
         name: 'helperText',
         desc: '错误提示',
         type: 'ReactNode'

@@ -140,8 +140,8 @@ const apiData: RowsData = [
     },
     {
         name: 'hideErrorDom',
-        desc: '没有错误的时候,不渲染dom',
-        type: 'boolean'
+        desc: 'true 没有错误的时候,不渲染; false 都渲染;null 不渲染,直接返回null',
+        type: 'boolean | null'
     },
     {
         name: 'helperText',
