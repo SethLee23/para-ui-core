@@ -32,9 +32,7 @@ interface IBox {
   //拖动后触发
   onEndSort?: (oldIndex: any, newIndex: any) => void
   //右侧icon
-  rightIcon: ReactNode
-  //icon点击回调
-  onRightClick: (event: any) => void;
+  rightIcon?: (item: ItemDataProps) => ReactNode
   //自定义样式
   style: CSSProperties | undefined;
   //自定义key
@@ -42,7 +40,7 @@ interface IBox {
 }
 export interface ItemDataProps {
   /** 唯一值,用来过滤 */
-  key: string;
+  key?: string;
   /** 显示名 */
   name?: string;
   /** 描述 */
@@ -62,7 +60,7 @@ export interface ItemDataProps {
 export const Box = (props:IBox)=>{
   const {
     title,data,onSearch,onchange,onMove,queryAll,inverse,direction,fluctuationPosition,
-    fluctuationOrther,onEndSort,multiple,rightIcon,onRightClick,style,customKey
+    fluctuationOrther,onEndSort,multiple,rightIcon,style,customKey
   } = props
   const intl = useFormatMessage('Transfer', localeJson);
   const [checkCount, setCheckCount] = useState<number[]>([]);
@@ -136,9 +134,9 @@ export const Box = (props:IBox)=>{
                             <div className='item-label'>
                                 <AutoTips>{item.name || item[item[customKey]]}</AutoTips>
                             </div>
-                            {rightIcon ? 
-                              <div className='right-icon' onClick={()=>{!item.disabled && onRightClick(item)}}>
-                                {rightIcon}
+                            {rightIcon ?
+                              <div className='right-icon'>
+                                {rightIcon(item)}
                               </div>
                              :null}
                             {direction === 'right' ?<div className='handle'><Drag/></div>: null}

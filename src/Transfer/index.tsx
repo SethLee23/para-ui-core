@@ -16,9 +16,6 @@ import Down from "@para-ui/icons/Down";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import {$prefixCls} from '../GlobalContext/constant';
-import {ArrayToObject} from '@paraview/lib';
-import Accelerate from "@para-ui/icons/Accelerate";
-
 import Box, {ItemDataProps,Sortablejs} from './box'
 import './style/index.scss'
 
@@ -42,8 +39,7 @@ interface TransferProps {
     titles?: Array<string>;
     trim?: boolean;
     multiple?: boolean;
-    rightIcon? : ReactNode;
-    onRightClick?: (data: ItemDataProps) => void;
+    rightIcon? : (item: ItemDataProps) => ReactNode;
     render?: (data: ItemDataProps) => void;
     customKey?: string;
 }
@@ -61,14 +57,11 @@ export const Transfer = (props: TransferProps) => {
         onSort,
         trim = false,
         multiple = true,
-        rightIcon = '',
-        onRightClick=(item)=> {
-          console.log(item)
-        },
+        rightIcon,
         render=(item)=>{},
     } = props;
 
-    const [transData, setTransData] = useState<{[name:string]: ItemDataProps}>({});  
+    const [transData, setTransData] = useState<{[name:string]: ItemDataProps}>({});
     const [leftData, setLeftData] = useState<ItemDataProps[]>([]);
     const [rightData, setRightData] = useState<ItemDataProps[]>([]);
     const [leftCount, setLeftCount] = useState<number[]>([]);
@@ -229,7 +222,7 @@ export const Transfer = (props: TransferProps) => {
 
     useEffect(()=>{
       if(data.length){
-        let leftData:any = {} 
+        let leftData:any = {}
         data.forEach((item)=>{
           let key = item[customKey];
           render(item)
@@ -270,12 +263,11 @@ export const Transfer = (props: TransferProps) => {
         setRightCount(rArr);
     }, [leftData, rightData])
 
-    return <div className={clsx(`${$prefixCls}-transfer`, className)}>123
+    return <div className={clsx(`${$prefixCls}-transfer`, className)}>
         <Box title={titles[0]} queryAll={queryAll} data={leftData} style={style}
             direction="left"
             customKey={customKey}
             rightIcon={rightIcon}
-            onRightClick={onRightClick}
             onchange={onchange}
             multiple={multiple}
             onMove={onMove}
@@ -347,7 +339,6 @@ export const Transfer = (props: TransferProps) => {
             direction="right"
             customKey={customKey}
             rightIcon={rightIcon}
-            onRightClick={onRightClick}
             onchange={onchange}
             multiple={multiple}
             onMove={onMove}
