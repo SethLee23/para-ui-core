@@ -7,9 +7,11 @@ import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
 import TextField from '../TextField';
 import Label, {LabelTooltipProps} from "../Label";
 import HelperText, {HelperTextDetailProps} from "../HelperText";
-import Plus from "@para-ui/icons/Plus";
+import PlusCircleF from "@para-ui/icons/PlusCircleF";
 import Delete from "@para-ui/icons/Delete";
 import {$prefixCls} from '../GlobalContext/constant';
+import useFormatMessage from "../GlobalContext/useFormatMessage";
+import localeJson from "./lang";
 import './index.scss';
 
 export interface SingleBoxProps extends HelperTextDetailProps {
@@ -35,10 +37,16 @@ export interface SingleBoxProps extends HelperTextDetailProps {
     defaultValue?: string[];
     /** 默认值 多选时为数组 单选单值 受控 */
     value?: string[];
+    /** 没有错误的时候,不渲染 */
+    hideErrorDom?: boolean;
+    /** 错误提示 */
+    helperText?: ReactNode | ReactNode[];
     /** 改变值 */
     onChange?: (val: string[]) => void;
     /** 匹配 */
     fetchSuggestions?: (val: string, cb: (data: any[]) => void) => void;
+
+    [name: string]: any;
 }
 
 export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxProps) => {
@@ -52,13 +60,15 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
         labelSign,
         disabled = false,
         required = false,
-        error = false,
         hideErrorDom,
         helperText = '',
         value,
         onChange,
         fetchSuggestions
     } = props;
+    const isError: boolean = helperText && typeof helperText === 'string' ? true : false;
+    const isErrorArr: boolean = helperText instanceof Array;
+    const intl = useFormatMessage('SingleBox', localeJson);
     const [valueCom, setValueCom] = useState<string[]>([]);
 
     useEffect(() => {
@@ -68,6 +78,21 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
     useEffect(() => {
         if (value !== undefined) setValueCom([...value]);
     }, [value])
+
+    /** 处理错误 */
+    const handError = (index: number) => {
+        let obj: { error: boolean, helperText: ReactNode } = {error: false, helperText: ''};
+        if (isErrorArr) {
+            const errorItem: ReactNode = (helperText as any)[index];
+            if (errorItem) {
+                obj = {
+                    error: true,
+                    helperText: errorItem
+                }
+            }
+        }
+        return obj;
+    }
 
     /** 增加 */
     const add = () => {
@@ -133,7 +158,6 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
         let str: string = $prefixCls + '-single-box';
         if (className) str += ' ' + className;
         if (size) str += ` ${$prefixCls}-single-box-${size}`;
-        if (error) str += ` ${$prefixCls}-single-box-error`;
         if (disabled) str += ` ${$prefixCls}-single-box-disabled`;
         return str;
     }
@@ -148,20 +172,26 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
                     valueCom.map((item: string, index: number) => {
                         return (
                             <div className="single-box-content-item" key={index}>
-                                <TextField
-                                    className={'single-box-text-field'}
-                                    disabled={disabled}
-                                    value={item}
-                                    placeholder={placeholder}
-                                    size={size}
-                                    hideErrorDom={true}
-                                    onChange={changeInput(index)}
-                                    fetchSuggestions={fetchSuggestions}
-                                    onSelect={selectValue(index)}
-                                />
-                                <span className="single-box-content-item-svg">
-                                    <Delete onClick={del(index)} />
-                                </span>
+                                <div className="content-box">
+                                    <TextField
+                                        className={'single-box-text-field'}
+                                        disabled={disabled}
+                                        value={item}
+                                        placeholder={placeholder}
+                                        size={size}
+                                        {...handError(index)}
+                                        onChange={changeInput(index)}
+                                        fetchSuggestions={fetchSuggestions}
+                                        onSelect={selectValue(index)}
+                                    />
+                                </div>
+                                {/* 操作栏 */}
+                                <div className="opera-box">
+                                    {/* 删除 */}
+                                    <span className="del-box" onClick={del(index)}>
+                                        <Delete />
+                                    </span>
+                                </div>
                             </div>
                         )
                     })
@@ -169,10 +199,14 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
             </div>
             {/* 加 */}
             <div className="single-box-add" onClick={add}>
-                <Plus />
+                <PlusCircleF />
+                <span>{intl({id: 'add'})}</span>
             </div>
             {/* 错误提示 */}
-            <HelperText className="single-box-error" error={error} helperText={helperText}
+            <HelperText
+                className="single-box-error"
+                error={isError}
+                helperText={isError ? helperText : undefined}
                 hideErrorDom={hideErrorDom} />
         </div>
     )

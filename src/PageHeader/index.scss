@@ -167,6 +167,7 @@
     // 国际化
     & > .language {
       height: 100%;
+      margin-right: 4px;
 
       .language-item {
         display: flex;
@@ -242,6 +243,7 @@
         padding: 0 12px;
         cursor: pointer;
         align-items: center;
+        margin-right: 4px;
 
         &.btn-list-item-sign {
           & > .btn-list-item-icon {
@@ -314,6 +316,7 @@
       align-items: center;
       height: 100%;
       cursor: pointer;
+      margin-left: 4px;
 
       &.logo-show-dialog {
         background-color: $B8;

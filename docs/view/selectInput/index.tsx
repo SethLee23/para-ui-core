@@ -50,7 +50,6 @@ const ParaSelect: FunctionComponent = () => {
                     <SelectInput
                         label="下拉输入"
                         placeholder="请选择"
-                        list={list1}
                         value={valueRadio1}
                         onChange={changeRadio1}
                         showSelect={false}
@@ -61,7 +60,6 @@ const ParaSelect: FunctionComponent = () => {
                     <SelectInput
                         label="下拉输入"
                         placeholder="请选择"
-                        list={list1}
                         value={valueCheck1}
                         onChange={changeCheck1}
                         multiple={true}

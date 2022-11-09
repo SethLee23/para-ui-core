@@ -720,9 +720,6 @@
 
         & > .menu-item-popper-content-item {
           & > .menu-item-popper-content-item-content {
-            &:hover {
-              background-color: $B8;
-            }
 
             & > .menu-item-icon {
               & > svg {
@@ -749,6 +746,8 @@
           // 选中
           &.menu-item-popper-content-item-select {
             & > .menu-item-popper-content-item-content {
+              background-color: $A2;
+
               & > .menu-item-label {
                 //font-weight: 700;
               }

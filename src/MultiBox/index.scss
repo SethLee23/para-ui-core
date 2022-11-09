@@ -1,41 +1,65 @@
 @import "../Styles/theme";
 
 .#{$prefixCls}-multi-box {
-  display: inline-block;
   width: 100%;
   font-family: $font-family;
   font-size: $small;
   font-weight: $normal;
 
   & > .multi-box-content {
-    line-height: 0;
 
     & > .multi-box-content-item {
-      padding-bottom: 15px;
       display: flex;
 
       & > .multi-box-content-item-input {
-        width: calc(100% - 30px);
+        flex: 1;
         display: flex;
+        align-items: center;
 
-        & > .multi-box-text-field {
-          width: calc(50% - 10px);
+        & > .multi-box-text-field:first-child {
+          margin-right: 12px;
         }
 
-        & > span {
+        & > .multi-box-text-field {
+          flex: 1;
+        }
+
+        & > .multi-box-separator {
+          padding-bottom: 20px;
           display: flex;
-          align-items: center;
           justify-content: center;
-          width: 20px;
+          align-items: center;
+          height: 100%;
+          margin: 0 12px;
+          line-height: 1;
         }
       }
 
-      & > .single-box-content-item-svg {
+      & > .opera-box {
         display: flex;
         align-items: center;
-        justify-content: center;
-        width: 30px;
-        cursor: pointer;
+        margin-left: 12px;
+
+        & > .del-box {
+          cursor: pointer;
+          border-radius: $radius;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+          &:hover {
+            background-color: $B8;
+
+            svg {
+              color: $A5;
+            }
+          }
+
+          svg {
+            font-size: 24px;
+            color: $D2;
+          }
+        }
       }
     }
   }
@@ -49,15 +73,32 @@
     justify-content: center;
     border-radius: $radius;
     cursor: pointer;
-    background-color: $B10;
+    background-color: $B8;
+    color: $A5;
+    font-size: 14px;
 
     & > svg {
-      font-size: 24px;
+      font-size: 16px;
+      color: $A5;
+      margin-right: 8px;
     }
 
     &:hover {
-      border-color: $A5;
-      color: $A5;
+      border-color: $B3;
+      background-color: $B5;
+    }
+  }
+
+  &.#{$prefixCls}-multi-box-separator {
+    & > .multi-box-content {
+
+      & > .multi-box-content-item {
+        & > .multi-box-content-item-input {
+          & > .multi-box-text-field:first-child {
+            margin-right: 0;
+          }
+        }
+      }
     }
   }
 
@@ -66,12 +107,38 @@
     & > .multi-box-add {
       height: 28px;
     }
+
+    & > .multi-box-content {
+      & > .multi-box-content-item {
+        & > .opera-box {
+          height: 28px;
+
+          & > .del-box {
+            width: 28px;
+            height: 28px;
+          }
+        }
+      }
+    }
   }
 
   // 中
   &.#{$prefixCls}-multi-box-medium {
     & > .multi-box-add {
       height: 32px;
+    }
+
+    & > .multi-box-content {
+      & > .multi-box-content-item {
+        & > .opera-box {
+          height: 32px;
+
+          & > .del-box {
+            width: 32px;
+            height: 32px;
+          }
+        }
+      }
     }
   }
 
@@ -80,21 +147,39 @@
     & > .multi-box-add {
       height: 36px;
     }
-  }
 
-  // 错误
-  &.#{$prefixCls}-multi-box-error {
+    & > .multi-box-content {
+      & > .multi-box-content-item {
+        & > .opera-box {
+          height: 36px;
+
+          & > .del-box {
+            width: 36px;
+            height: 36px;
+          }
+        }
+      }
+    }
   }
 
   // 禁用
   &.#{$prefixCls}-multi-box-disabled {
     & > .multi-box-content {
       & > .multi-box-content-item {
-        & > .single-box-content-item-svg {
-          cursor: not-allowed;
+        & > .opera-box {
+          & > .del-box {
+            cursor: not-allowed;
+            &:hover {
+              background-color: transparent;
 
-          & > svg {
-            color: $D2;
+              svg {
+                color: $D2;
+              }
+            }
+
+            svg {
+              color: $D2;
+            }
           }
         }
       }
@@ -104,15 +189,15 @@
       border-color: $B6;
       cursor: not-allowed;
       background-color: $B8;
-      color: $D2;
+      color: $D3;
 
       & > svg {
-        color: $D2;
+        color: $D3;
       }
 
       &:hover {
         border-color: $B6;
-        color: $D2;
+        color: $D3;
       }
     }
   }

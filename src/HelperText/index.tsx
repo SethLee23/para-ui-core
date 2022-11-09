@@ -8,8 +8,12 @@ import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface HelperTextDetailProps {
-    /** 没有错误的时候,不渲染 */
-    hideErrorDom?: boolean;
+    /**
+     * true 没有错误的时候,不渲染
+     * false 都渲染
+     * null 不渲染,直接返回null
+     * */
+    hideErrorDom?: boolean | null;
     /** 是否显示错误 */
     error?: boolean;
     /** 错误提示 */
@@ -31,6 +35,8 @@ const HelperText: FunctionComponent<HelperTextProps> = (props: HelperTextProps) 
         hideErrorDom = false,
         helperText,
     } = props;
+
+    if (hideErrorDom === null) return null;
 
     // 不存在错误,且没有错误隐藏错误dom
     if (!error && hideErrorDom) return null;

@@ -15,7 +15,7 @@ const list: any[] = [
         value: 1
     },
     {
-        label: 'casd234gg___gg',
+        label: <div>casd234gg___gg</div>,
         value: 'casd234gg___gg'
     },
     {
