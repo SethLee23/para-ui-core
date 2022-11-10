@@ -357,7 +357,7 @@
     margin: 0;
     padding: 0 12px;
     background: $B10;
-    border: 1px solid $B6;
+    border: 1px solid $B7;
 
     &:hover {
       .#{$rcPrefixCls}-tabs-tab-remove {
@@ -388,6 +388,14 @@
   &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-bottom > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab {
     margin-left: 0;
     border-left: 0;
+  }
+
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-top > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab:first-child {
+    border-top-left-radius: $radius;
+  }
+
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-top > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab:nth-last-child(2) {
+    border-top-right-radius: $radius;
   }
 
   &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-top > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active,
