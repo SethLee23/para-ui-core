@@ -30,8 +30,7 @@
 
     & .msg-icon {
       position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
+      top: 15px;
       left: 16px;
       line-height: 0;
 
@@ -69,8 +68,7 @@
     & .msg-close {
       position: absolute;
       right: 16px;
-      top: 50%;
-      transform: translateY(-50%);
+      top: 15px;
       cursor: pointer;
       line-height: 0;
       pointer-events: auto;
