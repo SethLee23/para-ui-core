@@ -9,7 +9,7 @@ import {$prefixCls} from "../GlobalContext/constant";
 import './index.scss';
 
 //标题属性
-interface TitleProps {
+export interface TitleProps {
     /** 标题 **/
     title: ReactNode;
     /** 副标题 **/

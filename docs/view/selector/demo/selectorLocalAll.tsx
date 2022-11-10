@@ -272,7 +272,7 @@ const SelectorLocal: FunctionComponent = () => {
     /** 渲染详情 */
     const detailRender = async (item: SelectorAnyJson) => {
         await Delay(1000);
-        return item.mainTitle;
+        return item.key;
     }
 
     /** 搜索 */
