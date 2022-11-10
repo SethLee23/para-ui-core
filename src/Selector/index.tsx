@@ -67,6 +67,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         groupRange = 'search',
         emptyProps,
         selectRenderItem,
+        selectRender,
         onChange,
         onSelect,
         onSearch,
@@ -843,6 +844,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 onClose={onCloseCom}
                 selectDataTitleRender={props.selectDataTitleRender}
                 selectRenderItem={selectRenderItem}
+                selectRender={selectRender}
                 disabled={disabled}
             />
         )

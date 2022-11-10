@@ -28,6 +28,7 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
         tag,
         detail,
         detailRender,
+        leftRender,
         child,
         close,
         checked,
@@ -150,6 +151,21 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
         }
     }
 
+    /** 处理左侧内容 */
+    const handLeftContent = () => {
+        if (leftRender) return leftRender();
+        return (
+            <>
+                {/* 选择框 */}
+                {handSelectDom()}
+                {/* 图片 */}
+                {handImg()}
+                {/* 内容 */}
+                {handNodeLeft()}
+            </>
+        )
+    }
+
     /** 处理className */
     const handClass = () => {
         let str: string = $prefixCls + '-selector-node';
@@ -168,12 +184,7 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
             onClick={onClickNode}
         >
             <div className="selector-node-left">
-                {/* 选择框 */}
-                {handSelectDom()}
-                {/* 图片 */}
-                {handImg()}
-                {/* 内容 */}
-                {handNodeLeft()}
+                {handLeftContent()}
             </div>
             <div className="selector-node-right">
                 {handDetail()}

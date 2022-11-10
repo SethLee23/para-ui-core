@@ -1,6 +1,6 @@
 ## 版本: 3.0.22
      para-ui/core@3.0.22 发布
-        【选择器-Selector】增加自定义渲染选中数据
+        【选择器-Selector】增加selectRenderItem,selectRender自定义选中项渲染
 
 ## 版本: 3.0.21
      para-ui/core@3.0.21 发布

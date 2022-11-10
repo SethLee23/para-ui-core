@@ -16,10 +16,6 @@ import './index.scss';
 
 const ParaSelector: FunctionComponent = () => {
     return (
-        <SelectorLocalAll />
-    )
-
-    return (
         <div className={'paraui-selector-demo'}>
             <Title name={'选择器'}>代码演示</Title>
             {/* 本地数据平铺不分页 */}
