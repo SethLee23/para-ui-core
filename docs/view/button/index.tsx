@@ -16,7 +16,7 @@ import {
 import apiData, {splitApiData} from './api';
 import Search from "@para-ui/icons/Search";
 import Off from "@para-ui/icons/Off";
-import Copy from "@para-ui/icons/Copy";
+import More from "@para-ui/icons/More";
 import './index.scss';
 
 //按钮
@@ -180,7 +180,7 @@ const ParaButton: FunctionComponent = () => {
                     />
                     <Button.SplitButton
                         iconButton={true}
-                        buttonText={<Copy/>}
+                        buttonText={<More/>}
                         options={[
                             {
                                 value: '1',
