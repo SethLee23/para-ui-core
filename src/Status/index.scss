@@ -1,0 +1,92 @@
+/**
+* @author Hanz
+* @date 2022/11/8 6:32 PM
+* @description 状态
+*/
+@import "../Styles/theme";
+
+.#{$prefixCls}-status {
+  display: inline-flex;
+  align-items: center;
+
+  .status-ink {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+
+    &:before {
+      content: ' ';
+      width: 6px;
+      height: 6px;
+      border-radius: 3px;
+    }
+  }
+
+  .status-icon {
+    display: inline-flex;
+    font-size: $medium;
+
+    svg {
+      font-size: $medium;
+    }
+  }
+
+  .status-text {
+    margin-left: 4px;
+    font-size: $small;
+    color: $D1;
+  }
+
+  &-info {
+    .status-ink {
+      background-color: rgba(54, 102, 214, 0.05);
+
+      &:before {
+        background-color: #3666d6;
+      }
+    }
+  }
+
+  &-success {
+    .status-ink {
+      background-color: rgba(83, 195, 27, 0.05);
+
+      &:before {
+        background-color: #53c31b;
+      }
+    }
+  }
+
+  &-warning {
+    .status-ink {
+      background-color: rgba(255, 161, 80, 0.05);
+
+      &:before {
+        background-color: #ffa150;
+      }
+    }
+  }
+
+  &-error {
+    .status-ink {
+      background-color: rgba(235, 96, 84, 0.05);;
+
+      &:before {
+        background-color: #eb6054;
+      }
+    }
+  }
+
+  &-completed {
+    .status-ink {
+      background-color: rgba(171, 176, 185, 0.12);
+
+      &:before {
+        background-color: rgba(46, 55, 67, 0.4);
+      }
+    }
+  }
+}
