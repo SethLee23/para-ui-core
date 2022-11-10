@@ -5,6 +5,7 @@
  */
 import React, {FunctionComponent, ReactNode, useEffect, useRef, useState} from 'react';
 import SelectorNode from "../selectorNode";
+import AutoTips from "../../AutoTips";
 import Close from "@para-ui/icons/Close";
 import {
     SelectorAnyJson,
@@ -37,6 +38,7 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
         disabled,
         handSelectorNodeInfo,
         selectDataTitleRender,
+        selectRenderItem,
         onClose
     } = props
     const intl = useFormatMessage('Selector', localeJson);
@@ -185,7 +187,10 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
                             const disabledItem = handDisabled(item);
                             return (
                                 <span className="content-tag" key={index}>
-                                    <span>{item[backDataFieldConfig?.mainTitle || ''] || item[backDataFieldConfig?.key || '']}</span>
+                                    <span>
+                                        {selectRenderItem ? selectRenderItem(item) :
+                                            <AutoTips>{item[backDataFieldConfig?.mainTitle || ''] || item[backDataFieldConfig?.key || '']}</AutoTips>}
+                                    </span>
                                     {!disabledItem && <Close onClick={() => onClose && onClose(item, index)} />}
                                 </span>
                             )

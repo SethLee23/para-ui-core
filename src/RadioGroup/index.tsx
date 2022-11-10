@@ -19,6 +19,8 @@ export interface RadioGroupProps extends HelperTextDetailProps {
     className?: string;
     /** style */
     style?: React.CSSProperties;
+    /** 间距 只有在横向布局的时候生效 */
+    spacing?: string;
     /** 标题 */
     label?: ReactNode;
     /** 帮组提示信息 */
@@ -51,6 +53,7 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
         style,
         label = '',
         labelTooltip,
+        spacing = '28px',
         size = 'large',
         row = true,
         disabled = false,
@@ -105,6 +108,19 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
         return null;
     }
 
+    /**
+     * @description 处理单选框每一项样式
+     * */
+    const handStyleItem = (item: RadioListProps, index: number) => {
+        const obj: React.CSSProperties = {
+            ...item.style
+        };
+        if (spacing && row && list.length !== index + 1) {
+            obj.marginRight = spacing;
+        }
+        return obj;
+    }
+
     // 处理class
     const handClass = (): string => {
         let str: string = $prefixCls + '-radio-group';
@@ -126,6 +142,7 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
                         return (
                             <Radio
                                 {...item}
+                                style={handStyleItem(item, index)}
                                 checked={valueCom === item[id]}
                                 size={size}
                                 disabled={Boolean(disabled || item.disabled)}

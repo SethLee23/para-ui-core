@@ -33,8 +33,12 @@ const change = (str: any) => {
 />
 <MultiBox
     label={'多值框'}
-    error={true}
     helperText={'请输入'}
+/>
+<MultiBox
+    label={'多值框(指定错误)'}
+    helperText={[{label: '请输入', value: '请输入'}, {label: '请输入'}]}
+    defaultValue={[{label: '123', value: '123'}]}
 />
 <MultiBox
     label={'多值框'}

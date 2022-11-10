@@ -322,6 +322,8 @@ export interface SelectorDataProps {
     handSelectorNodeInfo?: (item: SelectorAnyJson) => SelectorAnyJson;
     /** 选中数据标题render */
     selectDataTitleRender?: (list?: SelectorAnyJson[]) => ReactNode;
+    /** 选中每一项自定义 */
+    selectRenderItem?: (item: SelectorAnyJson) => ReactNode;
     /** 点击× */
     onClose?: (item: SelectorAnyJson, index: number) => void;
 
@@ -410,6 +412,8 @@ export interface SelectorProps {
     requestCallback?: (data: any, cb: (data: any) => void, isSearch?: boolean) => void;
     /** 选中数据标题render */
     selectDataTitleRender?: (list?: SelectorAnyJson[]) => ReactNode;
+    /** 选中每一项自定义 */
+    selectRenderItem?: (item: SelectorAnyJson) => ReactNode;
     /** 空状态属性 */
     emptyProps?: EmptyProps;
     /**

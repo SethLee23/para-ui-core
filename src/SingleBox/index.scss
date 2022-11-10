@@ -11,19 +11,37 @@
     line-height: 0;
 
     & > .single-box-content-item {
-      padding-bottom: 15px;
       display: flex;
 
-      & > .single-box-text-field {
-        width: calc(100% - 30px);
+      .content-box {
+        flex: 1;
       }
 
-      & > .single-box-content-item-svg {
+      & > .opera-box {
         display: flex;
         align-items: center;
-        justify-content: center;
-        width: 30px;
-        cursor: pointer;
+        margin-left: 12px;
+
+        & > .del-box {
+          cursor: pointer;
+          border-radius: $radius;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+          &:hover {
+            background-color: $B8;
+
+            svg {
+              color: $A5;
+            }
+          }
+
+          svg {
+            font-size: 24px;
+            color: $D2;
+          }
+        }
       }
     }
   }
@@ -37,20 +55,37 @@
     justify-content: center;
     border-radius: $radius;
     cursor: pointer;
-    background-color: $B10;
+    background-color: $B8;
+    color: $A5;
+    font-size: 14px;
 
     & > svg {
-      font-size: 24px;
+      font-size: 16px;
+      color: $A5;
+      margin-right: 8px;
     }
 
     &:hover {
-      border-color: $A5;
-      color: $A5;
+      border-color: $B3;
+      background-color: $B5;
     }
   }
 
   // 小
   &.#{$prefixCls}-single-box-small {
+    & > .single-box-content {
+      & > .single-box-content-item {
+        & > .opera-box {
+          height: 28px;
+
+          & > .del-box {
+            width: 28px;
+            height: 28px;
+          }
+        }
+      }
+    }
+
     & > .single-box-add {
       height: 28px;
     }
@@ -58,6 +93,19 @@
 
   // 中
   &.#{$prefixCls}-single-box-medium {
+    & > .single-box-content {
+      & > .single-box-content-item {
+        & > .opera-box {
+          height: 32px;
+
+          & > .del-box {
+            width: 32px;
+            height: 32px;
+          }
+        }
+      }
+    }
+
     & > .single-box-add {
       height: 32px;
     }
@@ -65,6 +113,19 @@
 
   // 大
   &.#{$prefixCls}-single-box-large {
+    & > .single-box-content {
+      & > .single-box-content-item {
+        & > .opera-box {
+          height: 36px;
+
+          & > .del-box {
+            width: 36px;
+            height: 36px;
+          }
+        }
+      }
+    }
+
     & > .single-box-add {
       height: 36px;
     }
@@ -78,11 +139,20 @@
   &.#{$prefixCls}-single-box-disabled {
     & > .single-box-content {
       & > .single-box-content-item {
-        & > .single-box-content-item-svg {
-          cursor: not-allowed;
+        & > .opera-box {
+          & > .del-box {
+            cursor: not-allowed;
+            &:hover {
+              background-color: transparent;
 
-          & > svg {
-            color: $D2;
+              svg {
+                color: $D2;
+              }
+            }
+
+            svg {
+              color: $D2;
+            }
           }
         }
       }
@@ -92,15 +162,15 @@
       border-color: $B6;
       cursor: not-allowed;
       background-color: $B8;
-      color: $D2;
+      color: $D3;
 
       & > svg {
-        color: $D2;
+        color: $D3;
       }
 
       &:hover {
         border-color: $B6;
-        color: $D2;
+        color: $D3;
       }
     }
   }

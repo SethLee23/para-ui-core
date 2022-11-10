@@ -17,9 +17,15 @@ const apiData: RowsData = [
         type: 'CSSProperties'
     },
     {
+        name: 'customKey',
+        desc: '自定义key',
+        type: 'string',
+        default: 'key'
+    },
+    {
         name: 'data',
         desc: '数据源',
-        type: 'Array<any>',
+        type: 'Array<ItemDataProps>',
         default: '[]'
     },
     {
@@ -27,6 +33,28 @@ const apiData: RowsData = [
         desc: '当前选中的值',
         type: 'Array<any>',
         default: '[]'
+    },
+    {
+        name: 'trim',
+        desc: '搜索是否去空格',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'multiple',
+        desc: '是否多选',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'rightIcon',
+        desc: '右侧渲染内容',
+        type: '(item: ItemDataProps) => ReactNode'
+    },
+    {
+        name: 'render',
+        desc: '处理item',
+        type: '(item: ItemDataProps) => void'
     },
     {
         name: 'onChange',

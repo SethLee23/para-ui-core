@@ -1,3 +1,17 @@
+## 版本: 3.0.22
+     para-ui/core@3.0.22 发布
+        【选择器-Selector】增加自定义渲染选中数据
+
+## 版本: 3.0.21
+     para-ui/core@3.0.21 发布
+        【穿梭框-Transfer】优化穿梭框，修改onChange返回值，增加render方法
+        【搜索框-Search】修改内置按钮,无按钮文字,图标间距
+        【页头-PageHeader】修改页头右侧按钮间距,悬浮背景色
+        【下拉框-Select】支持传入ReactNode
+        【菜单-Menu】菜单增加收缩菜单选中色
+        【单选框组-RadioGroup】增加spacing间距参数,又有在横向布局生效
+        【复选框组-CheckboxGroup】增加spacing间距参数,又有在横向布局生效
+
 ## 版本: 3.0.20
 
      para-ui/core@3.0.20 发布
