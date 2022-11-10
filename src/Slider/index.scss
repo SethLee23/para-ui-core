@@ -122,11 +122,11 @@
   }
 
   &.#{$rcPrefixCls}-slider-disabled {
-    background-color: #e9e9e9;
+    background-color: $B7;
   }
 
   &.#{$rcPrefixCls}-slider-disabled .#{$rcPrefixCls}-slider-track {
-    background-color: #ccc;
+    background-color: $B6;
   }
 
   &.#{$rcPrefixCls}-slider-disabled .#{$rcPrefixCls}-slider-handle,
@@ -208,7 +208,6 @@
 
   &-tooltip-inner {
     min-width: 24px;
-    padding-bottom: 3px;
     font-size: $small;
     line-height: 1;
     color: $D2;

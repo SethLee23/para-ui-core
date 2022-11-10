@@ -4,7 +4,7 @@ import {Message} from 'src/Message';
 import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicMsg, configMsg, destroyMsg,notAutoClose} from './codeString';
+import {basicMsg, configMsg, destroyMsg, notAutoClose} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -21,13 +21,12 @@ const ParaMessage: FunctionComponent = () => {
     };
 
     //消息提示，通过config配置
-    const showMsgByConfig = () => {
+    const showMsgByConfig = (type: 'success' | 'warn' | 'error' | 'info') => () => {
         //config更多属性详见api
-        Message.success({
+        Message[type]({
             text: 'this is a message',
             desc: 'this is a description',
-            close: true,
-            maxCount: 3
+            close: true
         });
     };
 
@@ -51,7 +50,10 @@ const ParaMessage: FunctionComponent = () => {
                 <Button variant={'outlined'} onClick={showMsg('info', -1)}>info</Button>
             </CodeBox>
             <CodeBox code={configMsg} title={'config用法'} description={'通过对象的形式传递参数'}>
-                <Button variant={'outlined'} onClick={showMsgByConfig}>config用法</Button>
+                <Button variant={'outlined'} onClick={showMsgByConfig('success')}>success</Button>
+                <Button variant={'outlined'} onClick={showMsgByConfig('warn')}>warn</Button>
+                <Button variant={'outlined'} onClick={showMsgByConfig('error')}>error</Button>
+                <Button variant={'outlined'} onClick={showMsgByConfig('info')}>info</Button>
             </CodeBox>
             <CodeBox code={destroyMsg} title={'全局销毁方法'} description={'提供全局销毁方法，销毁之前所有消息'}>
                 <Button variant={'outlined'} onClick={destroy}>销毁</Button>

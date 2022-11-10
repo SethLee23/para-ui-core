@@ -5,6 +5,7 @@
  */
 import React, {FunctionComponent, ReactNode, useEffect, useRef, useState} from 'react';
 import SelectorNode from "../selectorNode";
+import AutoTips from "../../AutoTips";
 import Close from "@para-ui/icons/Close";
 import {
     SelectorAnyJson,
@@ -37,6 +38,8 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
         disabled,
         handSelectorNodeInfo,
         selectDataTitleRender,
+        selectRenderItem,
+        selectRender,
         onClose
     } = props
     const intl = useFormatMessage('Selector', localeJson);
@@ -90,6 +93,11 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
             onClose: () => onClose && onClose(item, index),
             disabled: handDisabled(itemConfig)
         }
+        if (selectRenderItem) {
+            json.leftRender = () => {
+                return selectRenderItem(itemConfig);
+            }
+        }
         /** 节点类型 */
         if (item.leaf !== undefined) json.nodeMode = item.leaf ? 'leaf' : 'branch';
         /** 渲染字段 */
@@ -113,6 +121,9 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
 
     /** 处理节点 */
     const handNode = () => {
+        if (selectRender) {
+            return selectRender(list || []);
+        }
         return (
             list?.map((item: SelectorAnyJson, index: number) => {
                 return (
@@ -173,6 +184,31 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
         )
     }
 
+    // 处理内容
+    const handDetailTagContent = () => {
+        if (selectRender) {
+            return selectRender(list || []);
+        }
+        return (
+            <>
+                {
+                    list?.map((item: SelectorAnyJson, index: number) => {
+                        const disabledItem = handDisabled(item);
+                        return (
+                            <span className="content-tag" key={index}>
+                                <span>
+                                    {selectRenderItem ? selectRenderItem(item) :
+                                        <AutoTips>{item[backDataFieldConfig?.mainTitle || ''] || item[backDataFieldConfig?.key || '']}</AutoTips>}
+                                </span>
+                                {!disabledItem && <Close onClick={() => onClose && onClose(item, index)} />}
+                            </span>
+                        )
+                    })
+                }
+            </>
+        )
+    }
+
     // 处理tag内容
     const handContentTag = () => {
         return (
@@ -180,17 +216,7 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
                 {/* 标题 */}
                 {handTitle()}
                 <div className="content">
-                    {
-                        list?.map((item: SelectorAnyJson, index: number) => {
-                            const disabledItem = handDisabled(item);
-                            return (
-                                <span className="content-tag" key={index}>
-                                    <span>{item[backDataFieldConfig?.mainTitle || ''] || item[backDataFieldConfig?.key || '']}</span>
-                                    {!disabledItem && <Close onClick={() => onClose && onClose(item, index)} />}
-                                </span>
-                            )
-                        })
-                    }
+                    {handDetailTagContent()}
                 </div>
             </div>
         )

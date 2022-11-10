@@ -15,7 +15,6 @@ import apiData from './api';
 import './index.scss';
 
 const ParaSelector: FunctionComponent = () => {
-
     return (
         <div className={'paraui-selector-demo'}>
             <Title name={'选择器'}>代码演示</Title>
@@ -27,7 +26,7 @@ const ParaSelector: FunctionComponent = () => {
             <SelectorLocal />
             {/* 本地数据分级分页 */}
             <SelectorLocalPagination />
-            {/* 本地全量数据 */}
+            {/* 本地数据集合 */}
             <SelectorLocalAll />
             {/* 接口全量数据 */}
             <SelectorReqAllData />
