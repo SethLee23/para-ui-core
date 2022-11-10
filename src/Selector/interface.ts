@@ -186,6 +186,8 @@ export interface SelectorNodeProps {
     detail?: boolean;
     /** 详情渲染 */
     detailRender?: () => ReactNode;
+    /** 选中每一项自定义 */
+    leftRender?: () => ReactNode;
     /** 是否存在下级 */
     child?: boolean;
     /** 是否关闭 */
@@ -324,6 +326,8 @@ export interface SelectorDataProps {
     selectDataTitleRender?: (list?: SelectorAnyJson[]) => ReactNode;
     /** 选中每一项自定义 */
     selectRenderItem?: (item: SelectorAnyJson) => ReactNode;
+    /** 选中项整体自定义渲染 */
+    selectRender?: (list: SelectorAnyJson[]) => ReactNode;
     /** 点击× */
     onClose?: (item: SelectorAnyJson, index: number) => void;
 
@@ -414,6 +418,8 @@ export interface SelectorProps {
     selectDataTitleRender?: (list?: SelectorAnyJson[]) => ReactNode;
     /** 选中每一项自定义 */
     selectRenderItem?: (item: SelectorAnyJson) => ReactNode;
+    /** 选中项整体自定义渲染 */
+    selectRender?: (list: SelectorAnyJson[]) => ReactNode;
     /** 空状态属性 */
     emptyProps?: EmptyProps;
     /**
