@@ -57,6 +57,14 @@ export interface SelectProps extends HelperTextDetailProps {
     required?: boolean;
     /** 下拉选项 {label: ReactNode, value: any, children: any[]}*/
     list: any[];
+    /**
+     * 自定义渲染
+     * item: 当前想数据
+     * isContent: 是内容,还是下拉选项的每一项
+     * */
+    renderContent?: (item: any, isSelect: boolean) => ReactNode;
+    /** 下拉选中是否有图标, 默认有 */
+    selectCheckIcon?: boolean;
     /** 显示名字段 */
     showName?: string;
     /** 取值字段 */
@@ -166,7 +174,9 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         onEnter,
         onEnterInput,
         onClear,
-        getPopupContainer
+        getPopupContainer,
+        renderContent,
+        selectCheckIcon = true
     } = useGlobalProps<SelectProps>(props, 'Select');
     const posDom: any = useRef(null);
     const [classOne] = useState<string>($prefixCls + '-select-' + UUID()); // 唯一class
@@ -854,7 +864,8 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             if (searchValue !== '' && (searchModel === 'outside' || input)) return null;
             const val: any = listJson[valueCom[0]] && listJson[valueCom[0]][showName] || valueCom[0];
             if (overLineCom) return val;
-            return <AutoTips>{val}</AutoTips>;
+            const renderContentVal = renderContent && renderContent(listJson[valueCom[0]], false);
+            return <AutoTips>{renderContentVal || val}</AutoTips>;
         }
 
         return (
@@ -872,13 +883,14 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 }
             </>
         )
-    }, [multiple, showText, overLineCom, listJson, valueCom, showName, search, searchModel, searchValue, disabled, input, searchInputProps])
+    }, [multiple, showText, overLineCom, listJson, valueCom, showName, search, searchModel, searchValue, disabled, input, searchInputProps, renderContent])
 
     // 多选内容
     const CheckMemo = useMemo(() => {
         const handContent = (index: number) => {
             const val: any = listJson[valueCom[index]] && listJson[valueCom[index]][showName] || valueCom[index];
-            return val;
+            const renderContentVal = renderContent && renderContent(listJson[valueCom[index]], false);
+            return renderContentVal || val;
         }
 
         return (
@@ -897,7 +909,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                                         <div
                                             className={isClose ? 'check-select-content-item' : 'check-select-content-item check-select-content-item-noclose'}
                                             key={index}>
-                                            <span>{handContent(index)}</span>
+                                            <span><AutoTips>{handContent(index)}</AutoTips></span>
                                             {isClose &&
                                                 <CloseIcon onClick={delItem(listJson[valueCom[index]], valueCom[index])} />}
                                         </div>
@@ -923,7 +935,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 }
             </>
         )
-    }, [multiple, showText, valueCom, morePos, listJson, disabled, onChange, searchValue, search, searchModel, input, searchInputProps])
+    }, [multiple, showText, valueCom, morePos, listJson, disabled, onChange, searchValue, search, searchModel, input, searchInputProps, renderContent])
 
     const clickClean = (e: any) => {
         e.stopPropagation();
@@ -1027,7 +1039,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         )
     }, [posDom, showText, labelMode, placeholder, label, labelSign, required, overLineCom, listJson, valueCom, showName,
         multiple, morePos, disabled, onChange, searchValue, searchModel, input, showSelect, searchInputProps, allowClear, onClear,
-        openMore])
+        openMore, renderContent])
 
     // 下拉框popover 列表
     const SelectPopoverListMemo = useMemo(() => {
@@ -1036,6 +1048,25 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             let str: string = 'select-popover-list';
             if (loading) str += ' select-popover-list-loading';
             return str;
+        }
+
+        const handContent = (item: any) => {
+            const val = item[showName] || item[showValue];
+            const renderContentVal = renderContent && renderContent(listJson[valueCom[0]], true);
+            return (
+                <>
+                    <span className="select-popover-list-item-label">
+                        <AutoTips>{renderContentVal || val}</AutoTips>
+                    </span>
+                    {
+                        multiple && selectCheckIcon && (
+                            <span className="select-popover-list-item-svg">
+                                <Check />
+                            </span>
+                        )
+                    }
+                </>
+            )
         }
 
         return (
@@ -1066,14 +1097,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                                                             onMouseLeave={mouseLeave}
                                                             data-val={val}
                                                             key={childIndex}>
-                                                                    <span
-                                                                        className="select-popover-list-item-label">
-                                                                        <AutoTips>{childItem[showName] || childItem[showValue]}</AutoTips>
-                                                                    </span>
-                                                            {
-                                                                multiple &&
-                                                                <span className="select-popover-list-item-svg"><Check /></span>
-                                                            }
+                                                            {handContent(childItem)}
                                                         </div>
                                                     )
                                                 })
@@ -1095,14 +1119,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                                         onMouseLeave={mouseLeave}
                                         data-val={val}
                                         key={index}>
-                                                <span className="select-popover-list-item-label">
-                                                    <AutoTips>{item[showName] || item[showValue]}</AutoTips>
-                                                </span>
-                                        {
-                                            multiple && <span className="select-popover-list-item-svg">
-                                                    <Check />
-                                                </span>
-                                        }
+                                        {handContent(item)}
                                     </div>
                                 )
                             })
@@ -1119,7 +1136,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 {loading && <Loading />}
             </div>
         )
-    }, [listCom, showName, showValue, valueCom, onChange, multiple, loading, language, locale, emptyProps, emptyBol])
+    }, [listCom, showName, showValue, valueCom, onChange, multiple, loading, language, locale, emptyProps, emptyBol, renderContent, selectCheckIcon])
 
     // 下拉框popover memo
     const SelectPopoverMemo = useMemo(() => {
@@ -1157,7 +1174,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             </div>
         )
     }, [open, posDom, listCom, childrenName, showValue, showName, valueCom, searchValue, search, classOneSelect, searchModel,
-        multiple, searchPlaceholder, showSelect, loading, searchInputProps, language, locale, emptyProps, emptyBol])
+        multiple, searchPlaceholder, showSelect, loading, searchInputProps, language, locale, emptyProps, emptyBol, renderContent, selectCheckIcon])
 
     /** 处理下拉内容 */
     const handDropdown = () => {
