@@ -8,6 +8,14 @@
 ## 版本: 3.0.22
      para-ui/core@3.0.22 发布
         【选择器-Selector】增加selectRenderItem,selectRender自定义选中项渲染
+        【状态-Status】增加状态组件
+        【按钮-Button.splitButton】最小宽度修改为与锚点宽度一致
+        【按钮-Button】高危按钮修改hover时色值
+        【时间轴-Timeline】修改文字左侧间距为12px
+        【标签页-Tabs】卡片标签修改边框圆角和色值
+        【全局提示-Message】调整信息图标与关闭按钮的位置
+        【日期选择器-DatePicker】修改顶部选择图标的色值
+        【滑动输入条-Slider】修改禁用时色值，调整数值内边距
 
 ## 版本: 3.0.21
      para-ui/core@3.0.21 发布

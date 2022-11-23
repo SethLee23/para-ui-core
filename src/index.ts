@@ -157,6 +157,9 @@ export * from './Slider';
 export { default as Split } from './Split';
 export * from './Split';
 
+export { default as Status } from './Status';
+export * from './Status';
+
 export { default as Stepper } from './Stepper';
 export * from './Stepper';
 

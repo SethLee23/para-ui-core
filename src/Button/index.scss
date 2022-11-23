@@ -149,7 +149,7 @@
       border-color: $C1;
 
       &:hover {
-        color: $C7;
+        color: $C1;
         border-color: $C7;
       }
     }
@@ -273,7 +273,7 @@
       border-color: $C1;
 
       &:hover {
-        color: $C7;
+        color: $C1;
         border-color: $C7;
       }
     }
@@ -374,7 +374,6 @@
 
     ul {
       .split-li {
-        min-width: 140px;
         padding: 11px 12px;
         color: $D1;
         font-size: $small;

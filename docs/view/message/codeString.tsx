@@ -46,17 +46,19 @@ import {Message} from '@para-ui/core/Message';
 import Button from '@para-ui/core/Button';
 
 //消息提示，通过config配置
-const showMsgByConfig = () => {
+const showMsgByConfig = (type: 'success' | 'warn' | 'error' | 'info') => () => {
     //config更多属性详见api
-    Message.success({
+    Message[type]({
         text: 'this is a message',
         desc: 'this is a description',
-        close: true,
-        maxCount: 3
+        close: true
     });
 };
 
-<Button variant={'outlined'} onClick={showMsgByConfig}>config用法</Button>
+<Button variant={'outlined'} onClick={showMsgByConfig('success')}>success</Button>
+<Button variant={'outlined'} onClick={showMsgByConfig('warn')}>warn</Button>
+<Button variant={'outlined'} onClick={showMsgByConfig('error')}>error</Button>
+<Button variant={'outlined'} onClick={showMsgByConfig('info')}>info</Button>
 `;
 
 export const destroyMsg = `
