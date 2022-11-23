@@ -562,7 +562,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                 {renderOverTag()}
             </>
         );
-    }, [checkList]);
+    }, [checkList, onChange]);
 
     //处理参数
     const getParams = useMemo(() => {
@@ -752,7 +752,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                 </div>
             </>
         );
-    }, [checkKeys, inputValue, refresh, params, fullPath, hasAllClear, helperText, language, locale]);
+    }, [checkKeys, inputValue, refresh, params, fullPath, hasAllClear, helperText, language, locale, onChange, onClear]);
 
     //popover 浮层
     const renderOverlay = () => {
@@ -823,7 +823,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                 </Popover>
             </Dropdown>
         );
-    }, [open, checkKeys, inputValue, refresh, params, fullPath, inRefresh, hasAllClear, helperText, language, locale, openMore, moreTagList, loadedKeys]);
+    }, [open, checkKeys, inputValue, refresh, params, fullPath, inRefresh, hasAllClear, helperText, language, locale, openMore, moreTagList, loadedKeys, onChange, onClear]);
 
     return (
         <div className={makeSelectCls()} style={style}>

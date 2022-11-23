@@ -8,6 +8,7 @@
   font-family: $font-family;
   font-size: $small;
   font-weight: $normal;
+  position: relative;
 
   // 拖动列
   &.#{$prefixCls}-table-draggable {

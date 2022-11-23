@@ -1,3 +1,9 @@
+## 版本: 3.0.23
+     para-ui/core@3.0.23 发布
+        【组合选择器-ComboSelect】修改组合选择器,未监听onChange,onClear事件,导致外部数据不是最新值
+        【表格-Table】新增defaultSortValue默认排序值,defaultFilterValue默认过滤值,只在第一次渲染表格生效
+        【表格-Table】新增searchKeyName,filterSearchCallback,支持本地过滤搜索数据
+
 ## 版本: 3.0.22
      para-ui/core@3.0.22 发布
         【选择器-Selector】增加selectRenderItem,selectRender自定义选中项渲染
