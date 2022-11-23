@@ -5,6 +5,8 @@
         【表格-Table】新增searchKeyName,filterSearchCallback,支持本地过滤搜索数据
         【下拉框-Select】新增renderContent自定义渲染内容,selectCheckIcon下拉选项,是否带选中图标
         【全局-打包】Styles目录原样导出,引入主题变量@para-ui/core/Styles/theme.scss
+        【选择器-Selector】处理不显示首级,点击下级不带parentId
+        【数字输入框-InputNumber】禁用的时候去除左右空白
 
 ## 版本: 3.0.22
      para-ui/core@3.0.22 发布
