@@ -49,7 +49,6 @@ export default [
         makeAbsoluteExternalsRelative: true,
         shimMissingExports: true,
         // 入口
-        // input: ['./src/index.ts', ...entry],
         input: {
             index: './src/index.ts', ...entryMap
         },
@@ -87,10 +86,10 @@ export default [
             copy({
                 targets: [
                     { src: 'package.json', dest: './dist' },
-                    { src: 'README.md', dest: './dist' }
+                    { src: 'README.md', dest: './dist' },
+                    { src: 'src/Styles', dest: './dist' },
                 ]
             })
-
         ],
         external: [
             id => id.includes('@babel/runtime'),

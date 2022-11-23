@@ -478,7 +478,8 @@
           align-items: center;
 
           & > .select-popover-list-item-label {
-            width: calc(100% - 25px);
+            flex: 1;
+            overflow: hidden;
             color: $D1;
             font-size: $small;
           }
@@ -561,7 +562,7 @@
         & > .select-popover-list {
           & .select-popover-list-item {
             & > .select-popover-list-item-label {
-              width: 100%;
+
             }
           }
         }

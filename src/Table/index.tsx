@@ -60,7 +60,17 @@ interface TableConstDataProps {
     /** loading定时器 */
     loadingTimer?: any;
     /** 表头配置 */
-    headDataConfig: HeadDataConfigProps
+    headDataConfig: HeadDataConfigProps;
+    /** searchKey匹配字段,用来本地搜索 */
+    searchKeyName?: string[];
+    /**
+     * 本地搜索过滤事件回调 true符合条件,false过滤数据
+     * item当前行数据
+     * condition条件
+     *  search: 查询条件
+     *  filter: 过滤条件
+     */
+    filterSearchCallback?: (item: any, condition: { search?: any, filter?: any }) => boolean;
 }
 
 const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
@@ -124,7 +134,11 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         className,
         style,
         beyondText = true,
-        loading
+        loading,
+        defaultSortValue,
+        defaultFilterValue,
+        searchKeyName,
+        filterSearchCallback
     } = props;
     const intl = useFormatMessage('Table', localeJson);
     const dayNum: number = props.expirationTime ? (props.expirationTime === 0 ? 100000000 : props.expirationTime) : 7; // 过期天数
@@ -135,8 +149,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const [rowData, setRowData] = useState<any[]>([]); // 当前页数据
     const [rowDataJson, setRowDataJson] = useState<any>({}); // 当前页数据对象
     const [totalDataJson, setTotalDataJson] = useState<any>({}); // 数据总数对象--用来分页记录数据的
-    const [orderTypeArr, setOrderTypeArr] = useState<OrderType[]>([]); // 排序类型
-    const [orderFieldArr, setOrderFieldArr] = useState<string[]>([]); // 排序字段
+    const [orderTypeArr, setOrderTypeArr] = useState<OrderType[]>(Object.values(defaultSortValue || {})); // 排序类型
+    const [orderFieldArr, setOrderFieldArr] = useState<string[]>(Object.keys(defaultSortValue || {})); // 排序字段
     const [headSelectStatus, setHeadSelectStatus] = useState<SelectStatus>('not'); // 表格头复选框状态
     const [checkJson, setCheckJson] = useState<Anyjson>({}); // 多选 选中的数据
     const [radioValue, setRadioValue] = useState<any>(); // 单选 选中的数据
@@ -144,7 +158,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const [originalHead, setOriginalHead] = useState<any>({}); // 接口原数据表头json
     const [showHeadList, setShowHeadList] = useState<HeadDataProps[]>([]); // 显示列下拉值 所有头部的配置
     const [headDataCom, setHeadDataCom] = useState<HeadDataProps[]>([]); // 表格当前显示列 集合本地数据
-    const [selectFilterCom, setSelectFilterCom] = useState<any>({}); // 过滤值
+    const [selectFilterCom, setSelectFilterCom] = useState<any>({...defaultFilterValue}); // 过滤值
     const [loadState, setLoadState] = useState<boolean>(true); // 加载进度条状态
     const [loadMoreUrl, setLoadMoreUrl] = useState<boolean>(false);
     const [reqId] = useState<string>(Math.random().toString());
@@ -166,6 +180,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     constData.current.orderFieldArr = orderFieldArr;
     constData.current.selectFilterCom = selectFilterCom;
     constData.current.data = data;
+    constData.current.searchKeyName = searchKeyName;
+    constData.current.filterSearchCallback = filterSearchCallback;
 
     useEffect(() => {
         window.addEventListener('resize', changeResize);
@@ -305,6 +321,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 } else {
                     dataT = constData.current.data.list;
                 }
+                dataT = filterSearchData(dataT); // 过滤数据
                 if (pagination) {
                     if (constData.current.page === null || constData.current.size === null) return;
                     // 分页
@@ -389,6 +406,60 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     useEffect(() => {
         tableBoxScroll({target: containerRef.current})
     })
+
+    /** 本地数据过滤搜索数据 */
+    const filterSearchData = (arr: any[]) => {
+        const filterKeys = Object.keys(constData.current.selectFilterCom || {});
+        const handArr: any[] = [];
+        for (let i = 0, l = arr.length; i < l; i++) {
+            const item = arr[i];
+            let bol = true;
+            if (constData.current.filterSearchCallback) { // 自定义过滤方法
+                bol = constData.current.filterSearchCallback(item, {
+                    search: constData.current.search,
+                    filter: constData.current.selectFilterCom
+                })
+            } else {
+                // 过滤条件
+                for (let j = 0, k = filterKeys.length; j < k; j++) {
+                    const name: any = filterKeys[j];
+                    const filterVal = constData.current.selectFilterCom![name];
+                    const val = item[name];
+                    // 不满足当前过滤的数据,过滤掉
+                    if (filterVal.indexOf(val) === -1) {
+                        bol = false;
+                        continue;
+                    }
+                }
+                // 搜索条件
+                if (bol) {
+                    bol = handLocalSearch(item);
+                }
+            }
+            if (bol) handArr.push(item)
+        }
+        return handArr;
+    }
+
+    /** 处理本地搜索, 返回true满足搜索条件 */
+    const handLocalSearch = (val: any) => {
+        let searchKey: any;
+        if (constData.current.search && typeof constData.current.search !== "string" && constData.current.search.searchKey) {
+            searchKey = constData.current.search.searchKey;
+        }
+        if (searchKey !== undefined && constData.current.searchKeyName && constData.current.searchKeyName.length > 0) {
+            for (let i = 0, l = constData.current.searchKeyName.length; i < l; i++) {
+                const name = constData.current.searchKeyName[i];
+                const nameVal = val[name];
+                if (nameVal.indexOf(searchKey) !== -1) { // 存在一项就满足
+                    return true;
+                }
+            }
+        } else {
+            return true;
+        }
+        return false;
+    }
 
     /** 设置size */
     const handSize = (num: number) => {

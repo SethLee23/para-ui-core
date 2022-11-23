@@ -3,7 +3,10 @@
 * @date 2021/10/20 下午2:08
 * @description color
 */
-@import "../GlobalContext/constant";
+// 组件库前缀
+$prefixCls: 'paraui-v3';
+// rc组件前缀
+$rcPrefixCls: 'component';
 
 //导航&主题色
 $A1: rgba(28, 41, 60, 1);

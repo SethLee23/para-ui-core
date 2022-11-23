@@ -563,6 +563,7 @@ const headData: HeadDataProps[] = [
 
 export const reqAllTable = `
 import Table from '@para-ui/core/Table';
+import {HeadDataProps} from '@para-ui/core/Table/interface';
 
 <div style={{width: '100%', height: '600px'}}>
     <Table
@@ -575,7 +576,8 @@ import Table from '@para-ui/core/Table';
 `;
 
 export const nullTable = `
-import Table,{HeadDataProps} from '@para-ui/core/Table';
+import Table from '@para-ui/core/Table';
+import {HeadDataProps} from '@para-ui/core/Table/interface';
 
 const headData: HeadDataProps[] = [
     {
@@ -616,7 +618,8 @@ const headData: HeadDataProps[] = [
 `;
 
 export const operateTable = `
-import Table,{HeadDataProps} from '@para-ui/core/Table';
+import Table from '@para-ui/core/Table';
+import {HeadDataProps} from '@para-ui/core/Table/interface';
 const [loadingMapping, setLoadingMapping] = useState<any>({});
 
 const headData: HeadDataProps[] = [
@@ -737,7 +740,8 @@ const handBtnList = (row: any): OperateBtnListProps[] => {
 `
 
 export const dragTable = `
-import Table,{HeadDataProps} from '@para-ui/core/Table';
+import Table from '@para-ui/core/Table';
+import {HeadDataProps} from '@para-ui/core/Table/interface';
 
 const headData: HeadDataProps[] = [
     {
@@ -800,6 +804,176 @@ const headData: HeadDataProps[] = [
         headData={headData}
         sortTable={true}
         filter={true}
+    />
+</div>
+`
+
+export const localFilterSearchTable = `
+import Table from '@para-ui/core/Table';
+import {HeadDataProps} from '@para-ui/core/Table/interface';
+
+const [dataSource, setDataSource] = useState<any[]>([]);
+const [searchKey, setSearchKey] = useState<any>('')
+
+useEffect(() => {
+    const arr: any[] = [];
+    for (let i = 0; i < 500; i += 1) {
+        const obj: any = {
+            key: i + 'key',
+            name: '张三',
+            age: 18,
+            sex: i % 2,
+            address: \`上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号
+            上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666
+            号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666
+            号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号
+            上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上
+            海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666
+            号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号\`
+        }
+        arr.push(obj);
+    }
+    setDataSource(arr);
+}, [])
+
+const headData: HeadDataProps[] = [
+    {
+        name: 'key',
+        label: 'key',
+        align: 'left',
+        selected: true,
+        sort: false
+    },
+    {
+        name: 'name',
+        label: '姓名',
+        selected: true
+    },
+    {
+        name: 'age',
+        label: '年龄',
+        selected: true,
+        filter: true,
+        enums: [
+            {
+                displayName: '18',
+                value: 18
+            },
+            {
+                displayName: '20',
+                value: 20
+            }
+        ]
+    },
+    {
+        name: 'sex',
+        label: '性别',
+        selected: true,
+        filter: true,
+        filterRadio: true,
+        enums: [
+            {
+                displayName: '男',
+                value: 1
+            },
+            {
+                displayName: '女',
+                value: 0
+            }
+        ]
+    },
+    {
+        name: 'address',
+        label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+        selected: true
+    }
+];
+
+<div style={{width: '100%', height: '600px'}}>
+    <TextField value={searchKey} onChange={(e:any)=>setSearchKey(e.target.value)} style={{marginBottom: '20px'}}/>
+    <Table
+        data={dataSource}
+        headData={headData}
+        sortTable={true}
+        filter={true}
+        searchKeyName={['key', 'name']}
+        search={{searchKey: searchKey}}
+    />
+</div>
+`
+
+export const defaultFilterSortTable = `
+import Table from '@para-ui/core/Table';
+import {HeadDataProps} from '@para-ui/core/Table/interface';
+
+const headData: HeadDataProps[] = [
+    {
+        name: 'key',
+        label: 'key',
+        align: 'left',
+        selected: true,
+        sort: false
+    },
+    {
+        name: 'name',
+        label: '姓名',
+        selected: true
+    },
+    {
+        name: 'age',
+        label: '年龄',
+        selected: true,
+        filter: true,
+        enums: [
+            {
+                displayName: '18',
+                value: 18
+            },
+            {
+                displayName: '20',
+                value: 20
+            }
+        ]
+    },
+    {
+        name: 'sex',
+        label: '性别',
+        selected: true,
+        filter: true,
+        filterRadio: true,
+        enums: [
+            {
+                displayName: '男',
+                value: 1
+            },
+            {
+                displayName: '女',
+                value: 0
+            }
+        ]
+    },
+    {
+        name: 'address',
+        label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+        selected: true
+    }
+];
+
+<div style={{width: '100%', height: '600px'}}>
+    <Table
+        ctx={'demo'}
+        url={'/list'}
+        headData={headData}
+        sortTable={true}
+        filter={true}
+        defaultSortValue={{
+            age: 'desc',
+            sex: 'asc'
+        }}
+        defaultFilterValue={{
+            age: [18],
+            sex: [0]
+        }}
     />
 </div>
 `

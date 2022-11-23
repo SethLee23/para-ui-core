@@ -167,6 +167,8 @@ export interface TableProps extends TableHeadBodyPublicProps {
     size?: number;
     /** 搜索条件 */
     search?: Anyjson | string;
+    /** searchKey匹配字段,用来本地搜索 */
+    searchKeyName?: string[];
     /** 每页显示的条数选择 */
     sizeArr?: number[];
     /** 是否分页 */
@@ -205,10 +207,14 @@ export interface TableProps extends TableHeadBodyPublicProps {
     filter?: boolean;
     /** 排序 多个/单个 */
     sortTableRadio?: boolean;
-    /** 处理请求参数 */
-    paramsCallback?: (data: any, cb: (handObj: ReqProps) => void) => void;
-    /** 用来格式化内容 */
-    formatter?: (row: any, item: any, val: any, index: number, rowIndex: number) => ReactNode;
+    /** 默认排序值 */
+    defaultSortValue?: {
+        [name: string]: OrderType
+    };
+    /** 默认过滤值 */
+    defaultFilterValue?: {
+        [name: string]: any[]
+    };
     /** 用来计算表格行数 */
     lineHeight?: number;
     /** 表格每列没设置宽度的默认宽度, 默认80 */
@@ -221,20 +227,32 @@ export interface TableProps extends TableHeadBodyPublicProps {
     loadMore?: boolean;
     /** 加载更多自定义 */
     loadMoreRender?: ReactNode;
-    /** 点击加载更多 */
-    onClickMore?: () => void;
     /** 默认展开项 */
     expandValue?: string[];
     /** 展开多个 */
     expandMultiple?: boolean;
     /** 禁用展开项 */
     disabledExpand?: string[];
-    /** 展开事件 */
-    onExpand?: (row: any, status: ExpandableStatus) => void;
     /** 是否展开所有行 */
     defaultExpandAllRows?: boolean;
+    /** 处理请求参数 */
+    paramsCallback?: (data: any, cb: (handObj: ReqProps) => void) => void;
+    /** 用来格式化内容 */
+    formatter?: (row: any, item: any, val: any, index: number, rowIndex: number) => ReactNode;
+    /** 展开事件 */
+    onExpand?: (row: any, status: ExpandableStatus) => void;
+    /** 点击加载更多 */
+    onClickMore?: () => void;
     /** 勾选列事件 a当前显示列 b当前点击项数据 */
     onClickColumns?: (a: any[], b?: any) => void;
+    /**
+     * 本地搜索过滤事件回调 true符合条件,false过滤数据
+     * item当前行数据
+     * condition条件
+     *  search: 查询条件
+     *  filter: 过滤条件
+     */
+    filterSearchCallback?: (item: any, condition: { search?: any, filter?: any }) => boolean;
 
     [key: string]: any;
 }

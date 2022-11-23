@@ -116,6 +116,17 @@ const apiData: RowsData = [
         type: 'any[]'
     },
     {
+        name: 'renderContent',
+        desc: '自定义渲染 item: 当前想数据 isContent: 是内容,还是下拉选项的每一项',
+        type: '(item: any, isSelect: boolean) => ReactNode'
+    },
+    {
+        name: 'selectCheckIcon',
+        desc: '下拉选中是否有图标, 默认有',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
         name: 'showName',
         desc: '显示名字段',
         type: 'string',
