@@ -25,6 +25,8 @@ import {
 } from './codeString';
 import apiData, {apiHeadData} from './api';
 import DragTable from './demo/dragTable';
+import LocalFilterSeachTable from './demo/localFilterSeachTable';
+import DefaultFilterSortTable from './demo/defaultFilterSortTable';
 import './index.scss';
 
 const ParaTable: FunctionComponent = () => {
@@ -32,6 +34,7 @@ const ParaTable: FunctionComponent = () => {
     const [radioValue, setRadioValue] = useState<any>();
     const [checkValue, setCheckValue] = useState<any>([]);
     const [loadingMapping, setLoadingMapping] = useState<any>({});
+    const [searchKey, setSearchKey] = useState<any>('')
 
     useEffect(() => {
         const arr: any[] = [];
@@ -39,8 +42,8 @@ const ParaTable: FunctionComponent = () => {
             const obj: any = {
                 key: i + 'key',
                 name: '张三',
-                age: '18',
-                sex: '男',
+                age: 18,
+                sex: i % 2,
                 address: `上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号
                 上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666
                 号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666
@@ -221,7 +224,7 @@ const ParaTable: FunctionComponent = () => {
             label: '性别',
             selected: true,
             filter: true,
-            filterRadioL: true,
+            filterRadio: true,
             enums: [
                 {
                     displayName: '男',
@@ -543,6 +546,10 @@ const ParaTable: FunctionComponent = () => {
                     />
                 </div>
             </CodeBox>
+            {/* 本地数据过滤搜索 */}
+            <LocalFilterSeachTable />
+            {/* 默认排序过滤 */}
+            <DefaultFilterSortTable />
             <APITable data={apiHeadData} subTitle={'HeadDataProps'} />
             <APITable data={apiData} subTitle={'TableProps'} showApi={false} />
         </div>

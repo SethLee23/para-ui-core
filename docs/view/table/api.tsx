@@ -211,10 +211,26 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'sortTableRadio',
+        desc: '排序 多个/单个',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'defaultSortValue',
+        desc: '默认排序值',
+        type: '{[name: string]: OrderType}'
+    },
+    {
         name: 'filter',
         desc: '是否过滤',
         type: 'boolean',
         default: 'false'
+    },
+    {
+        name: 'defaultFilterValue',
+        desc: '默认过滤值',
+        type: '{[name: string]: any[]}'
     },
     {
         name: 'paramsCallback',
@@ -301,6 +317,11 @@ const apiData: RowsData = [
         name: 'onClickColumns',
         desc: '勾选列事件 a当前显示列 b当前点击项数据',
         type: '(a: any[], b?: any) => void'
+    },
+    {
+        name: 'filterSearchCallback',
+        desc: '本地搜索过滤事件回调 true符合条件,false过滤数据',
+        type: '(item: any, condition: { search?: any, filter?: any }) => boolean'
     }
 ];
 

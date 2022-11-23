@@ -303,11 +303,18 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
 
     /** 处理parentId */
     const handParentId = () => {
-        let parentId: string | undefined = undefined;
-        if (props.breadcrumbsHead) parentId = props.breadcrumbsHead.value;
-        if (constData.current.breadcrumbsList.length > 1) { // 包含了根,所以要多加1
+        let parentId: string | undefined;
+        // 面包屑最后一项做parent
+        if (constData.current.breadcrumbsList.length > 0) { // 包含了根,所以要多加1
             const item = constData.current.breadcrumbsList[constData.current.breadcrumbsList.length - 1];
             parentId = item.value;
+        } else {
+            if (props.breadcrumbsHead) parentId = props.breadcrumbsHead.value; // 根
+        }
+        // 显示首级, 面包屑只有一层, 拿首级
+        if (showbreadcrumbsHead && constData.current.breadcrumbsList.length === 1) {
+            parentId = undefined;
+            if (props.breadcrumbsHead) parentId = props.breadcrumbsHead.value; // 根
         }
         return parentId;
     }
