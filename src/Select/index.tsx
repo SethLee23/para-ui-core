@@ -863,8 +863,8 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             // 有搜索值且(输入框在内容里面或者有输入赋值)
             if (searchValue !== '' && (searchModel === 'outside' || input)) return null;
             const val: any = listJson[valueCom[0]] && listJson[valueCom[0]][showName] || valueCom[0];
-            if (overLineCom) return val;
             const renderContentVal = renderContent && renderContent(listJson[valueCom[0]], false);
+            if (overLineCom) return renderContentVal || val;
             return <AutoTips>{renderContentVal || val}</AutoTips>;
         }
 
@@ -976,9 +976,9 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const morePopoverContent = () => {
         const handContent = (index: number) => {
             const val: any = listJson[valueCom[index]] && listJson[valueCom[index]][showName] || valueCom[index];
-            return val;
+            const renderContentVal = renderContent && renderContent(listJson[valueCom[index]], false);
+            return renderContentVal || val;
         }
-
         return (
             <div className="select-more">
                 <div className="select-more-title">
@@ -1052,7 +1052,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
 
         const handContent = (item: any) => {
             const val = item[showName] || item[showValue];
-            const renderContentVal = renderContent && renderContent(listJson[valueCom[0]], true);
+            const renderContentVal = renderContent && renderContent(item, true);
             return (
                 <>
                     <span className="select-popover-list-item-label">
