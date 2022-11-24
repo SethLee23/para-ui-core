@@ -182,7 +182,8 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         if (!list.length) return;
         if (!multiple) { //单选
             const labelStr: string = selectorFieldConfigHand.mainTitle || '';
-            return <span className={`selector-picker-single-content`}>{list[0]?.[labelStr]}</span>;
+            const val: string = selectorFieldConfigHand.key || '';
+            return <span className={`selector-picker-single-content`}>{list[0]?.[labelStr] || list[0]?.[val]}</span>;
         }
         let realShowList: Record<string, any>[] = [...list]; //实际
         let overList: Record<string, any>[] = []; //超出显示
