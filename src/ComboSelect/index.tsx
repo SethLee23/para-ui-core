@@ -108,7 +108,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     const {outputKey = 'key', outputTitle = 'label'} = outputFields || {};
     const intl = useFormatMessage('ComboSelect', localeJson);
     const isRemoteLoadRef = useRef<boolean>(isRemoteLoad(mode, mode === 'table' ? TableProps : TreeProps)); //是否远程加载数据
-    const [loadedKeys, setLoadKeys] = useState<string[]>([]); //加载过的key
+    const [loadedKeys, setLoadKeys] = useState<string[]>(); //加载过的key
 
     //选择框点击
     const handleSelectorClick = (event: React.ChangeEvent<{}>) => {
@@ -678,7 +678,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         return (
             <div className={treeCls}>
                 <Tree
-                    blockNode={mode === 'list'}
+                    blockNode={true}
                     {...reqOpts}
                     {...TreeProps}
                     wrapperStyle={{position: 'static'}}
