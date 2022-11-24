@@ -149,10 +149,15 @@ const data: any = [
 
 //下拉选择器
 const ParaSelectorPicker: FunctionComponent = () => {
-
     const [value, setValue] = React.useState<any>([]);
+    const [value1, setValue1] = React.useState<any>([]);
+
     const onChange = (val: any) => {
         setValue(val)
+    }
+
+    const onChange1 = (val: any) => {
+        setValue1(val)
     }
 
     return (
@@ -161,8 +166,8 @@ const ParaSelectorPicker: FunctionComponent = () => {
             <CodeBox code={basicPicker} title={'基本'} description={'最基本的用法'}>
                 <SelectorPicker
                     label={'下拉选择器'}
-                    value={value}
-                    onChange={onChange}
+                    value={value1}
+                    onChange={onChange1}
                     selectorProps={{
                         data,
                         fieldConfig: {
