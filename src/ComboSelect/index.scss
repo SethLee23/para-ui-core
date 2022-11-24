@@ -28,11 +28,13 @@
       position: absolute;
       top: 50%;
       left: 12px;
-      right: 12px;
+      right: 42px;
       transform: translateY(-50%);
       font-size: $small;
       color: $D3;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .comboselect-arrow {
