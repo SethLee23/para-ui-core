@@ -501,6 +501,9 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         if (expandedKeys) { //展开keys
             setInExpandedKeys([...expandedKeys]);
         }
+    }, [checkedKeys, expandedKeys]);
+
+    useEffect(() => {
         if (loadedKeys) { //loadedKeys
             if (loadedKeys.length === 0) {
                 setInLoadKeys([]);
@@ -509,7 +512,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
                 setInLoadKeys([...loadedKeys]);
             }
         }
-    }, [checkedKeys, expandedKeys, loadedKeys]);
+    }, [loadedKeys]);
 
     useEffect(() => {
         //默认展开所有

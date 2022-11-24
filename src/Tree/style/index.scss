@@ -106,7 +106,7 @@ $select-tree-prefix-cls: $prefixCls + '-select-tree';
 
     .#{$prefixCls}-tree-iconEle {
       position: absolute;
-      left: -18px;
+      left: 8px;
       top: 0;
     }
 
@@ -127,7 +127,7 @@ $select-tree-prefix-cls: $prefixCls + '-select-tree';
 
     &-showradio {
       .#{$prefixCls}-tree-node-content-wrapper {
-        margin-left: 22px;
+        padding-left: 28px;
       }
     }
   }
