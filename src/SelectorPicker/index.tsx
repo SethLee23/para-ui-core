@@ -3,12 +3,13 @@
  * @date 2022/8/3 3:50 PM
  * @description 选择器选择
  */
-import React, {useState, useRef, Fragment} from 'react';
+import React, {useState, useRef, Fragment, ReactNode} from 'react';
+import clsx from 'clsx';
 import HelperText, {HelperTextDetailProps} from "../HelperText";
 import Label, {LabelTooltipProps} from "../Label";
-import clsx from 'clsx';
 import Dropdown from "../Dropdown";
 import Selector, {handFieldConfig} from "../Selector";
+import AutoTips from '../AutoTips';
 import {SelectorFieldConfigProps, SelectorProps} from "../Selector/interface";
 import CloseCircle from "@para-ui/icons/CloseCircle";
 import Down from "@para-ui/icons/Down";
@@ -44,6 +45,8 @@ export interface SelectorPickerProps extends HelperTextDetailProps {
     value?: Record<string, any>[] | Record<string, any>;
     /** 默认值 不受控 */
     defaultValue?: Record<string, any>[] | Record<string, any>;
+    /** 自定义tag内容 */
+    tagRender?: (item: any) => ReactNode;
     /** 清除回调 */
     onClear?: () => void;
     /** 改变事件 val绑定值, node处理过的数据 rowData原始数据 */
@@ -73,7 +76,8 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         allowClear = false,
         selectorProps,
         onChange,
-        onClear
+        onClear,
+        tagRender
     } = props;
     const fieldConfigHand: SelectorFieldConfigProps = handFieldConfig(props.selectorProps?.fieldConfig, props.selectorProps?.rowKey || 'key'); // 字段配置,对应数据字段
     const selectorFieldConfigHand: SelectorFieldConfigProps = {...fieldConfigHand, ...props.selectorProps?.backDataFieldConfig}; // 选中值字段配置,对应数据字段
@@ -160,12 +164,14 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
     /** 处理tag标签 */
     const handTagDom = (item: Record<string, any>, index: number) => {
         const labelStr: string = selectorFieldConfigHand.mainTitle || '';
-        const val: string = selectorFieldConfigHand.key || '';
+        const valKey: string = selectorFieldConfigHand.key || '';
+        const val = item[labelStr] || item[valKey];
+        const renderVal = tagRender && tagRender(item);
         return (
             <div className={`selector-picker-overflow-item`}>
                 <span className={`selector-picker-item`}>
                     <span className={`selector-picker-item-content`}>
-                        {item[labelStr] || item[val]}
+                        <AutoTips>{renderVal || val}</AutoTips>
                     </span>
                     <span className={`selector-picker-item-remove`}
                         onClick={(e: React.MouseEvent) => handleTagRemove?.(item, index, e)}>
@@ -182,8 +188,10 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         if (!list.length) return;
         if (!multiple) { //单选
             const labelStr: string = selectorFieldConfigHand.mainTitle || '';
-            const val: string = selectorFieldConfigHand.key || '';
-            return <span className={`selector-picker-single-content`}>{list[0]?.[labelStr] || list[0]?.[val]}</span>;
+            const valKey: string = selectorFieldConfigHand.key || '';
+            const val = list[0]?.[labelStr] || list[0]?.[valKey];
+            const renderVal = tagRender && tagRender(list[0]);
+            return <span className={`selector-picker-single-content`}>{renderVal || val}</span>;
         }
         let realShowList: Record<string, any>[] = [...list]; //实际
         let overList: Record<string, any>[] = []; //超出显示
