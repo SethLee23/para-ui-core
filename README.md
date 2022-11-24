@@ -5,6 +5,7 @@
         【组合选择器-ComboSelect】修复placeholder超出问题
         【组合选择器-ComboSelect】下拉浮层为树控件时修复文本溢出问题
         【树控件-Tree】优化loadedKeys逻辑
+        【树控件-Tree】修复懒加载CheckedKeys重复问题
         【文字提示-Tooltip】删除外层容器 max-width 样式，增加 maxWidth 属性
 
 ## 版本: 3.0.23
