@@ -2,6 +2,7 @@
      para-ui/core@3.0.24 发布
         【下拉选择器-SelectPicker】修改单选,选择不消失
         【下拉选择器-SelectPicker】修复最大宽高限制,修复placeholder超出问题
+        【下拉选择器-SelectPicker】新增tagRender自定义tag内容
 
 ## 版本: 3.0.23
      para-ui/core@3.0.23 发布
