@@ -2,6 +2,7 @@
      para-ui/core@3.0.24 发布
         【下拉选择器-SelectPicker】修改单选,选择不消失
         【下拉选择器-SelectPicker】修复最大宽高限制,修复placeholder超出问题
+        【下拉选择器-SelectPicker】新增tagRender自定义tag内容
         【组合选择器-ComboSelect】修复placeholder超出问题
         【组合选择器-ComboSelect】下拉浮层为树控件时修复文本溢出问题
         【树控件-Tree】优化loadedKeys逻辑
