@@ -126,7 +126,7 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                         } else {
                             container = document.body;
                         }
-                        if (!container.style.position) {
+                        if (window.getComputedStyle(container)?.position === 'static') {
                             container.style.position = 'relative';
                         }
                         this.popupRecord = container;

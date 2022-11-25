@@ -40,6 +40,11 @@ const apiData: RowsData = [
         default: 'bottom-start'
     },
     {
+        name: 'tipMaxWidth',
+        desc: '提示最大宽度',
+        type: 'number | string'
+    },
+    {
         name: 'interactive',
         desc: '移入悬浮内容,不关闭',
         type: 'boolean',

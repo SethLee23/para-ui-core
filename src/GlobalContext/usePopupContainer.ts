@@ -42,7 +42,7 @@ export default function usePopupContainer(wrapRef: any, customizeContainer?: Pop
             } else {
                 container = document.body;
             }
-            if (!container.style.position) {
+            if (window.getComputedStyle(container)?.position === 'static') {
                 container.style.position = 'relative';
             }
             popupRef.current = container;

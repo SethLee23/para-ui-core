@@ -147,7 +147,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                     } else {
                         container = document.body;
                     }
-                    if (!container.style.position) {
+                    if (window.getComputedStyle(container)?.position === 'static') {
                         container.style.position = 'relative';
                     }
                     this.popupRecord = container;

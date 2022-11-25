@@ -30,6 +30,8 @@
       font-size: $small;
       color: $D3;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     & > .selector-picker-arrow {
@@ -190,5 +192,10 @@
 .#{$prefixCls}-selector-picker-dropdown {
   .#{$prefixCls}-selector {
     border: 0;
+  }
+
+  .selector-picker-dropdown-content {
+    max-height: 300px;
+    overflow: auto;
   }
 }
