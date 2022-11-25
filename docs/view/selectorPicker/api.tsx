@@ -78,6 +78,11 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'tagRender',
+        desc: '自定义tag内容',
+        type: `(item: any) => ReactNode`
+    },
+    {
         name: 'value',
         desc: '选中value',
         type: `Record<string,any>[] | Record<string,any>`

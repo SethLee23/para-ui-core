@@ -100,11 +100,13 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
         getPopupContainer,
         overlayClassName,
         overlayInnerStyle,
+        overlayStyle,
         children,
         title,
         placement,
         isPopover,
         followCursor,
+        maxWidth,
         ...restProps
     } = props;
 
@@ -117,6 +119,10 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
         overlayClassName,
         !props.arrow && `${$prefixCls}-tooltip-hide-arrow`
     );
+    const mergeOverlayStyle: React.CSSProperties = {...overlayStyle};
+    if (maxWidth) {
+        mergeOverlayStyle.maxWidth = maxWidth;
+    }
 
     return (
         <RcTooltip
@@ -132,6 +138,7 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
             align={{targetOffset}}
             onVisibleChange={onVisibleChange}
             onPopupAlign={onPopupAlign}
+            overlayStyle={mergeOverlayStyle}
             overlayInnerStyle={overlayInnerStyle}
             arrowContent={props.arrow ? <span className={`${$rcPrefixCls}-tooltip-arrow-content`}/> : null}
             motion={{

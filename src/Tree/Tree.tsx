@@ -7,7 +7,6 @@ import {
     convert,
     deepCopy,
     convertByFilter,
-    getUnMatchDataOfKeys,
     getCheckedKeys,
     getHalfCheckedKeys
 } from './utils/tools';
@@ -85,7 +84,6 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     const prefixCls = `${$prefixCls}-tree`; //tree容器前缀
     const treeMapRef = useRef<any>({}); //tree map
     const treeOriDataRef = useRef<any>([]); //tree origin data
-    const unMatchKeys = getUnMatchDataOfKeys(inCheckedKeys, treeData); //没有匹配数据的keys
     const nPageSize = {...defaultPageSize, ...pageSize};
     const halfCheckedKeys = useRef<Key[]>([]); //半选keys
     const intl = useFormatMessage('Tree', localeJson);
@@ -270,11 +268,10 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
             temp = checkedKeys;
             halfChecked = e.halfCheckedKeys;
         }
-        let mKeys = [...temp, ...unMatchKeys];
         if (!('checkedKeys' in props)) {
-            setInCheckedKeys(mKeys);
+            setInCheckedKeys(temp);
         }
-        onCheck?.(mKeys, e, halfChecked);
+        onCheck?.(temp, e, halfChecked);
     };
     //展开节点
     const internalExpand = (expandedKeys: any, e: any) => {
@@ -501,6 +498,9 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         if (expandedKeys) { //展开keys
             setInExpandedKeys([...expandedKeys]);
         }
+    }, [checkedKeys, expandedKeys]);
+
+    useEffect(() => {
         if (loadedKeys) { //loadedKeys
             if (loadedKeys.length === 0) {
                 setInLoadKeys([]);
@@ -509,7 +509,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
                 setInLoadKeys([...loadedKeys]);
             }
         }
-    }, [checkedKeys, expandedKeys, loadedKeys]);
+    }, [loadedKeys]);
 
     useEffect(() => {
         //默认展开所有

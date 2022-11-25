@@ -21,6 +21,8 @@ export interface AutoTipsProps {
     beyondText?: boolean;
     /** 定位方向 */
     placement?: "top-start" | "bottom-end" | "bottom-start" | "bottom" | "left-end" | "left-start" | "left" | "right-end" | "right-start" | "right" | "top-end" | "top" | undefined;
+    /** 提示最大宽度 */
+    tipMaxWidth?: number | string;
     /** interactive */
     interactive?: boolean;
     children?: any;
@@ -37,6 +39,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
         className = '',
         beyondText = true,
         interactive = true,
+        tipMaxWidth,
         style
     } = props;
     const tipsElm: any = useRef<any>();
@@ -62,6 +65,12 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
         setTTips(val);
     }
 
+    // 处理最大宽度
+    const handMaxWidth = () => {
+        if (tipMaxWidth) return tipMaxWidth;
+        return tipsElm && tipsElm.current ? tipsElm.current.offsetWidth : 0;
+    }
+
     // 处理class
     const handClass = (): string => {
         let str: string = $prefixCls + '-auto-tips';
@@ -83,6 +92,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
                 interactive={interactive}
                 boundariesElement={'viewport'}
                 overlayClassName={$prefixCls + '-auto-tips-tooltip'}
+                maxWidth={handMaxWidth()}
             >
                 <div className="auto-tips-content" ref={textElm}>
                     {children}
