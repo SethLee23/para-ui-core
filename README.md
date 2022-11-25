@@ -7,6 +7,7 @@
         【树控件-Tree】优化loadedKeys逻辑
         【树控件-Tree】修复懒加载CheckedKeys重复问题
         【文字提示-Tooltip】删除外层容器 max-width 样式，增加 maxWidth 属性
+        【下拉浮层-Dropdown】增加isolationPopupOnHide属性用于隔离dom污染
 
 ## 版本: 3.0.23
      para-ui/core@3.0.23 发布
