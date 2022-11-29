@@ -2,6 +2,7 @@ import {PickerMode} from 'rc-picker/lib/interface';
 import {PickerLocale} from './generatePicker';
 import {SharedTimeProps} from "rc-picker/lib/panels/TimePanel";
 import dayjs from 'dayjs';
+import {getNearestOverflowAncestor} from "../GlobalContext/usePopupContainer";
 
 export function getPlaceholder(
     picker: PickerMode | undefined,
@@ -133,23 +134,45 @@ export function getNearestAbsoluteAncestor(node: Node, pos: string): HTMLElement
 //下拉弹出框关闭时，隔离dom污染
 export function isolationPopupPollution(open: boolean, uniqueCls: string) {
     let popupDom = document.getElementsByClassName(`${uniqueCls}`)[0];
+    if (!popupDom) return;
+    let position = open ? 'fixed' : 'absolute';
+    let nearestDom = getNearestAbsoluteAncestor(popupDom, position);
+    if (!nearestDom) return;
     if (!open) { //关闭弹框
-        if (popupDom) {
-            let nearestDom = getNearestAbsoluteAncestor(popupDom, 'absolute');
-            if (nearestDom) {
-                nearestDom.style.position = 'fixed';
-                nearestDom.style.left = '-9999px';
-                nearestDom.style.top = '-9999px';
-            }
-        }
+        nearestDom.style.position = 'fixed';
+        nearestDom.style.left = '-9999px';
+        nearestDom.style.top = '-9999px';
     } else { //打开弹框
-        if (popupDom) {
-            let nearestDom = getNearestAbsoluteAncestor(popupDom, 'fixed');
-            if (nearestDom) {
-                nearestDom.style.position = 'absolute';
-                nearestDom.style.left = '0';
-                nearestDom.style.top = '0';
+        nearestDom.style.position = 'absolute';
+        nearestDom.style.left = '0';
+        nearestDom.style.top = '0';
+    }
+}
+
+//浮层渲染容器
+export function getPopupContainer(triggerNode: HTMLElement, customizeContainer: any, that: any) {
+    let container: HTMLElement;
+    if (!customizeContainer) {
+        let rootNode = that.wrapRef.current;
+        if (rootNode) {
+            container = getNearestOverflowAncestor(rootNode);
+            let scrollHeight: number = container.scrollHeight;
+            let clientHeight: number = container.clientHeight;
+            if (scrollHeight <= clientHeight) {
+                container = document.body;
+            }
+        } else {
+            container = document.body;
+        }
+        const nodeName = container.nodeName?.toLowerCase();
+        if (nodeName !== 'body') {
+            if (window.getComputedStyle(container)?.position === 'static') {
+                container.style.position = 'relative';
             }
         }
+        that.popupRecord = container;
+    } else {
+        container = customizeContainer(triggerNode) || document.body;
     }
+    return container;
 }

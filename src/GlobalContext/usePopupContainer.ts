@@ -39,11 +39,19 @@ export default function usePopupContainer(wrapRef: any, customizeContainer?: Pop
             let rootNode = wrapRef.current?.getRootDomNode?.();
             if (rootNode) {
                 container = getNearestOverflowAncestor(rootNode);
+                let scrollHeight: number = container.scrollHeight;
+                let clientHeight: number = container.clientHeight;
+                if (scrollHeight <= clientHeight) {
+                    container = document.body;
+                }
             } else {
                 container = document.body;
             }
-            if (window.getComputedStyle(container)?.position === 'static') {
-                container.style.position = 'relative';
+            const nodeName = container.nodeName?.toLowerCase();
+            if (nodeName !== 'body') {
+                if (window.getComputedStyle(container)?.position === 'static') {
+                    container.style.position = 'relative';
+                }
             }
             popupRef.current = container;
         } else {

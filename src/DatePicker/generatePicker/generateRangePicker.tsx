@@ -11,7 +11,8 @@ import {
     getTimeProps,
     formatPickerValue,
     mergedLocale,
-    isolationPopupPollution
+    isolationPopupPollution,
+    getPopupContainer
 } from '../util';
 import {RangePickerProps, PickerLocale, Components, pickerFormatMap} from '.';
 import ELocale from '../lang';
@@ -19,7 +20,6 @@ import GlobalContext from "@para-ui/core/GlobalContext";
 import Label from "../../Label";
 import HelperText from "../../HelperText";
 import {$prefixCls} from "../../GlobalContext/constant";
-import {getNearestOverflowAncestor} from "../../GlobalContext/usePopupContainer";
 import {UUID} from "@paraview/lib";
 
 //范围选择器
@@ -137,24 +137,9 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                     })
                 });
             };
-            //浮层渲染容器
-            const getPopupContainer = (triggerNode: HTMLElement) => {
-                let container: HTMLElement;
-                if (!customizeContainer) {
-                    let rootNode = this.wrapRef.current;
-                    if (rootNode) {
-                        container = getNearestOverflowAncestor(rootNode);
-                    } else {
-                        container = document.body;
-                    }
-                    if (window.getComputedStyle(container)?.position === 'static') {
-                        container.style.position = 'relative';
-                    }
-                    this.popupRecord = container;
-                } else {
-                    container = customizeContainer(triggerNode) || document.body;
-                }
-                return container;
+            //处理浮层渲染容器
+            const handlePopupContainer = (triggerNode: HTMLElement) => {
+                return getPopupContainer(triggerNode, customizeContainer, this);
             };
             //open change
             const handleOpenChange = (open: boolean) => {
@@ -202,7 +187,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                         direction={'ltr'}
                         dropdownClassName={dropdownCls}
                         panelRender={customPanelRender}
-                        getPopupContainer={getPopupContainer}
+                        getPopupContainer={handlePopupContainer}
                         onOpenChange={handleOpenChange}
                     />
                     <HelperText error={error} helperText={helperText}/>
