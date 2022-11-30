@@ -1,4 +1,12 @@
+## 版本: 3.0.25
+
+     para-ui/core@3.0.25 发布
+        【表单-Form】修复表单组件输入框多行文本，下间距有空隙
+        【表格-Table】修复表格加载更多，滚动以后被遮挡，设置zIndex为100
+        【密码规则-PasswordRules】新增密码规则
+
 ## 版本: 3.0.24
+
      para-ui/core@3.0.24 发布
         【下拉选择器-SelectPicker】修改单选,选择不消失
         【下拉选择器-SelectPicker】修复最大宽高限制,修复placeholder超出问题
@@ -11,6 +19,7 @@
         【下拉浮层-Dropdown】增加isolationPopupOnHide属性用于隔离dom污染
 
 ## 版本: 3.0.23
+
      para-ui/core@3.0.23 发布
         【组合选择器-ComboSelect】修改组合选择器,未监听onChange,onClear事件,导致外部数据不是最新值
         【表格-Table】新增defaultSortValue默认排序值,defaultFilterValue默认过滤值,只在第一次渲染表格生效
@@ -21,6 +30,7 @@
         【数字输入框-InputNumber】禁用的时候去除左右空白
 
 ## 版本: 3.0.22
+
      para-ui/core@3.0.22 发布
         【选择器-Selector】增加selectRenderItem,selectRender自定义选中项渲染
         【状态-Status】增加状态组件
@@ -33,6 +43,7 @@
         【滑动输入条-Slider】修改禁用时色值，调整数值内边距
 
 ## 版本: 3.0.21
+
      para-ui/core@3.0.21 发布
         【穿梭框-Transfer】优化穿梭框，修改onChange返回值，增加render方法
         【搜索框-Search】修改内置按钮,无按钮文字,图标间距

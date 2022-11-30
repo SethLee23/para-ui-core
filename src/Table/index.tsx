@@ -246,9 +246,9 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     // 设置总数对象
     useEffect(() => {
         if (data) {
-            const handTotalDataJson = ArrayToObject(rowKey, data);
+            const dataHand = handLocalData();
+            const handTotalDataJson = ArrayToObject(rowKey, dataHand);
             setTotalDataJson(handTotalDataJson);
-            constData.current.data = data;
             setRefreshCom(Math.random())
         }
     }, [data])
@@ -315,12 +315,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 }
             }
             if (constData.current.data) {
-                let dataT: any = [];
-                if (constData.current.data instanceof Array) {
-                    dataT = constData.current.data;
-                } else {
-                    dataT = constData.current.data.list;
-                }
+                let dataT: any = handLocalData();
                 dataT = filterSearchData(dataT); // 过滤数据
                 if (pagination) {
                     if (constData.current.page === null || constData.current.size === null) return;
@@ -406,6 +401,17 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     useEffect(() => {
         tableBoxScroll({target: containerRef.current})
     })
+
+    /** 处理本地data */
+    const handLocalData = () => {
+        let dataT: any = [];
+        if (constData.current.data instanceof Array) {
+            dataT = constData.current.data;
+        } else {
+            dataT = constData.current.data?.list;
+        }
+        return dataT;
+    }
 
     /** 本地数据过滤搜索数据 */
     const filterSearchData = (arr: any[]) => {

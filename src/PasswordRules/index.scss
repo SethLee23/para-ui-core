@@ -1,0 +1,100 @@
+/**
+* @author linhd
+* @date 2021/11/1 20:28
+* @description 文字隐藏...
+*/
+@import "../Styles/theme";
+
+.#{$prefixCls}-password-rules {
+  padding: 14px 16px;
+  line-height: 1.43;
+
+  & > .password-rules-item {
+    &:first-child {
+      & > .password-rules-item-title {
+        margin-top: 0px;
+      }
+    }
+
+    & > .password-rules-item-title {
+      font-size: 14px;
+      color: $D1;
+      font-weight: $bold;
+      margin-bottom: 6px;
+      margin-top: 10px;
+    }
+
+    & > .password-rules-item-content {
+      & > .rules-item-detail {
+        display: flex;
+        margin-bottom: 6px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        & > .item-flag {
+          min-width: 24px;
+        }
+
+        & > .item-label {
+          flex: 1;
+          font-size: 14px;
+          color: $D1;
+        }
+
+        // 有图标
+        &.rules-item-detail-icon {
+
+          & > .item-flag {
+            margin-top: 0px;
+            line-height: 1;
+
+            svg {
+              font-size: 16px;
+              color: $D2;
+              margin-top: 2px;
+            }
+          }
+        }
+
+        // 有数字
+        &.rules-item-detail-order {
+          & > .item-flag {
+            margin-top: -1px;
+          }
+        }
+
+        // 成功
+        &.rules-item-detail-success {
+          &.rules-item-detail-icon {
+            & > .item-flag {
+              svg {
+                color: $C3;
+              }
+            }
+          }
+        }
+
+        // 错误
+        &.rules-item-detail-error {
+          &.rules-item-detail-order {
+            & > .item-flag {
+              color: $C1;
+            }
+
+            & > .item-label {
+              color: $C1;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 边框阴影
+  &.#{$prefixCls}-password-rules-box-shadow {
+    box-shadow: $boxShadow;
+    border-radius: $radius;
+  }
+}

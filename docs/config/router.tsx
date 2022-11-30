@@ -229,7 +229,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         {label: '文件夹功能', type: 'router', path: '/scene/deskTop', component: lazy(() => import('../view/deskTop'))},
         {label: '标题', type: 'router', path: '/scene/title', component: lazy(() => import('../view/title'))},
         {label: '状态', type: 'router', path: '/scene/status', component: lazy(() => import('../view/status'))},
-        {label: '多值框', type: 'router', path: '/scene/MultiValueBox', component: lazy(() => import('../view/multiValueBox'))},
+        {label: '密码规则', type: 'router', path: '/scene/passwordRules', component: lazy(() => import('../view/passwordRules'))},
         // 其它
         {label: '其它', type: 'level', path: '/other',},
         {label: 'loading', type: 'router', path: '/other/loading', component: lazy(() => import('../view/loading'))}
