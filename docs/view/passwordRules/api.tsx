@@ -21,7 +21,7 @@ const apiData: RowsData = [
         name: 'boxShadow',
         desc: '是否带有边框阴影',
         type: 'boolean',
-        default: 'true'
+        default: 'false'
     },
     {
         name: 'value',
