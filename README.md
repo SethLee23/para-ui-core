@@ -4,6 +4,15 @@
         【表单-Form】修复表单组件输入框多行文本，下间距有空隙
         【表格-Table】修复表格加载更多，滚动以后被遮挡，设置zIndex为100
         【密码规则-PasswordRules】新增密码规则
+        【日期选择框-DatePicker
+          时间选择框-TimePicker
+          下拉框-Select
+          下拉选择器-SelectorPicker
+          下拉输入-SelectInput
+          组合选择器-ComboSelect
+          气泡确认框-PopConfirm
+          弹出框-Popover
+         】默认挂载容器须同时满足overflow属性和出现滚动条，否则挂载到body 
 
 ## 版本: 3.0.24
 
