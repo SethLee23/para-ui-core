@@ -5,6 +5,10 @@
   font-size: $small;
   font-weight: $normal;
 
+  .#{$prefixCls}-text-field {
+    display: block;
+  }
+
   &.#{$prefixCls}-form-item-checkGroup, &.#{$prefixCls}-form-item-radioGroup {
     & .form-label {
       .form-labe-text {
