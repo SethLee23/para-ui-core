@@ -314,10 +314,6 @@ const ParaTable: FunctionComponent = () => {
     }
 
     return (
-        <LocalFilterSeachTable />
-    )
-
-    return (
         <div className={'paraui-table-demo'}>
             <Title name={'表格'}>代码演示</Title>
             <CodeBox
