@@ -38,6 +38,7 @@
         white-space: nowrap;
         float: left;
         cursor: pointer;
+        text-decoration: none;
 
         &:after {
           position: absolute;
@@ -377,6 +378,7 @@
           display: flex;
           cursor: pointer;
           align-items: center;
+          text-decoration: none;
 
           &:hover {
             background-color: $B8;

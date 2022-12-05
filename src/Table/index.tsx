@@ -315,7 +315,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 }
             }
             if (constData.current.data) {
-                let dataT: any = handLocalData();
+                let dataT: any[] = handLocalData();
                 dataT = filterSearchData(dataT); // 过滤数据
                 if (pagination) {
                     if (constData.current.page === null || constData.current.size === null) return;
@@ -432,7 +432,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     const filterVal = constData.current.selectFilterCom![name];
                     const val = item[name];
                     // 不满足当前过滤的数据,过滤掉
-                    if (filterVal.indexOf(val) === -1) {
+                    if (filterVal.length > 0 && filterVal.indexOf(val) === -1) {
                         bol = false;
                         continue;
                     }
@@ -448,7 +448,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     }
 
     /** 处理本地搜索, 返回true满足搜索条件 */
-    const handLocalSearch = (val: any) => {
+    const handLocalSearch = (item: any) => {
         let searchKey: any;
         if (constData.current.search && typeof constData.current.search !== "string" && constData.current.search.searchKey) {
             searchKey = constData.current.search.searchKey;
@@ -456,7 +456,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         if (searchKey !== undefined && constData.current.searchKeyName && constData.current.searchKeyName.length > 0) {
             for (let i = 0, l = constData.current.searchKeyName.length; i < l; i++) {
                 const name = constData.current.searchKeyName[i];
-                const nameVal = val[name];
+                const nameVal = item[name];
                 if (nameVal.indexOf(searchKey) !== -1) { // 存在一项就满足
                     return true;
                 }

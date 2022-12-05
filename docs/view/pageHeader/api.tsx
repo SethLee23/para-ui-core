@@ -282,6 +282,11 @@ export const apiDataMenuChildrenProps: RowsData = [
         type: 'string'
     },
     {
+        name: 'href',
+        desc: '菜单右键打开地址',
+        type: 'string'
+    },
+    {
         name: 'icon',
         desc: '菜单图标',
         type: 'ReactNode'

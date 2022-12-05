@@ -18,6 +18,8 @@ export interface MenuChildrenProps {
     type?: MenuListTypeType;
     /** 菜单路径 */
     path?: string;
+    /** href */
+    href?: string;
     /** 菜单图标 */
     icon?: ReactNode;
     /** 菜单组件 */

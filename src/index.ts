@@ -115,6 +115,9 @@ export * from './Pagination';
 export { default as ParauiProvider } from './ParauiProvider';
 export * from './ParauiProvider';
 
+export { default as PasswordRules } from './PasswordRules';
+export * from './PasswordRules';
+
 export { default as PopConfirm } from './PopConfirm';
 export * from './PopConfirm';
 
