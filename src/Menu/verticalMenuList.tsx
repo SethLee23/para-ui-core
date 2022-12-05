@@ -12,12 +12,39 @@ import {MenuListProps, MenuChildrenProps, MenuItemPopoverProps} from './interfac
 import {DeepClone, UUID} from '@paraview/lib';
 import {$prefixCls} from "../GlobalContext/constant";
 
+/**
+ * @description 处理菜单标签
+ * 默认div,最后一级为a标签
+ * */
+const handMenuEle = (children?: MenuChildrenProps[]) => {
+    let Ele: any = 'div';
+    const lastOne = !children || children.length === 0;
+    if (lastOne) {
+        Ele = 'a';
+    }
+    return Ele;
+}
+
+/**
+ * 处理菜单href地址
+ * */
+const handHref = (children: MenuChildrenProps[] = [], path?: string, href?: string) => {
+    const lastOne = !children || children.length === 0;
+    if (lastOne) {
+        return {
+            href: href ? href : '#' + path
+        }
+    }
+    return {}
+}
+
 // 下拉展开
 const VerticalMenuListItem: FunctionComponent<MenuChildrenProps> = (props: MenuChildrenProps) => {
     const {
         label,
         type = 'router',
         path,
+        href,
         icon,
         children,
         className,
@@ -40,12 +67,13 @@ const VerticalMenuListItem: FunctionComponent<MenuChildrenProps> = (props: MenuC
     }, [idMenuLast, selectMenu, path])
 
     /** 点击菜单 */
-    const clickMenu = () => {
+    const clickMenu = (e: any) => {
         if (children && children.length > 0) {
             onClickMenu && onClickMenu(false);
             return setOpenCom(!openCom);
         }
         onClickMenu && onClickMenu(props);
+        e.preventDefault();
     }
 
     /**
@@ -111,10 +139,12 @@ const VerticalMenuListItem: FunctionComponent<MenuChildrenProps> = (props: MenuC
 
     // itemMemo
     const ItemMemo = useMemo(() => {
-        return <div
+        const Ele: any = handMenuEle(children);
+        return <Ele
             onClick={clickMenu}
             className="vertical-menu-list-item-content"
             style={handStyle()}
+            {...handHref(children, path, href)}
         >
             {/* icon */}
             {handIcon()}
@@ -124,8 +154,8 @@ const VerticalMenuListItem: FunctionComponent<MenuChildrenProps> = (props: MenuC
             <span className="menu-item-arrow">
                 {handArrow()}
             </span>
-        </div>
-    }, [children, onClickMenu, openCom, level, icon, label])
+        </Ele>
+    }, [children, onClickMenu, openCom, level, icon, label, path, href])
 
     // Collapse
     const CollapseMemo = useMemo(() => {
@@ -298,6 +328,7 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
      * @param e 当前元素
      */
     const clickMenu = (item: MenuChildrenProps) => (e: any) => {
+        e.preventDefault();
         if (item.children && item.children.length > 0) return;
         onClickMenu && onClickMenu(item);
     }
@@ -411,6 +442,7 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
             >
                 {
                     list.map((item: MenuChildrenProps, index: number) => {
+                        const Ele: any = handMenuEle(item.children);
                         return (
                             <div
                                 className={handItemClass(item)}
@@ -418,15 +450,16 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
                                 onMouseEnter={onMouseEnterChildCom(item)}
                                 onMouseLeave={onMouseLeaveChildCom(item)}
                             >
-                                <div
+                                <Ele
                                     className="menu-item-popper-content-item-content"
                                     data-menu-id={item._paraui_menu_id}
                                     onClick={clickMenu(item)}
+                                    {...handHref(item.children, item.path, item.href)}
                                 >
                                     {handIcon(item.icon)}
                                     <span className="menu-item-label">{item.label}</span>
                                     <span className="menu-item-arrow">{handArrow(item.children)}</span>
-                                </div>
+                                </Ele>
                             </div>
                         )
                     })
@@ -737,12 +770,13 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
     /**
      * 点击收缩菜单时候的按钮
      * */
-    const clickShrinkMenu = (item: MenuChildrenProps) => () => {
+    const clickShrinkMenu = (item: MenuChildrenProps) => (e: any) => {
         if (!item.children || item.children.length === 0) {
             const handItem = {...item};
             delete handItem._paraui_menu_id;
             onClickMenu && onClickMenu(handItem);
         }
+        e.preventDefault();
     }
 
     /**
@@ -804,17 +838,19 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
     const ShrinkMemo = useMemo(() => {
         if (expansion) return null;
         return listCom.map((item: MenuChildrenProps, index: number) => {
+            const Ele: any = handMenuEle(item.children);
             return (
-                <div
+                <Ele
                     className={handShrinkClass(item, index)}
                     onMouseEnter={mouseEnterShrinkFunc(item, index)}
                     onMouseLeave={mouseLeaveShrinkFunc(item)}
                     key={index}
                     data-menu-id={item._paraui_menu_id}
                     onClick={clickShrinkMenu(item)}
+                    {...handHref(item.children, item.path, item.href)}
                 >
                     <span>{handShrink(item)}</span>
-                </div>
+                </Ele>
             )
         })
     }, [expansion, listCom, idMenuLast, selectMenuCom, openChildIndex])

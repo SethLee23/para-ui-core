@@ -75,6 +75,7 @@
             cursor: pointer;
             display: flex;
             border-radius: $radius;
+            text-decoration: none;
 
             & > .menu-item-icon {
               width: 20px;
@@ -295,6 +296,7 @@
           padding: 0px 12px;
           display: flex;
           cursor: pointer;
+          text-decoration: none;
 
           &:after {
             position: absolute;
