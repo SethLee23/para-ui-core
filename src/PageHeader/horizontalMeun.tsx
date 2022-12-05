@@ -12,6 +12,32 @@ import {DeepClone, UUID} from '@paraview/lib';
 import {MenuListProps, MenuChildrenProps} from './interface';
 import {$prefixCls} from '../GlobalContext/constant';
 
+/**
+ * @description 处理菜单标签
+ * 默认div,最后一级为a标签
+ * */
+const handMenuEle = (children?: MenuChildrenProps[]) => {
+    let Ele: any = 'div';
+    const lastOne = !children || children.length === 0;
+    if (lastOne) {
+        Ele = 'a';
+    }
+    return Ele;
+}
+
+/**
+ * 处理菜单href地址
+ * */
+const handHref = (children: MenuChildrenProps[] = [], path?: string, href?: string) => {
+    const lastOne = !children || children.length === 0;
+    if (lastOne) {
+        return {
+            href: href ? href : '#' + path
+        }
+    }
+    return {}
+}
+
 // 弹出菜单
 const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildrenProps) => {
     const {
@@ -83,6 +109,7 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
      * @param e 当前元素
      */
     const clickMenu = (item: MenuChildrenProps) => (e: any) => {
+        e.preventDefault();
         if (item.children && item.children.length > 0) return;
         onClickMenu && onClickMenu(item);
         onMouseLeave && onMouseLeave();
@@ -169,6 +196,7 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
                 list.map((item: MenuChildrenProps, index: number) => {
                     const icon: any = handIcon(item);
                     const arrow: any = handArrow(item);
+                    const Ele: any = handMenuEle(item.children);
                     return (
                         <div
                             className={handItemClass(item)}
@@ -176,8 +204,11 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
                             onMouseEnter={mouseEnterItem(item, index)}
                             key={index}
                         >
-                            <div className="menu-item-popper-content-item-content"
-                                onClick={clickMenu(item)}>
+                            <Ele
+                                className="menu-item-popper-content-item-content"
+                                onClick={clickMenu(item)}
+                                {...handHref(item.children, item.path, item.href)}
+                            >
                                 {/* icon */}
                                 {icon && <span className="menu-item-icon">{icon}</span>}
                                 {/* label */}
@@ -186,7 +217,7 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
                                 {arrow && <span className="menu-item-arrow">{arrow}</span>}
                                 {/* 子菜单 */}
                                 {ChildMenu(item, index)}
-                            </div>
+                            </Ele>
                         </div>
                     )
                 })
@@ -355,7 +386,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
      * @param index {number} 下标
      */
     const handClassItem = (item: MenuChildrenProps, index: number) => {
-        let str: any = ' horizontal-menu-list-item';
+        let str: any = 'horizontal-menu-list-item';
         const selectMenuLast: any[] = idMenuLast[selectMenuCom]; // 当前选中菜单的 所有上下级 一条线
         if (selectMenuLast && selectMenuLast.indexOf(item.path) !== -1) str += ' horizontal-menu-list-item-select';
         if (openChildIndex === index) str += ' horizontal-menu-list-item-hover';
@@ -453,6 +484,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
                     if (morePos !== null && morePos <= index) return null;
                     const icon: any = handIcon(item);
                     const arrow: any = handArrow(item);
+                    const Ele: any = handMenuEle(item.children);
                     return (
                         <Popover
                             visible={openChildIndex === index}
@@ -463,12 +495,16 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
                             onVisibleChange={onVisibleChange}
                             key={index}
                         >
-                            <div
-                                onClick={() => {
-                                    clickMenu(item)
+                            <Ele
+                                onClick={(e: any) => {
+                                    e.preventDefault();
+                                    if (!item.children || item.children.length === 0) {
+                                        clickMenu(item);
+                                    }
                                 }}
                                 onMouseEnter={mouseOverFunc(item, index)}
                                 className={handClassItem(item, index)}
+                                {...handHref(item.children, item.path, item.href)}
                             >
                                 {/* icon */}
                                 {icon && <span className="menu-item-icon">{icon}</span>}
@@ -477,7 +513,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
                                 <span className="menu-item-label">{item.label}</span>
                                 {/* 箭头 */}
                                 {arrow && <span className="menu-item-arrow">{arrow}</span>}
-                            </div>
+                            </Ele>
                         </Popover>
                     )
                 })
