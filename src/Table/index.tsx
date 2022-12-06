@@ -138,7 +138,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         defaultSortValue,
         defaultFilterValue,
         searchKeyName,
-        filterSearchCallback
+        filterSearchCallback,
+        onClickRow
     } = props;
     const intl = useFormatMessage('Table', localeJson);
     const dayNum: number = props.expirationTime ? (props.expirationTime === 0 ? 100000000 : props.expirationTime) : 7; // 过期天数
@@ -1190,13 +1191,14 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 beyondText={beyondText}
                 fixedColumn={fixedColumn}
                 fixedTable={fixedTable}
+                onClickRow={onClickRow}
             />
         )
     }, [showColumns, formatter, rowKey, rowData, headDataCom, expandable, check, radio, checkJson, sortTable,
         orderTypeArr, orderFieldArr, radioValue, disabledJson, align, tableCell, operate, setRadio, setCheck,
         totalDataJson, loadMore, loadMoreRender, onClickMore, total, pageCom, sizeCom, loadMoreUrl, expandValue,
         expandMultiple, disabledExpand, onExpand, defaultExpandAllRows, loadState, emptyProps, url, disabledArrStatus,
-        posFixed, beyondText, fixedTable, fixedColumn])
+        posFixed, beyondText, fixedTable, fixedColumn, onClickRow])
 
     // 表格分页memo
     const TablePaginationMemo = useMemo(() => {

@@ -65,4 +65,6 @@ export interface TableBodyProps extends TableHeadBodyPublicProps {
     defaultExpandAllRows?: boolean;
     /** 刷新表格 */
     onRefresh?: () => void;
+    /** 点击行 */
+    onClickRow?: (row: any) => void;
 }
