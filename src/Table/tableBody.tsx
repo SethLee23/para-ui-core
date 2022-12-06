@@ -60,7 +60,8 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         onExpand,
         onRefresh,
         posFixed,
-        beyondText
+        beyondText,
+        onClickRow
     } = props;
     const [expandableColSpan, setExpandableColSpan] = useState<number>(0); // 嵌套表格合并列数
     const [expandableRow, setExpandableRow] = useState<ExpandableRow>({}); // 当前哪行展开表格嵌套
@@ -135,7 +136,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
     }, [headData, expandable, check, radio])
 
     // 展开/收起嵌套表格
-    const handClickNestTable = (row: any) => () => {
+    const handClickNestTable = (row: any) => (event: any) => {
         const id: string = row[rowKey];
         let expandItem: ExpandableRowItem = expandableRow[id] || {};
         let status: ExpandableStatus = 'develop';
@@ -155,6 +156,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
             })
         }
         onExpand && onExpand(row, status);
+        event.stopPropagation();
     }
 
     // 处理class
@@ -265,6 +267,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                             disabled={disabledHand}
                             checked={checkHand}
                             onChange={(event: React.ChangeEvent<HTMLInputElement>, bol: boolean) => {
+                                event.stopPropagation();
                                 selectCheck && selectCheck(event, bol, row[rowKey])
                             }} />
                     )
@@ -314,6 +317,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                             disabled={disabledHand}
                             checked={checkHand}
                             onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+                                event.stopPropagation();
                                 selectRadio && selectRadio(event, row[rowKey])
                             }}
                         />
@@ -507,6 +511,9 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                             <TableRow
                                 key={row[rowKey]}
                                 className="table-body-row"
+                                onClick={() => {
+                                    onClickRow && onClickRow(row)
+                                }}
                             >
                                 {/*复选框*/}
                                 {TableCheckCallback(row)}
@@ -534,7 +541,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         )
     }, [rowData, rowKey, disabledJson, checkJson, radio, radioValue, expandable, expandableRow, tableCell,
         headData, align, operate, expandableColSpan, selectCheck, selectRadio, disabledExpandJson,
-        onExpand, disabledArrStatus, showColumns])
+        onExpand, disabledArrStatus, showColumns, onClickRow])
 
     // 内容memo
     const TableBodyContentMemo = useMemo(() => {
@@ -548,7 +555,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         )
     }, [rowData, rowKey, disabledJson, checkJson, radio, radioValue, expandable, expandableRow, tableCell, headData, align,
         operate, expandableColSpan, selectCheck, selectRadio, loadMore, loadMoreRender, onClickMore, changePage, loadMoreUrl,
-        disabledExpandJson, onExpand, showMoreBtn, disabledArrStatus, showColumns])
+        disabledExpandJson, onExpand, showMoreBtn, disabledArrStatus, showColumns, onClickRow])
 
     // 处理内容
     const handContent = () => {
