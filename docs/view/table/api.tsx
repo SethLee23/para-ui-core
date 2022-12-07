@@ -308,6 +308,11 @@ const apiData: RowsData = [
         type: '(row: any, status: ExpandableStatus) => void'
     },
     {
+        name: 'onClickRow',
+        desc: '点击行',
+        type: '(row: any, e:any) => void'
+    },
+    {
         name: 'defaultExpandAllRows',
         desc: '是否展开所有行',
         type: 'boolean',
