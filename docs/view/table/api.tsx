@@ -310,7 +310,7 @@ const apiData: RowsData = [
     {
         name: 'onClickRow',
         desc: '点击行',
-        type: '(row: any) => void'
+        type: '(row: any, e:any) => void'
     },
     {
         name: 'defaultExpandAllRows',

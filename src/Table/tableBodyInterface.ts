@@ -66,5 +66,5 @@ export interface TableBodyProps extends TableHeadBodyPublicProps {
     /** 刷新表格 */
     onRefresh?: () => void;
     /** 点击行 */
-    onClickRow?: (row: any) => void;
+    onClickRow?: (row: any, e:any) => void;
 }

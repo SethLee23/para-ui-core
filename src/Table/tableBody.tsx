@@ -511,8 +511,8 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                             <TableRow
                                 key={row[rowKey]}
                                 className="table-body-row"
-                                onClick={() => {
-                                    onClickRow && onClickRow(row)
+                                onClick={(e:any) => {
+                                    onClickRow && onClickRow(row, e)
                                 }}
                             >
                                 {/*复选框*/}

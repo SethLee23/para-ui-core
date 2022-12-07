@@ -244,7 +244,7 @@ export interface TableProps extends TableHeadBodyPublicProps {
     /** 点击加载更多 */
     onClickMore?: () => void;
     /** 点击行 */
-    onClickRow?: (row: any) => void;
+    onClickRow?: (row: any, e: any) => void;
     /** 勾选列事件 a当前显示列 b当前点击项数据 */
     onClickColumns?: (a: any[], b?: any) => void;
     /**
