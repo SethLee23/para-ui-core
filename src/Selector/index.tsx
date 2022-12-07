@@ -873,6 +873,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 layout === 'tb' && handSelectorData()
             }
             <SelectorMain
+                url={url}
                 rowKey={rowKey}
                 value={valueJsonCom}
                 loadMore={loadMore}
@@ -906,6 +907,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 onAllCheck={onAllCheckCom}
                 onClickBreadcrumbs={onClickBreadcrumbsCom}
                 onSearch={onSearchCom}
+                onRefresh={onRefresh}
             />
             {
                 layout === 'lr' && handSelectorData()

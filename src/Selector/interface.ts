@@ -216,6 +216,8 @@ export interface SelectorMainProps {
     className?: string;
     /** 样式 */
     style?: React.CSSProperties;
+    /** 请求地址 */
+    url?: string;
     /** value */
     value?: Record<string, any>;
     /** 唯一值,默认key */
@@ -288,6 +290,8 @@ export interface SelectorMainProps {
     onClickBreadcrumbs?: (item: BreadcrumbsListItem) => void;
     /** 搜索事件 */
     onSearch?: (val: string, bol: boolean) => void;
+    /** 刷新事件 */
+    onRefresh?: () => void;
 
     [name: string]: any;
 }
