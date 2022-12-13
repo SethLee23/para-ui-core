@@ -243,6 +243,11 @@ const apiData: RowsData = [
         type: '(row: any, item: any, val: any, index: number) => ReactNode'
     },
     {
+        name: 'rowClassMapping',
+        desc: '行class mapping',
+        type: '{[name: string]: string;}'
+    },
+    {
         name: 'lineHeight',
         desc: '用来计算表格行数',
         type: 'number',

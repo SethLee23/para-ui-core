@@ -1,21 +1,32 @@
 /**
  * @author linhd
- * @date 2021/10/26 13:57
- * @description 分页
+ * @date 2022/12/13 2:19 PM
+ * @description 分页组件
  */
-import React, {FunctionComponent, useState, useEffect, useMemo, useRef} from 'react';
-import PaginationCom from 'rc-pagination';
-import FirstPage from '@para-ui/icons/DoubleLeft';
-import LastPage from '@para-ui/icons/DoubleRight';
-import NavigateBefore from '@para-ui/icons/Left';
-import NavigateNext from '@para-ui/icons/Right';
-import Select from '../Select';
-import TextField from '../TextField';
-import useFormatMessage from '../GlobalContext/useFormatMessage';
-import localeJson from './lang';
+import React, {FunctionComponent, useEffect, useMemo, useRef, useState} from "react";
 import GlobalContext from "@para-ui/core/GlobalContext";
-import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
 import './index.scss';
+import {$prefixCls, $rcPrefixCls} from "../GlobalContext/constant";
+import TextField from "../TextField";
+import useFormatMessage from "../GlobalContext/useFormatMessage";
+import localeJson from "./lang";
+import Select from "../Select";
+import FirstPage from "@para-ui/icons/DoubleLeft";
+import NavigateBefore from "@para-ui/icons/Left";
+import PaginationCom from "rc-pagination";
+import NavigateNext from "@para-ui/icons/Right";
+import LastPage from "@para-ui/icons/DoubleRight";
+
+/**
+ * sizes: 总数
+ * currentPage：当前第...页
+ * pageRow：每页行数
+ * pager: 切换页数
+ * jumper： 跳转到
+ * */
+export type PaginationLayout = 'sizes' | 'currentPage' | 'pageRow' | 'pager' | 'jumper';
+
+export type PaginationFlippingArrow = 'first' | 'prev' | 'next' | 'last';
 
 export interface PaginationProps {
     /** class名称 */
@@ -23,8 +34,10 @@ export interface PaginationProps {
     /** style */
     style?: React.CSSProperties;
     /** 模式 */
-    type?: 'simple' | 'complex';
-    /** 自适应模式 只有type=complex生效 */
+    type?: 'simple' | 'complex' | PaginationLayout[];
+    /** 方向键layout，默认全有 */
+    flippingArrow?: PaginationFlippingArrow[];
+    /** 自适应模式 只有type=complex生效，默认true */
     autoType?: boolean;
     /** 总数 */
     total?: number;
@@ -53,7 +66,7 @@ interface listProps {
 
 interface constDataProps {
     /** 模式 */
-    type?: 'simple' | 'complex';
+    type?: 'simple' | 'complex' | PaginationLayout[];
     /** 自适应模式 只有type=complex生效 */
     autoType?: boolean;
     /** 改变屏幕大小定时器 */
@@ -72,6 +85,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
         autoType = true,
         total = 0,
         rowsPerPage = [10, 20, 30],
+        flippingArrow = ['first', 'prev', 'last', 'next'],
         currentRowsPerPage = 10,
         page = 1,
         skipFunc,
@@ -83,37 +97,53 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
         language,
         locale
     } = React.useContext(GlobalContext);
+    const intl = useFormatMessage('Pagination', localeJson);
     const [currentRowsPerPageCom, setCurrentRowsPerPageCom] = useState<number>(currentRowsPerPage); // 当前选中每页行数
+    const [rowsPerPageCom, setRowsPerPageCom] = useState<listProps[]>([]); // 每页显示的行数
     const [pageCom, setPageCom] = useState<number>(page); // 当前页数
     const [totalPage, setTotalPage] = useState<number>(); // 总页数
-    const [skipValue, setSkipValue] = useState<number>();
-    const [rowsPerPageCom, setRowsPerPageCom] = useState<listProps[]>([]);
-    const [typeCom, setTypeCom] = useState<'simple' | 'complex'>();
+    const [skipValue, setSkipValue] = useState<number>(); // 跳转页数
+    const [typeCom, setTypeCom] = useState<'simple' | 'complex' | PaginationLayout[]>(); // 组件类型
     const refDom: any = useRef<any>();
-    const [constData] = useState<constDataProps>({})
-    constData.type = type;
-    constData.autoType = autoType;
-
-    const intl = useFormatMessage('Pagination', localeJson);
+    const constData = useRef<constDataProps>({});
+    constData.current.type = type;
+    constData.current.autoType = autoType;
 
     useEffect(() => {
         return () => {
             window.removeEventListener("resize", changeSize);
-            clearTimeout(constData.timer);
-            clearTimeout(constData.timerClass);
-            clearTimeout(constData.changePagination);
+            clearTimeout(constData.current.timer);
+            clearTimeout(constData.current.timerClass);
+            clearTimeout(constData.current.changePagination);
         }
     }, [])
 
     useEffect(() => {
-        if (currentRowsPerPage !== currentRowsPerPageCom) setCurrentRowsPerPageCom(currentRowsPerPage);
-    }, [currentRowsPerPage])
+        setTypeCom(type);
+    }, [type])
 
     useEffect(() => {
-        if (page !== pageCom) {
-            setPageCom(page);
-        }
+        setPageCom(page);
     }, [page])
+
+    // 当前选中每页行数
+    useEffect(() => {
+        setCurrentRowsPerPageCom(currentRowsPerPage);
+    }, [currentRowsPerPage])
+
+    // 下拉页数列表
+    useEffect(() => {
+        const arr: listProps[] = [];
+        for (let i = 0, l = rowsPerPage.length; i < l; i++) {
+            const item: number = rowsPerPage[i];
+            const arrItem: listProps = {
+                label: item.toString(),
+                value: item
+            }
+            arr.push(arrItem)
+        }
+        setRowsPerPageCom(arr);
+    }, [props.rowsPerPage])
 
     useEffect(() => {
         const num: number = Number(totalPage)
@@ -129,23 +159,6 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
     }, [currentRowsPerPageCom, total])
 
     useEffect(() => {
-        const arr: listProps[] = [];
-        for (let i = 0, l = rowsPerPage.length; i < l; i++) {
-            const item: number = rowsPerPage[i];
-            const arrItem: listProps = {
-                label: item.toString(),
-                value: item
-            }
-            arr.push(arrItem)
-        }
-        setRowsPerPageCom(arr);
-    }, [props.rowsPerPage])
-
-    useEffect(() => {
-        setTypeCom(type);
-    }, [type])
-
-    useEffect(() => {
         if (type === 'complex' && autoType) {
             changeSize();
             // 复杂模式,且开启自适应模式
@@ -157,7 +170,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
     }, [type, autoType])
 
     useEffect(() => {
-        if (constData.type === 'complex' && constData.autoType) {
+        if (constData.current.type === 'complex' && constData.current.autoType) {
             changePagination();
         }
     }, [total, currentRowsPerPageCom, pageCom, language])
@@ -166,8 +179,8 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
      * 改变了分页数据,需要判断当前是否换行了
      * */
     const changePagination = () => {
-        clearTimeout(constData.changePagination)
-        constData.changePagination = setTimeout(() => {
+        clearTimeout(constData.current.changePagination)
+        constData.current.changePagination = setTimeout(() => {
             const current: any = refDom.current;
             const skipDom = current && current.querySelector('.skip-page-memo');
             // 简单模式,不存在跳转
@@ -184,14 +197,14 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
         })
     }
 
-    /** 屏幕宽度发生变化 */
+    /** 改变屏幕大小 */
     const changeSize = () => {
-        clearTimeout(constData.timer);
-        clearTimeout(constData.timerClass);
+        clearTimeout(constData.current.timer);
+        clearTimeout(constData.current.timerClass);
         const current: any = refDom.current;
         if (!current) return;
         current.classList.add($prefixCls + '-pagination-over');
-        constData.timer = setTimeout(() => {
+        constData.current.timer = setTimeout(() => {
             if (!current) return;
             const skipDom = current.querySelector('.skip-page-memo');
             // 简单模式,不存在跳转
@@ -205,17 +218,17 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
                 // 简单模式 -> 复杂, 需要再次判断是否换行了
                 changeSize();
             }
-            constData.timerClass = setTimeout(() => {
+            constData.current.timerClass = setTimeout(() => {
                 current.classList.remove($prefixCls + '-pagination-over');
             }, 200)
         }, 200)
     }
 
-    // 点击每页行数下拉
-    const clickRowsPerPage = (num: number) => {
-        if (num === currentRowsPerPageCom) return;
-        setCurrentRowsPerPageCom(num);
-        if (changeRowsPerPage) changeRowsPerPage(num);
+    /**
+     * 是否存在当前类型
+     * */
+    const notLayout = (layout: PaginationLayout) => {
+        return constData.current.type instanceof Array && constData.current.type.indexOf(layout) === -1;
     }
 
     // 点击分页
@@ -246,6 +259,13 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
         }
         if (num !== undefined) setPageCom(num);
         changePage && changePage(num);
+    }
+
+    // 点击每页行数下拉
+    const clickRowsPerPage = (num: number) => {
+        if (num === currentRowsPerPageCom) return;
+        setCurrentRowsPerPageCom(num);
+        if (changeRowsPerPage) changeRowsPerPage(num);
     }
 
     // 鼠标按下
@@ -282,16 +302,22 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
 
     /* 总数量 */
     const TotalMemo = useMemo(() => {
+        if (typeCom === 'simple' || notLayout('sizes')) {
+            return null;
+        }
         // 共{total}条
         return (
-            <div className="total-num">{intl({id: 'total'}, {total})}</div>
+            <div className="total-num pagination-space">{intl({id: 'total'}, {total})}</div>
         )
-    }, [total, language, locale]);
+    }, [total, language, locale, typeCom]);
 
     /* 每页行数 */
     const PageLineMemo = useMemo(() => {
+        if (notLayout('pageRow')) {
+            return null;
+        }
         return (
-            <div className="page-line-memo">
+            <div className="page-line-memo pagination-space">
                 {/* 每页行数 */}
                 <span>{intl({id: 'linePerPage'})}</span>
                 <Select
@@ -306,10 +332,14 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
                 />
             </div>
         )
-    }, [rowsPerPageCom, currentRowsPerPageCom, getPopupContainer, language, locale]);
+    }, [rowsPerPageCom, currentRowsPerPageCom, getPopupContainer, language, locale, typeCom]);
 
     /* 当前页面 */
     const CurrentPageMemo = useMemo(() => {
+
+        if (notLayout('currentPage')) {
+            return null;
+        }
 
         const html = <>
             <span className="current-page-num">{pageCom}</span>
@@ -318,26 +348,38 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
         </>
 
         return (
-            <div className="current-page">
+            <div className="current-page pagination-space">
                 {intl({id: 'currentPage'}, {currentPage: html})}
             </div>
         )
-    }, [pageCom, totalPage, language, locale]);
+    }, [pageCom, totalPage, language, locale, typeCom]);
 
     /* 页码 */
     const PaginationMemo = useMemo(() => {
+        if (notLayout('pager')) {
+            return null;
+        }
+        const bol = constData.current.type instanceof Array && constData.current.type.indexOf('pager') !== -1
         return (
-            <div className="pagination-content">
+            <div className="pagination-content pagination-space">
                 <div className="left-page">
-                    <div onClick={clickPage('first')} className={pageCom === 1 ? 'disabled-btn' : ''}>
-                        <FirstPage />
-                    </div>
-                    <div onClick={clickPage('prev')} className={pageCom === 1 ? 'disabled-btn' : ''}>
-                        <NavigateBefore />
-                    </div>
+                    {
+                        flippingArrow.indexOf('first') !== -1 && (
+                            <div onClick={clickPage('first')} className={pageCom === 1 ? 'disabled-btn' : ''}>
+                                <FirstPage />
+                            </div>
+                        )
+                    }
+                    {
+                        flippingArrow.indexOf('prev') !== -1 && (
+                            <div onClick={clickPage('prev')} className={pageCom === 1 ? 'disabled-btn' : ''}>
+                                <NavigateBefore />
+                            </div>
+                        )
+                    }
                 </div>
                 {
-                    typeCom === 'complex' && <PaginationCom
+                    (typeCom === 'complex' || bol) && <PaginationCom
                         prefixCls={$rcPrefixCls + '-pagination'}
                         current={pageCom}
                         pageSize={currentRowsPerPageCom}
@@ -349,21 +391,32 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
                     />
                 }
                 <div className="right-page">
-                    <div onClick={clickPage('next')} className={pageCom === totalPage ? 'disabled-btn' : ''}>
-                        <NavigateNext />
-                    </div>
-                    <div onClick={clickPage('last')} className={pageCom === totalPage ? 'disabled-btn' : ''}>
-                        <LastPage />
-                    </div>
+                    {
+                        flippingArrow.indexOf('next') !== -1 && (
+                            <div onClick={clickPage('next')} className={pageCom === totalPage ? 'disabled-btn' : ''}>
+                                <NavigateNext />
+                            </div>
+                        )
+                    }
+                    {
+                        flippingArrow.indexOf('last') !== -1 && (
+                            <div onClick={clickPage('last')} className={pageCom === totalPage ? 'disabled-btn' : ''}>
+                                <LastPage />
+                            </div>
+                        )
+                    }
                 </div>
             </div>
         )
-    }, [total, pageCom, totalPage, currentRowsPerPageCom, typeCom])
+    }, [total, pageCom, totalPage, currentRowsPerPageCom, typeCom, props.flippingArrow])
 
     /* 跳转页数 */
     const SkipPageMemo = useMemo(() => {
+        if (typeCom === 'simple' || notLayout('jumper')) {
+            return null;
+        }
         return (
-            <div className="skip-page-memo">
+            <div className="skip-page-memo pagination-space">
                 {/* 跳转到 */}
                 <span>{intl({id: 'jumpTo'})}</span>
                 <TextField
@@ -379,24 +432,27 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
                 />
             </div>
         )
-    }, [skipValue, totalPage, language, locale])
+    }, [skipValue, totalPage, language, locale, typeCom])
 
     // 处理class
     const handClass = (): string => {
         let str: string = $prefixCls + '-pagination';
+        if (flippingArrow.indexOf('first') === -1 && flippingArrow.indexOf('prev') === -1)
+            str += ' ' + $prefixCls + '-pagination-no-left-arrow';
+        if (flippingArrow.indexOf('next') === -1 && flippingArrow.indexOf('last') === -1)
+            str += ' ' + $prefixCls + '-pagination-no-right-arrow';
         if (className) str += ' ' + className;
         return str;
     }
 
     return (
         <div className={handClass()} style={style} ref={refDom}>
-            {typeCom === 'complex' && TotalMemo}
+            {TotalMemo}
             {CurrentPageMemo}
             {PageLineMemo}
             {PaginationMemo}
-            {typeCom === 'complex' && SkipPageMemo}
+            {SkipPageMemo}
         </div>
     )
 }
-
 export default Pagination;

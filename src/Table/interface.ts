@@ -6,6 +6,7 @@
 import React, {ReactNode} from 'react';
 import {EmptyProps} from "../Empty";
 import {OperateBtnProps} from "../OperateBtn";
+import {PaginationFlippingArrow, PaginationLayout} from "../Pagination";
 
 /** 任意类型 */
 export interface Anyjson {
@@ -174,7 +175,9 @@ export interface TableProps extends TableHeadBodyPublicProps {
     /** 是否分页 */
     pagination?: boolean;
     /** 分页模式 */
-    paginationType?: 'simple' | 'complex';
+    paginationType?: 'simple' | 'complex' | PaginationLayout[];
+    /** 方向键layout，默认全有 */
+    flippingArrow?: PaginationFlippingArrow[];
     /** 自适应分页,根据外容器大小,改变分页模式 */
     autoPagination?: boolean;
     /** 渲染表格一行数据 (跟表格头部head里面的render参数互斥) */
@@ -239,6 +242,10 @@ export interface TableProps extends TableHeadBodyPublicProps {
     paramsCallback?: (data: any, cb: (handObj: ReqProps) => void) => void;
     /** 用来格式化内容 */
     formatter?: (row: any, item: any, val: any, index: number, rowIndex: number) => ReactNode;
+    /** 行class mapping */
+    rowClassMapping?: {
+        [name: string]: string;
+    };
     /** 展开事件 */
     onExpand?: (row: any, status: ExpandableStatus) => void;
     /** 点击加载更多 */

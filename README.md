@@ -1,3 +1,9 @@
+## 版本: 3.0.28
+
+     para-ui/core@3.0.28 发布
+        【分页-Pagination】增加自定义渲染布局
+        【表格-Table】增加 rowClassMapping 用来增加行的class
+
 ## 版本: 3.0.27
 
      para-ui/core@3.0.27 发布
