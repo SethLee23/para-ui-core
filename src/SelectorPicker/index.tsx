@@ -53,6 +53,8 @@ export interface SelectorPickerProps extends HelperTextDetailProps {
     onChange?: (val: Record<string, any>[] | Record<string, any> | null, node: Record<string, any>, rowData: Record<string, any>) => void;
     /** 选择器属性 */
     selectorProps?: Omit<SelectorProps, 'layout' | 'disabled' | 'value' | 'defaultValue' | 'disabled' | 'onChange' | 'selectMode'>;
+    /** 浮层渲染容器 */
+    getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
 }
 
 //下拉选择器
@@ -77,7 +79,8 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         selectorProps,
         onChange,
         onClear,
-        tagRender
+        tagRender,
+        getPopupContainer
     } = props;
     const fieldConfigHand: SelectorFieldConfigProps = handFieldConfig(props.selectorProps?.fieldConfig, props.selectorProps?.rowKey || 'key'); // 字段配置,对应数据字段
     const selectorFieldConfigHand: SelectorFieldConfigProps = {...fieldConfigHand, ...props.selectorProps?.backDataFieldConfig}; // 选中值字段配置,对应数据字段
@@ -289,6 +292,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
                 trigger={['click']}
                 onVisibleChange={(vis: boolean) => setOpen(vis)}
                 overlayClassName={$prefixCls + '-selector-picker-dropdown'}
+                getPopupContainer={getPopupContainer}
             >
                 {renderAnchor()}
             </Dropdown>
