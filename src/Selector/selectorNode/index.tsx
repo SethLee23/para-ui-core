@@ -7,6 +7,7 @@ import React, {FunctionComponent, ReactNode, useState, useRef} from 'react';
 import Radio from '../../Radio';
 import Checkbox from '../../Checkbox';
 import Popover from "../../Popover";
+import AutoTips from "../../AutoTips";
 import Loading from '../../Loading';
 import Close from "@para-ui/icons/Close";
 import {SelectorNodeProps} from '../interface';
@@ -132,8 +133,8 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
         if (nodeMode === 'branch') {
             return (
                 <>
-                    {mainTitle && <span className="main-title">{mainTitle}</span>}
-                    {subTitle && <span className="sub-title">{subTitle}</span>}
+                    {mainTitle && <span className="main-title"><AutoTips>{mainTitle}</AutoTips></span>}
+                    {subTitle && <span className="sub-title"><AutoTips>{subTitle}</AutoTips></span>}
                     {tag && <span className="tag">{tag}</span>}
                 </>
             )
@@ -142,10 +143,10 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
             return (
                 <div className="title-box">
                     <div className="main-title-box">
-                        {mainTitle && <span className="main-title">{mainTitle}</span>}
+                        {mainTitle && <span className="main-title"><AutoTips>{mainTitle}</AutoTips></span>}
                         {tag && <span className="tag">{tag}</span>}
                     </div>
-                    {subTitle && <div className="sub-title">{subTitle}</div>}
+                    {subTitle && <div className="sub-title"><AutoTips>{subTitle}</AutoTips></div>}
                 </div>
             )
         }

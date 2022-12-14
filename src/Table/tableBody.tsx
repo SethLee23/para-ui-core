@@ -421,9 +421,13 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                     colSpan={colSpan}
                     style={handStyle(item)}
                 >
-                    <AutoTips
-                        beyondText={item.beyondText === undefined ? beyondText : item.beyondText}
-                    >{text}</AutoTips>
+                    {
+                        (item.autoTips === undefined || item.autoTips === true) ? (
+                            <AutoTips
+                                beyondText={item.beyondText === undefined ? beyondText : item.beyondText}
+                            >{text}</AutoTips>
+                        ) : text
+                    }
                 </TableCell>;
             })
         )
