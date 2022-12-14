@@ -61,7 +61,8 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         onRefresh,
         posFixed,
         beyondText,
-        onClickRow
+        onClickRow,
+        rowClassMapping
     } = props;
     const [expandableColSpan, setExpandableColSpan] = useState<number>(0); // 嵌套表格合并列数
     const [expandableRow, setExpandableRow] = useState<ExpandableRow>({}); // 当前哪行展开表格嵌套
@@ -420,9 +421,13 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                     colSpan={colSpan}
                     style={handStyle(item)}
                 >
-                    <AutoTips
-                        beyondText={item.beyondText === undefined ? beyondText : item.beyondText}
-                    >{text}</AutoTips>
+                    {
+                        (item.autoTips === undefined || item.autoTips === true) ? (
+                            <AutoTips
+                                beyondText={item.beyondText === undefined ? beyondText : item.beyondText}
+                            >{text}</AutoTips>
+                        ) : text
+                    }
                 </TableCell>;
             })
         )
@@ -506,42 +511,48 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         return (
             <>
                 {
-                    rowData.map((row: Anyjson, index: number) => (
-                        <Fragment key={index}>
-                            <TableRow
-                                key={row[rowKey]}
-                                className="table-body-row"
-                                onClick={(e:any) => {
-                                    onClickRow && onClickRow(row, e)
-                                }}
-                            >
-                                {/*复选框*/}
-                                {TableCheckCallback(row)}
-                                {/*  单选框*/}
-                                {TableRadioCallback(row)}
-                                {/*嵌套加减*/}
-                                {TableExpandableMemo(row)}
-                                {/*
+                    rowData.map((row: Anyjson, index: number) => {
+                        let str: string = 'table-body-row';
+                        if (rowClassMapping && rowClassMapping[row[rowKey]]) {
+                            str += ' ' + rowClassMapping[row[rowKey]];
+                        }
+                        return (
+                            <Fragment key={index}>
+                                <TableRow
+                                    key={row[rowKey]}
+                                    className={str}
+                                    onClick={(e: any) => {
+                                        onClickRow && onClickRow(row, e)
+                                    }}
+                                >
+                                    {/*复选框*/}
+                                    {TableCheckCallback(row)}
+                                    {/*  单选框*/}
+                                    {TableRadioCallback(row)}
+                                    {/*嵌套加减*/}
+                                    {TableExpandableMemo(row)}
+                                    {/*
                                    表格一行内容
                                     tableCell: 函数型
                                     render
                                 */}
-                                {TableContentUseCallback(row, index)}
-                                {/* 操作栏 */}
-                                {TableOperateUseCallback(row)}
-                                {/* 显示列 */}
-                                {/*{TableShowListMemo}*/}
-                            </TableRow>
-                            {/*嵌套表格*/}
-                            {TableExpandableContentUseCallback(row)}
-                        </Fragment>
-                    ))
+                                    {TableContentUseCallback(row, index)}
+                                    {/* 操作栏 */}
+                                    {TableOperateUseCallback(row)}
+                                    {/* 显示列 */}
+                                    {/*{TableShowListMemo}*/}
+                                </TableRow>
+                                {/*嵌套表格*/}
+                                {TableExpandableContentUseCallback(row)}
+                            </Fragment>
+                        )
+                    })
                 }
             </>
         )
     }, [rowData, rowKey, disabledJson, checkJson, radio, radioValue, expandable, expandableRow, tableCell,
         headData, align, operate, expandableColSpan, selectCheck, selectRadio, disabledExpandJson,
-        onExpand, disabledArrStatus, showColumns, onClickRow])
+        onExpand, disabledArrStatus, showColumns, onClickRow, rowClassMapping])
 
     // 内容memo
     const TableBodyContentMemo = useMemo(() => {
@@ -555,7 +566,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         )
     }, [rowData, rowKey, disabledJson, checkJson, radio, radioValue, expandable, expandableRow, tableCell, headData, align,
         operate, expandableColSpan, selectCheck, selectRadio, loadMore, loadMoreRender, onClickMore, changePage, loadMoreUrl,
-        disabledExpandJson, onExpand, showMoreBtn, disabledArrStatus, showColumns, onClickRow])
+        disabledExpandJson, onExpand, showMoreBtn, disabledArrStatus, showColumns, onClickRow, rowClassMapping])
 
     // 处理内容
     const handContent = () => {

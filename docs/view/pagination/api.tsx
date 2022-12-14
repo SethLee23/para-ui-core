@@ -19,8 +19,13 @@ const apiData: RowsData = [
     {
         name: 'type',
         desc: '模式',
-        type: 'simple | complex',
+        type: 'simple | complex | PaginationLayout[]',
         default: 'simple'
+    },
+    {
+        name: 'flippingArrow',
+        desc: '方向键layout，默认全有',
+        type: 'PaginationFlippingArrow[]'
     },
     {
         name: 'autoType',
