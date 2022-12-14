@@ -15,6 +15,10 @@ export interface TableBodyProps extends TableHeadBodyPublicProps {
     emptyProps?: EmptyProps;
     /** 当前表格页数据 */
     rowData?: any[];
+    /** 行class mapping */
+    rowClassMapping?: {
+        [name: string]: string;
+    };
     /** 渲染表格一行数据 (跟表格头部head里面的render参数互斥) */
     tableCell?: (row: any, params: any) => ReactNode;
     /** 禁用key的map */
@@ -66,5 +70,5 @@ export interface TableBodyProps extends TableHeadBodyPublicProps {
     /** 刷新表格 */
     onRefresh?: () => void;
     /** 点击行 */
-    onClickRow?: (row: any) => void;
+    onClickRow?: (row: any, e:any) => void;
 }

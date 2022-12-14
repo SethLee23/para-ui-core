@@ -405,6 +405,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
     const {
         className,
         style,
+        url,
         value,
         rowKey = 'key',
         nodeMode = 'branch',
@@ -436,7 +437,8 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         onSelect,
         onLoad,
         onAllCheck,
-        onSearch
+        onSearch,
+        onRefresh
     } = props
     const intl = useFormatMessage('Selector', localeJson);
     const [showSearch, setShowSearch] = useState<boolean>(false); // 显示搜索/
@@ -487,7 +489,13 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
     /** 搜索dom */
     const handSearchDom = () => {
         const handSearchIcon = () => {
-            if (!searchStr) return <Refresh />;
+            if (!searchStr) {
+                // 本地数据且没有自定义刷新事件
+                if (!url && !onRefresh) {
+                    return null;
+                }
+                return <Refresh />;
+            }
             return <SearchIcon />;
         }
         return (

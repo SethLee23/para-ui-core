@@ -21,15 +21,33 @@
     transition: all .3s;
   }
 
+  &.#{$prefixCls}-pagination-no-left-arrow {
+    & > .pagination-content {
+      padding-left: 0;
+    }
+  }
+
+  &.#{$prefixCls}-pagination-no-right-arrow {
+    & > .pagination-content {
+      padding-right: 0;
+    }
+  }
+
+  & > .pagination-space {
+    margin-right: 24px;
+
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+
   // 总数
   & > .total-num {
-    margin-right: 24px;
+
   }
 
   // 当前页
   & > .current-page {
-    margin-right: 24px;
-
     & > .current-page-num {
       color: $D1;
       margin-right: 4px;
@@ -43,8 +61,6 @@
 
   // 每页行数
   & > .page-line-memo {
-    margin-right: 24px;
-
     & > span {
       display: inline-block;
       margin-right: 8px;
@@ -166,7 +182,6 @@
 
   // 跳转
   & > .skip-page-memo {
-    margin-left: 24px;
     display: flex;
     align-items: center;
 

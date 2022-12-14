@@ -1,8 +1,14 @@
+## 版本: 3.0.28
+
+     para-ui/core@3.0.28 发布
+        【分页-Pagination】增加自定义渲染布局
+        【表格-Table】增加 rowClassMapping 用来增加行的class
+
 ## 版本: 3.0.27
 
      para-ui/core@3.0.27 发布
-        【表格-Table】新增点击行事件
-        【色卡】$C7 rgba(235, 96, 84, 0.8) 修改为 rgba(235, 96, 84, 0.4)
+        【表格-Table】新增点击行事件onClickRow
+        【选择器-Selector】本地数据模式，没有自定义刷新事件，隐藏刷新按钮
 
 ## 版本: 3.0.26
 

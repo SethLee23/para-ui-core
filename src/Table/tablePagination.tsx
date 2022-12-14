@@ -5,11 +5,12 @@
  */
 import React, {FunctionComponent} from 'react';
 import Pagination from '../Pagination';
-import {TablePaginationProps} from './tablePaginationInterFace';
+import {TablePaginationProps} from './tablePaginationInterface';
 
 export const TableHead: FunctionComponent<TablePaginationProps> = (props: TablePaginationProps) => {
     const {
         paginationType,
+        flippingArrow,
         autoPagination,
         total,
         page,
@@ -36,6 +37,7 @@ export const TableHead: FunctionComponent<TablePaginationProps> = (props: TableP
             <Pagination
                 type={paginationType}
                 autoType={autoPagination}
+                flippingArrow={flippingArrow}
                 total={total}
                 page={page}
                 rowsPerPage={rowsPerPage}

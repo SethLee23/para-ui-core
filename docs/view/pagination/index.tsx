@@ -3,7 +3,7 @@ import CodeBox from '../../components/codeBox';
 import Pagination from 'src/Pagination';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicPagination, complexPagination} from './codeString';
+import {basicPagination, complexPagination, customerPagination} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -39,6 +39,26 @@ const ParaPagination: FunctionComponent = () => {
             >
                 <Pagination
                     type="complex"
+                    total={100000}
+                    page={3}
+                    changePage={changePage}
+                    skipFunc={skipFunc}
+                    changeRowsPerPage={changeRowsPerPage}
+                />
+            </CodeBox>
+            <CodeBox
+                code={customerPagination}
+                title={'自定义'}
+                description={
+                    <div>
+                        <p>1. 可以通过 type 来修改分页布局</p>
+                        <p>2. 可以通过 flippingArrow 来控制是否显示分页的切换箭头， 不传全显示</p>
+                    </div>
+                }
+            >
+                <Pagination
+                    type={['sizes', 'currentPage', 'pageRow', 'pager', 'jumper']}
+                    flippingArrow={['prev', 'next']}
                     total={100000}
                     page={3}
                     changePage={changePage}
