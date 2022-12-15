@@ -100,7 +100,7 @@ export const Box = (props:IBox)=>{
     if (item.disabled) return;
     onchange(e, !item.checked, index, direction,multiple)
   },(e:Event,index: number,item:ItemDataProps)=>{
-    if (item.disabled) return;
+    if (item?.disabled) return;
     onchange(e, true, index, direction, false)
     onMove(direction === "right"? 'left': 'right')
   })
@@ -121,18 +121,18 @@ export const Box = (props:IBox)=>{
         <div className="context" ref={ref as unknown as LegacyRef<HTMLDivElement> | undefined}>
             {
                 data.map((item: ItemDataProps, index: number) => {
-                    if (item.hide) return null;
+                    if (item?.hide) return null;
                     return (
                         <div
-                            className={clsx('item', item.disabled && 'item-disabled',item.checked && 'item-checked',fluctuationPosition===index && 'item-fluctuation', fluctuationOrther === index && 'item-fluctuationOrther')}
-                            style={item.tagColor ? {borderLeft: `4px solid ${item.tagColor}`}: undefined}
+                            className={clsx('item', item?.disabled && 'item-disabled',item?.checked && 'item-checked',fluctuationPosition===index && 'item-fluctuation', fluctuationOrther === index && 'item-fluctuationOrther')}
+                            style={item?.tagColor ? {borderLeft: `4px solid ${item.tagColor}`}: undefined}
                             key={item[item[customKey]] || item.name}
                             onClick={(e) => {
                               handler(e,index,item);
                             }}
                         >
                             <div className='item-label'>
-                                <AutoTips>{item.name || item[item[customKey]]}</AutoTips>
+                                <AutoTips>{item?.name || item[item[customKey]]}</AutoTips>
                             </div>
                             {rightIcon ?
                               <div className='right-icon'>
