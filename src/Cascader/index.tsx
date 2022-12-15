@@ -116,7 +116,6 @@ export const Cascader = (
             prefixCls={$rcPrefixCls + '-cascader'}
             dropdownClassName={$prefixCls + '-cascader'}
         >
-
             {children ? <button disabled={disabled}>{children}</button> :
                 <input value={inputLabel} readOnly disabled={disabled}
                     placeholder={placeholder || intl({id: 'placeholder'})} />}
