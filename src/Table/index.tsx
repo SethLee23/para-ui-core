@@ -81,6 +81,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         props.fixedColumn = false;
     }
     const {
+        className,
+        style,
         url,
         ctx,
         emptyProps,
@@ -92,6 +94,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         search,
         pagination = true,
         paginationType = 'complex',
+        flippingArrow,
         autoPagination = true,
         tableCell,
         requestCallback,
@@ -131,15 +134,14 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         onExpand,
         defaultExpandAllRows = false,
         onClickColumns,
-        className,
-        style,
         beyondText = true,
         loading,
         defaultSortValue,
         defaultFilterValue,
         searchKeyName,
         filterSearchCallback,
-        onClickRow
+        onClickRow,
+        rowClassMapping
     } = props;
     const intl = useFormatMessage('Table', localeJson);
     const dayNum: number = props.expirationTime ? (props.expirationTime === 0 ? 100000000 : props.expirationTime) : 7; // 过期天数
@@ -1192,13 +1194,14 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 fixedColumn={fixedColumn}
                 fixedTable={fixedTable}
                 onClickRow={onClickRow}
+                rowClassMapping={rowClassMapping}
             />
         )
     }, [showColumns, formatter, rowKey, rowData, headDataCom, expandable, check, radio, checkJson, sortTable,
         orderTypeArr, orderFieldArr, radioValue, disabledJson, align, tableCell, operate, setRadio, setCheck,
         totalDataJson, loadMore, loadMoreRender, onClickMore, total, pageCom, sizeCom, loadMoreUrl, expandValue,
         expandMultiple, disabledExpand, onExpand, defaultExpandAllRows, loadState, emptyProps, url, disabledArrStatus,
-        posFixed, beyondText, fixedTable, fixedColumn, onClickRow])
+        posFixed, beyondText, fixedTable, fixedColumn, onClickRow, rowClassMapping])
 
     // 表格分页memo
     const TablePaginationMemo = useMemo(() => {
@@ -1207,6 +1210,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             pagination && (
                 <TablePagination
                     paginationType={paginationType}
+                    flippingArrow={flippingArrow}
                     autoPagination={autoPagination}
                     total={total}
                     page={pageCom!}
@@ -1217,7 +1221,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 />
             )
         )
-    }, [total, pageCom, sizeCom, sizeArrCom, pagination, loadMore, autoPagination, paginationType])
+    }, [total, pageCom, sizeCom, sizeArrCom, pagination, loadMore, autoPagination, paginationType, flippingArrow])
 
     // 表格内容滚动
     const tableBoxScroll = (e: any) => {

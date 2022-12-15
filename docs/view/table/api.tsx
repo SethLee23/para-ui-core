@@ -205,6 +205,18 @@ const apiData: RowsData = [
         type: '{[name: string]: true | false | null}'
     },
     {
+        name: 'beyondText',
+        desc: '超出内容显示文字还是dom',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'serialNumber',
+        desc: '是否显示序号 true显示 HeadDataProps配置详情,跟配置列一样',
+        type: 'boolean | HeadDataProps',
+        default: 'false'
+    },
+    {
         name: 'sortTable',
         desc: '是否开启排序',
         type: 'boolean',
@@ -241,6 +253,11 @@ const apiData: RowsData = [
         name: 'formatter',
         desc: '用来格式化内容',
         type: '(row: any, item: any, val: any, index: number) => ReactNode'
+    },
+    {
+        name: 'rowClassMapping',
+        desc: '行class mapping',
+        type: '{[name: string]: string;}'
     },
     {
         name: 'lineHeight',
@@ -389,6 +406,17 @@ export const apiHeadData: RowsData = [
         name: 'width',
         desc: '宽度',
         type: 'string | number'
+    },
+    {
+        name: 'beyondText',
+        desc: '超出内容显示文字还是dom',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'autoTips',
+        desc: '超出不显示...',
+        type: 'boolean'
     }
 ]
 
