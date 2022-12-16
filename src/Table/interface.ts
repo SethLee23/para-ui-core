@@ -60,6 +60,8 @@ export interface HeadDataProps {
     width?: string | number;
     /** 超出内容显示文字还是dom */
     beyondText?: boolean;
+    /** 超出不显示... */
+    autoTips?: boolean;
     /** 排序,请求才有 */
     orderNum?: number;
 

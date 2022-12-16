@@ -3,6 +3,10 @@
      para-ui/core@3.0.28 发布
         【分页-Pagination】增加自定义渲染布局
         【表格-Table】增加 rowClassMapping 用来增加行的class
+        【选择器-Selector】修改主标题，副标题超出...，不显示提示
+        【表格-Table】HeadDataProps增加autoTips参数，来控制是否显示...
+        【穿梭款-Transfer】优化穿梭款初始化排序
+        【下拉选择器-SelectorPicker】默认挂载容器须同时满足overflow属性和出现滚动条，否则挂载到body
 
 ## 版本: 3.0.27
 

@@ -233,14 +233,16 @@ export const Transfer = (props: TransferProps) => {
     },[data])
 
     useEffect(() => {
-      const rData = [];
+      const rData:any = [];
       const lData = [];
-      for(let key in transData){
-        if(value && value.indexOf(key)>=0){
-          rData.push(transData[key])
-        }else{
-          lData.push(transData[key])
+      value?.forEach((item) => {
+        if(transData[item]){
+          rData.push(transData[item])
+          delete transData[item]
         }
+      });
+       for(let key in transData){
+        lData.push(transData[key])
       }
       setRightData([...rData]);
       setLeftData([...lData]);
