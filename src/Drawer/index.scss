@@ -1,301 +1,284 @@
 /**
 * @author Hanz
 * @date 2021/11/8 下午2:51
-* @description
+* @description drawer样式
 */
 @import "../Styles/theme";
 
 .#{$prefixCls}-drawer {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 1000;
-  transition: width 0s ease 0.3s, height 0s ease 0.3s;
-
-  &.#{$rcPrefixCls}-drawer-open {
-    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  & .#{$rcPrefixCls}-drawer-mask {
-    background: rgba(0, 0, 0, 0.45);
-    opacity: 0;
-    width: 100%;
-    height: 0;
-    position: absolute;
-    top: 0;
-    left: 0;
-    transition: opacity 0.3s linear, height 0s ease 0.3s;
-    pointer-events: none;
-  }
-
-  & .#{$rcPrefixCls}-drawer-content-wrapper {
-    position: absolute;
-    background: $B10;
-    transition: transform .3s cubic-bezier(.23, 1, .32, 1), box-shadow .3s cubic-bezier(.23, 1, .32, 1);
-  }
-
-  & .#{$rcPrefixCls}-drawer-content {
-    overflow: auto;
-    z-index: 1;
-    position: relative;
-
-    .drawer-content-body {
-      display: flex;
-      flex-flow: column nowrap;
-      width: 100%;
-      height: 100%;
-
-      .drawer-body-header {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex: none;
-        height: 60px;
-        padding: 0 24px;
-        font-size: $medium;
-        font-weight: $bold;
-        color: $D1;
-        border-bottom: 1px solid $B7;
-
-        .drawer-header-title {
-          display: flex;
-          flex: 1;
-          align-items: center;
-          justify-content: space-between;
-        }
-
-        .drawer-header-extra {
-          button + button {
-            margin-left: 16px;
-          }
-        }
-      }
-
-      .drawer-body-content {
-        flex: 1;
-        padding: 24px;
-        overflow: auto;
-        word-wrap: break-word;
-      }
-
-      .drawer-body-footer {
-        display: flex;
-        align-items: center;
-        flex: none;
-        padding: 16px 24px;
-        font-size: $medium;
-        color: $D1;
-        border-top: 1px solid $B7;
-      }
-    }
-  }
-
-  & .#{$rcPrefixCls}-drawer-handle {
-    position: absolute;
-    top: 72px;
-    width: 41px;
-    height: 40px;
-    cursor: pointer;
-    z-index: 0;
-    text-align: center;
-    line-height: 40px;
-    font-size: $medium;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: $B10;
-  }
-
-  & .#{$rcPrefixCls}-drawer-handle-icon {
-    width: 14px;
-    height: 2px;
-    background: #333;
-    position: relative;
-    transition: background 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86);
-  }
-
-  & .#{$rcPrefixCls}-drawer-handle-icon:before,
-  & .#{$rcPrefixCls}-drawer-handle-icon:after {
-    content: '';
-    display: block;
-    position: absolute;
-    background: #333;
-    width: 100%;
-    height: 2px;
-    transition: transform 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86);
-  }
-
-  & .#{$rcPrefixCls}-drawer-handle-icon:before {
-    top: -5px;
-  }
-
-  & .#{$rcPrefixCls}-drawer-handle-icon:after {
-    top: 5px;
-  }
-
-  &.#{$rcPrefixCls}-drawer-left,
-  &.#{$rcPrefixCls}-drawer-right {
-    width: 0%;
-    height: 100%;
-  }
-
-  &.#{$rcPrefixCls}-drawer-left .#{$rcPrefixCls}-drawer-content-wrapper,
-  &.#{$rcPrefixCls}-drawer-right .#{$rcPrefixCls}-drawer-content-wrapper,
-  &.#{$rcPrefixCls}-drawer-left .#{$rcPrefixCls}-drawer-content,
-  &.#{$rcPrefixCls}-drawer-right .#{$rcPrefixCls}-drawer-content {
-    height: 100%;
-  }
-
-  &.#{$rcPrefixCls}-drawer-left.#{$rcPrefixCls}-drawer-open,
-  &.#{$rcPrefixCls}-drawer-right.#{$rcPrefixCls}-drawer-open {
-    width: 100%;
-  }
-
-  &.#{$rcPrefixCls}-drawer-left.#{$rcPrefixCls}-drawer-open.no-mask,
-  &.#{$rcPrefixCls}-drawer-right.#{$rcPrefixCls}-drawer-open.no-mask {
-    width: 0%;
-  }
-
-  &.#{$rcPrefixCls}-drawer-left {
-    top: 0;
-    left: 0;
-  }
-
-  &.#{$rcPrefixCls}-drawer-left .#{$rcPrefixCls}-drawer-handle {
-    right: -40px;
-    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
-    border-radius: 0 4px 4px 0;
-  }
-
-  &.#{$rcPrefixCls}-drawer-left.#{$rcPrefixCls}-drawer-open .#{$rcPrefixCls}-drawer-content-wrapper {
-    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
-  }
-
-  &.#{$rcPrefixCls}-drawer-right {
-    top: 0;
-    right: 0;
-  }
-
-  &.#{$rcPrefixCls}-drawer-right .#{$rcPrefixCls}-drawer-content-wrapper {
-    right: 0;
-  }
-
-  &.#{$rcPrefixCls}-drawer-right .#{$rcPrefixCls}-drawer-handle {
-    left: -40px;
-    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.15);
-    border-radius: 4px 0 0 4px;
-  }
-
-  &.#{$rcPrefixCls}-drawer-right.#{$rcPrefixCls}-drawer-open .#{$rcPrefixCls}-drawer-content-wrapper {
-    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.15);
-  }
-
-  &.#{$rcPrefixCls}-drawer-right.#{$rcPrefixCls}-drawer-open.no-mask {
-    right: 1px;
-    transform: translateX(1px);
-  }
-
-  &.#{$rcPrefixCls}-drawer-top,
-  &.#{$rcPrefixCls}-drawer-bottom {
-    width: 100%;
-    height: 0%;
-  }
-
-  &.#{$rcPrefixCls}-drawer-top .#{$rcPrefixCls}-drawer-content-wrapper,
-  &.#{$rcPrefixCls}-drawer-bottom .#{$rcPrefixCls}-drawer-content-wrapper,
-  &.#{$rcPrefixCls}-drawer-top .#{$rcPrefixCls}-drawer-content,
-  &.#{$rcPrefixCls}-drawer-bottom .#{$rcPrefixCls}-drawer-content {
-    width: 100%;
-  }
-
-  &.#{$rcPrefixCls}-drawer-top .#{$rcPrefixCls}-drawer-content,
-  &.#{$rcPrefixCls}-drawer-bottom .#{$rcPrefixCls}-drawer-content {
-    height: 100%;
-  }
-
-  &.#{$rcPrefixCls}-drawer-top.#{$rcPrefixCls}-drawer-open,
-  &.#{$rcPrefixCls}-drawer-bottom.#{$rcPrefixCls}-drawer-open {
-    height: 100%;
-  }
-
-  &.#{$rcPrefixCls}-drawer-top.#{$rcPrefixCls}-drawer-open.no-mask,
-  &.#{$rcPrefixCls}-drawer-bottom.#{$rcPrefixCls}-drawer-open.no-mask {
-    height: 0%;
-  }
-
-  &.#{$rcPrefixCls}-drawer-top .#{$rcPrefixCls}-drawer-handle,
-  &.#{$rcPrefixCls}-drawer-bottom .#{$rcPrefixCls}-drawer-handle {
-    left: 50%;
-    margin-left: -20px;
-  }
-
-  &.#{$rcPrefixCls}-drawer-top {
-    top: 0;
-    left: 0;
-  }
-
-  &.#{$rcPrefixCls}-drawer-top .#{$rcPrefixCls}-drawer-handle {
-    top: auto;
-    bottom: -40px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    border-radius: 0 0 4px 4px;
-  }
-
-  &.#{$rcPrefixCls}-drawer-top.#{$rcPrefixCls}-drawer-open .#{$rcPrefixCls}-drawer-content-wrapper {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  }
-
-  &.#{$rcPrefixCls}-drawer-bottom {
-    bottom: 0;
-    left: 0;
-  }
-
-  &.#{$rcPrefixCls}-drawer-bottom .#{$rcPrefixCls}-drawer-content-wrapper {
-    bottom: 0;
-  }
-
-  &.#{$rcPrefixCls}-drawer-bottom .#{$rcPrefixCls}-drawer-handle {
-    top: -40px;
-    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.15);
-    border-radius: 4px 4px 0 0;
-  }
-
-  &.#{$rcPrefixCls}-drawer-bottom.#{$rcPrefixCls}-drawer-open .#{$rcPrefixCls}-drawer-content-wrapper {
-    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.15);
-  }
-
-  &.#{$rcPrefixCls}-drawer-bottom.#{$rcPrefixCls}-drawer-open.no-mask {
-    bottom: 1px;
-    transform: translateY(1px);
-  }
-
-  &.#{$rcPrefixCls}-drawer-open.#{$rcPrefixCls}-drawer .#{$rcPrefixCls}-drawer-mask {
-    opacity: 1;
-    height: 100%;
-    transition: none;
-    animation: #{$rcPrefixCls}DrawerFadeIn 0.3s cubic-bezier(0.23, 1, 0.32, 1);
-    pointer-events: auto;
-  }
-
-  &.#{$rcPrefixCls}-drawer.#{$rcPrefixCls}-drawer-open .#{$rcPrefixCls}-drawer-handle-icon {
-    background: transparent;
-  }
-
-  &.#{$rcPrefixCls}-drawer.#{$rcPrefixCls}-drawer-open .#{$rcPrefixCls}-drawer-handle-icon:before {
-    transform: translateY(5px) rotate(45deg);
-  }
-
-  &.#{$rcPrefixCls}-drawer.#{$rcPrefixCls}-drawer-open .#{$rcPrefixCls}-drawer-handle-icon:after {
-    transform: translateY(-5px) rotate(-45deg);
-  }
-
+  pointer-events: none;
 }
 
-@keyframes #{$rcPrefixCls}DrawerFadeIn {
-  0% {
-    opacity: 0;
-  }
+.#{$prefixCls}-drawer-inline {
+  position: absolute;
+}
 
-  100% {
-    opacity: 1;
+.#{$prefixCls}-drawer-mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+}
+
+.#{$prefixCls}-drawer-content-wrapper {
+  position: absolute;
+  z-index: 1000;
+  transition: all 0.3s;
+}
+
+.#{$prefixCls}-drawer-content-wrapper-hidden {
+  display: none;
+}
+
+.#{$prefixCls}-drawer-left > .#{$prefixCls}-drawer-content-wrapper {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  box-shadow: 6px 0 16px -8px rgba(0, 0, 0, 0.08), 9px 0 28px 0 rgba(0, 0, 0, 0.05), 12px 0 48px 16px rgba(0, 0, 0, 0.03);
+}
+
+.#{$prefixCls}-drawer-right > .#{$prefixCls}-drawer-content-wrapper {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  box-shadow: -6px 0 16px -8px rgba(0, 0, 0, 0.08), -9px 0 28px 0 rgba(0, 0, 0, 0.05), -12px 0 48px 16px rgba(0, 0, 0, 0.03);
+}
+
+.#{$prefixCls}-drawer-top > .#{$prefixCls}-drawer-content-wrapper {
+  top: 0;
+  right: 0;
+  left: 0;
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.08), 0 9px 28px 0 rgba(0, 0, 0, 0.05), 0 12px 48px 16px rgba(0, 0, 0, 0.03);
+}
+
+.#{$prefixCls}-drawer-bottom > .#{$prefixCls}-drawer-content-wrapper {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  box-shadow: 0 -6px 16px -8px rgba(0, 0, 0, 0.08), 0 -9px 28px 0 rgba(0, 0, 0, 0.05), 0 -12px 48px 16px rgba(0, 0, 0, 0.03);
+}
+
+.#{$prefixCls}-drawer-content {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: $B10;
+  pointer-events: auto;
+
+  .drawer-content-body {
+    display: flex;
+    flex-flow: column nowrap;
+    width: 100%;
+    height: 100%;
+
+    .drawer-body-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: none;
+      height: 60px;
+      padding: 0 24px;
+      font-size: $medium;
+      font-weight: $bold;
+      color: $D1;
+      border-bottom: 1px solid $B7;
+
+      .drawer-header-title {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .drawer-header-extra {
+        button + button {
+          margin-left: 16px;
+        }
+      }
+    }
+
+    .drawer-body-content {
+      flex: 1;
+      padding: 24px;
+      overflow: auto;
+      word-wrap: break-word;
+    }
+
+    .drawer-body-footer {
+      display: flex;
+      align-items: center;
+      flex: none;
+      padding: 16px 24px;
+      font-size: $medium;
+      color: $D1;
+      border-top: 1px solid $B7;
+    }
   }
+}
+
+.panel-motion-enter-start,
+.panel-motion-appear-start,
+.panel-motion-leave-start {
+  transition: none;
+}
+
+.panel-motion-enter-active,
+.panel-motion-appear-active,
+.panel-motion-leave-active {
+  transition: all 0.3s;
+}
+
+.#{$prefixCls}-drawer-mask-motion-enter-active,
+.#{$prefixCls}-drawer-mask-motion-appear-active,
+.#{$prefixCls}-drawer-mask-motion-leave-active {
+  transition: all 0.3s;
+}
+
+.#{$prefixCls}-drawer-mask-motion-enter,
+.#{$prefixCls}-drawer-mask-motion-appear {
+  opacity: 0;
+}
+
+.#{$prefixCls}-drawer-mask-motion-enter-active,
+.#{$prefixCls}-drawer-mask-motion-appear-active {
+  opacity: 1;
+}
+
+.#{$prefixCls}-drawer-mask-motion-leave {
+  opacity: 1;
+}
+
+.#{$prefixCls}-drawer-mask-motion-leave-active {
+  opacity: 0;
+}
+
+.#{$prefixCls}-drawer-panel-motion-left-enter-start,
+.#{$prefixCls}-drawer-panel-motion-left-appear-start,
+.#{$prefixCls}-drawer-panel-motion-left-leave-start {
+  transition: none;
+}
+
+.#{$prefixCls}-drawer-panel-motion-left-enter-active,
+.#{$prefixCls}-drawer-panel-motion-left-appear-active,
+.#{$prefixCls}-drawer-panel-motion-left-leave-active {
+  transition: all 0.3s;
+}
+
+.#{$prefixCls}-drawer-panel-motion-left-enter-start,
+.#{$prefixCls}-drawer-panel-motion-left-appear-start {
+  transform: translateX(-100%) !important;
+}
+
+.#{$prefixCls}-drawer-panel-motion-left-enter-active,
+.#{$prefixCls}-drawer-panel-motion-left-appear-active {
+  transform: translateX(0);
+}
+
+.#{$prefixCls}-drawer-panel-motion-left-leave {
+  transform: translateX(0);
+}
+
+.#{$prefixCls}-drawer-panel-motion-left-leave-active {
+  transform: translateX(-100%);
+}
+
+.#{$prefixCls}-drawer-panel-motion-right-enter-start,
+.#{$prefixCls}-drawer-panel-motion-right-appear-start,
+.#{$prefixCls}-drawer-panel-motion-right-leave-start {
+  transition: none;
+}
+
+.#{$prefixCls}-drawer-panel-motion-right-enter-active,
+.#{$prefixCls}-drawer-panel-motion-right-appear-active,
+.#{$prefixCls}-drawer-panel-motion-right-leave-active {
+  transition: all 0.3s;
+}
+
+.#{$prefixCls}-drawer-panel-motion-right-enter-start,
+.#{$prefixCls}-drawer-panel-motion-right-appear-start {
+  transform: translateX(100%) !important;
+}
+
+.#{$prefixCls}-drawer-panel-motion-right-enter-active,
+.#{$prefixCls}-drawer-panel-motion-right-appear-active {
+  transform: translateX(0);
+}
+
+.#{$prefixCls}-drawer-panel-motion-right-leave {
+  transform: translateX(0);
+}
+
+.#{$prefixCls}-drawer-panel-motion-right-leave-active {
+  transform: translateX(100%);
+}
+
+.#{$prefixCls}-drawer-panel-motion-top-enter-start,
+.#{$prefixCls}-drawer-panel-motion-top-appear-start,
+.#{$prefixCls}-drawer-panel-motion-top-leave-start {
+  transition: none;
+}
+
+.#{$prefixCls}-drawer-panel-motion-top-enter-active,
+.#{$prefixCls}-drawer-panel-motion-top-appear-active,
+.#{$prefixCls}-drawer-panel-motion-top-leave-active {
+  transition: all 0.3s;
+}
+
+.#{$prefixCls}-drawer-panel-motion-top-enter-start,
+.#{$prefixCls}-drawer-panel-motion-top-appear-start {
+  transform: translateY(-100%) !important;
+}
+
+.#{$prefixCls}-drawer-panel-motion-top-enter-active,
+.#{$prefixCls}-drawer-panel-motion-top-appear-active {
+  transform: translateY(0);
+}
+
+.#{$prefixCls}-drawer-panel-motion-top-leave {
+  transform: translateY(0);
+}
+
+.#{$prefixCls}-drawer-panel-motion-top-leave-active {
+  transform: translateY(-100%);
+}
+
+.#{$prefixCls}-drawer-panel-motion-bottom-enter-start,
+.#{$prefixCls}-drawer-panel-motion-bottom-appear-start,
+.#{$prefixCls}-drawer-panel-motion-bottom-leave-start {
+  transition: none;
+}
+
+.#{$prefixCls}-drawer-panel-motion-bottom-enter-active,
+.#{$prefixCls}-drawer-panel-motion-bottom-appear-active,
+.#{$prefixCls}-drawer-panel-motion-bottom-leave-active {
+  transition: all 0.3s;
+}
+
+.#{$prefixCls}-drawer-panel-motion-bottom-enter-start,
+.#{$prefixCls}-drawer-panel-motion-bottom-appear-start {
+  transform: translateY(100%) !important;
+}
+
+.#{$prefixCls}-drawer-panel-motion-bottom-enter-active,
+.#{$prefixCls}-drawer-panel-motion-bottom-appear-active {
+  transform: translateY(0);
+}
+
+.#{$prefixCls}-drawer-panel-motion-bottom-leave {
+  transform: translateY(0);
+}
+
+.#{$prefixCls}-drawer-panel-motion-bottom-leave-active {
+  transform: translateY(100%);
 }

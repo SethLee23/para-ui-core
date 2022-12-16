@@ -130,6 +130,12 @@ const apiData: RowsData = [
         type: 'string'
     },
     {
+        name: 'push',
+        desc: '设置多层抽屉的推动行为',
+        type: 'boolean | { distance: string | number }',
+        default: '{ distance: 180 }'
+    },
+    {
         name: 'getContainer',
         desc: '指定 Drawer 挂载的 HTML 节点',
         type: 'string | HTMLElement | (() => HTMLElement)',

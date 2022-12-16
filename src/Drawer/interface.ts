@@ -85,6 +85,8 @@ export interface DrawerProps {
     okButtonProps?: ButtonProps;
     /** 取消按钮属性*/
     cancelButtonProps?: ButtonProps
+    /** 设置多层抽屉的推动行为  默认值 { distance: 180 }*/
+    push?: boolean | { distance: string | number };
 
     [name: string]: any;
 }

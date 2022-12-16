@@ -5,7 +5,7 @@ import Button from 'src/Button';
 import RadioGroup from 'src/RadioGroup';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicDrawer, drawerPlace, drawerWithTitle, drawerRenderDom} from './codeString';
+import {basicDrawer, drawerPlace, drawerWithTitle, drawerMultiLevel, drawerRenderDom} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -16,6 +16,8 @@ const ParaDrawer: FunctionComponent = () => {
     const [vTitle, setVtitle] = React.useState<boolean>(false);
     const [place, setPlace] = React.useState<any>('right');
     const [vDom, setVdom] = React.useState<boolean>(false);
+    const [firstLevel, setFirstLevel] = React.useState(false);
+    const [secondLevel, setSecondLevel] = React.useState(false);
 
     const showDrawer = () => {
         setOpen(true);
@@ -42,6 +44,21 @@ const ParaDrawer: FunctionComponent = () => {
 
     const onRadioChange = (val: string) => {
         setPlace(val);
+    };
+    const showFirstDrawer = () => {
+        setFirstLevel(true);
+    };
+
+    const onFirstClose = () => {
+        setFirstLevel(false);
+    };
+
+    const showSecondDrawer = () => {
+        setSecondLevel(true);
+    };
+
+    const onSecondClose = () => {
+        setSecondLevel(false);
     };
 
     return (
@@ -101,6 +118,31 @@ const ParaDrawer: FunctionComponent = () => {
                         </section>
                     </Drawer>
                 </section>
+            </CodeBox>
+            <CodeBox code={drawerMultiLevel} title={'多层抽屉'} description={'在抽屉内打开新的抽屉'}>
+                <>
+                    <Button onClick={showFirstDrawer}>
+                        Open first drawer
+                    </Button>
+                    <Drawer title="First-level drawer"
+                            showExtra={false}
+                            width={620}
+                            onClose={onFirstClose}
+                            open={firstLevel}>
+                        <Button onClick={showSecondDrawer}>
+                            Open second drawer
+                        </Button>
+                        <Drawer
+                            title="Second-level drawer"
+                            width={420}
+                            onClose={onSecondClose}
+                            open={secondLevel}
+                            showExtra={false}
+                        >
+                            This is two-level drawer
+                        </Drawer>
+                    </Drawer>
+                </>
             </CodeBox>
             <CodeBox code={drawerPlace} title={'自定义位置'} description={'自定义位置，点击触发按钮抽屉从相应的位置滑出，点击遮罩区关闭。'}>
                 <RadioGroup
