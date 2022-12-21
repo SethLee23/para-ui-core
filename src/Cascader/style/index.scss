@@ -23,9 +23,6 @@
     background: transparent;
     border: none;
   }
-}
-
-.#{$prefixCls}-cascader {
 
   &.#{$rcPrefixCls}-cascader-dropdown-hidden {
     display: none;
@@ -35,7 +32,6 @@
     font-size: 12px;
     overflow: hidden;
     background: #fff;
-    position: absolute;
     border: 1px solid #d9d9d9;
     border-radius: $radius;
     box-shadow: 0 0 4px rgba(0, 0, 0, 0.17);
@@ -158,6 +154,9 @@
       }
     }
   }
+}
+.component-cascader-dropdown{
+  position: absolute;
 }
 
 @keyframes SlideUpIn {
