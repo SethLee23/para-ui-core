@@ -5,12 +5,13 @@
  */
 import React, {FunctionComponent} from 'react';
 import RcDrawer from 'rc-drawer';
+import type {DrawerProps as RcDrawerProps} from 'rc-drawer';
+import type {CSSMotionProps} from 'rc-motion';
 import {DrawerProps} from './interface';
-import clsx from "clsx";
 import Button from "../Button";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
-import {$prefixCls, $rcPrefixCls} from "../GlobalContext/constant";
+import {$prefixCls} from "../GlobalContext/constant";
 import './index.scss';
 
 //drawer 抽屉
@@ -31,6 +32,7 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
         afterVisibleChange,
         okButtonProps,
         cancelButtonProps,
+        push = {distance: 180},
         ...restProps
     } = props;
 
@@ -122,16 +124,33 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
         destroyCloseRef.current = false;
         return null;
     }
+    const maskMotion: CSSMotionProps = {
+        motionName: $prefixCls + '-drawer-mask-motion',
+        motionAppear: true,
+        motionEnter: true,
+        motionLeave: true,
+        motionDeadline: 500,
+    };
+    const panelMotion: RcDrawerProps['motion'] = (motionPlacement) => ({
+        motionName: $prefixCls + `-drawer-panel-motion-${motionPlacement}`,
+        motionAppear: true,
+        motionEnter: true,
+        motionLeave: true,
+        motionDeadline: 500,
+    });
 
     return (
         <RcDrawer
             {...restProps}
             {...getOffsetStyle()}
             style={style}
-            prefixCls={`${$rcPrefixCls}-drawer`}
-            className={clsx(`${$prefixCls}-drawer`, props.className)}
+            maskMotion={maskMotion}
+            motion={panelMotion}
+            push={push}
+            prefixCls={`${$prefixCls}-drawer`}
+            rootClassName={props.className}
             onClose={handleClose}
-            afterVisibleChange={(open: boolean) => {
+            afterOpenChange={(open: boolean) => {
                 if (open) {
                     destroyCloseRef.current = false;
                 } else if (destroyOnClose) {

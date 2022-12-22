@@ -95,6 +95,55 @@ const onClose = () => {
 </Drawer>
 `;
 
+
+export const drawerMultiLevel = `
+import Drawer from '@para-ui/core/Drawer';
+import Button from '@para-ui/core/Button';
+
+const [firstLevel, setFirstLevel] = React.useState(false);
+const [secondLevel, setSecondLevel] = React.useState(false);
+
+const showFirstDrawer = () => {
+    setFirstLevel(true);
+};
+
+const onFirstClose = () => {
+    setFirstLevel(false);
+};
+
+const showSecondDrawer = () => {
+    setSecondLevel(true);
+};
+
+const onSecondClose = () => {
+    setSecondLevel(false);
+};
+
+<>
+    <Button onClick={showFirstDrawer}>
+        Open first drawer
+    </Button>
+    <Drawer title="First-level drawer"
+            showExtra={false}
+            width={620}
+            onClose={onFirstClose}
+            open={firstLevel}>
+        <Button onClick={showSecondDrawer}>
+            Open second drawer
+        </Button>
+        <Drawer
+            title="Second-level drawer"
+            width={420}
+            onClose={onSecondClose}
+            open={secondLevel}
+            showExtra={false}
+        >
+            This is two-level drawer
+        </Drawer>
+    </Drawer>
+</>
+`;
+
 export const drawerPlace = `
 import Drawer from '@para-ui/core/Drawer';
 import RadioGroup from '@para-ui/core/RadioGroup';
