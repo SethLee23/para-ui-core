@@ -142,15 +142,18 @@ export const Transfer = (props: TransferProps) => {
     }
     // 上下移动
     const fluctuation = (direction: 'up' | 'down') => {
-        setAnimationLock(true)
+        setAnimationLock(true);
+        console.log(rightCount);
         if (direction == 'up') {
-            setFluctuationPosition(rightCount[0] - 1)
-            setFluctuationOrther(rightCount[0])
-            setTimeout(() => {
+            // setFluctuationPosition(rightCount[0] - 1)
+            // setFluctuationOrther(rightCount[0])
+            // setTimeout(() => {
                 setRightData((pre) => {
-                    setFluctuationPosition(undefined)
-                    setFluctuationOrther(undefined)
-                    pre.splice(rightCount[0] - 1, 0, ...pre.splice(rightCount[0], 1))
+                    // setFluctuationPosition(undefined)
+                    // setFluctuationOrther(undefined)
+                    rightCount.forEach((item)=>{
+                      pre.splice(item - 1, 0, ...pre.splice(item, 1))
+                    })
                     setAnimationLock(false)
                     const rArr: string[] = []
                     pre.forEach((item) => {
@@ -160,15 +163,17 @@ export const Transfer = (props: TransferProps) => {
                     onChange?.([...rArr])
                     return [...pre]
                 })
-            }, 400)
+            // }, 400)
         } else {
-            setFluctuationPosition(rightCount[0])
-            setFluctuationOrther(rightCount[0] + 1)
-            setTimeout(() => {
+            // setFluctuationPosition(rightCount[0])
+            // setFluctuationOrther(rightCount[0] + 1)
+            // setTimeout(() => {
                 setRightData((pre) => {
-                    setFluctuationPosition(undefined)
-                    setFluctuationOrther(undefined)
-                    pre.splice(rightCount[0] + 1, 0, ...pre.splice(rightCount[0], 1))
+                    // setFluctuationPosition(undefined)
+                    // setFluctuationOrther(undefined)
+                    rightCount.forEach((item)=>{
+                      pre.splice(item + 1, 0, ...pre.splice(item, 1))
+                    })
                     setAnimationLock(false)
                     const rArr: string[] = []
                     pre.forEach((item) => {
@@ -178,7 +183,7 @@ export const Transfer = (props: TransferProps) => {
                     onChange?.([...rArr])
                     return [...pre]
                 })
-            }, 400)
+            // }, 400)
         }
     }
 

@@ -186,12 +186,16 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
                                     />
                                 </div>
                                 {/* 操作栏 */}
-                                <div className="opera-box">
-                                    {/* 删除 */}
-                                    <span className="del-box" onClick={del(index)}>
-                                        <Delete />
-                                    </span>
-                                </div>
+                                {
+                                    !disabled && (
+                                        <div className="opera-box">
+                                            {/* 删除 */}
+                                            <span className="del-box" onClick={del(index)}>
+                                                <Delete />
+                                            </span>
+                                        </div>
+                                    )
+                                }
                             </div>
                         )
                     })

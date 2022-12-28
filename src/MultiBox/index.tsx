@@ -211,12 +211,16 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
                                 {/* 内容 */}
                                 {handContentItem(item, index)}
                                 {/* 操作栏 */}
-                                <div className="opera-box">
-                                    {/* 删除 */}
-                                    <span className="del-box" onClick={del(index)}>
-                                        <Delete />
-                                    </span>
-                                </div>
+                                {
+                                    !disabled && (
+                                        <div className="opera-box">
+                                            {/* 删除 */}
+                                            <span className="del-box" onClick={del(index)}>
+                                                <Delete />
+                                            </span>
+                                        </div>
+                                    )
+                                }
                             </div>
                         )
                     })
