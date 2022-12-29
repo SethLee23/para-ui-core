@@ -214,6 +214,7 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
         return () => {
             clearTimeout(timerJson.leaveBox);
             clearTimeout(timerJson.closeTimer);
+            clearTimeout(timerJson.styleTimer);
         }
     }, [])
 
@@ -225,34 +226,37 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
      * 设置定位样式
      * */
     const handPosStyle = () => {
-        if (anchorEl && open && boxRef.current) {
-            // 定位容器
-            const anchorElDom: any = document.querySelector(`[data-menu-id=${anchorEl}]`);
-            const reactDom: any = anchorElDom.getBoundingClientRect();
-            let top = reactDom.top;
-            // 不是第一级的弹窗向上便宜8px
-            if (level !== 1) {
-                top = top - 8;
+        clearTimeout(timerJson.styleTimer);
+        timerJson.styleTimer = setTimeout(() => {
+            if (anchorEl && open && boxRef.current) {
+                // 定位容器
+                const anchorElDom: any = document.querySelector(`[data-menu-id=${anchorEl}]`);
+                const reactDom: any = anchorElDom.getBoundingClientRect();
+                let top = reactDom.top;
+                // 不是第一级的弹窗向上便宜8px
+                if (level !== 1) {
+                    top = top - 8;
+                }
+                // 第一级,且只有一级
+                if (handTooltip()) {
+                    top = top + 4;
+                }
+                const bodyHeight: number = document.body.clientHeight;
+                const selfHeight: number = boxRef.current.clientHeight;
+                if (selfHeight + top > bodyHeight) {
+                    top = top - (selfHeight + top - bodyHeight) - 20; // 多减20的余量
+                }
+                if (top < 0) {
+                    top = 0
+                }
+                setPosStyle({
+                    position: 'absolute',
+                    left: '0',
+                    top: '0',
+                    transform: `translate3d(${reactDom.right}px, ${top}px, 0px)`
+                })
             }
-            // 第一级,且只有一级
-            if (handTooltip()) {
-                top = top + 4;
-            }
-            const bodyHeight: number = document.body.clientHeight;
-            const selfHeight: number = boxRef.current.clientHeight;
-            if (selfHeight + top > bodyHeight) {
-                top = top - (selfHeight + top - bodyHeight) - 20; // 多减20的余量
-            }
-            if (top < 0) {
-                top = 0
-            }
-            setPosStyle({
-                position: 'absolute',
-                left: '0',
-                top: '0',
-                transform: `translate3d(${reactDom.right}px, ${top}px, 0px)`
-            })
-        }
+        })
     }
 
     /**

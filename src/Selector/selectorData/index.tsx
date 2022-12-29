@@ -114,6 +114,7 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
                 return Dom;
             }
         }
+        if (item.detail !== undefined) json.detail = item.detail;
         /** 是否具有删除 */
         if (item.close !== undefined) json.close = item.close;
         return json;
