@@ -114,7 +114,7 @@ export const Timeline: TimelineType = (props) => {
             const pendingClass = idx === itemsCount - 2 ? lastCls : '';
             const readyClass = idx === itemsCount - 1 ? lastCls : '';
             return (
-                <TimelineItem dot={dotIcon} className={clsx([
+                <TimelineItem key={idx} dot={dotIcon} className={clsx([
                     className,
                     {[`${$rcPrefixCls}-timeline-item-disabled`]: disabled},
                     !reverse && !!pending ? pendingClass : readyClass,

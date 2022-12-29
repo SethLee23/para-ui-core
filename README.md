@@ -3,6 +3,7 @@
      para-ui/core@3.0.31 发布
         【菜单-Menu】修复菜单收缩以后，展开显示不全问题
         【选择器-Selector】可自定义详情按钮
+        【时间轴-Timeline】TimelineItem添加key
 
 ## 版本: 3.0.30
 
