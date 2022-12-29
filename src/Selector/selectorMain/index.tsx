@@ -281,6 +281,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
                 return Dom;
             }
         }
+        if (item.detail !== undefined) json.detail = item.detail;
         return json;
     }
 
