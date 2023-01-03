@@ -71,6 +71,8 @@ interface TableConstDataProps {
      *  filter: 过滤条件
      */
     filterSearchCallback?: (item: any, condition: { search?: any, filter?: any }) => boolean;
+    /** 判断组件是否销毁 */
+    isDestroy?: boolean;
 }
 
 const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
@@ -189,8 +191,10 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     useEffect(() => {
         window.addEventListener('resize', changeResize);
         return () => {
+            constData.current.isDestroy = true;
             clearTimeout(constData.current.reqTimer);
             clearTimeout(constData.current.loadingTimer);
+            Cancel(reqId);
             window.removeEventListener('resize', changeResize);
         }
     }, [])
@@ -788,6 +792,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         obj.uuid = reqId;
         if (props.loading === undefined) setLoadState(true);
         let {data, err}: any = await requestFunc(obj);
+        if (constData.current.isDestroy) return;
         if (err) {
             if (props.loading === undefined) setLoadState(false);
             // cancel的接口不清除上次展示的数据
