@@ -184,11 +184,11 @@ export * from './TextEditor';
 export { default as TextField } from './TextField';
 export * from './TextField';
 
-export { default as TimePicker } from './TimePicker';
-export * from './TimePicker';
-
 export { default as Timeline } from './Timeline';
 export * from './Timeline';
+
+export { default as TimePicker } from './TimePicker';
+export * from './TimePicker';
 
 export { default as Title } from './Title';
 export * from './Title';
