@@ -8,7 +8,7 @@ packageList.forEach(packageName => {
     const packageIndex = path.join(packagePath, packageName, 'index.tsx');
     const exists = fs.existsSync(packageIndex);
     if (!exists) return true;
-    entryMap[`${packageName}/index`] = packageIndex;
+    entryMap[`${packageName}/${packageName}`] = packageIndex;
 });
 
 module.exports = {
