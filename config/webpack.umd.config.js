@@ -1,53 +1,102 @@
-const { merge } = require("webpack-merge");
+const fs = require('fs-extra');
 const path = require('path');
-const esmConfig = require("./webpack.esm.config");
+const TerserPlugin = require('terser-webpack-plugin');
+const packagePath = path.join(__dirname, '../src');
+const packageList = fs.readdirSync(packagePath);
+let entryMap = {};
+packageList.forEach(packageName => {
+    const packageIndex = path.join(packagePath, packageName, 'index.tsx');
+    const exists = fs.existsSync(packageIndex);
+    if (!exists) return true;
+    entryMap[`${packageName}/index`] = packageIndex;
+});
 
-const webpackUmdConfig = {
-  output: {
-    filename: `[name]/index.js`,
-    path: path.resolve(__dirname, '../lib/esm/umd'), // 要输出多文件这里就要配置输出目录而不是当个文件
-    library: {
-        type: 'umd'
+module.exports = {
+    mode: 'production',
+    entry: entryMap,
+    output: {
+        filename: `[name].js`,
+        path: path.join(__dirname, '../lib/umd'),
+        library: {
+            type: 'umd',
+            name: 'ParaUI'
+        },
+        chunkFilename: 'chunk-[id].js'
     },
-    libraryTarget: 'umd',
-    module: true,
-    environment: {
-      module: true,
-      dynamicImport: true   // Note you need to enable `dynamicImport ` here
+    externals: [
+      'react',
+      'react-dom',
+      'react-easy-crop',
+      'react-slick',
+      'react-color',
+      'react-transition-group',
+      'clsx',
+      'moment',
+      '@para-sanck/core',
+      '@paraview/lib',
+      /^@paraview\/lib\/.*/i,
+      '@para-ui/icons',
+      /^@para-ui\/icons\/.*/i,
+      '@para-ui/core',
+      /^@para-ui\/core\/.*/i,
+      '@material-ui/core',
+      /^@material-ui\/core\/.*/i,
+      '@material-ui/lab',
+      /^@material-ui\/lab\/.*/i,
+      'rc-cropping',
+      'rc-picker',
+      'rc-upload',
+      'rc-tree',
+      'rc-slider',
+      'rc-switch',
+      'rc-pagination',
+      'rc-cascader',
+      'rc-drawer',
+      'rc-notification',
+      'rc-collapse',
+      'rc-input-number',
+      'rc-tabs',
+      'sortablejs'
+    ],
+    module: {
+        rules: [
+            {
+                test: /\.(ts|tsx)?$/,
+                use: {
+                    loader: 'swc-loader'
+                },
+                exclude: /node_modules/
+            },
+            {
+                test: /\.(sass|scss)$/,
+                use: [
+                    'style-loader',
+                    'css-loader',
+                    'sass-loader'
+                ]
+            },
+            {
+                test: /\.css$/,
+                use: ['style-loader', 'css-loader']
+            },
+            {
+                test: /\.(jpg|png|gif)$/,
+                loader: 'url-loader'
+            }
+        ]
     },
-  },
-  module: {
-    rules: [
-      {
-        test: /\.(ts|tsx|js|jsc)?$/,
-        exclude: /node_modules/,
-        loader: 'swc-loader',
-        options: {
-          sync: true,
-          "minify": true,
-          jsc: {
-              parser: {
-                  syntax: 'typescript',
-                  tsx: true,
-                  dynamicImport: true,
-                  decorators: true,
-                  declaration: true,
-              },
-              target: 'es5',
-              keepClassNames: true,
-              transform: {
-                "legacyDecorator": true,
-                "decoratorMetadata": true
-              }
-          },
-          // module: {
-          //   "type": "umd",
-          // }
+    resolve: {
+        extensions: ['.tsx', '.ts', '.js'],
+        alias: {
+            '@': path.join(__dirname, '../src')
         }
-      },
-    ]
-  }
-}
-
-
-module.exports = merge(esmConfig,webpackUmdConfig);
+    },
+    optimization: {
+        minimize: true,
+        minimizer: [
+            new TerserPlugin({
+                extractComments: false
+            })
+        ]
+    }
+};
