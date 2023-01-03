@@ -7,10 +7,9 @@ let entryMap = {};
 packageList.forEach(packageName => {
     const packageIndex = path.join(packagePath, packageName, 'index.tsx');
     const exists = fs.existsSync(packageIndex);
-    if (!exists) return true;
-    entryMap[`${packageName}/${packageName}`] = packageIndex;
+    if(!exists) return true;
+    entryMap[`${packageName}`] = packageIndex;
 });
-
 module.exports = {
     mode: 'production',
     entry: entryMap,
@@ -24,39 +23,41 @@ module.exports = {
         chunkFilename: 'chunk-[id].js'
     },
     externals: [
-      'react',
-      'react-dom',
-      'react-easy-crop',
-      'react-slick',
-      'react-color',
-      'react-transition-group',
-      'clsx',
-      'moment',
-      '@para-sanck/core',
-      '@paraview/lib',
-      /^@paraview\/lib\/.*/i,
-      '@para-ui/icons',
-      /^@para-ui\/icons\/.*/i,
-      '@para-ui/core',
-      /^@para-ui\/core\/.*/i,
-      '@material-ui/core',
-      /^@material-ui\/core\/.*/i,
-      '@material-ui/lab',
-      /^@material-ui\/lab\/.*/i,
-      'rc-cropping',
-      'rc-picker',
-      'rc-upload',
-      'rc-tree',
-      'rc-slider',
-      'rc-switch',
-      'rc-pagination',
-      'rc-cascader',
-      'rc-drawer',
-      'rc-notification',
-      'rc-collapse',
-      'rc-input-number',
-      'rc-tabs',
-      'sortablejs'
+        'react',
+        'react-dom',
+        'moment',
+        '@paraview/lib',
+        '@para-sanck/core',
+        '@para-ui/icons',
+        /^@para-ui\/icons\/.*!/i,
+        '@para-ui/core',
+        /^@para-ui\/core\/.*!/i,
+        /*'react-easy-crop',
+        'react-slick',
+        'react-color',
+        'react-transition-group',
+        'clsx',
+        '@para-sanck/core',
+        '@paraview/lib',
+        /^@paraview\/lib\/.*!/i,
+        '@para-ui/icons',
+        /^@para-ui\/icons\/.*!/i,
+        '@para-ui/core',
+        /^@para-ui\/core\/.*!/i,
+        'rc-cropping',
+        'rc-picker',
+        'rc-upload',
+        'rc-tree',
+        'rc-slider',
+        'rc-switch',
+        'rc-pagination',
+        'rc-cascader',
+        'rc-drawer',
+        'rc-notification',
+        'rc-collapse',
+        'rc-input-number',
+        'rc-tabs',
+        'sortablejs'*/
     ],
     module: {
         rules: [
@@ -95,8 +96,8 @@ module.exports = {
         minimize: true,
         minimizer: [
             new TerserPlugin({
-                extractComments: false
-            })
+                                 extractComments: false
+                             })
         ]
     }
 };
