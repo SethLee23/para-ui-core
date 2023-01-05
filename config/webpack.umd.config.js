@@ -15,7 +15,7 @@ module.exports = {
     entry: entryMap,
     output: {
         filename: `[name].js`,
-        path: path.join(__dirname, '../lib/umd'),
+        path: path.join(__dirname, '../dist/umd'),
         library: {
             type: 'umd',
             name: 'ParaUI'
