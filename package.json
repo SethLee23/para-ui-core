@@ -1,7 +1,7 @@
 {
   "name": "@para-ui/core",
   "private": false,
-  "version": "3.0.31",
+  "version": "3.0.32",
   "main": "./index.js",
   "typings": "./index.d.ts",
   "description": "Powered by Para FED",
@@ -11,7 +11,8 @@
     "ci": "npm ci --unsafe-perm && npm run build",
     "start": "node run dev && webpack serve --mode=development --config=./config/webpack.dev.config.js",
     "build:docs": "node run && webpack --config=./config/webpack.dev.config.js",
-    "build": "rm -rf dist && rollup -c",
+    "build": "rm -rf dist && rollup -c && npm run build:umd",
+    "build:umd": "webpack --config=./config/webpack.umd.config.js",
     "npm:publish": "./publish.sh"
   },
   "dependencies": {

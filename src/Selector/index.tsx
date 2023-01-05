@@ -747,7 +747,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             ctx,
             uuid: constData.current.reqId,
             data: {
-                searchKey: constData.current.searchVal,
+                searchKey: constData.current.searchVal?.trim(),
                 ...props.params
             }
         }
