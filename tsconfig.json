@@ -28,14 +28,10 @@
         "src/*"
       ]
     },
-    "rootDirs": [
-      "./src",
-      "./docs"
-    ]
+    "rootDir": "src"
   },
   "include": [
-    "src",
-    "docs"
+    "src"
   ],
   "exclude": [
     "node_modules",

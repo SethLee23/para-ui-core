@@ -34,7 +34,7 @@ const webpackProdConfig = {
   // entryMap,
   output: {
     filename: `[name]/index.js`,
-    path: path.resolve(__dirname, '../lib'), // 要输出多文件这里就要配置输出目录而不是当个文件
+    path: path.resolve(__dirname, '../lib/esm'), // 要输出多文件这里就要配置输出目录而不是当个文件
     clean: true,
     // library: {
     //     type: 'module'
@@ -118,10 +118,6 @@ const webpackProdConfig = {
     /^@para-ui\/icons\/.*/i,
     '@para-ui/core',
     /^@para-ui\/core\/.*/i,
-    '@material-ui/core',
-    /^@material-ui\/core\/.*/i,
-    '@material-ui/lab',
-    /^@material-ui\/lab\/.*/i,
     'rc-cropping',
     'rc-picker',
     'rc-upload',
