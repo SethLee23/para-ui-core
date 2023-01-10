@@ -53,13 +53,13 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
     // 鼠标移入事件
     const mouseHover = () => {
         let val: any = '';
-        const outBox = tipsElm.current.getBoundingClientRect();
-        const innerBox = textElm.current.getBoundingClientRect();
-        if (tipsElm.current && innerBox.width > outBox.width) {
+        const tipsEle = tipsElm.current;
+        const tipsEleRect = tipsEle.getBoundingClientRect();
+        if (tipsElm.current && tipsEle.scrollWidth > tipsEleRect.width) {
             if (tips) {
                 val = tips;
             } else {
-                val = beyondText ? tipsElm.current.innerText : children;
+                val = beyondText ? tipsEle.innerText : children;
             }
         }
         setTTips(val);
