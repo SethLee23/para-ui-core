@@ -19,6 +19,15 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+
+  &.#{$prefixCls}-auto-tips-safari {
+    & > .auto-tips-content {
+      &::before {
+        content: '';
+        display: block;
+      }
+    }
+  }
 }
 
 .#{$prefixCls}-auto-tips-tooltip {

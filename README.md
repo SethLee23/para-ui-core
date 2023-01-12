@@ -1,3 +1,8 @@
+## 版本: 3.0.34
+
+     para-ui/core@3.0.34 发布
+        【超出省略-AutoTips】修改计算方式，兼容mac: safari,firefox,chrome,windows: IE, firefox,chrome
+
 ## 版本: 3.0.33
 
      para-ui/core@3.0.33 发布

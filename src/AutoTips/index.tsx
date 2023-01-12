@@ -6,7 +6,9 @@
 import React, {FunctionComponent, useRef, useState, useEffect} from 'react';
 import Tooltip from '../Tooltip';
 import {$prefixCls} from '../GlobalContext/constant';
+import {isIE} from '@paraview/lib';
 import './index.scss';
+import {GetBrowserClass} from "@paraview/lib/utils/src/browserUtils";
 
 export interface AutoTipsProps {
     /** 样式class */
@@ -55,11 +57,26 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
         let val: any = '';
         const tipsEle = tipsElm.current;
         const tipsEleRect = tipsEle.getBoundingClientRect();
-        if (tipsElm.current && tipsEle.scrollWidth > tipsEleRect.width) {
-            if (tips) {
-                val = tips;
+        const textEleRect = textElm.current.getBoundingClientRect();
+        if (tipsElm.current) {
+            if (isIE()) {
+                if (tipsEleRect.width > textEleRect.width) {
+                    if (tips) {
+                        val = tips;
+                    } else {
+                        val = beyondText ? tipsEle.innerText : children;
+                    }
+                }
             } else {
-                val = beyondText ? tipsEle.innerText : children;
+                // mac：safari,firefox,chrome
+                // windows: firefox,chrome
+                if (textEleRect.width > tipsEleRect.width) {
+                    if (tips) {
+                        val = tips;
+                    } else {
+                        val = beyondText ? tipsEle.innerText : children;
+                    }
+                }
             }
         }
         setTTips(val);
@@ -71,9 +88,18 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
         return tipsElm && tipsElm.current ? tipsElm.current.offsetWidth : 0;
     }
 
+    // 判断浏览器是否是safari
+    const isSafari = () => {
+        const userAgent = navigator.userAgent;
+        if (userAgent.indexOf("Safari") > -1) {
+            return true;
+        }
+    }
+
     // 处理class
     const handClass = (): string => {
         let str: string = $prefixCls + '-auto-tips';
+        if (isSafari()) str += ' ' + $prefixCls + '-auto-tips-safari';
         if (className) str += ' ' + className;
         return str;
     }
