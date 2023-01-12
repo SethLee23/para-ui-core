@@ -8,7 +8,6 @@ import Tooltip from '../Tooltip';
 import {$prefixCls} from '../GlobalContext/constant';
 import {isIE} from '@paraview/lib';
 import './index.scss';
-import {GetBrowserClass} from "@paraview/lib/utils/src/browserUtils";
 
 export interface AutoTipsProps {
     /** 样式class */
