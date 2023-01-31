@@ -91,7 +91,8 @@ const SelectorData: FunctionComponent<SelectorDataProps> = (props: SelectorDataP
             data: item,
             nodeMode,
             onClose: () => onClose && onClose(item, index),
-            disabled: handDisabled(itemConfig)
+            disabled: handDisabled(itemConfig),
+            tagStyle: item.tagStyle
         }
         if (selectRenderItem) {
             json.leftRender = () => {
