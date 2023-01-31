@@ -27,6 +27,7 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
         mainTitle,
         subTitle,
         tag,
+        tagStyle,
         detail,
         detailRender,
         leftRender,
@@ -135,7 +136,7 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
                 <>
                     {mainTitle && <span className="main-title"><AutoTips>{mainTitle}</AutoTips></span>}
                     {subTitle && <span className="sub-title"><AutoTips>{subTitle}</AutoTips></span>}
-                    {tag && <span className="tag">{tag}</span>}
+                    {tag && <span className="tag" style={tagStyle}>{tag}</span>}
                 </>
             )
         }
@@ -144,7 +145,7 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
                 <div className="title-box">
                     <div className="main-title-box">
                         {mainTitle && <span className="main-title"><AutoTips>{mainTitle}</AutoTips></span>}
-                        {tag && <span className="tag">{tag}</span>}
+                        {tag && <span className="tag" style={tagStyle}>{tag}</span>}
                     </div>
                     {subTitle && <div className="sub-title"><AutoTips>{subTitle}</AutoTips></div>}
                 </div>

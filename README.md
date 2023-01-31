@@ -1,3 +1,8 @@
+## 版本: 3.0.35
+
+     para-ui/core@3.0.35 发布
+        【选择器-Selector】增加tagStyle，自定义标签样式
+
 ## 版本: 3.0.34
 
      para-ui/core@3.0.34 发布

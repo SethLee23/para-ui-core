@@ -252,7 +252,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         /** 节点类型 */
         if (item.leaf !== undefined) json.nodeMode = item.leaf ? 'leaf' : 'branch';
         /** 渲染字段 */
-        const arr: (keyof SelectorNodeProps)[] = ['img', 'mainTitle', 'subTitle', 'tag'];
+        const arr: (keyof SelectorNodeProps)[] = ['img', 'mainTitle', 'subTitle', 'tag', 'tagStyle'];
         for (let i = 0, l = arr.length; i < l; i++) {
             const key: keyof SelectorNodeProps = arr[i];
             json[key] = item[key];
