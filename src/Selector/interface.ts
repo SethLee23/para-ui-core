@@ -68,6 +68,8 @@ export interface SelectorAnyJson {
     subTitle?: ReactNode;
     /** 标签 */
     tag?: ReactNode;
+    /** 标签样式 */
+    tagStyle?: React.CSSProperties;
     /** 下级字段 */
     children?: SelectorAnyJson[];
 
@@ -182,6 +184,8 @@ export interface SelectorNodeProps {
     subTitle?: ReactNode;
     /** 标签 */
     tag?: ReactNode;
+    /** 标签样式 */
+    tagStyle?: React.CSSProperties;
     /** 详情 */
     detail?: boolean;
     /** 详情渲染 */
