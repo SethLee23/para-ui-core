@@ -1,3 +1,8 @@
+## 版本: 3.0.36
+
+     para-ui/core@3.0.36 发布
+        【分栏收缩容器-CollapseLayout】增加按钮点击回调onClickBtn
+
 ## 版本: 3.0.35
 
      para-ui/core@3.0.35 发布
