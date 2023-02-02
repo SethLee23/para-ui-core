@@ -367,12 +367,12 @@ export const apiHeadData: RowsData = [
     {
         name: 'render',
         desc: '渲染函数 (跟表格tableCell参数互斥)',
-        type: '(row: any, item?: any, val?: any, index?: number) => ReactNode'
+        type: '(row: any, head?: any, val?: any, index?: number) => ReactNode'
     },
     {
         name: 'operateBtnRender',
         desc: '渲染操作列按钮',
-        type: '(item: any) => OperateBtnProps'
+        type: '(item: any, rowIndex: number) => OperateBtnProps'
     },
     {
         name: 'align',
@@ -385,6 +385,23 @@ export const apiHeadData: RowsData = [
         desc: '是否过滤',
         type: 'boolean',
         default: 'false'
+    },
+    {
+        name: 'filterRadio',
+        desc: '过滤单选,还是多选',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'filterRender',
+        desc: '过滤自定义渲染',
+        type: '(item: {\n' +
+            '        filterValue: any[];\n' +
+            '        selectFilter: { [name: string]: any[] };\n' +
+            '        headData: HeadDataProps;\n' +
+            '        /** 组装 selectFilter 值 */\n' +
+            '        setFilter: (selectFilter: { [name: string]: any[] }) => void;\n' +
+            '    }) => ReactNode'
     },
     {
         name: 'enums',

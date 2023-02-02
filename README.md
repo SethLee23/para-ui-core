@@ -2,6 +2,10 @@
 
      para-ui/core@3.0.36 发布
         【分栏收缩容器-CollapseLayout】增加按钮点击回调onClickBtn
+        【穿梭款-Transfer】修复穿梭框上下移动bug
+        【表格-Table】增加自定义过滤filterRender
+        【表格-Table】渲染操作列按钮，抛出index参数
+        【表格-Table】修改过滤弹窗对齐方式，向表格头对齐
 
 ## 版本: 3.0.35
 

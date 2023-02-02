@@ -41,15 +41,28 @@ export interface HeadDataProps {
     /** 是否排序 */
     sort?: boolean;
     /** 渲染函数 (跟表格tableCell参数互斥) */
-    render?: (row: any, item?: any, val?: any, index?: number, rowIndex?: number) => ReactNode;
+    render?: (row: any, head?: any, val?: any, index?: number, rowIndex?: number) => ReactNode;
     /** 渲染操作列按钮 */
-    operateBtnRender?: (item: any) => OperateBtnProps;
+    operateBtnRender?: (row: any, rowIndex: number) => OperateBtnProps;
     /** 对齐方式 */
     align?: any;
     /** 是否过滤 */
     filter?: boolean;
     /** 过滤单选,还是多选 */
     filterRadio?: boolean;
+    /** 过滤自定义渲染
+     *     filterValue: 当前过滤值
+     *     selectFilter: 所有项过滤值
+     *     headData: 当前头部配置
+     *     setFilter: 设置过滤值
+     * */
+    filterRender?: (item: {
+        filterValue: any[];
+        selectFilter: { [name: string]: any[] };
+        headData: HeadDataProps;
+        /** 组装 selectFilter 值 */
+        setFilter: (selectFilter: { [name: string]: any[] }) => void;
+    }) => ReactNode;
     /** 枚举 */
     enums?: any[];
     /** 是否显示字段 */
