@@ -162,7 +162,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
      * @param event 元素
      */
     const clickShowFilter = (headCell: HeadDataProps) => (event: React.MouseEvent<HTMLSpanElement>) => {
-        setFilterHead(headCell)
+        setFilterHead(headCell);
         setSelectFilterCom({...selectFilter});
     }
 
@@ -212,6 +212,15 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             delete json[filterHead.name];
             setSelectFilterCom(json);
         }
+    }
+
+    /**
+     * 自定义过滤确定
+     * @param val {[name: string]: any[]}
+     * */
+    const filterCustomConfirm = (val: { [name: string]: any[] } = {}) => {
+        changeFilter && changeFilter({...val});
+        setFilterHead({});
     }
 
     /**
@@ -321,14 +330,23 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
 
     // 过滤弹窗内容
     const filterPopoverContent = () => {
+        const name: string = filterHead.name;
+        if (!name) return;
+        const filterValue: any[] = selectFilterCom[name] || [];
+        if (filterHead.filterRender) { // 自定义渲染过滤
+            return filterHead.filterRender({
+                filterValue,
+                selectFilterCom,
+                filterHead,
+                setFilter: filterCustomConfirm
+            });
+        }
         return (
             <div className="filter-select">
                 <div className="filter-select-box">
                     {
                         (() => {
                             const arr: any[] = filterHead.enums || [];
-                            const name: string = filterHead.name;
-                            const filterValue: any[] = selectFilterCom[name] || [];
                             return arr.map((item: any, index: number) => {
                                 const checked: boolean = filterValue.indexOf(item.value) !== -1;
                                 return (
@@ -414,27 +432,6 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             }
             return {...json, ...item.style};
         }
-        // 处理过滤
-        const handFilterPopover = (item: HeadDataProps) => {
-            return (
-                <Popover
-                    placement="bottom-end"
-                    visible={filterHead.name === item.name}
-                    content={filterPopoverContent()}
-                    onVisibleChange={clickHideFilter}
-                    overlayClassName={`${$prefixCls}-filter-popover ${$prefixCls}-scrollbar-small`}
-                >
-                    <div
-                        className={handFilterClass(item)}
-                        onClick={clickShowFilter(item)}
-                    >
-                         <span>
-                             <Screen />
-                         </span>
-                    </div>
-                </Popover>
-            )
-        }
         // 处理拖拽
         const handDrag = (item: HeadDataProps) => {
             if (item.name === 'table-serial-number') return false; // 序号不拖拽
@@ -442,43 +439,64 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             return false;
         }
         return (
-            headData.map((headCell: HeadDataProps, index: number) => (
-                <TableCell
-                    className={handCls(headCell)}
-                    key={headCell.name || index}
-                    align={headCell.align || align}
-                    style={handStyle(headCell)}
-                    draggable={handDrag(headCell)}
-                    headCell={headCell}
-                    onDragDown={onDragDown(headCell)}
-                    lineWidth={lineWidth}
-                >
-                    <div className={handCellClass(headCell)}>
-                        <div className="table-header-title">
-                            <span className="table-header-title-label">
-                                <AutoTips
-                                    beyondText={headCell.beyondText === undefined ? beyondText : headCell.beyondText}
-                                >{headCell.label}</AutoTips>
-                            </span>
-                        </div>
-                        {/* 过滤 */}
-                        {
-                            filter && headCell.name && headCell.filter && handFilterPopover(headCell)
-                        }
-                        {/* 排序 */}
-                        {
-                            sortTable && headCell.name && (headCell.sort !== false) && (
-                                <div className="table-sort-svg">
+            headData.map((headCell: HeadDataProps, index: number) => {
+                let str: string = `${$prefixCls}-filter-popover ${$prefixCls}-scrollbar-small`;
+                if (!headCell.filterRender) str += ` ${$prefixCls}-filter-popover-default`;
+                return (
+                    <TableCell
+                        className={handCls(headCell)}
+                        key={headCell.name || index}
+                        align={headCell.align || align}
+                        style={handStyle(headCell)}
+                        draggable={handDrag(headCell)}
+                        headCell={headCell}
+                        onDragDown={onDragDown(headCell)}
+                        lineWidth={lineWidth}
+                    >
+                        <Popover
+                            placement="bottom-start"
+                            visible={filterHead.name === headCell.name}
+                            content={filterPopoverContent()}
+                            onVisibleChange={clickHideFilter}
+                            overlayClassName={str}
+                        >
+                            <div className={handCellClass(headCell)}>
+                                <div className="table-header-title">
+                                <span className="table-header-title-label">
+                                    <AutoTips
+                                        beyondText={headCell.beyondText === undefined ? beyondText : headCell.beyondText}
+                                    >{headCell.label}</AutoTips>
+                                </span>
+                                </div>
+                                {/* 过滤 */}
+                                {
+                                    filter && headCell.name && headCell.filter && (
+                                        <div
+                                            className={handFilterClass(headCell)}
+                                            onClick={clickShowFilter(headCell)}
+                                        >
+                                             <span>
+                                                 <Screen />
+                                             </span>
+                                        </div>
+                                    )
+                                }
+                                {/* 排序 */}
+                                {
+                                    sortTable && headCell.name && (headCell.sort !== false) && (
+                                        <div className="table-sort-svg">
                                     <span onClick={createSortHandler(headCell.name, headCell)}>
                                         <SolidArrowUp className="up-svg" />
                                         <SolidArrowDown className="down-svg" />
                                     </span>
-                                </div>
-                            )
-                        }
-                    </div>
-                </TableCell>
-            ))
+                                        </div>
+                                    )
+                                }
+                            </div>
+                        </Popover>
+                    </TableCell>
+                )
+            })
         )
     }, [headData, sortTable, filter, orderFieldArr, orderTypeArr, align, filterHead, selectFilterCom,
         beyondText, selectFilter, fixedColumn, lineWidth, dragColumn, changeColumnWidth, headDataConfig])

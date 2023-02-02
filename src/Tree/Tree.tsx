@@ -143,6 +143,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
             <span className={`${$prefixCls}-tree-title-wrapper`}
                   onMouseEnter={handleTreeNodeMEnter}
                   onMouseLeave={handleTreeNodeMLeave}
+                  onClick={handleTreeNodeClick}
                   title={blockNode ? '' : undefined}
             >
                 <AutoTips>
@@ -160,6 +161,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
             </span>
         );
     };
+
     //tree node mouse enter
     const handleTreeNodeMEnter = (evt: React.MouseEvent<HTMLDivElement>) => {
         evt.stopPropagation();
@@ -183,6 +185,21 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
             showMoreActionIcon(cParentEl, false);
         }
     };
+
+    // Tree node Click
+    const handleTreeNodeClick = () => {
+        if(!showActions)return
+        // 点击tree node 的时候 rc 内部会把node节点的样式重写，导致之前逻辑添加的样式不存在，需要点击的时候加上样式
+        if(nodesRef.current?.length > 0) {
+            // 需要滞后到下次事件循环
+            setTimeout(() => {
+                nodesRef.current.forEach((el: HTMLElement) => {
+                    showMoreActionIcon(el, true);
+                });
+            })
+        }
+    }
+
     //节点显示更多图标
     const showMoreActionIcon = (cParentEl: HTMLElement, isShow: boolean) => {
         if (!cParentEl) return;

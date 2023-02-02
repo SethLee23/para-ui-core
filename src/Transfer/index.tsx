@@ -171,7 +171,7 @@ export const Transfer = (props: TransferProps) => {
                 setRightData((pre) => {
                     // setFluctuationPosition(undefined)
                     // setFluctuationOrther(undefined)
-                    rightCount.forEach((item)=>{
+                    rightCount.reverse().forEach((item)=>{
                       pre.splice(item + 1, 0, ...pre.splice(item, 1))
                     })
                     setAnimationLock(false)
