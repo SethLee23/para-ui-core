@@ -1,3 +1,13 @@
+## 版本: 3.0.36
+
+     para-ui/core@3.0.36 发布
+        【分栏收缩容器-CollapseLayout】增加按钮点击回调onClickBtn
+        【穿梭款-Transfer】修复穿梭框上下移动bug
+        【表格-Table】增加自定义过滤filterRender
+        【表格-Table】渲染操作列按钮，抛出index参数
+        【表格-Table】修改过滤弹窗对齐方式，向表格头对齐
+        【树形控件-Tree】修改树形控件，点击节点编辑按钮消失的问题
+
 ## 版本: 3.0.35
 
      para-ui/core@3.0.35 发布
@@ -78,7 +88,7 @@
           组合选择器-ComboSelect
           气泡确认框-PopConfirm
           弹出框-Popover
-         】默认挂载容器须同时满足overflow属性和出现滚动条，否则挂载到body 
+         】默认挂载容器须同时满足overflow属性和出现滚动条，否则挂载到body
 
 ## 版本: 3.0.24
 
@@ -419,8 +429,8 @@
 
      para-ui/core@2.1.39 发布
        【Table】修改分页页数显示,从接口获取
-       【Form】表单组件新增 comboSelect 输入类型 
-       【Form】表单组件新增通用组件类型引用方法 
+       【Form】表单组件新增 comboSelect 输入类型
+       【Form】表单组件新增通用组件类型引用方法
        【Form】表单配置项新增 itemType配置项 和 InputType,功能相同
        【Form】表单对象新增reset方法，重置表单为最初状态
        【Help】修复placement无效

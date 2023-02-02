@@ -434,7 +434,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
     }, [tableCell, headData, align, formatter, orderFieldArr, orderTypeArr, sortTable, showColumns, operate, beyondText, fixedColumn])
 
     // 操作栏useCallback
-    const TableOperateUseCallback = useCallback((row: any) => {
+    const TableOperateUseCallback = useCallback((row: any, rowIndex: number) => {
         if (operate) {
             let colSpan = 1;
             if (showColumns === "inside") colSpan = 2;
@@ -442,7 +442,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
             const handOperate = () => {
                 if (operate.render) return operate.render(row);
                 if (operate.operateBtnRender) {
-                    const operateConfig: OperateBtnProps = operate.operateBtnRender(row);
+                    const operateConfig: OperateBtnProps = operate.operateBtnRender(row, rowIndex);
                     return <OperateBtn {...operateConfig} />
                 }
             }
@@ -538,7 +538,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                                 */}
                                     {TableContentUseCallback(row, index)}
                                     {/* 操作栏 */}
-                                    {TableOperateUseCallback(row)}
+                                    {TableOperateUseCallback(row, index)}
                                     {/* 显示列 */}
                                     {/*{TableShowListMemo}*/}
                                 </TableRow>

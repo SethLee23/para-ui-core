@@ -664,8 +664,6 @@
 // 过滤
 .#{$prefixCls}-filter-popover {
   & > .#{$rcPrefixCls}-popover-content {
-    width: 200px;
-
     & .filter-select {
       & > .filter-select-box {
         padding-top: 8px;
@@ -754,6 +752,12 @@
           }
         }
       }
+    }
+  }
+
+  &.#{$prefixCls}-filter-popover-default {
+    & > .#{$rcPrefixCls}-popover-content {
+      width: 200px;
     }
   }
 }

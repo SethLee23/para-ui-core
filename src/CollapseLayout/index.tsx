@@ -51,6 +51,8 @@ export interface CollapseLayoutProps {
      * 默认20
      */
     spacing?: number;
+    /** 点击回调 bol 显示/展开 */
+    onClickBtn?: (bol?: boolean) => void;
 }
 
 /**
@@ -67,7 +69,8 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
         zoomLength = 0,
         unit = 'px',
         style,
-        className = ''
+        className = '',
+        onClickBtn
     } = props;
 
     const displayRef = useRef<HTMLDivElement>(null);
@@ -184,6 +187,12 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
         )
     }
 
+    /** 点击切换按钮 */
+    const clickBtn = () => {
+        setShowBox(!showBox);
+        onClickBtn && onClickBtn(!showBox);
+    }
+
     /**
      * 展开收起按钮
      * */
@@ -200,7 +209,7 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
                     [type]: `${showBox ? zoomLength : 0}${unit}`,
                     transitionDuration: duration + 'ms'
                 }}
-                onClick={() => setShowBox(!showBox)}
+                onClick={clickBtn}
             >
                 {computeLabel &&
                     <span>
