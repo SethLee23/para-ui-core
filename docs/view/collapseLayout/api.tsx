@@ -64,6 +64,11 @@ const apiData: RowsData = [
         name: 'spacing',
         desc: '间距',
         type: 'number'
+    },
+    {
+        name: 'onClickBtn',
+        desc: '点击回调 bol 显示/展开',
+        type: '(bol?: boolean) => void'
     }
 ];
 export default apiData;
