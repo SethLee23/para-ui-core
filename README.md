@@ -1,3 +1,9 @@
+## 版本: 3.0.37
+
+     para-ui/core@3.0.37 发布
+        【下拉选择器-SelectorPicker】下拉选择器重构，保留原有参数（去除maxCount,新增overLine参数），交互与下拉框一致
+        【选择器-Selector】修复选择器自定义分组类型字段，显示不正常问题
+
 ## 版本: 3.0.36
 
      para-ui/core@3.0.36 发布
