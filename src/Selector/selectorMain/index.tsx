@@ -91,7 +91,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
             const json: Record<string, SelectorAnyJson[]> = {};
             for (let i = 0, l = list.length; i < l; i++) {
                 const item = list[i];
-                const type: string = item[constData.current.fieldConfig.type || ''];
+                const type: string = item.type!;
                 if (!json[type]) json[type] = [];
                 json[type].push(item);
             }
