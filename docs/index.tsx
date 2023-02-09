@@ -13,7 +13,7 @@ import './styles/index.scss';
 import Debugger from '@paraview/lib/debugger';/* @dynamic end */
 
 /* @dynamic version */
-window.ParaWeb = {name:'@para-ui/core',version: '3.0.36', env: 'dev', buildTime: '2/2/2023, 2:30:08 PM'}
+window.ParaWeb = {name:'@para-ui/core',version: '3.0.36', env: 'dev', buildTime: '2/9/2023, 10:27:47 AM'}
 /* @dynamic end */
 
 const init = async (debug: Array<string> = []) => {
