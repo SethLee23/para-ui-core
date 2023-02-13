@@ -35,7 +35,7 @@ export interface HeadDataProps {
     /** 数据属性 */
     name?: string;
     /** 显示名 */
-    label?: string;
+    label?: ReactNode;
     /** 是否拖拽列 */
     drag?: boolean;
     /** 是否排序 */

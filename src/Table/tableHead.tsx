@@ -336,7 +336,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         if (filterHead.filterRender) { // 自定义渲染过滤
             return filterHead.filterRender({
                 filterValue,
-                selectFilterCom,
+                selectFilter: selectFilterCom,
                 filterHead,
                 setFilter: filterCustomConfirm
             });
