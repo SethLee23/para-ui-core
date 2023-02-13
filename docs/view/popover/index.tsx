@@ -16,7 +16,7 @@ import './index.scss';
 //popover
 const ParaPopover: FunctionComponent = () => {
     const content = (
-        <div style={{width: '200px', padding: '15px'}}>
+        <div style={{width: '200px', padding: '16px 24px'}}>
             <p>Content</p>
             <p>Content</p>
         </div>
