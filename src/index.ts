@@ -55,6 +55,9 @@ export * from './Drawer';
 export { default as Dropdown } from './Dropdown';
 export * from './Dropdown';
 
+export { default as DynamicMultiBox } from './DynamicMultiBox';
+export * from './DynamicMultiBox';
+
 export { default as Empty } from './Empty';
 export * from './Empty';
 
