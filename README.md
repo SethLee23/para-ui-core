@@ -1,3 +1,8 @@
+## 版本: 3.0.39
+
+     para-ui/core@3.0.39 发布
+        【动态多值框-DynamicMultiBox】新增
+
 ## 版本: 3.0.38
 
      para-ui/core@3.0.38 发布
