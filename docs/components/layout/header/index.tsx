@@ -22,7 +22,6 @@ const Header: FunctionComponent<Props> = (props: Props) => {
         setLocale
     } = useContext(Global);
 
-
     /**
      * 切换语言
      * @param val 语音值

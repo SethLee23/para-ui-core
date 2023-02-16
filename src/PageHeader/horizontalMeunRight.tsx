@@ -336,6 +336,7 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
      * @param bol
      */
     const onVisibleChange = (bol: boolean) => {
+        console.log(123)
         setShowDialog(bol);
     }
 

@@ -69,7 +69,7 @@ const ParaDrawer: FunctionComponent = () => {
                     Open
                 </Button>
                 <Drawer onClose={onClose}
-                        open={open}
+                    open={open}
                 >
                     <section style={{padding: 24}}>
                         <p>Some contents...</p>
@@ -79,15 +79,15 @@ const ParaDrawer: FunctionComponent = () => {
                 </Drawer>
             </CodeBox>
             <CodeBox code={drawerWithTitle} title={'标题和额外操作'}
-                     description={'带有标题和额外操作的抽屉。title 属性自定义标题，extra 属性可自定义右侧操作栏。'}>
+                description={'带有标题和额外操作的抽屉。title 属性自定义标题，extra 属性可自定义右侧操作栏。'}>
                 <Button onClick={showDrawerWithTitle}>
                     Open
                 </Button>
                 <Drawer onClose={onCloseWithTitle}
-                        open={vTitle}
-                        title={'标题'}
-                        onOk={onCloseWithTitle}
-                        onCancel={onCloseWithTitle}
+                    open={vTitle}
+                    title={'标题'}
+                    onOk={onCloseWithTitle}
+                    onCancel={onCloseWithTitle}
                     // extra={<>操作栏</>}
                 >
                     <section style={{padding: 24}}>
@@ -98,7 +98,7 @@ const ParaDrawer: FunctionComponent = () => {
                 </Drawer>
             </CodeBox>
             <CodeBox code={drawerRenderDom} title={'渲染在当前 DOM'}
-                     description={'渲染在当前 dom 里。自定义容器，查看 getContainer。'}>
+                description={'渲染在当前 dom 里。自定义容器，查看 getContainer。'}>
                 <section className="drawer-render-current-wrapper">
                     <Button onClick={() => setVdom(true)}>
                         Open
@@ -125,10 +125,10 @@ const ParaDrawer: FunctionComponent = () => {
                         Open first drawer
                     </Button>
                     <Drawer title="First-level drawer"
-                            showExtra={false}
-                            width={620}
-                            onClose={onFirstClose}
-                            open={firstLevel}>
+                        showExtra={false}
+                        width={620}
+                        onClose={onFirstClose}
+                        open={firstLevel}>
                         <Button onClick={showSecondDrawer}>
                             Open second drawer
                         </Button>
@@ -167,13 +167,13 @@ const ParaDrawer: FunctionComponent = () => {
                     onChange={onRadioChange}
                     value={place}
                 />
-                <br/>
+                <br />
                 <Button onClick={showDrawerWithPlace}>
                     Open
                 </Button>
                 <Drawer placement={place}
-                        onClose={onCloseWithPlace}
-                        open={visible}
+                    onClose={onCloseWithPlace}
+                    open={visible}
                 >
                     <section style={{padding: 24}}>
                         <p>Some contents...</p>
@@ -182,7 +182,7 @@ const ParaDrawer: FunctionComponent = () => {
                     </section>
                 </Drawer>
             </CodeBox>
-            <APITable data={apiData}/>
+            <APITable data={apiData} />
         </div>
     );
 };
