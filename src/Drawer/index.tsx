@@ -88,16 +88,16 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
                         {
                             extra || <>
                                 <Button variant="outlined"
-                                        size="medium"
-                                        onClick={handleCancel}
-                                        {...cancelButtonProps}
+                                    size="medium"
+                                    onClick={handleCancel}
+                                    {...cancelButtonProps}
                                 >
                                     {intl({id: 'cancel'})}
                                 </Button>
                                 <Button variant="contained"
-                                        size="medium"
-                                        onClick={handleOk}
-                                        {...okButtonProps}
+                                    size="medium"
+                                    onClick={handleOk}
+                                    {...okButtonProps}
                                 >
                                     {intl({id: 'ok'})}
                                 </Button>
@@ -155,7 +155,9 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
                     destroyCloseRef.current = false;
                 } else if (destroyOnClose) {
                     destroyCloseRef.current = true;
-                    setRefresh(Math.random());
+                    setTimeout(() => {
+                        setRefresh(Math.random());
+                    }, 300)
                 }
                 afterVisibleChange?.(open);
             }}

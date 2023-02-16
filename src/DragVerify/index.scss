@@ -1,0 +1,184 @@
+@import "../Styles/theme";
+
+.#{$prefixCls}-drag-verify {
+  width: 100%;
+  position: relative;
+
+  & > .slider-img {
+    position: relative;
+    border-radius: $radius;
+    //margin: 20px 20px 10px;
+    overflow: hidden;
+    line-height: 0;
+
+    .slider-img-bg {
+      width: 100%;
+      height: auto;
+    }
+
+    .slider-img-move {
+      position: absolute;
+      left: 0;
+      height: auto;
+    }
+  }
+
+  & > .slider-move {
+    position: relative;
+    text-align: center;
+    line-height: 32px;
+    height: 32px;
+    margin-top: 12px;
+
+    & > .slider-move-bg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      background-color: $B8;
+      height: 32px;
+      border-radius: $radius;
+      border: 1px solid $B7;
+    }
+
+    & > .slider-move-mask {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 32px;
+      width: 2px;
+      border-bottom-left-radius: $radius;
+      border-top-left-radius: $radius;
+
+      & > .slider-move-box {
+        position: absolute;
+        top: 0;
+        left: -1px;
+        width: 32px;
+        height: 32px;
+        background: #fff;
+        //box-shadow: $boxShadow;
+        cursor: pointer;
+        border-radius: $radius;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid $B7;
+
+        &:hover {
+          .svg-right {
+            color: $A5;
+          }
+        }
+
+        .svg-right {
+          display: inline-block;
+          color: $D2;
+        }
+
+        .svg-close {
+          display: none;
+        }
+
+        .svg-check {
+          display: none;
+        }
+      }
+    }
+
+    & > .slider-move-text {
+      color: $D3;
+      font-size: 14px;
+    }
+  }
+
+  // 移动
+  &.#{$prefixCls}-drag-verify-move {
+    & > .slider-move {
+      & > .slider-move-mask {
+        border: 1px solid $A5;
+        border-width: 1px 0 1px 1px;
+        background-color: $B5;
+
+        & > .slider-move-box {
+          background-color: $A5;
+          border-top: 1px solid $A5;
+          border-bottom: 1px solid $A5;
+          top: -1px;
+          border-bottom-left-radius: 0;
+          border-top-left-radius: 0;
+
+          & > .svg-right {
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+
+  // 错误
+  &.#{$prefixCls}-drag-verify-error {
+    & > .slider-move {
+      & > .slider-move-mask {
+        border: 1px solid $C1;
+        border-width: 1px 0 1px 1px;
+        background-color: $B5;
+
+        & > .slider-move-box {
+          background-color: $C1;
+          border-top: 1px solid $C1;
+          border-bottom: 1px solid $C1;
+          top: -1px;
+          border-bottom-left-radius: 0;
+          border-top-left-radius: 0;
+
+          & > .svg-close {
+            display: inline-block;
+            color: #fff;
+          }
+
+          & > .svg-right {
+            display: none;
+          }
+
+          & > .svg-check {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+
+  // 成功
+  &.#{$prefixCls}-drag-verify-success {
+    & > .slider-move {
+      & > .slider-move-mask {
+        border: 1px solid $C3;
+        border-width: 1px 0 1px 1px;
+        background-color: $C4;
+
+        & > .slider-move-box {
+          background-color: $C3;
+          border-top: 1px solid $C3;
+          border-bottom: 1px solid $C3;
+          top: -1px;
+          border-bottom-left-radius: 0;
+          border-top-left-radius: 0;
+
+          .svg-close {
+            display: none;
+          }
+
+          .svg-right {
+            display: none;
+          }
+
+          .svg-check {
+            display: inline-block;
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+}
