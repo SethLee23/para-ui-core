@@ -1,12 +1,9 @@
 ## 版本: 3.0.39
 
      para-ui/core@3.0.39 发布
-        【滑块验证-DragVerify】新增滑块验证组件
-
-## 版本: 3.0.39
-
-     para-ui/core@3.0.39 发布
         【动态多值框-DynamicMultiBox】新增
+        【滑块验证-DragVerify】新增滑块验证组件
+        【抽屉-Drawer】组件重新渲染，导致事件执行阻塞修复
 
 ## 版本: 3.0.38
 
