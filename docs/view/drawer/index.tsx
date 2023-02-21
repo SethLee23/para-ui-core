@@ -88,6 +88,7 @@ const ParaDrawer: FunctionComponent = () => {
                     title={'标题'}
                     onOk={onCloseWithTitle}
                     onCancel={onCloseWithTitle}
+                    destroyOnClose={true}
                     // extra={<>操作栏</>}
                 >
                     <section style={{padding: 24}}>
