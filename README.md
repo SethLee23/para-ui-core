@@ -1,3 +1,9 @@
+## 版本: 3.0.40
+
+     para-ui/core@3.0.40 发布
+        【分页组件-Pagination】跳转页数显示3位
+        【表格-Table】表格修改Popover默认插入容器，提供getPopupContainer参数
+
 ## 版本: 3.0.39
 
      para-ui/core@3.0.39 发布
