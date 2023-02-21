@@ -39,6 +39,16 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
     const intl = useFormatMessage('Drawer', localeJson);
     const [, setRefresh] = React.useState<number>(0);
     const destroyCloseRef = React.useRef<boolean>(false); //销毁标识
+    const timerRef = React.useRef<NodeJS.Timeout | null>()
+
+    React.useEffect(() => {
+        return () => {
+            // 销毁时销毁timer
+            if(!timerRef.current) return
+            clearTimeout(timerRef.current)
+            timerRef.current = null
+        }
+    }, [])
 
     //设置drawer width、height
     const getOffsetStyle = () => {
@@ -155,7 +165,7 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
                     destroyCloseRef.current = false;
                 } else if (destroyOnClose) {
                     destroyCloseRef.current = true;
-                    setTimeout(() => {
+                    timerRef.current = setTimeout(() => {
                         setRefresh(Math.random());
                     }, 300)
                 }

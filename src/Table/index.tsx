@@ -143,7 +143,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         searchKeyName,
         filterSearchCallback,
         onClickRow,
-        rowClassMapping
+        rowClassMapping,
+        getPopupContainer
     } = props;
     const intl = useFormatMessage('Table', localeJson);
     const dayNum: number = props.expirationTime ? (props.expirationTime === 0 ? 100000000 : props.expirationTime) : 7; // 过期天数
@@ -1146,12 +1147,13 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 dragColumn={dragColumn}
                 headDataConfig={headDataConfig}
                 changeColumnWidth={changeColumnWidth}
+                getPopupContainer={getPopupContainer}
             />
         )
     }, [totalDataJson, showColumns, rowKey, rowData, checkJson, disabledJson, orderTypeArr,
         orderFieldArr, sortTable, filter, expandable, check, headSelectStatus, radio, align, showHeadList,
         headDataCom, selectFilterCom, operate, onClickColumns, sortTableRadio, fixedTable, posFixed, beyondText, fixedColumn,
-        lineWidth, dragColumn, headDataConfig])
+        lineWidth, dragColumn, headDataConfig, getPopupContainer])
 
     // 表格内容memo
     const TableBodyMemo = useMemo(() => {
