@@ -344,6 +344,12 @@ const apiData: RowsData = [
         name: 'filterSearchCallback',
         desc: '本地搜索过滤事件回调 true符合条件,false过滤数据',
         type: '(item: any, condition: { search?: any, filter?: any }) => boolean'
+    },
+    {
+        name: 'getPopupContainer',
+        desc: `浮层渲染节点，默认渲染到 body 上`,
+        type: 'function(triggerNode)',
+        default: '() => document.body'
     }
 ];
 
