@@ -4,12 +4,13 @@ import TextEditor, {TextEditorRef, UpLoadImgConfig, UpLoadVideoConfig} from 'src
 import Title from '../../components/title';
 import {
     controltEditor,
+    excludeControltEditor,
     unControltEditor,
     uploadImgEditor
 } from './codeString';
-import './index.scss';
 import APITable from '../../components/apiTable';
 import apiData from './api';
+import './index.scss';
 
 
 const ParaEditor: FunctionComponent = () => {
@@ -63,6 +64,16 @@ const ParaEditor: FunctionComponent = () => {
             <TextEditor
                 label="富文本编辑器"
                 defaultValue={value}
+                server={'/api/xxxx'}
+                ref={ref}
+                max={1000}
+            />
+        </CodeBox>
+        <CodeBox code={excludeControltEditor} title={'基本（非受控）'} description={'排除视频上传和图片上传功能'}>
+            <TextEditor
+                label="富文本编辑器"
+                defaultValue={value}
+                excludeKeys={['group-image','group-video']}
                 server={'/api/xxxx'}
                 ref={ref}
                 max={1000}
