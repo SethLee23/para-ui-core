@@ -1,3 +1,34 @@
+## 版本: 3.0.41
+
+     para-ui/core@3.0.41 发布
+        【富文本编辑器-textEditor】修改注释、样式、文档
+
+## 版本: 3.0.40
+
+     para-ui/core@3.0.40 发布
+        【分页组件-Pagination】跳转页数显示3位
+        【表格-Table】表格修改Popover默认插入容器，提供getPopupContainer参数
+        【抽屉-Drawer】修复 ESC 退出多层抽屉问题；修复抽屉未销毁定时器问题
+
+## 版本: 3.0.39
+
+     para-ui/core@3.0.39 发布
+        【动态多值框-DynamicMultiBox】新增
+        【滑块验证-DragVerify】新增滑块验证组件
+        【抽屉-Drawer】组件重新渲染，导致事件执行阻塞修复
+
+## 版本: 3.0.38
+
+     para-ui/core@3.0.38 发布
+        【表格-Table】修复表格自定义过滤，出参错误
+        【弹出框-Popover】修复弹出框title样式
+
+## 版本: 3.0.37
+
+     para-ui/core@3.0.37 发布
+        【下拉选择器-SelectorPicker】下拉选择器重构，保留原有参数（去除maxCount,新增overLine参数），交互与下拉框一致
+        【选择器-Selector】修复选择器自定义分组类型字段，显示不正常问题
+
 ## 版本: 3.0.36
 
      para-ui/core@3.0.36 发布

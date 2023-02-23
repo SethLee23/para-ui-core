@@ -33,4 +33,6 @@ export interface TableHeadProps extends TableHeadBodyPublicProps {
     changeFilter?: (val: any) => void;
     /** 改变拖拽列width */
     changeColumnWidth?: (headCell: HeadDataProps, result: DragResultProps) => void;
+    /** 下拉框弹窗内容 */
+    getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
 }
