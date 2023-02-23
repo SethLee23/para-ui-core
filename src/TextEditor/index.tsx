@@ -26,44 +26,45 @@ export interface IMenuGroup {
 
 
 export interface UpLoadImgConfig {
-  // form-data fieldName ，默认值 'wangeditor-uploaded-image'
+  /** form-data fieldName ，默认值 'wangeditor-uploaded-image' */
   fieldName: string;
-  // 单个文件的最大体积限制，默认为 2M
-  // 1 * 1024 * 1024（1M）
+  /** 单个文件的最大体积限制，默认为 2M */
+  /** 1 * 1024 * 1024（1M） */
   maxFileSize: number;
-  // 最多可上传几个文件，默认为 100
+  /** 最多可上传几个文件，默认为 100） */
   maxNumberOfFiles: number;
-  // 选择文件时的类型限制，默认为 ['image/*'] 。如不想限制，则设置为 []
+  /** 选择文件时的类型限制，默认为 ['image/*'] 。如不想限制，则设置为 [] */
   allowedFileTypes: string[];
-  // 自定义上传参数，例如传递验证的 token 等。参数会被添加到 formData 中，一起上传到服务端。
+  /** 自定义上传参数，例如传递验证的 token 等。参数会被添加到 formData 中，一起上传到服务端。*/
   meta: object;
-  // 将 meta 拼接到 url 参数中，默认 false
-  metaWithUrl: boolean,
-  // 自定义增加 http  header
+  /** 将 meta 拼接到 url 参数中，默认 false */
+  metaWithUrl: boolean;
+  /** 自定义增加 http  header */
   headers: object;
-  // 跨域是否传递 cookie ，默认为 false
+  /** 跨域是否传递 cookie ，默认为 false */
   withCredentials: boolean;
-  // 超时时间，默认为 10 秒
-  // 5 * 1000(5秒)
+  /** 超时时间，默认为 10 秒 */
+  /** 5 * 1000(5秒) */
   timeout: number;
-  // 小于该值就插入 base64 格式（而不上传），默认为 0
-  // 5 * 1024(5kb)
+  /** 小于该值就插入 base64 格式（而不上传），默认为 0 */
+  /** 5 * 1024(5kb) */
   base64LimitSize: number;
-  // 单个文件上传成功之后
+  /** 单个文件上传成功之后 */
   onSuccess: (file: File, res: any) => void;
-  // 单个文件上传失败
+  /** 单个文件上传失败 */
   onFailed: (file: File, res: any) => void;
-  // 上传进度回调
+  /** 上传进度回调 */
   onProgress: (progress: number) => void;
-  // 上传之前触发
+  /** 上传之前触发 */
   onBeforeUpload: (file: File) => any;
-  // 上传错误，或者触发 timeout 超时
+  /** 上传错误，或者触发 timeout 超时 */
   onError: (file: File, err: any, res: any) => void;
-  // 用户自定义图片上传
+  /** 用户自定义图片上传 */
   customUpload: (file: File, insertFn: InsertFnType) => void;
-  // 用户自定义图片插入
+  /** 用户自定义图片插入 */
   customInsert: (res: any, insertFn: InsertFnType) => void;
 }
+
 
 export type UpLoadVideoConfig = Omit<UpLoadImgConfig, 'base64LimitSize'>;
 
@@ -122,7 +123,6 @@ export interface TextEditorProps extends HelperTextDetailProps {
   onFocus?: (editor: IDomEditor) => void;
   /** 编辑器销毁钩子 */
   onDestroyed?: (editor: IDomEditor) => void;
-  [name: string]: any;
 }
 
 export interface TextEditorRef {

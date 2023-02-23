@@ -25,6 +25,36 @@ return (
 );
 `;
 
+export const excludeControltEditor = `
+import TextEditor,{TextEditorRef} from '@para-ui/core/TextEditor';
+
+const ref = useRef<TextEditorRef>(null)
+
+useEffect(() => {
+    console.log('ref',ref.current)
+    // 清空编辑器
+    // ref.current?.clearEditor
+    // 获取编辑器内容(html)
+    // ref.current?.getContent()
+    // 获取编辑器内容纯文本
+    // ref.current?.getText()
+    // 设置编辑内容
+    // ref.current?.setContent('<p>232</p>')
+    // 获取编辑器实例
+    // ref.current?.getEditor()
+},[])
+return (
+    <TextEditor
+    label="富文本编辑器"
+    server={'/api/xxxx'}
+    excludeKeys={['group-image','group-video']}
+    defaultValue={value}
+    ref={ref}
+    max={1000}
+/>
+)
+`;
+
 
 export const unControltEditor = `
 import TextEditor,{TextEditorRef} from '@para-ui/core/TextEditor';

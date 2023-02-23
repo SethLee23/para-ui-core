@@ -91,12 +91,12 @@ const apiData: RowsData = [
     {
         name: 'excludeKeys',
         desc: '工具栏不需要的配置',
-        type: 'string[]',
+        type: '具体请看https://www.wangeditor.com/v5/toolbar-config.html#excludekeys',
     },
     {
         name: 'insertKeys',
         desc: '工具栏插入新菜单',
-        type: '{index: number; keys: string | Array<string | IMenuGroup>;}',
+        type: '具体请看https://www.wangeditor.com/v5/toolbar-config.html#insertkeys',
     },
     {
         name: 'getContent',
