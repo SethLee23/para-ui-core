@@ -1,3 +1,9 @@
+
+## 版本: 3.0.42
+
+     para-ui/core@3.0.42 发布
+        【抽屉-Drawer】title 传入 string 类型时，标题超出隐藏
+
 ## 版本: 3.0.41
 
      para-ui/core@3.0.41 发布
