@@ -3,6 +3,7 @@
 
      para-ui/core@3.0.42 发布
         【抽屉-Drawer】title 传入 string 类型时，标题超出隐藏
+        【滑块验证-dragVerify】增加loading,图片width,height设置，修改参数getImgInfo，verify入参出参
 
 ## 版本: 3.0.41
 
