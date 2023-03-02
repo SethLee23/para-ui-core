@@ -3,7 +3,7 @@
  * @date 2023/2/14 10:24
  * @description 滑块验证
  */
-import React, {FunctionComponent, useEffect, useRef} from 'react';
+import React, {FunctionComponent, useEffect, useRef, useState} from 'react';
 import clsx from 'clsx';
 import DoubleRight from "@para-ui/icons/DoubleRight";
 import Close from "@para-ui/icons/Close";
@@ -11,6 +11,7 @@ import Check from "@para-ui/icons/Check";
 import {$prefixCls} from "../GlobalContext/constant";
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 import localeJson from "./lang";
+import Loading from '../Loading';
 import './index.scss';
 
 export interface DragVerifyImgProps {
@@ -19,7 +20,7 @@ export interface DragVerifyImgProps {
     /** 移动图 */
     newImage?: string;
     /** Y轴位置 */
-    Y?: number;
+    y?: number;
 
     [name: string]: any;
 }
@@ -29,17 +30,19 @@ export interface DragVerifyProps {
     className?: string;
     /** 样式 */
     style?: React.CSSProperties;
+    /* 图片宽 */
+    width?: number | string;
+    /** 图片高 */
+    height?: number | string;
     /** 刷新 */
     refresh?: any;
     /** 获取图片接口 */
-    getImgInfo: () => (Promise<{ data?: DragVerifyImgProps, err?: any }> | { data?: DragVerifyImgProps, err?: any })
-    /** 提交校验接口 xPos: x轴坐标，imgInfo：图片信息 */
-    verifyData: (xPos: number, imgInfo: DragVerifyImgProps) => (Promise<{ err?: any, data?: any }> | { err?: any, data?: any })
-    /** 完成校验事件
-     * bol: true通过
-     * result: 提交校验事件返回值
+    getImgInfo: () => (Promise<DragVerifyImgProps> | DragVerifyImgProps)
+    /** 提交校验接口 xPos: x轴坐标，imgInfo：图片信息
+     *  true 通过
+     *  false 不通过
      * */
-    finishVerify: (bol: boolean, result: { err?: any, data?: any }) => void;
+    verify: (xPos: number, imgInfo: DragVerifyImgProps) => Promise<boolean> | boolean;
 }
 
 interface ConstDataProps {
@@ -50,14 +53,12 @@ interface ConstDataProps {
     /** 图片信息 */
     imgInfo?: DragVerifyImgProps;
     /** 获取图片接口 */
-    getImgInfo: () => (Promise<{ data?: DragVerifyImgProps, err?: any }> | { data?: DragVerifyImgProps, err?: any })
-    /** 提交校验接口 xPos: x轴坐标，imgInfo：图片信息 */
-    verifyData: (xPos: number, imgInfo: DragVerifyImgProps) => (Promise<{ err?: any, data?: any }> | { err?: any, data?: any })
-    /** 完成校验事件
-     * bol: true通过
-     * result: 提交校验事件返回值
+    getImgInfo: () => (Promise<DragVerifyImgProps> | DragVerifyImgProps)
+    /** 提交校验接口 xPos: x轴坐标，imgInfo：图片信息
+     *  true 通过
+     *  false 不通过
      * */
-    finishVerify: (bol: boolean, result: { err?: any, data?: any }) => void;
+    verify: (xPos: number, imgInfo: DragVerifyImgProps) => (Promise<boolean> | boolean);
     /** 移动图片元素 */
     imgMove?: HTMLDivElement;
     /** 定时器 */
@@ -71,16 +72,18 @@ export const DragVerify: FunctionComponent<DragVerifyProps> = (props: DragVerify
         style,
         refresh,
         getImgInfo,
-        verifyData,
-        finishVerify
+        verify,
+        width,
+        height
     } = props;
     const intl = useFormatMessage('DragVerify', localeJson);
+    const [refreshCom, setRefreshCom] = useState<number>();
+    const [loading, setLoading] = useState<boolean>(false);
     const refDom = useRef<HTMLDivElement>(null);
-    const constData = useRef<ConstDataProps>({getImgInfo, verifyData, finishVerify});
+    const constData = useRef<ConstDataProps>({getImgInfo, verify});
     const prefixCls = $prefixCls + '-drag-verify';
     constData.current.getImgInfo = getImgInfo;
-    constData.current.verifyData = verifyData;
-    constData.current.finishVerify = finishVerify;
+    constData.current.verify = verify;
 
     useEffect(() => {
         reset();
@@ -89,21 +92,21 @@ export const DragVerify: FunctionComponent<DragVerifyProps> = (props: DragVerify
             clearTimeout(constData.current.timerError);
             clearTimeout(constData.current.timerSuccess);
         }
-    }, [refresh])
+    }, [refresh, refreshCom])
 
     /** 获取图片信息 */
     const getImgInfoReq = async () => {
         constData.current.padding = true;
-        const {data, err} = await constData.current.getImgInfo();
-        if (err) return constData.current.padding = false;
-        constData.current.imgInfo = data?.data || {};
+        setLoading(true);
+        const result: DragVerifyImgProps = await constData.current.getImgInfo();
+        constData.current.imgInfo = result;
         initImg();
     }
 
     /** 校验滑块 */
     const sliderPosiCheck = async (x: number, callback: Function) => {
-        const result = await constData.current.verifyData(x, constData.current.verifyData);
-        callback(result || {});
+        const result: boolean = await constData.current.verify(x, constData.current.verify);
+        callback(result);
     }
 
     /** 初始化图片 */
@@ -119,7 +122,9 @@ export const DragVerify: FunctionComponent<DragVerifyProps> = (props: DragVerify
         imgMove.className = 'slider-img-move';
         imgMove.style.display = 'none';
         const sliderImgEle: HTMLDivElement | null = refDom.current.querySelector('.slider-img');
-        if (!sliderImgEle) return;
+        const refreshEle: HTMLDivElement | null = refDom.current.querySelector('.refresh');
+        if (!sliderImgEle || !refreshEle) return;
+        refreshEle.style.display = 'none';
         sliderImgEle.innerHTML = '';
         sliderImgEle.append(imgBg);
         imgBg.onload = () => {
@@ -137,8 +142,10 @@ export const DragVerify: FunctionComponent<DragVerifyProps> = (props: DragVerify
             imgMove.onload = () => {
                 constData.current.padding = false;
                 imgMove.style.display = 'inline-block'; // 必须先显示图片,要不然ie10获取不到图片
+                refreshEle.style.display = 'inline-block';
                 imgMove.width = imgMove.width / constData.current.imgScale!;
-                imgMove.style.top = constData.current.imgInfo?.Y! / constData.current.imgScale! + 'px';
+                imgMove.style.top = constData.current.imgInfo?.y! / constData.current.imgScale! + 'px';
+                setLoading(false);
             }
         }
         registerEvents(imgBg, imgMove);
@@ -180,25 +187,22 @@ export const DragVerify: FunctionComponent<DragVerifyProps> = (props: DragVerify
                 constData.current.padding = true;
                 const X = parseFloat(imgMove.style.left);
                 const handX = X * constData.current.imgScale!
-                sliderPosiCheck(handX, (result: any) => {
-                    const {err} = result;
-                    if (err) {  // 错误
+                sliderPosiCheck(handX, (result: boolean) => {
+                    if (!result) {  // 错误
                         sliderBox.classList.add(prefixCls + '-error');
                         constData.current.timerError = setTimeout(() => {
                             constData.current.padding = false;
                             reset();
                             sliderText.innerHTML = intl({id: 'tryAgain'}); // 再试一次
-                            constData.current.finishVerify(false, result);
                             getImgInfoReq();
                         }, 1000)
                         return;
                     }
                     sliderBox.classList.add(prefixCls + '-success');
-                    constData.current.timerSuccess = setTimeout(() => {
-                        constData.current.padding = false;
+                    /*constData.current.timerSuccess = setTimeout(() => {
+                        //constData.current.padding = false;
                         //sliderBox.classList.remove(prefixCls + '-success');
-                        constData.current.finishVerify(true, result);
-                    }, 1000);
+                    }, 1000);*/
                 })
             }
         }
@@ -219,6 +223,27 @@ export const DragVerify: FunctionComponent<DragVerifyProps> = (props: DragVerify
         if (constData.current.imgMove) constData.current.imgMove.style.left = '0px';
     }
 
+    /* 刷新 */
+    const clickRefresh = () => {
+        setRefreshCom(Math.random());
+    }
+
+    /* 处理标签内容 */
+    const handStyle = () => {
+        const obj: React.CSSProperties = {};
+        if (width) {
+            let widthHand = width;
+            if (typeof width === 'number') widthHand = width + 'px';
+            obj.width = widthHand;
+        }
+        if (height) {
+            let heightHand = height;
+            if (typeof height === 'number') heightHand = height + 'px';
+            obj.height = heightHand;
+        }
+        return obj;
+    }
+
     const makeCls = () => {
         return clsx(
             prefixCls,
@@ -228,8 +253,46 @@ export const DragVerify: FunctionComponent<DragVerifyProps> = (props: DragVerify
 
     return (
         <div className={makeCls()} style={style} ref={refDom}>
+            <svg onClick={clickRefresh} className={'refresh'} width="26.529" height="26.017"
+                viewBox="0 0 26.529 26.017">
+                <defs>
+                    <filter id="a" x="0" y="0" width="26.529" height="17" filterUnits="userSpaceOnUse">
+                        <feOffset dy="1" />
+                        <feGaussianBlur stdDeviation="1" result="b" />
+                        <feFlood />
+                        <feComposite operator="in" in2="b" />
+                        <feComposite in="SourceGraphic" />
+                    </filter>
+                    <filter id="c" x="0" y="9.017" width="26.529" height="17" filterUnits="userSpaceOnUse">
+                        <feOffset dy="1" />
+                        <feGaussianBlur stdDeviation="1" result="d" />
+                        <feFlood />
+                        <feComposite operator="in" in2="d" />
+                        <feComposite in="SourceGraphic" />
+                    </filter>
+                </defs>
+                <g style={{opacity: 0.7, isolation: 'isolate'}} transform="translate(-286.735 -95.991)">
+                    <g transform="translate(288 96)">
+                        <rect style={{fill: 'none'}} width="24" height="24" />
+                    </g>
+                    <g transform="translate(289.735 97.991)">
+                        <g style={{filter: 'url(#a)'}} transform="matrix(1, 0, 0, 1, -3, -2)">
+                            <path style={{fill: '#FFFFFF'}}
+                                d="M577.409,536.791a1,1,0,0,0,1-1A8,8,0,0,1,592.817,531h0c.077.1.149.207.22.312l-1.911-.765a1,1,0,1,0-.743,1.856l3.7,1.483a1,1,0,0,0,1.3-.557l1.482-3.7a1,1,0,1,0-1.857-.744l-.448,1.12c-.048-.067-.093-.137-.143-.2h0a10,10,0,0,0-18.009,5.989A1,1,0,0,0,577.409,536.791Z"
+                                transform="translate(-573.41 -523.79)" />
+                        </g>
+                        <g style={{filter: 'url(#c)'}} transform="matrix(1, 0, 0, 1, -3, -2)">
+                            <path style={{fill: '#FFFFFF'}}
+                                d="M595.938,534.808a1,1,0,0,0-1,1,8,8,0,0,1-14.409,4.79h0c-.076-.1-.148-.206-.219-.312l1.911.765a1,1,0,0,0,.743-1.857l-3.7-1.482a1,1,0,0,0-1.3.557l-1.482,3.7a1,1,0,0,0,1.856.743l.449-1.12c.047.067.093.136.142.2h0a10,10,0,0,0,18.009-5.989A1,1,0,0,0,595.938,534.808Z"
+                                transform="translate(-573.41 -523.79)" />
+                        </g>
+                    </g>
+                </g>
+            </svg>
             {/* 滑块图片 */}
-            <div className="slider-img"></div>
+            <div className="slider-img" style={handStyle()}>
+
+            </div>
             {/* 滑块 */}
             <div className="slider-move">
                 <div className="slider-move-bg"></div>
@@ -243,6 +306,7 @@ export const DragVerify: FunctionComponent<DragVerifyProps> = (props: DragVerify
                 {/* 向右滑动填充拼图 / 再试一次 */}
                 <span className="slider-move-text">{intl({id: 'swipe'})}</span>
             </div>
+            {loading && <Loading />}
         </div>
     )
 }
