@@ -50,7 +50,7 @@ const onClose = () => {
 </Button>
 <Drawer onClose={onClose}
         open={open}
-        title={'标题'}
+        title={'标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏'}
         onOk={onClose}
         onCancel={onClose}
         // extra={<>操作栏</>}

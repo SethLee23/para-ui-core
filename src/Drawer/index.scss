@@ -101,7 +101,15 @@
         justify-content: space-between;
       }
 
+      .drawer-header-title-ellipsis {
+       overflow: hidden;
+      }
+
       .drawer-header-extra {
+        margin-left: 30px;
+        flex-shrink: 0;
+        white-space: nowrap;
+        text-align: right;
         button + button {
           margin-left: 16px;
         }

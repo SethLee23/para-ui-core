@@ -49,6 +49,9 @@ export * from './DatePicker';
 export { default as Desktop } from './Desktop';
 export * from './Desktop';
 
+export { default as DragVerify } from './DragVerify';
+export * from './DragVerify';
+
 export { default as Drawer } from './Drawer';
 export * from './Drawer';
 

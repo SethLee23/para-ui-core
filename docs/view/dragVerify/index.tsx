@@ -18,19 +18,14 @@ const ParaDragVerify: FunctionComponent = () => {
             url: '/slider',
             ctx: 'demo'
         })
-        return result;
+        return result.data.data;
     }
 
     // 校验滑块位置是否正确，实际应该是请求接口判断
-    const verifyData = () => {
+    const verify = () => {
         count++;
-        if (count === 3) return {data: {token: '校验成功'}};
-        return {err: true}
-    }
-
-    // 校验成功回调
-    const finishVerify = (bol: boolean, result: any) => {
-        console.log(bol, result);
+        if (count === 3) return true;
+        return false;
     }
 
     return (
@@ -42,7 +37,7 @@ const ParaDragVerify: FunctionComponent = () => {
                 description={'基本。'}
             >
                 <div style={{width: '300px'}}>
-                    <DragVerify getImgInfo={getImgInfo} verifyData={verifyData} finishVerify={finishVerify} />
+                    <DragVerify getImgInfo={getImgInfo} verify={verify} />
                 </div>
             </CodeBox>
             <APITable data={apiData} />

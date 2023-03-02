@@ -12,6 +12,7 @@ import Button from "../Button";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import {$prefixCls} from "../GlobalContext/constant";
+import AutoTips from "../AutoTips";
 import './index.scss';
 
 //drawer 抽屉
@@ -44,7 +45,7 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
     React.useEffect(() => {
         return () => {
             // 销毁时销毁timer
-            if(!timerRef.current) return
+            if (!timerRef.current) return
             clearTimeout(timerRef.current)
             timerRef.current = null
         }
@@ -88,26 +89,37 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
         onCancel?.();
     };
 
+    const handleTitle = (title: string | React.ReactNode) => {
+        if (typeof title === 'string') {
+            return (
+                <div className={'drawer-header-title drawer-header-title-ellipsis'}>
+                    <AutoTips>{title}</AutoTips>
+                </div>
+            )
+        }
+        return <div className={'drawer-header-title'}>{title}</div>
+    }
+
     //标题节点
     const titleNode = (
         <div className={'drawer-body-header'}>
-            <div className={'drawer-header-title'}>{title}</div>
+            <>{handleTitle(title)}</>
             {
                 showExtra && <>
                     <div className={'drawer-header-extra'}>
                         {
                             extra || <>
                                 <Button variant="outlined"
-                                    size="medium"
-                                    onClick={handleCancel}
-                                    {...cancelButtonProps}
+                                        size="medium"
+                                        onClick={handleCancel}
+                                        {...cancelButtonProps}
                                 >
                                     {intl({id: 'cancel'})}
                                 </Button>
                                 <Button variant="contained"
-                                    size="medium"
-                                    onClick={handleOk}
-                                    {...okButtonProps}
+                                        size="medium"
+                                        onClick={handleOk}
+                                        {...okButtonProps}
                                 >
                                     {intl({id: 'ok'})}
                                 </Button>

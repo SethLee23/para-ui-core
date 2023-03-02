@@ -85,7 +85,7 @@ const ParaDrawer: FunctionComponent = () => {
                 </Button>
                 <Drawer onClose={onCloseWithTitle}
                     open={vTitle}
-                    title={'标题'}
+                    title={'标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏'}
                     onOk={onCloseWithTitle}
                     onCancel={onCloseWithTitle}
                     destroyOnClose={true}
@@ -111,6 +111,8 @@ const ParaDrawer: FunctionComponent = () => {
                         style={{position: 'absolute'}}
                         destroyOnClose={true}
                         width={300}
+                        onOk={onCloseWithTitle}
+                        onCancel={onCloseWithTitle}
                     >
                         <section style={{padding: 24}}>
                             <p>Some contents...</p>
@@ -129,7 +131,8 @@ const ParaDrawer: FunctionComponent = () => {
                         showExtra={false}
                         width={620}
                         onClose={onFirstClose}
-                        open={firstLevel}>
+                        open={firstLevel}
+                    >
                         <Button onClick={showSecondDrawer}>
                             Open second drawer
                         </Button>

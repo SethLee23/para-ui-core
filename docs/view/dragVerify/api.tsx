@@ -22,19 +22,24 @@ const apiData: RowsData = [
         type: 'any'
     },
     {
+        name: 'width',
+        desc: '图片的宽度',
+        type: 'number | string'
+    },
+    {
+        name: 'height',
+        desc: '图片的高度',
+        type: 'number | string'
+    },
+    {
         name: 'getImgInfo',
         desc: '获取图片接口',
-        type: '() => (Promise<{ data?: DragVerifyImgProps, err?: any }> | { data?: DragVerifyImgProps, err?: any })'
+        type: '() => (Promise<DragVerifyImgProps> | DragVerifyImgProps)'
     },
     {
-        name: 'verifyData',
+        name: 'verify',
         desc: '提交校验接口 xPos: x轴坐标，imgInfo：图片信息',
-        type: '(xPos: number, imgInfo: DragVerifyImgProps) => (Promise<{ err?: any, data?: any }> | { err?: any, data?: any })'
-    },
-    {
-        name: 'finishVerify',
-        desc: '完成校验事件 bol: true通过 result: 提交校验事件返回值',
-        type: '(bol: boolean, result: { err?: any, data?: any }) => void'
+        type: '(xPos: number, imgInfo: DragVerifyImgProps) => (Promise<boolean> | boolean)'
     }
 ];
 export default apiData;
