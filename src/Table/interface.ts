@@ -28,6 +28,15 @@ export type ExpandableStatus = 'develop' | 'retract' | undefined; // 展开 / �
 /** 对齐方式 */
 export type AlignType = 'left' | 'center' | 'right';
 
+export interface FilterEnumsProps {
+    /** 显示名 */
+    displayName?: ReactNode;
+    /** 值 */
+    value?: any;
+
+    [name: string]: any;
+}
+
 /** 渲染数据参数 */
 export interface HeadDataProps {
     /** 样式class */
@@ -64,7 +73,7 @@ export interface HeadDataProps {
         setFilter: (selectFilter: { [name: string]: any[] }) => void;
     }) => ReactNode;
     /** 枚举 */
-    enums?: any[];
+    enums?: FilterEnumsProps[];
     /** 是否显示字段 */
     selected?: boolean;
     /** 滚动定位方向, 必须配合width使用 */
