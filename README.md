@@ -2,6 +2,8 @@
 
      para-ui/core@3.0.43 发布
         【穿梭框-Transfer】修复穿梭框搜索框内数据未变更，搜索不到数据问题
+        【表格-Table】新增onError,onSort方法
+        【按钮-SplitButton】新增popperStyle, popperClassName, getPopupContainer参数
 
 ## 版本: 3.0.42
 
