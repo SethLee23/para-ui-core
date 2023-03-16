@@ -69,6 +69,8 @@ export interface SplitButtonProps {
     optionRender?: (option: Option) => React.ReactNode;
     /** 图标按钮 */
     iconButton?: boolean;
+    /** 浮层渲染容器，默认body */
+    getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
 }
 
 //分体式按钮
@@ -83,7 +85,10 @@ export default function SplitButton(props: SplitButtonProps) {
         optionRender,
         placement = 'bottomRight',
         buttonProps,
-        iconButton = false
+        iconButton = false,
+        popperStyle,
+        popperClassName = '',
+        getPopupContainer,
     } = props;
 
     const intl = useFormatMessage('Button', localeJson);
@@ -183,7 +188,7 @@ export default function SplitButton(props: SplitButtonProps) {
 
     return (
         <div className={clsx(`${$prefixCls}-button-split`, className)} style={style}>
-            <Dropdown overlay={renderButtonList()} placement={placement}>
+            <Dropdown overlay={renderButtonList()} placement={placement} overlayStyle={popperStyle} overlayClassName={popperClassName} getPopupContainer={getPopupContainer}>
                 {renderButton()}
             </Dropdown>
         </div>
