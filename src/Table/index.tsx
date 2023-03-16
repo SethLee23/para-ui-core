@@ -73,6 +73,11 @@ interface TableConstDataProps {
     filterSearchCallback?: (item: any, condition: { search?: any, filter?: any }) => boolean;
     /** 判断组件是否销毁 */
     isDestroy?: boolean;
+    /** 接口错误回调
+     * 返回true,走组件内部错误处理
+     * 不返回或者返回false，走外部逻辑
+     * */
+    onError?: (err: any) => (Promise<boolean | void> | (boolean | void));
 }
 
 const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
@@ -144,7 +149,9 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         filterSearchCallback,
         onClickRow,
         rowClassMapping,
-        getPopupContainer
+        getPopupContainer,
+        onSort,
+        onError
     } = props;
     const intl = useFormatMessage('Table', localeJson);
     const dayNum: number = props.expirationTime ? (props.expirationTime === 0 ? 100000000 : props.expirationTime) : 7; // 过期天数
@@ -188,6 +195,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     constData.current.data = data;
     constData.current.searchKeyName = searchKeyName;
     constData.current.filterSearchCallback = filterSearchCallback;
+    constData.current.onError = onError;
 
     useEffect(() => {
         window.addEventListener('resize', changeResize);
@@ -796,8 +804,13 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         if (constData.current.isDestroy) return;
         if (err) {
             if (props.loading === undefined) setLoadState(false);
-            // cancel的接口不清除上次展示的数据
+            // cancel的接口 不清除上次展示的数据
             if (!err.__CANCEL__) {
+                let onErrorFlag: boolean | void = false;
+                if (constData.current.onError) {
+                    onErrorFlag = await constData.current.onError(err);
+                }
+                if (!onErrorFlag) return;
                 setRowData([]);
                 setTotal(0);
                 setRowDataJson({});
@@ -962,6 +975,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         setOrderTypeArr(orderTypeArrHand);
         constData.current.orderFieldArr = orderFieldArrHand;
         constData.current.orderTypeArr = orderTypeArrHand;
+        // 只试用与本地数据
+        if (onSort) onSort({orderField: orderFieldArrHand, orderType: orderTypeArrHand});
         if (constData.current.loadMoreUrl) {
             constData.current.historyData = [];
             handPage(1);
@@ -1153,7 +1168,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     }, [totalDataJson, showColumns, rowKey, rowData, checkJson, disabledJson, orderTypeArr,
         orderFieldArr, sortTable, filter, expandable, check, headSelectStatus, radio, align, showHeadList,
         headDataCom, selectFilterCom, operate, onClickColumns, sortTableRadio, fixedTable, posFixed, beyondText, fixedColumn,
-        lineWidth, dragColumn, headDataConfig, getPopupContainer])
+        lineWidth, dragColumn, headDataConfig, getPopupContainer, onSort])
 
     // 表格内容memo
     const TableBodyMemo = useMemo(() => {

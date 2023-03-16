@@ -341,6 +341,16 @@ const apiData: RowsData = [
         type: '(a: any[], b?: any) => void'
     },
     {
+        name: 'onSort',
+        desc: '排序事件（一般用于本地数据）',
+        type: 'data: { orderField?: string[], orderType: OrderType[] }'
+    },
+    {
+        name: 'onError',
+        desc: '接口错误回调,返回true,走组件内部错误处理',
+        type: '(err: any) => (Promise<boolean | void> | (boolean | void))'
+    },
+    {
         name: 'filterSearchCallback',
         desc: '本地搜索过滤事件回调 true符合条件,false过滤数据',
         type: '(item: any, condition: { search?: any, filter?: any }) => boolean'

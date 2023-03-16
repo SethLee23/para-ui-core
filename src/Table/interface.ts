@@ -288,6 +288,16 @@ export interface TableProps extends TableHeadBodyPublicProps {
     filterSearchCallback?: (item: any, condition: { search?: any, filter?: any }) => boolean;
     /** 下拉框弹窗内容 */
     getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
+    /** 排序（注：只试用与本地数据）
+     * orderField: 排序字段
+     * orderType: 排序类型
+     * */
+    onSort?: (data: { orderField?: string[], orderType: OrderType[] }) => void;
+    /** 接口错误回调
+     * 返回true,走组件内部错误处理
+     * 不返回或者返回false，走外部逻辑
+     * */
+    onError?: (err: any) => (Promise<boolean | void> | (boolean | void));
 
     [key: string]: any;
 }
