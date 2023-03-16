@@ -2,7 +2,7 @@
 
      para-ui/core@3.0.43 发布
         【穿梭框-Transfer】修复穿梭框搜索框内数据未变更，搜索不到数据问题
-        【SplitButton】新增popperStyle, popperClassName, getPopupContainer参数
+        【按钮-SplitButton】新增popperStyle, popperClassName, getPopupContainer参数
 
 ## 版本: 3.0.42
 
