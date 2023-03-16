@@ -12,7 +12,7 @@ import Checkbox from '../Checkbox';
 import Button from '../Button';
 import AutoTips from '../AutoTips';
 import {TableHeadProps} from './tableHeadInterface';
-import {HeadDataProps} from './interface';
+import {FilterEnumsProps, HeadDataProps} from './interface';
 import {DeepClone} from '@paraview/lib';
 import Screen from '@para-ui/icons/ScreenF';
 import SolidArrowUp from '@para-ui/icons/UpTriangleF';
@@ -175,7 +175,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     }
 
     // 点击过滤
-    const clickFilter = (item: any) => () => {
+    const clickFilter = (item: FilterEnumsProps) => () => {
         const name: string = filterHead.name;
         let filterValue: any[] = DeepClone(selectFilterCom[name] || []);
         const index: number = filterValue.indexOf(item.value);
@@ -347,7 +347,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 <div className="filter-select-box">
                     {
                         (() => {
-                            const arr: any[] = filterHead.enums || [];
+                            const arr: FilterEnumsProps[] = filterHead.enums || [];
                             return arr.map((item: any, index: number) => {
                                 const checked: boolean = filterValue.indexOf(item.value) !== -1;
                                 return (
