@@ -262,6 +262,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     // 设置总数对象
     useEffect(() => {
         if (data) {
+            constData.current.historyData = [];
             const dataHand = handLocalData();
             const handTotalDataJson = ArrayToObject(rowKey, dataHand);
             setTotalDataJson(handTotalDataJson);
@@ -275,6 +276,13 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         handPage(1);
         constData.current.historyData = [];
     }, [search, url])
+
+    useEffect(() => {
+        if (constData.current.loadMoreUrl) {
+            constData.current.historyData = [];
+        }
+        handPage(1);
+    }, [refresh])
 
     // 表格数据获取赋值
     useEffect(() => {
@@ -300,7 +308,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     }
                 }
                 if (selectFilterCom && Object.keys(selectFilterCom).length > 0) {
-                    postBody.filter = handFilterReq();
+                    const filterValue = handFilterReq();
+                    if (Object.keys(filterValue).length > 0) postBody.filter = filterValue;
                 }
                 if (constData.current.search) {
                     if (typeof constData.current.search === 'object') {
@@ -346,7 +355,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 if (props.loading === undefined) setLoadState(false);
             }
         }, 50)
-    }, [refresh, refreshCom])
+    }, [refreshCom])
 
     // 单选赋值默认值
     useEffect(() => {
@@ -418,6 +427,22 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         tableBoxScroll({target: containerRef.current})
     })
 
+    /** 设置size */
+    const handSize = (num: number) => {
+        constData.current.size = num;
+        setSizeCom(num);
+        setRefreshCom(Math.random());
+    }
+
+    /**
+     * 处理page
+     * */
+    const handPage = (num: number) => {
+        constData.current.page = num;
+        setPageCom(num);
+        setRefreshCom(Math.random());
+    }
+
     /** 处理本地data */
     const handLocalData = () => {
         let dataT: any = [];
@@ -481,13 +506,6 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             return true;
         }
         return false;
-    }
-
-    /** 设置size */
-    const handSize = (num: number) => {
-        constData.current.size = num;
-        setSizeCom(num);
-        setRefreshCom(Math.random());
     }
 
     /** 本地显示列key */
@@ -783,6 +801,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         for (let i = 0, l = arr.length; i < l; i++) {
             const name: string = arr[i];
             const itemValue: any[] = selectFilterCom[name];
+            if (itemValue.length === 0) continue; // 未选择的过滤项不参与请求
             const item = headDataJson[name];
             if (item && item.filterRadio) {
                 json[name] = itemValue[0]
@@ -897,15 +916,6 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         if (url) {
             setTotalDataJson({...totalDataJson, ...handDataJson});
         }
-    }
-
-    /**
-     * 处理page
-     * */
-    const handPage = (num: number) => {
-        constData.current.page = num;
-        setPageCom(num);
-        setRefreshCom(Math.random());
     }
 
     /**
