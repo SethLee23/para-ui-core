@@ -57,6 +57,8 @@ export interface SearchProps {
     onClear?: () => void;
     /** 回车事件 */
     onEnter?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+
+    [name: string]: any;
 }
 
 export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
@@ -83,7 +85,8 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
         onClickBtn,
         onClickRightIcon,
         onEnter,
-        onClear
+        onClear,
+        otherProps
     } = props;
     const [valueCom, setValueCom] = useState<string>('');
 
@@ -197,7 +200,7 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
     return (
         <div className={handClass()} style={style}>
             <TextField
-                className='search-text-field'
+                className="search-text-field"
                 size={size}
                 placeholder={placeholder}
                 value={handValue()}
@@ -210,9 +213,11 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
                 onKeydown={onKeydown}
                 onKeyUp={onKeyUp}
                 onEnter={onEnter}
+                autoComplete="new-password"
                 addonAfter={buttonDom()}
                 allowClear={allowClear}
                 onClear={onClear}
+                {...otherProps}
             />
             {
                 showBtn && btnType === 'outside' && <Button
