@@ -74,6 +74,7 @@ interface ConstDataProps {
 
 //下拉选择器
 const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
+    const intl = useFormatMessage('SelectorPicker', localeJson);
     const {
         className,
         label,
@@ -87,7 +88,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         size = 'large',
         disabled = false,
         style,
-        placeholder = '请选择',
+        placeholder = intl('select'),
         multiple = false,
         allowClear = false,
         overLine = false,
@@ -98,7 +99,6 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         morePopoverClassName,
         getPopupContainer
     } = props;
-    const intl = useFormatMessage('Selector', localeJson);
     const fieldConfigHand: SelectorFieldConfigProps = handFieldConfig(props.selectorProps?.fieldConfig, props.selectorProps?.rowKey || 'key'); // 字段配置,对应数据字段
     const selectorFieldConfigHand: SelectorFieldConfigProps = {...fieldConfigHand, ...props.selectorProps?.backDataFieldConfig}; // 选中值字段配置,对应数据字段
     const [valueCom, setValueCom] = useState<Record<string, any>[] | Record<string, any>>(!defaultValue ? [] : defaultValue);
