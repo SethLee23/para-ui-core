@@ -74,7 +74,7 @@ interface ConstDataProps {
 
 //下拉选择器
 const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
-    const intl = useFormatMessage('Selector', localeJson);
+    const intl = useFormatMessage('SelectorPicker', localeJson);
     const {
         className,
         label,
