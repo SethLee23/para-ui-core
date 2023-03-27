@@ -2,6 +2,7 @@
 
      para-ui/core@3.0.45 发布
         【下拉选择器-SelectPicker】默认国际化placeholder
+        【表单-Form】disOnlySpace默认设置为true
 
 ## 版本: 3.0.44
 
