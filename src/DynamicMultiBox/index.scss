@@ -1,0 +1,227 @@
+@import "../Styles/theme";
+.#{$prefixCls}-dynamic-multi-box {
+  width: 100%;
+  .multi-value-content {
+    width: 100%;
+    position: relative;
+    overflow-x: auto;
+
+    .title-config {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      .title-config-row{
+        display: flex;
+        flex: 1;
+        align-items: center;
+        .title-config-row-item{
+          display: flex;
+          align-items: center;
+          flex: 1;
+          min-width: 180px;
+          margin-right: 12px;
+        }
+        .row-form-switch {
+          flex: 0;
+          min-width: 80px;
+          align-items: center;
+        }
+      }
+
+      .filter-panel{
+        width: 36px;
+        height: 36px;
+        padding: 6px;
+        svg {
+          font-size: 24px;
+          color: $D2;
+          cursor: pointer;
+          &:hover {
+            color: $A5;
+          }
+        }
+      }
+    }
+    .operator-column-40 {
+      width: 40px;
+      display: flex;
+      align-items: center;
+      .operator-column-icon-panel {
+        width: 36px;
+        height: 36px;
+        padding: 6px;
+        cursor: pointer;
+        svg {
+          font-size: 24px;
+          color: $D2;
+          &:hover{
+            color: $A5;
+          }
+        }
+      }
+      .operator-column-icon {
+        width: 36px;
+        height: 36px;
+        padding: 6px;
+        cursor: pointer;
+        svg {
+          font-size: 24px;
+          color: $D2;
+        }
+        &:hover {
+          background: $B8;
+          border-radius: 4px;
+          svg {
+            color: $A5;
+          }
+        }
+      }
+      .hidden-icon {
+        display: none;
+      }
+
+      .center-line {
+        width: 1px;
+        height: 12px;
+        border: 1px solid $B6;
+        margin: 0 3px;
+      }
+
+      .blank-block {
+        width: 44px;
+      }
+
+    }
+
+    .operator-column-80 {
+      width: 80px;
+    }
+
+    .content-row-form {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      height: 56px;
+
+      .form-item {
+        display: flex;
+        align-items: flex-start;
+        flex: 1;
+        min-width: 180px;
+        margin-right: 12px;
+      }
+      .row-form-switch {
+        flex: 0;
+        box-sizing: content-box;
+        align-items: center;
+        height: 36px;
+        min-width: 80px;
+      }
+    }
+
+  }
+  .add-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 36px;
+    background: $B8;
+    border: 1px dashed $B6;
+    border-radius: 4px;
+    .text {
+      font-size: 14px;
+      margin-left: 8px;
+    }
+  }
+
+  .multi-value-add-button-top-20 {
+    margin-top: 20px;
+  }
+  .normal-button {
+    cursor: pointer;
+    .text {
+      color: $A5;
+    }
+    &:hover {
+      background: $B5;
+      border: 1px dashed $B3;
+    }
+  }
+  .disabled-add {
+    .text {
+      color: $D3;
+    }
+    svg {
+      color: $D3;
+    }
+  }
+  .#{$prefixCls}-comboselect,
+  .#{$prefixCls}-picker-wrapper{
+    width: 100%;
+  }
+
+
+  .multi-value-switch {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    .switch-text {
+      color: $D3;
+      margin-right: 4px;
+      overflow: hidden;
+    }
+    .switch {
+      flex: 1;
+    }
+  }
+}
+
+.#{$prefixCls}-dynamic-multi-box-popover {
+  .filter-config {
+    width: 200px;
+    max-height: 300px;
+    padding-top: 16px;
+    overflow-y: auto;
+    .check-list {
+      padding: 0 12px;
+      overflow-y: auto;
+      .title {
+        font-size: 12px;
+        color: $D3;
+        margin-bottom: 12px;
+      }
+
+      .#{$prefixCls}-check-box {
+        margin-bottom: 22px;
+
+        &:last-child{
+          margin-bottom: 22px;
+        }
+      }
+    }
+
+    .restore-default {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: sticky;
+      width: 100%;
+      left: 0;
+      bottom: 0;
+      top: -2px;
+      height: 44px;
+      color: $A5;
+      cursor: pointer;
+      border-top: 1px solid $B8;
+      background-color: #fff;
+    }
+  }
+  .no-other-property {
+    width: 200px;
+    padding: 16px 0;
+    text-align: center;
+    font-size: 12px;
+    color: $D3;
+  }
+}

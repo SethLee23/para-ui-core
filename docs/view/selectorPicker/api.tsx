@@ -67,9 +67,9 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
-        name: 'maxCount',
-        desc: '最大显示tag数',
-        type: `number`,
+        name: 'overLine',
+        desc: '超出换行',
+        type: `boolean`,
     },
     {
         name: 'allowClear',
@@ -106,6 +106,11 @@ const apiData: RowsData = [
         name: 'selectorProps',
         desc: '选择器属性，参考Selector组件属性',
         type: `Omit<SelectorProps, 'layout' | 'disabled' | 'value' | 'defaultValue' | 'disabled' | 'onChange' | 'selectMode'>;`
+    },
+    {
+        name: 'morePopoverClassName',
+        desc: '选更多className',
+        type: `string`
     },
 ];
 

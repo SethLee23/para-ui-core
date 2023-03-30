@@ -117,7 +117,7 @@ const handleVisibleChange = (vis: boolean) => {
 
 <Popover
     content={
-        <div style={{width: '200px', padding: '15px'}}>
+        <div style={{width: '200px', padding: '16px 24px'}}>
             <a onClick={hide} style={{color: '#3666d6', cursor: 'pointer'}}>Close</a>
         </div>
     }

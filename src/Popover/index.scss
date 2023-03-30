@@ -41,12 +41,14 @@
   }
 
   & .#{$rcPrefixCls}-popover-title {
-    min-height: 32px;
     margin: 0;
-    padding: 4px 16px;
+    padding: 0 24px;
     color: $D1;
-    font-weight: $normal;
+    font-weight: $bold;
     border-bottom: 1px solid #f0f0f0;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
   }
 
   & .#{$rcPrefixCls}-popover-inner-content {

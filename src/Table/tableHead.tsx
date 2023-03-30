@@ -49,7 +49,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         lineWidth,
         dragColumn,
         changeColumnWidth,
-        headDataConfig
+        headDataConfig,
+        getPopupContainer
     } = props;
     const [indeterminate, setIndeterminate] = useState<boolean>(false); // 半选中
     const [checked, setChecked] = useState<boolean>(false); // 选中
@@ -336,7 +337,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         if (filterHead.filterRender) { // 自定义渲染过滤
             return filterHead.filterRender({
                 filterValue,
-                selectFilterCom,
+                selectFilter: selectFilterCom,
                 filterHead,
                 setFilter: filterCustomConfirm
             });
@@ -459,6 +460,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                             content={filterPopoverContent()}
                             onVisibleChange={clickHideFilter}
                             overlayClassName={str}
+                            getPopupContainer={getPopupContainer ? getPopupContainer : () => document.body}
                         >
                             <div className={handCellClass(headCell)}>
                                 <div className="table-header-title">
@@ -499,7 +501,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             })
         )
     }, [headData, sortTable, filter, orderFieldArr, orderTypeArr, align, filterHead, selectFilterCom,
-        beyondText, selectFilter, fixedColumn, lineWidth, dragColumn, changeColumnWidth, headDataConfig])
+        beyondText, selectFilter, fixedColumn, lineWidth, dragColumn, changeColumnWidth, headDataConfig, getPopupContainer])
 
     // 操作栏memo
     const TableOperateMemo = useMemo(() => {
@@ -601,6 +603,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     content={showListContent()}
                     onVisibleChange={clickHideColums}
                     overlayClassName={`${$prefixCls}-table-show-colums-popover ${$prefixCls}-scrollbar-small`}
+                    getPopupContainer={getPopupContainer ? getPopupContainer : () => document.body}
                 >
                     <TableCell
                         align="center"
@@ -615,7 +618,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 </Popover>
             )
         )
-    }, [showColumns, posFixed, operate, anchorElColums, showList, headDataJson])
+    }, [showColumns, posFixed, operate, anchorElColums, showList, headDataJson, getPopupContainer])
 
     // 处理class
     const handClass = (): string => {

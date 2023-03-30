@@ -39,6 +39,16 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
     const intl = useFormatMessage('Drawer', localeJson);
     const [, setRefresh] = React.useState<number>(0);
     const destroyCloseRef = React.useRef<boolean>(false); //销毁标识
+    const timerRef = React.useRef<NodeJS.Timeout | null>()
+
+    React.useEffect(() => {
+        return () => {
+            // 销毁时销毁timer
+            if(!timerRef.current) return
+            clearTimeout(timerRef.current)
+            timerRef.current = null
+        }
+    }, [])
 
     //设置drawer width、height
     const getOffsetStyle = () => {
@@ -88,16 +98,16 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
                         {
                             extra || <>
                                 <Button variant="outlined"
-                                        size="medium"
-                                        onClick={handleCancel}
-                                        {...cancelButtonProps}
+                                    size="medium"
+                                    onClick={handleCancel}
+                                    {...cancelButtonProps}
                                 >
                                     {intl({id: 'cancel'})}
                                 </Button>
                                 <Button variant="contained"
-                                        size="medium"
-                                        onClick={handleOk}
-                                        {...okButtonProps}
+                                    size="medium"
+                                    onClick={handleOk}
+                                    {...okButtonProps}
                                 >
                                     {intl({id: 'ok'})}
                                 </Button>
@@ -155,7 +165,9 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
                     destroyCloseRef.current = false;
                 } else if (destroyOnClose) {
                     destroyCloseRef.current = true;
-                    setRefresh(Math.random());
+                    timerRef.current = setTimeout(() => {
+                        setRefresh(Math.random());
+                    }, 300)
                 }
                 afterVisibleChange?.(open);
             }}

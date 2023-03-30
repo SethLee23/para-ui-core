@@ -35,7 +35,7 @@ export interface HeadDataProps {
     /** 数据属性 */
     name?: string;
     /** 显示名 */
-    label?: string;
+    label?: ReactNode;
     /** 是否拖拽列 */
     drag?: boolean;
     /** 是否排序 */
@@ -277,6 +277,8 @@ export interface TableProps extends TableHeadBodyPublicProps {
      *  filter: 过滤条件
      */
     filterSearchCallback?: (item: any, condition: { search?: any, filter?: any }) => boolean;
+    /** 下拉框弹窗内容 */
+    getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
 
     [key: string]: any;
 }
