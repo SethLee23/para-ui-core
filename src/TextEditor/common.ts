@@ -71,5 +71,5 @@ export const TOOL_BAR_CONFIG = [
   "undo",
   "redo",
   "|",
-  "fullscreen",
+  "fullScreen",
 ];
