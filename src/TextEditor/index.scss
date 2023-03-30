@@ -2,6 +2,10 @@
 
 .#{$prefixCls}-text-editor {
 
+  .w-e-full-screen-container {
+    z-index: 1000;
+  }
+
   .text-editor-content {
     border: 1px solid $B6;
     border-radius: $radius;
@@ -19,6 +23,12 @@
         cursor: not-allowed;
       }
 
+    }
+  }
+
+  .preview-mode {
+    &>div:nth-child(1) {
+      border-bottom: none;
     }
   }
 }
