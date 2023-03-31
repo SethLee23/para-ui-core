@@ -4,6 +4,7 @@
         【下拉选择器-SelectPicker】默认国际化placeholder
         【表单-Form】disOnlySpace默认设置为true
         【动态多值框-DynamicMultiBox】修改标题不对齐问题
+        【下拉框-Select】修改自定义搜索错误
 
 ## 版本: 3.0.44
 
