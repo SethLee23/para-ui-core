@@ -7,7 +7,6 @@ import React, {FunctionComponent, useRef, useState, useEffect} from 'react';
 import {AutoTipsProps} from "./index";
 import {$prefixCls} from "../GlobalContext/constant";
 import Tooltip from "../Tooltip";
-import {isIE} from "@paraview/lib";
 
 const AutoTipsMultiline: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
     const {
@@ -28,32 +27,7 @@ const AutoTipsMultiline: FunctionComponent<AutoTipsProps> = (props: AutoTipsProp
 
     // 鼠标移入事件
     const mouseHover = () => {
-        /*let val: any = '';
-        const tipsEle = tipsElm.current;
-        const tipsEleRect = tipsEle.getBoundingClientRect();
-        const textEleRect = textElm.current.getBoundingClientRect();
-        if (tipsElm.current) {
-            if (isIE()) {
-                if (tipsEleRect.width > textEleRect.width) {
-                    if (tips) {
-                        val = tips;
-                    } else {
-                        val = beyondText ? tipsEle.innerText : children;
-                    }
-                }
-            } else {
-                // mac：safari,firefox,chrome
-                // windows: firefox,chrome
-                if (textEleRect.width > tipsEleRect.width) {
-                    if (tips) {
-                        val = tips;
-                    } else {
-                        val = beyondText ? tipsEle.innerText : children;
-                    }
-                }
-            }
-        }
-        setTTips(val);*/
+
     }
 
     // 判断浏览器是否是safari

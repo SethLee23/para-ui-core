@@ -7,7 +7,6 @@ import React, {FunctionComponent, useRef, useState, useEffect} from 'react';
 import Tooltip from '../Tooltip';
 import {$prefixCls} from '../GlobalContext/constant';
 import {isIE} from '@paraview/lib';
-import AutoTipsMultiline from "./autoTipsMultiline";
 import './index.scss';
 
 export interface AutoTipsProps {
@@ -27,10 +26,6 @@ export interface AutoTipsProps {
     tipMaxWidth?: number | string;
     /** interactive */
     interactive?: boolean;
-    /**
-     * 行数,默认为1
-     * */
-    line?: number;
     /** 内容
      *  单行不限制类型
      *  多行限制为string
@@ -50,16 +45,8 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
         beyondText = true,
         interactive = true,
         tipMaxWidth,
-        line = 1,
         style
     } = props;
-    if (line > 1) {
-        return (
-            <AutoTipsMultiline
-                {...props}
-            />
-        )
-    }
     const tipsElm: any = useRef<any>();
     const textElm: any = useRef<any>();
     const [tTips, setTTips] = useState<React.ReactNode>('');
