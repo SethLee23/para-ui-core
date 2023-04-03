@@ -138,7 +138,7 @@ function App(props: IProps) {
             Pagination: {
                 total: 'Total {total}',
                 linePerPage: 'Lines per page',
-                currentPage: 'Current page {CurrentPage}',
+                currentPage: 'Current page {currentPage}',
                 jumpTo: 'Jump to',
                 page: 'page'
             },

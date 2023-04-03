@@ -26,6 +26,10 @@ export interface AutoTipsProps {
     tipMaxWidth?: number | string;
     /** interactive */
     interactive?: boolean;
+    /** 内容
+     *  单行不限制类型
+     *  多行限制为string
+     * */
     children?: any;
 
     [name: string]: any;

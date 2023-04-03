@@ -59,7 +59,8 @@ const apiData: RowsData = [
     {
         name: 'disOnlySpace',
         desc: '是否启用必填框，不允许输入纯空格',
-        type: 'boolean'
+        type: 'boolean',
+        default: 'true'
     },
     {
         name: 'requiredElement',

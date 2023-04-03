@@ -212,7 +212,7 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
                     <Label required={singleTitle?.required} label={singleTitle?.label}/>
                 ) : null
             }
-            <div className={`operator-column-40 ${isSort ? 'operator-column-80': ''}`}>
+            <div className={`operator-column-40 ${isSort && valueList?.length > 1 ? 'operator-column-80': ''}`}>
                 {isSort && <div className={'blank-block'}/>}
                 {isFilter && <Popover
                     placement={'bottom-end'}
