@@ -185,7 +185,7 @@ const Form: FC<FormProps> = (props) => {
         helperTextProps,
         form,
         labelWidth = 60,
-        disOnlySpace
+        disOnlySpace = true
     } = props;
     const frstBackData = React.useRef(backData && DeepClone(backData) || {});
     const firstConfigList = React.useRef(configList);

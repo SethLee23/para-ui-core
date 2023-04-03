@@ -184,6 +184,13 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
   // 强制更新ToolBar变量
   const [toolBarKey, setToolBarKey] = useState<string>(UUID);
 
+  // 是否是预览模式
+  const [isPreview, setIsPreview] = useState<boolean>(false);
+
+  useEffect(() => {
+    setIsPreview(toolbarKeys.length < 1)
+  },[toolbarKeys])
+
   /** 聚焦 */
   const onFocusCom = (editor: IDomEditor) => {
     onFocus && onFocus(editor);
@@ -343,7 +350,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
   return (
     <div className={handClass()} style={style}>
       {labelMemo}
-      <div className='text-editor-content'>
+      <div className={`text-editor-content ${isPreview?"preview-mode":""}`}>
         {<Toolbar
           editor={editor}
           defaultConfig={toolbarConfig}

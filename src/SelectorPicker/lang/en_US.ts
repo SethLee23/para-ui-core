@@ -1,3 +1,4 @@
 export default {
-    selected: 'Selected'
+    selected: 'Selected',
+    select: 'Please select',
 }

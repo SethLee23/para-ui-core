@@ -128,13 +128,17 @@ function App(props: IProps) {
             },
             Button: {
                 moreActions: '更多操作'
+            },
+            SelectorPicker: {
+                selected: '已选中',
+                select: '请选择'
             }
         },
         en: {
             Pagination: {
                 total: 'Total {total}',
                 linePerPage: 'Lines per page',
-                currentPage: 'Current page {CurrentPage}',
+                currentPage: 'Current page {currentPage}',
                 jumpTo: 'Jump to',
                 page: 'page'
             },

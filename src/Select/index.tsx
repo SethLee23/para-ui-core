@@ -302,7 +302,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             if (props.fetchSuggestions) {
                 props.fetchSuggestions && props.fetchSuggestions(searchValue, (data: any[]) => {
                     const listHand: any[] = handList(data);
-                    handSelectList(listHand);
+                    handSelectList(listHand, true);
                 })
             } else {
                 const listHand: any[] = handList(list);
@@ -369,8 +369,10 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
 
     /**
      * 处理下拉内容
+     * @param listData 数据源
+     * @param customSearch 是否自定义搜索
      * */
-    const handSelectList = (listData: any[]) => {
+    const handSelectList = (listData: any[], customSearch?: boolean) => {
         const arr: any[] = [];
         const listDeep: any = [...listData];
         for (let i = 0, l = listDeep.length; i < l; i++) {
@@ -380,8 +382,12 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 const handChildArr: any[] = [];
                 for (let j = 0, k = childArr.length; j < k; j++) {
                     const childItem: any = childArr[j];
-                    const bol: boolean = handShowItem(childItem);
-                    if (bol) handChildArr.push(childItem);
+                    if (customSearch) {
+                        handChildArr.push(childItem);
+                    } else {
+                        const bol: boolean = handShowItem(childItem);
+                        if (bol) handChildArr.push(childItem);
+                    }
                 }
                 // 存在二级
                 if (handChildArr.length > 0) {
@@ -389,8 +395,12 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                     arr.push(item);
                 }
             } else {
-                const bol: boolean = handShowItem(item);
-                if (bol) arr.push(item);
+                if (customSearch) {
+                    arr.push(item);
+                } else {
+                    const bol: boolean = handShowItem(item);
+                    if (bol) arr.push(item);
+                }
             }
         }
         setListCom(arr);
