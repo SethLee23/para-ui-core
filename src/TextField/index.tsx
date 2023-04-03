@@ -165,7 +165,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
 
     useEffect(() => {
         if (props.defaultValue !== undefined) {
-            setValueCom(props.defaultValue);
+            setValueCom(props.defaultValue === null ? '' : props.defaultValue);
         }
     }, [])
 
@@ -177,7 +177,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
     // 监听value
     useEffect(() => {
         if (value !== undefined) {
-            setValueCom(value);
+            setValueCom(value === null ? '' : value);
         }
     }, [value])
 
@@ -687,7 +687,8 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 }
             </div>
             {/* 错误提示 */}
-            <HelperText className="text-field-error-text" error={error} helperText={helperText} hideErrorDom={hideErrorDom}/>
+            <HelperText className="text-field-error-text" error={error} helperText={helperText}
+                hideErrorDom={hideErrorDom} />
         </div>
     );
 }

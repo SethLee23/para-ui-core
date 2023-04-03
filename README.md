@@ -6,6 +6,7 @@
         【动态多值框-DynamicMultiBox】修改标题不对齐问题
         【下拉框-Select】修改自定义搜索错误
         【分页-Pagination】修复英文国际化错误
+        【输入框-TextField】输入框兼容null,正常展示placeholder
 
 ## 版本: 3.0.44
 
