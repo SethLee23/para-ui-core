@@ -153,4 +153,6 @@ export interface UploadListProps<T = any> {
     removeIcon?: React.ReactNode | ((file: UploadFile) => React.ReactNode);
     /**自定义上传列表项*/
     itemRender?: ItemRender<T>;
+    /**用于控制这个组件只回显图片 不能上传和删除*/
+    readonly?: boolean;
 }

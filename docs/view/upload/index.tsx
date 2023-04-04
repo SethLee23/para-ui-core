@@ -119,6 +119,16 @@ const ParaUpload: FunctionComponent = () => {
                     上传图片
                 </ImageUpload>
             </CodeBox>
+            <CodeBox code={imageUpload} title={'照片墙 readonly 模式'} description={'照片墙预览模式'}>
+                <ImageUpload
+                    action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                    onChange={onChange}
+                    defaultFileList={defaultImageList}
+                    readonly={true}
+                >
+                    上传图片
+                </ImageUpload>
+            </CodeBox>
             <CodeBox code={updateAvatar} title={'更换头像'} description={'点击上传头像。'}>
                 <ImageUpload
                     defaultImage={image}

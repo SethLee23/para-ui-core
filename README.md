@@ -1,3 +1,7 @@
+## 版本: 3.0.46
+    para-ui/core@3.0.46 发布
+        【Upload】ImageUpload增加 readonly 属性，实现照片墙预览模式
+
 ## 版本: 3.0.45
 
      para-ui/core@3.0.45 发布
