@@ -230,6 +230,11 @@ const apiData: RowsData = [
         default: 'GET'
     },
     {
+        name: 'headers',
+        desc: '请求头',
+        type: 'Object | any'
+    },
+    {
         name: 'params',
         desc: '请求参数',
         type: 'Object | null'

@@ -7,6 +7,7 @@ import {ReactNode} from "react";
 import {TreeProps as RcTreeProps} from 'rc-tree';
 import {DataNode, EventDataNode, Key} from "rc-tree/lib/interface";
 import {EmptyProps} from "../Empty";
+import {ParaRequestConfig as RequestConfig} from "@paraview/lib/http/interface";
 
 type HasAction = (nodeData: DataNode) => boolean;
 type ActionItem = boolean | { text: string; icon?: ReactNode; show?: HasAction } | HasAction;
@@ -92,6 +93,8 @@ export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 
     url?: string;
     /** 请求上下文 */
     ctx?: string;
+    /** 请求头 */
+    headers?: RequestConfig['headers'];
     /** 请求参数 */
     params?: Object | null;
     /** 请求方法*/

@@ -1,6 +1,7 @@
 ## 版本: 3.0.46
     para-ui/core@3.0.46 发布
         【Upload】ImageUpload增加 readonly 属性，实现照片墙预览模式
+        【树形控件-Tree】添加headers入参
 
 ## 版本: 3.0.45
 
