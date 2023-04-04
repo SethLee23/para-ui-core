@@ -20,6 +20,8 @@ export type ImageUploadProps = Omit<UploadProps, 'type'> & {
         /** 图片名称 */
         imageName?: string;
     };
+    /** 用于控制这个组件只回显图片 不能上传和删除 */
+    readonly?: boolean;
 };
 
 //ImageUpload
@@ -45,6 +47,7 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         uploading = true,
         showLoading: loading = true,
         defaultImage,
+        readonly,
         ...restProps
     } = props;
     const intl = useFormatMessage('Upload', localeJson);
@@ -216,6 +219,7 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
     const renderUploadList = () => (
         showUploadList && <UploadList
             listType={'picture-card'}
+            readonly={readonly}
             items={uploadFileList}
             showRemoveIcon={showRemoveIcon}
             removeIcon={removeIcon}
@@ -252,6 +256,7 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
 
     //渲染上传控件
     const renderUploadSelector = () => {
+        if(readonly) return null
         return (
             <div className={clsx('upload-image-select', showLoading && 'upload-image-select-loading')}>
                 <RcUpload {...(overrideProps as any)} prefixCls={`${$rcPrefixCls}-upload`}>

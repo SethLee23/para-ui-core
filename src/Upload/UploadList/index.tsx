@@ -15,7 +15,8 @@ export const UploadList: FunctionComponent<UploadListProps> = (props: UploadList
         onRemove,
         showRemoveIcon = true,
         removeIcon,
-        itemRender
+        itemRender,
+        readonly
     } = props;
 
     const [uploadList, setUploadList] = useState<UploadFile[]>([]);
@@ -29,7 +30,7 @@ export const UploadList: FunctionComponent<UploadListProps> = (props: UploadList
     //渲染列表actions
     const renderActions = (file: UploadFile) => {
         return (
-            showRemoveIcon && <span className={'upload-list-actions'}
+            showRemoveIcon && !readonly && <span className={'upload-list-actions'}
                                     onClick={(evt: React.MouseEvent) => handleRemove(file, evt)}>
                                     {removeIcon || <DeleteIcon/>}
                                 </span>
@@ -67,7 +68,7 @@ export const UploadList: FunctionComponent<UploadListProps> = (props: UploadList
             if (itemRender) //自定义渲染
                 return itemRender(file, uploadList);
             return (
-                <div className={'upload-list-picture-item'} key={idx}>
+                <div className={`upload-list-picture-item ${readonly? 'upload-list-picture-item-readonly': ''}`} key={idx}>
                     <img src={file.dataUrl || file.url} alt={file.name}/>
                     <span className={'upload-list-picture-name'} title={file.name}>{file.name}</span>
                     {renderActions(file)}

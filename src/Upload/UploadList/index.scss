@@ -140,7 +140,7 @@
         }
       }
 
-      &:hover {
+      &:hover:not(.upload-list-picture-item-readonly) {
         &::before {
           opacity: 1;
         }

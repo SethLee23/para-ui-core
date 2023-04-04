@@ -27,6 +27,11 @@ const apiData: RowsData = [
         type: 'string | (file) => Promise<string>'
     },
     {
+        name: 'readonly',
+        desc: '只读模式，用于控制这个组件只回显图片 不能上传和删除',
+        type: 'boolean'
+    },
+    {
         name: 'beforeUpload',
         desc: `上传文件之前的钩子，参数为上传的文件，若返回 false 则停止上传。
         支持返回一个 Promise 对象，Promise 对象 reject 时则停止上传，resolve 时开始上传（ resolve 传入 File 或 Blob 对象则上传 resolve 传入对象）`,
