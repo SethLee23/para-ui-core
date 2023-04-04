@@ -32,6 +32,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         ctx,
         params = null,
         method = 'GET',
+        headers,
         requestCallback,
         refresh,
         replaceFields = {key: 'key', parentId: 'parentId', children: 'children', title: 'title', loadKey: 'key'},
@@ -310,6 +311,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
             method: m,
             [m === 'GET' ? 'params' : 'data']: tParams || {}
         };
+        if(headers) opts.headers = headers;
         const {data, err} = await Request(opts); //分页数据格式 {list,page,size,total}，否则 []
         showLoading && setLoading(false);
         if (err) return pagination ? {} : [];
