@@ -3,10 +3,11 @@
  * @date 2021/8/9 15:15
  * @description 超出...
  */
-import React, {FunctionComponent, useRef, useState, useEffect} from 'react';
+import React, {FunctionComponent, useRef, useState, useEffect, ReactNode} from 'react';
 import Tooltip from '../Tooltip';
 import {$prefixCls} from '../GlobalContext/constant';
 import {isIE} from '@paraview/lib';
+import AutoTipsMultiline from "./autoTipsMultiline";
 import './index.scss';
 
 export interface AutoTipsProps {
@@ -30,7 +31,7 @@ export interface AutoTipsProps {
      *  单行不限制类型
      *  多行限制为string
      * */
-    children?: any;
+    children?: ReactNode;
 
     [name: string]: any;
 }
@@ -130,5 +131,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
         </div>
     )
 }
+
+export {AutoTipsMultiline};
 
 export default AutoTips;
