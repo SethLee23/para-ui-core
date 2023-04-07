@@ -32,3 +32,12 @@ import AutoTips from '@para-ui/core/AutoTips';
    >超出超出超出超出超出超出超出超出超出超出</AutoTips>
 </div>
 `;
+
+
+export const autoTipsMultilineDemo = `
+import {AutoTipsMultiline} from 'src/AutoTips';
+
+<div style={{width: '100px'}}>
+    <AutoTipsMultiline line={3}>超出超出超出超出超出超出超出超出超出超出</AutoTipsMultiline>
+</div>
+`;

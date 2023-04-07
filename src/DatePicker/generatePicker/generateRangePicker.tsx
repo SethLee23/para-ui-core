@@ -204,7 +204,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                 if (t) outerLocale = t['DatePicker'];
             }
             //默认locale
-            let defaultLocale: any = (ELocale as any)[language || 'zh'];
+            let defaultLocale: any = (ELocale as any)[language || 'zh'] || ELocale['zh'];
             let newLocale = mergedLocale(outerLocale, defaultLocale);
             return (
                 <>
