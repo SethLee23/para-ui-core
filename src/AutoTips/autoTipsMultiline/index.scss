@@ -1,0 +1,56 @@
+/**
+* @author linhd
+* @date 2021/11/1 20:28
+* @description 文字隐藏...
+*/
+@import "../../Styles/theme";
+
+// 多行
+.#{$prefixCls}-auto-tips-multiline {
+  max-width: 100%;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  & > .auto-tips-multiline-content-box {
+    position: relative;
+
+    & > .auto-tips-multiline-content {
+      & > .last-line {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+    }
+
+    & > .hidden {
+      opacity: 0;
+      visibility: hidden;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      z-index: -100000;
+    }
+  }
+
+  &.#{$prefixCls}-auto-tips-multiline-safari {
+    & > .auto-tips-multiline-content-box {
+      & > .auto-tips-multiline-content {
+        & > .last-line {
+          &::before {
+            content: '';
+            display: block;
+          }
+        }
+      }
+    }
+  }
+}
+
+.#{$prefixCls}-auto-tips-multiline-tooltip {
+  & .#{$rcPrefixCls}-tooltip-inner {
+    max-height: calc(100vh - 25px);
+    overflow: auto;
+  }
+}
