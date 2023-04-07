@@ -1,3 +1,7 @@
+## 版本: 3.0.47
+    para-ui/core@3.0.47 发布
+        【Button.SplitButton】修复浮层按钮高亮问题
+
 ## 版本: 3.0.46
     para-ui/core@3.0.46 发布
         【Upload】ImageUpload增加 readonly 属性，实现照片墙预览模式

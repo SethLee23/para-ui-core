@@ -93,7 +93,7 @@ export default function SplitButton(props: SplitButtonProps) {
 
     const intl = useFormatMessage('Button', localeJson);
     const btnRef = useRef<HTMLElement>();
-    const [selectedIndex, setSelectedIndex] = useState<number | string>();
+    // const [selectedIndex, setSelectedIndex] = useState<number | string>();
 
     // button click
     const handleButtonClick = (opt: Option, index: number | string, event: React.MouseEvent<HTMLElement, MouseEvent>) => {
@@ -101,7 +101,7 @@ export default function SplitButton(props: SplitButtonProps) {
             event.stopPropagation();
             return;
         }
-        setSelectedIndex(index);
+        // setSelectedIndex(index);
         btnRef.current?.classList.remove(`${$prefixCls}-button-split--active`);
         onClick?.(opt, event);
     };
@@ -119,8 +119,8 @@ export default function SplitButton(props: SplitButtonProps) {
                                 <div key={idx}
                                      className={clsx(
                                          'split-li',
-                                         idx === selectedIndex && 'split-li--active',
-                                         gItem.disabled && 'split-li--disabled'
+                                        //  idx === selectedIndex && 'split-li--active',
+                                         gItem.disabled ? 'split-li--disabled' : 'split-li--hover'
                                      )}
                                      onClick={(evt: React.MouseEvent<HTMLElement>) =>
                                          handleButtonClick(gItem, idx, evt)}>
@@ -144,8 +144,8 @@ export default function SplitButton(props: SplitButtonProps) {
                                 return (
                                     <li key={index}
                                         className={clsx('split-li',
-                                            index === selectedIndex && 'split-li--active',
-                                            opt.disabled && 'split-li--disabled'
+                                            // index === selectedIndex && 'split-li--active',
+                                            opt.disabled ? 'split-li--disabled' : 'split-li--hover'
                                         )}
                                         onClick={(evt: React.MouseEvent<HTMLElement>) =>
                                             handleButtonClick(opt, index, evt)}>
