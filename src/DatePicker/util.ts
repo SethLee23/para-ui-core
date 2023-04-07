@@ -111,8 +111,8 @@ export function formatPickerValue(value: unknown, format?: string) {
 }
 
 export function mergedLocale(locale: { lang: any; timeLang: any }, defaultLocale: PickerLocale) {
-    let lang = {...defaultLocale?.lang, ...locale?.lang};
-    let timePickerLocale = {...defaultLocale?.timePickerLocale, ...locale?.timeLang};
+    let lang = {...defaultLocale?.lang, ...(locale?.lang || {})};
+    let timePickerLocale = {...defaultLocale?.timePickerLocale, ...(locale?.timeLang || {})};
     return {lang, timePickerLocale}
 }
 

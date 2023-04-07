@@ -2,6 +2,7 @@
     para-ui/core@3.0.47 发布
         【超出省略-AutoTips】超出省略支持多行显示
         【Button.SplitButton】修复浮层按钮高亮问题
+        【时间选择框-DatePicker】修复国际化为不支持的语言时报错，默认显示为中文
 
 ## 版本: 3.0.46
     para-ui/core@3.0.46 发布
