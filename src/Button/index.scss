@@ -393,6 +393,16 @@
           }
         }
 
+        &.split-li--hover {
+          &:active {
+            color: $A5;
+          }
+          &:hover {
+            background-color: $B8;
+            color: $A5;
+          }
+        }
+
         &.split-li--disabled {
           color: $D3;
           cursor: not-allowed;
