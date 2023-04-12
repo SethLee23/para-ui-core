@@ -101,7 +101,7 @@
       width: 100%;
       display: flex;
       align-items: flex-start;
-      height: 56px;
+      min-height: 48px;
 
       .form-item {
         display: flex;
@@ -116,6 +116,10 @@
         align-items: center;
         height: 36px;
         min-width: 80px;
+      }
+
+      .#{$prefixCls}-helper-text {
+        min-height: 12px;
       }
     }
 
