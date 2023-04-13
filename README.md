@@ -1,6 +1,9 @@
 ## 版本: 3.0.49
     para-ui/core@3.0.49 发布
         【切换按钮-ToggleButton】文字超出新增悬浮提示
+        【多值框-MultiBox】修改上下间距12px
+        【单值框-SingleBox】修改上下间距12px
+        【动态多值框-DynamicMultiBox】修改上下间距12px
 
 ## 版本: 3.0.48
     para-ui/core@3.0.48 发布
