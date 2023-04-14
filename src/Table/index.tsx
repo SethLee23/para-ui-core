@@ -142,6 +142,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         defaultExpandAllRows = false,
         onClickColumns,
         beyondText = true,
+        tipMaxWidth = 500,
         loading,
         defaultSortValue,
         defaultFilterValue,
@@ -1171,6 +1172,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 lineWidth={lineWidth}
                 dragColumn={dragColumn}
                 headDataConfig={headDataConfig}
+                tipMaxWidth={tipMaxWidth}
                 changeColumnWidth={changeColumnWidth}
                 getPopupContainer={getPopupContainer}
             />
@@ -1178,7 +1180,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     }, [totalDataJson, showColumns, rowKey, rowData, checkJson, disabledJson, orderTypeArr,
         orderFieldArr, sortTable, filter, expandable, check, headSelectStatus, radio, align, showHeadList,
         headDataCom, selectFilterCom, operate, onClickColumns, sortTableRadio, fixedTable, posFixed, beyondText, fixedColumn,
-        lineWidth, dragColumn, headDataConfig, getPopupContainer, onSort])
+        lineWidth, dragColumn, headDataConfig, getPopupContainer, onSort, tipMaxWidth])
 
     // 表格内容memo
     const TableBodyMemo = useMemo(() => {
@@ -1227,13 +1229,14 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 fixedTable={fixedTable}
                 onClickRow={onClickRow}
                 rowClassMapping={rowClassMapping}
+                tipMaxWidth={tipMaxWidth}
             />
         )
     }, [showColumns, formatter, rowKey, rowData, headDataCom, expandable, check, radio, checkJson, sortTable,
         orderTypeArr, orderFieldArr, radioValue, disabledJson, align, tableCell, operate, setRadio, setCheck,
         totalDataJson, loadMore, loadMoreRender, onClickMore, total, pageCom, sizeCom, loadMoreUrl, expandValue,
         expandMultiple, disabledExpand, onExpand, defaultExpandAllRows, loadState, emptyProps, url, disabledArrStatus,
-        posFixed, beyondText, fixedTable, fixedColumn, onClickRow, rowClassMapping])
+        posFixed, beyondText, fixedTable, fixedColumn, onClickRow, rowClassMapping, tipMaxWidth])
 
     // 表格分页memo
     const TablePaginationMemo = useMemo(() => {

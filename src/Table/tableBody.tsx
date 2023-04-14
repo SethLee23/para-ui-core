@@ -62,7 +62,8 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         posFixed,
         beyondText,
         onClickRow,
-        rowClassMapping
+        rowClassMapping,
+        tipMaxWidth
     } = props;
     const [expandableColSpan, setExpandableColSpan] = useState<number>(0); // 嵌套表格合并列数
     const [expandableRow, setExpandableRow] = useState<ExpandableRow>({}); // 当前哪行展开表格嵌套
@@ -425,13 +426,14 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                         (item.autoTips === undefined || item.autoTips === true) ? (
                             <AutoTips
                                 beyondText={item.beyondText === undefined ? beyondText : item.beyondText}
+                                tipMaxWidth={item.tipMaxWidth !== undefined ? item.tipMaxWidth : tipMaxWidth}
                             >{text}</AutoTips>
                         ) : text
                     }
                 </TableCell>;
             })
         )
-    }, [tableCell, headData, align, formatter, orderFieldArr, orderTypeArr, sortTable, showColumns, operate, beyondText, fixedColumn])
+    }, [tableCell, headData, align, formatter, orderFieldArr, orderTypeArr, sortTable, showColumns, operate, beyondText, fixedColumn, tipMaxWidth])
 
     // 操作栏useCallback
     const TableOperateUseCallback = useCallback((row: any, rowIndex: number) => {
@@ -552,7 +554,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         )
     }, [rowData, rowKey, disabledJson, checkJson, radio, radioValue, expandable, expandableRow, tableCell,
         headData, align, operate, expandableColSpan, selectCheck, selectRadio, disabledExpandJson,
-        onExpand, disabledArrStatus, showColumns, onClickRow, rowClassMapping])
+        onExpand, disabledArrStatus, showColumns, onClickRow, rowClassMapping, tipMaxWidth])
 
     // 内容memo
     const TableBodyContentMemo = useMemo(() => {
@@ -566,7 +568,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         )
     }, [rowData, rowKey, disabledJson, checkJson, radio, radioValue, expandable, expandableRow, tableCell, headData, align,
         operate, expandableColSpan, selectCheck, selectRadio, loadMore, loadMoreRender, onClickMore, changePage, loadMoreUrl,
-        disabledExpandJson, onExpand, showMoreBtn, disabledArrStatus, showColumns, onClickRow, rowClassMapping])
+        disabledExpandJson, onExpand, showMoreBtn, disabledArrStatus, showColumns, onClickRow, rowClassMapping, tipMaxWidth])
 
     // 处理内容
     const handContent = () => {
