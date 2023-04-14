@@ -50,7 +50,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         dragColumn,
         changeColumnWidth,
         headDataConfig,
-        getPopupContainer
+        getPopupContainer,
+        tipMaxWidth
     } = props;
     const [indeterminate, setIndeterminate] = useState<boolean>(false); // 半选中
     const [checked, setChecked] = useState<boolean>(false); // 选中
@@ -360,7 +361,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                                             checked={checked}
                                         />
                                         <span>
-                                            <AutoTips>{item.displayName}</AutoTips>
+                                            <AutoTips tipMaxWidth={tipMaxWidth}>{item.displayName}</AutoTips>
                                         </span>
                                     </div>
                                 )
@@ -467,6 +468,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                                 <span className="table-header-title-label">
                                     <AutoTips
                                         beyondText={headCell.beyondText === undefined ? beyondText : headCell.beyondText}
+                                        tipMaxWidth={headCell.tipMaxWidth !== undefined ? headCell.tipMaxWidth : tipMaxWidth}
                                     >{headCell.label}</AutoTips>
                                 </span>
                                 </div>
@@ -501,7 +503,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             })
         )
     }, [headData, sortTable, filter, orderFieldArr, orderTypeArr, align, filterHead, selectFilterCom,
-        beyondText, selectFilter, fixedColumn, lineWidth, dragColumn, changeColumnWidth, headDataConfig, getPopupContainer])
+        beyondText, selectFilter, fixedColumn, lineWidth, dragColumn, changeColumnWidth, headDataConfig, getPopupContainer, tipMaxWidth])
 
     // 操作栏memo
     const TableOperateMemo = useMemo(() => {
@@ -540,6 +542,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                             <span className="table-header-title-label">
                                 <AutoTips
                                     beyondText={operate.beyondText === undefined ? beyondText : operate.beyondText}
+                                    tipMaxWidth={tipMaxWidth}
                                 >{operate.label}</AutoTips>
                             </span>
                         </div>
@@ -547,7 +550,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 </TableCell>
             )
         }
-    }, [operate, align, posFixed, showColumns, posFixed, beyondText, fixedColumn])
+    }, [operate, align, posFixed, showColumns, posFixed, beyondText, fixedColumn, tipMaxWidth])
 
     // 显示列弹窗内容
     const showListContent = () => {
@@ -567,7 +570,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                                         checked={checked}
                                     />
                                     <span>
-                                            <AutoTips>{item.label}</AutoTips>
+                                            <AutoTips tipMaxWidth={tipMaxWidth}>{item.label}</AutoTips>
                                         </span>
                                 </div>
                             )
@@ -618,7 +621,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 </Popover>
             )
         )
-    }, [showColumns, posFixed, operate, anchorElColums, showList, headDataJson, getPopupContainer])
+    }, [showColumns, posFixed, operate, anchorElColums, showList, headDataJson, getPopupContainer, tipMaxWidth])
 
     // 处理class
     const handClass = (): string => {
