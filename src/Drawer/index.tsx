@@ -114,14 +114,14 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
                                         onClick={handleCancel}
                                         {...cancelButtonProps}
                                 >
-                                    {intl({id: 'cancel'})}
+                                    {cancelButtonProps?.children || intl({id: 'cancel'})}
                                 </Button>
                                 <Button variant="contained"
                                         size="medium"
                                         onClick={handleOk}
                                         {...okButtonProps}
                                 >
-                                    {intl({id: 'ok'})}
+                                    {okButtonProps?.children || intl({id: 'ok'})}
                                 </Button>
                             </>
                         }

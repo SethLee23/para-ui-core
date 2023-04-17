@@ -84,6 +84,8 @@ export interface HeadDataProps {
     beyondText?: boolean;
     /** 超出不显示... */
     autoTips?: boolean;
+    /** 提示最大宽度 */
+    tipMaxWidth?: number | string;
     /** 排序,请求才有 */
     orderNum?: number;
 
@@ -160,6 +162,8 @@ export interface TableHeadBodyPublicProps {
     posFixed?: PosFixedProps;
     /** 超出内容显示文字还是dom */
     beyondText?: boolean,
+    /** 提示最大宽度 */
+    tipMaxWidth?: number | string;
 }
 
 /** 表格参数 */

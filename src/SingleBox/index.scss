@@ -15,6 +15,12 @@
 
       .content-box {
         flex: 1;
+
+        .single-box-text-field {
+          .#{$prefixCls}-helper-text {
+            min-height: 12px;
+          }
+        }
       }
 
       & > .opera-box {
@@ -142,6 +148,7 @@
         & > .opera-box {
           & > .del-box {
             cursor: not-allowed;
+
             &:hover {
               background-color: transparent;
 

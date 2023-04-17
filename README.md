@@ -1,6 +1,23 @@
+## 版本: 3.0.50
+    para-ui/core@3.0.50 发布
+        【表格-Table】修改表格超出文字提示宽度
+
+## 版本: 3.0.49
+    para-ui/core@3.0.49 发布
+        【切换按钮-ToggleButton】文字超出新增悬浮提示
+        【多值框-MultiBox】修改上下间距12px
+        【单值框-SingleBox】修改上下间距12px
+        【动态多值框-DynamicMultiBox】修改上下间距12px
+
+## 版本: 3.0.48
+    para-ui/core@3.0.48 发布
+        【抽屉-Drawer】抽屉无法配置文案修复
+
 ## 版本: 3.0.47
     para-ui/core@3.0.47 发布
         【超出省略-AutoTips】超出省略支持多行显示
+        【Button.SplitButton】修复浮层按钮高亮问题
+        【时间选择框-DatePicker】修复国际化为不支持的语言时报错，默认显示为中文
 
 ## 版本: 3.0.46
     para-ui/core@3.0.46 发布
