@@ -4,6 +4,31 @@
 * @description 最新色卡
 */
 
+// 组件库前缀
+$prefixCls: 'paraui-v3';
+// rc组件前缀
+$rcPrefixCls: 'component';
+
+// 字体
+$font-family: -apple-system, BlinkMacSystemFont, Helvetica Neue, PingFang SC, Microsoft YaHei, Source Han Sans SC, Noto Sans CJK SC, WenQuanYi Micro Hei, sans-serif;
+$large: 18px;
+$medium: 16px;
+$small: 14px;
+$smallest: 12px;
+$normal: 400;
+$bold: 700;
+$light: 300;
+
+// 阴影
+$boxShadow: 0px 2px 8px 0px rgba(171, 176, 185, 0.40);
+$boxShadowLeft: inset -10px 0 10px -8px rgba(0, 0, 0, 0.1); // 表格固定列
+$boxShadowRight: inset 10px 0 10px -8px rgba(0, 0, 0, 0.1); // 表格固定列
+$radius: 4px;
+
+// 全局弹窗index,往body里面插入的,比如toolTip,popover这类
+$ZIndexBody: 1500;
+
+// -------- UI提供的色卡--------//
 // 主题色
 $P1: rgba(46, 101, 230, 1); // 主题蓝
 $PT8: rgba(87, 131, 235, 1); // (80%)Hover
