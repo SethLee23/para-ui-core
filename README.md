@@ -1,3 +1,8 @@
+## 版本: 3.0.50
+    para-ui/core@3.0.50 发布
+        【富文本-TextEditor】解决excludeKeys传常量时，富文本无限刷新的问题
+        【表格-Table】修改表格超出文字提示宽度
+
 ## 版本: 3.0.49
     para-ui/core@3.0.49 发布
         【切换按钮-ToggleButton】文字超出新增悬浮提示
