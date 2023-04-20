@@ -242,14 +242,13 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     }
   };
 
-  // 检测工具栏变化销毁组件重新render
+  // 国际化
   useEffect(() => {
     if(in18){
-      console.log(in18)
       i18nChangeLanguage(in18)
     }
     setToolBarKey(Math.random().toString(36).slice(-8));
-  }, [excludeKeys, toolbarKeys, insertKeys,in18]);
+  }, [in18]);
 
   // 非受控组件赋值
   useEffect(() => {
