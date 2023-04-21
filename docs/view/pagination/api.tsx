@@ -23,6 +23,12 @@ const apiData: RowsData = [
         default: 'simple'
     },
     {
+        name: 'pagerType',
+        desc: '分页模式 按钮/数字',
+        type: 'btn | num',
+        default: 'num'
+    },
+    {
         name: 'flippingArrow',
         desc: '方向键layout，默认全有',
         type: 'PaginationFlippingArrow[]'

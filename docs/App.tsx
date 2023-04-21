@@ -35,9 +35,10 @@ function App(props: IProps) {
         zh: {
             Pagination: {
                 total: '共{total}条',
-                linePerPage: '每页行数',
-                currentPage: '当前第{currentPage}页',
-                jumpTo: '跳转到',
+                barPage: '条/页',
+                prevPage: '上一页',
+                nextPage: '下一页',
+                jumpTo: '前往',
                 page: '页'
             },
             Select: {
@@ -137,10 +138,11 @@ function App(props: IProps) {
         en: {
             Pagination: {
                 total: 'Total {total}',
-                linePerPage: 'Lines per page',
-                currentPage: 'Current page {currentPage}',
-                jumpTo: 'Jump to',
-                page: 'page'
+                barPage: 'Bar/Page',
+                prevPage: 'Prev',
+                nextPage: 'Next',
+                jumpTo: 'Go to',
+                page: ' Page'
             },
             Select: {
                 searchPlaceholder: 'Please enter a search name',

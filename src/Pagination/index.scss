@@ -3,12 +3,12 @@
 * @date 2021/10/26 13:57
 * @description 分页样式
 */
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
 
 .#{$prefixCls}-pagination {
   font-family: $font-family;
-  font-size: $small;
-  color: $D2;
+  font-size: 14px;
+  color: $T1;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -33,29 +33,152 @@
     }
   }
 
+  // 总数
+  .total-num {
+
+  }
+
   & > .pagination-space {
-    margin-right: 24px;
+    margin-right: 10px;
 
     &:last-child {
       margin-right: 0;
     }
   }
 
-  // 总数
-  & > .total-num {
+  // 分页
+  & > .pagination-content {
+    border-radius: $radius;
+    height: 32px;
+    background-color: $A4;
 
-  }
+    & > .left-page, & > .right-page {
+      display: inline-block;
 
-  // 当前页
-  & > .current-page {
-    & > .current-page-num {
-      color: $D1;
-      margin-right: 4px;
-      margin-left: 4px;
+      & > div {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        width: 32px;
+        height: 32px;
+        border-radius: $radius;
+
+        &.disabled-btn {
+          cursor: not-allowed;
+
+          & > svg {
+            color: $T3;
+          }
+
+          &:hover {
+            background-color: $A4;
+
+            & > svg {
+              color: $T3;
+            }
+          }
+        }
+
+        &:last-child {
+          margin-right: 0;
+        }
+
+        &:hover {
+          background-color: $A3;
+
+          & > svg {
+            color: $PT8;
+          }
+        }
+
+        & > svg {
+          font-size: 16px;
+          color: $T2;
+        }
+      }
     }
 
-    & > .current-page-sign {
-      margin-right: 3px;
+    & > .left-page {
+    }
+
+    & > .#{$rcPrefixCls}-pagination {
+      height: 100%;
+      display: inline-block;
+      box-shadow: none;
+      vertical-align: top;
+      line-height: 30px;
+
+      & > li {
+        min-width: 32px;
+        height: 32px;
+        line-height: 32px;
+        display: inline-block;
+        text-align: center;
+        cursor: pointer;
+        border-radius: $radius;
+        margin-right: 6px;
+        padding: 0 6px;
+
+        &:first-child, &:last-child, &.#{$rcPrefixCls}-pagination-next {
+          display: none;
+        }
+
+        &.#{$rcPrefixCls}-pagination-jump-next, &.#{$rcPrefixCls}-pagination-jump-prev {
+          padding: 0;
+        }
+
+        & > .jump-prev-icon, & > .jump-next-icon {
+          svg {
+            display: none;
+          }
+
+          span {
+            display: inline-block;
+          }
+
+          &:hover {
+            svg {
+              display: inline-block;
+              vertical-align: middle;
+              color: $PT8;
+            }
+
+            span {
+              display: none;
+            }
+          }
+        }
+
+        &:hover {
+          background-color: $A3;
+          color: $PT8;
+        }
+
+        &.#{$rcPrefixCls}-pagination-item-active {
+          color: $P1;
+          border: 1px solid;
+          border-color: $P1;
+          line-height: 30px;
+
+          &:hover {
+            background: $A4;
+            border-color: $PT8;
+          }
+        }
+      }
+    }
+
+    & > .right-page {
+
+    }
+  }
+
+  & > .pagination-btn-content {
+    button {
+      &:first-child {
+        margin-right: 10px;
+      }
     }
   }
 
@@ -68,115 +191,8 @@
     }
 
     .page-line-select {
-      min-width: 80px;
-      width: inherit;
+      width: 110px;
       vertical-align: middle;
-    }
-  }
-
-  // 分页
-  & > .pagination-content {
-    border: 1px solid $B6;
-    border-radius: $radius;
-    height: 32px;
-    line-height: 30px;
-    padding: 0 12px;
-    background-color: $B10;
-
-    & > .left-page, & > .right-page {
-      display: inline-block;
-
-      & > div {
-        display: inline-block;
-        line-height: 0;
-        vertical-align: top;
-        cursor: pointer;
-        width: 20px;
-        height: 20px;
-        border-radius: 2px;
-        margin-right: 8px;
-        position: relative;
-        top: 5px;
-
-        &.disabled-btn {
-          cursor: not-allowed;
-
-          & > svg {
-            color: $D3;
-          }
-
-          &:hover {
-            background-color: white;
-
-            & > svg {
-              color: $D3;
-            }
-          }
-        }
-
-        &:last-child {
-          margin-right: 0;
-        }
-
-        &:hover {
-          background-color: $B8;
-
-          & > svg {
-            color: $A5;
-          }
-        }
-
-        & > svg {
-          font-size: 16px;
-          position: relative;
-          top: 2px;
-          left: 2px;
-          color: $D2;
-        }
-      }
-    }
-
-    & > .left-page {
-      margin-right: 8px;
-    }
-
-    & > .#{$rcPrefixCls}-pagination {
-      height: 100%;
-      display: inline-block;
-      box-shadow: none;
-      vertical-align: top;
-      line-height: 30px;
-
-      & > li {
-        min-width: 20px;
-        height: 20px;
-        line-height: 20px;
-        display: inline-block;
-        text-align: center;
-        //vertical-align: middle;
-        cursor: pointer;
-        border-radius: 2px;
-        padding: 0 5px;
-        margin: 0 3px;
-
-        &:first-child, &:last-child, &.#{$rcPrefixCls}-pagination-next {
-          display: none;
-        }
-
-        &:hover {
-          background-color: $B8;
-          color: $A5;
-        }
-
-        &.#{$rcPrefixCls}-pagination-item-active {
-          background-color: $B8;
-          color: $A5;
-        }
-      }
-    }
-
-    & > .right-page {
-      margin-left: 8px;
     }
   }
 
@@ -186,30 +202,17 @@
     align-items: center;
 
     & > span {
-      margin-right: 8px;
+      color: $T2;
     }
 
     & > .skip-page-text-field {
-      width: 65px;
+      width: 50px;
+      margin: 0 4px;
 
       .right-icon {
         margin-right: 8px;
       }
-
-      .text-field-content {
-        .text-field-content-within {
-          .text-field-content-within-input {
-            input {
-              padding-left: 8px;
-              padding-right: 4px;
-            }
-
-            .text-field-label-placeholder {
-              padding: 0 8px;
-            }
-          }
-        }
-      }
     }
   }
+
 }
