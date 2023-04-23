@@ -90,6 +90,7 @@ const ParaTextField: FunctionComponent = () => {
                 <TextField
                     label="输入框"
                     value="禁止修改的文案内容"
+                    disabledTip={'禁止修改的文案内容'}
                     disabled={true}
                 />
                 <TextField
@@ -106,6 +107,11 @@ const ParaTextField: FunctionComponent = () => {
                     label={'输入框'}
                     placeholder={'请输入'}
                     rightIcon={<Users />}
+                />
+                <TextField
+                    label={'输入框'}
+                    placeholder={'请输入'}
+                    rightIcon={'RMB'}
                 />
                 <TextField
                     label="输入框"
@@ -300,6 +306,7 @@ const ParaTextField: FunctionComponent = () => {
                     placeholder="请输入"
                     multiline={true}
                     allowClear={false}
+                    limitLength={200}
                 />
                 <TextField
                     label={'多行文本'}

@@ -97,7 +97,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         data,
         page = 1,
         size = 10,
-        sizeArr = [10, 20, 30],
+        sizeArr = [10, 20, 50, 100],
         search,
         pagination = true,
         paginationType = 'complex',
@@ -246,7 +246,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     sizeArr.sort((a: number, b: number) => {
                         return a - b;
                     })
-                    setSizeArrCom(sizeArr);
+                    setSizeArrCom([...sizeArr]);
                 }
                 handSize(columnsNUmber);
             }

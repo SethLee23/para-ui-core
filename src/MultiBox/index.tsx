@@ -177,7 +177,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
                     size={size}
                     disabled={disabled}
                     placeholder={placeholderKey}
-                    value={item[replaceFieldsCom.key || '']}
+                    value={item[replaceFieldsCom.key || ''] || ''}
                     {...handError(index, replaceFieldsCom.key || '')}
                     onChange={changeValue(replaceFieldsCom.key || '', index)}
                     fetchSuggestions={fetchSuggestionsKey ? fetchSuggestions('key') : undefined}
@@ -191,7 +191,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
                     size={size}
                     disabled={disabled}
                     placeholder={placeholderValue}
-                    value={item[replaceFieldsCom.value || '']}
+                    value={item[replaceFieldsCom.value || ''] || ''}
                     {...handError(index, replaceFieldsCom.value || '')}
                     onChange={changeValue(replaceFieldsCom.value || '', index)}
                     fetchSuggestions={fetchSuggestionsValue ? fetchSuggestions('value') : undefined}

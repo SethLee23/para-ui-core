@@ -57,7 +57,7 @@ const ParaPagination: FunctionComponent = () => {
                 }
             >
                 <Pagination
-                    type={['sizes', 'currentPage', 'pageRow', 'pager', 'jumper']}
+                    type={['sizes', 'pageRow', 'pager', 'jumper']}
                     flippingArrow={['prev', 'next']}
                     total={100000}
                     page={3}

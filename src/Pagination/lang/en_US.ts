@@ -1,7 +1,8 @@
 export default {
     total: 'Total {total}',
-    linePerPage: 'Lines per page',
-    currentPage: 'Current page {currentPage}',
-    jumpTo: 'Jump to',
-    page: 'page'
+    barPage: 'Bar/Page',
+    prevPage: 'Prev',
+    nextPage: 'Next',
+    jumpTo: 'Go to',
+    page: ' Page'
 }
