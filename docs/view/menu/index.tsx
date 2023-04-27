@@ -248,7 +248,7 @@ const ParaMenu: FunctionComponent = () => {
     }
 
     return (
-        <div className={'paraui-menu-demo'}>
+        <div className={`paraui-menu-demo paraui-menu-demo-${size}`}>
             <Title name={'菜单'}>代码演示</Title>
             <CodeBox
                 code={basicMenu}

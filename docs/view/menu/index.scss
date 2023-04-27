@@ -39,4 +39,12 @@
       }
     }
   }
+
+  &.paraui-menu-demo-small {
+    .menu-box {
+      &.menu-box-shrink {
+        width: 52px;
+      }
+    }
+  }
 }
