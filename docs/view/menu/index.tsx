@@ -11,8 +11,8 @@ import apiData, {
     apiDataMenuChildrenProps,
     apiDataFooterExpansionProps
 } from './api';
-import './index.scss';
 import ButtonGroup from "../../../src/ButtonGroup";
+import './index.scss';
 
 const img = require('../../assets/logo.png');
 
