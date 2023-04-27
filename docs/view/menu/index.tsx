@@ -12,6 +12,7 @@ import apiData, {
     apiDataFooterExpansionProps
 } from './api';
 import './index.scss';
+import ButtonGroup from "../../../src/ButtonGroup";
 
 const img = require('../../assets/logo.png');
 
@@ -19,24 +20,28 @@ const ParaMenu: FunctionComponent = () => {
 
     const [expansion, setExpansion] = useState<boolean>(true);
     const [menuId, setMenuId] = useState<string>('');
+    const [size, setSize] = useState<'small' | 'large'>('large');
     const menu: any = [
         {
             label: "默认跳转",
             type: "redirect",
             path: "/",
-            icon: <Application/>
+            icon: <Application />,
+            badge: 1
         },
         {
             label: "审计",
             type: "audit",
             path: "/audit",
-            icon: <Application/>,
+            icon: <Application />,
+            badge: 10,
             children: [
                 {
                     label: "审计1",
                     type: "router",
                     path: "/audit1",
                     //icon: <Application/>,
+                    badge: 99,
                     children: [
                         {
                             label: "审计1-1",
@@ -213,9 +218,25 @@ const ParaMenu: FunctionComponent = () => {
                     path: "/caidan9",
                     icon: "Application"
                 },
+                {
+                    label: "菜单10",
+                    type: "router",
+                    path: "/caidan10",
+                    icon: "Application"
+                },
+                {
+                    label: "菜单11",
+                    type: "router",
+                    path: "/caidan11",
+                    icon: "Application"
+                },
             ]
         },
     ]
+
+    const clickBtnSize = (item: any) => {
+        setSize(item.value)
+    }
 
     const clickExpansion = (bol: boolean) => {
         setExpansion(bol);
@@ -234,9 +255,26 @@ const ParaMenu: FunctionComponent = () => {
                 title={'基本'}
                 description={'基本。'}
             >
+                <div style={{marginBottom: '20px'}}>
+                    <ButtonGroup
+                        mode={'text'}
+                        onClick={clickBtnSize}
+                        data={[
+                            {
+                                text: '小(small)',
+                                value: 'small'
+                            },
+                            {
+                                text: '大(large)',
+                                value: 'large'
+                            }
+                        ]}
+                    />
+                </div>
                 <div className={expansion ? 'menu-box' : 'menu-box menu-box-shrink'}>
                     <Menu
                         color={"deep"}
+                        size={size}
                         logoProps={{
                             render: <div className="logo-render">
                                 <img src={img} alt="" />
@@ -258,6 +296,7 @@ const ParaMenu: FunctionComponent = () => {
                 <div className={expansion ? 'menu-box' : 'menu-box menu-box-shrink'}>
                     <Menu
                         color={"light"}
+                        size={size}
                         logoProps={{
                             render: <div className="logo-render">
                                 <img src={img} alt="" />
