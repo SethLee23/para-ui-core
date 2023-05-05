@@ -15,6 +15,10 @@ const list: any[] = [
         value: 1
     },
     {
+        label: '选项2',
+        value: 2
+    },
+    {
         label: <div>casd234gg___gg</div>,
         value: 'casd234gg___gg'
     },
@@ -64,6 +68,10 @@ const list1: any[] = [
     {
         label: '选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1',
         value: 1
+    },
+    {
+        label: '选项2',
+        value: 2
     },
     {
         label: 'casd234',
@@ -133,10 +141,10 @@ const ParaSelect: FunctionComponent = () => {
                                 text: '小(small)',
                                 value: 'small'
                             },
-                            {
+                            /*{
                                 text: '中(medium)',
                                 value: 'medium'
-                            },
+                            },*/
                             {
                                 text: '大(large)',
                                 value: 'large'
@@ -189,6 +197,15 @@ const ParaSelect: FunctionComponent = () => {
                         label={'下拉框(禁用)'}
                         placeholder={'请选择'}
                         list={list}
+                        disabled={true}
+                        size={size}
+                        allowClear={allowClear}
+                    />
+                    <Select
+                        label={'下拉框(禁用)'}
+                        placeholder={'请选择'}
+                        list={list}
+                        value={'选项3-1'}
                         disabled={true}
                         size={size}
                         allowClear={allowClear}
@@ -256,6 +273,16 @@ const ParaSelect: FunctionComponent = () => {
                         label={'下拉框(禁用)'}
                         placeholder={'请选择'}
                         list={list}
+                        disabled={true}
+                        multiple={true}
+                        size={size}
+                        allowClear={allowClear}
+                    />
+                    <Select
+                        label={'下拉框(禁用)'}
+                        placeholder={'请选择'}
+                        list={list}
+                        value={['选项三3-1']}
                         disabled={true}
                         multiple={true}
                         size={size}

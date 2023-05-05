@@ -56,8 +56,6 @@ export interface TextFieldProps extends HelperTextDetailProps {
     defaultValue?: string | number;
     /** 默认值 受控 */
     value?: string | number;
-    /** 是否得到焦点 */
-    autoFocus?: boolean;
     /** 文本类型 */
     type?: 'text' | 'number' | 'password';
     /** 多行文本行 */
@@ -137,7 +135,6 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         addonAfter = '',
         defaultValue,
         value,
-        autoFocus = false,
         type = 'text',
         onClickIcon,
         rightIcon,
@@ -484,7 +481,6 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
 
     // 输入框
     const renderInputDom = () => {
-
         if (multiline) {
             return <textarea
                 ref={inputDom}
@@ -582,7 +578,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
             )
         }
         return contentRender();
-    }, [showText, isFocus, autoFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder,
+    }, [showText, isFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder,
         label, disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onClickIcon, allowClear, onClear,
         disabledTip, disabledTipPlacement, disabledTipArrow])
 
@@ -641,7 +637,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 {contentMemo}
             </Dropdown>
         )
-    }, [showText, isFocus, autoFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder, label,
+    }, [showText, isFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder, label,
         disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onSelect, selectPosDom, open,
         selectPopoverClass, size, onClickIcon, selectData, allowClear, onClear])
 

@@ -446,8 +446,15 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const handShowItem = (item: any): boolean => {
         let bol: boolean = true;
         // 按显示名来
-        const name: any = item[showName];
-        if (name && typeof name === 'string' && (name.toLowerCase()).indexOf(searchValue.trim().toLowerCase()) === -1) bol = false;
+        let name: any = item[showName];
+        if (name && (typeof name === 'number' || typeof name === 'string')) {
+            name = name.toString();
+            if ((name.toLowerCase()).indexOf(searchValue.trim().toLowerCase()) === -1) {
+                bol = false;
+            }
+        } else {
+            bol = false;
+        }
         return bol;
     }
 
