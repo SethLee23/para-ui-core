@@ -10,7 +10,7 @@ import Dropdown from '../Dropdown';
 import {DeepClone, UUID} from "@paraview/lib";
 import GlobalContext from "@para-ui/core/GlobalContext";
 import CloseIcon from "@para-ui/icons/Close";
-import CloseCircle from "@para-ui/icons/CloseCircle";
+import CloseCircleF from "@para-ui/icons/CloseCircleF";
 import Down from "@para-ui/icons/Down";
 import Check from "@para-ui/icons/Check";
 import Search from "@para-ui/icons/Search";
@@ -60,9 +60,9 @@ export interface SelectProps extends HelperTextDetailProps {
     /**
      * 自定义渲染
      * item: 当前想数据
-     * isContent: 是内容,还是下拉选项的每一项
+     * type: true 下拉选项 false 已选项 more: 更多选项
      * */
-    renderContent?: (item: any, isSelect: boolean) => ReactNode;
+    renderContent?: (item: any, type: boolean | 'more') => ReactNode;
     /** 下拉选中是否有图标, 默认有 */
     selectCheckIcon?: boolean;
     /** 显示名字段 */
@@ -445,6 +445,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
      */
     const handShowItem = (item: any): boolean => {
         let bol: boolean = true;
+        if (searchValue.trim() === '') return bol;
         // 按显示名来
         let name: any = item[showName];
         if (name && (typeof name === 'number' || typeof name === 'string')) {
@@ -922,9 +923,11 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                                     if (disabled === true || (typeof disabled === 'object' && disabled.indexOf(valueCom[index]) !== -1)) {
                                         isClose = false; // 禁用不显示×
                                     }
+                                    let str: string = 'check-select-content-item check-select-content-item-select';
+                                    if (!isClose) str += ' check-select-content-item-noclose';
                                     return (
                                         <div
-                                            className={isClose ? 'check-select-content-item' : 'check-select-content-item check-select-content-item-noclose'}
+                                            className={str}
                                             key={index}>
                                             <span><AutoTips>{handContent(index)}</AutoTips></span>
                                             {isClose &&
@@ -984,7 +987,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         if (valueCom.length > 0 && disabled !== true && allowClear) {
             return (
                 <span className="clean-up-icon" onClick={clickClean}>
-                    <CloseCircle />
+                    <CloseCircleF />
                 </span>
             )
         }
@@ -993,7 +996,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const morePopoverContent = () => {
         const handContent = (index: number) => {
             const val: any = listJson[valueCom[index]] && listJson[valueCom[index]][showName] || valueCom[index];
-            const renderContentVal = renderContent && renderContent(listJson[valueCom[index]], false);
+            const renderContentVal = renderContent && renderContent(listJson[valueCom[index]], 'more');
             return renderContentVal || val;
         }
         return (

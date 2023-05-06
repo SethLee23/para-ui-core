@@ -76,7 +76,7 @@
         & > svg {
           font-size: 16px;
           transition: all .3s;
-          color: $T2;
+          color: $T3;
         }
 
         &:hover {
@@ -137,6 +137,10 @@
 
           & > span {
             max-width: none;
+          }
+
+          &:hover {
+            color: $PT8;
           }
         }
 
@@ -200,6 +204,18 @@
             & > .clean-up-icon {
               opacity: 1;
               transition: all .3s;
+            }
+          }
+        }
+      }
+
+      &.#{$prefixCls}-select-disabled {
+        & > .select-content {
+          &:hover {
+            & > .select-svg {
+              & > svg {
+                opacity: 1;
+              }
             }
           }
         }
@@ -642,26 +658,31 @@
 }
 
 .#{$prefixCls}-select-more-popover {
-  padding-left: 16px;
-
   & .select-more {
-    width: 300px;
+    width: 290px;
+    padding: 4px 0;
 
     & > .select-more-title {
       font-size: 12px;
-      padding: 0 12px;
+      padding: 0 10px;
       color: $T3;
+      line-height: 30px;
     }
 
     & > .select-more-content {
-      max-height: 300px;
+      max-height: 320px;
       overflow: auto;
 
       & > .select-more-content-item {
-        padding: 0 12px;
+        padding: 0 10px;
         display: flex;
         justify-content: space-around;
         align-items: center;
+        line-height: 30px;
+
+        &:hover {
+          background-color: $A3;
+        }
 
         & > span {
           width: calc(100% - 25px);
@@ -670,10 +691,10 @@
         }
 
         & > svg {
-          font-size: 20px;
+          font-size: 18px;
           position: relative;
           cursor: pointer;
-          color: $T1;
+          color: $T2;
 
           &:hover {
             color: $PT8;
@@ -683,7 +704,7 @@
     }
   }
 
-  // 小
+  /*// 小
   &.#{$prefixCls}-select-more-popover-small {
     & .select-more {
       & > .select-more-title {
@@ -726,6 +747,7 @@
         }
       }
     }
-  }
+  }*/
 }
+
 
