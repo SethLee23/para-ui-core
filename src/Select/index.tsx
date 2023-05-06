@@ -1003,8 +1003,8 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             <div className="select-more">
                 <div className="select-more-title">
                     {/* 已选中 */}
-                    <span>{intl({id: 'selected'})}</span>
-                    <span>({valueCom.length - Number(morePos)})</span>
+                    <span>{intl({id: 'more'})}</span>
+                    {/*<span>({valueCom.length - Number(morePos)})</span>*/}
                 </div>
                 <div className="select-more-content">
                     {

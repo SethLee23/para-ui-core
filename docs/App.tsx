@@ -43,7 +43,7 @@ function App(props: IProps) {
             },
             Select: {
                 searchPlaceholder: '请输入搜索名',
-                selected: '已选中'
+                more: '更多'
             },
             Table: {
                 empty: '清空',
@@ -146,7 +146,7 @@ function App(props: IProps) {
             },
             Select: {
                 searchPlaceholder: 'Please enter a search name',
-                selected: 'Selected'
+                more: 'More',
             },
             Table: {
                 empty: 'Empty',
