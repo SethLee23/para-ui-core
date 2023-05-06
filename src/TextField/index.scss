@@ -399,7 +399,7 @@
 .#{$prefixCls}-text-field-select {
   &.#{$rcPrefixCls}-dropdown {
     & > .text-field-select-content {
-      max-height: 300px;
+      max-height: 320px;
       overflow: auto;
 
       & > .text-field-select-content-item {
@@ -407,10 +407,11 @@
         cursor: pointer;
         color: $T1;
         padding: 0 10px;
+        line-height: 30px;
 
         &:hover {
           background-color: $A3;
-          color: $PT8;
+          //color: $PT8;
         }
 
         // keydown
@@ -428,7 +429,7 @@
       }
     }
 
-    // 小
+    /*// 小
     &.#{$prefixCls}-text-field-select-small {
       & > .text-field-select-content {
         & > .text-field-select-content-item {
@@ -453,7 +454,7 @@
           line-height: 36px;
         }
       }
-    }
+    }*/
   }
 
   // 有下拉值
