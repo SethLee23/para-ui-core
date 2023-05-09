@@ -3,17 +3,17 @@
 * @date 2021/10/21 下午5:16
 * @description
 */
-@import "../Styles/theme";
+@import "../Styles/theme-v4.scss";
 
 @mixin btn-contained {
-  color: $B10;
-  background-color: $A5;
+  color: $A4;
+  background-color: $P1;
 }
 
 @mixin btn-outlined {
-  color: $D2;
-  background-color: $B10;
-  border: 1px solid $B6;
+  color: $T1;
+  background-color: $A4;
+  border: 1px solid $A1;
 }
 
 @keyframes buttonLoadingSpin {
@@ -27,27 +27,27 @@
 
 @mixin disableBtn {
   &[disabled] {
-    color: $D3;
-    background-color: $B8;
-    border: 1px solid $B6;
+    color: $T1;
+    background-color: $A3;
+    border: 1px solid $A1;
     cursor: default;
     pointer-events: none;
 
     &:hover {
-      background-color: $B8;
+      background-color: $A3;
     }
   }
 }
 
 @mixin btnLinkDisabled {
-  color: $D3;
-  background-color: $B8;
-  border: 1px solid $B6;
+  color: $T1;
+  background-color: $A3;
+  border: 1px solid $A1;
   cursor: default;
   pointer-events: none;
 
   &:hover {
-    background-color: $B8;
+    background-color: $A3;
   }
 }
 
@@ -65,14 +65,14 @@
   background-color: transparent;
   appearance: none;
   -webkit-tap-highlight-color: transparent;
-  padding: 0 16px;
+  padding: 0 10px;
   line-height: 1.5715;
   border-radius: $radius;
   font-family: $font-family;
   font-size: $small;
   font-weight: $normal;
   white-space: nowrap;
-  color: $B10;
+  color: $A4;
   box-sizing: border-box;
   letter-spacing: 0.02857em;
   transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, border 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
@@ -111,7 +111,7 @@
     @include btn-contained;
 
     &:hover {
-      background-color: $B2;
+      background-color: $PT8;
     }
 
     &.#{$prefixCls}-button-link-disabled {
@@ -121,10 +121,10 @@
     @include disableBtn;
 
     &.#{$prefixCls}-button-dangerous {
-      background-color: $C1;
+      background-color: $G1;
 
       &:hover {
-        background-color: $C7;
+        background-color: $GT8;
       }
     }
   }
@@ -133,9 +133,9 @@
     @include btn-outlined;
 
     &:hover {
-      color: $A5;
-      border-color: $B4;
-      background-color: $B10;
+      color: $P1;
+      border-color: $PT8;
+      background-color: $A4;
     }
 
     &.#{$prefixCls}-button-link-disabled {
@@ -145,23 +145,23 @@
     @include disableBtn;
 
     &.#{$prefixCls}-button-dangerous {
-      color: $C1;
-      border-color: $C1;
+      color: $G1;
+      border-color: $G1;
 
       &:hover {
-        color: $C1;
-        border-color: $C7;
+        color: $G1;
+        border-color: $GT8;
       }
     }
   }
 
   &-text {
-    color: $A5;
+    color: $P1;
     background-color: transparent;
     border: none;
 
     &:hover {
-      color: $B2;
+      color: $PT8;
       background-color: transparent;
     }
 
@@ -170,7 +170,7 @@
     }
 
     &[disabled] {
-      color: $D3;
+      color: $T1;
       background-color: transparent;
       border: none;
       pointer-events: none;
@@ -181,20 +181,20 @@
     }
 
     &.#{$prefixCls}-button-dangerous {
-      color: $C1;
+      color: $G1;
 
       &:hover {
-        color: $C7;
+        color: $GT8;
       }
     }
   }
 
   &-large {
-    height: 36px;
+    height: 32px;
   }
 
   &-medium {
-    height: 32px;
+    height: 28px;
   }
 
   &-small {
@@ -233,7 +233,7 @@
     @include btn-contained;
 
     &:hover {
-      background-color: $B2;
+      background-color: $PT8;
       box-shadow: none;
     }
 
@@ -244,10 +244,10 @@
     @include disableBtn;
 
     &.#{$prefixCls}-icon-button-dangerous {
-      background-color: $C1;
+      background-color: $G1;
 
       &:hover {
-        background-color: $C7;
+        background-color: $GT8;
       }
     }
   }
@@ -256,10 +256,10 @@
     @include btn-outlined;
 
     &:hover {
-      color: $A5;
-      border-color: $B4;
+      color: $P1;
+      border-color: $PT8;
       box-shadow: none;
-      background-color: $B10;
+      background-color: $A4;
     }
 
     &.#{$prefixCls}-button-link-disabled {
@@ -269,27 +269,27 @@
     @include disableBtn;
 
     &.#{$prefixCls}-icon-button-dangerous {
-      color: $C1;
-      border-color: $C1;
+      color: $G1;
+      border-color: $G1;
 
       &:hover {
-        color: $C1;
-        border-color: $C7;
+        color: $G1;
+        border-color: $GT8;
       }
     }
   }
 
   &-text {
-    color: $A5;
+    color: $P1;
 
     &:hover {
-      color: $B2;
+      color: $PT8;
       background-color: transparent;
     }
 
     &.#{$prefixCls}-button-link-disabled {
       pointer-events: none;
-      color: $D3;
+      color: $T1;
 
       &:hover {
         background-color: transparent;
@@ -297,7 +297,7 @@
     }
 
     &[disabled] {
-      color: $D3;
+      color: $T1;
       pointer-events: none;
 
       &:hover {
@@ -306,10 +306,10 @@
     }
 
     &.#{$prefixCls}-icon-button-dangerous {
-      color: $C1;
+      color: $G1;
 
       &:hover {
-        color: $C7;
+        color: $GT8;
       }
     }
 
@@ -318,7 +318,7 @@
       height: auto;
 
       svg {
-        font-size: 28px;
+        font-size: 24px;
       }
     }
 
@@ -327,7 +327,7 @@
       height: auto;
 
       svg {
-        font-size: 24px;
+        font-size: 20px;
       }
     }
 
@@ -342,13 +342,13 @@
   }
 
   &-large {
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
   }
 
   &-medium {
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
   }
 
   &-small {
@@ -363,67 +363,68 @@
 
   .#{$prefixCls}-button {
     &-split--active {
-      color: $A5;
+      color: $P1;
     }
   }
 
   &-list {
-    padding: 8px 0;
+    padding: 4px 0;
     border-radius: $radius;
-    background-color: $B10;
+    background-color: $A4;
 
     ul {
       .split-li {
-        padding: 11px 12px;
-        color: $D1;
+        padding: 8px 10px;
+        color: $T1;
         font-size: $small;
         line-height: 1;
         cursor: pointer;
         transition: background-color .3s, color .3s;
+        white-space: nowrap;
 
         &:hover {
-          background-color: $B8;
+          background-color: $A3;
         }
 
         &.split-li--active {
-          color: $A5;
+          color: $P1;
 
           &:hover {
-            background-color: $B8;
+            background-color: $A3;
           }
         }
 
         &.split-li--hover {
           &:active {
-            color: $A5;
+            color: $P1;
           }
           &:hover {
-            background-color: $B8;
-            color: $A5;
+            background-color: $A3;
+            color: $P1;
           }
         }
 
         &.split-li--disabled {
-          color: $D3;
+          color: $T1;
           cursor: not-allowed;
 
           &:hover {
-            background-color: $B10;
+            background-color: $A4;
           }
         }
       }
 
       .split-li-group:not(:first-child) {
         position: relative;
-        margin-top: 16px;
+        margin-top: 8px;
 
         &:before {
           content: '';
           position: absolute;
-          top: -8px;
+          top: -4px;
           left: 8px;
           right: 8px;
-          border-top: 1px solid $B7;
+          border-top: 1px solid $A2;
         }
       }
     }
