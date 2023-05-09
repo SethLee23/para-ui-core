@@ -399,7 +399,7 @@
 .#{$prefixCls}-text-field-select {
   &.#{$rcPrefixCls}-dropdown {
     & > .text-field-select-content {
-      max-height: 320px;
+      max-height: $dropdownMaxHeight;
       overflow: auto;
 
       & > .text-field-select-content-item {
@@ -407,7 +407,7 @@
         cursor: pointer;
         color: $T1;
         padding: 0 10px;
-        line-height: 30px;
+        line-height: $dropdownItemHeight;
 
         &:hover {
           background-color: $A3;

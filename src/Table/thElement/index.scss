@@ -1,4 +1,4 @@
-@import "../../Styles/theme";
+@import "../../Styles/theme-v4";
 
 .th-element {
   letter-spacing: 0.01071em;
@@ -6,8 +6,8 @@
   padding: 0;
   font-weight: 700;
   font-size: $small;
-  background-color: $Z1;
-  border-bottom: 1px solid $B8;
+  background-color: $A3;
+  border-bottom: 1px solid $A2;
   height: 100%;
 
   &.th-element-draggable {
@@ -23,22 +23,22 @@
   }
 
   &:hover {
-    background-color: $Z2;
+    background-color: $PT05;
   }
 
   &.table-operate {
     &.table-operate-small {
-      width: 112px;
+      width: 105px;
 
       & > .table-header-box {
-        width: 112px;
+        width: 105px;
       }
     }
   }
 
   // 拖动元素
   & > .th-element-draggable-box {
-    width: 6px;
+    width: 4px;
     height: 100%;
     position: absolute;
     right: 0;
@@ -47,7 +47,7 @@
 
   &:hover {
     & > .th-element-draggable-box {
-      background-color: $B4;
+      background-color: $PT2;
       cursor: ew-resize;
     }
   }
