@@ -134,8 +134,9 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
      * 点击显示列 列表
      * @param item 详细
      */
-    const clickColumsList = (item: any) => () => {
-        const name: string = item.name;
+    const clickColumsList = (item: HeadDataProps) => () => {
+        if (item.disabledSelection) return;
+        const name: string = item.name!;
         const itemHead: any = headDataJson[name];
         if (itemHead) {
             // 取消勾选
@@ -372,10 +373,10 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 <div className="filter-select-footer">
                     {/* 清空 */}
                     <Button onClick={filterFunc('reset')}
-                        variant="outlined">{intl({id: 'empty'})}</Button>
+                        variant="text">{intl({id: 'empty'})}</Button>
                     {/* 确定 */}
                     <Button onClick={filterFunc('confirm')}
-                        variant="outlined">{intl({id: 'determine'})}</Button>
+                        variant="text">{intl({id: 'determine'})}</Button>
                 </div>
             </div>
         )
@@ -525,7 +526,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     width: operate.width
                 };
                 if (fixedColumn) {
-                    json.right = showColumns === "inside" ? '56px' : '0px';
+                    json.right = showColumns === "inside" ? '53px' : '0px';
                 }
                 return {...json, ...operate.style};
             }
@@ -558,20 +559,24 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             <div className="show-colums-select">
                 <div className="show-colums-select-box">
                     {
-                        showList.map((item: any, index: number) => {
-                            const checked: boolean = Boolean(headDataJson[item.name]);
+                        showList.map((item: HeadDataProps, index: number) => {
+                            const checked: boolean = Boolean(headDataJson[item.name!]);
+                            let str: string = 'show-colums-select-item';
+                            if (checked) str += ' show-colums-select-item-select';
+                            if (item.disabledSelection) str += ' show-colums-select-item-disabled';
                             return (
                                 <div
                                     key={index}
                                     onClick={clickColumsList(item)}
-                                    className={checked ? 'show-colums-select-item  show-colums-select-item-select' : 'show-colums-select-item'}
+                                    className={str}
                                 >
                                     <Checkbox
                                         checked={checked}
+                                        disabled={item.disabledSelection}
                                     />
                                     <span>
-                                            <AutoTips tipMaxWidth={tipMaxWidth}>{item.label}</AutoTips>
-                                        </span>
+                                        <AutoTips tipMaxWidth={tipMaxWidth}>{item.label}</AutoTips>
+                                    </span>
                                 </div>
                             )
                         })
@@ -580,7 +585,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 <div className="show-colums-select-footer">
                     {/* 恢复默认 */}
                     <Button
-                        variant="outlined"
+                        variant="text"
                         onClick={resetShowList}
                     >{intl({id: 'restoreDefault'})}</Button>
                 </div>

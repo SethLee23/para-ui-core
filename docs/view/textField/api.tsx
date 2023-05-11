@@ -103,12 +103,6 @@ const apiData: RowsData = [
         type: 'string | number'
     },
     {
-        name: 'autoFocus',
-        desc: '是否得到焦点',
-        type: 'boolean',
-        default: 'false'
-    },
-    {
         name: 'autoComplete',
         desc: '浏览器自动填充',
         type: 'new-password | off | on'

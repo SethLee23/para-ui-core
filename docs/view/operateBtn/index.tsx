@@ -118,11 +118,7 @@ const ParaOperateBtn: FunctionComponent = () => {
                 title={'基本'}
                 description={'表格操作按钮。'}
             >
-                <OperateBtn size={"small"} list={list} onClick={clickBtn} />
-                <br />
-                <OperateBtn size={"medium"} list={list} />
-                <br />
-                <OperateBtn size={"large"} list={list} />
+                <OperateBtn list={list} onClick={clickBtn} />
             </CodeBox>
             <CodeBox
                 code={clickOperateBtn}

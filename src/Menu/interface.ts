@@ -35,6 +35,8 @@ export interface MenuChildrenProps {
     href?: string;
     /** 菜单图标 */
     icon?: ReactNode;
+    /** 标记 */
+    badge?: ReactNode;
     /** 菜单组件 */
     component?: any;
     /** 子菜单 */
@@ -57,6 +59,8 @@ export interface MenuChildrenProps {
 
 /** 菜单列表参数 */
 export interface MenuListProps {
+    /** 尺寸 */
+    size?: 'small' | 'large';
     /** 颜色 */
     color?: ColorType;
     /** 展开 / 收起 */
@@ -77,6 +81,8 @@ export interface MenuListProps {
 
 /** 弹出菜单 */
 export interface MenuItemPopoverProps {
+    /** 尺寸 */
+    size?: 'small' | 'large';
     /** 打开 */
     open?: boolean;
     /** 定位元素, 自定义属性 paraui-menu-id */
@@ -130,6 +136,8 @@ export interface MenuProps {
     className?: string;
     /** style */
     style?: React.CSSProperties;
+    /** 尺寸 */
+    size?: 'small' | 'large';
     /** 颜色 */
     color?: ColorType;
     /** 展开 / 收起 */

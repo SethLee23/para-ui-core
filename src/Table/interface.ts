@@ -76,6 +76,8 @@ export interface HeadDataProps {
     enums?: FilterEnumsProps[];
     /** 是否显示字段 */
     selected?: boolean;
+    /** 禁用选择 */
+    disabledSelection?: boolean;
     /** 滚动定位方向, 必须配合width使用 */
     fixed?: 'left' | 'right';
     /** 宽度 */
