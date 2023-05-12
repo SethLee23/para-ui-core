@@ -315,41 +315,6 @@ const ParaTable: FunctionComponent = () => {
     }
 
     return (
-        <CodeBox
-            code={operateTable}
-            title={'操作列'}
-            description={<div>
-                <p>1. operateBtnRender 按钮配置。存在这个参数,操作列宽度将会设置168px</p>
-                <p>2. 如果operate里面存在render参数, operateBtnRender失效</p>
-                <p>3. 具体其他用法,可以参考表格操作按钮(OperateBtn)这个组件</p>
-            </div>}
-        >
-            <div style={{width: '100%', height: '600px'}}>
-                <Table
-                    ctx={'demo'}
-                    url={'/list'}
-                    headData={headData4}
-                    check={true}
-                    //radio={true}
-                    //sortTable={true}
-                    filter={true}
-                    //serialNumber={true}
-                    //expandable={()=>'123'}
-                    operate={{
-                        label: '操作',
-                        operateBtnRender: (row: any) => {
-                            return {
-                                list: handBtnList(row),
-                                loadingMapping: loadingMapping[row.key]
-                            };
-                        }
-                    }}
-                />
-            </div>
-        </CodeBox>
-    )
-
-    return (
         <div className={'paraui-table-demo'}>
             <Title name={'表格'}>代码演示</Title>
             <CodeBox
