@@ -20,7 +20,7 @@ const apiData: RowsData = [
         name: 'bottom',
         desc: '消息从底部弹出时，距离底部的位置，单位像素',
         type: 'number',
-        default: '24'
+        default: '20'
     },
     {
         name: 'btn',
@@ -39,7 +39,7 @@ const apiData: RowsData = [
     },
     {
         name: 'duration',
-        desc: '默认 4.5 秒后自动关闭，配置为 null 则不自动关',
+        desc: '默认 5 秒后自动关闭，配置为 null 则不自动关',
         type: 'number'
     },
     {
@@ -73,7 +73,19 @@ const apiData: RowsData = [
         name: 'top',
         desc: '消息从顶部弹出时，距离顶部的位置，单位像素',
         type: 'number',
-        default: '24'
+        default: '20'
+    },
+    {
+        name: 'left',
+        desc: '消息从左侧弹出时，距离左侧的位置，单位像素',
+        type: 'number',
+        default: '20'
+    },
+    {
+        name: 'right',
+        desc: '消息从右侧弹出时，距离左侧的位置，单位像素',
+        type: 'number',
+        default: '20'
     },
     {
         name: 'onClick',
@@ -107,7 +119,7 @@ export const configApiData: RowsData = [
         name: 'bottom',
         desc: '消息从底部弹出时，距离底部的位置，单位像素',
         type: 'number',
-        default: '24'
+        default: '20'
     },
     {
         name: 'closeIcon',
@@ -118,7 +130,7 @@ export const configApiData: RowsData = [
         name: 'duration',
         desc: '默认自动关闭延时，单位秒',
         type: 'number',
-        default: '4.5'
+        default: '5'
     },
     {
         name: 'getContainer',
@@ -136,7 +148,19 @@ export const configApiData: RowsData = [
         name: 'top',
         desc: '消息从顶部弹出时，距离顶部的位置，单位像素',
         type: 'number',
-        default: '24'
+        default: '20'
+    },
+    {
+        name: 'left',
+        desc: '消息从左侧弹出时，距离左侧的位置，单位像素',
+        type: 'number',
+        default: '20'
+    },
+    {
+        name: 'right',
+        desc: '消息从右侧弹出时，距离左侧的位置，单位像素',
+        type: 'number',
+        default: '20'
     },
     {
         name: 'maxCount',

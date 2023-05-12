@@ -23,9 +23,11 @@ export type IconType = 'success' | 'info' | 'error' | 'warning';
 //通知框实例存储
 const notificationInstance: { [key: string]: Promise<RCNotificationInstance>; } = {};
 // 默认值
-let defaultDuration: number = 4.5; //默认 4.5 秒后自动关闭，配置为 null 则不自动关闭
-let defaultTop: number = 24;
-let defaultBottom: number = 24;
+let defaultDuration: number = 5; //默认 5 秒后自动关闭，配置为 null 则不自动关闭
+let defaultTop: number = 20;
+let defaultBottom: number = 20;
+let defaultLeft: number = 20;
+let defaultRight: number = 20;
 let defaultPlacement: NotificationPlacement = 'topRight';
 let defaultGetContainer: () => HTMLElement;
 let defaultCloseIcon: React.ReactNode;
@@ -38,6 +40,10 @@ export interface ConfigProps {
     top?: number;
     /** 消息从底部弹出时，距离底部的位置，单位像素 */
     bottom?: number;
+    /** 距离左侧的位置，单位像素 */
+    left?: number;
+    /** 距离右侧的位置，单位像素 */
+    right?: number;
     /** 默认自动关闭延时，单位秒 */
     duration?: number;
     /** 弹出位置 */
@@ -52,7 +58,7 @@ export interface ConfigProps {
 
 //设置全局配置
 function setNotificationConfig(options: ConfigProps) {
-    const {duration, placement, bottom, top, getContainer, closeIcon} = options;
+    const {duration, placement, bottom, top, left, right, getContainer, closeIcon} = options;
     if (duration !== undefined) {
         defaultDuration = duration;
     }
@@ -64,6 +70,12 @@ function setNotificationConfig(options: ConfigProps) {
     }
     if (top !== undefined) {
         defaultTop = top;
+    }
+    if (left !== undefined) {
+        defaultLeft = left;
+    }
+    if (right !== undefined) {
+        defaultRight = right;
     }
     if (getContainer !== undefined) {
         defaultGetContainer = getContainer;
@@ -77,33 +89,33 @@ function setNotificationConfig(options: ConfigProps) {
 }
 
 //获得位置样式
-function getPlacementStyle(placement: NotificationPlacement, top: number = defaultTop, bottom: number = defaultBottom) {
+function getPlacementStyle(placement: NotificationPlacement, top: number = defaultTop, bottom: number = defaultBottom, left: number = defaultLeft, right: number = defaultRight) {
     let style: React.CSSProperties;
     switch (placement) {
         case 'topLeft':
             style = {
-                left: 0,
+                left,
                 top,
                 bottom: 'auto',
             };
             break;
         case 'topRight':
             style = {
-                right: 0,
+                right,
                 top,
                 bottom: 'auto',
             };
             break;
         case 'bottomLeft':
             style = {
-                left: 0,
+                left,
                 top: 'auto',
                 bottom,
             };
             break;
         default:
             style = {
-                right: 0,
+                right,
                 top: 'auto',
                 bottom,
             };
@@ -118,6 +130,8 @@ function getNotificationInstance(args: ArgsProps, callback: (info: { prefixCls: 
         placement = defaultPlacement,
         top,
         bottom,
+        left,
+        right,
         getContainer = defaultGetContainer,
         closeIcon = defaultCloseIcon,
     } = args;
@@ -147,7 +161,7 @@ function getNotificationInstance(args: ArgsProps, callback: (info: { prefixCls: 
             {
                 prefixCls,
                 className: notificationCls,
-                style: getPlacementStyle(placement, top, bottom),
+                style: getPlacementStyle(placement, top, bottom, left, right),
                 getContainer,
                 closeIcon: closeIconToRender,
                 maxCount
@@ -183,7 +197,7 @@ export interface ArgsProps {
     key?: string;
     /** 关闭时触发 */
     onClose?: () => void;
-    /** 默认 4.5 秒后自动关闭，配置为 null 则不自动关闭 */
+    /** 默认 5 秒后自动关闭，配置为 null 则不自动关闭 */
     duration?: number | null;
     /** 自定义图标 */
     icon?: React.ReactNode;
@@ -201,6 +215,10 @@ export interface ArgsProps {
     top?: number;
     /** 消息从底部弹出时，距离底部的位置，单位像素 */
     bottom?: number;
+    /** 距离左侧的位置，单位像素 */
+    left?: number;
+    /** 距离右侧的位置，单位像素 */
+    right?: number;
     /** 渲染容器 */
     getContainer?: () => HTMLElement;
     /** 自定义关闭图标 */
