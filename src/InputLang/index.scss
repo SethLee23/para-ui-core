@@ -19,6 +19,10 @@
         }
       }
     }
+
+    & > .#{$prefixCls}-helper-text {
+      display: none;
+    }
   }
 }
 
@@ -31,6 +35,34 @@
 
       .input-lang-multi-box {
         padding-bottom: 0;
+      }
+    }
+  }
+
+  &.#{$prefixCls}-input-lang-popover-disabled-add {
+    & > .#{$rcPrefixCls}-popover-content {
+      & > .#{$rcPrefixCls}-popover-inner {
+        .input-lang-multi-box {
+          .multi-box-add {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+
+  &.#{$prefixCls}-input-lang-popover-disabled-delete {
+    & > .#{$rcPrefixCls}-popover-content {
+      & > .#{$rcPrefixCls}-popover-inner {
+        .input-lang-multi-box {
+          .multi-box-content {
+            & > .multi-box-content-item {
+              .opera-box {
+                display: none;
+              }
+            }
+          }
+        }
       }
     }
   }

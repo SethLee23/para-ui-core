@@ -76,7 +76,7 @@ const FormItem = (props: IFormItem) => {
      * @param {Dayjs} date 选择的日期moment类型
      * @param {string} dateString 选择的日期
      */
-    const onDatePickerChange = (date: Dayjs | null, dateString: string) => {
+    const onDatePickerChange = (date: Moment | null, dateString: string) => {
         onChange && onChange(id, date ? date : dateString);
     }
 

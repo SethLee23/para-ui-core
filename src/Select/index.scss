@@ -116,7 +116,6 @@
     // 多选
     & > .check-select-content {
       padding-left: 10px;
-      height: 100%;
       overflow: hidden;
 
       & > .check-select-content-item {
@@ -229,6 +228,10 @@
       & > .select-content {
         height: inherit;
         min-height: 28px;
+
+        & > .check-select-content {
+          height: 100%;
+        }
       }
     }
 
@@ -236,6 +239,10 @@
       & > .select-content {
         height: inherit;
         min-height: 32px;
+
+        & > .check-select-content {
+          height: 100%;
+        }
       }
     }
 
@@ -243,6 +250,10 @@
       & > .select-content {
         height: inherit;
         min-height: 32px;
+
+        & > .check-select-content {
+          height: 100%;
+        }
       }
     }
   }
@@ -338,6 +349,7 @@
 
       & > .check-select-content {
         padding-bottom: 3px;
+        height: 26px;
 
         & > .check-select-content-item {
           margin-top: 3px;
@@ -377,6 +389,7 @@
 
       & > .check-select-content {
         padding-bottom: 4px;
+        height: 30px;
 
         & > .check-select-content-item {
           margin-top: 4px;
@@ -416,6 +429,7 @@
 
       & > .check-select-content {
         padding-bottom: 4px;
+        height: 30px;
 
         & > .check-select-content-item {
           margin-top: 4px;

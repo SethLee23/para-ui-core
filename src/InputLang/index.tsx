@@ -3,7 +3,7 @@
  * @date 2021/8/30 16:00
  * @description 国际化输入框
  */
-import React, {FunctionComponent, useState, useEffect, ReactNode, useMemo} from 'react';
+import React, {FunctionComponent, useState, useEffect, ReactNode, useMemo, useRef} from 'react';
 import TextField from '../TextField';
 import HelperText, {HelperTextDetailProps} from '../HelperText';
 import MultiBox from '../MultiBox';
@@ -47,8 +47,33 @@ export interface InputLangProps extends HelperTextDetailProps {
     value?: valueProps,
     /** 改变值 */
     onChange?: (val: valueProps) => void;
-    /** 搜索提示语 */
-    langList?: string[];
+    /** 语言列表 */
+    langList?: (string | { label: string, value: string })[];
+    /** 默认语种 */
+    defaultLang?: string;
+    /** 禁用增加 */
+    disabledAdd?: boolean;
+    /** 禁用删除 */
+    disabledDelete?: boolean;
+    /** 禁用key */
+    disabledKey?: boolean | string[];
+}
+
+interface ConstDataProps {
+    /** 当前语言 */
+    lang: string;
+    /** valueCom */
+    valueCom: valueProps;
+    /** 禁用删除 */
+    disabledDelete?: boolean;
+    /** 语言列表 key mapping */
+    langMapping: {
+        [name: string]: { label: string; value: string }
+    }
+    /** 语言列表 label mapping */
+    langLabelMapping: {
+        [name: string]: { label: string; value: string }
+    }
 }
 
 export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangProps) => {
@@ -69,12 +94,25 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
         value,
         onChange,
         langList = ['zh', 'en'],
-        disabled = false
+        disabled = false,
+        defaultLang,
+        disabledDelete,
+        disabledAdd,
+        disabledKey
     } = props;
     const [open, setOpen] = useState<boolean>(false); // 打开弹窗
-    const [lang] = useState<string>(GetLanguage() || 'zh'); // 当前语言
+    const [lang, setLang] = useState<string>(GetLanguage() || 'zh'); // 当前语言
+    const [langMapping, setLangMapping] = useState<{ [name: string]: { label: string; value: string } }>({});
     const [valueCom, setValueCom] = useState<valueProps>({});
-    const [valueListLang, setValueListLang] = useState<valueProps[]>([]);
+    const [valueListLang, setValueListLang] = useState<valueProps[]>([]); // 多值框值
+    const constData = useRef<ConstDataProps>({
+        lang,
+        valueCom,
+        langMapping: {},
+        langLabelMapping: {}
+    });
+    constData.current.lang = lang;
+    constData.current.disabledDelete = disabledDelete;
 
     useEffect(() => {
         if (props.defaultValue !== undefined) {
@@ -88,24 +126,91 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
         }
     }, [value])
 
+    useEffect(() => {
+        if (defaultLang !== undefined) {
+            setLang(defaultLang);
+            constData.current.lang = defaultLang;
+            handValue();
+        }
+    }, [defaultLang])
+
+    useEffect(() => {
+        if (langList) {
+            const obj: { [name: string]: { label: string; value: string } } = {};
+            const objLabel: { [name: string]: { label: string; value: string } } = {};
+            for (let i = 0, l = langList.length; i < l; i++) {
+                const item = langList[i];
+                if (typeof item === "string") {
+                    obj[item] = {
+                        label: item,
+                        value: item
+                    }
+                    objLabel[item] = {
+                        label: item,
+                        value: item
+                    }
+                } else {
+                    obj[item.value] = item;
+                    objLabel[item.label] = item;
+                }
+            }
+            constData.current.langMapping = obj;
+            constData.current.langLabelMapping = objLabel;
+            setLangMapping(obj);
+            handValue();
+        }
+    }, [props.langList])
+
     /**
      * 处理值
      */
-    const handValue = (val: valueProps) => {
-        const valueHand: any = {...val};
-        if (valueHand[lang] === undefined) valueHand[lang] = '';
-        const keyArr: string[] = Object.keys(valueHand);
-        const arr: any[] = [];
-        for (let i = 0, l = keyArr.length; i < l; i++) {
-            const key: string = keyArr[i];
-            const val: string = valueHand[key];
-            if (key !== lang) arr.push({
-                label: key,
-                value: val
-            })
+    const handValue = (val?: valueProps) => {
+        const valueCopy: valueProps = {...(val || constData.current.valueCom)};
+        const arr: valueProps[] = [];
+        const json: { [name: string]: boolean } = {}
+        if (constData.current.disabledDelete) {
+            const keyArr: string[] = Object.keys(constData.current.langMapping) || [];
+            for (let i = 0, l = keyArr.length; i < l; i++) {
+                const keyItem: any = constData.current.langMapping[keyArr[i]] || {};
+                const key: string = keyItem.value;
+                const label: string = keyItem.label;
+                const val: string = valueCopy[key];
+                if (key !== constData.current.lang) {
+                    json[key] = true;
+                    arr.push({
+                        label: label,
+                        value: val || ''
+                    })
+                }
+            }
         }
+        const valueCopyArr = Object.keys(valueCopy);
+        for (let i = 0, l = valueCopyArr.length; i < l; i++) {
+            const key = valueCopyArr[i];
+            const item = valueCopy[key];
+            // 不存在设置过，且不是当前语言
+            if (!json[key] && key !== constData.current.lang) {
+                const itemDetail = constData.current.langMapping[key] || {};
+                arr.push({
+                    label: itemDetail.label || key,
+                    value: item || ''
+                })
+            }
+        }
+        constData.current.valueCom = {...valueCopy}
         setValueListLang(arr);
-        setValueCom(valueHand);
+        setValueCom(valueCopy);
+    }
+
+    /**
+     * 向外抛值
+     * */
+    const outValue = (val: valueProps) => {
+        if (props.value === undefined) {
+            constData.current.valueCom = {...val}
+            setValueCom(val);
+        }
+        onChange && onChange(val);
     }
 
     /**
@@ -115,15 +220,14 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
     const changeValue = (event: React.ChangeEvent<HTMLInputElement>) => {
         valueCom[lang] = event.target.value;
         const val: valueProps = {...valueCom};
-        if (props.value === undefined) setValueCom(val);
-        onChange && onChange(val);
+        outValue(val);
     }
 
     /**
      * 改变弹窗语言值
      * @param val
      */
-    const changeListLang = (val: any[]) => {
+    const changeListLang = (val: valueProps[]) => {
         setValueListLang([...val]);
     }
 
@@ -132,8 +236,11 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
         const arr: any[] = [];
         const jsonMapping = ArrayToObject('label', valueListLang);
         for (let i = 0, l = langList.length; i < l; i++) {
-            const item: string = langList[i];
-            if (!jsonMapping[item] && item !== lang) arr.push({label: item, value: item});
+            let item = langList[i];
+            if (typeof item === "object") {
+                item = item.label;
+            }
+            if (!jsonMapping[item] && item !== (langMapping[lang]?.label || lang)) arr.push({label: item, value: item});
         }
         cb(arr);
     }
@@ -148,22 +255,22 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
         if (bol) return
         setOpen(false);
         // 向外抛值
-        const json: any = {};
-        json[lang] = valueCom[lang];
+        const json: valueProps = {};
+        json[lang] = valueCom[lang] || '';
         for (let i = 0, l = valueListLang.length; i < l; i++) {
             const item = valueListLang[i];
-            if (item.label) json[item.label] = item.value || '';
+            const label: string = constData.current.langLabelMapping[item.label]?.value || item.label || '';
+            if (label.trim() !== '') json[label] = item.value || '';
         }
-        if (props.value === undefined) setValueCom({...json});
-        onChange && onChange({...json});
+        outValue(json);
     }
 
     /** 当前语言 */
-    const AddonBeforeMemo = useMemo(() => {
+    const AddonBeforeMemo = () => {
         return (
-            <div>{lang}</div>
+            <div>{langMapping[lang]?.label || lang}</div>
         )
-    }, [lang])
+    }
 
     /** 加载更多语言 */
     const AddonAfterMemo = useMemo(() => {
@@ -178,7 +285,33 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
     const popoverHandClass = (): string => {
         let str: string = $prefixCls + '-input-lang-popover';
         if (popoverClassName) str += ' ' + popoverClassName;
+        if (disabledAdd) str += ` ${$prefixCls}-input-lang-popover-disabled-add`;
+        if (disabledDelete) str += ` ${$prefixCls}-input-lang-popover-disabled-delete`;
         return str;
+    }
+
+    const handleDisabled = () => {
+        if (disabled === true) return;
+        const arr: { [name: string]: boolean }[] = [];
+        if (disabledKey) {
+            const bol = typeof disabledKey === 'object';
+            for (let i = 0, l = valueListLang.length; i < l; i++) {
+                const label: string = valueListLang[i].label || '';
+                const labelDetail = constData.current.langLabelMapping[label] || {};
+                if (bol) {
+                    arr.push({
+                        [label]: disabledKey.indexOf(labelDetail.value || label) !== -1
+                    })
+                } else {
+                    if (label.trim() !== '') {
+                        arr.push({
+                            [label]: true
+                        })
+                    }
+                }
+            }
+        }
+        return arr;
     }
 
     /** 弹窗列表内容 */
@@ -188,7 +321,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                 <MultiBox
                     className={'input-lang-multi-box'}
                     size={size}
-                    disabled={disabled}
+                    disabled={handleDisabled()}
                     value={valueListLang}
                     onChange={changeListLang}
                     fetchSuggestionsKey={fetchSuggestionsKey}
@@ -229,9 +362,9 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                     label={label}
                     labelTooltip={labelTooltip}
                     placeholder={placeholder}
-                    value={valueCom[lang]}
+                    value={valueCom[lang] || ''}
                     addonAfter={AddonAfterMemo}
-                    addonBefore={AddonBeforeMemo}
+                    addonBefore={AddonBeforeMemo()}
                     hideErrorDom={true}
                     onClickAddonAfter={clickAfter}
                     onChange={changeValue}

@@ -26,7 +26,7 @@ export type IConfig = {
     customRender?: (name:string, rowIndex: number, valueList: IValueList[], errors?: IErrors[]) => ReactNode,
     /** 禁用置灰组件*/
     isDisabled?: boolean | ((rowIndex: number, name: string, valueList?: IValueList) => boolean),
-    /** 固定字段， 不显示在筛选器中,*/
+    /** 固定字段，不需要显示在筛选器中的需要设置为true, 若不设置无法显示表单*/
     isFixed?: boolean,
     /** 用于switch*/
     text?: ReactNode | ((rowIndex: number, name: string, valueList: IValueList[]) => ReactNode),
@@ -70,7 +70,7 @@ export interface IFilterParams {
     checkedVal?: string[],
     /** 更新后的valueList*/
     valueList?: IValueList[],
-    /** 更新后的错误寄*/
+    /** 更新后的错误信息*/
     errors?: IErrors[],
 }
 
@@ -91,9 +91,9 @@ export interface IMultiValueProps {
      * */
     onChange?: (valueList: IValueList[], currentItem?:ICurrentItem) => void
     /**
-     * @desc 新增, 如需要对新增的该条数据的value值或者其他特殊处理
+     * @desc 新增
      * @param valueList 新增前valueList值集合
-     * @param addItem 新增项
+     * @param errors 新增后错误集合
      *  */
     onAdd?: (valueList: IValueList[], errors: IErrors[]) => void,
     /**
@@ -167,4 +167,8 @@ export interface IMultiValueProps {
      * 筛选器弹出框样式
      */
     popoverClassName?: string
+    /**
+     * 是否保持最后一条
+     * */
+    keepLastItem?: boolean
 }

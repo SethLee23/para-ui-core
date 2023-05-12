@@ -41,10 +41,12 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
         onFilter,
         onDelete,
         onSort,
+        keepLastItem = true
     } = props
 
     const [checked, setChecked] = useState<string[]>([]);
     const domRef = useRef<any>(null);
+    const panelRef = useRef<any>(null)
     const [fixedConfig, setFixedConfig] = useState<IConfig[]>([]);
     const [selectedConfig, setSelectedConfig] = useState<IConfig[]>([]);
 
@@ -193,12 +195,13 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
      * 渲染表头
      * */
     const renderTitle = useMemo(() => {
-        if(![...fixedConfig, ...selectedConfig]?.length) return null;
+        let config = [...fixedConfig, ...selectedConfig];
+        if(!config?.length) return null;
         return(<div className={'title-config'}>
             {
                 titleMode === 'all' ? (
                 <div className={'title-config-row'}>
-                    {[...fixedConfig, ...selectedConfig]?.map((item, index) => {
+                    {config?.map((item, index) => {
                         const {label, required, className, inputType} = item;
                         return (
                             <div key={index} className={`title-config-row-item ${inputType === 'Switch'? 'row-form-switch': ''} ${className}`}>
@@ -217,9 +220,9 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
                 {isFilter && <Popover
                     placement={'bottom-end'}
                     content={renderPopoverContent()}
-                    getPopupContainer={() => document.body}
+                    getPopupContainer={() => panelRef.current}
                     overlayClassName={popoverHandClass()}
-                ><div className={'operator-column-icon-panel'}><Panel/></div></Popover>}
+                ><div className={'operator-column-icon-panel'} ref={panelRef}><Panel/></div></Popover>}
             </div>
         </div>)
     }, [titleMode, fixedConfig, selectedConfig, isSort, isFilter, checked, onCheckChange, onRestoreDefault]);
@@ -229,12 +232,13 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
      * */
     const renderContent = useMemo((): ReactNode => {
         if(valueList && valueList?.length > 0) {
-            let showDeleteIcon = valueList.length > 1;
+            let showDeleteIcon = keepLastItem ? (valueList.length > 1) : true;
+            let config = [...fixedConfig, ...selectedConfig];
             return(<>
                 {valueList.map((item, rowIndex) => {
                     const {id} = item;
                     const rowError = errors?.filter(item => item.id === id)?.[0];
-                    return(<div key={rowIndex} className={'content-row-form'}>
+                    return(<div key={id} className={'content-row-form'}>
                         <RowForm
                             rowIndex={rowIndex}
                             valueList={valueList}
@@ -242,7 +246,7 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
                             rowError={rowError}
                             onFormItemChange={(name, id, value) => onFormItemChange(name, id, value, rowIndex)}
                             icon={icon}
-                            config={[...fixedConfig, ...selectedConfig]}
+                            config={config}
                         />
                         <div className={`operator-column-40 ${isSort && showDeleteIcon ? 'operator-column-80' : ''}`}>
                             <div
@@ -259,7 +263,7 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
                 })}
             </>)
         } else return null
-    }, [valueList, isSort, isFilter, errors, fixedConfig, selectedConfig])
+    }, [valueList, isSort, isFilter, errors, fixedConfig, selectedConfig, keepLastItem])
 
     /**
      * @desc 删除事件
