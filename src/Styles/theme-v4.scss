@@ -20,13 +20,19 @@ $bold: 700;
 $light: 300;
 
 // 阴影
-$boxShadow: 0px 2px 8px 0px rgba(171, 176, 185, 0.40);
-$boxShadowLeft: inset -10px 0 10px -8px rgba(0, 0, 0, 0.1); // 表格固定列
-$boxShadowRight: inset 10px 0 10px -8px rgba(0, 0, 0, 0.1); // 表格固定列
+$boxShadow: 0px 2px 8px 0px rgba(234, 236, 241, 1);
+$boxShadowLeft: inset -10px 0 10px -8px rgba(234, 236, 241, 1); // 表格固定列
+$boxShadowRight: inset 10px 0 10px -8px rgba(234, 236, 241, 1); // 表格固定列
 $radius: 4px;
 
 // 全局弹窗index,往body里面插入的,比如toolTip,popover这类
 $ZIndexBody: 1500;
+
+// 下拉 浮层 最大高
+$dropdownMaxHeight: 320px;
+
+// 下拉浮层每项内容的高度
+$dropdownItemHeight: 30px;
 
 // -------- UI提供的色卡--------//
 // 主题色

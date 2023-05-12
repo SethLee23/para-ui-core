@@ -1,4 +1,4 @@
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
 
 .#{$prefixCls}-table {
   width: 100%;
@@ -173,7 +173,7 @@
 
         & > tr {
           th {
-            height: 50px;
+            height: 48px;
           }
         }
 
@@ -195,8 +195,8 @@
         }
 
         & .table-header-box {
-          height: 49px;
-          line-height: 49px;
+          height: 47px;
+          line-height: 47px;
           position: relative;
           padding: 0 8px;
           display: flex;
@@ -208,7 +208,7 @@
 
             & > .table-header-title-label {
               width: 100%;
-              color: $D2;
+              color: $T2;
               font-weight: 700;
               font-size: $small;
             }
@@ -231,16 +231,16 @@
               border-radius: 2px;
 
               &:hover {
-                background-color: $Z3;
+                background-color: $P2;
 
                 & > svg {
-                  color: $A5;
+                  color: $PT8;
                 }
               }
 
               & > svg {
                 font-size: 12px;
-                color: $D2;
+                color: $T2;
               }
 
               & > .up-svg {
@@ -272,24 +272,23 @@
               border-radius: 2px;
 
               &:hover {
-                background-color: $Z3;
+                background-color: $P2;
 
                 & > svg {
-                  color: $A5;
+                  color: $PT8;
                 }
               }
 
               & > svg {
                 font-size: 14px;
-                color: $D2;
+                color: $T2;
               }
             }
-
 
             &.table-header-filter-show {
               & > span {
                 & > svg {
-                  color: $A5;
+                  color: $PT8;
                 }
               }
             }
@@ -298,7 +297,7 @@
 
               & > span {
                 & > svg {
-                  color: $A5;
+                  color: $PT8;
                 }
 
                 &:after {
@@ -306,7 +305,7 @@
                   width: 4px;
                   height: 4px;
                   border-radius: 50%;
-                  background-color: $C1;
+                  background-color: $G1;
                   content: '';
                   right: 3px;
                   top: 2px;
@@ -343,7 +342,7 @@
             & > .table-sort-svg {
               & > span {
                 & > .up-svg {
-                  color: $A5;
+                  color: $PT8;
                 }
               }
             }
@@ -354,7 +353,7 @@
             & > .table-sort-svg {
               & > span {
                 & > .down-svg {
-                  color: $A5;
+                  color: $PT8;
                 }
               }
             }
@@ -363,25 +362,25 @@
 
         // 显示列
         & .show-colums {
-          width: 56px;
+          width: 53px;
           cursor: pointer;
-          border-left: 1px solid $B8;
+          border-left: 1px solid $A2;
           right: 0;
 
           & .table-header-box {
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 55px;
+            width: 100%;
 
             & > svg {
-              font-size: 24px;
-              color: $D2;
+              font-size: 20px;
+              color: $T2;
             }
 
             &:hover {
               & > svg {
-                color: $A5;
+                color: $PT8;
               }
             }
           }
@@ -432,22 +431,22 @@
         }
 
         tr {
-          height: 56px;
+          height: 48px;
 
           td {
             background-color: white;
-            color: $D2;
+            color: $T1;
           }
 
           &:nth-of-type(2n) {
             td {
-              background-color: $Z11;
+              background-color: $A3;
             }
           }
 
           &:hover {
             td {
-              background-color: $Z2;
+              background-color: $PT05;
             }
           }
 
@@ -455,17 +454,17 @@
             & > svg {
               transition: all .3s;
               cursor: pointer;
-              font-size: 16px;
-              color: $D2;
+              font-size: 18px;
+              color: $T2;
 
               &:hover {
-                color: $A5;
+                color: $PT8;
               }
             }
 
             & > .expand {
               transform: rotate(180deg);
-              color: $A5;
+              color: $PT8;
             }
           }
         }
@@ -474,14 +473,14 @@
           cursor: pointer;
 
           .more-btn {
-            color: $A5;
+            color: $P1;
             font-size: $small;
           }
 
           & > .td-element {
             bottom: 0;
             background: white;
-            box-shadow: 4px -4px 8px 0px $B8;
+            box-shadow: 4px -4px 8px 0px $A2;
             z-index: 100;
           }
         }
@@ -548,7 +547,7 @@
       top: 0;
       width: 1px;
       //height: 100%;
-      background-color: $A5;
+      background-color: $PT8;
       z-index: 1000;
     }
   }
@@ -567,17 +566,17 @@
 // 表头显示列
 .#{$prefixCls}-table-show-colums-popover {
   & > .#{$rcPrefixCls}-popover-content {
-    width: 200px;
+    width: 290px;
 
     & .show-colums-select {
       & > .show-colums-select-box {
-        padding-top: 8px;
-        max-height: 224px;
+        padding-top: 4px;
+        max-height: $dropdownMaxHeight;
         overflow-y: auto;
 
         & > .show-colums-select-item {
-          height: 36px;
-          line-height: 36px;
+          height: $dropdownItemHeight;
+          line-height: $dropdownItemHeight;
           cursor: pointer;
           display: flex;
           padding: 0 4px;
@@ -590,71 +589,44 @@
           }
 
           & > span {
-            color: $D1;
+            color: $T1;
             font-size: $small;
             display: inline-block;
             width: calc(100% - 32px);
           }
 
           &:hover {
-            & > span {
-              color: $A5;
-            }
-
-            & > label {
-              .checkbox-box-inner {
-                border-color: $A5;
-              }
-            }
+            background: $A3;
           }
 
           &.show-colums-select-item-select {
             & > span {
-              color: $A5;
+              color: $PT8;
+            }
+          }
+
+          &.show-colums-select-item-disabled {
+            cursor: inherit;
+
+            & > span {
+              color: $T1;
             }
 
-            & > label {
-              .checkbox-box-inner {
-                border-color: $A5;
-              }
+            &:hover {
+              background: transparent;
             }
           }
         }
       }
 
       & > .show-colums-select-footer {
-        height: 45px;
-        border-top: 1px solid $B7;
+        height: 40px;
+        border-top: 1px solid $A3;
         text-align: center;
 
         & > button {
           width: 100%;
           height: 100%;
-          border: 0;
-
-          & > span {
-            font-size: $small;
-
-            & > span {
-              margin-right: 5px;
-              color: $D1;
-
-              svg {
-                font-size: $small;
-                color: $D1;
-              }
-            }
-          }
-
-          &:hover {
-            & > span {
-              & > span {
-                svg {
-                  color: $A5;
-                }
-              }
-            }
-          }
         }
       }
     }
@@ -666,13 +638,13 @@
   & > .#{$rcPrefixCls}-popover-content {
     & .filter-select {
       & > .filter-select-box {
-        padding-top: 8px;
-        max-height: 224px;
+        padding-top: 4px;
+        max-height: $dropdownMaxHeight;
         overflow-y: auto;
 
         & > .filter-select-item {
-          height: 36px;
-          line-height: 36px;
+          height: $dropdownItemHeight;
+          line-height: $dropdownItemHeight;
           cursor: pointer;
           display: flex;
           padding: 0 4px;
@@ -685,71 +657,32 @@
           }
 
           & > span {
-            color: $D1;
+            color: $T1;
             font-size: $small;
             display: inline-block;
             width: calc(100% - 32px);
           }
 
           &:hover {
-            & > span {
-              color: $A5;
-            }
-
-            & > label {
-              .checkbox-box-inner {
-                border-color: $A5;
-              }
-            }
+            background: $A3;
           }
 
           &.filter-select-item-select {
             & > span {
-              color: $A5;
-            }
-
-            & > label {
-              .checkbox-box-inner {
-                border-color: $A5;
-              }
+              color: $PT8;
             }
           }
         }
       }
 
       & > .filter-select-footer {
-        height: 45px;
-        border-top: 1px solid $B7;
+        height: 40px;
+        border-top: 1px solid $A3;
         text-align: center;
 
         & > button {
           width: 50%;
           height: 100%;
-          border: 0;
-
-          & > span {
-            font-size: $small;
-
-            & > span {
-              margin-right: 5px;
-              color: $D1;
-
-              svg {
-                font-size: $small;
-                color: $D1;
-              }
-            }
-          }
-
-          &:hover {
-            & > span {
-              & > span {
-                svg {
-                  color: $A5;
-                }
-              }
-            }
-          }
         }
       }
     }
@@ -757,7 +690,7 @@
 
   &.#{$prefixCls}-filter-popover-default {
     & > .#{$rcPrefixCls}-popover-content {
-      width: 200px;
+      width: 290px;
     }
   }
 }

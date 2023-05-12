@@ -3,7 +3,7 @@
  * @date 2021/8/10 17:54
  * @description 竖向菜单
  */
-import React, {FunctionComponent, useState, useEffect, useMemo, useRef} from 'react';
+import React, {FunctionComponent, useState, useEffect, useMemo, useRef, ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import CollapseBox from '../CollapseBox';
 import Down from '@para-ui/icons/Down';
@@ -49,6 +49,7 @@ const VerticalMenuListItem: FunctionComponent<MenuChildrenProps> = (props: MenuC
         children,
         className,
         level = 1,
+        badge,
         selectMenu = '',
         idMenuLast,
         onClickMenu,
@@ -99,6 +100,19 @@ const VerticalMenuListItem: FunctionComponent<MenuChildrenProps> = (props: MenuC
     }
 
     /**
+     * 处理数量
+     * */
+    const handBadge = () => {
+        if (badge !== undefined) {
+            return (
+                <div className={'menu-item-badge'}>
+                    <span>{badge}</span>
+                </div>
+            )
+        }
+    }
+
+    /**
      * 处理class
      * @return class名
      */
@@ -130,9 +144,9 @@ const VerticalMenuListItem: FunctionComponent<MenuChildrenProps> = (props: MenuC
             paddingRight: '12px'
         };
         if (level >= 0) {
-            json.paddingLeft = (level - 1) * 32 + 16 + 'px'
+            json.paddingLeft = (level - 1) * 26 + 12 + 'px'
         } else {
-            json.paddingLeft = '16px';
+            json.paddingLeft = '12px';
         }
         return json;
     }
@@ -149,7 +163,11 @@ const VerticalMenuListItem: FunctionComponent<MenuChildrenProps> = (props: MenuC
             {/* icon */}
             {handIcon()}
             {/* label */}
-            <span className="menu-item-label">{label}</span>
+            <div className="menu-item-content">
+                <span className={'menu-item-label'}>{label}</span>
+                {/* badge */}
+                {handBadge()}
+            </div>
             {/* 箭头 */}
             <span className="menu-item-arrow">
                 {handArrow()}
@@ -189,6 +207,7 @@ const VerticalMenuListItem: FunctionComponent<MenuChildrenProps> = (props: MenuC
 // 弹出菜单
 const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItemPopoverProps) => {
     const {
+        size = 'large',
         open = false,
         anchorEl,
         idMenuLast,
@@ -233,13 +252,13 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
                 const anchorElDom: any = document.querySelector(`[data-menu-id=${anchorEl}]`);
                 const reactDom: any = anchorElDom.getBoundingClientRect();
                 let top = reactDom.top;
-                // 不是第一级的弹窗向上便宜8px
+                // 不是第一级的弹窗向上偏移
                 if (level !== 1) {
-                    top = top - 8;
+                    top = top - 4;
                 }
                 // 第一级,且只有一级
                 if (handTooltip()) {
-                    top = top + 4;
+                    top = top + (props.size === 'small' ? 2 : 4);
                 }
                 const bodyHeight: number = document.body.clientHeight;
                 const selfHeight: number = boxRef.current.clientHeight;
@@ -278,6 +297,7 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
     const handPopoverClass = () => {
         let str: string = $prefixCls + '-vertical-menu-item-popper';
         if (color) str += ` ${$prefixCls}-vertical-menu-item-popper-${color}`;
+        if (size) str += ` ${$prefixCls}-vertical-menu-item-popper-${size}`;
         if (color === 'deep') str += ` ${$prefixCls}-scrollbar-small-deep`;
         else str += ` ${$prefixCls}-scrollbar-small`;
         // 第一级,且只有一项
@@ -324,6 +344,19 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
     const handArrow = (children: any) => {
         if (children && children.length > 0) return <Down />;
         return <Down className="opacity-pos-svg" />; // 占位
+    }
+
+    /**
+     * 处理数量
+     * */
+    const handBadge = (item: MenuChildrenProps) => {
+        if (item.badge !== undefined && !handTooltip()) {
+            return (
+                <div className={'menu-item-badge'}>
+                    <span>{item.badge}</span>
+                </div>
+            )
+        }
     }
 
     /**
@@ -461,7 +494,10 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
                                     {...handHref(item.children, item.path, item.href)}
                                 >
                                     {handIcon(item.icon)}
-                                    <span className="menu-item-label">{item.label}</span>
+                                    <div className="menu-item-content">
+                                        <span className={'menu-item-label'}>{item.label}</span>
+                                        {handBadge(item)}
+                                    </div>
                                     <span className="menu-item-arrow">{handArrow(item.children)}</span>
                                 </Ele>
                             </div>
@@ -492,7 +528,7 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
             </>
         )
     }, [posStyle, list, onClickMenu, idMenuLast, selectMenu, onClickMenu, onMouseEnter,
-        onMouseLeave, level, className, color])
+        onMouseLeave, level, className, color, size])
 
     return (
         <>
@@ -500,6 +536,7 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
             {/* 子级 */}
             {openChild && (
                 <MenuItemPopper
+                    size={size}
                     open={openChild}
                     anchorEl={childPos}
                     list={childList}
@@ -545,6 +582,7 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
         onClickMenu,
         className,
         shrinkOthers = true,
+        size = 'large',
         color
     } = props;
     // const classes: any = useStyles(props);
@@ -772,6 +810,19 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
     }
 
     /**
+     * 处理数量
+     * */
+    const handBadge = (item: MenuChildrenProps) => {
+        if (item.badge !== undefined) {
+            return (
+                <div className={'menu-item-shrink-badge'}>
+                    <span>{item.badge}</span>
+                </div>
+            )
+        }
+    }
+
+    /**
      * 点击收缩菜单时候的按钮
      * */
     const clickShrinkMenu = (item: MenuChildrenProps) => (e: any) => {
@@ -853,7 +904,10 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
                     onClick={clickShrinkMenu(item)}
                     {...handHref(item.children, item.path, item.href)}
                 >
-                    <span>{handShrink(item)}</span>
+                    <span className={'vertical-menu-list-item-shrink-content'}>
+                        {handShrink(item)}
+                        {handBadge(item)}
+                    </span>
                 </Ele>
             )
         })
@@ -864,9 +918,11 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
         return <>
             {
                 flipDisable.prev && (
-                    <span className="scroll-top">
-                        <Down onClick={flip('prev')} />
-                    </span>
+                    <div className="scroll-top">
+                        <span onClick={flip('prev')}>
+                            <Down />
+                        </span>
+                    </div>
                 )
             }
         </>
@@ -877,9 +933,11 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
         return <>
             {
                 flipDisable.next && (
-                    <span className="scroll-bottom">
-                        <Down onClick={flip('next')} />
-                    </span>
+                    <div className="scroll-bottom">
+                        <span onClick={flip('next')}>
+                              <Down />
+                        </span>
+                    </div>
                 )
             }
         </>
@@ -900,10 +958,11 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
                     onMouseLeave={onMouseLeaveChild}
                     color={color}
                     level={1}
+                    size={size}
                 />
             }
         </>
-    }, [openChild, childPos, childList, idMenuLast, selectMenuCom, onClickMenu, timerJson, color])
+    }, [openChild, childPos, childList, idMenuLast, selectMenuCom, onClickMenu, timerJson, color, size])
 
     return (
         <>

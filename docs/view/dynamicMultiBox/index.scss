@@ -1,0 +1,14 @@
+.dynamic-multi-box {
+  .arrow-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(171,176,185,0.12);
+    border-radius: 4px;
+    width: 36px;
+    height: 36px;
+    svg {
+      color: #2e3743;
+    }
+  }
+}

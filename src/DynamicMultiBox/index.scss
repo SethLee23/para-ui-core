@@ -101,8 +101,11 @@
       width: 100%;
       display: flex;
       align-items: flex-start;
-      min-height: 48px;
+      height: 56px;
 
+      .#{$prefixCls}-select{
+        overflow: hidden;
+      }
       .form-item {
         display: flex;
         align-items: flex-start;
@@ -110,16 +113,15 @@
         min-width: 180px;
         margin-right: 12px;
       }
+      .form-item-icon {
+        margin-left: 12px;
+      }
       .row-form-switch {
         flex: 0;
         box-sizing: content-box;
         align-items: center;
         height: 36px;
         min-width: 80px;
-      }
-
-      .#{$prefixCls}-helper-text {
-        min-height: 12px;
       }
     }
 

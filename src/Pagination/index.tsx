@@ -323,7 +323,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
             <div className="page-line-memo pagination-space">
                 <Select
                     className={'page-line-select'}
-                    size={"medium"}
+                    size={"large"}
                     value={currentRowsPerPageCom}
                     list={rowsPerPageCom}
                     hideErrorDom={true}
@@ -403,14 +403,14 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
             <div className="pagination-btn-content pagination-space">
                 <Button
                     variant="outlined"
-                    size={"medium"}
+                    size={"large"}
                     startIcon={<NavigateBefore />}
                     onClick={clickPage('prev')}
                     disabled={pageCom === 1}
                 >{intl({id: 'prevPage'})}</Button>
                 <Button
                     variant="outlined"
-                    size={"medium"}
+                    size={"large"}
                     endIcon={<NavigateNext />}
                     onClick={clickPage('next')}
                     disabled={pageCom === totalPage}

@@ -1,7 +1,7 @@
 .paraui-menu-demo {
   .menu-box {
     display: inline-block;
-    width: 300px;
+    width: 240px;
     height: 700px;
     transition: all .3s;
     margin-right: 250px;
@@ -36,6 +36,14 @@
         & > span {
           display: none;
         }
+      }
+    }
+  }
+
+  &.paraui-menu-demo-small {
+    .menu-box {
+      &.menu-box-shrink {
+        width: 52px;
       }
     }
   }

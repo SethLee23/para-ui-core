@@ -43,9 +43,10 @@ const RowForm = (props: IRowForm) => {
 
     const renderFormItem = () => {
         let rowValue = valueList?.[rowIndex as number];
+        let len = config?.length;
         return(<>
             {
-                config?.length > 0 && config.map(data => {
+                config?.length > 0 && config.map((data, index) => {
                     let formItemProps: IConfig = data?.inputType !== 'Switch' ? {
                         rowIndex,
                         id: rowValue.id,
@@ -61,7 +62,7 @@ const RowForm = (props: IRowForm) => {
                     }
                     return(<div key={data.name} className={`form-item ${data?.inputType === 'Switch'? 'row-form-switch': ''}`}>
                         <FormItem valueList={valueList} errors={errors} formItemProps={formItemProps} onChange={(id, value) => onChange(id, value, data?.name || '')}/>
-                        {icon && icon}
+                        {index !== len -1 && <div className={'form-item-icon'}>{icon}</div>}
                     </div>)
                 })
             }

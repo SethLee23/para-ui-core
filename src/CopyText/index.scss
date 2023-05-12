@@ -1,0 +1,77 @@
+/**
+* @author linhd
+* @date 2023/5/9 13:57
+* @description 复制文本
+*/
+@import "../Styles/theme-v4";
+
+.#{$prefixCls}-copy-text {
+  @mixin copyTextIcon {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+
+    &.copy-text-icon-check {
+      svg {
+        color: $E1;
+      }
+
+      &:hover {
+        svg {
+          color: $E1;
+        }
+      }
+    }
+
+    &:hover {
+      svg {
+        color: $PT8;
+      }
+    }
+
+    svg {
+      color: $T2;
+      font-size: 18px;
+    }
+  }
+
+  .copy-text-input {
+    .text-field-content {
+      .text-field-content-within {
+        .right-icon {
+          .copy-text-icon {
+            justify-items: center;
+            @include copyTextIcon;
+          }
+        }
+      }
+    }
+  }
+
+  .copy-text-text {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    & > .#{$prefixCls}-label {
+      margin-bottom: 0;
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+
+    & > .content {
+      font-size: 14px;
+      color: $T1;
+      margin-right: 10px;
+      line-height: 1.43;
+    }
+
+    & > .copy-text-icon {
+      @include copyTextIcon;
+
+      svg {
+        color: $P1;
+      }
+    }
+  }
+}

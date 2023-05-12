@@ -22,7 +22,7 @@ export interface TableHeadProps extends TableHeadBodyPublicProps {
     /** 是否过滤 */
     filter?: boolean;
     /** 显示列 */
-    showList?: any[];
+    showList?: HeadDataProps[];
     /** 改变显示列 bol true重置 */
     changeShowList: (headShowArr: any, bol?: boolean, item?: any) => void;
     /** 过滤值 */
