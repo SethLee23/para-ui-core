@@ -9,6 +9,7 @@ import LanguageChinese from "@para-ui/icons/Chinese";
 import LanguageEnglish from "@para-ui/icons/English";
 import Voice from "@para-ui/icons/Remind";
 import Quit from "@para-ui/icons/Off";
+import InfoCircle from "@para-ui/icons/InfoCircle";
 import Application from "@para-ui/icons/Application";
 import {basicPageHeader} from './codeString';
 import apiData, {
@@ -175,9 +176,13 @@ const ParaPageHeader: FunctionComponent = () => {
                         footerProps={
                             {
                                 backSelfcareProps: {
-                                    icon: <ArrowRightFull />,
-                                    label: '回到自助服务',
+                                    //icon: <ArrowRightFull />,
+                                    label: '前往后台',
                                     onClick: clickSelfcare
+                                },
+                                helpProps: {
+                                    label: '帮助',
+                                    icon: <InfoCircle />
                                 },
                                 languageProps: {
                                     selectLang: selectLang,
@@ -199,7 +204,8 @@ const ParaPageHeader: FunctionComponent = () => {
                                     list: [
                                         {
                                             label: '消息',
-                                            icon: <Voice />
+                                            icon: <Voice />,
+                                            sign: true
                                         },
                                         {
                                             label: '退出',
@@ -258,13 +264,43 @@ const ParaPageHeader: FunctionComponent = () => {
                                     list: [
                                         {
                                             label: '个人信息',
-                                            //icon: <LanguageChinese/>,
-                                            value: 'user'
+                                            icon: <LanguageChinese/>,
+                                            value: 'user',
+                                            children: [
+                                                {
+                                                    label: '个人信息1',
+                                                    value: 'user1',
+                                                    children: [
+                                                        {
+                                                            label: '个人信息11',
+                                                            value: 'user11',
+                                                        },
+                                                        {
+                                                            label: '个人信息21',
+                                                            value: 'user21',
+                                                        },
+                                                    ]
+                                                },
+                                                {
+                                                    label: '个人信息2',
+                                                    value: 'user2',
+                                                },
+                                            ]
                                         },
                                         {
                                             label: '安全管理',
                                             //icon: <LanguageEnglish/>,
-                                            value: 'selasfd'
+                                            value: 'selasfd',
+                                            children: [
+                                                {
+                                                    label: '安全管理1',
+                                                    value: '安全管理1',
+                                                },
+                                                {
+                                                    label: '安全管理2',
+                                                    value: '安全管理2',
+                                                },
+                                            ]
                                         }
                                     ],
                                     selectValue: userSelect,

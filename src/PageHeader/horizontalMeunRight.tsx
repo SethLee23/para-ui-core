@@ -7,6 +7,7 @@ import React, {FunctionComponent, useState, useEffect, useMemo, useRef} from 're
 import Button from '../Button';
 import Popover from '../Popover';
 import Down from '@para-ui/icons/Down';
+import Right from "@para-ui/icons/Right";
 import {
     FooterProps,
     LanguageProps,
@@ -15,9 +16,11 @@ import {
     BtnListProps,
     UserProps,
     BtnListItemProps,
-    UserListProps
+    UserListProps,
+    HelpProps
 } from './interface';
 import {$prefixCls} from '../GlobalContext/constant';
+import {DeepClone, UUID} from '@paraview/lib';
 
 /* 返回自助服务 */
 const BackSelfcare: FunctionComponent<BackSelfcareProps> = (props: BackSelfcareProps) => {
@@ -43,7 +46,7 @@ const BackSelfcare: FunctionComponent<BackSelfcareProps> = (props: BackSelfcareP
      */
     const handContent = () => {
         return <Button startIcon={icon} variant={"contained"}
-            onClick={onClickCom}>{label}</Button>
+            onClick={onClickCom} size={"small"}>{label}</Button>
     }
 
     /**
@@ -62,6 +65,41 @@ const BackSelfcare: FunctionComponent<BackSelfcareProps> = (props: BackSelfcareP
                 render ? render : (
                     <div className={handClass()}>
                         {handContent()}
+                    </div>
+                )
+            }
+        </>
+    )
+}
+
+/** 帮助 */
+const Help: FunctionComponent<HelpProps> = (props: HelpProps) => {
+    const {
+        icon,
+        label,
+        render,
+        onClick,
+        className
+    } = props;
+
+    /**
+     * 处理class
+     * @return {string} class名
+     */
+    const handClass = () => {
+        let str: string = 'help-btn';
+        if (className) str += ' ' + className;
+        return str;
+    }
+
+    return (
+        <>
+            {
+                render ? render : (
+                    <div className={handClass()} onClick={onClick}>
+                        {icon && <span className="icon">{icon}</span>}
+                        {/* label */}
+                        {label && <span className="label">{label}</span>}
                     </div>
                 )
             }
@@ -291,6 +329,128 @@ const BtnList: FunctionComponent<BtnListProps> = (props: BtnListProps) => {
     )
 }
 
+/** 用户下拉菜单子级 */
+interface UserMenuChildrenProps {
+    item: UserListProps;
+    /** 选中value */
+    selectValue: string;
+    /** selectId */
+    selectId: string;
+    /** 移入id */
+    hoverId: string;
+    /** 首层是否显示 */
+    showDialog: boolean;
+    idMapLast: any;
+    clickUserItem: (item: UserListProps) => () => void;
+    onMouseEnter?: (item: UserListProps) => void;
+    onMouseLeave?: (item: UserListProps) => void;
+
+    [name: string]: any;
+}
+
+const UserMenuChildren: FunctionComponent<UserMenuChildrenProps> = (props: UserMenuChildrenProps) => {
+    const {
+        item,
+        selectValue,
+        selectId,
+        clickUserItem,
+        hoverId,
+        showDialog,
+        idMapLast,
+        onMouseEnter,
+        onMouseLeave
+    } = props;
+    const [showDialogCom, setShowDialogCom] = useState<boolean>(false); // 显示弹出菜单
+    const [hoverIdCom, setHoverIdCom] = useState<string>(''); // hover
+
+    useEffect(() => {
+        if (showDialog === false) setShowDialogCom(false);
+    }, [showDialog])
+
+    const onMouseEnterChildCom = (item: UserListProps) => {
+        setHoverIdCom(item._paraui_menu_id)
+    }
+
+    const onMouseLeaveChildCom = () => {
+
+    }
+
+    /**
+     * 处理每一项className
+     * @return class名
+     */
+    const handMenuClassItem = () => {
+        let str: string = 'menu-popover-item';
+        //if (item.value === selectValue) str += ' menu-popover-item-select';
+        if (hoverId === item._paraui_menu_id) str += ' menu-popover-item-hover';
+        if (idMapLast[hoverId] && idMapLast[hoverId].indexOf(item._paraui_menu_id) !== -1) str += ' menu-popover-item-hover';
+        if (idMapLast[selectId] && idMapLast[selectId].indexOf(item._paraui_menu_id) !== -1) str += ' menu-popover-item-select';
+        return str;
+    }
+
+    /**
+     * 处理popover内容
+     * */
+    const handPopoverContent = () => {
+        if (item.children && item.children.length > 0) {
+            return (
+                <div className="menu-popover-box">
+                    {
+                        item.children && item.children.map((item: LanguageItemProps, index: number) => {
+                            return (
+                                <UserMenuChildren
+                                    item={item}
+                                    selectValue={selectValue}
+                                    clickUserItem={clickUserItem}
+                                    onMouseEnter={() => onMouseEnterChildCom(item)}
+                                    onMouseLeave={onMouseLeaveChildCom}
+                                    hoverId={hoverIdCom}
+                                    showDialog={showDialog}
+                                    selectId={selectId}
+                                    idMapLast={idMapLast}
+                                    key={index}
+                                />
+                            )
+                        })
+                    }
+                </div>
+            )
+        }
+    }
+
+    /**
+     * 是否显示
+     * @param bol
+     */
+    const onVisibleChange = (bol: boolean) => {
+        setShowDialogCom(bol);
+    }
+
+    return (
+        <Popover
+            visible={showDialogCom}
+            trigger={'hover'}
+            placement={"left-start"}
+            content={handPopoverContent()}
+            onVisibleChange={onVisibleChange}
+            overlayClassName={$prefixCls + '-horizontal-meun-right-popover ' + $prefixCls + '-horizontal-meun-right-popover-children'}
+        >
+            <div
+                className={handMenuClassItem()}
+                onClick={clickUserItem(item)}
+                onMouseEnter={onMouseEnter}
+                onMouseLeave={onMouseLeave}
+            >
+                {item.icon &&
+                    <span className="icon" style={{marginRight: '5px'}}>{item.icon}</span>}
+                {/* label */}
+                {item.label && <span className="label">{item.label}</span>}
+                {item.children && item.children.length > 0 && <span className="icon icon-right"><Right /></span>}
+            </div>
+        </Popover>
+    )
+}
+
 /* 用户 */
 const User: FunctionComponent<UserProps> = (props: UserProps) => {
     const {
@@ -304,15 +464,70 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
         onClickMenu,
         selectValue
     } = props;
+    const [listCom, setListCom] = useState<UserListProps[]>([]);
+    const [selectId, setSelectId] = useState<string>(''); // 选中id
     const [showDialog, setShowDialog] = useState<boolean>(false); // 显示弹出菜单
+    const [hoverId, setHoverId] = useState<string>(''); // hover
+    const [idMapLastCom, setIdMapLastCom] = useState<any>({}); // idMap
     const [timerJson] = useState<any>({});
     const posDom: any = useRef<any>();
+    const constData = useRef<any>({
+        listJson: {}
+    });
 
     useEffect(() => {
         return () => {
             clearTimeout(timerJson.timer);
         }
     }, [])
+
+    useEffect(() => {
+        handList();
+    }, [list])
+
+    useEffect(() => {
+        const keys = Object.keys(constData.current.listJson);
+        for (let i = 0, l = keys.length; i < l; i++) {
+            const item = constData.current.listJson[keys[i]];
+            if (item.value === selectValue) {
+                setSelectId(item._paraui_menu_id);
+                break;
+            }
+        }
+    }, [selectValue, list])
+
+    /** 处理list */
+    const handList = () => {
+        const json: any = {};
+        const idMap: any = {}; // 所有id,层级map
+        const idMapLast: any = {}; // 最后一层菜单,层级map
+        const recurrenceFunc = (daraChildArr: UserListProps[], parent?: any) => {
+            for (let i = 0, l = daraChildArr.length; i < l; i++) {
+                const item: any = daraChildArr[i];
+                item._paraui_menu_id = '_paraui_menu_id_' + UUID(); // 设置唯一id
+                json[item._paraui_menu_id] = item;
+                if (parent) {
+                    const idList: any = DeepClone(idMap[parent._paraui_menu_id] || []);
+                    idList.push(item._paraui_menu_id);
+                    idMap[item._paraui_menu_id] = [...idList];
+                } else {
+                    // 不存在parent,第一级
+                    idMap[item._paraui_menu_id] = [item._paraui_menu_id];
+                    item._paraui_menu_first = true;
+                }
+                if (item.children && item.children.length > 0) {
+                    recurrenceFunc(item.children, item);
+                } else {
+                    // 不存在children,为点击菜单选项
+                    idMapLast[item._paraui_menu_id] = idMap[item._paraui_menu_id];
+                }
+            }
+        };
+        recurrenceFunc(list || []);
+        constData.current.listJson = json;
+        setListCom([...list || []]);
+        setIdMapLastCom(idMapLast);
+    }
 
     /**
      * 点击
@@ -327,8 +542,18 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
      * @param item {UserListProps} 当前项参数
      */
     const clickUserItem = (item: UserListProps) => () => {
+        if (item.children && item.children.length > 0) return;
         onClickMenu && onClickMenu(item.value, item);
         setShowDialog(false);
+        console.log(123)
+    }
+
+    const onMouseEnterChild = (item: UserListProps) => {
+        setHoverId(item._paraui_menu_id)
+    }
+
+    const onMouseLeaveChild = () => {
+
     }
 
     /**
@@ -343,17 +568,6 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
      * 下拉内容
      * */
     const selectPopover = () => {
-        /**
-         * 处理每一项className
-         * @param item {LanguageItemProps} 详情
-         * @return class名
-         */
-        const handMenuClassItem = (item: LanguageItemProps) => {
-            let str: string = 'menu-popover-item';
-            if (item.value === selectValue) str += ' menu-popover-item-select';
-            return str;
-        }
-
         const handStyleWidth = () => {
             const styleJson: any = {};
             if (posDom && posDom.current) {
@@ -365,18 +579,20 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
         return (
             <div className="menu-popover-box" style={handStyleWidth()}>
                 {
-                    list && list.map((item: LanguageItemProps, index: number) => {
+                    listCom && listCom.map((item: LanguageItemProps, index: number) => {
                         return (
-                            <div
-                                className={handMenuClassItem(item)}
+                            <UserMenuChildren
+                                item={item}
+                                selectValue={selectValue}
+                                clickUserItem={clickUserItem}
+                                onMouseEnter={() => onMouseEnterChild(item)}
+                                onMouseLeave={onMouseLeaveChild}
+                                hoverId={hoverId}
+                                showDialog={showDialog}
+                                selectId={selectId}
+                                idMapLast={idMapLastCom}
                                 key={index}
-                                onClick={clickUserItem(item)}
-                            >
-                                {item.icon &&
-                                    <span className="icon" style={{marginRight: '5px'}}>{item.icon}</span>}
-                                {/* label */}
-                                {item.label && <span className="label">{item.label}</span>}
-                            </div>
+                            />
                         )
                     })
                 }
@@ -440,6 +656,7 @@ export const HorizontalMeunRight: FunctionComponent<FooterProps> = (props: Foote
         languageProps,
         btnListProps,
         userProps,
+        helpProps,
         render
     } = props;
 
@@ -457,6 +674,11 @@ export const HorizontalMeunRight: FunctionComponent<FooterProps> = (props: Foote
     const BackSelfcareMemo = useMemo(() => {
         return backSelfcareProps && <BackSelfcare {...backSelfcareProps} />
     }, [backSelfcareProps])
+
+    /** 帮助 */
+    const HelpMemo = useMemo(() => {
+        return helpProps && <Help {...helpProps} />
+    }, [helpProps])
 
     /** language */
     const LanguageMemo = useMemo(() => {
@@ -480,6 +702,8 @@ export const HorizontalMeunRight: FunctionComponent<FooterProps> = (props: Foote
                     <div className={handClass()}>
                         {/* 返回自助服务 */}
                         {BackSelfcareMemo}
+                        {/* 帮组 */}
+                        {HelpMemo}
                         {/* language */}
                         {LanguageMemo}
                         {/* 按钮组 */}
