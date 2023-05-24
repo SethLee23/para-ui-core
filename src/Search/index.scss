@@ -1,165 +1,56 @@
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
 
 .#{$prefixCls}-search {
-  display: flex;
-  width: 100%;
-
-  & > .search-text-field {
-    padding: 0;
-
-    & > .text-field-content {
-      & > .text-field-content-within {
-        & > .right-icon {
-          display: none;
-          margin-right: 8px;
-
-          & > svg {
-            font-size: 16px;
+  .search-text-field {
+    .text-field-content {
+      .text-field-content-within {
+        .right-icon {
+          svg {
+            font-size: 18px;
           }
 
           &:hover {
-            & > svg {
-              color: $B2;
+            svg {
+              color: $PT8;
             }
           }
         }
-
-        & > .clean-up-icon {
-          margin-right: 8px;
-        }
-      }
-
-      & > .text-field-content-after {
-        padding: 0;
-        background-color: white;
-
-        .search-button {
-          border: 0;
-        }
       }
     }
   }
 
-  // 一直存在右侧图标
-  &.#{$prefixCls}-search-right-icon-exist {
-    & > .search-text-field {
-      & > .text-field-content {
-        & > .text-field-content-within {
-          & > .right-icon {
-            display: flex;
+  &.#{$prefixCls}-search-radius {
+    .search-text-field {
+      .text-field-content {
+        .text-field-content-within {
+          .right-icon {
+
           }
         }
-      }
-    }
-  }
-
-  // 有值
-  &.#{$prefixCls}-search-value {
-    & > .search-text-field {
-      & > .text-field-content {
-        & > .text-field-content-within {
-          & > .right-icon {
-            display: flex;
-          }
-        }
-      }
-    }
-  }
-
-  & .search-button {
-    & > .#{$prefixCls}-button-icon {
-      margin-right: 0;
-
-      & > svg {
-        font-size: 16px;
-      }
-    }
-
-    & > .#{$prefixCls}-button-label {
-      margin-left: 4px;
-    }
-  }
-
-  // 分离按钮
-  &.#{$prefixCls}-search-outside {
-    & > .search-button {
-      margin-left: 16px;
-    }
-  }
-
-  // 内置按钮
-  &.#{$prefixCls}-search-inside {
-    & .search-button {
-      padding: 0 8px;
-
-      svg {
-        font-size: 20px;
-      }
-    }
-
-    &.#{$prefixCls}-search-no-btntext {
-      & .search-button {
-        & > span {
-          margin-right: 0;
-        }
-      }
-    }
-  }
-
-  // 存在按钮
-  &.#{$prefixCls}-search-showbtn {
-    // 内置按钮
-    &.#{$prefixCls}-search-inside {
-
-    }
-  }
-
-  // 存在按钮文字
-  &.#{$prefixCls}-search-btntext {
-    & .search-button {
-      svg {
-        font-size: 16px;
       }
     }
   }
 
   // 小
   &.#{$prefixCls}-search-small {
-    & > .search-text-field {
-      & > .text-field-content {
-        & > .text-field-content-after {
-          .search-button {
-            height: 26px;
-          }
-        }
-      }
-    }
+    &.#{$prefixCls}-search-radius {
+      .search-text-field {
+        .text-field-content {
+          border-radius: 14px;
 
-    // 内置按钮
-    &.#{$prefixCls}-search-inside {
-      // 无按钮文字
-      &.#{$prefixCls}-search-no-btntext {
-        & .search-button {
-          svg {
-            font-size: 16px;
-          }
-        }
-      }
-    }
+          .text-field-content-within {
+            .text-field-content-within-input {
+              input {
+                padding-left: 14px;
+              }
 
-    // 一直存在右侧图标
-    &.#{$prefixCls}-search-right-icon-exist {
-      & > .search-text-field {
-        & > .text-field-content {
-          & > .text-field-content-within {
-            & > .right-icon {
-              & > svg {
-                font-size: 16px;
+              .text-field-label-placeholder {
+                padding-left: 14px;
               }
             }
 
-            & > .clean-up-icon {
-              margin-right: 4px;
+            .right-icon {
+              margin-right: 14px;
             }
           }
         }
@@ -169,41 +60,24 @@
 
   // 中
   &.#{$prefixCls}-search-medium {
-    & > .search-text-field {
-      & > .text-field-content {
-        & > .text-field-content-after {
-          .search-button {
-            height: 30px;
-          }
-        }
-      }
-    }
+    &.#{$prefixCls}-search-radius {
+      .search-text-field {
+        .text-field-content {
+          border-radius: 14px;
 
-    // 内置按钮
-    &.#{$prefixCls}-search-inside {
-      // 无按钮文字
-      &.search-no-btntext {
-        & .search-button {
-          svg {
-            font-size: 18px;
-          }
-        }
-      }
-    }
+          .text-field-content-within {
+            .text-field-content-within-input {
+              input {
+                padding-left: 14px;
+              }
 
-    // 一直存在右侧图标
-    &.#{$prefixCls}-search-right-icon-exist {
-      & > .search-text-field {
-        & > .text-field-content {
-          & > .text-field-content-within {
-            & > .right-icon {
-              & > svg {
-                font-size: 18px;
+              .text-field-label-placeholder {
+                padding-left: 14px;
               }
             }
 
-            & > .clean-up-icon {
-              margin-right: 6px;
+            .right-icon {
+              margin-right: 14px;
             }
           }
         }
@@ -213,41 +87,24 @@
 
   // 大
   &.#{$prefixCls}-search-large {
-    & > .search-text-field {
-      & > .text-field-content {
-        & > .text-field-content-after {
-          .search-button {
-            height: 34px;
-          }
-        }
-      }
-    }
+    &.#{$prefixCls}-search-radius {
+      .search-text-field {
+        .text-field-content {
+          border-radius: 16px;
 
-    // 内置按钮
-    &.#{$prefixCls}-search-inside {
-      // 无按钮文字
-      &.search-no-btntext {
-        & .search-button {
-          svg {
-            font-size: 20px;
-          }
-        }
-      }
-    }
+          .text-field-content-within {
+            .text-field-content-within-input {
+              input {
+                padding-left: 16px;
+              }
 
-    // 一直存在右侧图标
-    &.#{$prefixCls}-search-right-icon-exist {
-      & > .search-text-field {
-        & > .text-field-content {
-          & > .text-field-content-within {
-            & > .right-icon {
-              & > svg {
-                font-size: 20px;
+              .text-field-label-placeholder {
+                padding-left: 16px;
               }
             }
 
-            & > .clean-up-icon {
-              margin-right: 8px;
+            .right-icon {
+              margin-right: 16px;
             }
           }
         }

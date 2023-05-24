@@ -38,43 +38,9 @@ const apiData: RowsData = [
         type: 'string'
     },
     {
-        name: 'showBtn',
-        desc: '是否显示按钮',
-        type: 'boolean',
-        default: 'true'
-    },
-    {
-        name: 'btnType',
-        desc: '按钮位置 分离/内置',
-        type: 'outside | inside',
-        default: 'outside'
-    },
-    {
-        name: 'btnText',
-        desc: '按钮文本',
-        type: 'ReactNode'
-    },
-    {
-        name: 'btnText',
-        desc: '按钮文本',
-        type: 'ReactNode'
-    },
-    {
         name: 'rightIcon',
         desc: '输入框右侧图标',
         type: 'ReactNode'
-    },
-    {
-        name: 'rightIconExist',
-        desc: '一直存在右侧图标',
-        type: 'boolean',
-        default: 'false'
-    },
-    {
-        name: 'showRightIcon',
-        desc: '是否显示输入框右侧图标',
-        type: 'boolean',
-        default: 'true'
     },
     {
         name: 'allowClear',

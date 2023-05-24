@@ -281,8 +281,10 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     useEffect(() => {
         if (constData.current.loadMoreUrl) {
             constData.current.historyData = [];
+            handPage(1);
+        } else {
+            setRefreshCom(Math.random());
         }
-        handPage(1);
     }, [refresh])
 
     // 表格数据获取赋值

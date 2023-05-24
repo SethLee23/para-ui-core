@@ -7,8 +7,6 @@ import React, {FunctionComponent, useState, useEffect, useRef, ReactNode, useMem
 import RcInputNumber from 'rc-input-number';
 import ExpandLess from "@para-ui/icons/Up";
 import Down from "@para-ui/icons/Down";
-import Minus from "@para-ui/icons/Minus";
-import Plus from "@para-ui/icons/Plus";
 import Label, {LabelTooltipProps} from "../Label";
 import HelperText, {HelperTextDetailProps} from "../HelperText";
 import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
@@ -214,7 +212,14 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
 
     // 后
     const addonAfterDom = (bol?: boolean) => {
-        if (disabled || readOnly) return undefined;
+        if (btnMode === 'none') return undefined;
+        if (bol) return (
+            <span className="tb-btn-bottom" onMouseDown={reduce}><Down /></span>
+        )
+        return (
+            <div className="input-number-content-after"></div>
+        )
+        /*if (disabled || readOnly) return undefined;
         // 上下
         if (btnMode === 'tb') {
             if (bol) return (
@@ -231,12 +236,15 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                 <div className="input-number-content-after"></div>
             );
         }
-        return undefined;
+        return undefined;*/
     }
 
     // 前
     const addonBeforeDom = (bol?: boolean) => {
-        if (disabled || readOnly) return undefined;
+        if (btnMode === 'none') return undefined;
+        if (bol) return <span className="tb-btn-top" onMouseDown={add}><ExpandLess /></span>
+        return undefined;
+        /*if (disabled || readOnly) return undefined;
         // 上下
         if (btnMode === 'tb') {
             if (bol) return <span className="tb-btn-top" onMouseDown={add}><ExpandLess /></span>
@@ -249,15 +257,17 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                 <div className="input-number-content-before"></div>
             );
         }
-        return undefined;
+        return undefined;*/
     }
 
     /** 处理class */
     const handClass = () => {
-        let str: string = $prefixCls + '-input-number';
+        let str: string = $prefixCls + '-input-number ';
         if (className) str += ' ' + className;
         if (size) str += ` ${$prefixCls}-input-number-${size}`;
-        if (btnMode) str += ` ${$prefixCls}-input-number-${btnMode}`;
+        if (btnMode) {
+            str += ` ${$prefixCls}-input-number-${btnMode === 'none' ? 'none' : 'tb'}`;
+        }
         if (focus) str += ` ${$prefixCls}-input-number-focus`;
         if (disabled) str += ` ${$prefixCls}-input-number-disabled`;
         if (disabledAdd) str += ` ${$prefixCls}-input-number-disabled-add`;

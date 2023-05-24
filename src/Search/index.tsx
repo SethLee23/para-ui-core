@@ -5,7 +5,6 @@
  */
 import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
 import TextField from '../TextField';
-import Button from '../Button';
 import SearchIcon from '@para-ui/icons/Search';
 import {$prefixCls} from '../GlobalContext/constant';
 
@@ -17,30 +16,18 @@ export interface SearchProps {
     style?: React.CSSProperties;
     /** 尺寸 小/中/大 */
     size?: 'small' | 'medium' | 'large';
+    /** 圆角 */
+    radius?: boolean;
     /** 输入框placeholder */
     placeholder?: ReactNode;
     /** 默认值 不受控 */
     defaultValue?: string;
     /** 输入框值 */
     value?: string;
-    /** 是否显示按钮 */
-    showBtn?: boolean,
-    /** 按钮位置 分离/内置 */
-    btnType?: 'outside' | 'inside';
-    /** 按钮文本 */
-    btnText?: ReactNode;
-    /** 按钮图标 */
-    btnIcon?: ReactNode;
-    /** 输入框右侧图标 */
-    rightIcon?: ReactNode;
-    /** 一直存在右侧图标 */
-    rightIconExist?: boolean;
-    /** 是否显示输入框右侧图标 */
-    showRightIcon?: boolean;
     /** 是否显示清空按钮 */
     allowClear?: boolean;
     /** 改变值 */
-    onChange?: (val: string, event: React.ChangeEvent<HTMLInputElement>) => void;
+    onChange?: (val: string, event: React.ChangeEvent<HTMLInputElement> | null) => void;
     /** 失去焦点 */
     onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
     /** 得到焦点 */
@@ -66,24 +53,17 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
         className = '',
         style,
         size = 'large',
-        btnType = 'outside',
-        showBtn = true,
-        btnIcon,
-        btnText = '',
+        radius = false,
         placeholder = '',
-        defaultValue,
         value,
         rightIcon,
-        showRightIcon = true,
         allowClear = true,
-        rightIconExist = false,
         onChange,
         onBlur,
         onFocus,
         onKeydown,
         onKeyUp,
         onClickBtn,
-        onClickRightIcon,
         onEnter,
         onClear,
         otherProps
@@ -108,32 +88,21 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
      * @return {ReactNode}
      */
     const clearIcon = () => {
-        if (!showRightIcon) return '';
         if (rightIcon) return rightIcon;
-    }
-
-    /**
-     * 搜索按钮图标
-     * @return {ReactNode}
-     */
-    const searchBtnIcon = () => {
-        if (btnIcon) return btnIcon;
-        return <SearchIcon />
+        return (
+            <SearchIcon />
+        )
     }
 
     /**
      * 点击输入框右侧按钮
      */
     const clickRightIcon = () => {
-        let val: string = valueCom;
-        // 显示右侧图标 且 没有自定义右侧图标 为清空按钮
-        if (showRightIcon && !rightIcon) {
-            if (props.value === undefined) {
-                val = '';
-                setValueCom('');
-            }
+        if (onClickBtn) {
+            onClickBtn(valueCom);
+            return;
         }
-        onClickRightIcon && onClickRightIcon(val);
+        onChange && onChange(valueCom, null);
     }
 
     /**
@@ -149,31 +118,6 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
     }
 
     /**
-     * 点击按钮
-     */
-    const clickBtn = () => {
-        onClickBtn && onClickBtn(valueCom);
-    }
-
-    /**
-     * 内置按钮
-     * */
-    const buttonDom = () => {
-        if (showBtn && btnType === 'inside') {
-            return (
-                <Button
-                    className={'search-button'}
-                    size={size}
-                    startIcon={searchBtnIcon()}
-                    variant={'outlined'}
-                    onClick={clickBtn}
-                >{btnText}</Button>
-            )
-        }
-        return undefined;
-    }
-
-    /**
      * 处理class
      * @return {string}
      */
@@ -181,12 +125,7 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
         let str: string = `${$prefixCls}-search`;
         if (className) str += ' ' + className;
         if (size) str += ` ${$prefixCls}-search-${size}`;
-        if (btnType) str += ` ${$prefixCls}-search-${btnType}`;
-        if (showBtn) str += ` ${$prefixCls}-search-showbtn`;
-        if (btnText) str += ` ${$prefixCls}-search-btntext`;
-        else str += ` ${$prefixCls}-search-no-btntext`;
-        if (valueCom) str += ` ${$prefixCls}-search-value`;
-        if (rightIconExist) str += ` ${$prefixCls}-search-right-icon-exist`;
+        if (radius) str += ` ${$prefixCls}-search-radius`;
         return str;
     }
 
@@ -205,8 +144,8 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
                 placeholder={placeholder}
                 value={handValue()}
                 rightIcon={clearIcon()}
-                hideErrorDom={true}
                 onClickIcon={clickRightIcon}
+                hideErrorDom={true}
                 onChange={changeInput}
                 onBlur={onBlur}
                 onFocus={onFocus}
@@ -214,20 +153,10 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
                 onKeyUp={onKeyUp}
                 onEnter={onEnter}
                 autoComplete="new-password"
-                addonAfter={buttonDom()}
                 allowClear={allowClear}
                 onClear={onClear}
                 {...otherProps}
             />
-            {
-                showBtn && btnType === 'outside' && <Button
-                    className={'search-button'}
-                    size={size}
-                    startIcon={searchBtnIcon()}
-                    variant={'contained'}
-                    onClick={clickBtn}
-                >{btnText}</Button>
-            }
         </div>
     );
 }
