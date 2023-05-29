@@ -11,30 +11,30 @@
   line-height: 16px;
 
   &:hover {
-    & > .radio-label {
-      color: $B2;
+    /*& > .radio-label {
+      color: $PT8;
       cursor: pointer;
 
       svg {
-        color: $B2;
+        color: $PT8;
       }
-    }
+    }*/
 
     // 帮助
-    & > .radio-help {
+    /*& > .radio-help {
       & > .radio-label {
-        color: $B2;
+        color: $P1;
         cursor: pointer;
 
         svg {
-          color: $B2;
+          color: $P1;
         }
       }
-    }
+    }*/
 
     & > .radio-box {
       & > .radio-box-inner {
-        border-color: $B2;
+        border-color: $PT8;
       }
     }
   }
@@ -61,7 +61,7 @@
       left: 0;
       display: block;
       background-color: white;
-      border: 1px solid $B6;
+      border: 1px solid $A1;
       border-radius: 50%;
 
       &:after {
@@ -78,11 +78,13 @@
   }
 
   & > .radio-label {
-    color: $D1;
+    color: $T1;
     padding: 0 8px;
     margin: 0;
     display: inline-flex;
     align-items: flex-start;
+    overflow: hidden;
+    cursor: pointer;
 
     & > .radio-help {
       & > svg {
@@ -100,12 +102,16 @@
     padding: 0 8px;
     position: relative;
     top: -1px;
+    overflow: hidden;
 
     & > .radio-label {
-      color: $D1;
+      width: 100%;
+      color: $T1;
       margin: 0;
       display: inline-flex;
       align-items: center;
+      overflow: hidden;
+      cursor: pointer;
     }
   }
 
@@ -114,7 +120,7 @@
     & > .radio-box {
       & > .radio-box-inner {
         border-color: transparent;
-        background-color: $A5;
+        background-color: $P1;
       }
     }
 
@@ -122,7 +128,7 @@
       & > .radio-box {
         & > .radio-box-inner {
           border-color: transparent;
-          background-color: $B2;
+          background-color: $PT8;
         }
       }
     }
@@ -135,18 +141,18 @@
     &:hover {
       & > .radio-box {
         & > .radio-box-inner {
-          background-color: $Z4;
-          border-color: $B6;
+          background-color: $A2;
+          border-color: $A1;
         }
       }
     }
 
     & > .radio-label {
-      color: $D3;
+      color: $T3;
       cursor: not-allowed;
 
       svg {
-        color: $D3;
+        color: $T3;
       }
     }
 
@@ -156,11 +162,11 @@
       }
 
       & > .radio-box-inner {
-        background-color: $Z4;
-        border-color: $B6;
+        background-color: $A2;
+        border-color: $A1;
 
         &:after {
-          background-color: $Z4;
+          background-color: $A2;
         }
       }
     }
@@ -170,7 +176,7 @@
       & > .radio-box {
         & > .radio-box-inner {
           &:after {
-            background-color: $B6;
+            background-color: $A1;
           }
         }
       }
@@ -178,10 +184,10 @@
 
     // 帮助下划线
     & > .radio-help {
-      color: $D3;
+      color: $T3;
 
       & > .radio-label {
-        color: $D3;
+        color: $T3;
         cursor: not-allowed;
       }
     }
@@ -207,13 +213,15 @@
   // 中
   &.#{$prefixCls}-radio-medium {
     & > .radio-box {
+      top: 1px;
+
       & > .radio-box-inner {
-        width: 16px;
-        height: 16px;
+        width: 14px;
+        height: 14px;
 
         &:after {
-          width: 6px;
-          height: 6px;
+          width: 4px;
+          height: 4px;
         }
       }
     }
@@ -222,13 +230,15 @@
   // 大
   &.#{$prefixCls}-radio-large {
     & > .radio-box {
+      top: 1px;
+
       & > .radio-box-inner {
-        width: 16px;
-        height: 16px;
+        width: 14px;
+        height: 14px;
 
         &:after {
-          width: 6px;
-          height: 6px;
+          width: 4px;
+          height: 4px;
         }
       }
     }

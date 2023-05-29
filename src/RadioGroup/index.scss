@@ -13,9 +13,8 @@
   & > .radio-group-content {
     line-height: 0;
 
-    & > .#{$prefixCls}-radio {
-      margin-top: 8px;
-      margin-bottom: 4px;
+    & .#{$prefixCls}-radio {
+
     }
   }
 
