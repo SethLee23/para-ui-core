@@ -35,10 +35,10 @@ export const FooterExpansion: FunctionComponent<FooterExpansionProps> = (props: 
         const handIcon = () => {
             if (expansion) {
                 if (expandIcon) return expandIcon;
-                return <MenuMoreLine onClick={clickExpansionCom}/>
+                return <span className={'icon'}><MenuMoreLine onClick={clickExpansionCom}/></span>
             } else {
                 if (shrinkIcon) return shrinkIcon;
-                return <MenuLessLine onClick={clickExpansionCom}/>
+                return <span className={'icon'}><MenuLessLine onClick={clickExpansionCom}/></span>
             }
         }
         return (

@@ -3,7 +3,7 @@
  * @date 2022/11/29 10:33 AM
  * @description 密码规则
  */
-import React, {FunctionComponent, ReactNode} from 'react';
+import React, {FunctionComponent, ReactNode, useState, useEffect} from 'react';
 import {$prefixCls} from "../GlobalContext/constant";
 import CheckCircle from "@para-ui/icons/CheckCircle";
 import CheckCircleF from "@para-ui/icons/CheckCircleF";
@@ -22,6 +22,8 @@ export interface PasswordRulesConfigItemProps {
      *    ReactNode: 校验失败，当前显示的文本
      */
     validator?: (item: PasswordRulesConfigItemProps, value: string) => boolean | ReactNode;
+    /** 校验结果 */
+    result?: boolean | ReactNode;
 
     [name: string]: any;
 }
@@ -47,7 +49,14 @@ export interface PasswordRulesProps {
     /** 需要校验的值 */
     value?: string;
     /** 配置 */
-    config?: PasswordRulesConfigProps | PasswordRulesConfigProps[]
+    config?: PasswordRulesConfigProps | PasswordRulesConfigProps[];
+    /**
+     * 校验结果全部回调
+     * true: 全部通过
+     * false: 全部未通过
+     * undefined: 未全部通过
+     * */
+    onCheckAll?: (bol: boolean | undefined) => void;
 
     [name: string]: any;
 }
@@ -58,13 +67,52 @@ const PasswordRules: FunctionComponent<PasswordRulesProps> = (props: PasswordRul
         style,
         boxShadow = false,
         value,
-        config
+        config,
+        onCheckAll
     } = props;
+    const [configCom, setConfigCom] = useState<PasswordRulesConfigProps[]>([])
+
+    useEffect(() => {
+        let bol: boolean | undefined = undefined;
+        const obj: { error?: true, success?: true } = {};
+        const configHand: PasswordRulesConfigProps[] = handConfig();
+        configHand.forEach((item: PasswordRulesConfigProps) => {
+            const list: PasswordRulesConfigItemProps[] = item.list || [];
+            list.forEach((listItem: PasswordRulesConfigItemProps) => {
+                // 判断校验
+                let result: boolean | ReactNode;
+                if (value !== undefined) {
+                    // 正则
+                    if (listItem.reg) {
+                        try {
+                            result = listItem.reg.test(value)
+                        } catch (e) {
+                            console.log(e);
+                        }
+                    }
+                    if (listItem.validator) {
+                        result = listItem.validator(listItem, value);
+                    }
+                }
+                listItem.result = result;
+                if (result !== undefined) {
+                    obj[listItem.result === true ? 'success' : 'error'] = true;
+                }
+            })
+        })
+        setConfigCom(configHand);
+        if (obj.error && !obj.success) {
+            bol = false;
+        }
+        if (obj.success && !obj.error) {
+            bol = true;
+        }
+        onCheckAll && onCheckAll(bol);
+    }, [value, config, onCheckAll]);
     const handConfig = () => {
         if (!config) return [];
         return config instanceof Array ? config : [config];
     }
-    const configCom: PasswordRulesConfigProps[] = handConfig();
 
     /** 处理每一项 */
     const handContentItem = (item: PasswordRulesConfigProps) => {
@@ -73,20 +121,7 @@ const PasswordRules: FunctionComponent<PasswordRulesProps> = (props: PasswordRul
 
         const handRuleItem = (listItem: PasswordRulesConfigItemProps, inx: number) => {
             // 判断校验
-            let result: boolean | ReactNode;
-            if (value !== undefined) {
-                // 正则
-                if (listItem.reg) {
-                    try {
-                        result = listItem.reg.test(value)
-                    } catch (e) {
-                        console.log(e);
-                    }
-                }
-                if (listItem.validator) {
-                    result = listItem.validator(listItem, value);
-                }
-            }
+            let result: boolean | ReactNode = listItem.result;
 
             // 处理标志
             const handFlag = () => {
