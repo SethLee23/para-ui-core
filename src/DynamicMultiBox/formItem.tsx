@@ -13,7 +13,6 @@ import ComboSelect, {ComboSelectProps} from '../ComboSelect';
 import DatePicker, { DatePickerProps } from "../DatePicker";
 import {Dayjs} from "dayjs";
 import {IConfig, IErrors, IValueList} from "./interface";
-import {Moment} from "moment";
 import AutoTips from "../AutoTips";
 export type IFormItem = {
     /** 表单值集合*/
@@ -76,7 +75,7 @@ const FormItem = (props: IFormItem) => {
      * @param {Dayjs} date 选择的日期moment类型
      * @param {string} dateString 选择的日期
      */
-    const onDatePickerChange = (date: Moment | null, dateString: string) => {
+    const onDatePickerChange = (date: Dayjs | null, dateString: string) => {
         onChange && onChange(id, date ? date : dateString);
     }
 

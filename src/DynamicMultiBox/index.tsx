@@ -8,12 +8,10 @@ import {IConfig, IErrors, IMultiValueProps, IValueList} from './interface';
 import Popover from "../Popover";
 import Label from "../Label";
 import CheckboxGroup, {CheckboxGroupProps} from "../CheckboxGroup";
-import {
-    Panel,
-    PlusCircleF,
-    Delete,
-    Drag
-} from "@para-ui/icons";
+import Panel from "@para-ui/icons/Panel";
+import PlusCircleF from "@para-ui/icons/PlusCircleF";
+import Delete from "@para-ui/icons/Delete";
+import Drag from "@para-ui/icons/Drag";
 import RowForm from "./rowForm";
 import {UUID} from "@paraview/lib";
 import {ReactSortable} from "react-sortablejs";
@@ -51,19 +49,19 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
     const [selectedConfig, setSelectedConfig] = useState<IConfig[]>([]);
 
     useEffect(() => {
-        if(checkedValue)
+        if (checkedValue)
             setChecked(checkedValue);
     }, [checkedValue]);
 
     useEffect(() => {
-        if(!config?.length) return;
+        if (!config?.length) return;
         // 筛选出固定字段
         let fixedArr: IConfig[] = config?.filter(item => item.isFixed) || [];
         setFixedConfig(fixedArr);
     }, [config]);
 
     useEffect(() => {
-        if(!config?.length) return;
+        if (!config?.length) return;
         // 通过透传的checkedValue映射出对应的配置
         let selectedArr: IConfig[] = config?.filter(item => !item.isFixed && checked?.includes(item.name as string)) || [];
         setSelectedConfig(selectedArr);
@@ -75,7 +73,7 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
      * */
     useEffect(() => {
         monitorScroll();
-    },[])
+    }, [])
 
     /**
      * @desc 筛选回调
@@ -88,7 +86,7 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
         let currentVal: string = getArrDiffSet(val, checked);
         let valueArr: IValueList[] = [...valueList];
         let errorArr: IErrors[] = [...errors];
-        if(bool) {
+        if (bool) {
             valueArr = handleCheckedConfig(valueArr, currentVal);
             errorArr = handleCheckedConfig(errorArr, currentVal)
 
@@ -110,7 +108,7 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
     const monitorScroll = () => {
         setTimeout(() => {
             let dom = document.querySelector('#multi-value-add-button');
-            if(domRef?.current.offsetWidth < domRef?.current.scrollWidth)
+            if (domRef?.current.offsetWidth < domRef?.current.scrollWidth)
                 dom?.classList.add('multi-value-add-button-top-20')
             else
                 dom?.classList.remove('multi-value-add-button-top-20')
@@ -120,7 +118,7 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
      * @desc 筛选恢复默认,
      * */
     const onRestoreDefault = () => {
-        if(!checked?.length) return;
+        if (!checked?.length) return;
         let valueArr: IValueList[] = [...valueList];
         let errorArr: IErrors[] = [...errors];
         restoreData(valueArr, checked);
@@ -139,7 +137,7 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
     const restoreData = (data: IValueList[] | IErrors[], checked: string[]) => {
         data.forEach(item => {
             for (const key in item) {
-                if(checked.includes(key)) delete item[key]
+                if (checked.includes(key)) delete item[key]
             }
         })
     }
@@ -152,7 +150,7 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
     const handleUncheckedConfig = (dataArr: any[] = [], currentVal: string) => {
         dataArr.forEach(item => {
             for (const itemKey in item) {
-                if(itemKey === currentVal) delete item[itemKey]
+                if (itemKey === currentVal) delete item[itemKey]
             }
         })
     }
@@ -177,7 +175,7 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
                 <div className="check-list">
                     <div className="title">表单配置 (非必填项)</div>
                     <CheckboxGroup list={filterConfig as CheckboxGroupProps[]} row={false} value={checked}
-                                   onChange={onCheckChange}/>
+                        onChange={onCheckChange} />
                 </div>
                 <div className="restore-default" onClick={onRestoreDefault}>恢复默认</div>
             </div>) : <div className="no-other-property">暂无其他属性</div>}
@@ -196,49 +194,72 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
      * */
     const renderTitle = useMemo(() => {
         let config = [...fixedConfig, ...selectedConfig];
-        if(!config?.length) return null;
-        return(<div className={'title-config'}>
+        if (!config?.length) return null;
+        return (<div className={'title-config'}>
             {
                 titleMode === 'all' ? (
-                <div className={'title-config-row'}>
-                    {config?.map((item, index) => {
-                        const {label, required, className, inputType} = item;
-                        return (
-                            <div key={index} className={`title-config-row-item ${inputType === 'Switch'? 'row-form-switch': ''} ${className}`}>
-                                <Label required={required} label={label}/>
-                            </div>
-                        )
-                    })}
+                    <div className={'title-config-row'}>
+                        {config?.map((item, index) => {
+                            const {label, required, className, inputType} = item;
+                            return (
+                                <div key={index}
+                                    className={`title-config-row-item ${inputType === 'Switch' ? 'row-form-switch' : ''} ${className}`}>
+                                    <Label required={required} label={label} />
+                                </div>
+                            )
+                        })}
 
-                </div>
+                    </div>
                 ) : titleMode === 'single' ? (
-                    <Label required={singleTitle?.required} label={singleTitle?.label}/>
+                    <Label required={singleTitle?.required} label={singleTitle?.label} />
                 ) : null
             }
-            <div className={`operator-column-40 ${isSort && valueList?.length > 1 ? 'operator-column-80': ''}`}>
-                {isSort && <div className={'blank-block'}/>}
+            <div className={`operator-column-40 ${isSort && valueList?.length > 1 ? 'operator-column-80' : ''}`}>
+                {isSort && <div className={'blank-block'} />}
                 {isFilter && <Popover
                     placement={'bottom-end'}
                     content={renderPopoverContent()}
                     getPopupContainer={() => panelRef.current}
                     overlayClassName={popoverHandClass()}
-                ><div className={'operator-column-icon-panel'} ref={panelRef}><Panel/></div></Popover>}
+                >
+                    <div className={'operator-column-icon-panel'} ref={panelRef}><Panel /></div>
+                </Popover>}
             </div>
         </div>)
     }, [titleMode, fixedConfig, selectedConfig, isSort, isFilter, checked, onCheckChange, onRestoreDefault]);
 
     /**
+     * 判断是否全部隐藏删除
+     * 默认全部隐藏
+     * */
+    const isAllHideDelete = () => {
+        let bol = true;
+        if (valueList.length > deleteDisable.length) {
+            return false;
+        }
+        for (let i = 0, l = valueList?.length; i < l; i++) {
+            const id = valueList[i]?.id;
+            if (id && deleteDisable.indexOf(id) === -1) {
+                bol = false;
+                break;
+            }
+        }
+        return bol;
+    }
+
+    /**
      *@desc 渲染内容
      * */
     const renderContent = useMemo((): ReactNode => {
-        if(valueList && valueList?.length > 0) {
+        if (valueList && valueList?.length > 0) {
             let showDeleteIcon = keepLastItem ? (valueList.length > 1) : true;
             let config = [...fixedConfig, ...selectedConfig];
-            return(<>
+            const isAllHideDelBol = isAllHideDelete()
+            return (<>
                 {valueList.map((item, rowIndex) => {
                     const {id} = item;
                     const rowError = errors?.filter(item => item.id === id)?.[0];
-                    return(<div key={id} className={'content-row-form'}>
+                    return (<div key={id} className={'content-row-form'}>
                         <RowForm
                             rowIndex={rowIndex}
                             valueList={valueList}
@@ -248,16 +269,21 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
                             icon={icon}
                             config={config}
                         />
-                        <div className={`operator-column-40 ${isSort && showDeleteIcon ? 'operator-column-80' : ''}`}>
+                        <div
+                            className={`operator-column-40 ${isSort && showDeleteIcon && !isAllHideDelBol ? 'operator-column-80' : ''}`}>
                             <div
-                                className={`operator-column-icon delete-icon ${!showDeleteIcon || deleteDisable.includes(id as string)? 'hidden-icon': ''}`}
+                                className={`operator-column-icon delete-icon ${!showDeleteIcon || deleteDisable.includes(id as string) ? 'hidden-icon' : ''}`}
                                 onClick={() => onDeleteEvent(rowIndex)}
                             >
-                                <Delete/>
+                                <Delete />
                             </div>
-                            {<div className={'blank-block'}/>}
-                            {isSort && <div className={!showDeleteIcon || deleteDisable.includes(id as string)? 'hidden-icon':'center-line'} ><div className={'line'}/></div>}
-                            {isSort && <div className={`sort-handler operator-column-icon ${!showDeleteIcon ? 'hidden-icon':''}`}><Drag/></div>}
+                            {isSort && <div
+                                className={!showDeleteIcon || deleteDisable.includes(id as string) ? 'hidden-icon' : 'center-line'}>
+                                <div className={'line'} />
+                            </div>}
+                            {isSort && <div
+                                className={`sort-handler operator-column-icon ${!showDeleteIcon ? 'hidden-icon' : ''}`}>
+                                <Drag /></div>}
                         </div>
                     </div>)
                 })}
@@ -284,12 +310,12 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
      * @param id 表单所处行中的id
      * */
     const onFormItemChange = (name: string, id: string, value: any, rowIndex: number) => {
-        let valueArr: IValueList[] =[...valueList];
+        let valueArr: IValueList[] = [...valueList];
         Object.keys(valueArr[rowIndex]).forEach(key => {
-            if(name === key)
+            if (name === key)
                 valueArr[rowIndex][key] = value
         });
-        onChange && onChange(valueArr, {name, id, value,rowIndex})
+        onChange && onChange(valueArr, {name, id, value, rowIndex})
     }
 
     /**
@@ -312,8 +338,8 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
      * @param configArr 配置表
      * @param type 区分值和错误
      * */
-    const getNewItem = (configArr: IConfig[] ,type:'value' | 'error') => {
-        return configArr.reduce((acc,cur) => ({
+    const getNewItem = (configArr: IConfig[], type: 'value' | 'error') => {
+        return configArr.reduce((acc, cur) => ({
             ...acc,
             [cur.name as string]: type === 'value' ? initValue?.[cur.name as string] : '',
         }), {}) as (IValueList | IErrors);
@@ -325,17 +351,17 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
      * */
     const onDragSort = (newValueList: IValueList[]): void => {
         // 获取排序后 id映射下标集合
-        let idMapIndex: Record<string, number> = newValueList.reduce((acc,cur,index) => ({
+        let idMapIndex: Record<string, number> = newValueList.reduce((acc, cur, index) => ({
             ...acc,
-           [cur.id]: index,
+            [cur.id]: index,
         }), {});
         // 需要交换的下标集合
         let swapIds: number[] = [];
         valueList.forEach((item, idx) => {
-            if(idx !== idMapIndex[item.id])
+            if (idx !== idMapIndex[item.id])
                 swapIds.push(idx);
         });
-        onSort && onSort(newValueList,swapIds)
+        onSort && onSort(newValueList, swapIds)
     }
 
     /**
@@ -356,9 +382,9 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
         return str;
     }
 
-    return(
+    return (
         <div className={handClass()}>
-            <div className='multi-value-content' ref={domRef}>
+            <div className="multi-value-content" ref={domRef}>
                 {/* 表头 */}
                 {renderTitle}
                 {/* 内容 */}
@@ -371,9 +397,10 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
                     {renderContent}
                 </ReactSortable>
             </div>
-            <div className={`add-button ${disabledAdd ? 'disabled-add':'normal-button'}`} onClick={onAddEvent} id={'multi-value-add-button'}>
-                <PlusCircleF/>
-                <span className='text'>新 增</span>
+            <div className={`add-button ${disabledAdd ? 'disabled-add' : 'normal-button'}`} onClick={onAddEvent}
+                id={'multi-value-add-button'}>
+                <PlusCircleF />
+                <span className="text">新 增</span>
             </div>
         </div>
     )

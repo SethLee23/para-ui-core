@@ -141,7 +141,7 @@ export const apiDataGroup: RowsData = [
     {
         name: 'list',
         desc: '选项数据',
-        type: 'RadioProps[]',
+        type: 'RadioProps[] | RadioProps[][]',
     },
     {
         name: 'onChange',
