@@ -1,4 +1,4 @@
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
 
 .#{$prefixCls}-checkbox {
   font-family: $font-family;
@@ -10,7 +10,7 @@
   line-height: 16px;
 
   &:hover {
-    & > .checkbox-label {
+    /*& > .checkbox-label {
       color: $B2;
       cursor: pointer;
 
@@ -31,11 +31,11 @@
           color: $B2;
         }
       }
-    }
+    }*/
 
     & > .checkbox-box {
       & > .checkbox-box-inner {
-        border-color: $B2;
+        border-color: $PT8;
       }
     }
   }
@@ -63,7 +63,7 @@
       display: block;
       border-radius: 2px;
       background-color: white;
-      border: 1px solid $B6;
+      border: 1px solid $A1;
 
       &:after {
         position: absolute;
@@ -74,11 +74,13 @@
   }
 
   & > .checkbox-label {
-    color: $D1;
+    color: $T1;
     padding: 0 8px;
     margin: 0;
     display: inline-flex;
     align-items: flex-start;
+    overflow: hidden;
+    cursor: pointer;
 
     & > .checkbox-help {
       & > svg {
@@ -96,12 +98,16 @@
     padding: 0 8px;
     position: relative;
     top: -1px;
+    overflow: hidden;
 
     & > .checkbox-label {
-      color: $D1;
+      width: 100%;
+      color: $T1;
       margin: 0;
       display: inline-flex;
       align-items: center;
+      overflow: hidden;
+      cursor: pointer;
     }
   }
 
@@ -110,7 +116,7 @@
     &:hover {
       & > .checkbox-box {
         & > .checkbox-box-inner {
-          background-color: $B2;
+          background-color: $PT8;
           border-color: transparent;
         }
       }
@@ -118,7 +124,8 @@
 
     & > .checkbox-box {
       & > .checkbox-box-inner {
-        background-color: $A5;
+        background-color: $P1;
+        border-color: transparent;
 
         &:after {
           border: 1px solid white;
@@ -135,7 +142,7 @@
     &:hover {
       & > .checkbox-box {
         & > .checkbox-box-inner {
-          background-color: $B2;
+          background-color: $PT8;
           border-color: transparent;
         }
       }
@@ -143,7 +150,8 @@
 
     & > .checkbox-box {
       & > .checkbox-box-inner {
-        background-color: $A5;
+        background-color: $P1;
+        border-color: transparent;
 
         &:after {
           background-color: white;
@@ -160,22 +168,22 @@
     cursor: not-allowed;
 
     & > .checkbox-label {
-      color: $D3;
+      color: $T3;
       cursor: not-allowed;
 
       svg {
-        color: $D3;
+        color: $T3;
       }
     }
 
     // 帮组下划线
     & > .checkbox-help {
       & > .checkbox-label {
-        color: $D3;
+        color: $T3;
         cursor: not-allowed;
 
         svg {
-          color: $D3;
+          color: $T3;
         }
       }
     }
@@ -186,8 +194,8 @@
       }
 
       & > .checkbox-box-inner {
-        background-color: $B8;
-        border-color: $B6;
+        background-color: $A2;
+        border-color: $A1;
       }
     }
 
@@ -196,8 +204,8 @@
       &:hover {
         & > .checkbox-box {
           & > .checkbox-box-inner {
-            background-color: $B8;
-            border-color: $B6;
+            background-color: $A2;
+            border-color: $A1;
           }
         }
       }
@@ -205,7 +213,7 @@
       & > .checkbox-box {
         & > .checkbox-box-inner {
           &:after {
-            border-color: $D3;
+            border-color: $A1;
           }
         }
       }
@@ -216,8 +224,8 @@
       &:hover {
         & > .checkbox-box {
           & > .checkbox-box-inner {
-            background-color: $B8;
-            border-color: $B6;
+            background-color: $A2;
+            border-color: $A1;
           }
         }
       }
@@ -225,7 +233,7 @@
       & > .checkbox-box {
         & > .checkbox-box-inner {
           &:after {
-            background-color: $D3;
+            background-color: $A1;
           }
         }
       }
@@ -273,9 +281,11 @@
   // 中
   &.#{$prefixCls}-checkbox-medium {
     & > .checkbox-box {
+      top: 1px;
+
       & > .checkbox-box-inner {
-        width: 16px;
-        height: 16px;
+        width: 14px;
+        height: 14px;
       }
     }
 
@@ -286,8 +296,8 @@
           &:after {
             top: 45%;
             left: 21%;
-            width: 5px;
-            height: 8px;
+            width: 4px;
+            height: 7px;
           }
         }
       }
@@ -309,9 +319,11 @@
   // 大
   &.#{$prefixCls}-checkbox-large {
     & > .checkbox-box {
+      top: 1px;
+
       & > .checkbox-box-inner {
-        width: 16px;
-        height: 16px;
+        width: 14px;
+        height: 14px;
       }
     }
 
@@ -322,8 +334,8 @@
           &:after {
             top: 45%;
             left: 21%;
-            width: 5px;
-            height: 8px;
+            width: 4px;
+            height: 7px;
           }
         }
       }

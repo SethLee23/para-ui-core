@@ -78,6 +78,11 @@ export const apiDataGroup: RowsData = [
         type: 'ReactNode'
     },
     {
+        name: 'itemWidth',
+        desc: '每个item的宽度',
+        type: 'string'
+    },
+    {
         name: 'labelTooltip',
         desc: '提示语配置,看表单label组件用法',
         type: 'LabelTooltipProps'
@@ -147,7 +152,7 @@ export const apiDataGroup: RowsData = [
     {
         name: 'list',
         desc: '选项数据',
-        type: 'CheckboxProps[]',
+        type: 'CheckboxProps[] | CheckboxProps[][]',
     },
     {
         name: 'onChange',
