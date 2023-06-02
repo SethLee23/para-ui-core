@@ -18,6 +18,10 @@ import {ReactSortable} from "react-sortablejs";
 import {$prefixCls} from "../GlobalContext/constant";
 import './index.scss';
 
+interface ConstDataProps {
+    timerScroll?: NodeJS.Timeout,
+}
+
 const DynamicMultiBox = (props: IMultiValueProps) => {
     const {
         valueList,
@@ -43,10 +47,19 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
     } = props
 
     const [checked, setChecked] = useState<string[]>([]);
-    const domRef = useRef<any>(null);
+    const domRef = useRef<HTMLDivElement>(null);
     const panelRef = useRef<any>(null)
     const [fixedConfig, setFixedConfig] = useState<IConfig[]>([]);
     const [selectedConfig, setSelectedConfig] = useState<IConfig[]>([]);
+    const constData = useRef<ConstDataProps>({})
+
+    useEffect(() => {
+        window.addEventListener('resize', monitorScroll);
+        return () => {
+            window.removeEventListener('resize', monitorScroll);
+            clearTimeout(constData.current.timerScroll);
+        }
+    }, [])
 
     useEffect(() => {
         if (checkedValue)
@@ -67,19 +80,11 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
         setSelectedConfig(selectedArr);
     }, [config, checked]);
 
-
-    /**
-     * @desc 内容产生滚动时，给新增按增加marginTop: 20
-     * */
-    useEffect(() => {
-        monitorScroll();
-    }, [])
-
     /**
      * @desc 筛选回调
      * */
     const onCheckChange = (val: string[]) => {
-        // 1、更新selectedConfig配置 2、更新valueList 3、更新errors
+        // 1、更新selectedConfig配置 2、更新valueList 3、更新error
         // 区分正选反选
         let bool: boolean = val?.length > checked?.length;
         // 当前选中数据和上一次选择数据取差值
@@ -101,19 +106,27 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
             valueList: valueArr,
             errors: errorArr,
         });
-        monitorScroll()
+        monitorScroll();
     }
 
     /** 监听内容是否产生横向滚动*/
     const monitorScroll = () => {
-        setTimeout(() => {
-            let dom = document.querySelector('#multi-value-add-button');
-            if (domRef?.current.offsetWidth < domRef?.current.scrollWidth)
-                dom?.classList.add('multi-value-add-button-top-20')
-            else
-                dom?.classList.remove('multi-value-add-button-top-20')
-        }, 0)
+        const domRefEle = domRef?.current;
+        if (!domRefEle) return;
+        const contentDomEle: HTMLDivElement | null = domRefEle.querySelector('.multi-value-content');
+        if (!contentDomEle) return;
+        const btnDomEle: HTMLDivElement | null = domRefEle.querySelector('.add-button');
+        if (!btnDomEle) return;
+        clearTimeout(constData.current.timerScroll);
+        constData.current.timerScroll = setTimeout(() => {
+            if (contentDomEle.offsetWidth < contentDomEle.scrollWidth) {
+                btnDomEle.classList.add('add-button-scroll');
+            } else {
+                btnDomEle.classList.remove('add-button-scroll');
+            }
+        }, 50)
     }
+
     /**
      * @desc 筛选恢复默认,
      * */
@@ -129,6 +142,7 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
             valueList: valueArr,
             errors: errorArr,
         });
+        monitorScroll();
     }
 
     /**
@@ -322,6 +336,7 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
      * @desc 新增事件
      * */
     const onAddEvent = () => {
+        if (disabledAdd) return;
         // 根据配置进行valueList更新
         let valueArr: IValueList[] = [...valueList || []];
         let errorArr: IErrors[] = [...errors];
@@ -383,8 +398,8 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
     }
 
     return (
-        <div className={handClass()}>
-            <div className="multi-value-content" ref={domRef}>
+        <div className={handClass()} ref={domRef}>
+            <div className="multi-value-content">
                 {/* 表头 */}
                 {renderTitle}
                 {/* 内容 */}
@@ -397,8 +412,7 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
                     {renderContent}
                 </ReactSortable>
             </div>
-            <div className={`add-button ${disabledAdd ? 'disabled-add' : 'normal-button'}`} onClick={onAddEvent}
-                id={'multi-value-add-button'}>
+            <div className={`add-button ${disabledAdd ? 'disabled-add' : 'normal-button'}`} onClick={onAddEvent}>
                 <PlusCircleF />
                 <span className="text">新 增</span>
             </div>

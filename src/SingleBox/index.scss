@@ -1,4 +1,4 @@
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
 
 .#{$prefixCls}-single-box {
   display: inline-block;
@@ -18,7 +18,7 @@
 
         .single-box-text-field {
           .#{$prefixCls}-helper-text {
-            min-height: 12px;
+            min-height: 14px;
           }
         }
       }
@@ -26,7 +26,7 @@
       & > .opera-box {
         display: flex;
         align-items: center;
-        margin-left: 12px;
+        margin-left: 10px;
 
         & > .del-box {
           cursor: pointer;
@@ -36,16 +36,16 @@
           align-items: center;
 
           &:hover {
-            background-color: $B8;
+            background-color: $A3;
 
             svg {
-              color: $A5;
+              color: $PT8;
             }
           }
 
           svg {
-            font-size: 24px;
-            color: $D2;
+            font-size: 20px;
+            color: $T2;
           }
         }
       }
@@ -55,25 +55,70 @@
   & > .single-box-add {
     text-align: center;
     border: 1px dashed;
-    border-color: $B6;
+    border-color: $A1;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: $radius;
     cursor: pointer;
-    background-color: $B8;
-    color: $A5;
+    background-color: $A3;
+    color: $P1;
     font-size: 14px;
 
     & > svg {
       font-size: 16px;
-      color: $A5;
-      margin-right: 8px;
+      color: $P1;
+      margin-right: 10px;
     }
 
     &:hover {
-      border-color: $B3;
-      background-color: $B5;
+      border-color: $PT8;
+      background-color: $PT05;
+    }
+  }
+
+  // 错误
+  &.#{$prefixCls}-single-box-error {
+  }
+
+  // 禁用
+  &.#{$prefixCls}-single-box-disabled {
+    & > .single-box-content {
+      & > .single-box-content-item {
+        & > .opera-box {
+          & > .del-box {
+            cursor: not-allowed;
+
+            &:hover {
+              background-color: transparent;
+
+              svg {
+                color: $T2;
+              }
+            }
+
+            svg {
+              color: $T2;
+            }
+          }
+        }
+      }
+    }
+
+    & > .single-box-add {
+      border-color: $A1;
+      cursor: not-allowed;
+      background-color: $A3;
+      color: $T3;
+
+      & > svg {
+        color: $T3;
+      }
+
+      &:hover {
+        border-color: $A1;
+        color: $T3;
+      }
     }
   }
 
@@ -122,63 +167,18 @@
     & > .single-box-content {
       & > .single-box-content-item {
         & > .opera-box {
-          height: 36px;
+          height: 32px;
 
           & > .del-box {
-            width: 36px;
-            height: 36px;
+            width: 32px;
+            height: 32px;
           }
         }
       }
     }
 
     & > .single-box-add {
-      height: 36px;
-    }
-  }
-
-  // 错误
-  &.#{$prefixCls}-single-box-error {
-  }
-
-  // 禁用
-  &.#{$prefixCls}-single-box-disabled {
-    & > .single-box-content {
-      & > .single-box-content-item {
-        & > .opera-box {
-          & > .del-box {
-            cursor: not-allowed;
-
-            &:hover {
-              background-color: transparent;
-
-              svg {
-                color: $D2;
-              }
-            }
-
-            svg {
-              color: $D2;
-            }
-          }
-        }
-      }
-    }
-
-    & > .single-box-add {
-      border-color: $B6;
-      cursor: not-allowed;
-      background-color: $B8;
-      color: $D3;
-
-      & > svg {
-        color: $D3;
-      }
-
-      &:hover {
-        border-color: $B6;
-        color: $D3;
-      }
+      height: 32px;
     }
   }
 }
