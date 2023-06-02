@@ -16,6 +16,8 @@ import RowForm from "./rowForm";
 import {UUID} from "@paraview/lib";
 import {ReactSortable} from "react-sortablejs";
 import {$prefixCls} from "../GlobalContext/constant";
+import useFormatMessage from "../GlobalContext/useFormatMessage";
+import localeJson from "./lang";
 import './index.scss';
 
 interface ConstDataProps {
@@ -46,6 +48,7 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
         keepLastItem = true
     } = props
 
+    const intl = useFormatMessage('DynamicMultiBox', localeJson);
     const [checked, setChecked] = useState<string[]>([]);
     const domRef = useRef<HTMLDivElement>(null);
     const panelRef = useRef<any>(null)
@@ -187,12 +190,12 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
         return (<>
             {filterConfig && filterConfig?.length > 0 ? (<div className="filter-config">
                 <div className="check-list">
-                    <div className="title">表单配置 (非必填项)</div>
+                    <div className="title">{intl({id: 'titleForm'})}</div>
                     <CheckboxGroup list={filterConfig as CheckboxGroupProps[]} row={false} value={checked}
                         onChange={onCheckChange} />
                 </div>
-                <div className="restore-default" onClick={onRestoreDefault}>恢复默认</div>
-            </div>) : <div className="no-other-property">暂无其他属性</div>}
+                <div className="restore-default" onClick={onRestoreDefault}>{intl({id: 'default'})}</div>
+            </div>) : <div className="no-other-property">{intl({id: 'noData'})}</div>}
 
         </>)
     }
@@ -414,7 +417,7 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
             </div>
             <div className={`add-button ${disabledAdd ? 'disabled-add' : 'normal-button'}`} onClick={onAddEvent}>
                 <PlusCircleF />
-                <span className="text">新 增</span>
+                <span className="text">{intl({id: 'add'})}</span>
             </div>
         </div>
     )
