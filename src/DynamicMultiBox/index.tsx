@@ -421,7 +421,6 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
             </div>
         </div>
     )
-
 }
 
 export default DynamicMultiBox
