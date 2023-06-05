@@ -62,7 +62,7 @@ const RowForm = (props: IRowForm) => {
                     }
                     return(<div key={data.name} className={`form-item ${data?.inputType === 'Switch'? 'row-form-switch': ''}`}>
                         <FormItem valueList={valueList} errors={errors} formItemProps={formItemProps} onChange={(id, value) => onChange(id, value, data?.name || '')}/>
-                        {index !== len -1 && <div className={'form-item-icon'}>{icon}</div>}
+                        {index !== len -1 && icon && <div className={'form-item-icon'}>{icon}</div>}
                     </div>)
                 })
             }

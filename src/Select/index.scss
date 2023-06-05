@@ -372,38 +372,38 @@
   // 中
   &.#{$prefixCls}-select-medium {
     & > .select-content {
-      height: 32px;
+      height: 28px;
 
       & > .select-label-placeholder {
-        line-height: 30px;
+        line-height: 26px;
       }
 
       & > .select-svg {
-        top: 6px;
+        top: 3px;
       }
 
       & > .radio-select-content {
-        padding-bottom: 5px;
-        padding-top: 5px;
+        padding-bottom: 3px;
+        padding-top: 3px;
       }
 
       & > .check-select-content {
-        padding-bottom: 4px;
-        height: 30px;
+        padding-bottom: 3px;
+        height: 26px;
 
         & > .check-select-content-item {
-          margin-top: 4px;
-          height: 22px;
-          line-height: 22px;
+          margin-top: 3px;
+          height: 20px;
+          line-height: 20px;
 
           & > svg {
-            top: 3px;
+            top: 2px;
           }
         }
 
         & > .check-search-outside {
-          margin-top: 4px;
-          height: 22px;
+          margin-top: 3px;
+          height: 20px;
         }
       }
     }

@@ -51,6 +51,37 @@ const list: RadioListProps[] = [
     }
 ];
 
+const list1: RadioListProps[][] = [
+    [
+        {
+            label: '选项1',
+            name: '1',
+        },
+        {
+            label: '选项2',
+            name: '2'
+        },
+        {
+            label: '选项3',
+            name: '3'
+        }
+    ],
+    [
+        {
+            label: '选项11',
+            name: '11',
+        },
+        {
+            label: '选项21',
+            name: '21'
+        },
+        {
+            label: '选项31',
+            name: '31'
+        }
+    ]
+];
+
 const clickBtnSize = (item: any) => {
     setSize(item.value)
 }
@@ -132,5 +163,13 @@ const onChange = (val: any) => {
         tooltip: '帮组提示',
         tooltipType: 'line'
     }}
+/>
+<RadioGroup
+    size={size}
+    label={'单选框组（多行）'}
+    list={list1}
+    onChange={onChange}
+    value={value}
+    itemWidth={'100px'}
 />
 `;

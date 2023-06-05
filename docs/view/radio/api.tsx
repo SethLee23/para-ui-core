@@ -67,6 +67,11 @@ export const apiDataGroup: RowsData = [
         type: 'CSSProperties'
     },
     {
+        name: 'itemWidth',
+        desc: '每个item的宽度',
+        type: 'string'
+    },
+    {
         name: 'label',
         desc: '标题',
         type: 'ReactNode'
@@ -141,7 +146,7 @@ export const apiDataGroup: RowsData = [
     {
         name: 'list',
         desc: '选项数据',
-        type: 'RadioProps[]',
+        type: 'RadioProps[] | RadioProps[][]',
     },
     {
         name: 'onChange',

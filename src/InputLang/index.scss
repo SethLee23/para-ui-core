@@ -9,6 +9,12 @@
 
   & .input-lang-text-field {
     & > .text-field-content {
+      & > .text-field-content-before {
+        .lang-key {
+          max-width: 100px;
+        }
+      }
+
       & > .text-field-content-after {
         cursor: pointer;
 

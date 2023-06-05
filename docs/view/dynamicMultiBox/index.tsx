@@ -123,6 +123,7 @@ const ParaDynamicMultiBox: FunctionComponent = () => {
                         onSort={onSort}
                         onFilter={onFilter}
                         checkedValue={checkedValue}
+                        deleteDisable={['1']}
                     />
                 </div>
 

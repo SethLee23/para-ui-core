@@ -13,6 +13,8 @@ export interface RadioProps {
     className?: string;
     /** style */
     style?: React.CSSProperties;
+    /** 宽度 */
+    width?: string;
     /** 标题 */
     label?: ReactNode;
     /** 帮组提示信息 */
@@ -45,6 +47,7 @@ export const Radio: FunctionComponent<RadioProps> = (props: RadioProps) => {
         label = '',
         size = 'large',
         disabled = false,
+        width,
         onChange,
         style
     } = props;
@@ -88,18 +91,25 @@ export const Radio: FunctionComponent<RadioProps> = (props: RadioProps) => {
 
     /** 处理帮组classNaem */
     const handHelpClassName = () => {
-        let str:string = ' radio-help';
+        let str: string = ' radio-help';
         if (labelTooltip && labelTooltip.helpClassName) {
             str += ' ' + labelTooltip.helpClassName
         }
         return str;
     }
 
+    /** 处理样式 */
+    const handStyle = () => {
+        let obj: React.CSSProperties = {...style};
+        if (width) obj.width = width;
+        return obj;
+    }
+
     return (
         <label
             className={handClass()}
+            style={handStyle()}
             onClick={clickCheck}
-            style={style}
         >
             <span className="radio-box">
                 <input type="radio" value={checkedCom} {...props.inputProps} />

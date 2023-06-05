@@ -11,6 +11,7 @@ import {DeepClone} from '@paraview/lib';
 import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss'
 import {RadioListProps} from "../RadioGroup";
+import Radio from "../Radio";
 
 export interface CheckboxListProps extends CheckboxProps {
     [name: string]: any;
@@ -21,6 +22,8 @@ export interface CheckboxGroupProps extends HelperTextDetailProps {
     className?: string;
     /** style */
     style?: React.CSSProperties;
+    /** 每一项的宽度 */
+    itemWidth?: string;
     /** 间距 只有在横向布局的时候生效 */
     spacing?: string;
     /** 标题 */
@@ -42,7 +45,7 @@ export interface CheckboxGroupProps extends HelperTextDetailProps {
     /** 选中选值 */
     id?: string;
     /** 选项数据 */
-    list: CheckboxListProps[];
+    list: CheckboxListProps[] | CheckboxListProps[][];
     /** 改变值 */
     onChange?: (val: any) => void;
 }
@@ -51,7 +54,8 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
     const {
         label = '',
         labelTooltip,
-        spacing = '28px',
+        spacing = '40px',
+        itemWidth,
         size = 'large',
         row = true,
         disabled = false,
@@ -118,12 +122,16 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
     /**
      * @description 处理单选框每一项样式
      * */
-    const handStyleItem = (item: RadioListProps, index: number) => {
+    const handStyleItem = (item: CheckboxListProps, index: number, arr: CheckboxListProps[]) => {
         const obj: React.CSSProperties = {
+            display: 'inline-block',
             ...item.style
         };
-        if (spacing && row && list.length !== index + 1) {
+        if (spacing && row && arr.length !== index + 1) {
             obj.marginRight = spacing;
+        }
+        if (itemWidth) {
+            obj.width = itemWidth;
         }
         return obj;
     }
@@ -146,16 +154,47 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
             <div className="checkbox-group-content">
                 {
                     list.map((item: CheckboxListProps, index: number) => {
+                        if (Array.isArray(item)) {
+                            return (
+                                <div className="checkbox-group-content-item" key={index}>
+                                    {
+                                        item.map((itemChild: RadioListProps, inx: number) => {
+                                            return (
+                                                <span
+                                                    style={handStyleItem(itemChild, inx, item)}
+                                                    key={inx}
+                                                >
+                                                     <Checkbox
+                                                         {...itemChild}
+                                                         style={{}}
+                                                         checked={valueCom.indexOf(itemChild[id]) !== -1}
+                                                         size={size}
+                                                         disabled={Boolean(disabled || itemChild.disabled)}
+                                                         key={index}
+                                                         onChange={onchangeCom(itemChild)}
+                                                     />
+                                                </span>
+                                            )
+                                        })
+                                    }
+                                </div>
+                            )
+                        }
                         return (
-                            <Checkbox
-                                {...item}
-                                style={handStyleItem(item, index)}
-                                checked={valueCom.indexOf(item[id]) !== -1}
-                                size={size}
-                                disabled={Boolean(disabled || item.disabled)}
+                            <span
+                                style={handStyleItem(item, index, list)}
                                 key={index}
-                                onChange={onchangeCom(item)}
-                            />
+                            >
+                                 <Checkbox
+                                     {...item}
+                                     style={{}}
+                                     checked={valueCom.indexOf(item[id]) !== -1}
+                                     size={size}
+                                     disabled={Boolean(disabled || item.disabled)}
+                                     key={index}
+                                     onChange={onchangeCom(item)}
+                                 />
+                            </span>
                         )
                     })
                 }

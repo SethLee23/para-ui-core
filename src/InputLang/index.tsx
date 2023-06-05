@@ -7,6 +7,7 @@ import React, {FunctionComponent, useState, useEffect, ReactNode, useMemo, useRe
 import TextField from '../TextField';
 import HelperText, {HelperTextDetailProps} from '../HelperText';
 import MultiBox from '../MultiBox';
+import AutoTips from '../AutoTips';
 import {LabelTooltipProps} from "../Label";
 import Popover from '../Popover';
 import Application from "@para-ui/icons/Application";
@@ -268,7 +269,9 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
     /** 当前语言 */
     const AddonBeforeMemo = () => {
         return (
-            <div>{langMapping[lang]?.label || lang}</div>
+            <div className={'lang-key'}>
+                <AutoTips tipMaxWidth={'none'}>{langMapping[lang]?.label || lang}</AutoTips>
+            </div>
         )
     }
 

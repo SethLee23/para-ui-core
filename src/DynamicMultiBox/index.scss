@@ -1,6 +1,12 @@
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
+
 .#{$prefixCls}-dynamic-multi-box {
   width: 100%;
+
+  svg {
+    overflow: hidden;
+  }
+
   .multi-value-content {
     width: 100%;
     position: relative;
@@ -10,72 +16,75 @@
       width: 100%;
       display: flex;
       align-items: center;
-      .title-config-row{
+
+      .title-config-row {
         display: flex;
         flex: 1;
         align-items: center;
-        .title-config-row-item{
+
+        .title-config-row-item {
           display: flex;
           align-items: center;
           flex: 1;
           min-width: 180px;
-          margin-right: 12px;
+          margin-right: 10px;
         }
+
         .row-form-switch {
           flex: 0;
           min-width: 80px;
           align-items: center;
         }
       }
-
-      .filter-panel{
-        width: 36px;
-        height: 36px;
-        padding: 6px;
-        svg {
-          font-size: 24px;
-          color: $D2;
-          cursor: pointer;
-          &:hover {
-            color: $A5;
-          }
-        }
-      }
     }
+
     .operator-column-40 {
-      width: 40px;
+      width: 32px;
       display: flex;
       align-items: center;
+      justify-content: flex-end;
+
       .operator-column-icon-panel {
-        width: 36px;
-        height: 36px;
-        padding: 6px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 32px;
+        height: 32px;
         cursor: pointer;
+
         svg {
-          font-size: 24px;
-          color: $D2;
-          &:hover{
-            color: $A5;
+          font-size: 20px;
+          color: $T2;
+
+          &:hover {
+            color: $PT8;
           }
         }
       }
+
       .operator-column-icon {
-        width: 36px;
-        height: 36px;
-        padding: 6px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 32px;
+        height: 32px;
         cursor: pointer;
+
         svg {
-          font-size: 24px;
-          color: $D2;
+          font-size: 20px;
+          color: $T2;
         }
+
         &:hover {
-          background: $B8;
+          background: $A3;
           border-radius: 4px;
+
           svg {
-            color: $A5;
+            color: $PT8;
           }
         }
       }
+
       .hidden-icon {
         display: none;
       }
@@ -83,87 +92,95 @@
       .center-line {
         width: 1px;
         height: 12px;
-        border: 1px solid $B6;
+        border: 1px solid $A1;
         margin: 0 3px;
       }
-
-      .blank-block {
-        width: 44px;
-      }
-
     }
 
     .operator-column-80 {
-      width: 80px;
+      width: 72px;
     }
 
     .content-row-form {
       width: 100%;
       display: flex;
       align-items: flex-start;
-      height: 56px;
+      min-height: 46px;
 
-      .#{$prefixCls}-select{
+      .#{$prefixCls}-select {
         overflow: hidden;
       }
+
       .form-item {
         display: flex;
         align-items: flex-start;
         flex: 1;
         min-width: 180px;
-        margin-right: 12px;
+        margin-right: 10px;
       }
+
       .form-item-icon {
-        margin-left: 12px;
+        margin-left: 10px;
       }
+
       .row-form-switch {
         flex: 0;
         box-sizing: content-box;
         align-items: center;
-        height: 36px;
+        height: 32px;
         min-width: 80px;
       }
     }
 
   }
+
   .add-button {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
-    height: 36px;
-    background: $B8;
-    border: 1px dashed $B6;
-    border-radius: 4px;
+    height: 32px;
+    background: $A3;
+    border: 1px dashed $A1;
+    border-radius: $radius;
+
     .text {
       font-size: 14px;
-      margin-left: 8px;
+      margin-left: 10px;
+    }
+
+    &.add-button-scroll {
+      margin-top: 14px;
+    }
+
+    &.normal-button {
+      cursor: pointer;
+
+      .text {
+        color: $P1;
+      }
+
+      &:hover {
+        background: $PT05;
+        border: 1px dashed $PT8;
+      }
+    }
+
+    &.disabled-add {
+      cursor: not-allowed;
+
+      .text {
+        color: $T3;
+      }
+
+      svg {
+        color: $T3;
+      }
     }
   }
 
-  .multi-value-add-button-top-20 {
-    margin-top: 20px;
-  }
-  .normal-button {
-    cursor: pointer;
-    .text {
-      color: $A5;
-    }
-    &:hover {
-      background: $B5;
-      border: 1px dashed $B3;
-    }
-  }
-  .disabled-add {
-    .text {
-      color: $D3;
-    }
-    svg {
-      color: $D3;
-    }
-  }
   .#{$prefixCls}-comboselect,
-  .#{$prefixCls}-picker-wrapper{
+  .#{$prefixCls}-picker-wrapper {
     width: 100%;
   }
 
@@ -172,11 +189,13 @@
     width: 100%;
     display: flex;
     align-items: center;
+
     .switch-text {
-      color: $D3;
+      color: $T3;
       margin-right: 4px;
       overflow: hidden;
     }
+
     .switch {
       flex: 1;
     }
@@ -185,24 +204,29 @@
 
 .#{$prefixCls}-dynamic-multi-box-popover {
   .filter-config {
-    width: 200px;
-    max-height: 300px;
-    padding-top: 16px;
-    overflow-y: auto;
+    width: 140px;
+    padding-top: 4px;
+
     .check-list {
-      padding: 0 12px;
-      overflow-y: auto;
       .title {
         font-size: 12px;
-        color: $D3;
-        margin-bottom: 12px;
+        color: $T3;
+        line-height: 30px;
+        padding: 0 10px;
       }
 
-      .#{$prefixCls}-check-box {
-        margin-bottom: 22px;
+      .#{$prefixCls}-checkbox-group {
+        max-height: $dropdownMaxHeight;
+        overflow-y: auto;
 
-        &:last-child{
-          margin-bottom: 22px;
+        &.#{$prefixCls}-checkbox-group-column {
+          .checkbox-group-content {
+            & > span {
+              padding: 0 10px;
+              margin-bottom: 0;
+              line-height: 30px;
+            }
+          }
         }
       }
     }
@@ -211,23 +235,18 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      position: sticky;
-      width: 100%;
-      left: 0;
-      bottom: 0;
-      top: -2px;
-      height: 44px;
-      color: $A5;
+      height: 40px;
+      color: $P1;
       cursor: pointer;
-      border-top: 1px solid $B8;
-      background-color: #fff;
+      border-top: 1px solid $A3;
     }
   }
+
   .no-other-property {
     width: 200px;
     padding: 16px 0;
     text-align: center;
     font-size: 12px;
-    color: $D3;
+    color: $T3;
   }
 }

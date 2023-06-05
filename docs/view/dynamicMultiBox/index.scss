@@ -3,12 +3,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(171,176,185,0.12);
+    background: rgba(247, 248, 250, 1);
     border-radius: 4px;
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
+
     svg {
-      color: #2e3743;
+      color: rgba(29, 33, 38, 1);
     }
   }
 }

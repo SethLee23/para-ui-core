@@ -12,6 +12,7 @@ import {Confirm} from 'src/Modal';
 import {SnackSDK} from "@para-snack/core";
 import Interceptors from './config/interceptors';
 import 'dayjs/locale/zh-cn';
+import DynamicMultiBox from "../src/DynamicMultiBox";
 
 // 全局拦截器
 Interceptors(Message);
@@ -133,6 +134,12 @@ function App(props: IProps) {
             SelectorPicker: {
                 selected: '已选中',
                 select: '请选择'
+            },
+            DynamicMultiBox: {
+                add: '新 增',
+                titleForm: '表单配置 (非必填项)',
+                default: '恢复默认',
+                noData: '暂无其他属性'
             }
         },
         en: {
@@ -232,6 +239,12 @@ function App(props: IProps) {
             },
             Button: {
                 moreActions: 'More actions'
+            },
+            DynamicMultiBox: {
+                add: 'Newly Added',
+                titleForm: 'Form configuration (non mandatory)',
+                default: 'Restore default',
+                noData: 'There are currently no other attributes available'
             }
         }
     })

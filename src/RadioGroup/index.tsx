@@ -19,6 +19,8 @@ export interface RadioGroupProps extends HelperTextDetailProps {
     className?: string;
     /** style */
     style?: React.CSSProperties;
+    /** 每一项的宽度 */
+    itemWidth?: string;
     /** 间距 只有在横向布局的时候生效 */
     spacing?: string;
     /** 标题 */
@@ -40,7 +42,7 @@ export interface RadioGroupProps extends HelperTextDetailProps {
     /** 选中选值 */
     id?: string;
     /** 选项数据 */
-    list: RadioListProps[];
+    list: RadioListProps[] | RadioListProps[][];
     /** 改变值 */
     onChange?: (val: any, item?: RadioListProps) => void;
 
@@ -53,7 +55,8 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
         style,
         label = '',
         labelTooltip,
-        spacing = '28px',
+        spacing = '40px',
+        itemWidth,
         size = 'large',
         row = true,
         disabled = false,
@@ -111,12 +114,16 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
     /**
      * @description 处理单选框每一项样式
      * */
-    const handStyleItem = (item: RadioListProps, index: number) => {
+    const handStyleItem = (item: RadioListProps, index: number, arr: RadioListProps[]) => {
         const obj: React.CSSProperties = {
+            display: 'inline-block',
             ...item.style
         };
-        if (spacing && row && list.length !== index + 1) {
+        if (spacing && row && arr.length !== index + 1) {
             obj.marginRight = spacing;
+        }
+        if (itemWidth) {
+            obj.width = itemWidth;
         }
         return obj;
     }
@@ -138,17 +145,47 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
             {handLabel()}
             <div className="radio-group-content">
                 {
-                    list.map((item: RadioListProps, index: number) => {
+                    list.map((item: RadioListProps | RadioListProps[], index: number) => {
+                        if (Array.isArray(item)) {
+                            return (
+                                <div className="radio-group-content-item" key={index}>
+                                    {
+                                        item.map((itemChild: RadioListProps, inx: number) => {
+                                            return (
+                                                <span
+                                                    style={handStyleItem(itemChild, inx, item)}
+                                                    key={inx}
+                                                >
+                                                      <Radio
+                                                          {...itemChild}
+                                                          style={{}}
+                                                          checked={valueCom === itemChild[id]}
+                                                          size={size}
+                                                          disabled={Boolean(disabled || itemChild.disabled)}
+                                                          onChange={onchangeCom(itemChild)}
+                                                      />
+                                                </span>
+                                            )
+                                        })
+                                    }
+                                </div>
+                            )
+                        }
+
                         return (
-                            <Radio
-                                {...item}
-                                style={handStyleItem(item, index)}
-                                checked={valueCom === item[id]}
-                                size={size}
-                                disabled={Boolean(disabled || item.disabled)}
+                            <span
+                                style={handStyleItem(item, index, list)}
                                 key={index}
-                                onChange={onchangeCom(item)}
-                            />
+                            >
+                                  <Radio
+                                      {...item}
+                                      style={{}}
+                                      checked={valueCom === item[id]}
+                                      size={size}
+                                      disabled={Boolean(disabled || item.disabled)}
+                                      onChange={onchangeCom(item)}
+                                  />
+                            </span>
                         )
                     })
                 }

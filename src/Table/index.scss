@@ -471,6 +471,9 @@
 
         .more-table-row {
           cursor: pointer;
+          position: sticky;
+          bottom: 0;
+          z-index: 10;
 
           .more-btn {
             color: $P1;
@@ -478,10 +481,9 @@
           }
 
           & > .td-element {
-            bottom: 0;
+            position: relative;
             background: white;
             box-shadow: 4px -4px 8px 0px $A2;
-            z-index: 100;
           }
         }
 

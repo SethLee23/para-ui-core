@@ -13,6 +13,8 @@ export interface CheckboxProps {
     className?: string;
     /** style */
     style?: React.CSSProperties;
+    /** 宽度 */
+    width?: string;
     /** 标题 */
     label?: ReactNode;
     /** 帮组提示信息 */
@@ -48,6 +50,7 @@ export const Checkbox: FunctionComponent<CheckboxProps> = (props: CheckboxProps)
         size = 'large',
         disabled = false,
         indeterminate = false,
+        width,
         onChange,
         style
     } = props;
@@ -109,11 +112,18 @@ export const Checkbox: FunctionComponent<CheckboxProps> = (props: CheckboxProps)
         return str;
     }
 
+    /** 处理样式 */
+    const handStyle = () => {
+        let obj: React.CSSProperties = {...style};
+        if (width) obj.width = width;
+        return obj;
+    }
+
     return (
         <label
             className={handClass()}
             onClick={clickCheck}
-            style={style}
+            style={handStyle()}
         >
             <span className="checkbox-box">
                 <input type="checkbox" value={checkedCom} {...props.inputProps} />

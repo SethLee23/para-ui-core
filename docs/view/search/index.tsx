@@ -1,11 +1,10 @@
 import React, {FunctionComponent, useState} from 'react';
-import SearchIcon from '@para-ui/icons/Search';
 import CodeBox from '../../components/codeBox';
 import Search from 'src/Search';
 import ButtonGroup from "src/ButtonGroup";
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicSearch, insideSearch, noBtnTextSearch, noBtnSearch, customSearch} from './codeString';
+import {basicSearch} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -20,21 +19,6 @@ const ParaSearch: FunctionComponent = () => {
     const change = (str: any) => {
         console.log(str)
         setValue(str)
-    }
-
-    // 点击右侧按钮
-    const onClickRightIcon = () => {
-        setValue('');
-        console.log('onClickRightIcon', value)
-    }
-
-    // 点击右侧按钮
-    const onClickRightIcon1 = () => {
-        console.log('onClickRightIcon', value)
-    }
-
-    const onClickBtn = (val: string) => {
-        console.log('onClickBtn', val)
     }
 
     return (
@@ -69,70 +53,16 @@ const ParaSearch: FunctionComponent = () => {
                     size={size}
                     value={value}
                     onChange={change}
-                    btnText="搜索"
                     placeholder="请输入搜索内容"
-                    onClickRightIcon={onClickRightIcon}
-                    onClickBtn={onClickBtn}
                 />
-            </CodeBox>
-            <CodeBox
-                code={insideSearch}
-                title={'内置按钮'}
-                description={'内置按钮。'}
-            >
+                <br />
+                <br />
                 <Search
                     size={size}
-                    btnType="inside"
+                    value={value}
                     onChange={change}
                     placeholder="请输入搜索内容"
-                    btnText="搜索"
-                    onClickRightIcon={onClickRightIcon1}
-                    onClickBtn={onClickBtn}
-                />
-            </CodeBox>
-            <CodeBox
-                code={noBtnTextSearch}
-                title={'无按钮文字'}
-                description={'无按钮文字。'}
-            >
-                <Search
-                    size={size}
-                    btnType="inside"
-                    onChange={change}
-                    placeholder="请输入搜索内容"
-                    onClickRightIcon={onClickRightIcon1}
-                    onClickBtn={onClickBtn}
-                />
-            </CodeBox>
-            <CodeBox
-                code={noBtnSearch}
-                title={'不带按钮'}
-                description={'不带按钮。'}
-            >
-                <Search
-                    size={size}
-                    showBtn={false}
-                    btnType="inside"
-                    onChange={change}
-                    placeholder="请输入搜索内容"
-                    onClickRightIcon={onClickRightIcon1}
-                    onClickBtn={onClickBtn}
-                />
-            </CodeBox>
-            <CodeBox
-                code={customSearch}
-                title={'自定义输入框图标'}
-                description={'自定义输入框图标。'}
-            >
-                <Search
-                    size={size}
-                    rightIconExist={true}
-                    showBtn={false}
-                    rightIcon={<SearchIcon />}
-                    btnType="inside"
-                    onChange={change}
-                    placeholder="请输入搜索内容"
-                    onClickRightIcon={onClickRightIcon1}
+                    radius={true}
                 />
             </CodeBox>
             <APITable data={apiData} />

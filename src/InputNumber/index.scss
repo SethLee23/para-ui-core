@@ -1,4 +1,4 @@
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
 
 .#{$prefixCls}-input-number {
   font-family: $font-family;
@@ -7,24 +7,24 @@
   display: inline-block;
   width: 100%;
 
-  & > .input-number-content {
+  & > .input-number-content  {
     border: 1px solid;
     border-radius: $radius;
-    border-color: $B6;
+    border-color: $A1;
     display: flex;
     width: 100%;
     position: relative;
-    background-color: $B10;
+    background-color: $A4;
 
     &:hover {
-      border-color: $A5;
+      border-color: $PT8;
     }
 
     & > .input-number-content-before {
       width: 30px;
-      color: $D1;
-      border-right: 1px solid $B6;
-      border-bottom-left-radius: $radius;
+      color: $T2;
+      border-right: 1px solid $A1;
+      //border-bottom-left-radius: $radius;
       border-top-left-radius: $radius;
     }
 
@@ -51,10 +51,10 @@
             height: 100%;
             border: 0;
             border-radius: $radius;
-            padding: 10px 12px;
+            padding: 10px 0 10px 10px;
             background: transparent;
             font-size: $small;
-            color: $D1;
+            color: $T1;
           }
         }
 
@@ -62,7 +62,7 @@
         &.#{$rcPrefixCls}-out-of-range {
           & > .#{$rcPrefixCls}-input-wrap {
             & > input {
-              color: $C1;
+              color: $G1;
             }
           }
         }
@@ -75,7 +75,7 @@
         top: 0;
         height: 100%;
         padding: 0 12px;
-        color: $D3;
+        color: $T3;
         cursor: text;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -83,15 +83,15 @@
 
         & > .input-number-required {
           margin-left: 2px;
-          color: $C1;
+          color: $G1;
         }
       }
     }
 
     & > .input-number-content-after {
       width: 30px;
-      color: $D1;
-      border-left: 1px solid $B6;
+      color: $T2;
+      //border-left: 1px solid $A1;
       border-bottom-right-radius: $radius;
       border-top-right-radius: $radius;
     }
@@ -122,12 +122,12 @@
 
                   &:hover {
                     & > svg {
-                      color: $D3;
+                      color: $T3;
                     }
                   }
 
                   & > svg {
-                    color: $D3;
+                    color: $T3;
                   }
                 }
               }
@@ -140,21 +140,19 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                background-color: $B8;
 
                 &:hover {
                   & > svg {
-                    color: $A5;
+                    color: $PT8;
                   }
                 }
 
                 & > svg {
-                  color: $D2;
+                  color: $T2;
                 }
 
                 &:last-child {
-                  border-top: 1px solid;
-                  border-color: $B7;
+
                 }
               }
             }
@@ -167,12 +165,12 @@
 
                   &:hover {
                     & > svg {
-                      color: $D3;
+                      color: $T3;
                     }
                   }
 
                   & > svg {
-                    color: $D3;
+                    color: $T3;
                   }
                 }
               }
@@ -185,21 +183,19 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                background-color: $B8;
 
                 &:hover {
                   & > svg {
-                    color: $A5;
+                    color: $PT8;
                   }
                 }
 
                 & > svg {
-                  color: $D2;
+                  color: $T2;
                 }
 
                 &:last-child {
-                  border-top: 1px solid;
-                  border-color: $B7;
+
                 }
               }
             }
@@ -210,7 +206,7 @@
   }
 
   // 按钮左右
-  &.#{$prefixCls}-input-number-lr {
+  /*&.#{$prefixCls}-input-number-lr {
     & > .input-number-content {
       & > .input-number-content-within {
         width: calc(100% - 60px);
@@ -318,22 +314,22 @@
         }
       }
     }
-  }
+  }*/
 
   // 得到焦点
   &.#{$prefixCls}-input-number-focus {
     & > .input-number-content {
-      border-color: $A5;
+      border-color: $P1;
     }
   }
 
   // 错误
   &.#{$prefixCls}-input-number-error {
     & > .input-number-content {
-      border-color: $C1;
+      border-color: $G1;
 
       &:hover {
-        border-color: $C1;
+        border-color: $G1;
       }
     }
   }
@@ -341,10 +337,10 @@
   // 禁用
   &.#{$prefixCls}-input-number-disabled {
     & > .input-number-content {
-      background-color: $B8;
+      background-color: $A3;
 
       &:hover {
-        border-color: $B6;
+        border-color: $A1;
       }
 
       & > .input-number-content-within {
@@ -355,6 +351,41 @@
           & > .#{$rcPrefixCls}-input-wrap {
             & > input {
               cursor: not-allowed;
+            }
+          }
+
+          & > .#{$rcPrefixCls}-handler-wrap {
+            & > .#{$rcPrefixCls}-handler-up {
+              // 禁用加
+              & > .tb-btn-top {
+                cursor: not-allowed;
+
+                &:hover {
+                  & > svg {
+                    color: $T3;
+                  }
+                }
+
+                & > svg {
+                  color: $T3;
+                }
+              }
+            }
+            & > .#{$rcPrefixCls}-handler-down {
+              // 禁用减
+              & > .tb-btn-bottom {
+                cursor: not-allowed;
+
+                &:hover {
+                  & > svg {
+                    color: $T3;
+                  }
+                }
+
+                & > svg {
+                  color: $T3;
+                }
+              }
             }
           }
         }
@@ -380,12 +411,12 @@
 
                   &:hover {
                     & > svg {
-                      color: $D3;
+                      color: $T3;
                     }
                   }
 
                   & > svg {
-                    color: $D3;
+                    color: $T3;
                   }
                 }
               }
@@ -395,7 +426,7 @@
       }
     }
 
-    &.#{$prefixCls}-input-number-lr {
+    /*&.#{$prefixCls}-input-number-lr {
       & > .input-number-content {
         & > .input-number-content-within {
           & > .#{$rcPrefixCls} {
@@ -420,7 +451,7 @@
           }
         }
       }
-    }
+    }*/
   }
 
   // 禁用减
@@ -437,12 +468,12 @@
 
                   &:hover {
                     & > svg {
-                      color: $D3;
+                      color: $T3;
                     }
                   }
 
                   & > svg {
-                    color: $D3;
+                    color: $T3;
                   }
                 }
               }
@@ -452,7 +483,7 @@
       }
     }
 
-    &.#{$prefixCls}-input-number-lr {
+    /*&.#{$prefixCls}-input-number-lr {
       & > .input-number-content {
         & > .input-number-content-within {
           & > .#{$rcPrefixCls} {
@@ -477,7 +508,7 @@
           }
         }
       }
-    }
+    }*/
   }
 
   // 小
@@ -522,6 +553,45 @@
   // 中
   &.#{$prefixCls}-input-number-medium {
     & > .input-number-content {
+      height: 28px;
+
+      & > .input-number-content-within {
+        & > .input-number-label-placeholder {
+          line-height: 26px;
+        }
+      }
+    }
+
+    &.#{$prefixCls}-input-number-tb {
+      & > .input-number-content {
+        & > .input-number-content-within {
+          & > .#{$rcPrefixCls} {
+            & > .#{$rcPrefixCls}-handler-wrap {
+              & > .#{$rcPrefixCls}-handler-up {
+                & > .tb-btn-top {
+                  & > svg {
+                    font-size: 13px;
+                  }
+                }
+              }
+
+              & > .#{$rcPrefixCls}-handler-down {
+                & > .tb-btn-bottom {
+                  & > svg {
+                    font-size: 13px;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 大
+  &.#{$prefixCls}-input-number-large {
+    & > .input-number-content {
       height: 32px;
 
       & > .input-number-content-within {
@@ -556,11 +626,7 @@
         }
       }
     }
-  }
-
-  // 大
-  &.#{$prefixCls}-input-number-large {
-    & > .input-number-content {
+    /*& > .input-number-content {
       height: 36px;
 
       & > .input-number-content-within {
@@ -594,6 +660,6 @@
           }
         }
       }
-    }
+    }*/
   }
 }
