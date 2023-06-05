@@ -9,6 +9,7 @@ import Title from '../../components/title';
 import {basicCheckbox, basicCheckboxGroup} from './codeString';
 import apiData, {apiDataGroup} from './api';
 import './index.scss';
+import {RadioListProps} from "../../../src";
 
 const list: CheckboxListProps[] = [
     {
@@ -23,6 +24,37 @@ const list: CheckboxListProps[] = [
         label: '选项3',
         name: '3'
     }
+];
+
+const list1: CheckboxListProps[][] = [
+    [
+        {
+            label: '选项1',
+            name: '1',
+        },
+        {
+            label: '选项2',
+            name: '2'
+        },
+        {
+            label: '选项3',
+            name: '3'
+        }
+    ],
+    [
+        {
+            label: '选项11',
+            name: '11',
+        },
+        {
+            label: '选项21',
+            name: '21'
+        },
+        {
+            label: '选项31',
+            name: '31'
+        }
+    ]
 ];
 
 const ParaCheckbox: FunctionComponent = () => {
@@ -223,6 +255,14 @@ const ParaCheckbox: FunctionComponent = () => {
                     value={value}
                     size={size}
                     labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
+                />
+                <CheckboxGroup
+                    label={'复选框组'}
+                    list={list1}
+                    itemWidth={'100px'}
+                    onChange={onChange}
+                    value={value}
+                    size={size}
                 />
             </CodeBox>
             <APITable data={apiData} subTitle={'CheckboxProps'} />

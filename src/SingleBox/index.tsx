@@ -176,7 +176,7 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
                                     <TextField
                                         className={'single-box-text-field'}
                                         disabled={disabled}
-                                        value={item}
+                                        value={item || ''}
                                         placeholder={placeholder}
                                         size={size}
                                         {...handError(index)}

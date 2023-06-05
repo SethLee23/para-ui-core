@@ -3,7 +3,7 @@
 * @date 2022/4/13 10:48 AM
 * @description 表格操作按钮
 */
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
 
 .#{$prefixCls}-operate-btn {
   font-family: $font-family;
@@ -15,8 +15,8 @@
   & > .operate-btn-line {
     display: inline-block;
     width: 1px;
-    background-color: $B4;
-    margin: 0 12px;
+    background-color: $PT2;
+    margin: 0 10px;
   }
 
   // 小
@@ -35,12 +35,12 @@
   // 中
   &.#{$prefixCls}-operate-btn-medium {
     & > .operate-btn-line {
-      height: 14px;
+      height: 12px;
     }
 
     button {
       & svg {
-        font-size: 24px;
+        font-size: 18px;
       }
     }
   }
@@ -48,12 +48,12 @@
   // 大
   &.#{$prefixCls}-operate-btn-large {
     & > .operate-btn-line {
-      height: 16px;
+      height: 12px;
     }
 
     button {
-      & > svg {
-        font-size: 28px;
+      & svg {
+        font-size: 18px;
       }
     }
   }
@@ -61,27 +61,27 @@
 
 .#{$prefixCls}-operate-btn-popover {
   & .operate-btn-list {
-    padding: 8px 0;
+    padding: 4px 0;
 
     & > .operate-btn-list-item {
-      padding: 0 12px;
+      padding: 0 10px;
       max-width: 120px;
       cursor: pointer;
-      color: $D1;
-      line-height: 36px;
+      color: $T1;
+      line-height: $dropdownItemHeight;
       text-align: left;
 
       &:hover {
-        background-color: $B8;
+        background-color: $A3;
       }
 
       &-disabled {
         cursor: not-allowed;
-        color: $D3;
+        color: $T3;
       }
 
       &-danger {
-        color: $C1;
+        color: $G1;
       }
     }
   }

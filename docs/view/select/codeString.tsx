@@ -377,3 +377,82 @@ const fetchSuggestions = (val: string, cb: Function) => {
     />
 </div>
 `;
+
+export const customSelect = `
+import Select from '@para-ui/core/Select';
+import CloseIcon from "@para-ui/icons/Close";
+
+const list: any[] = [
+    {
+        label: <div style={{color: 'rgba(46,101,230,1)'}}>选项1</div>,
+        value: 'rgba(46,101,230,1)',
+        bg: 'rgba(46,101,230,0.2)'
+    },
+    {
+        label: <div style={{color: 'rgba(134,50,245,1)'}}>选项2</div>,
+        value: 'rgba(134,50,245,1)',
+        bg: 'rgba(134,50,245,0.2)'
+    },
+    {
+        label: <div style={{color: 'rgba(244,66,66,1)'}}>选项3</div>,
+        value: 'rgba(244,66,66,1)',
+        bg: 'rgba(244,66,66,0.2)',
+    },
+    {
+        label: <div style={{color: 'rgba(255,147,38,1)'}}>选项4</div>,
+        value: 'rgba(255,147,38,1)',
+        bg: 'rgba(255,147,38,0.2)'
+    }
+];
+
+<div className="paraui-select-demo-item">
+    <Select
+        label={'下拉框（自定义下拉）'}
+        placeholder={'请选择'}
+        list={list}
+    />
+</div>
+<div className="paraui-select-demo-item">
+    <Select
+        label={'下拉框（自定义下拉）'}
+        placeholder={'请选择'}
+        list={list}
+        multiple={true}
+        overLine={true}
+        className={'custom-select-multiple'}
+        renderContent={(item: any, type: boolean | 'more') => {
+            if (type === false) {
+                return <span style={{
+                    background: item.bg,
+                    padding: '0 10px',
+                    display: 'flex',
+                    alignItems: 'center'
+                }}>
+                    <span>{item.label}</span>
+                    <CloseIcon style={{color: item.value, marginLeft: '4px'}} />
+                </span>
+            }
+        }}
+    />
+</div>
+
+<style>
+.custom-select-multiple {
+    .check-select-content-item {
+      &.check-select-content-item-select{
+        padding: 0 !important;
+        background: transparent !important;
+      }
+    
+      & > span {
+        max-width: 100% !important;
+        border-radius: 4px;
+      }
+    
+      & > svg {
+        display: none;
+      }
+    }
+}
+</style>
+`;

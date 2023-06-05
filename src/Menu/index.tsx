@@ -14,6 +14,7 @@ import './index.scss'
 export const Menu: FunctionComponent<MenuProps> = (props: MenuProps) => {
     const {
         color = 'deep',
+        size = 'large',
         logoProps,
         menuListProps,
         expansion = true,
@@ -46,6 +47,7 @@ export const Menu: FunctionComponent<MenuProps> = (props: MenuProps) => {
     const handClass = (): string => {
         let str: string = $prefixCls + '-vertical-menu';
         if (className) str += ' ' + className;
+        if (size) str += ` ${$prefixCls}-vertical-menu-${size}`;
         if (color) str += ` ${$prefixCls}-vertical-menu-${color}`;
         if (!expansion) str += ` ${$prefixCls}-vertical-menu-shrink`;
         return str;
@@ -65,8 +67,9 @@ export const Menu: FunctionComponent<MenuProps> = (props: MenuProps) => {
                 selectMenu={selectMenu}
                 onClickMenu={onClickMenu}
                 shrinkOthers={shrinkOthers}
+                size={size}
             />
-    }, [menuListProps, expansionCom, selectMenu, onClickMenu, color])
+    }, [menuListProps, expansionCom, selectMenu, onClickMenu, color, size])
 
     /** 底部展开收起 */
     const ExpansionMemo = useMemo(() => {

@@ -124,6 +124,41 @@ export const splitApiData: RowsData = [
         default: 'bottom-end'
     },
     {
+        name: 'variant',
+        desc: '按钮类型',
+        type: 'contained | outlined | text',
+        default: 'outlined'
+    },
+    {
+        name: 'hideStartIcon',
+        desc: '隐藏前置图标',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'optionMaxWidth',
+        desc: '选项每行的最大宽度',
+        type: 'number | string',
+        default: '500px'
+    },
+    {
+        name: 'optionTipsPlacement',
+        desc: '选项文字超出提示浮层位置',
+        type: `'bottom-end'
+              | 'bottom-start'
+              | 'bottom'
+              | 'left-end'
+              | 'left-start'
+              | 'left'
+              | 'right-end'
+              | 'right-start'
+              | 'right'
+              | 'top-end'
+              | 'top-start'
+              | 'top'`,
+        default: 'top-start'
+    },
+    {
         name: 'optionRender',
         desc: `自定义选项渲染`,
         type: '(option: Option) => React.ReactNode',

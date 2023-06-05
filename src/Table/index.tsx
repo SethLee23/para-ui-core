@@ -97,7 +97,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         data,
         page = 1,
         size = 10,
-        sizeArr = [10, 20, 30],
+        sizeArr = [10, 20, 50, 100],
         search,
         pagination = true,
         paginationType = 'complex',
@@ -129,7 +129,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         fixedColumn = true,
         dragColumn = true,
         formatter,
-        lineHeight = 56,
+        lineHeight = 48,
         lineWidth = 80,
         autoSize = true,
         loadMore = false,
@@ -237,7 +237,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         } else {
             if (containerRef && containerRef.current) {
                 let height: number = containerRef.current.clientHeight - 50;
-                if (props.loadMore) height -= 56;
+                if (props.loadMore) height -= 48;
                 const num: number = Math.floor(height / lineHeight);
                 const columnsNUmber: number = num < 1 ? size : num;
                 if (sizeArr.indexOf(columnsNUmber) === -1) {
@@ -246,7 +246,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     sizeArr.sort((a: number, b: number) => {
                         return a - b;
                     })
-                    setSizeArrCom(sizeArr);
+                    setSizeArrCom([...sizeArr]);
                 }
                 handSize(columnsNUmber);
             }
@@ -281,8 +281,10 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     useEffect(() => {
         if (constData.current.loadMoreUrl) {
             constData.current.historyData = [];
+            handPage(1);
+        } else {
+            setRefreshCom(Math.random());
         }
-        handPage(1);
     }, [refresh])
 
     // 表格数据获取赋值
@@ -602,8 +604,11 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             selected: true,
             width: props.radio || props.check || props.expandable ? 45 : 55,
             fixed: 'left',
+            align: 'center',
             className: 'table-serial-number',
             name: 'table-serial-number',
+            sort: false,
+            filter: false,
             render: (row: any, item?: any, val?: any, index?: number, rowIndex?: number) => {
                 return Number(rowIndex) + 1;
             }
@@ -684,7 +689,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         let rightNum: number = 0;
         // 显示列宽度
         if (props.showColumns === 'inside' || props.showColumns === undefined) {
-            rightNum += 56;
+            rightNum += 53;
         }
         // 操作列
         if (props.operate) {
@@ -692,7 +697,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 rightNum += getStringInNumber(props.operate.width);
             } else {
                 if (props.operate.operateBtnRender) { // 操作按钮组
-                    rightNum += 112;
+                    rightNum += 105;
                 } else {
                     rightNum += lineWidth; // 自定义操作
                 }

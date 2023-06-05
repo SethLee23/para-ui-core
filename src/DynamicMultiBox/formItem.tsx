@@ -13,7 +13,6 @@ import ComboSelect, {ComboSelectProps} from '../ComboSelect';
 import DatePicker, { DatePickerProps } from "../DatePicker";
 import {Dayjs} from "dayjs";
 import {IConfig, IErrors, IValueList} from "./interface";
-import {Moment} from "moment";
 import AutoTips from "../AutoTips";
 export type IFormItem = {
     /** 表单值集合*/

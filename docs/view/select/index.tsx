@@ -4,15 +4,20 @@ import Select from 'src/Select';
 import {$prefixCls} from 'src/GlobalContext/constant';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicSelect, searchSelect} from './codeString';
+import {basicSelect, searchSelect, customSelect} from './codeString';
 import apiData from './api';
 import ButtonGroup from "../../../src/ButtonGroup";
+import CloseIcon from "@para-ui/icons/Close";
 import './index.scss';
 
 const list: any[] = [
     {
         label: '选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1选项一1',
         value: 1
+    },
+    {
+        label: '选项2',
+        value: 2
     },
     {
         label: <div>casd234gg___gg</div>,
@@ -66,6 +71,10 @@ const list1: any[] = [
         value: 1
     },
     {
+        label: '选项2',
+        value: 2
+    },
+    {
         label: 'casd234',
         value: 'casd234'
     },
@@ -73,6 +82,29 @@ const list1: any[] = [
         label: 'casd434',
         value: 'casd434'
     },
+];
+
+const list2: any[] = [
+    {
+        label: <div style={{color: 'rgba(46,101,230,1)'}}>选项1</div>,
+        value: 'rgba(46,101,230,1)',
+        bg: 'rgba(46,101,230,0.2)'
+    },
+    {
+        label: <div style={{color: 'rgba(134,50,245,1)'}}>选项2</div>,
+        value: 'rgba(134,50,245,1)',
+        bg: 'rgba(134,50,245,0.2)'
+    },
+    {
+        label: <div style={{color: 'rgba(244,66,66,1)'}}>选项3</div>,
+        value: 'rgba(244,66,66,1)',
+        bg: 'rgba(244,66,66,0.2)',
+    },
+    {
+        label: <div style={{color: 'rgba(255,147,38,1)'}}>选项4</div>,
+        value: 'rgba(255,147,38,1)',
+        bg: 'rgba(255,147,38,0.2)'
+    }
 ];
 
 const ParaSelect: FunctionComponent = () => {
@@ -133,10 +165,10 @@ const ParaSelect: FunctionComponent = () => {
                                 text: '小(small)',
                                 value: 'small'
                             },
-                            {
+                            /*{
                                 text: '中(medium)',
                                 value: 'medium'
-                            },
+                            },*/
                             {
                                 text: '大(large)',
                                 value: 'large'
@@ -189,6 +221,16 @@ const ParaSelect: FunctionComponent = () => {
                         label={'下拉框(禁用)'}
                         placeholder={'请选择'}
                         list={list}
+                        disabled={true}
+                        size={size}
+                        allowClear={allowClear}
+                    />
+                    <Select
+                        label={'下拉框(禁用)'}
+                        placeholder={'请选择'}
+                        list={list}
+                        value={'选项3-1'}
+                        disabledTip={'禁用提示'}
                         disabled={true}
                         size={size}
                         allowClear={allowClear}
@@ -256,6 +298,17 @@ const ParaSelect: FunctionComponent = () => {
                         label={'下拉框(禁用)'}
                         placeholder={'请选择'}
                         list={list}
+                        disabled={true}
+                        multiple={true}
+                        size={size}
+                        allowClear={allowClear}
+                    />
+                    <Select
+                        label={'下拉框(禁用)'}
+                        placeholder={'请选择'}
+                        list={list}
+                        value={['选项三3-1']}
+                        disabledTip={'禁用提示'}
                         disabled={true}
                         multiple={true}
                         size={size}
@@ -360,6 +413,48 @@ const ParaSelect: FunctionComponent = () => {
                         search={true}
                         multiple={true}
                         fetchSuggestions={fetchSuggestions}
+                    />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={customSelect}
+                title={'自定义'}
+                description={
+                    <div>
+                        <p>1. 通过修改list，label属性下拉显示内容。</p>
+                        <p>2. 可通过renderContent自定义（选中显示、下拉，更多）内容。</p>
+                        <p>3. 可结合样式修改所需展示内容。</p>
+                    </div>
+                }
+            >
+                <div className="paraui-select-demo-item">
+                    <Select
+                        label={'下拉框（自定义下拉）'}
+                        placeholder={'请选择'}
+                        list={list2}
+                    />
+                </div>
+                <div className="paraui-select-demo-item">
+                    <Select
+                        label={'下拉框（自定义下拉）'}
+                        placeholder={'请选择'}
+                        list={list2}
+                        multiple={true}
+                        overLine={true}
+                        className={'custom-select-multiple'}
+                        renderContent={(item: any, type: boolean | 'more') => {
+                            if (type === false) {
+                                return <span style={{
+                                    background: item.bg,
+                                    padding: '0 10px',
+                                    display: 'flex',
+                                    alignItems: 'center'
+                                }}>
+                                    <span>{item.label}</span>
+                                    <CloseIcon style={{color: item.value, marginLeft: '4px'}} />
+                                </span>
+                            }
+                        }}
                     />
                 </div>
             </CodeBox>

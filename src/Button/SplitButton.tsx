@@ -3,14 +3,17 @@
  * @date 2021/8/4 上午10:22
  * @description 分体式按钮组
  */
-import React, {useState, useRef} from 'react';
+import React, { useState, useRef } from 'react';
 import DownIcon from "@para-ui/icons/Down";
-import Button, {ButtonProps} from '../Button';
-import Dropdown, {Placement} from '../Dropdown';
+import Button, { ButtonProps } from '../Button';
+import Dropdown, { Placement } from '../Dropdown';
 import clsx from "clsx";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
-import {$prefixCls} from '../GlobalContext/constant';
+import { $prefixCls } from '../GlobalContext/constant';
+import AutoTips, { AutoTipsProps } from '../AutoTips';
+
+
 import './index.scss';
 
 //选项属性
@@ -36,6 +39,14 @@ type GroupOption = Array<Option>;
 
 //分体式按钮属性
 export interface SplitButtonProps {
+    // 形态
+    variant?: 'contained' | 'outlined' | 'text';
+    /** 隐藏前置图标 */
+    hideStartIcon?: boolean;
+    /** 选项最大宽度 */
+    optionMaxWidth?: string | number;
+    /** 选项提示的方向 */
+    optionTipsPlacement?: AutoTipsProps['placement'];
     /**
      * 分体式按钮文本
      */
@@ -89,6 +100,10 @@ export default function SplitButton(props: SplitButtonProps) {
         popperStyle,
         popperClassName = '',
         getPopupContainer,
+        variant,
+        hideStartIcon,
+        optionMaxWidth = '500px',
+        optionTipsPlacement = 'top-start',
     } = props;
 
     const intl = useFormatMessage('Button', localeJson);
@@ -117,14 +132,15 @@ export default function SplitButton(props: SplitButtonProps) {
                             let idx: string = `${index}-${gIndex}`;
                             return (
                                 <div key={idx}
-                                     className={clsx(
-                                         'split-li',
+                                    className={clsx(
+                                        'split-li',
                                         //  idx === selectedIndex && 'split-li--active',
-                                         gItem.disabled ? 'split-li--disabled' : 'split-li--hover'
-                                     )}
-                                     onClick={(evt: React.MouseEvent<HTMLElement>) =>
-                                         handleButtonClick(gItem, idx, evt)}>
-                                    {optionRender?.(gItem) || gItem.label}
+                                        gItem.disabled ? 'split-li--disabled' : 'split-li--hover'
+                                    )}
+                                    style={{maxWidth: optionMaxWidth}}
+                                    onClick={(evt: React.MouseEvent<HTMLElement>) =>
+                                        handleButtonClick(gItem, idx, evt)}>
+                                    {optionRender?.(gItem) || <AutoTips placement={optionTipsPlacement}>{gItem.label}</AutoTips>}
                                 </div>
                             );
                         })
@@ -138,21 +154,22 @@ export default function SplitButton(props: SplitButtonProps) {
                 <ul>
                     {
                         options.map((opt: Option | GroupOption, index: number) => {
-                                if (Array.isArray(opt)) { //分组
-                                    return generateLiGroup(opt, index);
-                                }
-                                return (
-                                    <li key={index}
-                                        className={clsx('split-li',
-                                            // index === selectedIndex && 'split-li--active',
-                                            opt.disabled ? 'split-li--disabled' : 'split-li--hover'
-                                        )}
-                                        onClick={(evt: React.MouseEvent<HTMLElement>) =>
-                                            handleButtonClick(opt, index, evt)}>
-                                        {optionRender?.(opt) || opt.label}
-                                    </li>
-                                );
+                            if (Array.isArray(opt)) { //分组
+                                return generateLiGroup(opt, index);
                             }
+                            return (
+                                <li key={index}
+                                    className={clsx('split-li',
+                                        // index === selectedIndex && 'split-li--active',
+                                        opt.disabled ? 'split-li--disabled' : 'split-li--hover'
+                                    )}
+                                    style={{maxWidth: optionMaxWidth}}
+                                    onClick={(evt: React.MouseEvent<HTMLElement>) =>
+                                        handleButtonClick(opt, index, evt)}>
+                                    {optionRender?.(opt) || <AutoTips placement={optionTipsPlacement}>{opt.label}</AutoTips>}
+                                </li>
+                            );
+                        }
                         )
                     }
                 </ul>
@@ -162,6 +179,18 @@ export default function SplitButton(props: SplitButtonProps) {
     //渲染button
     const renderButton = () => {
         if (iconButton) {
+            if (variant) {
+                return (
+                    <Button.IconButton
+                        variant={variant}
+                        size={"small"}
+                        disabled={disabled}
+                        {...buttonProps}
+                    >
+                        {buttonText ?? intl({ id: 'moreActions' })}
+                    </Button.IconButton>
+                )
+            }
             return (
                 <Button.IconButton
                     variant={'text'}
@@ -169,19 +198,19 @@ export default function SplitButton(props: SplitButtonProps) {
                     disabled={disabled}
                     {...buttonProps}
                 >
-                    {buttonText ?? intl({id: 'moreActions'})}
+                    {buttonText ?? intl({ id: 'moreActions' })}
                 </Button.IconButton>
             );
         }
         return (
             <Button
-                variant={'outlined'}
+                variant={variant || 'outlined'}
                 size={'large'}
-                startIcon={<DownIcon/>}
+                startIcon={hideStartIcon ? null : <DownIcon />}
                 disabled={disabled}
                 {...buttonProps}
             >
-                {buttonText ?? intl({id: 'moreActions'})}
+                {buttonText ?? intl({ id: 'moreActions' })}
             </Button>
         );
     };

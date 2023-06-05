@@ -5,28 +5,28 @@
  */
 import React, {FunctionComponent, useEffect, useMemo, useRef, useState} from "react";
 import GlobalContext from "@para-ui/core/GlobalContext";
-import './index.scss';
 import {$prefixCls, $rcPrefixCls} from "../GlobalContext/constant";
 import TextField from "../TextField";
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 import localeJson from "./lang";
 import Select from "../Select";
-import FirstPage from "@para-ui/icons/DoubleLeft";
+import Button from "../Button";
 import NavigateBefore from "@para-ui/icons/Left";
 import PaginationCom from "rc-pagination";
 import NavigateNext from "@para-ui/icons/Right";
-import LastPage from "@para-ui/icons/DoubleRight";
+import DoubleLeft from "@para-ui/icons/DoubleLeft";
+import DoubleRight from "@para-ui/icons/DoubleRight";
+import './index.scss';
 
 /**
  * sizes: 总数
- * currentPage：当前第...页
  * pageRow：每页行数
  * pager: 切换页数
  * jumper： 跳转到
  * */
-export type PaginationLayout = 'sizes' | 'currentPage' | 'pageRow' | 'pager' | 'jumper';
+export type PaginationLayout = 'sizes' | 'pageRow' | 'pager' | 'jumper';
 
-export type PaginationFlippingArrow = 'first' | 'prev' | 'next' | 'last';
+export type PaginationFlippingArrow = 'prev' | 'next';
 
 export interface PaginationProps {
     /** class名称 */
@@ -35,6 +35,8 @@ export interface PaginationProps {
     style?: React.CSSProperties;
     /** 模式 */
     type?: 'simple' | 'complex' | PaginationLayout[];
+    /** 分页模式 按钮/数字 */
+    pagerType?: 'btn' | 'num';
     /** 方向键layout，默认全有 */
     flippingArrow?: PaginationFlippingArrow[];
     /** 自适应模式 只有type=complex生效，默认true */
@@ -82,10 +84,11 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
         className,
         style,
         type = 'simple',
+        pagerType = 'num',
         autoType = true,
         total = 0,
-        rowsPerPage = [10, 20, 30],
-        flippingArrow = ['first', 'prev', 'last', 'next'],
+        rowsPerPage = [10, 20, 50, 100],
+        flippingArrow = ['prev', 'next'],
         currentRowsPerPage = 10,
         page = 1,
         skipFunc,
@@ -137,13 +140,13 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
         for (let i = 0, l = rowsPerPage.length; i < l; i++) {
             const item: number = rowsPerPage[i];
             const arrItem: listProps = {
-                label: item.toString(),
+                label: item.toString() + intl({id: 'barPage'}),
                 value: item
             }
             arr.push(arrItem)
         }
         setRowsPerPageCom(arr);
-    }, [props.rowsPerPage])
+    }, [props.rowsPerPage, locale])
 
     useEffect(() => {
         const num: number = Number(totalPage)
@@ -318,11 +321,9 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
         }
         return (
             <div className="page-line-memo pagination-space">
-                {/* 每页行数 */}
-                <span>{intl({id: 'linePerPage'})}</span>
                 <Select
                     className={'page-line-select'}
-                    size={"medium"}
+                    size={"large"}
                     value={currentRowsPerPageCom}
                     list={rowsPerPageCom}
                     hideErrorDom={true}
@@ -334,81 +335,89 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
         )
     }, [rowsPerPageCom, currentRowsPerPageCom, getPopupContainer, language, locale, typeCom]);
 
-    /* 当前页面 */
-    const CurrentPageMemo = useMemo(() => {
-
-        if (notLayout('currentPage')) {
-            return null;
-        }
-
-        const html = <>
-            <span className="current-page-num">{pageCom}</span>
-            <span className="current-page-sign">/</span>
-            <span className="current-page-last">{totalPage}</span>
-        </>
-
+    /** 分页上一页 */
+    const jumpPrevIcon = () => {
         return (
-            <div className="current-page pagination-space">
-                {intl({id: 'currentPage'}, {currentPage: html})}
+            <div className="jump-prev-icon">
+                <span>...</span>
+                <DoubleLeft />
             </div>
         )
-    }, [pageCom, totalPage, language, locale, typeCom]);
+    }
+
+    /** 分页下一页 */
+    const jumpNextIcon = () => {
+        return (
+            <div className="jump-next-icon">
+                <span>...</span>
+                <DoubleRight />
+            </div>
+        )
+    }
 
     /* 页码 */
     const PaginationMemo = useMemo(() => {
-        if (notLayout('pager')) {
+        if (typeCom === 'simple' || pagerType !== 'num' || notLayout('pager')) {
             return null;
         }
-        const bol = constData.current.type instanceof Array && constData.current.type.indexOf('pager') !== -1
         return (
             <div className="pagination-content pagination-space">
-                <div className="left-page">
-                    {
-                        flippingArrow.indexOf('first') !== -1 && (
-                            <div onClick={clickPage('first')} className={pageCom === 1 ? 'disabled-btn' : ''}>
-                                <FirstPage />
-                            </div>
-                        )
-                    }
-                    {
-                        flippingArrow.indexOf('prev') !== -1 && (
+                {
+                    flippingArrow.indexOf('prev') !== -1 && (
+                        <div className="left-page">
                             <div onClick={clickPage('prev')} className={pageCom === 1 ? 'disabled-btn' : ''}>
                                 <NavigateBefore />
                             </div>
-                        )
-                    }
-                </div>
-                {
-                    (typeCom === 'complex' || bol) && <PaginationCom
-                        prefixCls={$rcPrefixCls + '-pagination'}
-                        current={pageCom}
-                        pageSize={currentRowsPerPageCom}
-                        total={total}
-                        jumpPrevIcon={'...'}
-                        jumpNextIcon={'...'}
-                        onChange={clickPage('pagination')}
-                        showTitle={false}
-                    />
+                        </div>
+                    )
                 }
-                <div className="right-page">
-                    {
-                        flippingArrow.indexOf('next') !== -1 && (
+                <PaginationCom
+                    prefixCls={$rcPrefixCls + '-pagination'}
+                    current={pageCom}
+                    pageSize={currentRowsPerPageCom}
+                    total={total}
+                    jumpPrevIcon={jumpPrevIcon()}
+                    jumpNextIcon={jumpNextIcon()}
+                    onChange={clickPage('pagination')}
+                    showTitle={false}
+                />
+                {
+                    flippingArrow.indexOf('next') !== -1 && (
+                        <div className={'right-page'}>
                             <div onClick={clickPage('next')} className={pageCom === totalPage ? 'disabled-btn' : ''}>
                                 <NavigateNext />
                             </div>
-                        )
-                    }
-                    {
-                        flippingArrow.indexOf('last') !== -1 && (
-                            <div onClick={clickPage('last')} className={pageCom === totalPage ? 'disabled-btn' : ''}>
-                                <LastPage />
-                            </div>
-                        )
-                    }
-                </div>
+                        </div>
+                    )
+                }
             </div>
         )
-    }, [total, pageCom, totalPage, currentRowsPerPageCom, typeCom, props.flippingArrow])
+    }, [total, pageCom, totalPage, currentRowsPerPageCom, typeCom, props.flippingArrow, pagerType])
+
+    /** 页码btn */
+    const PaginationBtnMemo = useMemo(() => {
+        if (notLayout('pager') || (typeCom !== 'simple' && pagerType !== 'btn')) {
+            return null;
+        }
+        return (
+            <div className="pagination-btn-content pagination-space">
+                <Button
+                    variant="outlined"
+                    size={"large"}
+                    startIcon={<NavigateBefore />}
+                    onClick={clickPage('prev')}
+                    disabled={pageCom === 1}
+                >{intl({id: 'prevPage'})}</Button>
+                <Button
+                    variant="outlined"
+                    size={"large"}
+                    endIcon={<NavigateNext />}
+                    onClick={clickPage('next')}
+                    disabled={pageCom === totalPage}
+                >{intl({id: 'nextPage'})}</Button>
+            </div>
+        )
+    }, [pageCom, totalPage, pagerType, typeCom, locale])
 
     /* 跳转页数 */
     const SkipPageMemo = useMemo(() => {
@@ -421,15 +430,15 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
                 <span>{intl({id: 'jumpTo'})}</span>
                 <TextField
                     className={'skip-page-text-field'}
-                    size={"medium"}
+                    size={"large"}
                     type="number"
                     value={skipValue || ''}
                     onChange={changeSkipValue}
-                    rightIcon={intl({id: 'page'})}
                     hideErrorDom={true}
                     onKeyDown={keyPress}
                     onKeyUp={keyUp}
                 />
+                <span>/ {totalPage}{intl({id: 'page'})}</span>
             </div>
         )
     }, [skipValue, totalPage, language, locale, typeCom])
@@ -437,10 +446,10 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
     // 处理class
     const handClass = (): string => {
         let str: string = $prefixCls + '-pagination';
-        if (flippingArrow.indexOf('first') === -1 && flippingArrow.indexOf('prev') === -1)
+        /*if (flippingArrow.indexOf('first') === -1 && flippingArrow.indexOf('prev') === -1)
             str += ' ' + $prefixCls + '-pagination-no-left-arrow';
         if (flippingArrow.indexOf('next') === -1 && flippingArrow.indexOf('last') === -1)
-            str += ' ' + $prefixCls + '-pagination-no-right-arrow';
+            str += ' ' + $prefixCls + '-pagination-no-right-arrow';*/
         if (className) str += ' ' + className;
         return str;
     }
@@ -448,9 +457,9 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
     return (
         <div className={handClass()} style={style} ref={refDom}>
             {TotalMemo}
-            {CurrentPageMemo}
-            {PageLineMemo}
             {PaginationMemo}
+            {PaginationBtnMemo}
+            {PageLineMemo}
             {SkipPageMemo}
         </div>
     )

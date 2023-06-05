@@ -8,13 +8,15 @@ import Label, {LabelTooltipProps} from '../Label';
 import {UUID} from "@paraview/lib";
 import VisibilityOff from "@para-ui/icons/PreviewClose";
 import Visibility from "@para-ui/icons/PreviewOpen";
-import CloseCircle from "@para-ui/icons/CloseCircle";
+import CloseCircleF from "@para-ui/icons/CloseCircleF";
 import AutoTips from "../AutoTips";
 import Loading from "../Loading";
+import Tooltip from '../Tooltip';
 import HelperText, {HelperTextDetailProps} from "../HelperText";
 import useGlobalProps from "../Hooks/useGlobalProps";
 import Dropdown from '../Dropdown';
 import {$prefixCls} from '../GlobalContext/constant';
+import {TooltipPlacement} from "../Tooltip/interface";
 import './index.scss'
 
 export interface TextFieldProps extends HelperTextDetailProps {
@@ -38,6 +40,12 @@ export interface TextFieldProps extends HelperTextDetailProps {
     placeholder?: ReactNode;
     /** 是否禁用 */
     disabled?: boolean;
+    /** 禁用提示 */
+    disabledTip?: ReactNode;
+    /** 禁用提示箭头 */
+    disabledTipArrow?: boolean;
+    /** 禁用提示方向 */
+    disabledTipPlacement?: TooltipPlacement;
     /** 多行 */
     multiline?: boolean;
     /** 前缀 */
@@ -48,8 +56,6 @@ export interface TextFieldProps extends HelperTextDetailProps {
     defaultValue?: string | number;
     /** 默认值 受控 */
     value?: string | number;
-    /** 是否得到焦点 */
-    autoFocus?: boolean;
     /** 文本类型 */
     type?: 'text' | 'number' | 'password';
     /** 多行文本行 */
@@ -115,10 +121,13 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         label = '',
         labelTooltip,
         disabled = false,
+        disabledTip,
+        disabledTipArrow = false,
+        disabledTipPlacement = 'bottom',
         multiline = false,
         required = false,
         labelSign,
-        rows = 2,
+        rows = 4,
         error = false,
         hideErrorDom,
         helperText = '',
@@ -126,7 +135,6 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         addonAfter = '',
         defaultValue,
         value,
-        autoFocus = false,
         type = 'text',
         onClickIcon,
         rightIcon,
@@ -473,7 +481,6 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
 
     // 输入框
     const renderInputDom = () => {
-
         if (multiline) {
             return <textarea
                 ref={inputDom}
@@ -519,7 +526,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         if (handValue() && !disabled && allowClear) {
             return (
                 <span className="clean-up-icon" onClick={clickClean}>
-                <CloseCircle />
+                <CloseCircleF />
             </span>
             )
         }
@@ -537,28 +544,43 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 </>
             )
         }
-        return (
-            <div className="text-field-content-within" ref={selectPosDom}>
-                <div className="text-field-content-within-input">
-                    {renderInputDom()}
-                    {
-                        showText && !isFocus && (
-                            <span className="text-field-label-placeholder" onClick={clickPlaceholder}>
+        const contentRender = () => {
+            return (
+                <div className="text-field-content-within" ref={selectPosDom}>
+                    <div className="text-field-content-within-input">
+                        {renderInputDom()}
+                        {
+                            showText && !isFocus && (
+                                <span className="text-field-label-placeholder" onClick={clickPlaceholder}>
                                {handPlaceholderCon()}
                             </span>
-                        )
-                    }
+                            )
+                        }
+                    </div>
+                    {/* 清空内容 */}
+                    {clearRender()}
+                    {/* 限制长度 */}
+                    {limitMemo}
+                    {/* 图标 */}
+                    {rightIconMemo}
                 </div>
-                {/* 清空内容 */}
-                {clearRender()}
-                {/* 限制长度 */}
-                {limitMemo}
-                {/* 图标 */}
-                {rightIconMemo}
-            </div>
-        )
-    }, [showText, isFocus, autoFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder,
-        label, disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onClickIcon, allowClear, onClear])
+            )
+        }
+        if (disabledTip) {
+            return (
+                <Tooltip
+                    title={disabledTip}
+                    placement={disabledTipPlacement}
+                    arrow={disabledTipArrow}
+                >
+                    {contentRender()}
+                </Tooltip>
+            )
+        }
+        return contentRender();
+    }, [showText, isFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder,
+        label, disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onClickIcon, allowClear, onClear,
+        disabledTip, disabledTipPlacement, disabledTipArrow])
 
     // 搜索下拉内容
     const selectContentMemo = useMemo(() => {
@@ -615,7 +637,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 {contentMemo}
             </Dropdown>
         )
-    }, [showText, isFocus, autoFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder, label,
+    }, [showText, isFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder, label,
         disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onSelect, selectPosDom, open,
         selectPopoverClass, size, onClickIcon, selectData, allowClear, onClear])
 
@@ -680,7 +702,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                     <div className="text-field-content-before" onClick={clickBefore}>{addonBefore}</div>
                 }
                 {/* 中 */}
-                {fetchSuggestions ? searchContentMemo : contentMemo}
+                {(fetchSuggestions && !disabled) ? searchContentMemo : contentMemo}
                 {/* 尾 */}
                 {
                     addonAfter && <div className="text-field-content-after" onClick={clickAfter}>{addonAfter}</div>

@@ -92,6 +92,20 @@ export interface BackSelfcareProps {
     onClick?: (e: any) => void;
 }
 
+/** 帮助 */
+export interface HelpProps {
+    /** 图标 */
+    icon?: ReactNode;
+    /** 标题 */
+    label?: ReactNode;
+    /** 自定义 */
+    render?: ReactNode;
+    /** 样式class */
+    className?: string;
+    /** 点击事件 */
+    onClick?: (e: any) => void;
+}
+
 /** 按钮listItem */
 export interface BtnListItemProps {
     /** 图标 */
@@ -126,6 +140,8 @@ export interface UserListProps {
     label?: ReactNode;
     /** 值 */
     value?: string;
+    /** 子菜单 */
+    children?: UserListProps[];
 
     [name: string]: any;
 }
@@ -164,6 +180,8 @@ export interface FooterProps {
     btnListProps?: BtnListProps;
     /** 用户参数 */
     userProps?: UserProps;
+    /** 帮助 */
+    helpProps?: HelpProps;
     /** 自定义 */
     render?: ReactNode;
 }

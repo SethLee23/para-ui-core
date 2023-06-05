@@ -1,6 +1,7 @@
 import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import Radio from 'src/Radio';
+import AutoTips from 'src/AutoTips';
 import RadioGroup, {RadioListProps} from 'src/RadioGroup';
 import {$prefixCls} from "../../../src/GlobalContext/constant";
 import ButtonGroup from 'src/ButtonGroup';
@@ -23,6 +24,37 @@ const list: RadioListProps[] = [
         label: '选项3',
         name: '3'
     }
+];
+
+const list1: RadioListProps[][] = [
+    [
+        {
+            label: '选项1',
+            name: '1',
+        },
+        {
+            label: '选项2',
+            name: '2'
+        },
+        {
+            label: '选项3',
+            name: '3'
+        }
+    ],
+    [
+        {
+            label: '选项11',
+            name: '11',
+        },
+        {
+            label: '选项21',
+            name: '21'
+        },
+        {
+            label: '选项31',
+            name: '31'
+        }
+    ]
 ];
 
 const ParaRadio: FunctionComponent = () => {
@@ -64,7 +96,7 @@ const ParaRadio: FunctionComponent = () => {
                     labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}} />
                 <br />
                 <br />
-                <Radio label={'超出换行设置宽度'} style={{width: '100px'}} />
+                <Radio label={<AutoTips tipMaxWidth={'none'}>超出点点点设置宽度</AutoTips>} width={'100px'} />
                 <Radio label={'超出换行设置宽度'} />
             </CodeBox>
             <CodeBox
@@ -144,6 +176,14 @@ const ParaRadio: FunctionComponent = () => {
                         tooltip: '帮组提示',
                         tooltipType: 'line'
                     }}
+                />
+                <RadioGroup
+                    size={size}
+                    label={'单选框组（多行）'}
+                    list={list1}
+                    onChange={onChange}
+                    value={value}
+                    itemWidth={'100px'}
                 />
             </CodeBox>
             <APITable data={apiData} subTitle={'RadioProps'} />

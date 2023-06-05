@@ -9,4 +9,22 @@
       margin-bottom: 10px;
     }
   }
+
+  .custom-select-multiple {
+    .check-select-content-item {
+      &.check-select-content-item-select{
+        padding: 0 !important;
+        background: transparent !important;
+      }
+
+      & > span {
+        max-width: 100% !important;
+        border-radius: 4px;
+      }
+
+      & > svg {
+        display: none;
+      }
+    }
+  }
 }

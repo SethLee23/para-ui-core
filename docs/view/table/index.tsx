@@ -196,7 +196,8 @@ const ParaTable: FunctionComponent = () => {
             label: 'key',
             align: 'left',
             selected: true,
-            sort: false
+            sort: false,
+            disabledSelection: true
         },
         {
             name: 'name',

@@ -10,7 +10,7 @@ import Dropdown from '../Dropdown';
 import {DeepClone, UUID} from "@paraview/lib";
 import GlobalContext from "@para-ui/core/GlobalContext";
 import CloseIcon from "@para-ui/icons/Close";
-import CloseCircle from "@para-ui/icons/CloseCircle";
+import CloseCircleF from "@para-ui/icons/CloseCircleF";
 import Down from "@para-ui/icons/Down";
 import Check from "@para-ui/icons/Check";
 import Search from "@para-ui/icons/Search";
@@ -19,9 +19,11 @@ import localeJson from "./lang";
 import AutoTips from "../AutoTips";
 import Loading from "../Loading";
 import Popover from "../Popover";
+import Tooltip from '../Tooltip';
 import HelperText, {HelperTextDetailProps} from "../HelperText";
 import useGlobalProps from "../Hooks/useGlobalProps";
 import {$prefixCls} from '../GlobalContext/constant';
+import {TooltipPlacement} from "../Tooltip/interface";
 import './index.scss';
 
 export interface SelectProps extends HelperTextDetailProps {
@@ -51,6 +53,12 @@ export interface SelectProps extends HelperTextDetailProps {
     searchPlaceholder?: string;
     /** 是否禁用 */
     disabled?: boolean | any[];
+    /** 禁用提示 */
+    disabledTip?: ReactNode;
+    /** 禁用提示箭头 */
+    disabledTipArrow?: boolean;
+    /** 禁用提示方向 */
+    disabledTipPlacement?: TooltipPlacement;
     /** 是否多选 */
     multiple?: boolean;
     /** 是否必填 */
@@ -60,9 +68,9 @@ export interface SelectProps extends HelperTextDetailProps {
     /**
      * 自定义渲染
      * item: 当前想数据
-     * isContent: 是内容,还是下拉选项的每一项
+     * type: true 下拉选项 false 已选项 more: 更多选项
      * */
-    renderContent?: (item: any, isSelect: boolean) => ReactNode;
+    renderContent?: (item: any, type: boolean | 'more') => ReactNode;
     /** 下拉选中是否有图标, 默认有 */
     selectCheckIcon?: boolean;
     /** 显示名字段 */
@@ -152,6 +160,9 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         label = '',
         input = false,
         disabled = false,
+        disabledTip,
+        disabledTipArrow = false,
+        disabledTipPlacement = 'bottom',
         multiple = false,
         required = false,
         labelSign,
@@ -445,9 +456,17 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
      */
     const handShowItem = (item: any): boolean => {
         let bol: boolean = true;
+        if (searchValue.trim() === '') return bol;
         // 按显示名来
-        const name: any = item[showName];
-        if (name && typeof name === 'string' && (name.toLowerCase()).indexOf(searchValue.trim().toLowerCase()) === -1) bol = false;
+        let name: any = item[showName];
+        if (name && (typeof name === 'number' || typeof name === 'string')) {
+            name = name.toString();
+            if ((name.toLowerCase()).indexOf(searchValue.trim().toLowerCase()) === -1) {
+                bol = false;
+            }
+        } else {
+            bol = false;
+        }
         return bol;
     }
 
@@ -915,9 +934,11 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                                     if (disabled === true || (typeof disabled === 'object' && disabled.indexOf(valueCom[index]) !== -1)) {
                                         isClose = false; // 禁用不显示×
                                     }
+                                    let str: string = 'check-select-content-item check-select-content-item-select';
+                                    if (!isClose) str += ' check-select-content-item-noclose';
                                     return (
                                         <div
-                                            className={isClose ? 'check-select-content-item' : 'check-select-content-item check-select-content-item-noclose'}
+                                            className={str}
                                             key={index}>
                                             <span><AutoTips>{handContent(index)}</AutoTips></span>
                                             {isClose &&
@@ -977,7 +998,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         if (valueCom.length > 0 && disabled !== true && allowClear) {
             return (
                 <span className="clean-up-icon" onClick={clickClean}>
-                    <CloseCircle />
+                    <CloseCircleF />
                 </span>
             )
         }
@@ -986,15 +1007,15 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const morePopoverContent = () => {
         const handContent = (index: number) => {
             const val: any = listJson[valueCom[index]] && listJson[valueCom[index]][showName] || valueCom[index];
-            const renderContentVal = renderContent && renderContent(listJson[valueCom[index]], false);
+            const renderContentVal = renderContent && renderContent(listJson[valueCom[index]], 'more');
             return renderContentVal || val;
         }
         return (
             <div className="select-more">
                 <div className="select-more-title">
                     {/* 已选中 */}
-                    <span>{intl({id: 'selected'})}</span>
-                    <span>({valueCom.length - Number(morePos)})</span>
+                    <span>{intl({id: 'more'})}</span>
+                    {/*<span>({valueCom.length - Number(morePos)})</span>*/}
                 </div>
                 <div className="select-more-content">
                     {
@@ -1197,7 +1218,17 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 overlayClassName={handleClassPopover()}
                 getPopupContainer={getPopupContainer}
             >
-                {ContentMemo}
+                {
+                    disabledTip ? (
+                        <Tooltip
+                            title={disabledTip}
+                            placement={disabledTipPlacement}
+                            arrow={disabledTipArrow}
+                        >
+                            {ContentMemo}
+                        </Tooltip>
+                    ) : ContentMemo
+                }
             </Dropdown>
         )
     }

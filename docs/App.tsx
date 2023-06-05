@@ -12,6 +12,7 @@ import {Confirm} from 'src/Modal';
 import {SnackSDK} from "@para-snack/core";
 import Interceptors from './config/interceptors';
 import 'dayjs/locale/zh-cn';
+import DynamicMultiBox from "../src/DynamicMultiBox";
 
 // 全局拦截器
 Interceptors(Message);
@@ -35,14 +36,15 @@ function App(props: IProps) {
         zh: {
             Pagination: {
                 total: '共{total}条',
-                linePerPage: '每页行数',
-                currentPage: '当前第{currentPage}页',
-                jumpTo: '跳转到',
+                barPage: '条/页',
+                prevPage: '上一页',
+                nextPage: '下一页',
+                jumpTo: '前往',
                 page: '页'
             },
             Select: {
                 searchPlaceholder: '请输入搜索名',
-                selected: '已选中'
+                more: '更多'
             },
             Table: {
                 empty: '清空',
@@ -132,19 +134,26 @@ function App(props: IProps) {
             SelectorPicker: {
                 selected: '已选中',
                 select: '请选择'
+            },
+            DynamicMultiBox: {
+                add: '新 增',
+                titleForm: '表单配置 (非必填项)',
+                default: '恢复默认',
+                noData: '暂无其他属性'
             }
         },
         en: {
             Pagination: {
                 total: 'Total {total}',
-                linePerPage: 'Lines per page',
-                currentPage: 'Current page {currentPage}',
-                jumpTo: 'Jump to',
-                page: 'page'
+                barPage: 'Bar/Page',
+                prevPage: 'Prev',
+                nextPage: 'Next',
+                jumpTo: 'Go to',
+                page: ' Page'
             },
             Select: {
                 searchPlaceholder: 'Please enter a search name',
-                selected: 'Selected'
+                more: 'More',
             },
             Table: {
                 empty: 'Empty',
@@ -230,6 +239,12 @@ function App(props: IProps) {
             },
             Button: {
                 moreActions: 'More actions'
+            },
+            DynamicMultiBox: {
+                add: 'Newly Added',
+                titleForm: 'Form configuration (non mandatory)',
+                default: 'Restore default',
+                noData: 'There are currently no other attributes available'
             }
         }
     })

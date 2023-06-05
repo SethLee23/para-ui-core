@@ -41,7 +41,7 @@ export interface MultiBoxProps extends HelperTextDetailProps {
     /** 提示语value */
     placeholderValue?: ReactNode;
     /** 是否禁用 */
-    disabled?: boolean;
+    disabled?: boolean | { [name: string]: boolean }[];
     /** 是否必填 */
     required?: boolean;
     /** 默认值 不受控 */
@@ -124,7 +124,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
 
     /** 增加 */
     const add = () => {
-        if (disabled) return;
+        if (disabled === true) return;
         valueCom.push({});
         if (props.value === undefined) setValueCom([...valueCom]);
         onChange && onChange(valueCom);
@@ -132,7 +132,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
 
     /** 删除 */
     const del = (index: number) => () => {
-        if (disabled) return;
+        if (disabled === true) return;
         valueCom.splice(index, 1);
         if (props.value === undefined) setValueCom([...valueCom]);
         onChange && onChange(valueCom);
@@ -170,14 +170,19 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
 
     /** 处理内容每一项 */
     const handContentItem = (item: any, index: number) => {
+        const keyValue: string = item[replaceFieldsCom.key || ''] || '';
+        const valValue: string = item[replaceFieldsCom.value || ''] || '';
+        const disabledKey: boolean = disabled instanceof Array ? disabled[index]?.[keyValue] : disabled;
+        const disabledVal: boolean = disabled instanceof Array ? disabled[index]?.[valValue] : disabled;
+
         return (
             <div className="multi-box-content-item-input">
                 <TextField
                     className={'multi-box-text-field'}
                     size={size}
-                    disabled={disabled}
+                    disabled={disabledKey}
                     placeholder={placeholderKey}
-                    value={item[replaceFieldsCom.key || '']}
+                    value={keyValue}
                     {...handError(index, replaceFieldsCom.key || '')}
                     onChange={changeValue(replaceFieldsCom.key || '', index)}
                     fetchSuggestions={fetchSuggestionsKey ? fetchSuggestions('key') : undefined}
@@ -189,9 +194,9 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
                 <TextField
                     className={'multi-box-text-field'}
                     size={size}
-                    disabled={disabled}
+                    disabled={disabledVal}
                     placeholder={placeholderValue}
-                    value={item[replaceFieldsCom.value || '']}
+                    value={valValue}
                     {...handError(index, replaceFieldsCom.value || '')}
                     onChange={changeValue(replaceFieldsCom.value || '', index)}
                     fetchSuggestions={fetchSuggestionsValue ? fetchSuggestions('value') : undefined}
@@ -200,6 +205,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
             </div>
         )
     }
+
     /** 处理内容 */
     const handContent = () => {
         return (
@@ -212,7 +218,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
                                 {handContentItem(item, index)}
                                 {/* 操作栏 */}
                                 {
-                                    !disabled && (
+                                    disabled !== true && (
                                         <div className="opera-box">
                                             {/* 删除 */}
                                             <span className="del-box" onClick={del(index)}>
@@ -251,7 +257,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
         if (className) str += ' ' + className;
         if (size) str += ` ${$prefixCls}-multi-box-${size}`;
         if (error) str += ` ${$prefixCls}-multi-box-error`;
-        if (disabled) str += ` ${$prefixCls}-multi-box-disabled`;
+        if (disabled === true) str += ` ${$prefixCls}-multi-box-disabled`;
         if (separator) str += ` ${$prefixCls}-multi-box-separator`;
         return str;
     }

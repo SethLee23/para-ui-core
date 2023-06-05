@@ -17,6 +17,9 @@ import apiData, {splitApiData} from './api';
 import Search from "@para-ui/icons/Search";
 import Off from "@para-ui/icons/Off";
 import More from "@para-ui/icons/More";
+import Plus from '@para-ui/icons/Plus';
+
+
 import './index.scss';
 
 //按钮
@@ -32,6 +35,9 @@ const ParaButton: FunctionComponent = () => {
                 </Button>
                 <Button variant="outlined">
                     outlined
+                </Button>
+                <Button variant="text" startIcon={<Plus />}>
+                    新增
                 </Button>
                 <Button variant="text">
                     text
@@ -179,26 +185,62 @@ const ParaButton: FunctionComponent = () => {
                         }}
                     />
                     <Button.SplitButton
-                        iconButton={true}
-                        buttonText={<More/>}
-                        options={[
-                            {
+                        hideStartIcon={true}
+                        options={[{
                                 value: '1',
                                 label: 'btn1',
                                 type: '1'
-                            },
-                            {
-                                value: '2',
-                                label: 'btn2',
-                                type: '2',
-                                disabled: true
-                            },
-                            {
-                                value: '3',
-                                label: 'btn3',
-                                type: '3'
-                            }
-                        ]}
+                            }]}
+                        onClick={(option: any, evt?: any) => {
+                            console.log(option);
+                        }}
+                    />
+                    <Button.SplitButton
+                        iconButton={true}
+                        variant='outlined'
+                        buttonText={<More/>}
+                        options={[{
+                                value: '1',
+                                label: 'btn1',
+                                type: '1'
+                            }]}
+                        onClick={(option: any, evt?: any) => {
+                            console.log(option);
+                        }}
+                    />
+                    <Button.SplitButton
+                        variant='text'
+                        buttonText='更多'
+                        options={[{
+                                value: '1',
+                                label: 'btn1',
+                                type: '1'
+                            }]}
+                        onClick={(option: any, evt?: any) => {
+                            console.log(option);
+                        }}
+                    />
+                    <Button.SplitButton
+                        variant='text'
+                        buttonText='更多'
+                        hideStartIcon={true}
+                        options={[{
+                                value: '1',
+                                label: 'btn1',
+                                type: '1'
+                            }]}
+                        onClick={(option: any, evt?: any) => {
+                            console.log(option);
+                        }}
+                    />
+                    <Button.SplitButton
+                        iconButton={true}
+                        buttonText={<More/>}
+                        options={[{
+                                value: '1',
+                                label: 'btn1',
+                                type: '1'
+                            }]}
                         onClick={(option: any, evt?: any) => {
                             console.log(option);
                         }}

@@ -83,6 +83,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             component: lazy(() => import('../view/inputLang'))
         },
         {label: '多值框', type: 'router', path: '/dataEntry/multiBox', component: lazy(() => import('../view/multiBox'))},
+        {label: '动态多值框', type: 'router', path: '/dataEntry/dynamicMultiBox', component: lazy(() => import('../view/dynamicMultiBox'))},
         {
             label: '单值框',
             type: 'router',
@@ -231,6 +232,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         {label: '状态', type: 'router', path: '/scene/status', component: lazy(() => import('../view/status'))},
         {label: '密码规则', type: 'router', path: '/scene/passwordRules', component: lazy(() => import('../view/passwordRules'))},
         {label: '滑块校验', type: 'router', path: '/scene/dragVerify', component: lazy(() => import('../view/dragVerify'))},
+        {label: '复制文本', type: 'router', path: '/scene/copyText', component: lazy(() => import('../view/copyText'))},
         // 其它
         {label: '其它', type: 'level', path: '/other',},
         {label: 'loading', type: 'router', path: '/other/loading', component: lazy(() => import('../view/loading'))}

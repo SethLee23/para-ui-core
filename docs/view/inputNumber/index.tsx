@@ -41,11 +41,6 @@ const ParaInputNumber: FunctionComponent = () => {
                     onChange={change}
                 />
                 <InputNumber
-                    label={'数字输入框(左右加减)'}
-                    btnMode={"lr"}
-                    onChange={change}
-                />
-                <InputNumber
                     label={'数字输入框(无按钮)'}
                     btnMode={"none"}
                     onChange={change}

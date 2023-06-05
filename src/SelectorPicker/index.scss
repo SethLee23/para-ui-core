@@ -37,7 +37,6 @@
       width: 100%;
 
       & > .selector-picker-wrapper-content-check {
-        height: 100%;
         overflow: hidden;
 
         & > .check-select-content-item {
@@ -237,6 +236,7 @@
 
           & > .selector-picker-wrapper-content-check {
             padding-bottom: 5px;
+            height: 100%;
           }
 
           & > .selector-picker-wrapper-content-radio {
@@ -253,6 +253,10 @@
 
         & > .selector-picker-wrapper-content {
           height: 34px;
+
+          & > .selector-picker-wrapper-content-check {
+            height: 34px;
+          }
 
           & > .selector-picker-wrapper-content-radio {
             height: 34px;
@@ -307,6 +311,7 @@
 
           & > .selector-picker-wrapper-content-check {
             padding-bottom: 4px;
+            height: 100%;
           }
 
           & > .selector-picker-wrapper-content-radio {
@@ -323,6 +328,10 @@
 
         & > .selector-picker-wrapper-content {
           height: 30px;
+
+          & > .selector-picker-wrapper-content-check {
+            height: 30px;
+          }
 
           & > .selector-picker-wrapper-content-radio {
             height: 30px;
@@ -377,6 +386,7 @@
 
           & > .selector-picker-wrapper-content-check {
             padding-bottom: 3px;
+            height: 100%;
           }
 
           & > .selector-picker-wrapper-content-radio {
@@ -393,6 +403,10 @@
 
         & > .selector-picker-wrapper-content {
           height: 26px;
+
+          & > .selector-picker-wrapper-content-check {
+            height: 26px;
+          }
 
           & > .selector-picker-wrapper-content-radio {
             height: 26px;
