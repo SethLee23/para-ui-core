@@ -118,9 +118,10 @@ export type RangePickerProps<DateType> =
         | RangePickerDateProps<DateType>
         | RangePickerTimeProps<DateType>) & {
     /** 预设时间范围快捷选择 */
+    /** @deprecated Please use `presets` instead */
     shortcuts?: ShortcutType[];
     /** 预设范围选择面板位置 */
-    shortcutsPlacement?: 'left' | 'right' | 'bottom';
+    shortcutsPlacement?: 'left' | 'right';
 };
 
 //picker 生成器

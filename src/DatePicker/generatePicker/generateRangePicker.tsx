@@ -21,6 +21,8 @@ import Label from "../../Label";
 import HelperText from "../../HelperText";
 import {$prefixCls} from "../../GlobalContext/constant";
 import {UUID} from "@paraview/lib";
+import { PresetDate, RangeValue } from 'rc-picker/lib/interface';
+import PickerTag from '../PickerTag';
 
 //范围选择器
 export default function generateRangePicker<DateType>(generateConfig: GenerateConfig<DateType>): React.ComponentClass<RangePickerProps<DateType>> {
@@ -68,8 +70,9 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                 labelTooltip,
                 required = false,
                 shortcuts,
+                presets,
                 ranges,
-                shortcutsPlacement = 'right',
+                shortcutsPlacement = 'left',
                 getPopupContainer: customizeContainer,
                 isolationPopupOnHide = false,
                 ...restProps
@@ -105,38 +108,57 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                 return null;
             };
 
-            //预设时间快捷选择
-            const rangesObj: Record<string, any> = {...ranges};
-            if (shortcuts) {
-                shortcuts.forEach(({text, value}) => {
-                    rangesObj[text] = value;
+            // presets 兼容shortcuts
+            const getPresets = () => {
+                if (presets) return presets.map((item) => {
+                    return {
+                        label: typeof item.label === 'string' ? <PickerTag>{item.label}</PickerTag> : item.label,
+                        value: item.value
+                    }
                 });
+                if (shortcuts) return shortcuts.map((item) => {
+                    return {
+                        label: typeof item.text === 'string' ? <PickerTag>{item.text}</PickerTag> : item.text,
+                        value: (typeof item.value === 'function' ? item.value() : item.value ) as Exclude<RangeValue<DateType>, null>
+                    }
+                });
+                return [];
             }
-            const hasShortcuts: boolean = !!Object.keys(rangesObj).length;
+            let presetsList: PresetDate<Exclude<RangeValue<DateType>, null>>[] = getPresets();
+
+            //预设时间快捷选择
+            // const rangesObj: Record<string, any> = {...ranges};
+            // if (shortcuts) {
+            //     shortcuts.forEach(({text, value}) => {
+            //         rangesObj[text] = value;
+            //     });
+            // }
+
+            const hasPresets: boolean = Boolean(presetsList?.length);
             //dropdown cls
             const dropdownCls = clsx(this.uuidRef, restProps.dropdownClassName,
                 `${$prefixCls}-scrollbar-small`,
                 {
                     [`${prefixCls}-use12Hours`]: use12Hours,
-                    [`${prefixCls}-shortcuts-${shortcutsPlacement}`]: hasShortcuts
+                    [`${prefixCls}-presets-${shortcutsPlacement}`]: hasPresets
                 }
             );
             //自定义面板渲染
-            const customPanelRender = (originPanel: ReactElement) => {
-                if (!hasShortcuts || shortcutsPlacement === 'bottom' || !showTime) return originPanel;
-                return React.Children.map(originPanel, (panel: ReactElement) => {
-                    return React.Children.map(panel.props.children, (child: ReactElement, idx: number) => {
-                        const [, c2] = panel.props.children;
-                        if (idx === 0) { //picker-panels
-                            return <div className={'range-picker-panels-wrap'}>
-                                {child}
-                                {c2}
-                            </div>
-                        }
-                        return child;
-                    })
-                });
-            };
+            // const customPanelRender = (originPanel: ReactElement) => {
+            //     if (!hasShortcuts || shortcutsPlacement === 'bottom' || !showTime) return originPanel;
+            //     return React.Children.map(originPanel, (panel: ReactElement) => {
+            //         return React.Children.map(panel.props.children, (child: ReactElement, idx: number) => {
+            //             const [, c2] = panel.props.children;
+            //             if (idx === 0) { //picker-panels
+            //                 return <div className={'range-picker-panels-wrap'}>
+            //                     {child}
+            //                     {c2}
+            //                 </div>
+            //             }
+            //             return child;
+            //         })
+            //     });
+            // };
             //处理浮层渲染容器
             const handlePopupContainer = (triggerNode: HTMLElement) => {
                 return getPopupContainer(triggerNode, customizeContainer, this);
@@ -168,7 +190,8 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                         {...additionalOverrideProps}
                         defaultValue={getValue(defaultValue)}
                         value={getValue(value)}
-                        ranges={rangesObj}
+                        // ranges={rangesObj}
+                        presets={presetsList}
                         className={clsx(
                             {
                                 [`${prefixCls}-borderless`]: !bordered,
@@ -186,7 +209,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                         components={Components}
                         direction={'ltr'}
                         dropdownClassName={dropdownCls}
-                        panelRender={customPanelRender}
+                        // panelRender={customPanelRender}
                         getPopupContainer={handlePopupContainer}
                         onOpenChange={handleOpenChange}
                     />

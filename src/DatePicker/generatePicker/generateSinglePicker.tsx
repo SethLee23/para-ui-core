@@ -1,7 +1,7 @@
 import React from 'react';
 import clsx from 'clsx';
 import RCPicker from 'rc-picker';
-import {PickerMode} from 'rc-picker/lib/interface';
+import {PickerMode, PresetDate} from 'rc-picker/lib/interface';
 import {GenerateConfig} from 'rc-picker/lib/generate/index';
 import CloseCircleOutlined from '@para-ui/icons/CloseCircle';
 import DateIcon from '@para-ui/icons/Calendar';
@@ -28,6 +28,7 @@ import Label from "../../Label";
 import HelperText from "../../HelperText";
 import {$prefixCls} from "../../GlobalContext/constant";
 import {UUID} from '@paraview/lib';
+import PickerTag from '../PickerTag';
 
 //picker
 export default function generatePicker<DateType>(generateConfig: GenerateConfig<DateType>) {
@@ -79,6 +80,7 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     label = '',
                     labelTooltip,
                     required = false,
+                    presets,
                     getPopupContainer: customizeContainer,
                     isolationPopupOnHide = false,
                     ...restProps
@@ -121,6 +123,20 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     }
                     return null;
                 };
+
+
+            // presets 兼容shortcuts
+                const getPresets = () => {
+                    if (presets) return presets.map((item) => {
+                        return {
+                            label: typeof item.label === 'string' ? <PickerTag>{item.label}</PickerTag> : item.label,
+                            value: item.value
+                        }
+                    });
+                    return [];
+                }
+                let presetsList: PresetDate<DateType>[] = getPresets();
+
                 //处理浮层渲染容器
                 const handlePopupContainer = (triggerNode: HTMLElement) => {
                     return getPopupContainer(triggerNode, customizeContainer, this);
@@ -157,6 +173,7 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                                 }
                             )}
                             prefixCls={prefixCls}
+                            presets={presetsList}
                             generateConfig={generateConfig}
                             prevIcon={<span className={`${prefixCls}-prev-icon`}/>}
                             nextIcon={<span className={`${prefixCls}-next-icon`}/>}
@@ -199,8 +216,8 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
     const WeekPicker = getPicker<Omit<PickerDateProps<DateType>, 'picker'>>('week', 'WeekPicker');
     const MonthPicker = getPicker<Omit<PickerDateProps<DateType>, 'picker'>>('month', 'MonthPicker');
     const YearPicker = getPicker<Omit<PickerDateProps<DateType>, 'picker'>>('year', 'YearPicker');
-    const TimePicker = getPicker<Omit<PickerTimeProps<DateType>, 'picker'>>('time', 'TimePicker');
-    const QuarterPicker = getPicker<Omit<PickerTimeProps<DateType>, 'picker'>>('quarter', 'QuarterPicker');
+    const TimePicker = getPicker<PickerTimeProps<DateType>>('time', 'TimePicker');
+    const QuarterPicker = getPicker<PickerTimeProps<DateType>>('quarter', 'QuarterPicker');
 
     return {DatePicker, WeekPicker, MonthPicker, YearPicker, TimePicker, QuarterPicker};
 }

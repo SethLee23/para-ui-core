@@ -1,4 +1,4 @@
-import React, {FunctionComponent} from 'react';
+import React, { FunctionComponent } from 'react';
 import CodeBox from '../../components/codeBox';
 import DatePicker from 'src/DatePicker';
 import APITable from '../../components/apiTable';
@@ -12,14 +12,14 @@ import {
     notOverSevenRangePicker,
     extraFooterDatePicker
 } from './codeString';
-import apiData, {datePickerApiData, rangePickerApiData} from './api';
-import dayjs, {Dayjs} from 'dayjs';
-import {$prefixCls} from "../../../src/GlobalContext/constant";
+import apiData, { datePickerApiData, rangePickerApiData } from './api';
+import dayjs, { Dayjs } from 'dayjs';
+import { $prefixCls } from "../../../src/GlobalContext/constant";
 import './index.scss';
 
 //datePicker
 const ParaDatePicker: FunctionComponent = () => {
-    const {RangePicker} = DatePicker;
+    const { RangePicker } = DatePicker;
     const onChange = (date: Dayjs | null, dateString: string) => {
         console.log(date, dateString);
     };
@@ -88,62 +88,117 @@ const ParaDatePicker: FunctionComponent = () => {
     return (
         <div className={`paraui-datePicker-demo ${$prefixCls}-form`}>
             <Title name={'日期选择框'}>代码演示</Title>
+            <div>
+                <DatePicker onChange={onChange}
+                    presets={[
+                        { label: 'Yesterday', value: dayjs().add(-1, 'd') },
+                        { label: 'Last Week', value: dayjs().add(-7, 'd') },
+                        { label: 'Last Month', value: dayjs().add(-1, 'month') },
+                    ]} />
+                <RangePicker shortcutsPlacement='right' presets={[
+                    { label: 'Last 7 Days', value: [dayjs().add(-7, 'd'), dayjs()] },
+                    { label: 'Last 14 Days', value: [dayjs().add(-14, 'd'), dayjs()] },
+                    { label: 'Last 30 Days', value: [dayjs().add(-30, 'd'), dayjs()] },
+                ]} />
+                <RangePicker
+                showTime={true} presets={[
+                    { label: 'Last 7 Days', value: [dayjs().add(-7, 'd'), dayjs()] },
+                    { label: 'Last 14 Days', value: [dayjs().add(-14, 'd'), dayjs()] },
+                    { label: 'Last 30 Days', value: [dayjs().add(-30, 'd'), dayjs()] },
+                ]} 
+                    format="YYYY/MM/DD HH:mm:ss"/>
+                <br />
+                <RangePicker
+                    showTime={true}
+                    shortcuts={[
+                        {
+                            text: 'next 2 days',
+                            value: () => [dayjs(), dayjs().add(2, 'day')],
+                        },
+                        {
+                            text: 'next 7 days',
+                            value: () => [dayjs(), dayjs().add(1, 'week')],
+                        },
+                        {
+                            text: 'next 30 days',
+                            value: () => [dayjs(), dayjs().add(1, 'month')],
+                        },
+                        {
+                            text: 'next 6 months',
+                            value: () => [dayjs(), dayjs().add(6, 'month')],
+                        },
+                        {
+                            text: 'next 12 months',
+                            value: () => [dayjs(), dayjs().add(1, 'year')],
+                        },
+                        {
+                            text: 'next 10 years',
+                            value: () => [dayjs(), dayjs().add(10, 'year')],
+                        }
+                    ]}
+                    format="YYYY/MM/DD HH:mm:ss"
+                />
+                <br />
+
+                <DatePicker onChange={onChange} />
+                <RangePicker />
+            </div>
             <CodeBox code={basicDatePicker} title={'基本'} description={'最简单的用法，在浮层中可以选择或者输入日期。'}>
                 <section className={'datePicker-code'}>
-                    <DatePicker onChange={onChange}/>
-                    <DatePicker onChange={onChange} showTime placeholder={'请选择日期时间'}/>
-                    <DatePicker onChange={onChange} picker="week"/>
-                    <DatePicker onChange={onChange} picker="month"/>
-                    <DatePicker onChange={onChange} picker="quarter"/>
-                    <DatePicker onChange={onChange} picker="year"/>
+                    <DatePicker onChange={onChange} />
+                    <DatePicker onChange={onChange} showTime placeholder={'请选择日期时间'} />
+                    <DatePicker onChange={onChange} picker="week" />
+                    <DatePicker onChange={onChange} picker="month" />
+                    <DatePicker onChange={onChange} picker="quarter" />
+                    <DatePicker onChange={onChange} picker="year" />
                     <DatePicker label={'必填'}
-                                required={true}
-                                labelTooltip={{tooltip: '帮助提示'}}
-                                error={true}
-                                helperText={'请选择'}/>
-                    <DatePicker label={'必填'} labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
+                        required={true}
+                        labelTooltip={{ tooltip: '帮助提示' }}
+                        error={true}
+                        helperText={'请选择'} />
+                    <DatePicker label={'必填'} labelTooltip={{ tooltip: '帮助提示', tooltipType: 'line' }} />
                 </section>
             </CodeBox>
             <CodeBox code={rangeDatePicker} title={'范围选择器'} description={'通过设置 picker 属性，指定范围选择器类型。'}>
                 <section className={'datePicker-code'}>
-                    <RangePicker/>
-                    <RangePicker showTime/>
-                    <RangePicker picker="week"/>
-                    <RangePicker picker="month"/>
-                    <RangePicker picker="year"/>
+                    <RangePicker />
+                    <RangePicker showTime />
+                    <RangePicker picker="week" />
+                    <RangePicker picker="month" />
+                    <RangePicker picker="year" />
                     <RangePicker
                         label={'必填'}
                         required={true}
-                        labelTooltip={{tooltip: '帮助提示'}}
+                        labelTooltip={{ tooltip: '帮助提示' }}
                         error={true}
-                        helperText={'请选择'}/>
-                    <RangePicker label={'必填'} labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
+                        helperText={'请选择'} />
+                    <RangePicker label={'必填'} labelTooltip={{ tooltip: '帮助提示', tooltipType: 'line' }} />
                 </section>
             </CodeBox>
             <CodeBox code={formatDatePicker} title={'日期格式'} description={'使用 format 属性，可以自定义日期显示格式。'}>
                 <section className={'datePicker-code'}>
-                    <DatePicker defaultValue={dayjs('2015/01/01', dateFormat)} format={dateFormat}/>
-                    <DatePicker defaultValue={dayjs('01/01/2015', dateFormatList[0])} format={dateFormatList}/>
-                    <DatePicker defaultValue={dayjs('2015/01', monthFormat)} format={monthFormat} picker="month"/>
-                    <DatePicker defaultValue={dayjs()} format={customWeekStartEndFormat} picker="week"/>
+                    <DatePicker defaultValue={dayjs('2015/01/01', dateFormat)} format={dateFormat} />
+                    <DatePicker defaultValue={dayjs('01/01/2015', dateFormatList[0])} format={dateFormatList} />
+                    <DatePicker defaultValue={dayjs('2015/01', monthFormat)} format={monthFormat} picker="month" />
+                    <DatePicker defaultValue={dayjs()} format={customWeekStartEndFormat} picker="week" />
                     <RangePicker
                         defaultValue={[dayjs('2015/01/01', dateFormat), dayjs('2015/01/01', dateFormat)]}
                         format={dateFormat}
                     />
-                    <DatePicker defaultValue={dayjs('2015/01/01', dateFormat)} format={customFormat}/>
+                    <DatePicker defaultValue={dayjs('2015/01/01', dateFormat)} format={customFormat} />
                 </section>
             </CodeBox>
             <CodeBox code={notSelectDatePicker} title={'不可选择日期和时间'}
-                     description={'可用 disabledDate 和 disabledTime 分别禁止选择部分日期和时间，其中 disabledTime 需要和 showTime 一起使用。'}>
+                description={'可用 disabledDate 和 disabledTime 分别禁止选择部分日期和时间，其中 disabledTime 需要和 showTime 一起使用。'}>
                 <section className={'datePicker-code'}>
                     <DatePicker
                         format="YYYY-MM-DD HH:mm:ss"
                         disabledDate={disabledDate}
                         disabledTime={disabledDateTime}
-                        showTime={{defaultValue: dayjs('00:00:00', 'HH:mm:ss')}}
+                        showTime={{ defaultValue: dayjs('00:00:00', 'HH:mm:ss') }}
                     />
-                    <DatePicker picker="month" disabledDate={disabledDate}/>
-                    <RangePicker disabledDate={disabledDate}/>
+                    <DatePicker picker="month" disabledDate={disabledDate} />
+                    <RangePicker disabledDate={disabledDate} />
                     <RangePicker
                         disabledDate={disabledDate}
                         disabledTime={disabledRangeTime}
@@ -156,7 +211,7 @@ const ParaDatePicker: FunctionComponent = () => {
                 </section>
             </CodeBox>
             <CodeBox code={presetRangePicker} title={'预设范围'}
-                     description={'可以预设常用的日期范围以提高用户体验。'}>
+                description={'可以预设常用的日期范围以提高用户体验。'}>
                 <section className={'datePicker-code'}>
                     <RangePicker
                         shortcuts={[
@@ -207,7 +262,7 @@ const ParaDatePicker: FunctionComponent = () => {
                 </section>
             </CodeBox>
             <CodeBox code={notOverSevenRangePicker} title={'选择不超过七天的范围'}
-                     description={'这里举例如何用 onCalendarChange 和 disabledDate 来限制动态的日期区间选择。'}>
+                description={'这里举例如何用 onCalendarChange 和 disabledDate 来限制动态的日期区间选择。'}>
                 <section className={'datePicker-code'}>
                     <RangePicker
                         value={value}
@@ -219,19 +274,19 @@ const ParaDatePicker: FunctionComponent = () => {
                 </section>
             </CodeBox>
             <CodeBox code={extraFooterDatePicker} title={'额外的页脚'}
-                     description={'在浮层中加入额外的页脚，以满足某些定制信息的需求。'}>
+                description={'在浮层中加入额外的页脚，以满足某些定制信息的需求。'}>
                 <section className={'datePicker-code'}>
-                    <DatePicker renderExtraFooter={() => 'extra footer'}/>
-                    <DatePicker renderExtraFooter={() => 'extra footer'} showTime/>
-                    <RangePicker renderExtraFooter={() => 'extra footer'}/>
-                    <RangePicker renderExtraFooter={() => 'extra footer'} showTime/>
-                    <DatePicker renderExtraFooter={() => 'extra footer'} picker="month"/>
+                    <DatePicker renderExtraFooter={() => 'extra footer'} />
+                    <DatePicker renderExtraFooter={() => 'extra footer'} showTime />
+                    <RangePicker renderExtraFooter={() => 'extra footer'} />
+                    <RangePicker renderExtraFooter={() => 'extra footer'} showTime />
+                    <DatePicker renderExtraFooter={() => 'extra footer'} picker="month" />
                 </section>
             </CodeBox>
 
-            <APITable data={apiData} subTitle={'DatePicker、 RangePicker 共享的 API。'}/>
-            <APITable data={datePickerApiData} showApi={false} subTitle={'DatePicker'}/>
-            <APITable data={rangePickerApiData} showApi={false} subTitle={'RangePicker'}/>
+            <APITable data={apiData} subTitle={'DatePicker、 RangePicker 共享的 API。'} />
+            <APITable data={datePickerApiData} showApi={false} subTitle={'DatePicker'} />
+            <APITable data={rangePickerApiData} showApi={false} subTitle={'RangePicker'} />
         </div>
     );
 };

@@ -62,36 +62,51 @@ function toArray<T>(list: T | T[]): T[] {
     return Array.isArray(list) ? list : [list];
 }
 
-export function getTimeProps<DateType>(props: { format?: string; picker?: PickerMode } & SharedTimeProps<DateType>) {
-    const {format, picker, showHour, showMinute, showSecond, use12Hours} = props;
+export function getTimeProps<DateType, DisabledTime>(
+    props: { format?: string; picker?: PickerMode } & Omit<
+      SharedTimeProps<DateType>,
+      'disabledTime'
+    > & {
+        disabledTime?: DisabledTime;
+      },
+  ) {
+    const { format, picker, showHour, showMinute, showSecond, use12Hours } = props;
+  
     const firstFormat = toArray(format)[0];
-    const showTimeObj: SharedTimeProps<DateType> = {...props};
+    const showTimeObj = { ...props };
+  
     if (firstFormat && typeof firstFormat === 'string') {
-        if (!firstFormat.includes('s') && showSecond === undefined) {
-            showTimeObj.showSecond = false;
-        }
-        if (!firstFormat.includes('m') && showMinute === undefined) {
-            showTimeObj.showMinute = false;
-        }
-        if (!firstFormat.includes('H') && !firstFormat.includes('h') && showHour === undefined) {
-            showTimeObj.showHour = false;
-        }
-
-        if ((firstFormat.includes('a') || firstFormat.includes('A')) && use12Hours === undefined) {
-            showTimeObj.use12Hours = true;
-        }
+      if (!firstFormat.includes('s') && showSecond === undefined) {
+        showTimeObj.showSecond = false;
+      }
+      if (!firstFormat.includes('m') && showMinute === undefined) {
+        showTimeObj.showMinute = false;
+      }
+      if (
+        !firstFormat.includes('H') &&
+        !firstFormat.includes('h') &&
+        !firstFormat.includes('K') &&
+        !firstFormat.includes('k') &&
+        showHour === undefined
+      ) {
+        showTimeObj.showHour = false;
+      }
+      if ((firstFormat.includes('a') || firstFormat.includes('A')) && use12Hours === undefined) {
+        showTimeObj.use12Hours = true;
+      }
     }
-
+  
     if (picker === 'time') {
-        return showTimeObj;
+      return showTimeObj;
     }
-
+  
     if (typeof firstFormat === 'function') {
-        delete showTimeObj.format;
+      // format of showTime should use default when format is custom format function
+      delete showTimeObj.format;
     }
-
+  
     return {
-        showTime: showTimeObj,
+      showTime: showTimeObj,
     };
 }
 
