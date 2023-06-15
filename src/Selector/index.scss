@@ -7,6 +7,10 @@
   height: 100%;
   width: 100%;
 
+  svg {
+    overflow: hidden;
+  }
+
   &.#{$prefixCls}-selector-lr {
     & > .#{$prefixCls}-selector-main {
       width: 50%;
