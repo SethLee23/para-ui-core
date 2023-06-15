@@ -4,20 +4,18 @@
  * @description 通知提醒框
  */
 
-@import "../Styles/theme";
+// @import "../Styles/theme";
+@import "../Styles/theme-v4.scss";
 
 .#{$prefixCls}-notification {
   position: fixed;
-  margin: 0 24px 0 0;
   padding: 0;
-  color: $D1;
+  color: $T1;
   font-size: $small;
   z-index: 9999;
 
   &-topLeft,
   &-bottomLeft {
-    margin-right: 0;
-    margin-left: 24px;
   }
 
   &-topLeft &-fade-enter#{&}-fade-enter-active,
@@ -30,15 +28,18 @@
   &-hook-holder,
   &-notice {
     position: relative;
-    width: 430px;
+    width: 440px;
     max-width: calc(100vw - 24px * 2);
-    margin-bottom: 16px;
+    margin-top: 20px;
     margin-left: auto;
     overflow: hidden;
     word-wrap: break-word;
-    background: $B10;
+    background: #fff;
     border-radius: $radius;
     box-shadow: $boxShadow;
+    &:first-child{
+      margin-top: 0;
+    }
   }
 
   &-topLeft &-hook-holder,
@@ -55,7 +56,7 @@
   }
 
   &-notice {
-    padding: 20px;
+    padding: 16px;
     line-height: 1.5715;
 
     &-content {
@@ -65,7 +66,7 @@
 
   &-notice-message {
     margin-bottom: 8px;
-    color: $D1;
+    color: $T1;
     font-size: $small;
     font-weight: $bold;
     line-height: 24px;
@@ -87,6 +88,7 @@
   &-notice-description {
     font-size: $small;
     font-weight: $normal;
+    line-height: 20px;
   }
 
   &-notice-closable &-notice-message {
@@ -110,42 +112,45 @@
   }
 
   & &-notice-icon-success {
-    color: $C3;
+    color: $E1;
   }
 
   & &-notice-icon-info {
-    color: $A5;
+    color: $P1;
   }
 
   & &-notice-icon-warning {
-    color: $C5;
+    color: $F1;
   }
 
   & &-notice-icon-error {
-    color: $C1;
+    color: $G1;
   }
 
   &-notice-close {
     position: absolute;
     top: 16px;
-    right: 22px;
-    color: $D2;
+    right: 16px;
+    color: $T2;
     outline: none;
   }
 
   &-notice-close:hover {
-    color: $D2;
+    color: $T2;
   }
 
   & &-close-icon {
     font-size: $large;
     cursor: pointer;
-    color: $D2;
+    color: $T2;
+    &:hover{
+      color: $P1;
+    }
   }
 
   &-notice-btn {
     float: right;
-    margin-top: 16px;
+    margin-top: 12px;
   }
 
   & .notification-fade-effect {
@@ -183,7 +188,7 @@
 
   @keyframes NotificationFadeIn {
     0% {
-      left: 430px;
+      left: 440px;
       opacity: 0;
     }
     100% {
@@ -194,7 +199,7 @@
 
   @keyframes NotificationLeftFadeIn {
     0% {
-      right: 430px;
+      right: 440px;
       opacity: 0;
     }
     100% {
