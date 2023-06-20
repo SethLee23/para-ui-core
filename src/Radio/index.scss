@@ -174,8 +174,20 @@
     &.#{$prefixCls}-radio-checked {
       & > .radio-box {
         & > .radio-box-inner {
+          background-color: $A1;
+          border-color: $A1;
+
+          &:hover {
+            & > .radio-box {
+              & > .radio-box-inner {
+                background-color: $A1;
+                border-color: $A1;
+              }
+            }
+          }
+
           &:after {
-            background-color: $A1;
+            background-color: $A3;
           }
         }
       }
