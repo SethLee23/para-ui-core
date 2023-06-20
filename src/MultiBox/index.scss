@@ -15,6 +15,7 @@
         flex: 1;
         display: flex;
         align-items: center;
+        align-items: flex-start;
 
         & > .multi-box-text-field:first-child {
           margin-right: 10px;
