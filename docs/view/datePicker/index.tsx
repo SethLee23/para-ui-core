@@ -89,59 +89,17 @@ const ParaDatePicker: FunctionComponent = () => {
         <div className={`paraui-datePicker-demo ${$prefixCls}-form`}>
             <Title name={'日期选择框'}>代码演示</Title>
             <div>
+                <DatePicker onChange={onChange} />
+                <br />
                 <DatePicker onChange={onChange}
-                    presets={[
-                        { label: 'Yesterday', value: dayjs().add(-1, 'd') },
-                        { label: 'Last Week', value: dayjs().add(-7, 'd') },
-                        { label: 'Last Month', value: dayjs().add(-1, 'month') },
-                    ]} />
-                <RangePicker shortcutsPlacement='right' presets={[
-                    { label: 'Last 7 Days', value: [dayjs().add(-7, 'd'), dayjs()] },
-                    { label: 'Last 14 Days', value: [dayjs().add(-14, 'd'), dayjs()] },
-                    { label: 'Last 30 Days', value: [dayjs().add(-30, 'd'), dayjs()] },
-                ]} />
-                <RangePicker
-                showTime={true} presets={[
-                    { label: 'Last 7 Days', value: [dayjs().add(-7, 'd'), dayjs()] },
-                    { label: 'Last 14 Days', value: [dayjs().add(-14, 'd'), dayjs()] },
-                    { label: 'Last 30 Days', value: [dayjs().add(-30, 'd'), dayjs()] },
-                ]} 
-                    format="YYYY/MM/DD HH:mm:ss"/>
+                    showToday={true} />
+                    <br />
+                <RangePicker />
                 <br />
                 <RangePicker
                     showTime={true}
-                    shortcuts={[
-                        {
-                            text: 'next 2 days',
-                            value: () => [dayjs(), dayjs().add(2, 'day')],
-                        },
-                        {
-                            text: 'next 7 days',
-                            value: () => [dayjs(), dayjs().add(1, 'week')],
-                        },
-                        {
-                            text: 'next 30 days',
-                            value: () => [dayjs(), dayjs().add(1, 'month')],
-                        },
-                        {
-                            text: 'next 6 months',
-                            value: () => [dayjs(), dayjs().add(6, 'month')],
-                        },
-                        {
-                            text: 'next 12 months',
-                            value: () => [dayjs(), dayjs().add(1, 'year')],
-                        },
-                        {
-                            text: 'next 10 years',
-                            value: () => [dayjs(), dayjs().add(10, 'year')],
-                        }
-                    ]}
-                    format="YYYY/MM/DD HH:mm:ss"
-                />
+                    format="YYYY/MM/DD HH:mm:ss" />
                 <br />
-
-                <DatePicker onChange={onChange} />
-                <RangePicker />
             </div>
             <CodeBox code={basicDatePicker} title={'基本'} description={'最简单的用法，在浮层中可以选择或者输入日期。'}>
                 <section className={'datePicker-code'}>

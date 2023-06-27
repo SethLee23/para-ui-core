@@ -4,6 +4,7 @@
 * @description
 */
 @import "../../Styles/theme";
+@import "../../Styles/theme-v4";
 @import "./animation";
 @import "./mixin";
 
@@ -17,7 +18,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
   display: inline-flex;
   align-items: center;
   background: $B10;
-  border: 1px solid $B6;
+  border: 1px solid $A1;
   border-radius: $radius;
   transition: border 0.3s, box-shadow 0.3s;
 
@@ -32,18 +33,18 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
   & {
     &-disabled {
       background: $B8;
-      border-color: $B6;
+      border-color: $A1;
       cursor: not-allowed;
 
       &:hover {
-        border-color: $B6;
+        border-color: $A1;
       }
     }
   }
 
   & {
     &-disabled &-suffix {
-      color: $D2;
+      color: $T2;
     }
   }
 
@@ -110,7 +111,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
   &-suffix {
     align-self: center;
     margin-left: 4px;
-    color: $D2;
+    color: $T2;
     line-height: 1;
     pointer-events: none;
 
@@ -128,7 +129,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
     position: absolute;
     top: 50%;
     right: 0;
-    color: $D2;
+    color: $T2;
     line-height: 1;
     background: $B10;
     transform: translateY(-50%);
@@ -146,7 +147,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
     }
 
     &:hover {
-      color: $D2;
+      color: $T2;
     }
   }
 
@@ -155,7 +156,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
     display: inline-block;
     width: 1em;
     height: 16px;
-    color: $D2;
+    color: $T2;
     font-size: $medium;
     vertical-align: top;
     cursor: default;
@@ -166,7 +167,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
     }
 
     .#{$picker-prefix-cls}-focused & {
-      color: $D2;
+      color: $T2;
 
       svg {
         color: inherit;
@@ -201,7 +202,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
       bottom: -1px;
       height: 2px;
       margin-left: 11px;
-      background: $A5;
+      background: $P1;
       opacity: 0;
       transition: all 0.3s ease-out;
       pointer-events: none;
@@ -300,10 +301,13 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
     flex-direction: column;
     min-width: 120px;
     max-width: 200px;
-    border-right: 1px solid #eaecf1;
+    border-right: 1px solid $A2;
     ul{
       padding: 10px;
       box-sizing: border-box;
+      height: 0;
+      flex: auto;
+      overflow-y: auto;
       li{
         margin-top: 8px;
         &:first-child{
@@ -323,7 +327,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
       display: flex;
 
       > .#{$picker-prefix-cls}-presets {
-        border-right: 1px solid #eaecf1;
+        border-right: 1px solid $A2;
       }
     }
   }
@@ -333,7 +337,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
       flex-direction: row-reverse;
 
       > .#{$picker-prefix-cls}-presets {
-        border-left: 1px solid #eaecf1;
+        border-left: 1px solid $A2;
       }
     }
   }
@@ -382,7 +386,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
       right: 1px;
       width: 10px;
       height: 10px;
-      border: 5px solid $B7;
+      border: 5px solid $A2;
       border-color: #fff #fff transparent transparent;
       content: '';
     }
@@ -409,7 +413,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
       border-radius: 0;
 
       &-focused {
-        border-color: $B7;
+        border-color: $A2;
       }
     }
   }
