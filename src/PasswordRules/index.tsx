@@ -5,7 +5,7 @@
  */
 import React, {FunctionComponent, ReactNode, useState, useEffect} from 'react';
 import {$prefixCls} from "../GlobalContext/constant";
-import CheckCircle from "@para-ui/icons/CheckCircle";
+import CloseCircleF from "@para-ui/icons/CloseCircleF";
 import CheckCircleF from "@para-ui/icons/CheckCircleF";
 import './index.scss';
 
@@ -129,7 +129,7 @@ const PasswordRules: FunctionComponent<PasswordRulesProps> = (props: PasswordRul
                     return inx + 1 + '、';
                 }
                 if (result === true) return <CheckCircleF />; // 成功
-                return <CheckCircle />;
+                return <CloseCircleF />;
             }
 
             // 处理内容

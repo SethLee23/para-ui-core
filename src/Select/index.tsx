@@ -307,26 +307,18 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     // 筛选下拉框数据
     useEffect(() => {
         if (!open) return;
-        clearTimeout(constData.searchTimer);
-        constData.searchTimer = setTimeout(() => {
-            setLoading(true)
-            if (props.fetchSuggestions) {
-                props.fetchSuggestions && props.fetchSuggestions(searchValue, (data: any[]) => {
-                    const listHand: any[] = handList(data);
-                    handSelectList(listHand, true);
-                })
-            } else {
-                const listHand: any[] = handList(list);
-                handSelectList(listHand);
-            }
-        }, 100);
-        // 延迟显示下拉框空状态
-        clearTimeout(constData.timerEmpty);
-        setEmptyBol(false);
-        constData.timerEmpty = setTimeout(() => {
-            constData.emptyBol = true;
-            setEmptyBol(true);
-        }, 200)
+        setLoading(true)
+        if (props.fetchSuggestions) {
+            props.fetchSuggestions && props.fetchSuggestions(searchValue, (data: any[]) => {
+                const listHand: any[] = handList(data);
+                handSelectList(listHand, true);
+                setLoading(false);
+            })
+        } else {
+            const listHand: any[] = handList(list);
+            handSelectList(listHand);
+            setLoading(false);
+        }
     }, [search, searchValue, list, open]);
 
     useEffect(() => {
@@ -346,11 +338,6 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             window.removeEventListener("keydown", keydownCom);
         }
     }, [open])
-
-    // 搜索框有值,显示下拉框
-    useEffect(() => {
-        if (searchValue) setOpen(true);
-    }, [searchValue])
 
     // 是否计算搜索框长度
     useEffect(() => {
