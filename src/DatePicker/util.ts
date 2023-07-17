@@ -62,36 +62,51 @@ function toArray<T>(list: T | T[]): T[] {
     return Array.isArray(list) ? list : [list];
 }
 
-export function getTimeProps<DateType>(props: { format?: string; picker?: PickerMode } & SharedTimeProps<DateType>) {
-    const {format, picker, showHour, showMinute, showSecond, use12Hours} = props;
+export function getTimeProps<DateType, DisabledTime>(
+    props: { format?: string; picker?: PickerMode } & Omit<
+      SharedTimeProps<DateType>,
+      'disabledTime'
+    > & {
+        disabledTime?: DisabledTime;
+      },
+  ) {
+    const { format, picker, showHour, showMinute, showSecond, use12Hours } = props;
+  
     const firstFormat = toArray(format)[0];
-    const showTimeObj: SharedTimeProps<DateType> = {...props};
+    const showTimeObj = { ...props };
+  
     if (firstFormat && typeof firstFormat === 'string') {
-        if (!firstFormat.includes('s') && showSecond === undefined) {
-            showTimeObj.showSecond = false;
-        }
-        if (!firstFormat.includes('m') && showMinute === undefined) {
-            showTimeObj.showMinute = false;
-        }
-        if (!firstFormat.includes('H') && !firstFormat.includes('h') && showHour === undefined) {
-            showTimeObj.showHour = false;
-        }
-
-        if ((firstFormat.includes('a') || firstFormat.includes('A')) && use12Hours === undefined) {
-            showTimeObj.use12Hours = true;
-        }
+      if (!firstFormat.includes('s') && showSecond === undefined) {
+        showTimeObj.showSecond = false;
+      }
+      if (!firstFormat.includes('m') && showMinute === undefined) {
+        showTimeObj.showMinute = false;
+      }
+      if (
+        !firstFormat.includes('H') &&
+        !firstFormat.includes('h') &&
+        !firstFormat.includes('K') &&
+        !firstFormat.includes('k') &&
+        showHour === undefined
+      ) {
+        showTimeObj.showHour = false;
+      }
+      if ((firstFormat.includes('a') || firstFormat.includes('A')) && use12Hours === undefined) {
+        showTimeObj.use12Hours = true;
+      }
     }
-
+  
     if (picker === 'time') {
-        return showTimeObj;
+      return showTimeObj;
     }
-
+  
     if (typeof firstFormat === 'function') {
-        delete showTimeObj.format;
+      // format of showTime should use default when format is custom format function
+      delete showTimeObj.format;
     }
-
+  
     return {
-        showTime: showTimeObj,
+      showTime: showTimeObj,
     };
 }
 
@@ -150,10 +165,10 @@ export function isolationPopupPollution(open: boolean, uniqueCls: string) {
 }
 
 //浮层渲染容器
-export function getPopupContainer(triggerNode: HTMLElement, customizeContainer: any, that: any) {
+export function getPopupContainer(triggerNode: HTMLElement, customizeContainer: any, wrapRef: any) {
     let container: HTMLElement;
     if (!customizeContainer) {
-        let rootNode = that.wrapRef.current;
+        let rootNode = wrapRef.current;
         if (rootNode) {
             container = getNearestOverflowAncestor(rootNode);
             let scrollHeight: number = container.scrollHeight;
@@ -170,7 +185,7 @@ export function getPopupContainer(triggerNode: HTMLElement, customizeContainer: 
                 container.style.position = 'relative';
             }
         }
-        that.popupRecord = container;
+        
     } else {
         container = customizeContainer(triggerNode) || document.body;
     }

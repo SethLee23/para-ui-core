@@ -3,7 +3,7 @@
 * @date 2021/11/9 下午2:25
 * @description
 */
-@import "../../Styles/theme";
+@import "../../Styles/theme-v4";
 @import "./animation";
 @import "./mixin";
 
@@ -11,13 +11,13 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
 
 .#{$picker-prefix-cls} {
   @include reset-component;
-  padding: 6px 11px 6px;
+  padding: 4px 11px 4px;
   position: relative;
   width: 100%;
   display: inline-flex;
   align-items: center;
-  background: $B10;
-  border: 1px solid $B6;
+  background: $A4;
+  border: 1px solid $A1;
   border-radius: $radius;
   transition: border 0.3s, box-shadow 0.3s;
 
@@ -31,19 +31,19 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
 
   & {
     &-disabled {
-      background: $B8;
-      border-color: $B6;
+      background: $A3;
+      border-color: $A1;
       cursor: not-allowed;
 
       &:hover {
-        border-color: $B6;
+        border-color: $A1;
       }
     }
   }
 
   & {
     &-disabled &-suffix {
-      color: $D2;
+      color: $T2;
     }
   }
 
@@ -96,7 +96,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
 
   // Size
   &-large {
-    padding: 6.5px 11px 6.5px;
+    padding: 4px 11px 4px;
 
     .#{$picker-prefix-cls}-input > input {
       font-size: $medium;
@@ -110,7 +110,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
   &-suffix {
     align-self: center;
     margin-left: 4px;
-    color: $D2;
+    color: $T2;
     line-height: 1;
     pointer-events: none;
 
@@ -128,9 +128,9 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
     position: absolute;
     top: 50%;
     right: 0;
-    color: $D2;
+    color: $T2;
     line-height: 1;
-    background: $B10;
+    background: $A4;
     transform: translateY(-50%);
     cursor: pointer;
     opacity: 0;
@@ -146,7 +146,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
     }
 
     &:hover {
-      color: $D2;
+      color: $T2;
     }
   }
 
@@ -155,7 +155,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
     display: inline-block;
     width: 1em;
     height: 16px;
-    color: $D2;
+    color: $T2;
     font-size: $medium;
     vertical-align: top;
     cursor: default;
@@ -166,7 +166,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
     }
 
     .#{$picker-prefix-cls}-focused & {
-      color: $D2;
+      color: $T2;
 
       svg {
         color: inherit;
@@ -201,7 +201,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
       bottom: -1px;
       height: 2px;
       margin-left: 11px;
-      background: $A5;
+      background: $P1;
       opacity: 0;
       transition: all 0.3s ease-out;
       pointer-events: none;
@@ -290,82 +290,53 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
     }
   }
 
+  &-panel-layout{
+    display: flex;
+  }
+
   //shortcuts placement
-  &-shortcuts-left, &-shortcuts-right {
-    .#{$picker-prefix-cls}-panel-container {
-      .#{$picker-prefix-cls}-panel {
-        border-bottom: 0;
-      }
-
-      > .#{$picker-prefix-cls}-footer {
-        max-width: 126px;
-        max-height: 310px;
-        flex: 1;
-        min-width: auto;
-        line-height: initial;
-        overflow-x: hidden;
-        overflow-y: auto;
-
-        .#{$picker-prefix-cls}-ranges {
-          line-height: initial;
-
-          > li {
-            width: 100%;
-            margin: 5px 0;
-
-            &:not([class $= picker-preset]) {
-              display: none;
-            }
-          }
-        }
-
-        .#{$prefixCls}-tag {
-          width: 100%;
-          padding: 0 10px;
-          margin-right: 0;
-        }
-      }
-
-      //自定义footer
-      .range-picker-panels-wrap {
-        .#{$picker-prefix-cls}-footer {
-          border-top: 1px solid $B7;
-
-          [class $= picker-preset] {
-            display: none;
-          }
+  &-presets{
+    display: flex;
+    flex-direction: column;
+    min-width: 120px;
+    max-width: 200px;
+    border-right: 1px solid $A2;
+    ul{
+      padding: 10px;
+      box-sizing: border-box;
+      height: 0;
+      flex: auto;
+      overflow-y: auto;
+      li{
+        margin-top: 8px;
+        &:first-child{
+          margin-top: 0;
         }
       }
     }
+    .#{$prefixCls}-tag{
+      width: 100%;
+      padding: 0 10px;
+      margin-right: 0;
+      margin-bottom: 0;
+    }
   }
+  &-presets-left {
+    .#{$picker-prefix-cls}-panel-layout {
+      display: flex;
 
-  &-shortcuts-left {
-    .#{$picker-prefix-cls}-panel-container {
+      > .#{$picker-prefix-cls}-presets {
+        border-right: 1px solid $A2;
+      }
+    }
+  }
+  &-presets-right {
+    .#{$picker-prefix-cls}-panel-layout {
       display: flex;
       flex-direction: row-reverse;
 
-      > .#{$picker-prefix-cls}-footer {
-        border-right: 1px solid $B7;
-      }
-    }
-  }
-
-  &-shortcuts-right {
-    .#{$picker-prefix-cls}-panel-container {
-      display: flex;
-
-      > .#{$picker-prefix-cls}-footer {
-        border-left: 1px solid $B7;
-      }
-    }
-  }
-
-  &-shortcuts-bottom {
-    .#{$picker-prefix-cls}-panel-container {
-      > .#{$picker-prefix-cls}-footer {
-        .#{$prefixCls}-tag {
-          padding: 0 10px;
-        }
+      > .#{$picker-prefix-cls}-presets {
+        border-left: 1px solid $A2;
       }
     }
   }
@@ -414,7 +385,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
       right: 1px;
       width: 10px;
       height: 10px;
-      border: 5px solid $B7;
+      border: 5px solid $A2;
       border-color: #fff #fff transparent transparent;
       content: '';
     }
@@ -441,7 +412,7 @@ $picker-prefix-cls: '#{$prefixCls}-picker';
       border-radius: 0;
 
       &-focused {
-        border-color: $B7;
+        border-color: $A2;
       }
     }
   }
