@@ -83,50 +83,6 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
         if (onClick) onClick(evt, value);
     };
 
-    // useLayoutEffect(() => {
-    //     if (!autoToolTipOverflow) return;
-    //     let btn: HTMLButtonElement | null = document.querySelector(`[data-id="${id}"]`);
-    //     if (!btn) return;
-    //     let span: any = document.createElement('span');
-    //     span.textContent = children;
-    //     document.body.appendChild(span);
-    //     if (span.offsetWidth > (btn.offsetWidth - 16 * 2)) {
-    //         setHasTip(true);
-    //     }
-    //     span?.remove();
-
-    // }, []);
-
-    //渲染
-    // const renderToggleButton = () => {
-    //     let btn = (
-    //         <Button
-    //             data-id={id}
-    //             variant={'outlined'}
-    //             size={'medium'}
-    //             {...restProps}
-    //             style={{ width, ...style }}
-    //             className={makeCls}
-    //             disabled={disabled}
-    //             value={value}
-    //             onClick={handleClick}>
-    //             <span className={'toggle-button-text'}>
-    //                 {children}
-    //             </span>
-    //         </Button>
-    //     );
-    //     if (hasTip) {
-    //         return (
-    //             <Tooltip title={children as string}>
-    //                 <span className={`${prefixCls}-wrap`}>
-    //                     {btn}
-    //                 </span>
-    //             </Tooltip>
-    //         );
-    //     }
-    //     return btn;
-    // };
-
     return (
         <Button
             data-id={id}

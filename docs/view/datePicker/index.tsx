@@ -89,7 +89,7 @@ const ParaDatePicker: FunctionComponent = () => {
         <div className={`paraui-datePicker-demo ${$prefixCls}-form`}>
             <Title name={'日期选择框'}>代码演示</Title>
             <div>
-                <DatePicker onChange={onChange} />
+                <DatePicker onChange={onChange} size='small' disabled />
                 <br />
                 <DatePicker onChange={onChange}
                     showToday={true} />

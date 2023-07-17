@@ -199,7 +199,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
         left: 0;
         z-index: 1;
         //border: 1px solid $P1;
-        background-color: $B8;
+        background-color: $A3;
         border-radius: $radius;
         content: '';
       }
@@ -219,7 +219,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     &-in-view#{$pre}-selected .#{$cellClassName},
     &-in-view#{$pre}-range-start .#{$cellClassName},
     &-in-view#{$pre}-range-end .#{$cellClassName} {
-      color: $B10;
+      color: $A4;
       background: $P1;
       border-radius: 4px;
     }
@@ -567,11 +567,11 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
         }
 
         &.#{$picker-prefix-cls}-cell-today .#{$picker-cell-inner-cls}::before {
-          border-color: $B10;
+          border-color: $A4;
         }
 
         .#{$picker-cell-inner-cls} {
-          color: $B10;
+          color: $A4;
         }
       }
     }

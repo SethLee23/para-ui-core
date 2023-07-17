@@ -21,7 +21,7 @@
   }
 
   &::placeholder {
-    color: $D3;
+    color: $T3;
     font-size: $small;
   }
 
@@ -38,7 +38,7 @@
 
 @mixin disabled {
   color: $T1;
-  background-color: $B8;
+  background-color: $A3;
   cursor: not-allowed;
   opacity: 1;
 
@@ -57,7 +57,7 @@
   color: $T1;
   font-size: $small;
   line-height: 1.5715;
-  background-color: $B10;
+  background-color: $A4;
   background-image: none;
   transition: all 0.3s;
   @include placeholder; // Reset placeholder
