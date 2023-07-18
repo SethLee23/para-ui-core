@@ -485,6 +485,30 @@
             opacity: 1;
             color: $T3;
           }
+
+          &::-ms-clear {
+            display: none;
+          }
+
+          &::-ms-reveal {
+            display: none;
+          }
+
+          &:-moz-placeholder {
+            color: $T3;
+          }
+
+          &::-moz-placeholder {
+            color: $T3;
+          }
+
+          &:-ms-input-placeholder { /* Internet Explorer 10-11 */
+            color: $T3;
+          }
+
+          &::-ms-input-placeholder { /* Microsoft Edge */
+            color: $T3;
+          }
         }
 
         & > svg {

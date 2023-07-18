@@ -223,7 +223,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             clearTimeout(constData.searchTimer);
             clearTimeout(constData.timer);
             clearTimeout(constData.scrollTimer);
-            clearTimeout(constData.timerEmpty);
+            clearTimeout(constData.inputFocusTimer);
         }
     }, [])
 
@@ -408,7 +408,11 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     // 输入框的到焦点
     const inputFocus = () => {
         const inputDom: any = textDom && textDom.current;
-        inputDom && inputDom.focus({preventScroll: true});
+        // 延迟为了解决safari浏览器,页面滚动问题
+        clearTimeout(constData.inputFocusTimer);
+        constData.inputFocusTimer =  setTimeout(() => {
+            inputDom && inputDom.focus({preventScroll: true});
+        }, 800)
     }
 
     /**
