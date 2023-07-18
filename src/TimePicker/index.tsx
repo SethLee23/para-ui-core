@@ -44,6 +44,7 @@ const TimePicker = React.forwardRef<any, TimePickerProps>(
         return (
             <InternalTimePicker
                 {...restProps}
+                picker='time'
                 dropdownClassName={popupClassName}
                 mode={undefined}
                 ref={ref}
