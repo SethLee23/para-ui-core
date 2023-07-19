@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { forwardRef, useImperativeHandle } from 'react';
 import clsx from 'clsx';
 import RCPicker from 'rc-picker';
-import {PickerMode} from 'rc-picker/lib/interface';
-import {GenerateConfig} from 'rc-picker/lib/generate/index';
+import { PickerMode, PresetDate } from 'rc-picker/lib/interface';
+import { GenerateConfig } from 'rc-picker/lib/generate/index';
 import CloseCircleOutlined from '@para-ui/icons/CloseCircle';
 import DateIcon from '@para-ui/icons/Calendar';
 import TimeIcon from '@para-ui/icons/Time';
@@ -26,46 +26,25 @@ import ELocale from '../lang';
 import GlobalContext from "@para-ui/core/GlobalContext";
 import Label from "../../Label";
 import HelperText from "../../HelperText";
-import {$prefixCls} from "../../GlobalContext/constant";
-import {UUID} from '@paraview/lib';
+import { $prefixCls } from "../../GlobalContext/constant";
+import { UUID } from '@paraview/lib';
+import PickerTag from '../PickerTag';
+import type { CommonPickerMethods, DatePickRef, PickerComponentClass } from './interface';
 
-//picker
+
 export default function generatePicker<DateType>(generateConfig: GenerateConfig<DateType>) {
+
     type DatePickerProps = PickerProps<DateType>;
+    type TimePickerProps = PickerTimeProps<DateType>;
 
-    //生成picker
-    function getPicker<InnerPickerProps extends DatePickerProps>(picker?: PickerMode, displayName?: string) {
-        class Picker extends React.Component<InnerPickerProps> {
-            pickerRef = React.createRef<RCPicker<DateType>>();
-            wrapRef = React.createRef<any>();
-            popupRecord: HTMLElement | null = null;
-            uuidRef: string = '';
-
-            constructor(props: InnerPickerProps) {
-                super(props);
-                this.uuidRef = UUID();
-            }
-
-            static contextType = GlobalContext;
-
-            focus = () => {
-                if (this.pickerRef.current) {
-                    this.pickerRef.current.focus();
-                }
-            };
-
-            blur = () => {
-                if (this.pickerRef.current) {
-                    this.pickerRef.current.blur();
-                }
-            };
-
-            componentWillUnmount() {
-                if (this.popupRecord) this.popupRecord.style.position = '';
-            };
-
-            //渲染
-            renderPicker = (locale: PickerLocale) => {
+    // 
+    function getPicker<InnerPickerProps extends DatePickerProps>(
+        picker?: PickerMode,
+        displayName?: string,
+    ) {
+        const consumerName = displayName === 'TimePicker' ? 'timePicker' : 'datePicker';
+        const Picker = forwardRef<DatePickRef<DateType> | CommonPickerMethods, InnerPickerProps>(
+            (props, ref) => {
                 const {
                     className,
                     size: customizeSize,
@@ -79,12 +58,32 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     label = '',
                     labelTooltip,
                     required = false,
+                    presets,
                     getPopupContainer: customizeContainer,
                     isolationPopupOnHide = false,
                     ...restProps
-                } = this.props;
-                const {format, showTime, use12Hours} = this.props as any;
+                } = props;
+
+                const innerRef = React.useRef<RCPicker<DateType>>(null);
+                const wrapRef = React.useRef<any>();
+
+                const { format, showTime, use12Hours } = props as any;
                 const prefixCls = `${$prefixCls}-picker`;
+
+                const uuidRef = React.useMemo(() => UUID(), []);
+
+                //国际化
+                const { language, locale } = React.useContext(GlobalContext);
+                let outerLocale: any = {};
+                if (locale) {
+                    let t = locale[language || 'zh'];
+                    if (t) outerLocale = t['DatePicker'];
+                }
+                //默认locale
+                let defaultLocale: any = (ELocale as any)[language || 'zh'] || ELocale['zh'];
+                let newLocale = mergedLocale(outerLocale, defaultLocale);
+
+                
 
                 const additionalProps = {
                     showToday: true,
@@ -94,12 +93,12 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                 if (picker) {
                     additionalOverrideProps.picker = picker;
                 }
-                const mergedPicker = picker || this.props.picker;
+                const mergedPicker = picker || props.picker;
                 additionalOverrideProps = {
                     ...additionalOverrideProps,
-                    ...(showTime ? getTimeProps({format, picker: mergedPicker, ...showTime}) : {}),
+                    ...(showTime ? getTimeProps({ format, picker: mergedPicker, ...showTime }) : {}),
                     ...(mergedPicker === 'time'
-                        ? getTimeProps({format, ...this.props, picker: mergedPicker})
+                        ? getTimeProps({ format, ...props, picker: mergedPicker })
                         : {}),
                 };
                 if (additionalOverrideProps.style) delete additionalOverrideProps.style;
@@ -121,35 +120,55 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     }
                     return null;
                 };
+
+
+                useImperativeHandle(ref, () => ({
+                    focus: () => innerRef.current?.focus(),
+                    blur: () => innerRef.current?.blur(),
+                }));
+
+
+                // presets 兼容shortcuts
+                const getPresets = () => {
+                    if (presets) return presets.map((item) => {
+                        return {
+                            label: typeof item.label === 'string' ? <PickerTag>{item.label}</PickerTag> : item.label,
+                            value: item.value
+                        }
+                    });
+                    return [];
+                }
+                let presetsList: PresetDate<DateType>[] = getPresets();
+
                 //处理浮层渲染容器
                 const handlePopupContainer = (triggerNode: HTMLElement) => {
-                    return getPopupContainer(triggerNode, customizeContainer, this);
+                    return getPopupContainer(triggerNode, customizeContainer, wrapRef);
                 };
                 //open change
                 const handleOpenChange = (open: boolean) => {
                     restProps.onOpenChange?.(open);
                     if (isolationPopupOnHide) { //关闭时隔离dom污染
-                        isolationPopupPollution(open, this.uuidRef);
+                        isolationPopupPollution(open, uuidRef);
                     }
                 };
 
                 return (
-                    <div ref={this.wrapRef} className={clsx(`${prefixCls}-wrapper`, className)} style={style}>
+                    <div ref={wrapRef} className={clsx(`${prefixCls}-wrapper`, className)} style={style}>
                         {renderLabel()}
                         <RCPicker<DateType>
-                            ref={this.pickerRef}
-                            placeholder={getPlaceholder(mergedPicker, locale, placeholder)}
-                            suffixIcon={mergedPicker === 'time' ? <TimeIcon/> :
-                                <DateIcon/>
+                            ref={innerRef}
+                            placeholder={getPlaceholder(mergedPicker, newLocale, placeholder)}
+                            suffixIcon={mergedPicker === 'time' ? <TimeIcon /> :
+                                <DateIcon />
                             }
-                            clearIcon={<CloseCircleOutlined/>}
+                            clearIcon={<CloseCircleOutlined />}
                             allowClear
                             {...additionalProps}
                             {...restProps}
                             {...additionalOverrideProps}
                             defaultValue={getValue(defaultValue)}
                             value={getValue(value)}
-                            locale={locale!.lang}
+                            locale={newLocale!.lang}
                             className={clsx(
                                 {
                                     [`${prefixCls}-borderless`]: !bordered,
@@ -157,50 +176,34 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                                 }
                             )}
                             prefixCls={prefixCls}
+                            presets={presetsList}
                             generateConfig={generateConfig}
-                            prevIcon={<span className={`${prefixCls}-prev-icon`}/>}
-                            nextIcon={<span className={`${prefixCls}-next-icon`}/>}
-                            superPrevIcon={<span className={`${prefixCls}-super-prev-icon`}/>}
-                            superNextIcon={<span className={`${prefixCls}-super-next-icon`}/>}
+                            prevIcon={<span className={`${prefixCls}-prev-icon`} />}
+                            nextIcon={<span className={`${prefixCls}-next-icon`} />}
+                            superPrevIcon={<span className={`${prefixCls}-super-prev-icon`} />}
+                            superNextIcon={<span className={`${prefixCls}-super-next-icon`} />}
                             components={Components}
                             direction={'ltr'}
-                            dropdownClassName={clsx(this.uuidRef, restProps.dropdownClassName, use12Hours && `${prefixCls}-use12Hours`, `${$prefixCls}-scrollbar-small`)}
+                            dropdownClassName={clsx(uuidRef, restProps.dropdownClassName, use12Hours && `${prefixCls}-use12Hours`, `${$prefixCls}-scrollbar-small`)}
                             getPopupContainer={handlePopupContainer}
                             onOpenChange={handleOpenChange}
                         />
-                        <HelperText error={error} helperText={helperText}/>
+                        <HelperText error={error} helperText={helperText} />
                     </div>
                 );
-            };
 
-            render() {
-                //国际化
-                let {language, locale} = this.context;
-                let outerLocale: any = {};
-                if (locale) {
-                    let t = locale[language || 'zh'];
-                    if (t) outerLocale = t['DatePicker'];
-                }
-                //默认locale
-                let defaultLocale: any = (ELocale as any)[language || 'zh'] || ELocale['zh'];
-                let newLocale = mergedLocale(outerLocale, defaultLocale);
-                return (
-                    <>
-                        {this.renderPicker(newLocale)}
-                    </>
-                );
+
             }
-        }
-
-        return Picker as React.ComponentClass<InnerPickerProps>;
+        );
+        return Picker as unknown as PickerComponentClass<InnerPickerProps>;
     }
 
     const DatePicker = getPicker<DatePickerProps>();
-    const WeekPicker = getPicker<Omit<PickerDateProps<DateType>, 'picker'>>('week', 'WeekPicker');
-    const MonthPicker = getPicker<Omit<PickerDateProps<DateType>, 'picker'>>('month', 'MonthPicker');
-    const YearPicker = getPicker<Omit<PickerDateProps<DateType>, 'picker'>>('year', 'YearPicker');
-    const TimePicker = getPicker<Omit<PickerTimeProps<DateType>, 'picker'>>('time', 'TimePicker');
-    const QuarterPicker = getPicker<Omit<PickerTimeProps<DateType>, 'picker'>>('quarter', 'QuarterPicker');
+    const WeekPicker = getPicker<Omit<DatePickerProps, 'picker'>>('week', 'WeekPicker');
+    const MonthPicker = getPicker<Omit<DatePickerProps, 'picker'>>('month', 'MonthPicker');
+    const YearPicker = getPicker<Omit<DatePickerProps, 'picker'>>('year', 'YearPicker');
+    const TimePicker = getPicker<TimePickerProps>('time', 'TimePicker');
+    const QuarterPicker = getPicker<TimePickerProps>('quarter', 'QuarterPicker');
 
-    return {DatePicker, WeekPicker, MonthPicker, YearPicker, TimePicker, QuarterPicker};
+    return { DatePicker, WeekPicker, MonthPicker, YearPicker, TimePicker, QuarterPicker };
 }

@@ -1,7 +1,7 @@
-import {Dayjs} from 'dayjs';
+import { Dayjs } from 'dayjs';
 import dayjsGenerateConfig from 'rc-picker/es/generate/dayjs';
 
-export type {Value, RangeValue, NullableDateType} from './generatePicker';
+export type { Value, RangeValue, NullableDateType } from './generatePicker';
 import generatePicker, {
     PickerProps,
     PickerDateProps,
@@ -16,4 +16,10 @@ import './style/index.scss';
 
 const DatePicker = generatePicker<Dayjs>(dayjsGenerateConfig);
 
-export default DatePicker;
+
+export type DatePickerType = typeof DatePicker & {
+    generatePicker: typeof generatePicker;
+};
+(DatePicker as DatePickerType).generatePicker = generatePicker;
+
+export default DatePicker as DatePickerType;

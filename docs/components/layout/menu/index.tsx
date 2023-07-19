@@ -28,7 +28,15 @@ const Menu: FunctionComponent<Props> = (props: Props) => {
         if (searchValue) {
             for (let i = 0, l = menuList.length; i < l; i++) {
                 const item = menuList[i];
-                if (item.type !== 'level' && item.label.indexOf(searchValue) !== -1) {
+                const labelBol: boolean = item.label.indexOf(searchValue) !== -1;
+                /*let pathBol: boolean = false;
+                const path = item.path;
+                if (path) {
+                    const pathArr = path.split('/');
+                    const name = pathArr[pathArr.length - 1].toLowerCase();
+                    pathBol = name.indexOf(searchValue.toLowerCase()) !== -1;
+                }*/
+                if (item.type !== 'level' && labelBol) {
                     arr.push(item)
                 }
             }
@@ -87,7 +95,8 @@ const Menu: FunctionComponent<Props> = (props: Props) => {
                             <span>ParaUI Docs</span>
                         </div>
                         <div className="search-menu-box">
-                            <TextField hideErrorDom={true} placeholder={'搜索菜单'} value={searchValue} onChange={changeValue} className='search-menu-text-field'/>
+                            <TextField hideErrorDom={true} placeholder={'搜索菜单'} value={searchValue}
+                                onChange={changeValue} className="search-menu-text-field" />
                         </div>
                     </>
                 }}

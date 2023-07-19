@@ -7,7 +7,7 @@
   display: inline-block;
   width: 100%;
 
-  & > .input-number-content  {
+  & > .input-number-content {
     border: 1px solid;
     border-radius: $radius;
     border-color: $A1;
@@ -55,6 +55,14 @@
             background: transparent;
             font-size: $small;
             color: $T1;
+
+            &::-ms-clear {
+              display: none;
+            }
+
+            &::-ms-reveal {
+              display: none;
+            }
           }
         }
 
@@ -371,6 +379,7 @@
                 }
               }
             }
+
             & > .#{$rcPrefixCls}-handler-down {
               // 禁用减
               & > .tb-btn-bottom {
@@ -626,6 +635,7 @@
         }
       }
     }
+
     /*& > .input-number-content {
       height: 36px;
 

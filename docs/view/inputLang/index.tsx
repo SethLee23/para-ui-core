@@ -74,7 +74,7 @@ const ParaInputLang: FunctionComponent = () => {
                 <InputLang
                     value={val}
                     label={'国际化'}
-                    langList={['zh', 'en', 'fr']}
+                    langList={[{label: '中文', value: 'zh'}, {label: '英文', value: 'en'}]}
                     onChange={change}
                 />
             </CodeBox>
