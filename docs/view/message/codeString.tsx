@@ -13,7 +13,7 @@ import Button from '@para-ui/core/Button';
  * @param duration 自动关闭的延时，默认2s
  */
 const showMsg = (type: 'success' | 'warn' | 'error' | 'info', duration?: number) => () => {
-    Message[type]('this is a message', duration ?? 2000);
+    Message[type]('this is a message', duration);
 };
 
 <Button variant={'outlined'} onClick={showMsg('success', 5000)}>success</Button>
