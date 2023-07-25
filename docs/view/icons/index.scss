@@ -38,7 +38,8 @@
 
   .paraui-icon-list-search {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 30px;
 
     .paraui-search {
