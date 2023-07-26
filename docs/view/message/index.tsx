@@ -5,7 +5,7 @@ import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicMsg, configMsg, destroyMsg, notAutoClose} from './codeString';
-import apiData from './api';
+import apiData, { msgTypePropsData } from './api';
 import './index.scss';
 
 //message
@@ -17,7 +17,7 @@ const ParaMessage: FunctionComponent = () => {
      * @param duration 自动关闭的延时，默认2s
      */
     const showMsg = (type: 'success' | 'warn' | 'error' | 'info', duration?: number) => () => {
-        Message[type]('this is a message', duration ?? 2000);
+        Message[type]('this is a message', duration);
     };
 
     //消息提示，通过config配置
@@ -58,7 +58,8 @@ const ParaMessage: FunctionComponent = () => {
             <CodeBox code={destroyMsg} title={'全局销毁方法'} description={'提供全局销毁方法，销毁之前所有消息'}>
                 <Button variant={'outlined'} onClick={destroy}>销毁</Button>
             </CodeBox>
-            <APITable data={apiData}/>
+            <APITable data={apiData} />
+            <APITable data={msgTypePropsData} subTitle='MsgTypeProps' showApi={false}/>
         </div>
     );
 };

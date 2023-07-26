@@ -5,7 +5,7 @@
     "target": "ES6",
     "module": "ESNext",
     "outDir": "./dist",
-    "sourceMap": false,
+    "sourceMap": true,
     "baseUrl": ".",
     "experimentalDecorators": true,
     "allowJs": true,

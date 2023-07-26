@@ -65,8 +65,9 @@ const template: Function = ({icon, text, id, type, html, close, desc, hideIcon}:
                 ${close ? `<div class="msg-close"></div>` : ''}
                 </div>
     `;
+    const msgWrapper: HTMLElement | null = item.querySelector('.msg-wrapper');
     const msgBox: HTMLElement | null = item.querySelector('.msg-text');
-    if (!msgBox) return item;
+    if (!msgBox || !msgWrapper) return item;
     if (html)
         msgBox.innerHTML = text;
     else
@@ -78,6 +79,7 @@ const template: Function = ({icon, text, id, type, html, close, desc, hideIcon}:
         span.className = 'msg-desc';
         span.textContent = desc || '';
         msgBox.classList.add('msg-text--title')
+        msgWrapper.classList.add('msg-wrapper-title')
         msgBox.appendChild(span);
     }
     if (hideIcon) {
@@ -210,10 +212,6 @@ const msgConfig = (conf: MsgGlobalConfig = {}) => {
 
 //message 接口
 export type MsgTypeProps = {
-    /**是否启用html渲染内容*/
-    html?: boolean;
-    /**是否强制显示关闭按钮，默认自动当延迟关闭事件为0或null时自动显示*/
-    close?: boolean;
     /**
      * 消息文本
      */
@@ -242,6 +240,10 @@ export type MsgTypeProps = {
      * style
      */
     style?: React.CSSProperties;
+    /**是否启用html渲染内容*/
+    html?: boolean;
+    /**是否强制显示关闭按钮，默认自动当延迟关闭事件为0或null时自动显示*/
+    close?: boolean;
 };
 
 //message 函数接口
@@ -269,10 +271,10 @@ export interface MessageObject {
 
 //message
 export const Message: MessageObject = {
-    info: (config: string | MsgTypeProps, duration: number = 2000) => Msg(config, duration, 'info', parentId),
-    warn: (config: string | MsgTypeProps, duration: number = 2000) => Msg(config, duration, 'warn', parentId),
-    error: (config: string | MsgTypeProps, duration: number = 2000) => Msg(config, duration, 'error', parentId),
-    success: (config: string | MsgTypeProps, duration: number = 2000) => Msg(config, duration, 'success', parentId),
+    info: (config: string | MsgTypeProps, duration: number = 5000) => Msg(config, duration, 'info', parentId),
+    warn: (config: string | MsgTypeProps, duration: number = 5000) => Msg(config, duration, 'warn', parentId),
+    error: (config: string | MsgTypeProps, duration: number = 5000) => Msg(config, duration, 'error', parentId),
+    success: (config: string | MsgTypeProps, duration: number = 5000) => Msg(config, duration, 'success', parentId),
     clear: () => clearFunc(parentId),
     destroyAll: () => clearFunc(parentId),
     config: (config: MsgGlobalConfig) => msgConfig(config)
