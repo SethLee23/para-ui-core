@@ -17,6 +17,36 @@ const apiData: RowsData = [
         type: 'React.CSSProperties'
     },
     {
+        name: 'label',
+        desc: '开关标题',
+        type: 'React.ReactNode',
+    },
+    {
+        name: 'desc',
+        desc: '开关描述',
+        type: 'React.ReactNode',
+    },
+    {
+        name: 'disabledTitle',
+        desc: '禁用title提示文案',
+        type: 'React.ReactNode'
+    },
+    {
+        name: 'labelTooltip',
+        desc: '标签帮助提示',
+        type: 'LabelTooltipProps',
+    },
+    {
+        name: 'descTooltip',
+        desc: '描述帮助提示',
+        type: 'LabelTooltipProps'
+    },
+    {
+        name:'disabledTooltip',
+        desc: '禁用提示',
+        type: 'Omit<TooltipProps, "title" | "children">'
+    },
+    {
         name: 'checked',
         desc: '当前是否选中',
         type: 'boolean',

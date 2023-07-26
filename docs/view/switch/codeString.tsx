@@ -42,7 +42,13 @@ export const switchWithHelp = `
 import Switch from '@para-ui/core/Switch';
 
 <Switch defaultChecked label={'启用'} labelTooltip={{tooltip: '帮助提示'}}/>
-<Switch label={'禁用'} labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
+<Switch label={'禁用'}  disabled labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
+`;
+
+export const disabledTipSwitch = `
+import Switch from '@para-ui/core/Switch';
+
+<Switch disabled={true} disabledTitle={"disabled"}/>
 `;
 
 
