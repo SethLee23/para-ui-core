@@ -1,4 +1,4 @@
-@import "../../Styles/theme";
+@import "../../Styles/theme-v4";
 
 .#{$prefixCls}-selector-main {
   padding: 16px 0 0 0;
@@ -118,7 +118,7 @@
               margin-top: 24px;
               margin-bottom: 12px;
               font-size: 14px;
-              color: $D3;
+              color: $T3;
 
               &.selector-group-title-first {
                 margin-top: 0;
@@ -132,11 +132,11 @@
           padding: 0 16px;
           cursor: pointer;
           font-size: 14px;
-          color: $A5;
+          color: $P1;
           line-height: 36px;
 
           &:hover {
-            background-color: $B8;
+            background-color: $A2;
           }
         }
       }

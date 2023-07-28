@@ -1,9 +1,9 @@
 /**
-* @author Hanz
+* @author linhd
 * @date 2022/8/2 5:57 PM
 * @description
 */
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
 
 .#{$prefixCls}-selector-picker {
   font-family: $font-family;
@@ -16,19 +16,19 @@
     display: flex;
     align-items: center;
     padding: 0 42px 0 12px;
-    border: 1px solid $B6;
+    border: 1px solid $A1;
     border-radius: $radius;
-    background-color: $B10;
+    background-color: $A4;
     cursor: pointer;
     transition: .3s;
     padding-right: 40px;
 
     &:hover {
-      border-color: $B2;
+      border-color: $PT8;
 
       & > .selector-picker-arrow {
         & > svg {
-          color: $B2;
+          color: $PT8;
         }
       }
     }
@@ -41,10 +41,10 @@
 
         & > .check-select-content-item {
           display: inline-block;
-          background-color: $B7;
+          background-color: $A2;
           border-radius: 4px;
           padding: 0 12px 0 12px;
-          color: $D1;
+          color: $T1;
           margin-right: 8px;
           vertical-align: top;
           max-width: 100%;
@@ -52,7 +52,7 @@
 
           &.check-select-content-item-more {
             cursor: pointer;
-            color: $D1;
+            color: $T1;
 
             & > span {
               max-width: none;
@@ -60,7 +60,7 @@
           }
 
           & > span {
-            color: $D1;
+            color: $T1;
             display: inline-block;
             height: 100%;
             vertical-align: top;
@@ -72,12 +72,12 @@
           & > svg {
             cursor: pointer;
             margin-left: 8px;
-            color: $D1;
+            color: $T1;
             font-size: 16px;
             position: relative;
 
             &:hover {
-              color: $A5;
+              color: $PT8;
             }
           }
         }
@@ -92,14 +92,14 @@
       & > .selector-picker-wrapper-content-radio {
         font-size: $small;
         line-height: 1.429;
-        color: $D1;
+        color: $T1;
         word-break: break-all;
       }
     }
 
     & > .selector-picker-placeholder {
       flex: 1;
-      color: $D3;
+      color: $T3;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -117,7 +117,7 @@
 
       & > svg {
         font-size: 20px;
-        color: $D2;
+        color: $T2;
         transition: all .3s;
       }
     }
@@ -135,7 +135,7 @@
 
       & > svg {
         font-size: 16px;
-        color: $D2;
+        color: $T2;
         position: absolute;
         left: 2px;
         top: 2px;
@@ -143,7 +143,7 @@
 
       &:hover {
         & > svg {
-          color: $B2;
+          color: $PT8;
         }
       }
     }
@@ -152,12 +152,12 @@
   // 得到焦点
   &.#{$prefixCls}-selector-picker-focused {
     & > .selector-picker-wrapper {
-      border-color: $B2;
+      border-color: $P1;
 
       & > .selector-picker-arrow {
         svg {
           transform: rotate(180deg);
-          color: #3666d6;
+          color: $P1;
         }
       }
     }
@@ -166,7 +166,7 @@
   // 禁用
   &.#{$prefixCls}-selector-picker-disabled {
     & > .selector-picker-wrapper {
-      background-color: $B8;
+      background-color: $A3;
       cursor: not-allowed;
 
       & > .selector-picker-wrapper-content {
@@ -180,11 +180,11 @@
       }
 
       &:hover {
-        border-color: $B6;
+        border-color: $A1;
 
         & > .selector-picker-arrow {
           & > svg {
-            color: $D2;
+            color: $T2;
           }
         }
       }
@@ -194,7 +194,7 @@
   // 错误
   &.#{$prefixCls}-selector-picker-error {
     & > .selector-picker-wrapper {
-      border-color: $C1 !important;
+      border-color: $G1 !important;
     }
   }
 
@@ -462,26 +462,31 @@
 }
 
 .#{$prefixCls}-selector-more-popover {
-  padding-left: 16px;
-
   & .select-more {
-    width: 300px;
+    width: 290px;
+    padding: 4px 0;
 
     & > .select-more-title {
       font-size: $small;
-      padding: 0 12px;
-      color: $D2;
+      padding: 0 10px;
+      color: $T2;
+      line-height: 30px;
     }
 
     & > .select-more-content {
-      max-height: 300px;
+      max-height: $dropdownMaxHeight;
       overflow: auto;
 
       & > .select-more-content-item {
-        padding: 0 12px;
+        padding: 0 10px;
         display: flex;
         justify-content: space-around;
         align-items: center;
+        line-height: $dropdownItemHeight;
+
+        &:hover {
+          background-color: $A3;
+        }
 
         & > span {
           width: calc(100% - 25px);
@@ -490,20 +495,20 @@
         }
 
         & > svg {
-          font-size: 20px;
+          font-size: 18px;
           position: relative;
           cursor: pointer;
-          color: $D1;
+          color: $T2;
 
           &:hover {
-            color: $A5;
+            color: $PT8;
           }
         }
       }
     }
   }
 
-  // 小
+  /*// 小
   &.#{$prefixCls}-selector-more-popover-small {
     & .select-more {
       & > .select-more-title {
@@ -546,5 +551,5 @@
         }
       }
     }
-  }
+  }*/
 }
