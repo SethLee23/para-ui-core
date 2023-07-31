@@ -13,7 +13,10 @@
     "build:docs": "node run && webpack --config=./config/webpack.dev.config.js",
     "build": "rm -rf dist && rollup -c && npm run build:umd",
     "build:umd": "webpack --config=./config/webpack.umd.config.js",
-    "npm:publish": "./publish.sh"
+    "npm:publish": "./publish.sh",
+    "test": "jest",
+    "coverage": "jest --coverage",
+    "prepare": "husky install"
   },
   "dependencies": {
     "@para-ui/core": "^3.0.0",
@@ -68,6 +71,9 @@
     "@rollup/plugin-node-resolve": "^13.3.0",
     "@rollup/plugin-url": "^7.0.0",
     "@swc/core": "^1.2.118",
+    "@testing-library/react": "^11.2.5",
+    "@testing-library/jest-dom": "^5.11.4",
+    "@types/jest": "^29.5.1",
     "@types/react": "17.0.44",
     "@types/react-color": "^3.0.6",
     "@types/react-copy-to-clipboard": "^5.0.2",
@@ -83,6 +89,9 @@
     "file-loader": "^5.1.0",
     "fs-extra": "^8.1.0",
     "html-webpack-plugin": "^5.5.0",
+    "identity-obj-proxy": "^3.0.0",
+    "jest": "^26.6.3",
+    "jsdom": "^16.0.0",
     "mini-css-extract-plugin": "^2.6.1",
     "minimist": "^1.2.6",
     "postcss": "^8.4.14",
@@ -103,11 +112,14 @@
     "swc-loader": "^0.1.15",
     "ts-loader": "^9.2.3",
     "typescript": "^4.2.3",
+    "ts-jest": "^26.5.4",
+    "babel-jest": "^26.6.2",
     "url-loader": "^4.1.1",
     "webpack": "^5.65.0",
     "webpack-cli": "^4.10.0",
     "webpack-dev-server": "^4.6.0",
-    "webpack-merge": "^5.8.0"
+    "webpack-merge": "^5.8.0",
+    "husky": "^8.0.0"
   },
   "optionalDependencies": {
     "@types/react": "17.0.44"

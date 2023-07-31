@@ -6,7 +6,6 @@
 @import "../Styles/theme";
 
 .#{$prefixCls}-comboselect {
-
   .comboselect-wrapper {
     position: relative;
     display: flex;
@@ -18,7 +17,7 @@
     border-radius: $radius;
     background-color: $B10;
     cursor: pointer;
-    transition: .3s;
+    transition: 0.3s;
 
     &:hover {
       border-color: $B2;
@@ -42,7 +41,7 @@
       top: 5px;
       right: 12px;
       line-height: 0;
-      transition: .3s;
+      transition: 0.3s;
 
       svg {
         color: $D2;
@@ -57,7 +56,7 @@
       opacity: 0;
       line-height: 0;
       cursor: pointer;
-      transition: .3s;
+      transition: 0.3s;
 
       svg {
         color: $D2;
@@ -105,7 +104,7 @@
           background-color: $B7;
           border-radius: 4px;
           user-select: none;
-          transition: .3s;
+          transition: 0.3s;
           cursor: default;
 
           .comboselect-item-content {
@@ -305,7 +304,7 @@
           svg {
             font-size: $medium;
             color: $D2;
-            transition: all .3s;
+            transition: all 0.3s;
 
             &:hover {
               color: $B2;
@@ -377,7 +376,7 @@
         svg {
           font-size: $medium;
           color: $D2;
-          transition: all .3s;
+          transition: all 0.3s;
 
           &:hover {
             color: $B2;
@@ -470,7 +469,7 @@
 
             &::after {
               position: absolute;
-              content: ' ';
+              content: " ";
               width: 5px;
               height: 10px;
               right: 12px;
@@ -514,7 +513,6 @@
       padding: 12px 0;
 
       .comboselect-more {
-
         &-title {
           display: block;
           padding: 0 12px;
@@ -556,6 +554,37 @@
             }
           }
         }
+      }
+    }
+  }
+  // 修复ie兼容性问题
+  &-dropdown,
+  &-non-popup {
+    .comboselect-search-input {
+      &::-ms-clear {
+        display: none;
+      }
+
+      &::-ms-reveal {
+        display: none;
+      }
+
+      &:-moz-placeholder {
+        color: $D3;
+      }
+
+      &::-moz-placeholder {
+        color: $D3;
+      }
+
+      &:-ms-input-placeholder {
+        /* Internet Explorer 10-11 */
+        color: $D3;
+      }
+
+      &::-ms-input-placeholder {
+        /* Microsoft Edge */
+        color: $D3;
       }
     }
   }
