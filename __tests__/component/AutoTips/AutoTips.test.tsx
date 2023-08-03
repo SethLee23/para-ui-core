@@ -1,10 +1,6 @@
 import React from 'react';
-import {render, screen, waitFor, fireEvent, act} from '@testing-library/react';
+import {render, screen, fireEvent, act} from '@testing-library/react';
 import AutoTips, {AutoTipsMultiline} from '../../../src/AutoTips';
-
-export const mockComponentWidth = (componentRef: any, width: number) => {
-    jest.spyOn(componentRef, 'clientWidth', 'get').mockReturnValue(width);
-};
 
 export function isTooltipOpen() {
     const tooltipEle = document.querySelector('.component-tooltip');
