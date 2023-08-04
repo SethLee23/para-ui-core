@@ -20,7 +20,7 @@ const apiData: RowsData = [
     {
         name: 'icon',
         desc: '自定义状态图标',
-        type: 'ReactNode',
+        type: 'ReactNode|"success"|"error"',
     },
     {
         name: 'className',

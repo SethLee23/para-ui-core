@@ -23,6 +23,11 @@ import Status from '@para-ui/core/Status';
 <Status text={'已成功'} icon={<CheckCircleF/>}/>
 <br/>
 <Status text={'失败了'} icon={<CloseCircleF/>}/>
+<br/>
+<Status text={'成功了'} icon={'success'}/>
+<br/>
+<Status text={'失败了'} icon={'error'}/>
+// 内置success和error图标
 `;
 
 

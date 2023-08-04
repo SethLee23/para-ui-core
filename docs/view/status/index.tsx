@@ -33,6 +33,11 @@ const ParaStatus: FunctionComponent = () => {
                 <Status text={'已成功'} icon={<CheckCircleF/>}/>
                 <br/>
                 <Status text={'失败了'} icon={<CloseCircleF/>}/>
+                <br/>
+                <Status text={'成功了'} icon={'success'}/>
+                <br/>
+                <Status text={'失败了'} icon={'error'}/>
+                <Status text={'失败了'} icon={'hhh'}/>
             </CodeBox>
             <APITable data={apiData}/>
         </div>
