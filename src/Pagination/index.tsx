@@ -303,14 +303,20 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
         setSkipValue(event.target.value);
     }
 
+    const formatNumber = (num: number) => {
+        let reg = /(?=(\B)(\d{3})+$)/g;
+        return num.toString().replace(reg, ",");
+    };
+
     /* 总数量 */
     const TotalMemo = useMemo(() => {
         if (typeCom === 'simple' || notLayout('sizes')) {
             return null;
         }
         // 共{total}条
+        const totalFormat = formatNumber(total);
         return (
-            <div className="total-num pagination-space">{intl({id: 'total'}, {total})}</div>
+            <div className="total-num pagination-space">{intl({id: 'total'}, {total: totalFormat})}</div>
         )
     }, [total, language, locale, typeCom]);
 
