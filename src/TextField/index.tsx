@@ -549,8 +549,15 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 <div className="text-field-content-within" ref={selectPosDom}>
                     <div className="text-field-content-within-input">
                         {renderInputDom()}
-                        {
+                        {/*{
                             showText && !isFocus && (
+                                <span className="text-field-label-placeholder" onClick={clickPlaceholder}>
+                               {handPlaceholderCon()}
+                            </span>
+                            )
+                        }*/}
+                        {
+                            !handValue() && (
                                 <span className="text-field-label-placeholder" onClick={clickPlaceholder}>
                                {handPlaceholderCon()}
                             </span>

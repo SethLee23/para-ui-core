@@ -3,5 +3,7 @@ export default {
     determine: 'Ok',
     restoreDefault: 'Restore default',
     serial: 'Sort',
-    loadMore: 'Load more'
+    loadMore: 'Load more',
+    refresh: 'Refresh',
+    selectNum: 'Selected {num} items',
 }
