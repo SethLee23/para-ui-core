@@ -49,7 +49,11 @@ function App(props: IProps) {
             Table: {
                 empty: '清空',
                 determine: '确定',
-                restoreDefault: '恢复默认'
+                restoreDefault: '恢复默认',
+                serial: '序号',
+                loadMore: '加载更多',
+                refresh: '刷新',
+                selectNum: '已选{num}项',
             },
             ComboSelect: {
                 searchPlaceholder: '请输入',
@@ -161,7 +165,11 @@ function App(props: IProps) {
             Table: {
                 empty: 'Empty',
                 determine: 'Ok',
-                restoreDefault: 'Restore default'
+                restoreDefault: 'Restore default',
+                serial: 'Sort',
+                loadMore: 'Load more',
+                refresh: 'Refresh',
+                selectNum: 'Selected {num} items',
             },
             ComboSelect: {
                 searchPlaceholder: 'Please enter',
