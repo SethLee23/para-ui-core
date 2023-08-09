@@ -561,38 +561,17 @@
     padding-right: 10px;
     display: flex;
     align-items: flex-end;
-    justify-content: flex-end;
-
-    &.table-pagination-refreshOrcheck {
-      justify-content: space-between;
-    }
 
     .table-pagination-right {
       display: flex;
       height: 32px;
       align-items: center;
-      flex-wrap: nowrap;
+      color: $T2;
+      line-height: 32px;
       padding-left: 16px;
-      line-height: 1;
 
-      .select-count {
-        display: flex;
-        align-items: center;
-
-        & > span {
-          margin-left: 12px;
-          white-space: nowrap;
-          color: $T2;
-          line-height: 15px;
-
-          .num {
-            color: $T2;
-            display: inline-flex;
-            justify-content: center;
-            width: 26px;
-            overflow: hidden;
-          }
-        }
+      .all-select {
+        margin-left: 12px;
       }
 
       .line {
@@ -602,32 +581,19 @@
         margin: 0 12px;
       }
 
-      .refresh-btn {
-        display: flex;
-        align-items: center;
-        cursor: pointer;
-
-        &:hover {
-          & > svg {
-            color: $P1;
-          }
-
-          & > span {
-            color: $P1;
-          }
-        }
-
-        & > svg {
-          color: $T2;
-          font-size: 16px;
-        }
-
-        & > span {
-          white-space: nowrap;
-          color: $T2;
-          margin-left: 4px;
-        }
+      .check-number {
+        width: 65px;
+        display: inline-block;
       }
+    }
+
+    .table-pagination-com {
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .refresh-btn {
+      margin-left: 16px;
     }
   }
 }

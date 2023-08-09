@@ -6,6 +6,7 @@
 import React, {FunctionComponent, useEffect, useState} from 'react';
 import Refresh from "@para-ui/icons/Refresh";
 import Checkbox from "../Checkbox";
+import Button from "../Button";
 import Pagination from '../Pagination';
 import {TablePaginationProps} from './tablePaginationInterface';
 import useFormatMessage from "../GlobalContext/useFormatMessage";
@@ -75,42 +76,19 @@ export const TableHead: FunctionComponent<TablePaginationProps> = (props: TableP
         onRefresh && onRefresh();
     }
 
-    // 处理数字
-    const handleNum = () => {
-        if (checkNumber > 99) return '99+';
-        return checkNumber;
-    }
-
     // 处理分页右侧
     const handlePaginationRight = () => {
-        if (!refreshInside && !checkCount) return null;
+        if (!checkCount) return null;
         return (
             <div className={'table-pagination-right'}>
-                {
-                    checkCount && (
-                        <div className={'select-count'}>
-                            <Checkbox
-                                indeterminate={indeterminate}
-                                checked={checked}
-                                onChange={onSelectAll}
-                            />
-                            <span>{intl({id: 'selectNum'}, {num: <span className={'num'}>{handleNum()}</span>})}</span>
-                        </div>
-                    )
-                }
-                {
-                    checkCount && refreshInside && (
-                        <span className={'line'}></span>
-                    )
-                }
-                {
-                    refreshInside && (
-                        <div className={'refresh-btn'} onClick={clickRefresh}>
-                            <Refresh />
-                            <span>{intl('refresh')}</span>
-                        </div>
-                    )
-                }
+                <Checkbox
+                    indeterminate={indeterminate}
+                    checked={checked}
+                    onChange={onSelectAll}
+                />
+                <span className={'all-select'}>{intl('selectAll')}</span>
+                <span className={'line'}></span>
+                <span className={'check-number'}>{checkNumber} / {currentRowsPerPage}</span>
             </div>
         )
     }
@@ -118,7 +96,6 @@ export const TableHead: FunctionComponent<TablePaginationProps> = (props: TableP
     // 处理样式
     const handleClass = () => {
         let str = 'table-pagination';
-        if (refreshInside || checkCount) str += ' table-pagination-refreshOrcheck';
         return str;
     }
 
@@ -128,6 +105,7 @@ export const TableHead: FunctionComponent<TablePaginationProps> = (props: TableP
         >
             {handlePaginationRight()}
             <Pagination
+                className={'table-pagination-com'}
                 type={paginationType}
                 autoType={autoPagination}
                 flippingArrow={flippingArrow}
@@ -139,6 +117,13 @@ export const TableHead: FunctionComponent<TablePaginationProps> = (props: TableP
                 changeRowsPerPage={changeRowsPerPageCom}
                 getPopupContainer={() => document.body}
             />
+            {
+                refreshInside && (
+                    <Button.IconButton className={'refresh-btn'} variant="outlined" onClick={clickRefresh}>
+                        <Refresh />
+                    </Button.IconButton>
+                )
+            }
         </div>
     )
 }

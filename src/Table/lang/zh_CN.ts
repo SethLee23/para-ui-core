@@ -6,4 +6,5 @@ export default {
     loadMore: '加载更多',
     refresh: '刷新',
     selectNum: '已选{num}项',
+    selectAll: '全选'
 };

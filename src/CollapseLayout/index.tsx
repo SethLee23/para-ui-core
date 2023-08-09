@@ -24,7 +24,7 @@ export interface CollapseLayoutProps {
     /**
      * 显示隐藏的数据
      */
-    displayContent?: React.ReactNode;
+    displayContent?: React.ReactNode
     /**
      * 展开还是收起
      */
