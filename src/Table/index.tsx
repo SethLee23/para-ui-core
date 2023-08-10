@@ -942,6 +942,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const changeRowsPerPage = (num: number | undefined) => {
         if (num !== undefined) handSize(num);
         handPage(1);
+        clearCheckValue();
     }
 
     /**
