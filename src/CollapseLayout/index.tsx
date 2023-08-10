@@ -131,8 +131,6 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
                 dom = displayRefDom;
                 direction = 'tb';
                 break;
-            default:
-                break;
         }
         const rect = dom!.getBoundingClientRect();
         const durationHand = getAutoHeightDuration(direction === 'lr' ? rect.width : rect.height);
@@ -319,8 +317,6 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
                 defaultRefDom.style.height = `calc(100% - ${heightHandB}px)`;
                 btnRefDom.style.bottom = heightHandB + 'px';
                 constData.current.zoomLength = heightHandB;
-                break;
-            default:
                 break;
         }
     }
