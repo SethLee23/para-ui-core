@@ -238,26 +238,24 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
     const clickPage = (type: 'first' | 'last' | 'next' | 'prev' | 'pagination') => (value?: any) => {
         let num: number | undefined = pageCom;
         switch (type) {
-            case "first":
+            /*case "first":
                 if (pageCom === 1) return;
                 num = 1;
-                break;
+                break;*/
             case "prev":
                 if (pageCom === 1) return;
                 num--
                 break;
-            case "last":
+            /*case "last":
                 if (pageCom === totalPage) return;
                 num = totalPage;
-                break;
+                break;*/
             case "next":
                 if (pageCom === totalPage) return;
                 num++
                 break;
             case "pagination":
                 num = value;
-                break;
-            default:
                 break;
         }
         if (num !== undefined) setPageCom(num);
