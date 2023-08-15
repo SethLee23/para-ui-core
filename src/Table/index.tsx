@@ -1271,7 +1271,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             )
         )
     }, [total, pageCom, sizeCom, sizeArrCom, pagination, loadMore, autoPagination, paginationType, flippingArrow, refreshInside,
-        checkCount, headSelectStatus, rowData, checkJson, disabledJson])
+        checkCount, headSelectStatus, rowData, checkJson, disabledJson, totalDataJson])
 
     // 表格内容滚动
     const tableBoxScroll = (e: any) => {
