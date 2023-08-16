@@ -3,7 +3,7 @@
  * @date 2021/8/10 15:34
  * @description 横向菜单详情list
  */
-import React, {FunctionComponent, useState, useEffect, useMemo, useCallback, ReactNode} from 'react';
+import React, {FunctionComponent, useState, useEffect, useMemo, useCallback, ReactNode, useRef} from 'react';
 import {Popover} from '../Popover';
 import Down from '@para-ui/icons/Down';
 import * as iconList from "@para-ui/icons";
@@ -73,19 +73,17 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
             return;
         }
         timerJson.lastItem = item;*/
-        ((event: any) => {
-            clearTimeout(timerJson.leaveTimer);
-            timerJson.leaveTimer = setTimeout(() => {
-                let childListHand: MenuListProps[] = [item];
-                if (item.children && item.children.length > 0) {
-                    childListHand = item.children;
-                }
-                const target: any = event.target;
-                setChildPos(target);
-                setChildList(childListHand);
-                setOpenChild(index);
-            }, 50)
-        })(e)
+        clearTimeout(timerJson.leaveTimer);
+        timerJson.leaveTimer = setTimeout(() => {
+            let childListHand: MenuListProps[] = [item];
+            if (item.children && item.children.length > 0) {
+                childListHand = item.children;
+            }
+            const target: any = e.target;
+            setChildPos(target);
+            setChildList(childListHand);
+            setOpenChild(index);
+        }, 50)
     }
 
     /**
@@ -94,7 +92,7 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
      * @param index {number} 移入当前项下标
      * @param e 当前元素
      */
-    const MouseLeaveItem = (item: MenuChildrenProps, index: number) => (e: any) => {
+    const mouseLeaveItem = (item: MenuChildrenProps, index: number) => (e: any) => {
         clearTimeout(timerJson.leaveTimer);
         timerJson.leaveTimer = setTimeout(() => {
             setOpenChild(null);
@@ -200,7 +198,7 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
                     return (
                         <div
                             className={handItemClass(item)}
-                            onMouseLeave={MouseLeaveItem(item, index)}
+                            onMouseLeave={mouseLeaveItem(item, index)}
                             onMouseEnter={mouseEnterItem(item, index)}
                             key={index}
                         >
@@ -249,9 +247,9 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
     const [selectMenuCom, setSelectMenuCom] = useState<string>(""); // 当前选中菜单id
     const [idMenuLast, setIdMenuLast] = useState<any>({}); // 最后一级菜单所有层级id
     const [menuLevelMapping, setMenuLevelMapping] = useState<any>({}) // 菜单层级mapping
-    const [classOne] = useState<string>('horizontal-menu-list-' + UUID()); // 唯一class
     const [morePos, setMorePos] = useState<number | null>(null); // 超出在原始位置
     const [timerJson] = useState<any>({});
+    const menuRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         if (selectMenu !== selectMenuCom) setSelectMenuCom(selectMenu);
@@ -284,7 +282,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
     const handMultiline = (index?: any) => {
         if (index === null || index === 0) return;
         if (index === undefined) index = (list || []).length;
-        const boxDom: any = document.querySelector('.' + classOne);
+        const boxDom: HTMLDivElement | null = menuRef.current;
         if (!boxDom) return;
         if (boxDom.scrollHeight > boxDom.clientHeight) {
             const num: number = Number(index) - 1;
@@ -440,7 +438,6 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
     const handClass = () => {
         let str: string = 'horizontal-menu-list';
         if (className) str += ' ' + className;
-        if (classOne) str += ' ' + classOne;
         return str;
     }
 
@@ -478,7 +475,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
     }
 
     return (
-        <div className={handClass()}>
+        <div className={handClass()} ref={menuRef}>
             {
                 (list || []).map((item: MenuChildrenProps, index: number) => {
                     if (morePos !== null && morePos <= index) return null;

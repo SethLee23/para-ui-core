@@ -144,6 +144,10 @@ const ParaPageHeader: FunctionComponent = () => {
         console.log(item)
     }
 
+    const clickHelp = () => {
+        console.log('帮组')
+    }
+
     const clickSelfcare = () => {
         console.log('点击自助服务');
     }
@@ -182,7 +186,8 @@ const ParaPageHeader: FunctionComponent = () => {
                                 },
                                 helpProps: {
                                     label: '帮助',
-                                    icon: <InfoCircle />
+                                    icon: <InfoCircle />,
+                                    onClick: clickHelp
                                 },
                                 languageProps: {
                                     selectLang: selectLang,
@@ -264,7 +269,7 @@ const ParaPageHeader: FunctionComponent = () => {
                                     list: [
                                         {
                                             label: '个人信息',
-                                            icon: <LanguageChinese/>,
+                                            icon: <LanguageChinese />,
                                             value: 'user',
                                             children: [
                                                 {
