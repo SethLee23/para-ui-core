@@ -15,6 +15,7 @@
     "build:umd": "webpack --config=./config/webpack.umd.config.js",
     "npm:publish": "./publish.sh",
     "test": "jest",
+    "test:hnj": "jest __tests__/component/Stepper/stepper.test.tsx",
     "coverage": "jest --coverage",
     "prepare": "husky install"
   },
