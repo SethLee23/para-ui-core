@@ -141,12 +141,11 @@ const VerticalMenuListItem: FunctionComponent<MenuChildrenProps> = (props: MenuC
      */
     const handStyle = () => {
         const json: any = {
-            paddingRight: '12px'
+            paddingRight: '12px',
+            paddingLeft: '0px'
         };
         if (level >= 0) {
             json.paddingLeft = (level - 1) * 26 + 12 + 'px'
-        } else {
-            json.paddingLeft = '12px';
         }
         return json;
     }
