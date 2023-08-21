@@ -364,7 +364,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                 overlayClassName={popoverHandClass()}
                 maxWidth={'none'}
                 overlayInnerStyle={{
-                    minWidth: '290px',
+                    minWidth: '440px',
                     width: refDom.current?.offsetWidth+ 'px'
                 }}
             >

@@ -74,7 +74,7 @@
 
     &-mark {
       position: absolute;
-      top: 18px;
+      top: 8px;
       left: 0;
       width: 100%;
       font-size: $smallest;
@@ -225,6 +225,10 @@
     border-radius: 6px;
     white-space: nowrap;
     box-shadow: none;
+  }
+
+  &-tooltip-placement-top {
+    top: -18px !important;
   }
 
   /*&-tooltip-arrow {

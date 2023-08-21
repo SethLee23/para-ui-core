@@ -13,6 +13,7 @@ import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import {$prefixCls} from "../GlobalContext/constant";
 import AutoTips from "../AutoTips";
+import {isIE} from "@paraview/lib";
 import './index.scss';
 
 //drawer 抽屉
@@ -151,14 +152,14 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
         motionAppear: true,
         motionEnter: true,
         motionLeave: true,
-        motionDeadline: 500,
+        motionDeadline: isIE() ? 0 : 100,
     };
     const panelMotion: RcDrawerProps['motion'] = (motionPlacement) => ({
         motionName: $prefixCls + `-drawer-panel-motion-${motionPlacement}`,
         motionAppear: true,
         motionEnter: true,
         motionLeave: true,
-        motionDeadline: 500,
+        motionDeadline: isIE() ? 0 : 100,
     });
 
     return (

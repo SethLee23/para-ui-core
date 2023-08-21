@@ -1,5 +1,30 @@
 ## 版本: 4.0.0-alpha
     para-ui/core@4.0.0-alpha 发布
+        【lisq】
+        【表单-FormItem】移除console.log
+        【穿梭框-Transfer】移除console.log
+        【文档】tooltip 添加FAQ、tooltip 和 popConfirm 添加依赖 badge
+        【国际化】国际化文档更新
+        【para-ui/icons】添加 @para-ui/icons 依赖到 peerDependencies
+        【文字提示-Tooltip】文字提示 arrow 默认值调整为 false，默认不展示
+        【标签页-Tabs】修复标签页外层容器为布局为 flex box 时，容器被挤压的问题
+        【文字提示-Tooltip】文字提示 arrow 默认值调整为 false，默认不展示
+        【标签页-Tabs】修复标签页外层容器为布局为 flex box 时，容器被挤压的问题
+        【标签页-Tabs】修复Tabs点击后未自动定位到对应模块
+        【标签页-Tabs】修复IE11中Tabs出现滚动条问题、模块显示文字重叠，未展示省略收起功能
+        【抽屉-Drawer】修复IE11中抽屉抖动问题、修复弹窗挂载异常问题
+        【对话框-Modal】对话框图标和标题居中对齐
+        【标签页-Tabs】修复IE11中Tabs出现滚动条问题、模块显示文字重叠，未展示省略收起功能
+        【抽屉-Drawer】修复IE11中抽屉抖动问题、修复弹窗挂载异常问题
+        【对话框-Modal】对话框图标和标题居中对齐
+        【Upload】ImageUpload 修复上传时打开新tab问题
+        【文字提示-Tooltip】调整tooltip换行规则
+        【国际化-intl】修复表格total为0时展示英文问题
+        【国际化-intl】重构intl逻辑，移除 new Function
+         修复发布问题,添加构建失败停止发布脚本逻辑
+        【抽屉-Drawer】解决抽屉中含有弹窗时，关闭弹窗悬浮在导航栏不展示弹窗的问题
+        【通知提示框-Notification】支持移除closeIcon
+
         【linhd】
         【输入框-TextField】修复输入框存在焦点，点击输入框，触发onBlur事件
         【下拉框-Select】去除searchModel为inside，自动得到焦点，防止页面上下抖动
@@ -53,9 +78,19 @@
         【多值框-MultiBox】修复多值框删除渲染错乱
         【单值框-SingleBox】修复单值框删除渲染错乱
         【表格-Table】修改表格超出文字提示宽度
+
+        【zrh】
         【切换按钮-ToggleButton】导出ToggleButtonItemProps类型
         【分体式按钮-SplitButton】更新placement参数类型
         【组合选择器-ComboSelect】禁用表格刷新和已选条数
         【组合选择器-ComboSelect】新增实时搜索功能，调整图表位置
         【组合选择器-ComboSelect】自定义渲染输入框内容
         【提示信息-Message】支持单独使用MessageBar
+
+        【hnj】
+        【标签-tag】增加autoTips参数tipMaxWidth(提示最大高度)暴露
+        【组织树-tree】增加autoTips参数tipMaxWidth(提示最大高度)暴露
+        【级联选择器-Cascader】级联选择器增加dropdownClassName,className字段,修改组件样式,组件暴露clearValue函数清空组件值 (这一条无用，v4级联重构value受控)
+        【穿梭框-Transfer】搜索添加防抖处理，搜索渲染不再反复渲染节点，避免数据过多引起的bug
+        【组织树-Tree】修改组织树icon和title不在同一行的问题
+

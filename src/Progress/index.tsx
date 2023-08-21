@@ -17,20 +17,22 @@ import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
 import "./index.scss";
 
 /** 进度条类型 **/
-enum ProgressTypes  {
+enum ProgressTypes {
     "line",
-    "circle" ,
+    "circle",
     "dashboard"
 }
 
 export type ProgressType = typeof ProgressTypes[number];
+
 /** 进度条状态 **/
 enum ProgressStatuses {
     "normal",
-    "exception" ,
-    "active" ,
+    "exception",
+    "active",
     "success"
 }
+
 /** 渐变进度条入参格式 两种 **/
 export type StringGradients = { [percentage: string]: string };
 type FromToGradients = { from: string; to: string };
@@ -87,11 +89,11 @@ export interface ProgressProps {
 }
 
 /** 每个类型对应的进度条默认颜色 **/
-const strokeColorMap:Record< typeof ProgressStatuses[number], string>= {
-    success: "rgba(83, 195, 27, 1)",
-    exception: "rgba(235, 96, 84, 1)",
-    normal: "rgba(54, 102, 214, 1)",
-    active: "rgba(54, 102, 214, 1)"
+const strokeColorMap: Record<typeof ProgressStatuses[number], string> = {
+    success: "rgba(19, 191, 76, 1)",
+    exception: "rgba(244, 66, 66, 1)",
+    normal: "rgba(46, 101, 230, 1)",
+    active: "rgba(46, 101, 230,  1)"
 };
 
 export const Progress: FunctionComponent<ProgressProps> = (props: ProgressProps) => {
@@ -133,7 +135,7 @@ export const Progress: FunctionComponent<ProgressProps> = (props: ProgressProps)
      * 处理进度条颜色
      * @return {string}
      */
-    const strokeColorVal = (): any  => {
+    const strokeColorVal = (): any => {
         // 如果传了成功进度条的配置
         if (strokeColor) return strokeColor;
         if (success && success.percent < percent) {
@@ -146,7 +148,7 @@ export const Progress: FunctionComponent<ProgressProps> = (props: ProgressProps)
      * 处理进度条的值
      * @return {string}
      */
-    const renderPercent = (): number | number[]=> {
+    const renderPercent = (): number | number[] => {
         if (success && success.percent < percent && typeof percent === "number") {
             return [success.percent, percent - success.percent];
         }
@@ -203,6 +205,7 @@ export const Progress: FunctionComponent<ProgressProps> = (props: ProgressProps)
             strokeColor={strokeColorVal()}
             percent={renderPercent()}
             prefixCls={`${$rcPrefixCls}-progress`}
+            trailColor={'rgba(234,236,241,1)'}
             {...otherProps}
         />
     );

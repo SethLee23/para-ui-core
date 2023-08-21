@@ -73,7 +73,7 @@ const ParaSlider: FunctionComponent = () => {
                 <h4>step=null</h4>
                 <Slider marks={marks} step={null} defaultValue={37}/>
             </CodeBox>
-            <CodeBox code={sliderVertical} title={'垂直'} description={'垂直方向的 Slider。'}>
+            {/*<CodeBox code={sliderVertical} title={'垂直'} description={'垂直方向的 Slider。'}>
                 <div style={style}>
                     <Slider vertical defaultValue={30} tooltipVisible/>
                 </div>
@@ -83,7 +83,7 @@ const ParaSlider: FunctionComponent = () => {
                 <div style={style}>
                     <Slider vertical range marks={marks} defaultValue={[26, 37]}/>
                 </div>
-            </CodeBox>
+            </CodeBox>*/}
             <CodeBox code={draggableTrack} title={'范围可拖拽'} description={'可以设置 range.draggableTrack，使得范围刻度整体可拖拽。'}>
                 <Slider range={{draggableTrack: true}} defaultValue={[20, 50]}/>
             </CodeBox>

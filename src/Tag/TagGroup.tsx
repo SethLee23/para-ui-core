@@ -209,7 +209,7 @@ const TagGroup: FunctionComponent<TagGroupProps> = (props) => {
     }
     let newCls = clsx("tag-group-new", {
       "tag-group-new-icon": !text,
-    });
+    },"tag-group-add-btn");
     return (
       <Tag getWidth={(width) => setIncreasedInputWidth(width)} className={newCls} size={size} icon={icon} onClick={showInput}>
         {text}

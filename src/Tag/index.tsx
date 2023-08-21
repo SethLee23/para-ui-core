@@ -16,6 +16,7 @@ import clsx from "clsx";
 import TagGroup, { TagGroupProps } from "./TagGroup";
 import { $prefixCls } from "../GlobalContext/constant";
 import AutoTips from "../AutoTips";
+import tinycolor from "tinycolor2";
 import "./index.scss";
 
 //预设颜色类型
@@ -25,7 +26,7 @@ type TagType = "normal" | "outline";
 
 //tag属性
 export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
-  /** 标签还有描边 */
+  /** 标签是否描边 */
   type?: TagType;
   /** 颜色 */
   color?: string | PresetColorTypes;
@@ -57,6 +58,8 @@ export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
   editInputClassName?: string;
   /** 编辑输入框宽度 */
   editInputWidth?: number;
+  /** 提示最大宽度 */
+  tipMaxWidth?: number | string;
 }
 
 //with children
@@ -68,7 +71,7 @@ const PresetColors: string[] = ["blue", "green", "yellow", "red"];
 //tag
 const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
   const {
-    type = "outline",
+    type = "normal",
     className,
     children,
     icon,
@@ -86,6 +89,7 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
     style,
     visible: visibleTag,
     editInputWidth,
+    tipMaxWidth,
     ...restProps
   } = props;
 
@@ -93,6 +97,8 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
   const [inputVisible, setInputVisible] = useState<boolean>(false); //显示输入框
   const [inputValue, setInputValue] = useState<string>(""); // 编辑输入框的值
   const [inputWidth, setInputWidth] = useState<string>(""); // 编辑输入框的值
+  const [closeIconEnter, setCloseIconEnter] = useState<boolean>(false); // 鼠标是否进入closeIcon
+  const [editIconEnter, setEditIconEnter] = useState<boolean>(false); // 鼠标是否进入closeIcon
   const inputRef = useRef<HTMLInputElement>(); //input ref
   const tagRef = useRef<any>(); //tagRef ref
 
@@ -124,8 +130,29 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
   //tag style
   const tagStyle = {
     color: color && !isPresetColor() ? color : undefined,
+    backgroundColor:
+      color && !isPresetColor()
+        ? tinycolor(color).setAlpha(0.1).toRgbString()
+        : undefined,
+    borderColor:
+      color && !isPresetColor() && type === "outline" ? color : undefined,
     maxWidth,
     ...style,
+  };
+
+  //tag closeIcon style
+  const closeIconStyle = {
+    backgroundColor: closeIconEnter
+      ? tinycolor(color).setAlpha(0.1).toRgbString()
+      : undefined,
+  };
+
+  //tag editIcon style
+  const editIconStyle = {
+    backgroundColor: editIconEnter
+      ? tinycolor(color).setAlpha(0.1).toRgbString()
+      : undefined,
+    marginRight: children ? "4px" : undefined,
   };
 
   //tag cls
@@ -153,6 +180,22 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
     }
   };
 
+  const handleCloseEnter = () => {
+    setCloseIconEnter(true);
+  };
+
+  const handleCloseLeave = () => {
+    setCloseIconEnter(false);
+  };
+
+  const handleEditEnter = () => {
+    setEditIconEnter(true);
+  };
+
+  const handleEditLeave = () => {
+    setEditIconEnter(false);
+  };
+
   const handleEditClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     onEdit && onEdit(e);
@@ -167,27 +210,55 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
   const renderCloseIcon = () => {
     if (!closable) return null;
     return closeIcon ? (
-      <span className={"tag-close-icon"} onClick={handleCloseClick}>
+      <span
+        className={"tag-close-icon"}
+        style={closeIconStyle}
+        onClick={handleCloseClick}
+        onMouseEnter={handleCloseEnter}
+        onMouseLeave={handleCloseLeave}
+      >
         {closeIcon}
       </span>
     ) : (
-      <CloseIcon className={"tag-close-icon"} onClick={handleCloseClick} />
+      <CloseIcon
+        className={"tag-close-icon"}
+        style={closeIconStyle}
+        onClick={handleCloseClick}
+        onMouseEnter={handleCloseEnter}
+        onMouseLeave={handleCloseLeave}
+      />
     );
   };
 
   // 渲染前缀icon
   const renderPrefixIcon = () => {
-    return editable ? (
-      <EditIcon className={"tag-edit-icon"} onClick={handleEditClick} />
-    ) : (
-      <>{icon}</>
+    return (
+      (editable || icon) && (
+        <span
+          className="tag-edit-icon"
+          style={editIconStyle}
+          onMouseEnter={handleEditEnter}
+          onMouseLeave={handleEditLeave}
+        >
+          {editable ? (
+            <EditIcon
+              onMouseEnter={handleEditEnter}
+              onMouseLeave={handleEditLeave}
+              className={"tag-edit-icon"}
+              onClick={handleEditClick}
+            />
+          ) : (
+            <>{icon}</>
+          )}
+        </span>
+      )
     );
   };
 
   //input change
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInputValue(e.target.value);
-    tagChange&&tagChange(e.target.value)
+    tagChange && tagChange(e.target.value);
   };
 
   //input confirm
@@ -236,8 +307,8 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
         >
           {renderPrefixIcon()}
           {children && (
-            <AutoTips>
-              <span>{inputValue || children}</span>
+            <AutoTips tipMaxWidth={tipMaxWidth}>
+              <span className="tag-text">{inputValue || children}</span>
             </AutoTips>
           )}
           {renderCloseIcon()}

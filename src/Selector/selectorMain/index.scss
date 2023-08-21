@@ -1,15 +1,18 @@
 @import "../../Styles/theme";
 
 .#{$prefixCls}-selector-main {
-  padding: 16px 0 0 0;
   display: flex;
   flex-direction: column;
   height: 100%;
   width: 100%;
 
   & > .selectot-main-search {
-    padding: 0 16px;
     margin-bottom: 16px;
+    border-bottom: 1px solid $A2;
+
+    .text-field-content {
+      border: none;
+    }
   }
 
   & > .selector-main-box {
@@ -24,8 +27,9 @@
       width: 100%;
 
       & > .nav-box {
-        padding: 0 16px;
-        margin-bottom: 12px;
+        padding: 0 10px;
+        margin-bottom: 4px;
+        margin-top: 10px;
         line-height: 0;
       }
 
@@ -42,7 +46,7 @@
       & > .selector-main-list {
         //flex: 1;
         overflow-y: hidden;
-        padding-bottom: 16px;
+        //padding-bottom: 16px;
         display: flex;
         flex-direction: column;
 
@@ -65,7 +69,7 @@
           &:before {
             content: '';
             position: absolute;
-            height: 36px;
+            height: 30px;
             width: 100%;
             pointer-events: none;
             top: 0;
@@ -76,7 +80,7 @@
           &:after {
             content: '';
             position: absolute;
-            height: 36px;
+            height: 30px;
             width: 100%;
             pointer-events: none;
             bottom: 0;
@@ -115,8 +119,8 @@
 
             & > .selector-group-title {
               padding: 0 12px;
-              margin-top: 24px;
-              margin-bottom: 12px;
+              margin-top: 16px;
+              margin-bottom: 4px;
               font-size: 14px;
               color: $T3;
 
@@ -129,14 +133,15 @@
 
         // 查看更多
         & > .selector-main-list-more {
-          padding: 0 16px;
+          padding: 0 10px;
           cursor: pointer;
           font-size: 14px;
           color: $P1;
-          line-height: 36px;
+          line-height: 30px;
 
           &:hover {
-            background-color: $A2;
+            //background-color: $A2;
+            color: $PT8;
           }
         }
       }
@@ -151,7 +156,7 @@
         background-color: white;
 
         & > .selector-main-list {
-          padding-bottom: 16px;
+          //padding-bottom: 16px;
         }
       }
 
@@ -159,7 +164,7 @@
       &.selector-main-content-all-check {
         & > .selector-main-list {
           & > .selector-main-list-content {
-            max-height: calc(100% - 36px);
+            max-height: calc(100% - 30px);
           }
         }
       }
@@ -168,7 +173,7 @@
       &.selector-main-content-load-more {
         & > .selector-main-list {
           & > .selector-main-list-content {
-            max-height: calc(100% - 36px);
+            max-height: calc(100% - 30px);
           }
         }
       }
@@ -177,7 +182,7 @@
       &.selector-main-content-all-check.selector-main-content-load-more {
         & > .selector-main-list {
           & > .selector-main-list-content {
-            max-height: calc(100% - 36px - 36px);
+            max-height: calc(100% - 30px - 30px);
           }
         }
       }
@@ -190,7 +195,7 @@
       & > .selector-main-content {
         & > .selector-main-list {
           & > .selector-main-list-more {
-            padding-left: 38px;
+            //padding-left: 38px;
           }
         }
       }
@@ -200,7 +205,7 @@
   // 显示搜索
   &.#{$prefixCls}-selector-main-show-search {
     & > .selector-main-box {
-      height: calc(100% - 52px);
+      height: calc(100% - 49px);
 
       & > .selector-main-content {
         &.selector-main-list-box {
@@ -213,7 +218,12 @@
   // 具有搜索框
   &.#{$prefixCls}-selector-main-search {
     & > .selector-main-box {
-      height: calc(100% - 52px);
+      height: calc(100% - 49px);
+      .selector-main-content{
+        .nav-box{
+          margin-top: 0;
+        }
+      }
     }
   }
 }

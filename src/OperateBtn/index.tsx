@@ -6,6 +6,7 @@
 import React, {FunctionComponent, useState, Fragment} from 'react';
 import More from "@para-ui/icons/More";
 import Button from '../Button';
+import Tooltip from '../Tooltip';
 import Popover from '../Popover';
 import AutoTips from '../AutoTips';
 import {$prefixCls} from '../GlobalContext/constant';
@@ -152,6 +153,24 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
             <div className="operate-btn-list">
                 {
                     arr.map((item: OperateBtnListProps, index: number) => {
+                        if (item.disabled) {
+                            return (
+                                <Tooltip
+                                    key={index}
+                                    disabled={true}
+                                    title={item.label || item.toolTipTitle}
+                                >
+                                    <div
+                                        className={handPopoverClass(item)}
+                                        key={index}
+                                        onClick={clickItem(item, index + showNum)}
+                                        style={style}
+                                    >
+                                        {item.label || item.toolTipTitle}
+                                    </div>
+                                </Tooltip>
+                            )
+                        }
                         return (
                             <div
                                 className={handPopoverClass(item)}
@@ -159,7 +178,7 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                                 onClick={clickItem(item, index + showNum)}
                                 style={style}
                             >
-                                <AutoTips>{item.label || item.toolTipTitle}</AutoTips>
+                                <AutoTips tipMaxWidth={'none'}>{item.label || item.toolTipTitle}</AutoTips>
                             </div>
                         )
                     })

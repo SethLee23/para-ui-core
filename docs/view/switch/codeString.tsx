@@ -10,7 +10,26 @@ const onChange = (checked: boolean) => {
     console.log(\`switch to \${checked}\`);
 };
 
-<Switch defaultChecked onChange={onChange}/>
+<Switch
+label={"标题"}
+labelTooltip={{ tooltip: "帮助提示" }}
+onChange={onChange}
+/>
+`;
+
+export const descOtherSwitch = `
+import Switch from '@para-ui/core/Switch';
+
+const onChange = (checked: boolean) => {
+    console.log(\`switch to \${checked}\`);
+};
+
+<Switch
+desc={"描述"}
+descPlacement={'end'}
+defaultChecked
+onChange={onChange}
+/>
 `;
 
 export const descSwitch = `
@@ -21,10 +40,11 @@ const onChange = (checked: boolean) => {
 };
 
 <Switch
-label={"标题"}
 desc={"描述"}
-labelTooltip={{ tooltip: "帮助提示" }}
-defaultChecked
+required
+descTooltip={{
+  tooltip: "帮助提示"
+}}
 onChange={onChange}
 />
 `;
@@ -37,43 +57,39 @@ const onChange = (checked: boolean) => {
 };
 
 <Switch
-label={"标题"}
 supText={"辅助文案"}
+desc={"描述"}
 labelTooltip={{ tooltip: "帮助提示" }}
-defaultChecked
 onChange={onChange}
 />
 `;
 
-export const disabledSwitch = `
+export const supButtonSwitch = `
 import Switch from '@para-ui/core/Switch';
 
-<Switch disabled/>
-<br/>
-<br/>
-<Switch disabled defaultChecked/>
+const onChange = (checked: boolean) => {
+    console.log(\`switch to \${checked}\`);
+};
+
+<Switch
+supText={<a href='www.baidu.com'>点击操作</a>}
+desc={"描述"}
+labelTooltip={{ tooltip: "帮助提示" }}
+onChange={onChange}
+/>
 `;
+
 
 export const switchWithLoading = `
 import Switch from '@para-ui/core/Switch';
 
-<Switch loading/>
-<br/>
-<br/>
-<Switch loading defaultChecked/>
-`;
-
-export const switchWithText = `
-import Switch from '@para-ui/core/Switch';
-
-<Switch defaultChecked label={'启用'}/>
-<Switch label={'禁用'}/>
+<Switch loadingTitle='正在执行中' loading  defaultChecked />
 `;
 
 export const switchWithHelp = `
 import Switch from '@para-ui/core/Switch';
 
-<Switch defaultChecked label={'启用'} labelTooltip={{tooltip: '帮助提示'}}/>
+<Switch label={'启用'} labelTooltip={{tooltip: '帮助提示'}}/>
 <Switch label={'禁用'}  disabled labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
 `;
 

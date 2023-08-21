@@ -24,8 +24,62 @@ const addressOptions = [
   {
     label: "福建",
     value: "fj",
+    children: [
+      {
+        label: "福州",
+        value: "fuzhou",
+        children: [
+          {
+            label: "马尾",
+            value: "mawei",
+          },
+        ],
+      },
+      {
+        label: "泉州",
+        value: "quanzhou",
+      },
+    ],
+  },
+  {
+    label: "浙江",
+    value: "zj",
+    children: [
+      {
+        label: "杭州",
+        value: "hangzhou",
+        children: [
+          {
+            label: "余杭",
+            value: "yuhang",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    label: "北京",
+    value: "bj",
+    children: [
+      {
+        label: "朝阳区",
+        value: "chaoyang",
+      },
+      {
+        label: "海淀区",
+        value: "haidian",
+        disabled: true,
+      },
+    ],
+  },
+];
+
+const addDisressOptions = [
+  {
+    label: "福建",
+    value: "fj",
     disabled: true,
-    disableTitle: "就是想禁用你",
+    disableTitle: "禁用原因提示",
     children: [
       {
         label: "福州",
@@ -159,18 +213,7 @@ const ParaCascader: FunctionComponent = () => {
           "带标题的级联选择器，对应的层级标题按照数组顺序会加载到对应层级的菜单里，如果对应层级的菜单没有标题，则传null，例如['省',null,'区']"
         }
       >
-        <Cascader options={addressOptions} optionsTitle={["省", "市", "区"]} />
-      </CodeBox>
-      <CodeBox
-        code={customJoinCascader}
-        title={"自定义分隔符和自定义箭头"}
-        description={"自定义分隔符和自定义箭头"}
-      >
-        <Cascader
-          options={addressOptions}
-          expandJoin=","
-          expandIcon={<Alipay />}
-        />
+        <Cascader options={addDisressOptions} optionsTitle={["省", "市", "区"]} />
       </CodeBox>
 
       <CodeBox
@@ -178,7 +221,7 @@ const ParaCascader: FunctionComponent = () => {
         title={"禁用状态"}
         description={"禁用状态的级联选择器"}
       >
-        <Cascader disabled options={addressOptions} />
+        <Cascader disabled disabledTooltip={{title:'禁用原因提示'}} options={addressOptions} />
       </CodeBox>
 
       <CodeBox
@@ -212,20 +255,6 @@ const ParaCascader: FunctionComponent = () => {
           onChange={onDownChange}
           value={downValue}
           changeOnSelect
-        />
-      </CodeBox>
-
-      <CodeBox
-        code={downChangeCascader}
-        title={"动态记载数据"}
-        description={
-          "动态记载数据,当前级联支持最大层级为三层，再多层级样式会出现问题"
-        }
-      >
-        <Cascader
-          options={options}
-          loadingIcon={<LoadingOutlined className={`loading-icon`} />}
-          loadData={loadData}
         />
       </CodeBox>
 

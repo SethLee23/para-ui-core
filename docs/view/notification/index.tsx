@@ -9,7 +9,8 @@ import {
     notificationWithIcon,
     customBtnNotifi,
     placementNotifi,
-    updatableNotifi
+    updatableNotifi,
+    notificationWithoutClose
 } from './codeString';
 import apiData, {configApiData} from './api';
 import './index.scss';
@@ -33,6 +34,15 @@ const ParaNotification: FunctionComponent = () => {
             description: 'This is the content of the notification.'
         });
     };
+
+    const openNotificationWithoutClose = (type: 'success' | 'warning' | 'error' | 'info') => {
+        Notification[type]({
+            message:  <div style={{fontWeight: 'normal'}}><span>系统正在删除您选择的内容，您可到【我的批量】中查看结果。</span><Button style={{ height: '28px', marginLeft: '24px' }} variant="outlined">前往查看</Button></div>,
+            style: { width: '620px', padding: '12px 20px' },
+            closeIcon: null,
+            duration: 0
+        });
+    }
 
     const openCustomNotification = () => {
         const key = `open${Date.now()}`;
@@ -81,6 +91,11 @@ const ParaNotification: FunctionComponent = () => {
                 <Button onClick={openNotification}>
                     Open the notification
                 </Button>
+            </CodeBox>
+            <CodeBox code={notificationWithoutClose} title={'不带关闭图标/自定义样式'} description={'不带关闭图标/自定义样式。'}>
+                <section className={'notification-code'}>
+                    <Button onClick={() => openNotificationWithoutClose('success')}>不带关闭图标/自定义样式</Button>
+                </section>
             </CodeBox>
             <CodeBox code={notificationWithIcon} title={'带有图标'} description={'通知提醒框左侧有图标。'}>
                 <section className={'notification-code'}>

@@ -33,7 +33,7 @@ function App(props: IProps) {
     // 路由路径
     const [router, setRouter] = React.useState<string>(window.location.hash.split('#')[1] || '');
     const [localeUI] = React.useState({
-        zh: {
+        /*zh: {
             Pagination: {
                 total: '共{total}条',
                 barPage: '条/页',
@@ -127,7 +127,7 @@ function App(props: IProps) {
             Transfer: {
                 left: '左侧',
                 right: '右侧',
-                searchPlaceholder: '请输入搜索内容'
+                searchPlaceholder: '请输入'
             },
             Cascader: {
                 placeholder: '请选择'
@@ -243,7 +243,7 @@ function App(props: IProps) {
             Transfer: {
                 left: 'Left',
                 right: 'Right',
-                searchPlaceholder: 'Please enter the search content'
+                searchPlaceholder: 'Please enter'
             },
             Cascader: {
                 placeholder: 'Please select'
@@ -260,7 +260,7 @@ function App(props: IProps) {
                 default: 'Restore default',
                 noData: 'There are currently no other attributes available'
             }
-        }
+        }*/
     })
 
     // 存储所选语言
