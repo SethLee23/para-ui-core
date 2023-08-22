@@ -12,9 +12,10 @@ import AutoTips from '../AutoTips';
 import Tooltip from '../Tooltip';
 import {ComboSelectProps, SelectedOptions, TreeNodeProps, SelectOpt} from './interface';
 import clsx from "clsx";
-import {getReplaceField, toArray, isRemoteLoad, getOverlaySize} from './utils';
+import {getReplaceField, toArray, isRemoteLoad, getOverlaySize, debounce} from './utils';
 import {DeepClone, ArrayToObject} from '@paraview/lib';
 import GlobalContext from "@para-ui/core/GlobalContext";
+import useGlobalProps from "../Hooks/useGlobalProps";
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import Label from "../Label";
@@ -60,6 +61,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         params,
         method = 'Get',
         showSearch = false,
+        realTimeSearch = false,
         error = false,
         hideErrorDom,
         helperText,
@@ -79,8 +81,9 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         getOptionLabel,
         dropdownMatchSelectWidth = true,
         getPopupContainer,
-        maxTagTextLength
-    } = props;
+        maxTagTextLength,
+        renderInputContent,
+    } = useGlobalProps<ComboSelectProps>(props, 'ComboSelect');
 
     const {
         language,
@@ -171,9 +174,18 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         onChange?.(newCheckList);
     };
 
+
+    /**
+    * @desc 搜索 - 防抖
+    */
+    const onRealTimeSearch = useMemo(() => debounce(async (val: string) => {
+        searchFn(val)
+    }, 400), [])
+
     //输入框
     const handleInputChange = (evt: React.ChangeEvent<HTMLInputElement>) => {
         setInputValue(evt.target.value);
+        realTimeSearch && onRealTimeSearch(evt.target.value)
     };
 
     //清空搜索值，重置搜索
@@ -184,18 +196,20 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
         setInRefresh(Math.random());
     };
 
+    const searchFn = (value?: string) => {
+        let input = value ?? inputValue;
+        if (!onSearch) {
+            searchKeyRef.current = input?.trim();
+            setInRefresh(Math.random());
+        } else {
+            onSearch(input);
+        }
+        if (isRemoteLoadRef.current)
+            setLoadKeys([]);
+    };
+
     //输入框回车搜索
     const handleEnterSearch = (evt: React.KeyboardEvent<HTMLInputElement> | null, type?: 'enter' | 'click') => {
-        const searchFn = () => {
-            if (!onSearch) {
-                searchKeyRef.current = inputValue?.trim();
-                setInRefresh(Math.random());
-            } else {
-                onSearch(inputValue);
-            }
-            if (isRemoteLoadRef.current)
-                setLoadKeys([]);
-        };
         if (type === 'click') {
             searchFn();
         } else if (evt) {
@@ -461,8 +475,15 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     //tag memo
     const tagMemo = useMemo(() => {
         if (!checkList?.length) return null;
+        // 自定义渲染输入框内容
+        if(renderInputContent) {
+            if (!checkable)  //单选
+                return renderInputContent(checkList[0]);
+            else
+                return renderInputContent(checkList);
+        }
         if (!checkable) { //单选
-            return <span className={'comboselect-single-content'}>{checkList[0]?.[outputTitle]}</span>;
+            return <span className={'comboselect-single-content'}><AutoTips>{checkList[0]?.[outputTitle]}</AutoTips></span>;
         }
         let realShowList: SelectedOptions = [...checkList]; //实际显示
         let overList: SelectedOptions = [];
@@ -562,7 +583,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                 {renderOverTag()}
             </>
         );
-    }, [checkList, onChange]);
+    }, [checkList, onChange, checkable]);
 
     //处理参数
     const getParams = useMemo(() => {
@@ -606,6 +627,8 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
                     radioDefaultValue={checkKeys[0]}
                     refresh={refresh ?? inRefresh}
                     autoSize={false}
+                    refreshInside={false}
+                    checkCount={false}
                 />
             </div>
         );
