@@ -110,6 +110,8 @@ export interface ComboSelectProps extends HelperTextDetailProps {
     checkable?: boolean; //单选、多选
     /**是否显示搜索*/
     showSearch?: boolean; // 显示搜索
+    /** 是否实时搜索 */
+    realTimeSearch?: boolean;
     /**参数处理回调*/
     paramsCallback?: (params: { [name: string]: any }) => any;
     /**路径字段*/
@@ -144,4 +146,6 @@ export interface ComboSelectProps extends HelperTextDetailProps {
     getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
     /** 最大显示的 tag 文本长度 */
     maxTagTextLength?: number;
+    /** 自定义渲染输入框内容 */
+    renderInputContent?: (options: SelectOpt | SelectOpt[]) => React.ReactNode;
 }
