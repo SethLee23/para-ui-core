@@ -38,19 +38,37 @@
 
   &.#{$rcPrefixCls}-tabs-top > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-ink-bar-animated,
   &.#{$rcPrefixCls}-tabs-bottom > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-ink-bar-animated,
-  &.#{$rcPrefixCls}-tabs-top > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-ink-bar-animated,
-  &.#{$rcPrefixCls}-tabs-bottom > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-ink-bar-animated {
+  &.#{$rcPrefixCls}-tabs-top
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-ink-bar-animated,
+  &.#{$rcPrefixCls}-tabs-bottom
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-ink-bar-animated {
     transition: width 0.3s, left 0.3s, right 0.3s;
   }
 
   &.#{$rcPrefixCls}-tabs-top > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::before,
   &.#{$rcPrefixCls}-tabs-bottom > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::before,
-  &.#{$rcPrefixCls}-tabs-top > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::before,
-  &.#{$rcPrefixCls}-tabs-bottom > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::before,
+  &.#{$rcPrefixCls}-tabs-top
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap::before,
+  &.#{$rcPrefixCls}-tabs-bottom
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap::before,
   &.#{$rcPrefixCls}-tabs-top > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::after,
   &.#{$rcPrefixCls}-tabs-bottom > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::after,
-  &.#{$rcPrefixCls}-tabs-top > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::after,
-  &.#{$rcPrefixCls}-tabs-bottom > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::after {
+  &.#{$rcPrefixCls}-tabs-top
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap::after,
+  &.#{$rcPrefixCls}-tabs-bottom
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap::after {
     top: 0;
     bottom: 0;
     width: 30px;
@@ -58,31 +76,63 @@
 
   &.#{$rcPrefixCls}-tabs-top > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::before,
   &.#{$rcPrefixCls}-tabs-bottom > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::before,
-  &.#{$rcPrefixCls}-tabs-top > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::before,
-  &.#{$rcPrefixCls}-tabs-bottom > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::before {
+  &.#{$rcPrefixCls}-tabs-top
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap::before,
+  &.#{$rcPrefixCls}-tabs-bottom
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap::before {
     left: 0;
     box-shadow: inset 10px 0 8px -8px rgba(0, 0, 0, 0.08);
   }
 
   &.#{$rcPrefixCls}-tabs-top > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::after,
   &.#{$rcPrefixCls}-tabs-bottom > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::after,
-  &.#{$rcPrefixCls}-tabs-top > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::after,
-  &.#{$rcPrefixCls}-tabs-bottom > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::after {
+  &.#{$rcPrefixCls}-tabs-top
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap::after,
+  &.#{$rcPrefixCls}-tabs-bottom
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap::after {
     right: 0;
     box-shadow: inset -10px 0 8px -8px rgba(0, 0, 0, 0.08);
   }
 
-  &.#{$rcPrefixCls}-tabs-top > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-left::before,
-  &.#{$rcPrefixCls}-tabs-bottom > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-left::before,
-  &.#{$rcPrefixCls}-tabs-top > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-left::before,
-  &.#{$rcPrefixCls}-tabs-bottom > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-left::before {
+  &.#{$rcPrefixCls}-tabs-top
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-left::before,
+  &.#{$rcPrefixCls}-tabs-bottom
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-left::before,
+  &.#{$rcPrefixCls}-tabs-top
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-left::before,
+  &.#{$rcPrefixCls}-tabs-bottom
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-left::before {
     opacity: 1;
   }
 
-  &.#{$rcPrefixCls}-tabs-top > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-right::after,
-  &.#{$rcPrefixCls}-tabs-bottom > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-right::after,
-  &.#{$rcPrefixCls}-tabs-top > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-right::after,
-  &.#{$rcPrefixCls}-tabs-bottom > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-right::after {
+  &.#{$rcPrefixCls}-tabs-top
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-right::after,
+  &.#{$rcPrefixCls}-tabs-bottom
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-right::after,
+  &.#{$rcPrefixCls}-tabs-top
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-right::after,
+  &.#{$rcPrefixCls}-tabs-bottom
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-right::after {
     opacity: 1;
   }
 
@@ -134,10 +184,24 @@
     text-align: center;
   }
 
-  &.#{$rcPrefixCls}-tabs-left > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab,
-  &.#{$rcPrefixCls}-tabs-right > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab,
-  &.#{$rcPrefixCls}-tabs-left > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab,
-  &.#{$rcPrefixCls}-tabs-right > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab {
+  &.#{$rcPrefixCls}-tabs-left
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab
+    + .#{$rcPrefixCls}-tabs-tab,
+  &.#{$rcPrefixCls}-tabs-right
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab
+    + .#{$rcPrefixCls}-tabs-tab,
+  &.#{$rcPrefixCls}-tabs-left
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab
+    + .#{$rcPrefixCls}-tabs-tab,
+  &.#{$rcPrefixCls}-tabs-right
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab
+    + .#{$rcPrefixCls}-tabs-tab {
     margin: 8px 0 0 0;
   }
 
@@ -150,12 +214,24 @@
 
   &.#{$rcPrefixCls}-tabs-left > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::before,
   &.#{$rcPrefixCls}-tabs-right > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::before,
-  &.#{$rcPrefixCls}-tabs-left > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::before,
-  &.#{$rcPrefixCls}-tabs-right > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::before,
+  &.#{$rcPrefixCls}-tabs-left
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap::before,
+  &.#{$rcPrefixCls}-tabs-right
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap::before,
   &.#{$rcPrefixCls}-tabs-left > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::after,
   &.#{$rcPrefixCls}-tabs-right > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::after,
-  &.#{$rcPrefixCls}-tabs-left > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::after,
-  &.#{$rcPrefixCls}-tabs-right > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::after {
+  &.#{$rcPrefixCls}-tabs-left
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap::after,
+  &.#{$rcPrefixCls}-tabs-right
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap::after {
     right: 0;
     left: 0;
     height: 30px;
@@ -163,31 +239,63 @@
 
   &.#{$rcPrefixCls}-tabs-left > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::before,
   &.#{$rcPrefixCls}-tabs-right > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::before,
-  &.#{$rcPrefixCls}-tabs-left > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::before,
-  &.#{$rcPrefixCls}-tabs-right > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::before {
+  &.#{$rcPrefixCls}-tabs-left
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap::before,
+  &.#{$rcPrefixCls}-tabs-right
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap::before {
     top: 0;
     box-shadow: inset 0 10px 8px -8px rgba(0, 0, 0, 0.08);
   }
 
   &.#{$rcPrefixCls}-tabs-left > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::after,
   &.#{$rcPrefixCls}-tabs-right > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::after,
-  &.#{$rcPrefixCls}-tabs-left > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::after,
-  &.#{$rcPrefixCls}-tabs-right > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap::after {
+  &.#{$rcPrefixCls}-tabs-left
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap::after,
+  &.#{$rcPrefixCls}-tabs-right
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap::after {
     bottom: 0;
     box-shadow: inset 0 -10px 8px -8px rgba(0, 0, 0, 0.08);
   }
 
-  &.#{$rcPrefixCls}-tabs-left > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-top::before,
-  &.#{$rcPrefixCls}-tabs-right > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-top::before,
-  &.#{$rcPrefixCls}-tabs-left > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-top::before,
-  &.#{$rcPrefixCls}-tabs-right > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-top::before {
+  &.#{$rcPrefixCls}-tabs-left
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-top::before,
+  &.#{$rcPrefixCls}-tabs-right
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-top::before,
+  &.#{$rcPrefixCls}-tabs-left
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-top::before,
+  &.#{$rcPrefixCls}-tabs-right
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-top::before {
     opacity: 1;
   }
 
-  &.#{$rcPrefixCls}-tabs-left > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-bottom::after,
-  &.#{$rcPrefixCls}-tabs-right > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-bottom::after,
-  &.#{$rcPrefixCls}-tabs-left > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-bottom::after,
-  &.#{$rcPrefixCls}-tabs-right > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-bottom::after {
+  &.#{$rcPrefixCls}-tabs-left
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-bottom::after,
+  &.#{$rcPrefixCls}-tabs-right
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-bottom::after,
+  &.#{$rcPrefixCls}-tabs-left
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-bottom::after,
+  &.#{$rcPrefixCls}-tabs-right
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-wrap.#{$rcPrefixCls}-tabs-nav-wrap-ping-bottom::after {
     opacity: 1;
   }
 
@@ -200,8 +308,14 @@
 
   &.#{$rcPrefixCls}-tabs-left > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-ink-bar-animated,
   &.#{$rcPrefixCls}-tabs-right > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-ink-bar-animated,
-  &.#{$rcPrefixCls}-tabs-left > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-ink-bar-animated,
-  &.#{$rcPrefixCls}-tabs-right > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-ink-bar-animated {
+  &.#{$rcPrefixCls}-tabs-left
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-ink-bar-animated,
+  &.#{$rcPrefixCls}-tabs-right
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-ink-bar-animated {
     transition: height 0.3s, top 0.3s;
   }
 
@@ -211,8 +325,14 @@
   &.#{$rcPrefixCls}-tabs-right > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-list,
   &.#{$rcPrefixCls}-tabs-left > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-operations,
   &.#{$rcPrefixCls}-tabs-right > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-operations,
-  &.#{$rcPrefixCls}-tabs-left > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-operations,
-  &.#{$rcPrefixCls}-tabs-right > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-operations {
+  &.#{$rcPrefixCls}-tabs-left
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-operations,
+  &.#{$rcPrefixCls}-tabs-right
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-operations {
     flex: 1 0 auto;
     flex-direction: column;
   }
@@ -228,8 +348,15 @@
     border-left: 1px solid #f0f0f0;
   }
 
-  &.#{$rcPrefixCls}-tabs-left > .#{$rcPrefixCls}-tabs-content-holder > .#{$rcPrefixCls}-tabs-content > .#{$rcPrefixCls}-tabs-tabpane,
-  &.#{$rcPrefixCls}-tabs-left > div > .#{$rcPrefixCls}-tabs-content-holder > .#{$rcPrefixCls}-tabs-content > .#{$rcPrefixCls}-tabs-tabpane {
+  &.#{$rcPrefixCls}-tabs-left
+    > .#{$rcPrefixCls}-tabs-content-holder
+    > .#{$rcPrefixCls}-tabs-content
+    > .#{$rcPrefixCls}-tabs-tabpane,
+  &.#{$rcPrefixCls}-tabs-left
+    > div
+    > .#{$rcPrefixCls}-tabs-content-holder
+    > .#{$rcPrefixCls}-tabs-content
+    > .#{$rcPrefixCls}-tabs-tabpane {
     padding-left: 24px;
   }
 
@@ -250,8 +377,15 @@
     border-right: 1px solid #f0f0f0;
   }
 
-  &.#{$rcPrefixCls}-tabs-right > .#{$rcPrefixCls}-tabs-content-holder > .#{$rcPrefixCls}-tabs-content > .#{$rcPrefixCls}-tabs-tabpane,
-  &.#{$rcPrefixCls}-tabs-right > div > .#{$rcPrefixCls}-tabs-content-holder > .#{$rcPrefixCls}-tabs-content > .#{$rcPrefixCls}-tabs-tabpane {
+  &.#{$rcPrefixCls}-tabs-right
+    > .#{$rcPrefixCls}-tabs-content-holder
+    > .#{$rcPrefixCls}-tabs-content
+    > .#{$rcPrefixCls}-tabs-tabpane,
+  &.#{$rcPrefixCls}-tabs-right
+    > div
+    > .#{$rcPrefixCls}-tabs-content-holder
+    > .#{$rcPrefixCls}-tabs-content
+    > .#{$rcPrefixCls}-tabs-tabpane {
     padding-right: 24px;
   }
 }
@@ -347,7 +481,7 @@
     transition: all 0.3s;
 
     svg {
-      color: inherit
+      color: inherit;
     }
   }
 
@@ -365,7 +499,6 @@
     background: transparent;
     cursor: not-allowed;
   }
-
 }
 
 .#{$rcPrefixCls}-tabs-slide-up-enter,

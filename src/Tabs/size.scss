@@ -14,10 +14,14 @@
   font-size: $medium;
 }
 
-.#{$prefixCls}-tabs-card.#{$prefixCls}-tabs-small > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab {
+.#{$prefixCls}-tabs-card.#{$prefixCls}-tabs-small
+  > .#{$rcPrefixCls}-tabs-nav
+  .#{$rcPrefixCls}-tabs-tab {
   padding: 6px 16px;
 }
 
-.#{$prefixCls}-tabs-card.#{$prefixCls}-tabs-large > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab {
+.#{$prefixCls}-tabs-card.#{$prefixCls}-tabs-large
+  > .#{$rcPrefixCls}-tabs-nav
+  .#{$rcPrefixCls}-tabs-tab {
   padding: 7px 16px 6px;
 }
