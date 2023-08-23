@@ -60,7 +60,6 @@ describe('TextField Component', () => {
                 <TextField
                     label="输入框"
                     placeholder="请输入用户名"
-                    disabled={true}
                     error={true}
                     helperText={'请输入'}
                 />
