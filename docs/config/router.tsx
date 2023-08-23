@@ -235,7 +235,8 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         {label: 'CopyText 复制文本', type: 'router', path: '/scene/copyText', component: lazy(() => import('../view/copyText'))},
         // 其它
         {label: '其它', type: 'level', path: '/other',},
-        {label: 'Loading 加载', type: 'router', path: '/other/loading', component: lazy(() => import('../view/loading'))}
+        {label: 'Loading 加载', type: 'router', path: '/other/loading', component: lazy(() => import('../view/loading'))},
+        {label: '国际化', type: 'router', path: '/locale', component: lazy(() => import('../view/locale'))},
     ];
 }
 
