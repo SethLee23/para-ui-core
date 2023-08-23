@@ -6,6 +6,8 @@ import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicTooltip, tooltipPlacement, tooltipArrow, tooltipArrowAtCenter, tooltipFollowCursor} from './codeString';
 import apiData from './api';
+import Badge from "../../components/badge";
+import Faq from "../../components/faq";
 import './index.scss';
 
 //toolTip
@@ -15,7 +17,8 @@ const ParaTooltip: FunctionComponent = () => {
 
     return (
         <div className={'paraui-toolTip-demo'}>
-            <Title name={'文字提示'}>代码演示</Title>
+            <Title name={'文字提示'} badge={<Badge content={'rc-tooltip'}
+                                               link={'https://www.npmjs.com/package/rc-tooltip'}/>}>代码演示</Title>
             <CodeBox code={basicTooltip} title={'基本'} description={'最简单的用法。'}>
                 <Tooltip title="文字提示">
                     <span>鼠标移入显示</span>
@@ -91,6 +94,20 @@ const ParaTooltip: FunctionComponent = () => {
                 </Tooltip>
             </CodeBox>
             <APITable data={apiData}/>
+            <Faq list={[
+                {
+                    question: '为何有时候 HOC 组件无法生效？',
+                    answer: (
+                        <>
+                            <p>请确保 <code>Tooltip</code> 的子元素能接受 <code>onMouseEnter</code>、<code>onMouseLeave</code>、<code>onPointerEnter</code>、<code>onPointerLeave</code>、<code>onFocus</code>、<code>onClick</code> 事件。
+                            </p>
+                            <p>解决方案： 请参考 <a href="https://github.com/react-component/tooltip/issues/224">这个
+                                issue</a> 和 <a href={'https://github.com/react-component/tooltip/issues/51'}>这个issue</a>
+                            </p>
+                        </>
+                    )
+                },
+            ]}/>
         </div>
     );
 };

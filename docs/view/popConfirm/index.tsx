@@ -6,7 +6,10 @@ import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import {basicPopConfirm, i18nPopConfirm, controlPopConfirm, popConfirmCode} from './codeString';
 import apiData from './api';
+import Badge from "../../components/badge";
+
 import './index.scss';
+
 
 //popConfirm
 const ParaPopConfirm: FunctionComponent = () => {
@@ -22,7 +25,7 @@ const ParaPopConfirm: FunctionComponent = () => {
 
     return (
         <div className={'paraui-popConfirm-demo'}>
-            <Title name={'气泡确认框'}>代码演示</Title>
+            <Title name={'气泡确认框'} badge={<Badge content={'rc-tooltip'} link={'https://www.npmjs.com/package/rc-tooltip'}/>}>代码演示</Title>
             <CodeBox code={basicPopConfirm} title={'基本'} description={'最简单用法。'}>
                 <PopConfirm
                     title={'are you sure to delete this task？'}
