@@ -152,7 +152,9 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         rowClassMapping,
         getPopupContainer,
         onSort,
-        onError
+        onError,
+        refreshInside = (props.url ? true : false),
+        checkCount = (props.check ? true : false),
     } = props;
     const intl = useFormatMessage('Table', localeJson);
     const dayNum: number = props.expirationTime ? (props.expirationTime === 0 ? 100000000 : props.expirationTime) : 7; // 过期天数
@@ -940,6 +942,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const changeRowsPerPage = (num: number | undefined) => {
         if (num !== undefined) handSize(num);
         handPage(1);
+        clearCheckValue();
     }
 
     /**
@@ -1258,10 +1261,17 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     rowsPerPage={sizeArrCom}
                     changePage={changePage}
                     changeRowsPerPage={changeRowsPerPage}
+                    refreshInside={refreshInside}
+                    checkCount={checkCount}
+                    onRefresh={() => setRefreshCom(Math.random())}
+                    selectStatus={headSelectStatus}
+                    selectAll={setAllCheck}
+                    checkNumber={Object.keys(checkJson).length}
                 />
             )
         )
-    }, [total, pageCom, sizeCom, sizeArrCom, pagination, loadMore, autoPagination, paginationType, flippingArrow])
+    }, [total, pageCom, sizeCom, sizeArrCom, pagination, loadMore, autoPagination, paginationType, flippingArrow, refreshInside,
+        checkCount, headSelectStatus, rowData, checkJson, disabledJson, totalDataJson])
 
     // 表格内容滚动
     const tableBoxScroll = (e: any) => {

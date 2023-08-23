@@ -36,7 +36,6 @@ export interface LabelTooltipProps {
         | 'top';
     /** 提示箭头 */
     arrow?: boolean;
-    onClick?: (e: React.MouseEvent<HTMLLabelElement>) => void;
 
     [name: string]: any;
 }
@@ -48,6 +47,7 @@ export interface LabelProps extends LabelTooltipProps {
     label?: ReactNode;
     /** 标题提示,可用来自定义 */
     labelSign?: ReactNode;
+    onClick?: (e: React.MouseEvent<HTMLLabelElement>) => void;
 
     [name: string]: any;
 }
@@ -65,7 +65,8 @@ const Label: FunctionComponent<LabelProps> = (props: LabelProps) => {
         placement,
         arrow,
         tooltipIcon,
-        onClick
+        onClick,
+        ...othersProps
     } = props;
 
     // 处理class
@@ -95,6 +96,7 @@ const Label: FunctionComponent<LabelProps> = (props: LabelProps) => {
                             placement={placement}
                             arrow={arrow}
                             className={helpClassName}
+                            {...othersProps}
                         >{tooltipIcon}</Help>}
                     </label>
                 )
@@ -107,6 +109,7 @@ const Label: FunctionComponent<LabelProps> = (props: LabelProps) => {
                         placement={placement}
                         arrow={arrow}
                         className={helpClassName}
+                        {...othersProps}
                     >
                         <label className={handClass()} style={style} onClick={onClickCom}>
                             <>{label}</>

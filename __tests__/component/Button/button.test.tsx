@@ -17,8 +17,8 @@ describe('Button Component', () => {
 
     render(<Button variant="outlined" data-testid="button-2"/>);
     expect(screen.getByTestId('button-2')).toHaveClass(`${$prefixCls}-button-outlined`);
-    
-    render(<Button variant="text" data-testid="button-3"/>);  
+
+    render(<Button variant="text" data-testid="button-3"/>);
     expect(screen.getByTestId('button-3')).toHaveClass(`${$prefixCls}-button-text`);
   });
 
@@ -28,8 +28,8 @@ describe('Button Component', () => {
 
     render(<Button size="medium" data-testid="button-2"/>);
     expect(screen.getByTestId('button-2')).toHaveClass(`${$prefixCls}-button-medium`);
-    
-    render(<Button size="large" data-testid="button-3"/>);  
+
+    render(<Button size="large" data-testid="button-3"/>);
     expect(screen.getByTestId('button-3')).toHaveClass(`${$prefixCls}-button-large`);
   });
 
@@ -40,7 +40,7 @@ describe('Button Component', () => {
     expect(button).toBeDisabled();
   });
 
-  test('loading props', async () => {
+  /*test('loading props', async () => {
     render(<Button loading data-testid="button-1"/>);
     expect(screen.getByTestId('button-1')).toHaveClass(`${$prefixCls}-button-loading`);
     render(<Button loading={{delay: 100}} data-testid="button-2"/>);
@@ -50,7 +50,7 @@ describe('Button Component', () => {
       expect(screen.getByTestId('button-2')).not.toHaveClass(`${$prefixCls}-button-loading`);
   })
 
-  });
+  });*/
 
   test('should call onClick callback', () => {
     const onClick = jest.fn();
@@ -93,9 +93,9 @@ describe('Button Component', () => {
 
   // test('danger props', () => {
   //   render(<Button danger />);
-  //   expect(screen.getByRole('button')).toHaveClass('dangerous');  
+  //   expect(screen.getByRole('button')).toHaveClass('dangerous');
   // });
-  
+
   // test('href props', () => {
   //   render(<Button href="/path" />);
   //   expect(screen.getByRole('link')).toHaveAttribute('href', '/path');

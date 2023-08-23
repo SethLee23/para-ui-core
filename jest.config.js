@@ -12,6 +12,7 @@ module.exports = {
   },
   transformIgnorePatterns: ["<rootDir>/node_modules/(?!@para-ui)/"],
   moduleFileExtensions: ["js", "jsx", "ts", "tsx"],
+  "timers": "fake"
 };
 
 // transformIgnorePatterns: ['<rootDir>/node_modules/(?!(<your-dependency>|@para-ui/icons)/)'],

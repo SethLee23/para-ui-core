@@ -49,7 +49,11 @@ function App(props: IProps) {
             Table: {
                 empty: '清空',
                 determine: '确定',
-                restoreDefault: '恢复默认'
+                restoreDefault: '恢复默认',
+                serial: '序号',
+                loadMore: '加载更多',
+                refresh: '刷新',
+                selectNum: '已选{num}项',
             },
             ComboSelect: {
                 searchPlaceholder: '请输入',
@@ -135,8 +139,11 @@ function App(props: IProps) {
                 selected: '已选中',
                 select: '请选择'
             },
+            MultiBox: {
+                add: '添 加',
+            },
             DynamicMultiBox: {
-                add: '新 增',
+                add: '添 加',
                 titleForm: '表单配置 (非必填项)',
                 default: '恢复默认',
                 noData: '暂无其他属性'
@@ -158,7 +165,11 @@ function App(props: IProps) {
             Table: {
                 empty: 'Empty',
                 determine: 'Ok',
-                restoreDefault: 'Restore default'
+                restoreDefault: 'Restore default',
+                serial: 'Sort',
+                loadMore: 'Load more',
+                refresh: 'Refresh',
+                selectNum: 'Selected {num} items',
             },
             ComboSelect: {
                 searchPlaceholder: 'Please enter',
@@ -239,6 +250,9 @@ function App(props: IProps) {
             },
             Button: {
                 moreActions: 'More actions'
+            },
+            MultiBox: {
+                add: 'Newly Added',
             },
             DynamicMultiBox: {
                 add: 'Newly Added',

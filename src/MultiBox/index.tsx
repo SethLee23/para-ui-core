@@ -4,7 +4,7 @@
  * @description 多值框
  */
 import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
-import TextField from '../TextField';
+import TextField, {TextFieldProps} from '../TextField';
 import Label, {LabelTooltipProps} from "../Label";
 import HelperText, {HelperTextDetailProps} from "../HelperText";
 import Delete from "@para-ui/icons/Delete";
@@ -60,6 +60,10 @@ export interface MultiBoxProps extends HelperTextDetailProps {
     fetchSuggestionsKey?: (val: string, cb: (data: any[]) => void) => void;
     /** 值索引匹配 */
     fetchSuggestionsValue?: (val: string, cb: (data: any[]) => void) => void;
+    /** 自定义键值Props */
+    keyOtherProps?: (index: number, val: string) => TextFieldProps;
+    /** 自定义值Props */
+    valueOtherProps?: (index: number, val: string) => TextFieldProps;
 
     [name: string]: any;
 }
@@ -84,7 +88,9 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
         replaceFields,
         onChange,
         fetchSuggestionsKey,
-        fetchSuggestionsValue
+        fetchSuggestionsValue,
+        keyOtherProps,
+        valueOtherProps
     } = props;
     const isError: boolean = helperText && typeof helperText === 'string' ? true : false;
     const isErrorArr: boolean = helperText instanceof Array;
@@ -187,6 +193,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
                     onChange={changeValue(replaceFieldsCom.key || '', index)}
                     fetchSuggestions={fetchSuggestionsKey ? fetchSuggestions('key') : undefined}
                     onSelect={selectValue(replaceFieldsCom.key || '', index)}
+                    {...(keyOtherProps && keyOtherProps(index, keyValue))}
                 />
                 {
                     separator && <span className={'multi-box-separator'}>{separator}</span>
@@ -201,6 +208,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
                     onChange={changeValue(replaceFieldsCom.value || '', index)}
                     fetchSuggestions={fetchSuggestionsValue ? fetchSuggestions('value') : undefined}
                     onSelect={selectValue(replaceFieldsCom.value || '', index)}
+                    {...(valueOtherProps && valueOtherProps(index, valValue))}
                 />
             </div>
         )

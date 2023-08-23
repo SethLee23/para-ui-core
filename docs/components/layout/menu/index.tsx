@@ -28,7 +28,7 @@ const Menu: FunctionComponent<Props> = (props: Props) => {
         if (searchValue) {
             for (let i = 0, l = menuList.length; i < l; i++) {
                 const item = menuList[i];
-                const labelBol: boolean = item.label.indexOf(searchValue) !== -1;
+                const labelBol: boolean = (item.label.toUpperCase()).indexOf(searchValue.toUpperCase()) !== -1;
                 /*let pathBol: boolean = false;
                 const path = item.path;
                 if (path) {

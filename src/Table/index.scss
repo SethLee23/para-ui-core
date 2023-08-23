@@ -561,7 +561,40 @@
     padding-right: 10px;
     display: flex;
     align-items: flex-end;
-    justify-content: flex-end
+
+    .table-pagination-right {
+      display: flex;
+      height: 32px;
+      align-items: center;
+      color: $T2;
+      line-height: 32px;
+      padding-left: 16px;
+
+      .all-select {
+        margin-left: 12px;
+      }
+
+      .line {
+        width: 1px;
+        height: 12px;
+        background-color: $A1;
+        margin: 0 12px;
+      }
+
+      .check-number {
+        width: 65px;
+        display: inline-block;
+      }
+    }
+
+    .table-pagination-com {
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .refresh-btn {
+      margin-left: 16px;
+    }
   }
 }
 
