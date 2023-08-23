@@ -45,3 +45,17 @@ export const getOverlaySize = (mode: string, isRemoteLoad: boolean = false, maxH
         return {height: `${maxHeight ?? height ?? 360}px`};
     }
 };
+
+// 实现一个防抖函数，debounce接受一个函数func和delay时间作为参数,返回一个防抖函数。使用泛型T保证返回防抖函数的类型与原func一致
+export function debounce<T extends (...args: any[]) => any>(
+    func: T,
+    delay: number
+  ) {
+    let timer: any;
+    return function (this: any, ...args: any[]) {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        func.apply(this, args);
+      }, delay);
+    } as T;
+  }
