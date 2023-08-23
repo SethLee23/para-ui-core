@@ -9,6 +9,7 @@ import {TableProps} from "../Table/interface";
 import {EmptyProps} from "../Empty";
 import {QueryingProps} from "../Querying";
 import {SelectorProps} from "../Selector/interface";
+import {ComboSelectProps} from "../ComboSelect/interface";
 
 interface ComponentsProps {
     Select?: Partial<SelectProps>;
@@ -17,6 +18,7 @@ interface ComponentsProps {
     Empty?: Partial<EmptyProps>;
     Querying?: Partial<QueryingProps>;
     Selector?: Partial<SelectorProps>;
+    ComboSelect?: Partial<ComboSelectProps>;
 
     [name: string]: any;
 }
