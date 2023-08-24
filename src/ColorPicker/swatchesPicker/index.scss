@@ -1,0 +1,14 @@
+@import "../../Styles/theme";
+
+.#{$prefixCls}-swatches-picker {
+  .swatches-picker {
+    box-shadow: 0px 2px 8px 0px #eaecf1 !important;
+    & > div > div {
+      box-shadow: unset;
+    }
+  }
+
+  & > div > div > div > div > div > div {
+    margin-right: 8px !important;
+  }
+}

@@ -1,0 +1,26 @@
+@import "../../Styles/theme";
+
+.#{$prefixCls}-compact-picker {
+  &>div>div{
+    box-shadow: unset !important;
+  }
+  .compact-picker {
+    width: 220px !important;
+    box-shadow: 0px 2px 8px 0px #eaecf1 !important;
+    & > div > span > div {
+      width: 14px !important;
+      height: 14px !important;
+      margin-right: 4px !important;
+      margin-bottom: 4px !important;
+      box-shadow: unset !important;
+      border: 1px solid rgba(29, 33, 38, 0.4);
+      & > div {
+        inset: 4px !important;
+        background: rgb(255, 255, 255) !important;
+      }
+      &[title="#FFFFFF"] > div {
+        background: rgb(000, 000, 000) !important;
+      }
+    }
+  }
+}
