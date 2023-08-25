@@ -6,14 +6,18 @@ import { $prefixCls } from "../../GlobalContext/constant";
 import './index.scss'
 
 interface IProps extends ChromePickerProps {
+    /** 类名 */
+    className?: string
 
 }
 const ChromePicker = (props: IProps) => {
+    const { className = '' } = props
 
     return (
         <div
             className={clsx(
-                `${$prefixCls}-chrome-picker`
+                `${$prefixCls}-chrome-picker`,
+                className
             )}
         >
             <RCPicker

@@ -7,14 +7,18 @@ import { colorCardList } from '../config';
 import './index.scss'
 
 interface IProps extends CompactPickerProps {
+    /** 类名 */
+    className?: string
 
 }
 const CompactPicker = (props: IProps) => {
+    const { className = '' } = props
 
     return (
         <div
             className={clsx(
-                `${$prefixCls}-compact-picker`
+                `${$prefixCls}-compact-picker`,
+                className
             )}
         >
             <RCPicker
