@@ -1,5 +1,10 @@
 import React from 'react';
-import {SketchPicker, ChromePicker, CompactPicker, SwatchesPicker} from 'react-color';
+import SwatchesPicker from './swatchesPicker';
+import CompactPicker from './compactPicker';
+import ChromePicker from './chromePicker';
+import SketchPicker from './sketchPicker';
+
+
 import './index.scss';
 
 //ColorPicker
