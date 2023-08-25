@@ -1,54 +1,7 @@
 import React, {useState} from 'react';
-import {render, screen, fireEvent, act} from '@testing-library/react';
+import {render, fireEvent} from '@testing-library/react';
 import Radio from '../../../src/Radio';
-import {RadioListProps} from "../../../src";
 import {$prefixCls} from '../../../src/GlobalContext/constant';
-
-const list: RadioListProps[] = [
-    {
-        label: '选项1',
-        name: '1',
-    },
-    {
-        label: '选项2',
-        name: '2'
-    },
-    {
-        label: '选项3',
-        name: '3'
-    }
-];
-
-const list1: RadioListProps[][] = [
-    [
-        {
-            label: '选项1',
-            name: '1',
-        },
-        {
-            label: '选项2',
-            name: '2'
-        },
-        {
-            label: '选项3',
-            name: '3'
-        }
-    ],
-    [
-        {
-            label: '选项11',
-            name: '11',
-        },
-        {
-            label: '选项21',
-            name: '21'
-        },
-        {
-            label: '选项31',
-            name: '31'
-        }
-    ]
-];
 
 describe('Radio Component', () => {
     it('Radio correctly', () => {

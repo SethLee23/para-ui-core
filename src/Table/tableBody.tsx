@@ -63,7 +63,8 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         beyondText,
         onClickRow,
         rowClassMapping,
-        tipMaxWidth
+        tipMaxWidth,
+        lineHeight
     } = props;
     const [expandableColSpan, setExpandableColSpan] = useState<number>(0); // 嵌套表格合并列数
     const [expandableRow, setExpandableRow] = useState<ExpandableRow>({}); // 当前哪行展开表格嵌套
@@ -523,6 +524,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                                 <TableRow
                                     key={row[rowKey]}
                                     className={str}
+                                    style={{height: lineHeight + 'px'}}
                                     onClick={(e: any) => {
                                         onClickRow && onClickRow(row, e)
                                     }}
@@ -554,7 +556,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         )
     }, [rowData, rowKey, disabledJson, checkJson, radio, radioValue, expandable, expandableRow, tableCell,
         headData, align, operate, expandableColSpan, selectCheck, selectRadio, disabledExpandJson,
-        onExpand, disabledArrStatus, showColumns, onClickRow, rowClassMapping, tipMaxWidth])
+        onExpand, disabledArrStatus, showColumns, onClickRow, rowClassMapping, tipMaxWidth, lineHeight])
 
     // 内容memo
     const TableBodyContentMemo = useMemo(() => {
@@ -568,7 +570,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         )
     }, [rowData, rowKey, disabledJson, checkJson, radio, radioValue, expandable, expandableRow, tableCell, headData, align,
         operate, expandableColSpan, selectCheck, selectRadio, loadMore, loadMoreRender, onClickMore, changePage, loadMoreUrl,
-        disabledExpandJson, onExpand, showMoreBtn, disabledArrStatus, showColumns, onClickRow, rowClassMapping, tipMaxWidth])
+        disabledExpandJson, onExpand, showMoreBtn, disabledArrStatus, showColumns, onClickRow, rowClassMapping, tipMaxWidth, lineHeight])
 
     // 处理内容
     const handContent = () => {
