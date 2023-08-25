@@ -3,10 +3,11 @@ import {render, fireEvent, act} from '@testing-library/react';
 import CollapseBox from "../../../src/CollapseBox";
 import Button from "../../../src/Button";
 import {$prefixCls} from '../../../src/GlobalContext/constant';
+import {sleep} from "../../utils";
 
 describe('CollapseBox Component', () => {
 
-    it('CollapseBox correctly', () => {
+    it('CollapseBox correctly', async () => {
         const Test = () => {
             const [open, setOpen] = useState<boolean>(false);
 
@@ -37,21 +38,16 @@ describe('CollapseBox Component', () => {
         jest.spyOn(collapseboxwrapper!, 'clientHeight', 'get').mockReturnValue(200);
         const hidden = document.querySelector(`.${$prefixCls}-collapse-box-hidden`);
         expect(hidden).toBeInTheDocument();
-        act(() => {
+        await act(async () => {
             const button = document.querySelector('button');
             fireEvent.click(button!);
-            setTimeout(() => {
-                const entered = document.querySelector(`.${$prefixCls}-collapse-box-entered`);
-                expect(entered).toBeInTheDocument();
-            }, 300)
-            jest.advanceTimersByTime(300);
+            await sleep(300);
+            const entered = document.querySelector(`.${$prefixCls}-collapse-box-entered`);
+            expect(entered).toBeInTheDocument();
             fireEvent.click(button!);
-            setTimeout(() => {
-                const hidden = document.querySelector(`.${$prefixCls}-collapse-box-hidden`);
-                expect(hidden).toBeInTheDocument();
-            }, 300)
-            jest.advanceTimersByTime(300);
+            await sleep(300);
+            const hidden = document.querySelector(`.${$prefixCls}-collapse-box-hidden`);
+            expect(hidden).toBeInTheDocument();
         })
-
     })
 })

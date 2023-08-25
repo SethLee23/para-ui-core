@@ -3,9 +3,10 @@ import {render, screen, fireEvent, act} from '@testing-library/react';
 import Menu from '../../../src/Menu';
 import Application from "@para-ui/icons/Application";
 import {$prefixCls} from '../../../src/GlobalContext/constant';
+import {sleep} from "../../utils";
 
 describe('Menu Component', () => {
-    it('Menu correctly', () => {
+    it('Menu correctly', async () => {
         let menuPath: string;
         let expansionBol: boolean = true;
         const Test = () => {
@@ -259,66 +260,49 @@ describe('Menu Component', () => {
         }
         const {container} = render(<Test />);
 
-        act(() => {
+        await act(async () => {
             const menuItemFirst = container.querySelector('.vertical-menu-list-box-srcoll > .vertical-menu-list-item:first-child')!;
             const menuItemClickDom = menuItemFirst.querySelector('a')!;
             fireEvent.click(menuItemClickDom);
             expect(menuPath!).toBe('/');
-            setTimeout(() => {
-                const menuItemTwo = container.querySelector('.vertical-menu-list-box-srcoll > .vertical-menu-list-item:nth-child(2) > .vertical-menu-list-item-content')!;
-                fireEvent.click(menuItemTwo);
-                setTimeout(() => {
-                    const collapseDom = container.querySelector('.vertical-menu-list-box-srcoll > .vertical-menu-list-item:nth-child(2) > .li-collapse')!;
-                    expect(!!collapseDom).toBe(true);
-                })
-                jest.advanceTimersByTime(300)
-            }, 300)
-            jest.advanceTimersByTime(300);
+            await sleep(300);
+            const menuItemTwo = container.querySelector('.vertical-menu-list-box-srcoll > .vertical-menu-list-item:nth-child(2) > .vertical-menu-list-item-content')!;
+            fireEvent.click(menuItemTwo);
+            await sleep(300);
+            const collapseDom = container.querySelector('.vertical-menu-list-box-srcoll > .vertical-menu-list-item:nth-child(2) > .li-collapse')!;
+            expect(!!collapseDom).toBe(true);
             const footerBtn = container.querySelector('.footer-expansion > .icon > svg')!;
             fireEvent.click(footerBtn);
             expect(expansionBol).toBe(false);
-            setTimeout(() => {
-                const shrinkDom = container.querySelector('.menu-logo-shrink')!;
-                expect(!!shrinkDom).toBe(true);
-                const menuItemShrinkFirst = container.querySelector('.vertical-menu-list-box-srcoll > .vertical-menu-list-item-shrink:first-child')!;
-                fireEvent.mouseOver(menuItemShrinkFirst);
-                setTimeout(() => {
-                    fireEvent.mouseLeave(menuItemShrinkFirst);
-                });
-                jest.advanceTimersByTime(300)
-                const menuItemShrinkTwo = container.querySelector('.vertical-menu-list-box-srcoll > .vertical-menu-list-item-shrink:nth-child(3)')!;
-                fireEvent.mouseOver(menuItemShrinkTwo);
-                setTimeout(() => {
-                    const content = document.querySelector('.menu-item-popper-content')!;
-                    fireEvent.mouseLeave(content);
-                }, 300)
-                jest.advanceTimersByTime(300);
-                fireEvent.mouseOver(menuItemShrinkTwo);
-                setTimeout(() => {
-                    const itemDom1: any = screen.getByText('按钮1');
-                    fireEvent.mouseOver(itemDom1.parentNode.parentNode)
-                    setTimeout(() => {
-                        const itemDom11: any = screen.getByText('按钮1-1');
-                        fireEvent.mouseOver(itemDom11.parentNode.parentNode);
-                    }, 300)
-                    jest.advanceTimersByTime(300);
-                    setTimeout(() => {
-                        const itemDom: any = screen.getByText('按钮2');
-                        expect(!!itemDom).toBe(true);
-                        fireEvent.click(itemDom.parentNode.parentNode);
-                        fireEvent.mouseEnter(itemDom.parentNode.parentNode);
-                        expect(menuPath).toBe("/button2");
-                        const menuItemShrinkFirst = container.querySelector('.vertical-menu-list-box-srcoll > .vertical-menu-list-item-shrink:first-child')!;
-                        fireEvent.click(menuItemShrinkFirst)
-                        expect(menuPath).toBe("/");
-                    }, 300);
-                    jest.advanceTimersByTime(300);
-                }, 300)
-                jest.advanceTimersByTime(300);
-            }, 300)
-            jest.advanceTimersByTime(300);
-        })
-        act(() => {
+            await sleep(300);
+            const shrinkDom = container.querySelector('.menu-logo-shrink')!;
+            expect(!!shrinkDom).toBe(true);
+            const menuItemShrinkFirst = container.querySelector('.vertical-menu-list-box-srcoll > .vertical-menu-list-item-shrink:first-child')!;
+            fireEvent.mouseOver(menuItemShrinkFirst);
+            await sleep(300);
+            fireEvent.mouseLeave(menuItemShrinkFirst);
+            const menuItemShrinkTwo = container.querySelector('.vertical-menu-list-box-srcoll > .vertical-menu-list-item-shrink:nth-child(3)')!;
+            fireEvent.mouseOver(menuItemShrinkTwo);
+            await sleep(300);
+            const content = document.querySelector('.menu-item-popper-content')!;
+            fireEvent.mouseLeave(content);
+            fireEvent.mouseOver(menuItemShrinkTwo);
+            await sleep(300);
+            const itemDom1: any = screen.getByText('按钮1');
+            fireEvent.mouseOver(itemDom1.parentNode.parentNode)
+            await sleep(300);
+            const itemDom11: any = screen.getByText('按钮1-1');
+            fireEvent.mouseOver(itemDom11.parentNode.parentNode);
+            await sleep(300);
+            const itemDom: any = screen.getByText('按钮2');
+            expect(!!itemDom).toBe(true);
+            fireEvent.click(itemDom.parentNode.parentNode);
+            fireEvent.mouseEnter(itemDom.parentNode.parentNode);
+            expect(menuPath).toBe("/button2");
+            const menuItemShrinkFirst1 = container.querySelector('.vertical-menu-list-box-srcoll > .vertical-menu-list-item-shrink:first-child')!;
+            fireEvent.click(menuItemShrinkFirst1)
+            expect(menuPath).toBe("/");
+            // 滚动条
             let flag = true;
             const menuBox = container.querySelector('.vertical-menu-list')!;
             const scrollDom = container.querySelector('.vertical-menu-list-box-srcoll')!;
@@ -338,21 +322,17 @@ describe('Menu Component', () => {
                 }
             });
             fireEvent.wheel(menuBox, {deltaY: 100});
-            setTimeout(() => {
-                const scrollTop = container.querySelector('.scroll-top')!;
-                expect(!!scrollTop).toBe(true);
-                const scrollTopBtn = container.querySelector('span')!;
-                fireEvent.click(scrollTopBtn);
-                fireEvent.wheel(menuBox, {deltaY: -100});
-                setTimeout(() => {
-                    const scrollBottom = container.querySelector('.scroll-bottom')!;
-                    expect(!!scrollBottom).toBe(true);
-                }, 300)
-                jest.advanceTimersByTime(300);
-                flag = false;
-                fireEvent.wheel(menuBox, {deltaY: -100});
-            }, 300)
-            jest.advanceTimersByTime(300);
+            await sleep(300);
+            const scrollTop = container.querySelector('.scroll-top')!;
+            expect(!!scrollTop).toBe(true);
+            const scrollTopBtn = container.querySelector('span')!;
+            fireEvent.click(scrollTopBtn);
+            fireEvent.wheel(menuBox, {deltaY: -100});
+            await sleep(300);
+            const scrollBottom = container.querySelector('.scroll-bottom')!;
+            expect(!!scrollBottom).toBe(true);
+            flag = false;
+            fireEvent.wheel(menuBox, {deltaY: -100});
         })
     })
     it('Menu correctly', () => {

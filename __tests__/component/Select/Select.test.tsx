@@ -3,6 +3,7 @@ import {render, screen, fireEvent, act} from '@testing-library/react';
 import Select from '../../../src/Select';
 import CloseIcon from "@para-ui/icons/Close";
 import {$prefixCls} from '../../../src/GlobalContext/constant';
+import {sleep} from "../../utils";
 
 const list: any[] = [
     {
@@ -249,7 +250,7 @@ describe('Select Component', () => {
         fireEvent.click(clearDom);
         expect(val).toBe('');
     });
-    it('Select search', () => {
+    it('Select search', async () => {
         let val = '';
         const Test = () => {
             const [valueRadio, setValueRadio] = useState<any>('');
@@ -270,28 +271,24 @@ describe('Select Component', () => {
             )
         }
         const {container} = render(<Test />);
-        act(() => {
+        await act(async () => {
             const selectContent = container.querySelector(`.select-content`)!;
             fireEvent.click(selectContent);
-            setTimeout(() => {
-                const inputDom = document.querySelector(`.select-popover-search input`)!;
-                fireEvent.change(inputDom, {target: {value: '1'}});
-                setTimeout(() => {
-                    fireEvent.keyDown(inputDom, {keyCode: 13});
-                    // 模拟键盘向下
-                    fireEvent.keyDown(document, {keyCode: 40});
-                    // 模拟键盘向上
-                    fireEvent.keyDown(document, {keyCode: 38});
-                    // 模拟键盘回车
-                    fireEvent.keyDown(document, {keyCode: 13});
-                    expect(val).toBe('选项三4-1');
-                }, 300)
-                jest.advanceTimersByTime(300)
-            }, 300)
-            jest.advanceTimersByTime(300)
+            await sleep(300);
+            const inputDom = document.querySelector(`.select-popover-search input`)!;
+            fireEvent.change(inputDom, {target: {value: '1'}});
+            await sleep(300);
+            fireEvent.keyDown(inputDom, {keyCode: 13});
+            // 模拟键盘向下
+            fireEvent.keyDown(document, {keyCode: 40});
+            // 模拟键盘向上
+            fireEvent.keyDown(document, {keyCode: 38});
+            // 模拟键盘回车
+            fireEvent.keyDown(document, {keyCode: 13});
+            expect(val).toBe('选项三4-1');
         })
     });
-    it('Select search fetchSuggestions', () => {
+    it('Select search fetchSuggestions', async () => {
         let val = '';
         const Test = () => {
             const [valueRadio, setValueRadio] = useState<any>('');
@@ -315,28 +312,24 @@ describe('Select Component', () => {
             )
         }
         const {container} = render(<Test />);
-        act(() => {
+        await act(async () => {
             const selectContent = container.querySelector(`.select-content`)!;
             fireEvent.click(selectContent);
-            setTimeout(() => {
-                const inputDom = document.querySelector(`.select-popover-search input`)!;
-                fireEvent.change(inputDom, {target: {value: '1'}});
-                setTimeout(() => {
-                    fireEvent.keyDown(inputDom, {keyCode: 13});
-                    // 模拟键盘向下
-                    fireEvent.keyDown(document, {keyCode: 40});
-                    // 模拟键盘向上
-                    fireEvent.keyDown(document, {keyCode: 38});
-                    // 模拟键盘回车
-                    fireEvent.keyDown(document, {keyCode: 13});
-                    expect(val).toBe('选项三4-1');
-                }, 300)
-                jest.advanceTimersByTime(300)
-            }, 300)
-            jest.advanceTimersByTime(300)
+            await sleep(300);
+            const inputDom = document.querySelector(`.select-popover-search input`)!;
+            fireEvent.change(inputDom, {target: {value: '1'}});
+            await sleep(300);
+            fireEvent.keyDown(inputDom, {keyCode: 13});
+            // 模拟键盘向下
+            fireEvent.keyDown(document, {keyCode: 40});
+            // 模拟键盘向上
+            fireEvent.keyDown(document, {keyCode: 38});
+            // 模拟键盘回车
+            fireEvent.keyDown(document, {keyCode: 13});
+            expect(val).toBe('选项三4-1');
         })
     });
-    it('Select radio onchange', () => {
+    it('Select radio onchange', async () => {
         let val = '';
         const Test = () => {
             const [valueRadio, setValueRadio] = useState<any>('');
@@ -356,29 +349,25 @@ describe('Select Component', () => {
             )
         }
         const {container} = render(<Test />);
-        act(() => {
+        await act(async () => {
             const selectContent = container.querySelector(`.select-content`)!;
             fireEvent.click(selectContent);
-            setTimeout(() => {
-                // 模拟键盘向下
-                fireEvent.keyDown(document, {keyCode: 40});
-                // 模拟键盘向上
-                fireEvent.keyDown(document, {keyCode: 38});
-                // 模拟键盘回车
-                fireEvent.keyDown(document, {keyCode: 13});
-                expect(val).toBe('选项三4-1');
-                setTimeout(() => {
-                    const popoverList = document.querySelector(`.select-popover-list`)!;
-                    const itemFirst = popoverList.querySelector(`.select-popover-list-item:first-child`)!;
-                    fireEvent.mouseEnter(itemFirst);
-                    fireEvent.mouseLeave(itemFirst);
-                }, 300)
-                jest.advanceTimersByTime(300);
-            }, 300)
-            jest.advanceTimersByTime(300);
+            await sleep(300);
+            // 模拟键盘向下
+            fireEvent.keyDown(document, {keyCode: 40});
+            // 模拟键盘向上
+            fireEvent.keyDown(document, {keyCode: 38});
+            // 模拟键盘回车
+            fireEvent.keyDown(document, {keyCode: 13});
+            expect(val).toBe('选项三4-1');
+            await sleep(300);
+            const popoverList = document.querySelector(`.select-popover-list`)!;
+            const itemFirst = popoverList.querySelector(`.select-popover-list-item:first-child`)!;
+            fireEvent.mouseEnter(itemFirst);
+            fireEvent.mouseLeave(itemFirst);
         })
     })
-    it('Select check onchange', () => {
+    it('Select check onchange', async () => {
         let val: string[] = [];
         const Test = () => {
             const [valueCheck, setValueCheck] = useState<string[]>([]);
@@ -398,22 +387,20 @@ describe('Select Component', () => {
             )
         }
         const {container} = render(<Test />);
-        act(() => {
+        await act(async () => {
             const selectContent = container.querySelector(`.select-content`)!;
             fireEvent.click(selectContent);
-            setTimeout(() => {
-                // 模拟键盘向下
-                fireEvent.keyDown(document, {keyCode: 40});
-                // 模拟键盘向上
-                fireEvent.keyDown(document, {keyCode: 38});
-                // 模拟键盘回车
-                fireEvent.keyDown(document, {keyCode: 13});
-                expect(JSON.stringify(val)).toBe('["选项三4-1"]');
-            }, 300)
-            jest.advanceTimersByTime(300);
+            await sleep(300);
+            // 模拟键盘向下
+            fireEvent.keyDown(document, {keyCode: 40});
+            // 模拟键盘向上
+            fireEvent.keyDown(document, {keyCode: 38});
+            // 模拟键盘回车
+            fireEvent.keyDown(document, {keyCode: 13});
+            expect(JSON.stringify(val)).toBe('["选项三4-1"]');
         })
     })
-    it('Select check more', () => {
+    it('Select check more', async () => {
         let val: string[] = [];
         const Test = () => {
             const [valueCheck, setValueCheck] = useState<string[]>(['casd434']);
@@ -434,42 +421,36 @@ describe('Select Component', () => {
             )
         }
         const {container} = render(<Test />);
-        act(() => {
+        await act(async () => {
             const selectContent = container.querySelector(`.select-content`)!;
             fireEvent.click(selectContent);
-            setTimeout(() => {
-                const checkDom = document.querySelector(`.check-select-content`)!;
-                Object.defineProperty(checkDom, 'scrollHeight', {value: 60});
-                Object.defineProperty(checkDom, 'clientHeight', {value: 30});
-                fireEvent.keyDown(document, {keyCode: 40});
-                fireEvent.keyDown(document, {keyCode: 13});
-                fireEvent.keyDown(document, {keyCode: 40});
-                fireEvent.keyDown(document, {keyCode: 40});
-                fireEvent.keyDown(document, {keyCode: 13});
-                window.dispatchEvent(new Event('resize'));
-                setTimeout(() => {
-                    const checkMore = container.querySelector('.check-select-content-item-more')!;
-                    expect(!!checkMore).toBe(true);
-                    fireEvent.click(checkMore);
-                    setTimeout(() => {
-                        const moreFirst = document.querySelector('.select-more-content > .select-more-content-item:nth-child(2)')!;
-                        const svg = moreFirst.querySelector('svg')!;
-                        fireEvent.click(svg);
-                        expect(JSON.stringify(val)).toBe("[\"casd434\",\"选项三4-1\"]");
-                        const dom = document.querySelector(`.${$prefixCls}-select-allow-clear`);
-                        expect(!!dom).toBe(true);
-                        const clearDom = container.querySelector('.clean-up-icon')!;
-                        fireEvent.click(clearDom);
-                        expect(JSON.stringify(val)).toBe("[\"casd434\"]");
-                    }, 300)
-                    jest.advanceTimersByTime(300);
-                }, 300)
-                jest.advanceTimersByTime(300)
-            }, 300)
-            jest.advanceTimersByTime(300);
+            await sleep(300);
+            const checkDom = document.querySelector(`.check-select-content`)!;
+            Object.defineProperty(checkDom, 'scrollHeight', {value: 60});
+            Object.defineProperty(checkDom, 'clientHeight', {value: 30});
+            fireEvent.keyDown(document, {keyCode: 40});
+            fireEvent.keyDown(document, {keyCode: 13});
+            fireEvent.keyDown(document, {keyCode: 40});
+            fireEvent.keyDown(document, {keyCode: 40});
+            fireEvent.keyDown(document, {keyCode: 13});
+            window.dispatchEvent(new Event('resize'));
+            await sleep(300);
+            const checkMore = container.querySelector('.check-select-content-item-more')!;
+            expect(!!checkMore).toBe(true);
+            fireEvent.click(checkMore);
+            await sleep(300);
+            const moreFirst = document.querySelector('.select-more-content > .select-more-content-item:nth-child(2)')!;
+            const svg = moreFirst.querySelector('svg')!;
+            fireEvent.click(svg);
+            expect(JSON.stringify(val)).toBe("[\"casd434\",\"选项三4-1\"]");
+            const dom = document.querySelector(`.${$prefixCls}-select-allow-clear`);
+            expect(!!dom).toBe(true);
+            const clearDom = container.querySelector('.clean-up-icon')!;
+            fireEvent.click(clearDom);
+            expect(JSON.stringify(val)).toBe("[\"casd434\"]");
         })
     })
-    it('Select custom content radio', () => {
+    it('Select custom content radio', async () => {
         const Test = () => {
             return (
                 <Select
@@ -480,21 +461,19 @@ describe('Select Component', () => {
             )
         }
         const {container} = render(<Test />);
-        act(() => {
+        await act(async () => {
             const selectContent = container.querySelector(`.select-content`)!;
             fireEvent.click(selectContent);
-            setTimeout(() => {
-                // 模拟键盘向下
-                fireEvent.keyDown(document, {keyCode: 40});
-                // 模拟键盘向上
-                fireEvent.keyDown(document, {keyCode: 38});
-                // 模拟键盘回车
-                fireEvent.keyDown(document, {keyCode: 13});
-            }, 300)
-            jest.advanceTimersByTime(300);
+            await sleep(300);
+            // 模拟键盘向下
+            fireEvent.keyDown(document, {keyCode: 40});
+            // 模拟键盘向上
+            fireEvent.keyDown(document, {keyCode: 38});
+            // 模拟键盘回车
+            fireEvent.keyDown(document, {keyCode: 13});
         })
     })
-    it('Select custom content check', () => {
+    it('Select custom content check', async () => {
         const Test = () => {
             return (
                 <Select
@@ -523,18 +502,16 @@ describe('Select Component', () => {
             )
         }
         const {container} = render(<Test />);
-        act(() => {
+        await act(async () => {
             const selectContent = container.querySelector(`.select-content`)!;
             fireEvent.click(selectContent);
-            setTimeout(() => {
-                // 模拟键盘向下
-                fireEvent.keyDown(document, {keyCode: 40});
-                // 模拟键盘向上
-                fireEvent.keyDown(document, {keyCode: 38});
-                // 模拟键盘回车
-                fireEvent.keyDown(document, {keyCode: 13});
-            }, 300)
-            jest.advanceTimersByTime(300);
+            await sleep(300);
+            // 模拟键盘向下
+            fireEvent.keyDown(document, {keyCode: 40});
+            // 模拟键盘向上
+            fireEvent.keyDown(document, {keyCode: 38});
+            // 模拟键盘回车
+            fireEvent.keyDown(document, {keyCode: 13});
         })
     })
 });

@@ -8,9 +8,10 @@ import Voice from "@para-ui/icons/Remind";
 import Quit from "@para-ui/icons/Off";
 import {MenuListProps} from "../../../src/PageHeader/interface";
 import Application from "@para-ui/icons/Application";
+import {sleep} from "../../utils";
 
 describe('PageHeader Component', () => {
-    it('PageHeader correctly', () => {
+    it('PageHeader correctly', async () => {
         let menuPath: string;
         let selfcareBol: boolean = false;
         let helpBol: boolean = false;
@@ -222,48 +223,38 @@ describe('PageHeader Component', () => {
         const userDom = container.querySelector('.logo')!;
         fireEvent.click(userDom);
         expect(userBol).toBe(true);
-        act(() => {
+        await act(async () => {
             const languageBtn = container.querySelector('.language-item')!;
             fireEvent.mouseOver(languageBtn);
-            setTimeout(() => {
-                const menuItem = document.querySelector('.menu-popover-item:first-child')!;
-                fireEvent.click(menuItem);
-                expect(language!).toBe('zh');
-            }, 300)
-            jest.advanceTimersByTime(300);
+            await sleep(300);
+            const menuItem = document.querySelector('.menu-popover-item:first-child')!;
+            fireEvent.click(menuItem);
+            expect(language!).toBe('zh');
             const menuFirst = container.querySelector('a:first-child')!;
             fireEvent.click(menuFirst);
             expect(menuPath!).toBe('/');
             const menuListItem = container.querySelector('.menu-box > div > .horizontal-menu-list-item:nth-child(2)')!;
             fireEvent.mouseOver(menuListItem);
-            setTimeout(() => {
-                const popoverItemDom = document.querySelector('.menu-item-popper-content .menu-item-popper-content-item:last-child')!;
-                fireEvent.mouseOver(popoverItemDom);
-                const btnDom = popoverItemDom.querySelector('.menu-item-popper-content-item-content')!;
-                fireEvent.click(btnDom);
-                expect(menuPath).toBe('/button2');
-            }, 300)
-            jest.advanceTimersByTime(300)
-        })
-        act(() => {
+            await sleep(300);
+            const popoverItemDom = document.querySelector('.menu-item-popper-content .menu-item-popper-content-item:last-child')!;
+            fireEvent.mouseOver(popoverItemDom);
+            const btnDom = popoverItemDom.querySelector('.menu-item-popper-content-item-content')!;
+            fireEvent.click(btnDom);
+            expect(menuPath).toBe('/button2');
             const menuBox = container.querySelector('.horizontal-menu-list')!;
             Object.defineProperty(menuBox, 'scrollHeight', {value: 400});
             Object.defineProperty(menuBox, 'clientHeight', {value: 300});
             window.dispatchEvent(new Event('resize'));
-            setTimeout(() => {
-                const more: any = container.querySelector('svg[data-name=More]')!;
-                expect(more).toBeInTheDocument();
-                fireEvent.mouseOver(more?.parentNode?.parentNode);
-                setTimeout(() => {
-                    const menuLabel = screen.getByText('菜单');
-                    expect(!!menuLabel).toBe(true);
-                }, 300)
-                jest.advanceTimersByTime(300);
-            }, 300)
-            jest.advanceTimersByTime(300);
+            await sleep(300);
+            const more: any = container.querySelector('svg[data-name=More]')!;
+            expect(more).toBeInTheDocument();
+            fireEvent.mouseOver(more?.parentNode?.parentNode);
+            await sleep(300);
+            const menuLabel = screen.getByText('菜单');
+            expect(!!menuLabel).toBe(true);
         })
     })
-    it('PageHeader simple', () => {
+    it('PageHeader simple', async () => {
         let userLable: string;
         const Test = () => {
             const [selectLang, setSelectLang] = useState<string>('zh');
@@ -376,19 +367,15 @@ describe('PageHeader Component', () => {
         }
         const {container} = render(<Test />)
         const userDom = container.querySelector('.logo')!;
-        act(() => {
+        await act(async () => {
             fireEvent.mouseOver(userDom);
-            setTimeout(() => {
-                const menuItem = document.querySelector('.menu-popover-item:first-child')!;
-                fireEvent.mouseOver(menuItem);
-                setTimeout(() => {
-                    const menuItemChild: any = screen.getByText('个人信息2')!;
-                    fireEvent.click(menuItemChild.parentNode);
-                    expect(userLable).toBe('user2');
-                }, 300)
-                jest.advanceTimersByTime(300);
-            }, 300)
-            jest.advanceTimersByTime(300);
+            await sleep(300);
+            const menuItem = document.querySelector('.menu-popover-item:first-child')!;
+            fireEvent.mouseOver(menuItem);
+            await sleep(300);
+            const menuItemChild: any = screen.getByText('个人信息2')!;
+            fireEvent.click(menuItemChild.parentNode);
+            expect(userLable).toBe('user2');
         })
     })
 });

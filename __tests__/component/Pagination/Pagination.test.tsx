@@ -1,7 +1,8 @@
 import React from 'react';
-import {render, screen, fireEvent, act} from '@testing-library/react';
+import {render, fireEvent, act} from '@testing-library/react';
 import Pagination from '../../../src/Pagination';
 import {$prefixCls} from '../../../src/GlobalContext/constant';
+import {sleep} from "../../utils";
 
 describe('Pagination Component', () => {
     it('Minimalism', () => {
@@ -38,7 +39,7 @@ describe('Pagination Component', () => {
         fireEvent.click(selectItem);
         expect(pageRow).toBe(20);
     })
-    it('multifunctional', () => {
+    it('multifunctional', async () => {
         let page: number | undefined;
         let pageRow: number | undefined;
         const Test = () => {
@@ -89,7 +90,7 @@ describe('Pagination Component', () => {
         fireEvent.change(inputDom, {target: {value: 0}});
         fireEvent.keyUp(inputDom, {keyCode: 13});
         expect(page).toBe(1);
-        act(() => {
+        await act(async () => {
             const refDom = container.querySelector(`.${$prefixCls}-pagination`)!;
             Object.defineProperty(refDom, 'offsetTop', {value: 100});
             const skipDom = container.querySelector('.skip-page-memo')!;
@@ -102,14 +103,12 @@ describe('Pagination Component', () => {
             });
             Object.defineProperty(skipDom, 'offsetTop', {value: 130});
             window.dispatchEvent(new Event('resize'));
-            setTimeout(() => {
-                const btnList = container.querySelector('.pagination-btn-content')!;
-                expect(btnList).toBeInTheDocument();
-            }, 500)
-            jest.advanceTimersByTime(500)
+            await sleep(500);
+            const btnList = container.querySelector('.pagination-btn-content')!;
+            expect(btnList).toBeInTheDocument();
         })
     })
-    it('multifunctional autoType', () => {
+    it('multifunctional autoType', async () => {
         let page: number | undefined;
         let pageRow: number | undefined;
         const Test = () => {
@@ -135,18 +134,16 @@ describe('Pagination Component', () => {
             )
         }
         const {container} = render(<Test />);
-        act(() => {
+        await act(async () => {
             const refDom = container.querySelector(`.${$prefixCls}-pagination`)!;
             Object.defineProperty(refDom, 'offsetTop', {value: 100});
             const skipDom = container.querySelector('.skip-page-memo')!;
             Object.defineProperty(refDom, 'querySelector', {value: () => skipDom});
             Object.defineProperty(skipDom, 'offsetTop', {value: 130});
             window.dispatchEvent(new Event('resize'));
-            setTimeout(() => {
-                const btnList = container.querySelector('.pagination-btn-content')!;
-                expect(btnList).not.toBeInTheDocument();
-            }, 300)
-            jest.advanceTimersByTime(300)
+            await sleep(300);
+            const btnList = container.querySelector('.pagination-btn-content')!;
+            expect(btnList).not.toBeInTheDocument();
         })
     })
     it('custom', () => {
