@@ -3,13 +3,14 @@
  * @date 2022/5/30 上午9:59
  * @description tabs
  */
-import React, { FC, ReactNode } from 'react';
+import React, { useState, useEffect, FC, ReactNode } from 'react';
 import RcTabs, { TabPane, TabsProps as RcTabsProps, TabPaneProps } from 'rc-tabs';
 import { EditableConfig } from 'rc-tabs/lib/interface';
 import More from '@para-ui/icons/More';
 import Plus from '@para-ui/icons/Plus';
 import Close from '@para-ui/icons/Close';
 import PopConfirm, { PopConfirmProps } from '../PopConfirm';
+import Radio from '../Radio';
 import Help, { HelpProps } from '../Help';
 import clsx from 'clsx';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
@@ -65,6 +66,14 @@ export interface TabsProps extends Omit<RcTabsProps, 'editable'> {
   data?: TabProps[];
   /** 选中的 value*/
   value?: any;
+  /** 是否开启单选 */
+  radio?: boolean;
+  /** 单选值 */
+  radioValue?: any;
+  /** 默认单选值 */
+  defaultRadioValue?: any;
+  /** 单选值切换的回调 */
+  onRadioChange?: (radioValue: any) => void;
   /** 新增按钮回调 showAdd 为 true 时有效*/
   onAdd?: (e?: React.MouseEvent) => void;
   /** 切换标签页的回调 */
@@ -101,11 +110,24 @@ export const Tabs: FC<TabsProps> = (props) => {
     children,
     value,
     activeKey,
+    radio,
+    radioValue,
+    defaultRadioValue,
+    onRadioChange,
     ...restProps
   } = props;
   const intl = useFormatMessage('Tabs', localeJson);
   const prefixCls = `${$prefixCls}-tabs`;
   const inType = type ?? mode;
+
+  const [radioValueCom, setRadioValueCom] = useState<any>(defaultRadioValue);
+  useEffect(() => {
+    radioValue !== undefined && setRadioValueCom(radioValue);
+  }, [radioValue]);
+  const onRadioChangeCom = (val: any) => {
+    radioValue === undefined && setRadioValueCom(val);
+    onRadioChange?.(val);
+  };
 
   let inEditable: EditableConfig | undefined;
   //可编辑标签
@@ -164,16 +186,21 @@ export const Tabs: FC<TabsProps> = (props) => {
   //渲染tab
   const renderTab = () => {
     if (!data?.length) return children;
+    const showRadio = mode === 'card-container' && radio;
     return data.map((item: TabProps) => {
       let { label, content, value, showHelp, helpProps, ...restTabProps } = item;
-      const labelNode = showHelp ? (
-        <span className={`${$rcPrefixCls}-tabs-tab-help`}>
-          <Help {...helpProps} title={helpProps?.title ?? ''} />
-          {label}
-        </span>
-      ) : (
-        label
-      );
+      const labelNode =
+        showHelp || showRadio ? (
+          <span className={`${$rcPrefixCls}-tabs-tab-help`}>
+            {showRadio && (
+              <Radio checked={radioValueCom === value} onChange={() => onRadioChangeCom(value)} />
+            )}
+            {label}
+            {showHelp && <Help {...helpProps} title={helpProps?.title ?? ''} />}
+          </span>
+        ) : (
+          label
+        );
 
       return (
         <TabPane {...restTabProps} tab={labelNode} key={value} closeIcon={renderCloseIcon(item)}>
