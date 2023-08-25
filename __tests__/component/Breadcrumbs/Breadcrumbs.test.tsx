@@ -1,7 +1,8 @@
 import React from 'react';
-import {render, screen, fireEvent, act, within} from '@testing-library/react';
+import {render, screen, fireEvent, act} from '@testing-library/react';
 import Breadcrumbs, {listOptions} from '../../../src/Breadcrumbs';
 import {$prefixCls} from "../../../src/GlobalContext/constant";
+import {sleep} from "../../utils";
 
 const list: listOptions[] = [
     {
@@ -22,7 +23,7 @@ const list: listOptions[] = [
 ];
 
 describe('Breadcrumbs Component', () => {
-    it('Breadcrumbs correctly', () => {
+    it('Breadcrumbs correctly', async () => {
         let menuItem: listOptions | undefined;
         const Test = () => {
             const clickItem = (item: listOptions) => {
@@ -40,7 +41,7 @@ describe('Breadcrumbs Component', () => {
         const backBtn = container.querySelector('.breadcrumbs-back-content')!;
         fireEvent.click(backBtn);
         expect(menuItem?.label).toBe('四级菜单');
-        act(() => {
+        await act(async () => {
             let flag = true;
             const refDom = container.querySelector(`.${$prefixCls}-breadcrumbs`)!;
             const listDom = container.querySelector(`.breadcrumbs-list`)!;
@@ -54,18 +55,14 @@ describe('Breadcrumbs Component', () => {
             Object.defineProperty(listDom, 'clientWidth', {value: 200});
             Object.defineProperty(backDom, 'clientWidth', {value: 50});
             window.dispatchEvent(new Event('resize'));
-            setTimeout(() => {
-                const moreDom = container.querySelector('.breadcrumbs-item-more');
-                expect(moreDom).not.toBeInTheDocument();
-            }, 300)
-            jest.advanceTimersByTime(300)
+            await sleep(300);
+            const moreDom = container.querySelector('.breadcrumbs-item-more');
+            expect(moreDom).not.toBeInTheDocument();
             flag = false;
             window.dispatchEvent(new Event('resize'));
-            setTimeout(() => {
-                const moreDom1 = container.querySelector('.breadcrumbs-item-more');
-                expect(moreDom1).toBeInTheDocument();
-            }, 300)
-            jest.advanceTimersByTime(300)
+            await sleep(300);
+            const moreDom1 = container.querySelector('.breadcrumbs-item-more');
+            expect(moreDom1).toBeInTheDocument();
         })
     })
     it('Breadcrumbs isBack', () => {

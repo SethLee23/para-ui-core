@@ -1,6 +1,7 @@
 import React from 'react';
 import {render, screen, fireEvent, act} from '@testing-library/react';
 import AutoTips, {AutoTipsMultiline} from '../../../src/AutoTips';
+import {sleep} from "../../utils";
 
 export function isTooltipOpen() {
     const tooltipEle = document.querySelector('.component-tooltip');
@@ -9,7 +10,8 @@ export function isTooltipOpen() {
 
 describe('AutoTips Component', () => {
     test('renders correctly', () => {
-        render(<AutoTips arrow={true} className={'my-component'} style={{fontSize: '12px'}} interactive={false}>Test Content</AutoTips>);
+        render(<AutoTips arrow={true} className={'my-component'} style={{fontSize: '12px'}}
+            interactive={false}>Test Content</AutoTips>);
         const component = screen.getByText(/Test Content/);
         expect(component).toBeInTheDocument();
     });
@@ -28,28 +30,11 @@ describe('AutoTips Component', () => {
             const myComponentElement = document.querySelector('#my-component .auto-tips-content');
             fireEvent.mouseOver(myComponentElement!);
 
-            /*await waitFor(() => {
-                console.log(isTooltipOpen(), 1)
-                expect(isTooltipOpen()).toBeTruthy();
-            }, );
-
+            await sleep(300);
+            expect(isTooltipOpen()).toBeTruthy();
             fireEvent.mouseOut(myComponentElement!);
-            await waitFor(() => {
-                console.log(isTooltipOpen(), 2)
-                expect(isTooltipOpen()).toBeFalsy();
-            });*/
-
-            setTimeout(() => {
-                expect(isTooltipOpen()).toBeTruthy();
-            }, 300)
-
-            jest.advanceTimersByTime(300);
-
-            fireEvent.mouseOut(myComponentElement!);
-            setTimeout(() => {
-                expect(isTooltipOpen()).toBeFalsy();
-            }, 300)
-            jest.advanceTimersByTime(300);
+            await sleep(300);
+            expect(isTooltipOpen()).toBeFalsy();
         })
     });
 
@@ -65,7 +50,7 @@ describe('AutoTips Component', () => {
     });
 
     test('Changes to Tooltip Multiline Text During Mouse Hover', async () => {
-        act(() => {
+        await act(async () => {
             render(
                 <div style={{width: '100px'}} id="my-component">
                     <AutoTipsMultiline
@@ -74,21 +59,13 @@ describe('AutoTips Component', () => {
             );
             Object.defineProperty(HTMLSpanElement.prototype, 'offsetWidth', {value: 12});
             Object.defineProperty(document.querySelector('#my-component > div'), 'clientWidth', {value: 100});
-
             const myComponentElement = document.querySelector('#my-component .auto-tips-multiline-content-box');
             fireEvent.mouseOver(myComponentElement!);
-
-            setTimeout(() => {
-                expect(isTooltipOpen()).toBeTruthy();
-            }, 300)
-
-            jest.advanceTimersByTime(300);
-
+            await sleep(300);
+            expect(isTooltipOpen()).toBeTruthy();
             fireEvent.mouseOut(myComponentElement!);
-            setTimeout(() => {
-                expect(isTooltipOpen()).toBeFalsy();
-            }, 300)
-            jest.advanceTimersByTime(300);
+            await sleep(300)
+            expect(isTooltipOpen()).toBeFalsy();
         })
     });
 });

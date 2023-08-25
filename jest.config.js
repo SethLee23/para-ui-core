@@ -11,8 +11,7 @@ module.exports = {
     "^.+\\.(js|jsx)$": "babel-jest",
   },
   transformIgnorePatterns: ["<rootDir>/node_modules/(?!@para-ui)/"],
-  moduleFileExtensions: ["js", "jsx", "ts", "tsx"],
-  "timers": "fake"
+  moduleFileExtensions: ["js", "jsx", "ts", "tsx"]
 };
 
 // transformIgnorePatterns: ['<rootDir>/node_modules/(?!(<your-dependency>|@para-ui/icons)/)'],

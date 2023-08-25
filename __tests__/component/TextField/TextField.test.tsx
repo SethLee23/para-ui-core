@@ -2,6 +2,7 @@ import React, {useState} from 'react';
 import {render, screen, fireEvent, act} from '@testing-library/react';
 import TextField from '../../../src/TextField';
 import {$prefixCls} from '../../../src/GlobalContext/constant';
+import {sleep} from "../../utils";
 
 describe('TextField Component', () => {
     it('TextField correctly', () => {
@@ -206,7 +207,7 @@ describe('TextField Component', () => {
         fireEvent.change(inputDom, {target: {value: '123'}});
         expect(val).toBe('123');
     })
-    it('TextField search', () => {
+    it('TextField search', async () => {
         let val: string = '';
         const arr: any = [
             {
@@ -261,20 +262,18 @@ describe('TextField Component', () => {
             )
         }
         render(<Test />);
-        act(() => {
+        await act(async () => {
             const inputDom = document.querySelector('input')!;
             fireEvent.focus(inputDom);
             fireEvent.change(inputDom, {target: {value: ''}});
-            setTimeout(() => {
-                // 模拟键盘向下
-                fireEvent.keyDown(inputDom, {keyCode: 40});
-                // 模拟键盘向上
-                fireEvent.keyDown(inputDom, {keyCode: 38});
-                // 模拟键盘回车
-                fireEvent.keyDown(inputDom, {keyCode: 13});
-                expect(val).toBe('789');
-            }, 300)
-            jest.advanceTimersByTime(300);
+            await sleep(300);
+            // 模拟键盘向下
+            fireEvent.keyDown(inputDom, {keyCode: 40});
+            // 模拟键盘向上
+            fireEvent.keyDown(inputDom, {keyCode: 38});
+            // 模拟键盘回车
+            fireEvent.keyDown(inputDom, {keyCode: 13});
+            expect(val).toBe('789');
         })
     })
     it('TextField limitLength', () => {

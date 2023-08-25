@@ -1,10 +1,10 @@
 import React, {useState} from 'react';
 import {render, screen, fireEvent, act} from '@testing-library/react';
 import SelectInput from '../../../src/SelectInput';
-import {$prefixCls} from '../../../src/GlobalContext/constant';
+import {sleep} from "../../utils";
 
 describe('SelectInput Component', () => {
-    it('SelectInput radio correctly', () => {
+    it('SelectInput radio correctly', async () => {
         let valCom: string = '';
         const Test = () => {
             const [valueRadio1, setValueRadio1] = useState<string>('');
@@ -26,19 +26,17 @@ describe('SelectInput Component', () => {
             )
         }
         const {container} = render(<Test />);
-        act(() => {
+        await act(async () => {
             const selectContent = container.querySelector(`.select-content`)!;
             fireEvent.click(selectContent);
             const inputDom = document.querySelector(`.radio-search-outside`)!;
             fireEvent.change(inputDom, {target: {value: '123'}});
-            setTimeout(() => {
-                fireEvent.keyDown(inputDom, {keyCode: 13});
-                expect(valCom).toBe('123');
-            }, 300)
-            jest.advanceTimersByTime(300)
+            await sleep(300);
+            fireEvent.keyDown(inputDom, {keyCode: 13});
+            expect(valCom).toBe('123');
         })
     })
-    it('SelectInput check correctly', () => {
+    it('SelectInput check correctly', async () => {
         let valCom: string[] = [];
         const Test = () => {
             const [valueCheck1, setValueCheck1] = useState<string[]>([]);
@@ -60,16 +58,14 @@ describe('SelectInput Component', () => {
             )
         }
         const {container} = render(<Test />);
-        act(() => {
+        await act(async () => {
             const selectContent = container.querySelector(`.select-content`)!;
             fireEvent.click(selectContent);
             const inputDom = container.querySelector(`.check-search-outside`)!;
             fireEvent.change(inputDom, {target: {value: '123'}});
-            setTimeout(() => {
-                fireEvent.keyDown(inputDom, {keyCode: 13});
-                expect(JSON.stringify(valCom)).toBe(JSON.stringify(['123']));
-            }, 300)
-            jest.advanceTimersByTime(300)
+            await sleep(300);
+            fireEvent.keyDown(inputDom, {keyCode: 13});
+            expect(JSON.stringify(valCom)).toBe(JSON.stringify(['123']));
         })
     })
 });
