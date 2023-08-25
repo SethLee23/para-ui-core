@@ -7,13 +7,15 @@ import { colorCardSketchList } from '../config';
 import './index.scss'
 
 interface IProps extends SketchPickerProps {
+    /** 类名 */
+    className?: string
     // 显示清除按钮
     clear?: boolean
     // 清除回调
     onClear?: () => void
 }
 const SketchPicker = (props: IProps) => {
-    const { onChange, clear, onClear } = props
+    const { onChange, clear, onClear, className = '' } = props
     // 容器节点
     const wrapperRef: any = useRef(null);
 
@@ -47,7 +49,8 @@ const SketchPicker = (props: IProps) => {
         <div
             ref={wrapperRef}
             className={clsx(
-                `${$prefixCls}-sketch-picker`
+                `${$prefixCls}-sketch-picker`,
+                className
             )}
         >
             <RCPicker

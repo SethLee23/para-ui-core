@@ -6,14 +6,18 @@ import { $prefixCls } from "../../GlobalContext/constant";
 import './index.scss'
 
 interface IProps extends SwatchesPickerProps {
+    /** 类名 */
+    className?: string
 
 }
 const SwatchesPicker = (props: IProps) => {
+    const { className = '' } = props
 
     return (
         <div
             className={clsx(
-                `${$prefixCls}-swatches-picker`
+                `${$prefixCls}-swatches-picker`,
+                className
             )}
         >
             <RCPicker
