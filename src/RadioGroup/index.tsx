@@ -53,7 +53,7 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
     const {
         className = '',
         style,
-        label = '',
+        label,
         labelTooltip,
         spacing = '40px',
         itemWidth,
@@ -108,7 +108,6 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
                 />
             )
         }
-        return null;
     }
 
     /**
