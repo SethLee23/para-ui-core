@@ -39,16 +39,12 @@ export interface TooltipProps extends Partial<Omit<RcTooltipProps, 'children'>> 
   className?: string;
   /** 位置 */
   placement?: TooltipPlacement;
-  /** 箭头是否指向目标元素中心 */
-  arrowPointAtCenter?: boolean;
   /** 被遮挡时自动调整位置 */
   autoAdjustOverflow?: boolean;
   /** 渲染容器 */
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
   /** 子节点 */
   children?: React.ReactNode;
-  /** 是否显示箭头 */
-  arrow?: boolean;
   /** 控制浮层是否显示 */
   open?: boolean;
   /** 跟随光标移动 */

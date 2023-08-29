@@ -43,14 +43,8 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
 
   //tooltip 弹出位置
   const getTooltipPlacements = () => {
-    const { builtinPlacements, arrowPointAtCenter, autoAdjustOverflow } = props;
-    return (
-      builtinPlacements ||
-      getPlacements({
-        arrowPointAtCenter,
-        autoAdjustOverflow,
-      })
-    );
+    const { builtinPlacements, autoAdjustOverflow } = props;
+    return builtinPlacements || getPlacements({ autoAdjustOverflow });
   };
 
   // 动态设置动画点
@@ -119,11 +113,7 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
     tempVisible = false;
   }
   //overlayCls
-  const overlayCls = clsx(
-    !isPopover && `${$prefixCls}-tooltip`,
-    overlayClassName,
-    !props.arrow && `${$prefixCls}-tooltip-hide-arrow`
-  );
+  const overlayCls = clsx(!isPopover && `${$prefixCls}-tooltip`, overlayClassName);
   const mergeOverlayStyle: React.CSSProperties = { ...overlayStyle };
   if (maxWidth) {
     mergeOverlayStyle.maxWidth = maxWidth;
@@ -145,9 +135,7 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
       onPopupAlign={onPopupAlign}
       overlayStyle={mergeOverlayStyle}
       overlayInnerStyle={overlayInnerStyle}
-      arrowContent={
-        props.arrow ? <span className={`${$rcPrefixCls}-tooltip-arrow-content`} /> : null
-      }
+      arrowContent={null}
       motion={{
         motionName: `${$rcPrefixCls}-tooltip-zoom-big-fast`,
         motionDeadline: 1000,
@@ -167,14 +155,13 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
 Tooltip.displayName = 'Tooltip';
 
 Tooltip.defaultProps = {
-  placement: 'top',
+  placement: 'topLeft',
   mouseEnterDelay: 0.1,
   mouseLeaveDelay: 0.1,
-  arrowPointAtCenter: false,
   autoAdjustOverflow: true,
-  arrow: true,
   defaultVisible: false,
   followCursor: false,
+  maxWidth: 500,
 };
 
 export type { TooltipProps };

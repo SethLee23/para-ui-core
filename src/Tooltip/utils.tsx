@@ -26,10 +26,8 @@ interface AdjustOverflow {
 
 //位置配置项
 interface PlacementsConfig {
-  arrowWidth?: number;
   horizontalArrowShift?: number;
   verticalArrowShift?: number;
-  arrowPointAtCenter?: boolean;
   autoAdjustOverflow?: boolean | AdjustOverflow;
 }
 
@@ -46,13 +44,7 @@ function getOverflowOptions(autoAdjustOverflow?: boolean | AdjustOverflow) {
 
 //tooltip placement
 export default function getPlacements(config: PlacementsConfig) {
-  const {
-    arrowWidth = 4,
-    horizontalArrowShift = 16,
-    verticalArrowShift = 8,
-    autoAdjustOverflow,
-    arrowPointAtCenter,
-  } = config;
+  const { horizontalArrowShift = 16, verticalArrowShift = 8, autoAdjustOverflow } = config;
   const placementMap: BuildInPlacements = {
     left: {
       points: ['cr', 'cl'],
@@ -72,50 +64,43 @@ export default function getPlacements(config: PlacementsConfig) {
     },
     topLeft: {
       points: ['bl', 'tc'],
-      offset: [-(horizontalArrowShift + arrowWidth), -8],
+      offset: [-horizontalArrowShift, -8],
     },
     leftTop: {
       points: ['tr', 'cl'],
-      offset: [-8, -(verticalArrowShift + arrowWidth)],
+      offset: [-8, -verticalArrowShift],
     },
     topRight: {
       points: ['br', 'tc'],
-      offset: [horizontalArrowShift + arrowWidth, -8],
+      offset: [horizontalArrowShift, -8],
     },
     rightTop: {
       points: ['tl', 'cr'],
-      offset: [8, -(verticalArrowShift + arrowWidth)],
+      offset: [8, -verticalArrowShift],
     },
     bottomRight: {
       points: ['tr', 'bc'],
-      offset: [horizontalArrowShift + arrowWidth, 8],
+      offset: [horizontalArrowShift, 8],
     },
     rightBottom: {
       points: ['bl', 'cr'],
-      offset: [8, verticalArrowShift + arrowWidth],
+      offset: [8, verticalArrowShift],
     },
     bottomLeft: {
       points: ['tl', 'bc'],
-      offset: [-(horizontalArrowShift + arrowWidth), 8],
+      offset: [-horizontalArrowShift, 8],
     },
     leftBottom: {
       points: ['br', 'cl'],
-      offset: [-8, verticalArrowShift + arrowWidth],
+      offset: [-8, verticalArrowShift],
     },
   };
   Object.keys(placementMap).forEach((key) => {
-    placementMap[key] = arrowPointAtCenter
-      ? {
-          ...placementMap[key],
-          overflow: getOverflowOptions(autoAdjustOverflow),
-          targetOffset,
-        }
-      : {
-          ...placements[key],
-          offset: getAlignOffset(key as any).offset,
-          overflow: getOverflowOptions(autoAdjustOverflow),
-        };
-
+    placementMap[key] = {
+      ...placements[key],
+      offset: getAlignOffset(key as any).offset,
+      overflow: getOverflowOptions(autoAdjustOverflow),
+    };
     placementMap[key].ignoreShake = true;
   });
   return placementMap;
