@@ -45,7 +45,7 @@ export interface CheckboxProps {
 export const Checkbox: FunctionComponent<CheckboxProps> = (props: CheckboxProps) => {
     const {
         className = '',
-        label = '',
+        label,
         labelTooltip,
         size = 'large',
         disabled = false,
