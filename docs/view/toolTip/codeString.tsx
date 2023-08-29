@@ -66,32 +66,11 @@ const buttonWidth = 70;
 </div>
 `;
 
-export const tooltipArrow = `
-import Tooltip from '@para-ui/core/Tooltip';
-
-<Tooltip title={'文字提示'} arrow={false}>
-    <span>no arrow</span>
-</Tooltip>
-`;
-
-export const tooltipArrowAtCenter = `
-import Tooltip from '@para-ui/core/Tooltip';
-
-<Tooltip placement="topLeft" title="文字提示">
-    <Button variant='outlined'>边缘对齐</Button>
-</Tooltip>
-<Tooltip placement="topLeft" title="文字提示" arrowPointAtCenter>
-    <Button variant='outlined'>箭头指向中心</Button>
-</Tooltip>
-`;
-
 export const tooltipFollowCursor = `
 import Tooltip from '@para-ui/core/Tooltip';
 
-<Tooltip title="文字提示" followCursor={true} arrow={false}>
+<Tooltip title="文字提示" followCursor={true}>
     <div style={{width: '200px', height: '100px', backgroundColor: 'rgb(248, 249, 251)'}}>
     </div>
 </Tooltip>
 `;
-
-

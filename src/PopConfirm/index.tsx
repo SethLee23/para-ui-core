@@ -52,9 +52,9 @@ export interface PopConfirmProps {
   cancelButtonProps?: ButtonProps;
   /** 确认按钮展示高危样式，不再接受okButtonProps控制样式 */
   okButtonDanger?: boolean;
-  /** 确认按钮倒计时状态，倒计时时按钮为禁用，倒计时完成后解除禁用 */
+  /** 确认按钮倒计时状态，倒计时进行时按钮为禁用，倒计时完成后解除禁用 */
   countdown?: boolean;
-  /** 倒计时时长（单位是s），okButtonCountdown启用后生效，默认5s */
+  /** 倒计时时长（单位是s），countdown启用后生效，默认5s */
   countdownTime?: number;
   /** 位置*/
   placement?: TooltipProps['placement'];
@@ -74,7 +74,7 @@ export interface PopConfirmProps {
   actions?: ReactNode;
   /** 关闭回调*/
   onClose?: () => void;
-  /** 倒计时完成回调*/
+  /** 倒计时完成回调 */
   onCountdownFinish?: () => void;
   /** 浮层渲染容器，默认body */
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
