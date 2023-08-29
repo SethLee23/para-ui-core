@@ -3,55 +3,131 @@
  * @date 2022/8/11 2:54 PM
  * @description 标题
  */
-import React, {FC, ReactNode} from 'react';
-import clsx from 'clsx';
-import {$prefixCls} from "../GlobalContext/constant";
-import './index.scss';
+import React, { FC, ReactNode } from "react";
+import clsx from "clsx";
+import { $prefixCls } from "../GlobalContext/constant";
+import Help from "../Help";
+import Collapse from "../Collapse";
+import "./index.scss";
+
+const { Panel } = Collapse;
 
 //标题属性
 export interface TitleProps {
-    /** 标题 **/
-    title: ReactNode;
-    /** 副标题 **/
-    subTitle?: ReactNode;
-    /** 图标 **/
-    icon?: ReactNode;
-    /** 链接 **/
-    link?: {
-        href: string;
-        text: ReactNode;
-        target?: string;
-        onClick?: React.MouseEventHandler<HTMLElement>;
-    };
-    /** 尺寸，仅在 icon 存在时有效 **/
-    size?: 'small' | 'medium' | 'large';
-    /** cls */
-    className?: string;
-    /** style */
-    style?: React.CSSProperties;
+  /** 标题 **/
+  title: ReactNode;
+  /**
+   * 标题帮保住提示
+   */
+  titleTooltip?: ReactNode;
+  /** 帮组提示方向 */
+  placement?:
+    | "bottom-end"
+    | "bottom-start"
+    | "bottom"
+    | "left-end"
+    | "left-start"
+    | "left"
+    | "right-end"
+    | "right-start"
+    | "right"
+    | "top-end"
+    | "top-start"
+    | "top";
+  /** 提示箭头 */
+  arrow?: boolean;
+  /** 提示信息icon */
+  titoleTooltipIcon?: ReactNode;
+  /** 折叠内容 */
+  collapseContent?: ReactNode;
+  /** 副标题 **/
+  subTitle?: ReactNode;
+  /** 图标 **/
+  icon?: ReactNode;
+  /** 链接 **/
+  link?: {
+    href: string;
+    text: ReactNode;
+    target?: string;
+    onClick?: React.MouseEventHandler<HTMLElement>;
+  };
+  /** 尺寸，仅在 icon 存在时有效 **/
+  size?: "small" | "medium" | "large";
+  /** cls */
+  className?: string;
+  /** style */
+  style?: React.CSSProperties;
 }
 
 //标题
 export const Title: FC<TitleProps> = (props) => {
-    const {title, subTitle, icon, link, size = 'medium', className, style} = props;
+  const {
+    title,
+    subTitle,
+    collapseContent,
+    icon,
+    link,
+    size = "medium",
+    className,
+    titleTooltip,
+    titoleTooltipIcon,
+    placement,
+    arrow,
+    style,
+  } = props;
 
-    //cls
-    const makeCls = clsx(
-        `${$prefixCls}-title`,
-        className,
-        icon && `${$prefixCls}-title-${size}`
-    );
+  //cls
+  const makeCls = clsx(
+    `${$prefixCls}-title-content`,
+    className,
+    icon && `${$prefixCls}-title-content-${size}`
+  );
 
+  const titleContent = () => {
     return (
-        <div className={makeCls} style={style}>
-            {icon ? <span className={`title-icon`}>{icon}</span> :
-                <span className={`title-ink`}/>}
-            <span className={`title-text`}>{title}</span>
-            {subTitle && <span className={`title-subtext`}>{subTitle}</span>}
-            {link && <a className={`title-link`} target={link.target || '_blank'} href={link.href}
-                        onClick={link.onClick}>{link.text}</a>}
-        </div>
+      <div className={makeCls} style={style}>
+        {icon ? (
+          <span className={`title-icon`}>{icon}</span>
+        ) : (
+          <span className={`title-ink`} />
+        )}
+        <span className={`title-text`}>
+          {title}
+          {titleTooltip && (
+            <Help title={titleTooltip} placement={placement} arrow={arrow}>
+              {titoleTooltipIcon}
+            </Help>
+          )}
+        </span>
+
+        {subTitle && <span className={`title-subtext`}>{subTitle}</span>}
+        {link && (
+          <a
+            className={`title-link`}
+            target={link.target || "_blank"}
+            href={link.href}
+            onClick={link.onClick}
+          >
+            {link.text}
+          </a>
+        )}
+      </div>
     );
+  };
+
+  return (
+    <div className={`${$prefixCls}-title`}>
+      {collapseContent ? (
+        <Collapse className={`${$prefixCls}-title-collapse`}>
+          <Panel header={titleContent()} key="1">
+            {collapseContent}
+          </Panel>
+        </Collapse>
+      ) : (
+        titleContent()
+      )}
+    </div>
+  );
 };
 
 export default Title;

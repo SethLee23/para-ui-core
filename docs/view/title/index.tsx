@@ -19,11 +19,11 @@ const ParaTitle: FunctionComponent = () => {
     return (
         <div className={'paraui-title-demo'}>
             <NavTitle name={'标题'}>代码演示</NavTitle>
-            <CodeBox code={basicUsage} title={'基本用法'} description={'基本用法'}>
-                <Title title={'标题文本'}/>
+            <CodeBox code={basicUsage}  title={'基本用法'} description={'基本用法'}>
+                <Title title={'标题文本'} collapseContent={<>1</>} />
             </CodeBox>
             <CodeBox code={titleWithDesc} title={'带有说明文案'} description={'带有描述'}>
-                <Title title={'标题文本'} subTitle={'简短的说明'}/>
+                <Title title={'标题文本'}  titleTooltip={'提示'} subTitle={'简短的说明'}/>
             </CodeBox>
             <CodeBox code={titleWithLink} title={'链接'} description={'带有链接'}>
                 <Title title={'标题文本'}

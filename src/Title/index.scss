@@ -3,81 +3,125 @@
 * @date 2022/8/11 2:55 PM
 * @description 标题
 */
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
+
+.#{$prefixCls}-title-collapse {
+  border-bottom: none;
+  & > .#{$rcPrefixCls}-collapse-item {
+    border-top: none;
+    & > .#{$rcPrefixCls}-collapse-header {
+      flex-direction: row-reverse;
+      justify-content: space-between;
+      padding: 0;
+      & .collapse-svg-box {
+        color: $T1;
+      }
+      &:hover {
+        position: relative;
+        & > div {
+          z-index: 1;
+        }
+        &::after {
+          position: absolute;
+          background-color: $A3;
+          content: "";
+          width: 100%;
+          height: calc(100% + 4px);
+          left: -10px;
+        }
+      }
+    }
+    & > .#{$rcPrefixCls}-collapse-content {
+      margin-top: 20px;
+      & > .#{$rcPrefixCls}-collapse-content-box {
+        padding-left: 20px;
+      }
+    }
+  }
+}
 
 .#{$prefixCls}-title {
-  display: flex;
-  align-items: center;
-  line-height: 20px;
+  .#{$prefixCls}-title-content {
+    display: flex;
+    align-items: center;
+    line-height: 20px;
 
-  .title-ink {
-    width: 4px;
-    height: 14px;
-    background-color: $A5;
-    border-radius: 2px;
-  }
+    .title-ink {
+      width: 4px;
+      height: 14px;
+      background-color: $P1;
+      border-radius: 2px;
+    }
 
-  .title-icon {
-    display: inline-flex;
-  }
-
-  .title-text {
-    margin-left: 8px;
-    font-size: $small;
-    font-weight: $bold;
-    color: $A1;
-  }
-
-  .title-subtext {
-    margin-left: 12px;
-    font-size: $small;
-    font-weight: $normal;
-    color: $D3;
-  }
-
-  .title-link {
-    margin-left: 12px;
-    text-decoration: none;
-    outline: none;
-    font-size: $small;
-    font-weight: $normal;
-    color: $A5;
-  }
-
-  &.#{$prefixCls}-title-large {
     .title-icon {
-      svg {
-        font-size: 30px;
-      }
+      display: inline-flex;
     }
 
     .title-text {
-      font-size: $large;
-    }
-  }
+      margin-left: 8px;
+      font-size: $small;
+      font-weight: $bold;
+      color: $T1;
+      display: flex;
+      align-items: center;
 
-  &.#{$prefixCls}-title-medium {
-    .title-icon {
-      svg {
-        font-size: 24px;
+      & .#{$prefixCls}-help {
+        line-height: 11px;
+        font-size: $small;
+        margin-left: 4px;
       }
     }
 
-    .title-text {
-      font-size: $medium;
+    .title-subtext {
+      margin-left: 10px;
+      font-size: $small;
+      font-weight: $normal;
+      color: $T3;
     }
 
-  }
+    .title-link {
+      margin-left: 10px;
+      text-decoration: none;
+      outline: none;
+      font-size: $small;
+      font-weight: $normal;
+      color: $P1;
+    }
 
-  &.#{$prefixCls}-title-small {
-    .title-icon {
-      svg {
-        font-size: 20px;
+    &.#{$prefixCls}-title-content-large {
+      .title-icon {
+        svg {
+          font-size: 30px;
+        }
+      }
+
+      .title-text {
+        font-size: $large;
       }
     }
 
-    .title-text {
-      margin-left: 4px;
+    &.#{$prefixCls}-title-content-medium {
+      .title-icon {
+        svg {
+          font-size: 24px;
+        }
+      }
+
+      .title-text {
+        font-size: $medium;
+      }
+    }
+
+    &.#{$prefixCls}-title-content-small {
+      .title-icon {
+        svg {
+          font-size: 20px;
+        }
+      }
+
+      .title-text {
+        margin-left: 4px;
+      }
     }
   }
 }
