@@ -3,8 +3,9 @@
  * @date 2022/8/11 2:54 PM
  * @description 标题
  */
-import React, { FC, ReactNode } from "react";
+import React, { FC, ReactNode, useEffect, useRef, useState } from "react";
 import clsx from "clsx";
+import AutoTips from "../AutoTips";
 import { $prefixCls } from "../GlobalContext/constant";
 import Help from "../Help";
 import Collapse from "../Collapse";
@@ -17,7 +18,7 @@ export interface TitleProps {
   /** 标题 **/
   title: ReactNode;
   /**
-   * 标题帮保住提示
+   * 标题帮住提示
    */
   titleTooltip?: ReactNode;
   /** 帮组提示方向 */
@@ -59,6 +60,8 @@ export interface TitleProps {
   style?: React.CSSProperties;
 }
 
+const MARGIN_WIDTH = 20 + 12
+
 //标题
 export const Title: FC<TitleProps> = (props) => {
   const {
@@ -76,12 +79,33 @@ export const Title: FC<TitleProps> = (props) => {
     style,
   } = props;
 
+  const titleTextRef: {
+    current: HTMLElement | null;
+  } = useRef(null);
+
+  const linkTextRef: {
+    current: HTMLAnchorElement | null;
+  } = useRef(null);
+
+  const [descWith, setDescWith] = useState("calc(100% - 20px)");
+
   //cls
   const makeCls = clsx(
     `${$prefixCls}-title-content`,
     className,
     icon && `${$prefixCls}-title-content-${size}`
   );
+
+  const calcDescWidth = (titleWidth: number, linkWidth: number) => {
+    const width = titleWidth + linkWidth + MARGIN_WIDTH
+    setDescWith(`calc(100% - ${width}px)`);
+  };
+
+  useEffect(() => {
+    let titleWidth = titleTextRef.current?.offsetWidth || 0
+    let linkWidth = linkTextRef.current?.offsetWidth ||0
+    calcDescWidth(titleWidth, linkWidth);
+  }, [title, subTitle, link, collapseContent]);
 
   const titleContent = () => {
     return (
@@ -91,7 +115,7 @@ export const Title: FC<TitleProps> = (props) => {
         ) : (
           <span className={`title-ink`} />
         )}
-        <span className={`title-text`}>
+        <span className={`title-text`} ref={titleTextRef}>
           {title}
           {titleTooltip && (
             <Help title={titleTooltip} placement={placement} arrow={arrow}>
@@ -99,14 +123,21 @@ export const Title: FC<TitleProps> = (props) => {
             </Help>
           )}
         </span>
-
-        {subTitle && <span className={`title-subtext`}>{subTitle}</span>}
+        {subTitle && (
+          <span
+            className={`title-subtext`}
+            style={{ maxWidth: descWith }}
+          >
+            <AutoTips>{subTitle}</AutoTips>
+          </span>
+        )}
         {link && (
           <a
             className={`title-link`}
             target={link.target || "_blank"}
             href={link.href}
             onClick={link.onClick}
+            ref={linkTextRef}
           >
             {link.text}
           </a>
