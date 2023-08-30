@@ -33,10 +33,6 @@ export type TooltipPlacement =
 export interface TooltipProps extends Partial<Omit<RcTooltipProps, 'children'>> {
   /** 提示文字 */
   title?: React.ReactNode;
-  /** style */
-  style?: React.CSSProperties;
-  /** cls */
-  className?: string;
   /** 位置 */
   placement?: TooltipPlacement;
   /** 被遮挡时自动调整位置 */
