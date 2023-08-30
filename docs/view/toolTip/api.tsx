@@ -12,16 +12,6 @@ const apiData: RowsData = [
     type: `ReactNode`,
   },
   {
-    name: 'className',
-    desc: '类名',
-    type: 'string',
-  },
-  {
-    name: 'style',
-    desc: '样式',
-    type: 'React.CSSProperties',
-  },
-  {
     name: 'maxWidth',
     desc: '最大宽度',
     type: 'string | number',
