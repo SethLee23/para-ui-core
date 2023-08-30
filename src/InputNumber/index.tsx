@@ -83,7 +83,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         max,
         size = 'large',
         placeholder = '',
-        label = '',
+        label,
         labelTooltip,
         labelMode = 'outside',
         labelSign,
@@ -186,7 +186,6 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                 />
             )
         }
-        return null;
     }, [labelMode, label, labelSign, required])
 
     /** 处理placeholder, 内标题 */

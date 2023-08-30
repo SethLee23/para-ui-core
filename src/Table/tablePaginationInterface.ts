@@ -38,4 +38,6 @@ export interface TablePaginationProps {
     selectStatus?: SelectStatus;
     /** 选中个数 */
     checkNumber?: number;
+    /** 当前页面总数 */
+    currentPageTotal?: number;
 }

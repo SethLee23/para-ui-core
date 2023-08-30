@@ -28,7 +28,8 @@ export const TableHead: FunctionComponent<TablePaginationProps> = (props: TableP
         onRefresh,
         selectAll,
         selectStatus,
-        checkNumber = 0
+        checkNumber = 0,
+        currentPageTotal = 0
     } = props;
     const intl = useFormatMessage('Table', localeJson);
     const [indeterminate, setIndeterminate] = useState<boolean>(false); // 半选中
@@ -88,7 +89,7 @@ export const TableHead: FunctionComponent<TablePaginationProps> = (props: TableP
                 />
                 <span className={'all-select'}>{intl('selectAll')}</span>
                 <span className={'line'}></span>
-                <span className={'check-number'}>{checkNumber} / {currentRowsPerPage}</span>
+                <span className={'check-number'}>{checkNumber} / {currentPageTotal}</span>
             </div>
         )
     }
