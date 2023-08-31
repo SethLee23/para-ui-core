@@ -21,7 +21,36 @@ const stepsWithIcon = [
     {label: '密码重置', icon: <Unlock/>},
     {label: '完成重置', icon: <StopCircle/>}
 ];
-<Stepper mode={'icon'} steps={stepsWithIcon} activeStep={1}/>
+<Stepper steps={stepsWithIcon} current={1}/>
+`;
+
+export const errWithIcon = `
+import Stepper from '@para-ui/core/Stepper';
+import Accelerate from "@para-ui/icons/Accelerate";
+import Unlock from "@para-ui/icons/Unlock";
+import StopCircle from "@para-ui/icons/StopCircle";
+
+const stepsWithIcon = [
+    {label: '邮件验证', icon: <Accelerate/>},
+    {label: '密码重置', icon: <Unlock/>},
+    {label: '完成重置', icon: <StopCircle/>}
+];
+<Stepper errorStep={1} steps={stepsWithIcon} current={1}/>
+`;
+
+export const descIcon = `
+import Stepper from '@para-ui/core/Stepper';
+import Accelerate from "@para-ui/icons/Accelerate";
+import Unlock from "@para-ui/icons/Unlock";
+import StopCircle from "@para-ui/icons/StopCircle";
+
+const descData = [
+    {label: '邮件验证', icon: <Accelerate/>,description:'这是描述'},
+    {label: '密码重置', icon: <Unlock/>,description:'这是描述'},
+    {label: '完成重置', icon: <StopCircle/>,description:'这是描述'}
+];
+
+<Stepper  steps={descData} current={1}/>
 `;
 
 export const changeStepper = `
@@ -49,8 +78,8 @@ const handleBack = () => {
     setActiveStep((prevActiveStep) => prevActiveStep - 1);
 };
 
-<Stepper steps={steps} activeStep={activeStep}/>
-<Stepper mode={'icon'} steps={stepsWithIcon} activeStep={activeStep}/>
+<Stepper steps={steps} current={activeStep}/>
+<Stepper steps={stepsWithIcon} current={activeStep}/>
 <div style={{textAlign: 'center'}}>
     <Button disabled={activeStep === 0} onClick={handleBack} variant="outlined">
         Back
