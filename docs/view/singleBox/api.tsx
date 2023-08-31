@@ -83,6 +83,11 @@ const apiData: RowsData = [
         name: 'fetchSuggestions',
         desc: '匹配',
         type: '(val: string, cb: (data: any[]) => void) => void'
+    },
+    {
+        name: 'otherProps',
+        desc: '输入框其他参数',
+        type: '(index: number, val: string) => TextFieldProps'
     }
 ];
 export default apiData;

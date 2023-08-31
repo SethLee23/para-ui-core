@@ -333,6 +333,40 @@ const tabsData = [
 </Tabs>
 `;
 
+export const tabsRadio = `
+import Tabs from '@para-ui/core/Tabs';
+
+const handleTabsRadioChange = (radioValue: any) => {
+    console.log('radioValue', radioValue);
+};
+
+const tabsData = [
+    {
+        label: 'Tab1',
+        value: 1,
+        content: 'Content of Tab Pane 1'
+    },
+    {
+        label: 'Tab2',
+        value: 2,
+        content: 'Content of Tab Pane 2'
+    },
+    {
+        label: 'Tab3',
+        value: 3,
+        content: 'Content of Tab Pane 3'
+    }
+];
+
+<Tabs
+    mode={'card-container'}
+    data={tabsData}
+    radio={true}
+    defaultRadioValue={2}
+    onRadioChange={handleTabsRadioChange}
+/>
+`;
+
 export const tabsWithConfirm = `
 import Tabs from '@para-ui/core/Tabs';
 
@@ -393,5 +427,3 @@ const handleChange = (key: string) => {
     </TabPane>
 </Tabs>
 `;
-
-

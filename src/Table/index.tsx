@@ -152,7 +152,9 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         rowClassMapping,
         getPopupContainer,
         onSort,
-        onError
+        onError,
+        refreshInside = (props.url ? true : false),
+        checkCount = (props.check ? true : false),
     } = props;
     const intl = useFormatMessage('Table', localeJson);
     const dayNum: number = props.expirationTime ? (props.expirationTime === 0 ? 100000000 : props.expirationTime) : 7; // 过期天数
@@ -237,7 +239,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         } else {
             if (containerRef && containerRef.current) {
                 let height: number = containerRef.current.clientHeight - 50;
-                if (props.loadMore) height -= 48;
+                if (props.loadMore) height -= lineHeight;
                 const num: number = Math.floor(height / lineHeight);
                 const columnsNUmber: number = num < 1 ? size : num;
                 if (sizeArr.indexOf(columnsNUmber) === -1) {
@@ -940,6 +942,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const changeRowsPerPage = (num: number | undefined) => {
         if (num !== undefined) handSize(num);
         handPage(1);
+        clearCheckValue();
     }
 
     /**
@@ -1235,13 +1238,14 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 onClickRow={onClickRow}
                 rowClassMapping={rowClassMapping}
                 tipMaxWidth={tipMaxWidth}
+                lineHeight={lineHeight}
             />
         )
     }, [showColumns, formatter, rowKey, rowData, headDataCom, expandable, check, radio, checkJson, sortTable,
         orderTypeArr, orderFieldArr, radioValue, disabledJson, align, tableCell, operate, setRadio, setCheck,
         totalDataJson, loadMore, loadMoreRender, onClickMore, total, pageCom, sizeCom, loadMoreUrl, expandValue,
         expandMultiple, disabledExpand, onExpand, defaultExpandAllRows, loadState, emptyProps, url, disabledArrStatus,
-        posFixed, beyondText, fixedTable, fixedColumn, onClickRow, rowClassMapping, tipMaxWidth])
+        posFixed, beyondText, fixedTable, fixedColumn, onClickRow, rowClassMapping, tipMaxWidth, lineHeight])
 
     // 表格分页memo
     const TablePaginationMemo = useMemo(() => {
@@ -1258,10 +1262,17 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     rowsPerPage={sizeArrCom}
                     changePage={changePage}
                     changeRowsPerPage={changeRowsPerPage}
+                    refreshInside={refreshInside}
+                    checkCount={checkCount}
+                    onRefresh={() => setRefreshCom(Math.random())}
+                    selectStatus={headSelectStatus}
+                    selectAll={setAllCheck}
+                    checkNumber={Object.keys(checkJson).length}
                 />
             )
         )
-    }, [total, pageCom, sizeCom, sizeArrCom, pagination, loadMore, autoPagination, paginationType, flippingArrow])
+    }, [total, pageCom, sizeCom, sizeArrCom, pagination, loadMore, autoPagination, paginationType, flippingArrow, refreshInside,
+        checkCount, headSelectStatus, rowData, checkJson, disabledJson, totalDataJson])
 
     // 表格内容滚动
     const tableBoxScroll = (e: any) => {

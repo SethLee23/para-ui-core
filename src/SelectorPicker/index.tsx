@@ -19,6 +19,8 @@ import {$prefixCls} from "../GlobalContext/constant";
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 import localeJson from "./lang";
 import './index.scss';
+import {TooltipPlacement} from "../Tooltip/interface";
+import Tooltip from "../Tooltip";
 
 //下拉选择器属性
 export interface SelectorPickerProps extends HelperTextDetailProps {
@@ -34,6 +36,12 @@ export interface SelectorPickerProps extends HelperTextDetailProps {
     size?: 'large' | 'medium' | 'small';
     /** 是否禁用 */
     disabled?: boolean;
+    /** 禁用提示 */
+    disabledTip?: ReactNode;
+    /** 禁用提示箭头 */
+    disabledTipArrow?: boolean;
+    /** 禁用提示方向 */
+    disabledTipPlacement?: TooltipPlacement;
     /** style */
     style?: React.CSSProperties
     /** placeholder */
@@ -87,6 +95,9 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         helperText,
         size = 'large',
         disabled = false,
+        disabledTip,
+        disabledTipArrow = false,
+        disabledTipPlacement = 'bottom',
         style,
         placeholder = intl('select'),
         multiple = false,
@@ -349,8 +360,8 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
             <div className="select-more">
                 <div className="select-more-title">
                     {/* 已选中 */}
-                    <span>{intl({id: 'selected'})}</span>
-                    <span>({constData.current.list.length - Number(morePos)})</span>
+                    <span>{intl({id: 'more'})}</span>
+                    {/*<span>({constData.current.list.length - Number(morePos)})</span>*/}
                 </div>
                 <div className="select-more-content">
                     {
@@ -414,7 +425,17 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
                 overlayClassName={$prefixCls + '-selector-picker-dropdown'}
                 getPopupContainer={getPopupContainer}
             >
-                {morePopover()}
+                {
+                    disabledTip ? (
+                        <Tooltip
+                            title={disabledTip}
+                            placement={disabledTipPlacement}
+                            arrow={disabledTipArrow}
+                        >
+                            {morePopover()}
+                        </Tooltip>
+                    ) : morePopover()
+                }
             </Dropdown>
         )
     }

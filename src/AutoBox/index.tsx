@@ -7,7 +7,6 @@ import React, {FunctionComponent, useEffect, useState, Fragment, ReactNode, useR
 import Popover from '../Popover';
 import Protal from "./protal";
 import More from "@para-ui/icons/More";
-import {UUID} from '@paraview/lib';
 import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
@@ -51,7 +50,7 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
         onShowMore,
         style
     } = props;
-    const [classOne] = useState<string>('auto-box-' + UUID()); // 唯一class
+    const comRef = useRef<HTMLDivElement>(null);
     const [morePos, setMorePos] = useState<number | null>(null); // 超出在原始位置
     const [openMoreCom, setOpenMoreCom] = useState<boolean>(false); // 显示更多
     const [timer] = useState<any>({});
@@ -109,7 +108,7 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
     const handMultiline = (index?: any) => {
         if (index === null || index === 0) return;
         if (index === undefined) index = list.length;
-        const boxDom: any = document.querySelector('.' + classOne);
+        const boxDom: HTMLDivElement | null = comRef.current;
         if (!boxDom) return;
         if (boxDom.scrollWidth > boxDom.clientWidth) {
             const num: number = Number(index) - 1;
@@ -135,7 +134,6 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
     // 处理class
     const handClass = () => {
         let str: string = $prefixCls + '-auto-box';
-        if (classOne) str += ' ' + classOne;
         if (className) str += ' ' + className;
         return str;
     }
@@ -201,7 +199,7 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
     }
 
     return (
-        <div className={handClass()} style={style}>
+        <div className={handClass()} style={style} ref={comRef}>
             {
                 list.map((item: any, index: number) => {
                     if (morePos !== null && morePos <= index) return null;

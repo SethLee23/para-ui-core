@@ -545,7 +545,6 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
         if (item.children && item.children.length > 0) return;
         onClickMenu && onClickMenu(item.value, item);
         setShowDialog(false);
-        console.log(123)
     }
 
     const onMouseEnterChild = (item: UserListProps) => {
