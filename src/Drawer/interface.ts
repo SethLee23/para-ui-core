@@ -25,7 +25,7 @@ export interface DrawerProps {
     handler?: React.ReactElement | null | false;
     /** 抽屉的方向 */
     placement?: IPlacement;
-    /** 预设抽屉宽度（或高度），large 1008px, medium 608px,small 400px */
+    /** 预设抽屉宽度（或高度）, large 1000px, medium 630px, small 400px */
     size?: 'small' | 'medium' | 'large' | 'auto';
     /** 层级元素 */
     level?: null | string | string[];
@@ -85,7 +85,7 @@ export interface DrawerProps {
     okButtonProps?: ButtonProps;
     /** 取消按钮属性*/
     cancelButtonProps?: ButtonProps
-    /** 设置多层抽屉的推动行为  默认值 { distance: 180 }*/
+    /** 设置多层抽屉的推动行为  默认值 { distance: 100 }*/
     push?: boolean | { distance: string | number };
 
     [name: string]: any;
