@@ -5,6 +5,7 @@ import Button from 'src/Button';
 import RadioGroup from 'src/RadioGroup';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
+import Badge from '../../components/badge';
 import {basicDrawer, drawerPlace, drawerWithTitle, drawerMultiLevel, drawerRenderDom} from './codeString';
 import apiData from './api';
 import './index.scss';
@@ -63,7 +64,7 @@ const ParaDrawer: FunctionComponent = () => {
 
     return (
         <div className={'paraui-drawer-demo'}>
-            <Title name={'抽屉'}>代码演示</Title>
+            <Title name={'抽屉'} badge={<Badge content={'rc-drawer'} link={'https://www.npmjs.com/package/rc-drawer'} />}>代码演示</Title>
             <CodeBox code={basicDrawer} title={'基础抽屉'} description={'基础抽屉，点击触发按钮抽屉从右滑出，点击遮罩区关闭。'}>
                 <Button onClick={showDrawer}>
                     Open

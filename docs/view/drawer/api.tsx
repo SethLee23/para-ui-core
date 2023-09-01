@@ -133,7 +133,7 @@ const apiData: RowsData = [
         name: 'push',
         desc: '设置多层抽屉的推动行为',
         type: 'boolean | { distance: string | number }',
-        default: '{ distance: 180 }'
+        default: '{ distance: 100 }'
     },
     {
         name: 'getContainer',
