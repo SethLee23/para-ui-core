@@ -20,14 +20,6 @@ const selectList = [
     },
 ]
 
-const configList: IConfig[] = [
-    {name: 'iamProperty', inputType: 'Select', isFixed: true, label: 'IAM系统内属性', list: selectList,},
-    {name: 'tableProperty', inputType: 'Select', isFixed: true, label: '上传表格属性', list: selectList},
-    {name: 'test1', inputType: 'TextField', label: '测试1'},
-    {name: 'test2', inputType: 'Select', label: '测试2', list: selectList},
-    {name: 'test3', inputType: 'InputNumber', label: '测试3'},
-]
-
 describe('DynamicMultiBox Component', () => {
     it('DynamicMultiBox correctly', () => {
         const Test = () => {
