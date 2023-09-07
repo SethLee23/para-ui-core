@@ -211,6 +211,8 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     } = React.useContext(GlobalContext);
     const intl = useFormatMessage('Select', localeJson);
 
+    constData.listCom = listCom;
+
     useEffect(() => {
         if (props.defaultValue !== undefined) {
             if (props.multiple) { // 多选
@@ -408,11 +410,16 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     // 输入框的到焦点
     const inputFocus = () => {
         const inputDom: any = textDom && textDom.current;
-        // 延迟为了解决safari浏览器,页面滚动问题
-        clearTimeout(constData.inputFocusTimer);
-        constData.inputFocusTimer =  setTimeout(() => {
+        const userAgent = navigator.userAgent;
+        if (/Safari/.test(userAgent) && !/Chrome/.test(userAgent) && constData.listCom.length > 0) {
+            // 延迟为了解决safari浏览器,页面滚动问题
+            clearTimeout(constData.inputFocusTimer);
+            constData.inputFocusTimer = setTimeout(() => {
+                inputDom && inputDom.focus({preventScroll: true});
+            }, 800)
+        } else {
             inputDom && inputDom.focus({preventScroll: true});
-        }, 800)
+        }
     }
 
     /**
