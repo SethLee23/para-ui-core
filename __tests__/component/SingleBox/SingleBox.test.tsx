@@ -35,7 +35,7 @@ describe('SingleBox Component', () => {
             return (
                 <SingleBox
                     label={'单值框'}
-                    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
+                    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line', className: 'single-box-demo'}}
                 />
             )
         }
