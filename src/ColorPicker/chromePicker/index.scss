@@ -12,6 +12,13 @@
             background: rgb(255, 255, 255) !important;
             transform: translateX(-2px) !important;
         }
+        & > div:nth-child(1) {
+          & > div > div > div > div {
+            width: 10px !important;
+            height: 10px !important;
+            transform: translate(-5px, -5px) !important;
+          }
+        }
     }
     
 }

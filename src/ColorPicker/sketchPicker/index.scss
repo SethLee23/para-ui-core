@@ -17,6 +17,14 @@
       box-shadow: unset !important;
       box-sizing: border-box !important;
     }
+    & > div:nth-child(1) {
+      & > div > div > div > div {
+        box-shadow: rgb(255, 255, 255) 0px 0px 0px 1px inset !important;
+        width: 10px !important;
+        height: 10px !important;
+        transform: translate(-5px, -5px) !important;
+      }
+    }
     & > div:nth-child(4) {
       margin: 0 !important;
       padding: 0 !important;
