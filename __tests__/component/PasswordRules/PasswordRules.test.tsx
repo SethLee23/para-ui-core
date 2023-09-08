@@ -1,10 +1,7 @@
 import React, {useState} from 'react';
-import {fireEvent, render, screen, act} from '@testing-library/react';
+import {fireEvent, render} from '@testing-library/react';
 import PasswordRules, {PasswordRulesConfigProps} from '../../../src/PasswordRules';
-import {$prefixCls} from '../../../src/GlobalContext/constant';
-import {sleep} from "../../utils";
 import TextField from "../../../src/TextField";
-import box from "../../../src/Transfer/box";
 
 describe('PasswordRules Component', () => {
     it('PasswordRules icon', async () => {
