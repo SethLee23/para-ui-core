@@ -16,10 +16,67 @@ const handleCancel = () => {
 };
 
 <PopConfirm
-    title={'are you sure to delete this task？'}
+    title={'Delete the task'}
+    content={'Are you sure to delete this task？'}
+    description={'Are you really sure？'}
     placement={'top'}
     onOk={handleOk}
     onCancel={handleCancel}
+>
+    <Button variant="outlined">删除</Button>
+</PopConfirm>
+`;
+
+export const popConfirmDanger = `
+import PopConfirm from '@para-ui/core/PopConfirm';
+import Button from '@para-ui/core/Button';
+
+const handleOk = () => {
+    console.log(':::ok');
+};
+
+const handleCancel = () => {
+    console.log(':::cancel');
+};
+
+<PopConfirm
+    title={'Delete the task'}
+    content={'Are you sure to delete this task？'}
+    okButtonDanger
+    placement={'top'}
+    onOk={handleOk}
+    onCancel={handleCancel}
+>
+    <Button variant="outlined">删除</Button>
+</PopConfirm>
+`;
+
+export const popConfirmCountdown = `
+import PopConfirm from '@para-ui/core/PopConfirm';
+import Button from '@para-ui/core/Button';
+
+const handleOk = () => {
+    console.log(':::ok');
+};
+
+const handleCancel = () => {
+    console.log(':::cancel');
+};
+
+const handleCountdownFinish = () => {
+  console.log(':::countdownFinish');
+};
+
+<PopConfirm
+    title={'Delete the task'}
+    content={'Are you sure to delete this task？'}
+    okButtonDanger
+    countdown
+    countdownTime={3}
+    placement={'top'}
+    onOk={handleOk}
+    onCancel={handleCancel}
+    onCountdownFinish={handleCountdownFinish}
 >
     <Button variant="outlined">删除</Button>
 </PopConfirm>
@@ -170,7 +227,6 @@ const handleCancel = () => {
 </PopConfirm>
 `;
 
-
 export const controlPopConfirm = `
 import PopConfirm from '@para-ui/core/PopConfirm';
 import Button from '@para-ui/core/Button';
@@ -188,4 +244,3 @@ const [open, setOpen] = React.useState(false);
     <Button variant="outlined" onClick={() => setOpen(!open)}>可控</Button>
 </PopConfirm>
 `;
-

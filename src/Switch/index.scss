@@ -3,34 +3,36 @@
 * @date 2021/11/3 下午5:58
 * @description
 */
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
 
 .#{$prefixCls}-switch {
   position: relative;
   display: inline-block;
-  min-width: 32px;
+  width: 32px;
   height: 18px;
   vertical-align: middle;
   background-color: transparent;
   border: 0;
-  border-radius: 100px;
   cursor: pointer;
-  transition: all .2s;
+  transition: all 0.2s;
   user-select: none;
+
+  .#{$rcPrefixCls}-switch {
+    border: none;
+  }
 
   &:before {
     position: absolute;
-    top: 2px;
+    top: 0px;
     left: 0;
     width: 100%;
-    height: 14px;
-    border-radius: 100px;
-    background-color: $B6;
-    content: '';
-    transition: all .2s;
+    height: 16px;
+    border-radius: 8px;
+    background-color: $A1;
+    content: "";
+    transition: all 0.2s;
   }
-
-  &:focus {
+  a &:focus {
     outline: 0;
     box-shadow: none;
   }
@@ -45,27 +47,38 @@
 
   &.#{$rcPrefixCls}-switch-checked {
     &:before {
-      background-color: $B4;
+      background-color: $P1;
     }
   }
 
   &-loading,
   &.#{$rcPrefixCls}-switch-disabled {
-    cursor: not-allowed;
-    opacity: .4;
-
     * {
       box-shadow: none;
-      cursor: not-allowed;
+      // cursor: not-allowed;
+    }
+
+    & .#{$rcPrefixCls}-switch-inner {
+      // opacity: .4;
+      &::before {
+        // cursor: not-allowed;
+        position: absolute;
+        top: 0px;
+        left: 0;
+        width: 100%;
+        height: 16px;
+        background-color: $A5;
+        content: "";
+        z-index: 100;
+      }
     }
   }
 
   & .#{$rcPrefixCls}-switch-inner {
     display: block;
     margin: 0 7px 0 25px;
-    color: $B10;
     font-size: $small;
-    transition: margin .2s;
+    transition: margin 0.2s;
   }
 
   &.#{$rcPrefixCls}-switch-checked .#{$rcPrefixCls}-switch-inner {
@@ -74,11 +87,11 @@
 
   & .#{$rcPrefixCls}-switch-handle {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 18px;
-    height: 18px;
-    transition: all .2s ease-in-out;
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    transition: all 0.2s ease-in-out;
 
     &::before {
       position: absolute;
@@ -86,19 +99,20 @@
       right: 0;
       bottom: 0;
       left: 0;
-      background-color: #8996AA;
+      background-color: $A4;
       border-radius: 9px;
       box-shadow: none;
-      transition: all .2s ease-in-out;
+      transition: all 0.2s ease-in-out;
       content: "";
     }
   }
 
   &.#{$rcPrefixCls}-switch-checked .#{$rcPrefixCls}-switch-handle {
-    left: calc(100% - 18px);
+    left: calc(100% - 14px);
 
     &::before {
-      background-color: $A5;
+      // background-color: $A5;
+      background-color: $A4;
     }
   }
 
@@ -119,13 +133,14 @@
   & .#{$rcPrefixCls}-switch-loading-icon {
     position: relative;
     top: 1px;
-    color: $A5;
+    color: $P1;
+    font-size: 10px;
     vertical-align: top;
     animation: switchLoadingCircle 1s infinite linear;
   }
 
   &.#{$rcPrefixCls}-switch-checked .#{$rcPrefixCls}-switch-loading-icon {
-    color: $B10;
+    color: $P1;
   }
 
   &-small {
@@ -166,54 +181,25 @@
       transform: rotate(360deg);
     }
   }
-
 }
 
 .#{$prefixCls}-switch-label {
   display: inline-flex;
+  align-items: flex-end;
 
-  .#{$rcPrefixCls}-switch-text {
-    color: $D2;
-    font-size: $small;
-    font-weight: $normal;
+  .#{$rcPrefixCls}-disabled-text {
+    color: $T3;
   }
 
-  &-top {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-
-    .#{$rcPrefixCls}-switch-text {
-      margin-bottom: 8px;
+  .#{$rcPrefixCls}-desc-text {
+    margin-bottom: 0;
+    margin-right: 10px;
+    .#{$prefixCls}-help {
+      line-height: 1;
     }
   }
-
-  &-bottom {
+  .#{$prefixCls}-label-text-container {
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
-
-    .#{$rcPrefixCls}-switch-text {
-      margin-top: 8px;
-      margin-bottom: 0;
-    }
-  }
-
-  &-start {
-    flex-direction: row-reverse;
-    align-items: center;
-
-    .#{$rcPrefixCls}-switch-text {
-      margin-right: 8px;
-      margin-bottom: 0;
-    }
-  }
-
-  &-end {
-    flex-direction: row;
-    align-items: center;
-
-    .#{$rcPrefixCls}-switch-text {
-      margin-left: 8px;
-      margin-bottom: 0;
-    }
   }
 }

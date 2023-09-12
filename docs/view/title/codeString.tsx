@@ -12,7 +12,7 @@ import Title from '@para-ui/core/Title';
 export const titleWithDesc = `
 import Title from '@para-ui/core/Title';
 
-<Title title={'标题文本'} subTitle={'简短的说明'}/>
+<Title titleTooltip={"提示"} title={'标题文本'} subTitle={'简短的说明'}/>
 `;
 
 export const titleWithLink = `
@@ -36,4 +36,14 @@ import Docker from "@para-ui/icons/Docker";
 <Title title={'标题文本'} icon={<Docker/>} size={'small'}/>
 `;
 
-
+export const titleCollapseContentTip = `
+import Title from '@para-ui/core/Title';
+<Title
+    title={"标题文本"}
+    link={{
+        href: "http://fed.paraview.cn/fed/",
+        text: "点击跳转",
+    }}
+    collapseContent={<>这里是折叠内容</>}
+/>
+`;
