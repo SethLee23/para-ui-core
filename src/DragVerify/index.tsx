@@ -8,6 +8,7 @@ import clsx from 'clsx';
 import DoubleRight from "@para-ui/icons/DoubleRight";
 import Close from "@para-ui/icons/Close";
 import Check from "@para-ui/icons/Check";
+import Refresh from "@para-ui/icons/Refresh";
 import {$prefixCls} from "../GlobalContext/constant";
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 import localeJson from "./lang";
@@ -253,42 +254,7 @@ export const DragVerify: FunctionComponent<DragVerifyProps> = (props: DragVerify
 
     return (
         <div className={makeCls()} style={style} ref={refDom}>
-            <svg onClick={clickRefresh} className={'refresh'} width="26.529" height="26.017"
-                viewBox="0 0 26.529 26.017">
-                <defs>
-                    <filter id="a" x="0" y="0" width="26.529" height="17" filterUnits="userSpaceOnUse">
-                        <feOffset dy="1" />
-                        <feGaussianBlur stdDeviation="1" result="b" />
-                        <feFlood />
-                        <feComposite operator="in" in2="b" />
-                        <feComposite in="SourceGraphic" />
-                    </filter>
-                    <filter id="c" x="0" y="9.017" width="26.529" height="17" filterUnits="userSpaceOnUse">
-                        <feOffset dy="1" />
-                        <feGaussianBlur stdDeviation="1" result="d" />
-                        <feFlood />
-                        <feComposite operator="in" in2="d" />
-                        <feComposite in="SourceGraphic" />
-                    </filter>
-                </defs>
-                <g style={{opacity: 0.7, isolation: 'isolate'}} transform="translate(-286.735 -95.991)">
-                    <g transform="translate(288 96)">
-                        <rect style={{fill: 'none'}} width="24" height="24" />
-                    </g>
-                    <g transform="translate(289.735 97.991)">
-                        <g style={{filter: 'url(#a)'}} transform="matrix(1, 0, 0, 1, -3, -2)">
-                            <path style={{fill: '#FFFFFF'}}
-                                d="M577.409,536.791a1,1,0,0,0,1-1A8,8,0,0,1,592.817,531h0c.077.1.149.207.22.312l-1.911-.765a1,1,0,1,0-.743,1.856l3.7,1.483a1,1,0,0,0,1.3-.557l1.482-3.7a1,1,0,1,0-1.857-.744l-.448,1.12c-.048-.067-.093-.137-.143-.2h0a10,10,0,0,0-18.009,5.989A1,1,0,0,0,577.409,536.791Z"
-                                transform="translate(-573.41 -523.79)" />
-                        </g>
-                        <g style={{filter: 'url(#c)'}} transform="matrix(1, 0, 0, 1, -3, -2)">
-                            <path style={{fill: '#FFFFFF'}}
-                                d="M595.938,534.808a1,1,0,0,0-1,1,8,8,0,0,1-14.409,4.79h0c-.076-.1-.148-.206-.219-.312l1.911.765a1,1,0,0,0,.743-1.857l-3.7-1.482a1,1,0,0,0-1.3.557l-1.482,3.7a1,1,0,0,0,1.856.743l.449-1.12c.047.067.093.136.142.2h0a10,10,0,0,0,18.009-5.989A1,1,0,0,0,595.938,534.808Z"
-                                transform="translate(-573.41 -523.79)" />
-                        </g>
-                    </g>
-                </g>
-            </svg>
+            <Refresh onClick={clickRefresh} className={'refresh'} />
             {/* 滑块图片 */}
             <div className="slider-img" style={handStyle()}>
 

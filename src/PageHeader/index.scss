@@ -18,6 +18,7 @@
     display: flex;
     justify-content: left;
     align-items: center;
+    padding-right: 12px;
   }
 
   & > .menu-box {
@@ -194,7 +195,6 @@
     // 国际化
     & > .language {
       height: 100%;
-      margin-right: 4px;
 
       .language-item {
         display: flex;
@@ -349,8 +349,8 @@
       }
 
       & > img {
-        height: 36px;
-        width: 36px;
+        height: 32px;
+        width: 32px;
         border-radius: 50%;
       }
 
@@ -369,7 +369,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        margin-left: 5px;
+        margin-left: 4px;
         color: $T2;
         font-size: 18px;
 
@@ -387,6 +387,7 @@
   & .menu-item-popper, &.menu-item-popper {
     & > .menu-item-popper-content {
       color: $T1;
+      padding: 4px 0;
 
       & > .menu-item-popper-content-item {
         position: relative;
@@ -538,6 +539,8 @@
   }
 
   & .menu-popover-box {
+    padding: 4px 0;
+
     & > .menu-popover-item {
       height: $dropdownItemHeight;
       line-height: $dropdownItemHeight;

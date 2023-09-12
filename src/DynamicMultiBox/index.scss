@@ -52,12 +52,22 @@
         height: 32px;
         cursor: pointer;
 
-        svg {
-          font-size: 20px;
-          color: $T2;
+        .svg-box {
+          height: 24px;
+          width: 24px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          background-color: $A3;
+          border-radius: 2px;
 
-          &:hover {
-            color: $PT8;
+          svg {
+            font-size: 20px;
+            color: $T2;
+
+            &:hover {
+              color: $PT8;
+            }
           }
         }
       }

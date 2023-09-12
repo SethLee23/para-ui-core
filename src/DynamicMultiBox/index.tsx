@@ -240,7 +240,11 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
                     getPopupContainer={() => panelRef.current}
                     overlayClassName={popoverHandClass()}
                 >
-                    <div className={'operator-column-icon-panel'} ref={panelRef}><Panel /></div>
+                    <div className={'operator-column-icon-panel'} ref={panelRef}>
+                        <div className={'svg-box'}>
+                            <Panel />
+                        </div>
+                    </div>
                 </Popover>}
             </div>
         </div>)
