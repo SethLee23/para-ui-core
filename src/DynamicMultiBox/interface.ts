@@ -97,6 +97,10 @@ export interface IMultiValueProps {
      *  */
     onAdd?: (valueList: IValueList[], errors: IErrors[]) => void,
     /**
+     * 自定义删除
+     * */
+    deleteRender?: (index: number, item: IValueList, valueList: IValueList[]) => ReactNode;
+    /**
      * @desc 删除，
      * @param valueList 删除后整个valueList值集合
      * @param deleteItem 删除项

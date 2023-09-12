@@ -8,6 +8,7 @@ import Popover from '../Popover';
 import Protal from "./protal";
 import More from "@para-ui/icons/More";
 import {$prefixCls} from '../GlobalContext/constant';
+import {TooltipPlacement} from "../Tooltip/interface";
 import './index.scss';
 
 export interface AutoBoxProps {
@@ -33,6 +34,10 @@ export interface AutoBoxProps {
     onCloseMore?: () => void;
     /** 显示更多 */
     onShowMore?: (bol: boolean) => void;
+    /** 更多触发方式 */
+    trigger?: 'click' | 'hover';
+    /** 位置 */
+    placement?: TooltipPlacement;
 
     [name: string]: any;
 }
@@ -48,7 +53,9 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
         showNum,
         onCloseMore,
         onShowMore,
-        style
+        style,
+        trigger = 'click',
+        placement = 'bottomLeft'
     } = props;
     const comRef = useRef<HTMLDivElement>(null);
     const [morePos, setMorePos] = useState<number | null>(null); // 超出在原始位置
@@ -164,19 +171,27 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
     /** 处理更多按钮 */
     const handMoreBtn = () => {
         if (morePos !== null && list.length > morePos && !hideMore) {
+            const handContent = () => {
+                if (moreCustomize) {
+                    if (typeof moreCustomize === 'function') {
+                        return moreCustomize(morePos)
+                    }
+                    return moreCustomize;
+                }
+                return <More />;
+            }
             return (
                 <Popover
                     open={openMoreCom}
                     content={handMoreDom()}
                     overlayClassName={handClassPopover()}
-                    placement={"bottomLeft"}
+                    placement={placement}
+                    trigger={trigger}
                     onVisibleChange={onVisibleChange}
                 >
                     <div className="auto-box-more"
                         ref={posDom}>
-                        {
-                            moreCustomize ? moreCustomize : <More />
-                        }
+                        {handContent()}
                     </div>
                 </Popover>
             )

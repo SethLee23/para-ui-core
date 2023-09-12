@@ -79,9 +79,9 @@ interface ConstDataProps {
 
 export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangProps) => {
     const {
-        className = '',
+        className,
         style,
-        label = '',
+        label,
         labelTooltip,
         size = 'large',
         placeholder,

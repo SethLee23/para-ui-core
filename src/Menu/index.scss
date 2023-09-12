@@ -65,8 +65,6 @@
         transition: all .3s;
 
         & .vertical-menu-list-item {
-          margin-bottom: 8px;
-
           &:last-child {
             margin-bottom: 0;
           }
@@ -138,17 +136,6 @@
 
               & > .opacity-pos-svg {
                 opacity: 0;
-              }
-            }
-          }
-
-          // 折叠容器
-          & > .li-collapse {
-            & > div {
-              & > div {
-                & > .vertical-menu-list-item:first-child {
-                  margin-top: 8px;
-                }
               }
             }
           }
@@ -310,6 +297,19 @@
       & > .vertical-menu-list-box {
         & > .vertical-menu-list-box-srcoll {
           & .vertical-menu-list-item {
+            margin-bottom: 8px;
+
+            // 折叠容器
+            & > .li-collapse {
+              & > div {
+                & > div {
+                  & > .vertical-menu-list-item:first-child {
+                    margin-top: 8px;
+                  }
+                }
+              }
+            }
+
             & > .vertical-menu-list-item-content {
               height: 40px;
               line-height: 40px;
@@ -352,6 +352,19 @@
       & > .vertical-menu-list-box {
         & > .vertical-menu-list-box-srcoll {
           & .vertical-menu-list-item {
+            margin-bottom: 4px;
+
+            // 折叠容器
+            & > .li-collapse {
+              & > div {
+                & > div {
+                  & > .vertical-menu-list-item:first-child {
+                    margin-top: 4px;
+                  }
+                }
+              }
+            }
+
             & > .vertical-menu-list-item-content {
               height: 36px;
               line-height: 36px;
@@ -879,7 +892,7 @@
   @include vertical-menu-item-popper-tooltip;
 
   & > .menu-item-popper-content {
-    background-color: $A3;
+    background-color: $A4;
     color: $T1;
 
     & > .menu-item-popper-content-item {

@@ -44,6 +44,7 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
         onAdd,
         onFilter,
         onDelete,
+        deleteRender,
         onSort,
         keepLastItem = true
     } = props
@@ -239,7 +240,11 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
                     getPopupContainer={() => panelRef.current}
                     overlayClassName={popoverHandClass()}
                 >
-                    <div className={'operator-column-icon-panel'} ref={panelRef}><Panel /></div>
+                    <div className={'operator-column-icon-panel'} ref={panelRef}>
+                        <div className={'svg-box'}>
+                            <Panel />
+                        </div>
+                    </div>
                 </Popover>}
             </div>
         </div>)
@@ -292,7 +297,7 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
                                 className={`operator-column-icon delete-icon ${!showDeleteIcon || deleteDisable.includes(id as string) ? 'hidden-icon' : ''}`}
                                 onClick={() => onDeleteEvent(rowIndex)}
                             >
-                                <Delete />
+                                {deleteRender ? deleteRender(rowIndex,item,valueList) : <Delete />}
                             </div>
                             {isSort && <div
                                 className={!showDeleteIcon || deleteDisable.includes(id as string) ? 'hidden-icon' : 'center-line'}>
@@ -305,8 +310,8 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
                     </div>)
                 })}
             </>)
-        } else return null
-    }, [valueList, isSort, isFilter, errors, fixedConfig, selectedConfig, keepLastItem])
+        }
+    }, [valueList, isSort, isFilter, errors, fixedConfig, selectedConfig, keepLastItem, deleteRender])
 
     /**
      * @desc 删除事件
