@@ -69,23 +69,23 @@ const ParaButton: FunctionComponent = () => {
             <CodeBox code={progressGradient} title={'自定义进度条渐变色'} description={'linear-gradient 的封装。推荐只传两种颜色。'}>
                 <Progress
                     strokeColor={{
-                        '0%': '#108ee9',
-                        '10%': '#87d068',
+                        '0%': 'rgba(46,101,230,1)',
+                        '10%': 'rgba(19,191,76,1)',
                     }}
                     percent={99.9}
                 />
                 <Progress
                     strokeColor={{
-                        '0%': '#108ee9',
-                        '100%': '#87d068',
+                        '0%': 'rgba(46,101,230,1)',
+                        '100%': 'rgba(19,191,76,1)',
                     }}
                     direction={"rtl"}
                     percent={99.9}
                 />
                 <Progress
                     strokeColor={{
-                        from: '#108ee9',
-                        to: '#87d068',
+                        from: 'rgba(46,101,230,1)',
+                        to: 'rgba(19,191,76,1)',
                     }}
                     percent={99.9}
                     status="active"
@@ -93,18 +93,18 @@ const ParaButton: FunctionComponent = () => {
                 <Progress
                     type="circle"
                     strokeColor={{
-                        '0%': '#108ee9',
-                        '100%': '#87d068',
+                        '0%': 'rgba(46,101,230,1)',
+                        '100%': 'rgba(19,191,76,1)',
                     }}
                     percent={90}
                 />
                 <Progress
                     type="circle"
                     strokeColor={[
-                        '#87d068',
+                        'rgba(19,191,76,1)',
                         {
-                            '100%': '#108ee9',
-                            '0%': '#87d068',
+                            '100%': 'rgba(46,101,230,1)',
+                            '0%': 'rgba(19,191,76,1)',
                         },
                     ]}
                     percent={[65, 100]}
@@ -116,7 +116,7 @@ const ParaButton: FunctionComponent = () => {
                 <br/>
                 <Progress percent={30} steps={5}/>
                 <br/>
-                <Progress percent={100} steps={5} strokeColor="#52c41a"/>
+                <Progress percent={100} steps={5} strokeColor="rgba(19,191,76,1)"/>
             </CodeBox>
 
             <APITable data={apiData}/>

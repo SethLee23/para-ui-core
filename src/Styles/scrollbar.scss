@@ -2,7 +2,7 @@
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
-  background-color: $B8; // 背景色
+  background-color: $A2; // 背景色
 }
 
 // 滚动条滑槽样式
@@ -12,28 +12,28 @@
 
 // 滚动条样式
 ::-webkit-scrollbar-thumb {
-  background: $D3;
+  background: $T3;
   border-radius: 6px;
 }
 
 // 边角
 ::-webkit-scrollbar-corner {
-  background: $Z9;
+  background: $A2;
 }
 
 // 鼠标移入上去
 ::-webkit-scrollbar-thumb:hover {
-  background: $B6;
+  background: $A1;
 }
 
 // 鼠标点击
 ::-webkit-scrollbar-thumb:active {
-  background: $B6;
+  background: $A1;
 }
 
 // 浏览器失焦的样式
 ::-webkit-scrollbar-thumb:window-inactive {
-  background-color: $D3;
+  background-color: $T3;
 }
 
 .#{$prefixCls}-scrollbar-small {
@@ -62,7 +62,7 @@
     ::-webkit-scrollbar {
       width: 4px;
       height: 4px;
-      background-color: $B7; // 背景色
+      background-color: $T2; // 背景色
     }
 
     // 滚动条滑槽样式
@@ -73,27 +73,27 @@
     // 滚动条样式
     ::-webkit-scrollbar-thumb {
       border-radius: 4px;
-      background: $B9;
+      background: $A1;
     }
 
     // 边角
     ::-webkit-scrollbar-corner {
-      background: $Z10;
+      background: $T2;
     }
 
     // 鼠标移入上去
     ::-webkit-scrollbar-thumb:hover {
-      background: $B6;
+      background: $T3;
     }
 
     // 鼠标点击
     ::-webkit-scrollbar-thumb:active {
-      background: $B6;
+      background: $T3;
     }
 
     // 浏览器失焦的样式
     ::-webkit-scrollbar-thumb:window-inactive {
-      background-color: $B9;
+      background-color: $A1;
     }
   }
 }
@@ -124,7 +124,7 @@
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
-      background-color: $B7; // 背景色
+      background-color: $T2; // 背景色
     }
 
     // 滚动条滑槽样式
@@ -135,27 +135,27 @@
     // 滚动条样式
     ::-webkit-scrollbar-thumb {
       border-radius: 6px;
-      background: $B9;
+      background: $A1;
     }
 
     // 边角
     ::-webkit-scrollbar-corner {
-      background: $Z10;
+      background: $T2;
     }
 
     // 鼠标移入上去
     ::-webkit-scrollbar-thumb:hover {
-      background: $B6;
+      background: $T3;
     }
 
     // 鼠标点击
     ::-webkit-scrollbar-thumb:active {
-      background: $B6;
+      background: $T3;
     }
 
     // 浏览器失焦的样式
     ::-webkit-scrollbar-thumb:window-inactive {
-      background-color: $B9;
+      background-color: $A1;
     }
   }
 }
@@ -186,7 +186,7 @@
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
-      background-color: $B7; // 背景色
+      background-color: $T2; // 背景色
     }
 
     // 滚动条滑槽样式
@@ -197,27 +197,27 @@
     // 滚动条样式
     ::-webkit-scrollbar-thumb {
       border-radius: 8px;
-      background: $B9;
+      background: $A1;
     }
 
     // 边角
     ::-webkit-scrollbar-corner {
-      background: $Z10;
+      background: $T2;
     }
 
     // 鼠标移入上去
     ::-webkit-scrollbar-thumb:hover {
-      background: $B6;
+      background: $T3;
     }
 
     // 鼠标点击
     ::-webkit-scrollbar-thumb:active {
-      background: $B6;
+      background: $T3;
     }
 
     // 浏览器失焦的样式
     ::-webkit-scrollbar-thumb:window-inactive {
-      background-color: $B9;
+      background-color: $A1;
     }
   }
 }
