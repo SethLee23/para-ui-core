@@ -10,7 +10,7 @@ import MultiBox from '../MultiBox';
 import AutoTips from '../AutoTips';
 import {LabelTooltipProps} from "../Label";
 import Popover from '../Popover';
-import Application from "@para-ui/icons/Application";
+import Internet from "@para-ui/icons/Internet";
 import {ArrayToObject, GetLanguage} from '@paraview/lib';
 import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
@@ -79,14 +79,14 @@ interface ConstDataProps {
 
 export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangProps) => {
     const {
-        className = '',
+        className,
         style,
-        label = '',
+        label,
         labelTooltip,
         size = 'large',
-        placeholder = '',
-        placeholderKey = '',
-        placeholderValue = '',
+        placeholder,
+        placeholderKey,
+        placeholderValue,
         error = false,
         hideErrorDom,
         helperText = '',
@@ -112,6 +112,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
         langMapping: {},
         langLabelMapping: {}
     });
+    const refDom = useRef<HTMLDivElement>(null);
     constData.current.lang = lang;
     constData.current.disabledDelete = disabledDelete;
 
@@ -247,7 +248,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
     }
 
     /** 点击国际化图标 */
-    const clickAfter = () => {
+    const clickRight = () => {
         setOpen(true);
     }
 
@@ -276,10 +277,10 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
     }
 
     /** 加载更多语言 */
-    const AddonAfterMemo = useMemo(() => {
+    const RightIcon = useMemo(() => {
         return (
             <div className="lang-list-icon">
-                <Application />
+                <Internet />
             </div>
         )
     }, [])
@@ -294,7 +295,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
     }
 
     const handleDisabled = () => {
-        if (disabled === true) return;
+        if (disabled === true) return true;
         const arr: { [name: string]: boolean }[] = [];
         if (disabledKey) {
             const bol = typeof disabledKey === 'object';
@@ -329,7 +330,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                     onChange={changeListLang}
                     fetchSuggestionsKey={fetchSuggestionsKey}
                     placeholderKey={placeholderKey}
-                    placeholderValue={placeholderValue}
+                    placeholderValue={placeholderValue || placeholder}
                 />
             </div>
         )
@@ -348,13 +349,17 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
     }
 
     return (
-        <div className={handClass()} style={style}>
+        <div className={handClass()} style={style} ref={refDom}>
             <Popover
                 placement={"bottom-end"}
                 visible={open}
                 content={langListPopoverContent()}
                 onVisibleChange={handleClose}
                 overlayClassName={popoverHandClass()}
+                overlayInnerStyle={{
+                    minWidth: '290px',
+                    width: refDom.current?.offsetWidth + 'px'
+                }}
             >
                 <TextField
                     className={'input-lang-text-field'}
@@ -366,10 +371,10 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                     labelTooltip={labelTooltip}
                     placeholder={placeholder}
                     value={valueCom[lang] || ''}
-                    addonAfter={AddonAfterMemo}
+                    rightIcon={RightIcon}
                     addonBefore={AddonBeforeMemo()}
                     hideErrorDom={true}
-                    onClickAddonAfter={clickAfter}
+                    onClickIcon={clickRight}
                     onChange={changeValue}
                 />
             </Popover>

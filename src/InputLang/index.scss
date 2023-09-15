@@ -1,4 +1,4 @@
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
 
 .#{$prefixCls}-input-lang {
   display: inline-block;
@@ -15,13 +15,19 @@
         }
       }
 
-      & > .text-field-content-after {
-        cursor: pointer;
+      & > .text-field-content-within {
+        & > .right-icon {
+          .lang-list-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-        .lang-list-icon {
-          display: flex;
-          align-items: center;
-          justify-content: center;
+            &:hover {
+              svg {
+                color: $P1;
+              }
+            }
+          }
         }
       }
     }
@@ -35,8 +41,7 @@
 .#{$prefixCls}-input-lang-popover {
   & > .#{$rcPrefixCls}-popover-content {
     & > .#{$rcPrefixCls}-popover-inner {
-      padding: 12px;
-      width: 300px;
+      padding: 20px;
       line-height: 0;
 
       .input-lang-multi-box {

@@ -7,8 +7,8 @@ import React, {FunctionComponent, useEffect, useState, Fragment, ReactNode, useR
 import Popover from '../Popover';
 import Protal from "./protal";
 import More from "@para-ui/icons/More";
-import {UUID} from '@paraview/lib';
 import {$prefixCls} from '../GlobalContext/constant';
+import {TooltipPlacement} from "../Tooltip/interface";
 import './index.scss';
 
 export interface AutoBoxProps {
@@ -34,6 +34,10 @@ export interface AutoBoxProps {
     onCloseMore?: () => void;
     /** 显示更多 */
     onShowMore?: (bol: boolean) => void;
+    /** 更多触发方式 */
+    trigger?: 'click' | 'hover';
+    /** 位置 */
+    placement?: TooltipPlacement;
 
     [name: string]: any;
 }
@@ -49,9 +53,11 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
         showNum,
         onCloseMore,
         onShowMore,
-        style
+        style,
+        trigger = 'click',
+        placement = 'bottomLeft'
     } = props;
-    const [classOne] = useState<string>('auto-box-' + UUID()); // 唯一class
+    const comRef = useRef<HTMLDivElement>(null);
     const [morePos, setMorePos] = useState<number | null>(null); // 超出在原始位置
     const [openMoreCom, setOpenMoreCom] = useState<boolean>(false); // 显示更多
     const [timer] = useState<any>({});
@@ -109,7 +115,7 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
     const handMultiline = (index?: any) => {
         if (index === null || index === 0) return;
         if (index === undefined) index = list.length;
-        const boxDom: any = document.querySelector('.' + classOne);
+        const boxDom: HTMLDivElement | null = comRef.current;
         if (!boxDom) return;
         if (boxDom.scrollWidth > boxDom.clientWidth) {
             const num: number = Number(index) - 1;
@@ -135,7 +141,6 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
     // 处理class
     const handClass = () => {
         let str: string = $prefixCls + '-auto-box';
-        if (classOne) str += ' ' + classOne;
         if (className) str += ' ' + className;
         return str;
     }
@@ -166,19 +171,27 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
     /** 处理更多按钮 */
     const handMoreBtn = () => {
         if (morePos !== null && list.length > morePos && !hideMore) {
+            const handContent = () => {
+                if (moreCustomize) {
+                    if (typeof moreCustomize === 'function') {
+                        return moreCustomize(morePos)
+                    }
+                    return moreCustomize;
+                }
+                return <More />;
+            }
             return (
                 <Popover
                     open={openMoreCom}
                     content={handMoreDom()}
                     overlayClassName={handClassPopover()}
-                    placement={"bottomLeft"}
+                    placement={placement}
+                    trigger={trigger}
                     onVisibleChange={onVisibleChange}
                 >
                     <div className="auto-box-more"
                         ref={posDom}>
-                        {
-                            moreCustomize ? moreCustomize : <More />
-                        }
+                        {handContent()}
                     </div>
                 </Popover>
             )
@@ -201,7 +214,7 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
     }
 
     return (
-        <div className={handClass()} style={style}>
+        <div className={handClass()} style={style} ref={comRef}>
             {
                 list.map((item: any, index: number) => {
                     if (morePos !== null && morePos <= index) return null;

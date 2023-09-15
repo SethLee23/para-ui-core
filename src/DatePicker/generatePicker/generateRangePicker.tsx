@@ -24,6 +24,7 @@ import { UUID } from "@paraview/lib";
 import { PresetDate, RangeValue } from 'rc-picker/lib/interface';
 import PickerTag from '../PickerTag';
 import type { CommonPickerMethods, PickerComponentClass } from './interface';
+import Tooltip from "../../Tooltip";
 
 //范围选择器
 
@@ -61,6 +62,8 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
             shortcutsPlacement = 'left',
             getPopupContainer: customizeContainer,
             isolationPopupOnHide = false,
+            disabled,
+            disabledTooltip,
             ...restProps
         } = props;
         const { format, showTime, picker, use12Hours } = props as any;
@@ -153,51 +156,67 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
             }
         };
 
-        return (
-            <div ref={wrapRef} className={clsx(`${prefixCls}-wrapper`, className)} style={style}>
-                {renderLabel()}
-                <RCRangePicker<DateType>
-                    separator={
-                        <span aria-label="to" className={`${prefixCls}-separator`}>
-                            <PickerArrowIcon />
-                        </span>
-                    }
-                    ref={innerRef}
-                    placeholder={getRangePlaceholder(picker, newLocale, placeholder)}
-                    suffixIcon={picker === 'time' ? <TimeIcon /> :
-                        <DateIcon className='picker-icon' />}
-                    clearIcon={<CloseCircleOutlined />}
-                    allowClear
-                    {...restProps}
-                    {...additionalOverrideProps}
-                    defaultValue={getValue(defaultValue)}
-                    value={getValue(value)}
-                    // ranges={rangesObj}
-                    presets={presetsList}
-                    className={clsx(
-                        {
-                            [`${prefixCls}-borderless`]: !bordered,
-                            [`${prefixCls}-error`]: error,
-                            [`${prefixCls}-shortcuts-${shortcutsPlacement}`]: error,
+        const renderPicker = () => {
+            const component = (
+                <div ref={wrapRef} className={clsx(`${prefixCls}-wrapper`, className)} style={style}>
+                    {renderLabel()}
+                    <RCRangePicker<DateType>
+                        separator={
+                            <span aria-label="to" className={`${prefixCls}-separator`}>
+                                <PickerArrowIcon />
+                            </span>
                         }
-                    )}
-                    locale={newLocale!.lang}
-                    prefixCls={prefixCls}
-                    generateConfig={generateConfig}
-                    prevIcon={<span className={`${prefixCls}-prev-icon`} />}
-                    nextIcon={<span className={`${prefixCls}-next-icon`} />}
-                    superPrevIcon={<span className={`${prefixCls}-super-prev-icon`} />}
-                    superNextIcon={<span className={`${prefixCls}-super-next-icon`} />}
-                    components={Components}
-                    direction={'ltr'}
-                    dropdownClassName={dropdownCls}
-                    // panelRender={customPanelRender}
-                    getPopupContainer={handlePopupContainer}
-                    onOpenChange={handleOpenChange}
-                />
-                <HelperText error={error} helperText={helperText} />
-            </div>
-        );
+                        ref={innerRef}
+                        placeholder={getRangePlaceholder(picker, newLocale, placeholder)}
+                        suffixIcon={picker === 'time' ? <TimeIcon /> :
+                            <DateIcon className='picker-icon' />}
+                        clearIcon={<CloseCircleOutlined />}
+                        allowClear
+                        disabled={disabled}
+                        {...restProps}
+                        {...additionalOverrideProps}
+                        defaultValue={getValue(defaultValue)}
+                        value={getValue(value)}
+                        // ranges={rangesObj}
+                        presets={presetsList}
+                        className={clsx(
+                            {
+                                [`${prefixCls}-borderless`]: !bordered,
+                                [`${prefixCls}-error`]: error,
+                                [`${prefixCls}-shortcuts-${shortcutsPlacement}`]: error,
+                            }
+                        )}
+                        locale={newLocale!.lang}
+                        prefixCls={prefixCls}
+                        generateConfig={generateConfig}
+                        prevIcon={<span className={`${prefixCls}-prev-icon`} />}
+                        nextIcon={<span className={`${prefixCls}-next-icon`} />}
+                        superPrevIcon={<span className={`${prefixCls}-super-prev-icon`} />}
+                        superNextIcon={<span className={`${prefixCls}-super-next-icon`} />}
+                        components={Components}
+                        direction={'ltr'}
+                        dropdownClassName={dropdownCls}
+                        // panelRender={customPanelRender}
+                        getPopupContainer={handlePopupContainer}
+                        onOpenChange={handleOpenChange}
+                    />
+                    <HelperText error={error} helperText={helperText} />
+                </div>
+            );
+
+            if(disabled && disabledTooltip) {
+                return (
+                    <Tooltip
+                        {...disabledTooltip}
+                    >
+                        {component}
+                    </Tooltip>
+                )
+            }
+            return component;
+        }
+
+        return renderPicker();
 
     });
 

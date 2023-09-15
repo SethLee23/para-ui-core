@@ -3,16 +3,16 @@
 * @date 2022/5/30 上午10:29
 * @description
 */
-@import "../Styles/theme";
-@import "./size";
-@import "./position";
+@import '../Styles/theme-v4';
+@import './size';
+@import './position';
 
 .#{$prefixCls}-tabs {
-  color: $D1;
+  color: $T1;
   font-size: $small;
   line-height: 1.5715;
   display: flex;
-  background-color: $B10;
+  background-color: $A4;
 
   &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav,
   &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav {
@@ -59,7 +59,10 @@
   }
 
   &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-operations-hidden,
-  &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-operations-hidden {
+  &.#{$rcPrefixCls}-tabs
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-nav-operations-hidden {
     position: absolute;
     visibility: hidden;
     pointer-events: none;
@@ -68,13 +71,14 @@
   &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-more,
   &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-more {
     position: relative;
-    padding: 8px 12px;
+    padding: 8px;
     background: transparent;
     border: 0;
 
     svg {
       color: inherit;
-      font-size: $medium;
+      font-size: 24px;
+      vertical-align: top;
     }
   }
 
@@ -94,9 +98,9 @@
     min-width: 40px;
     margin-left: 2px;
     padding: 0 8px;
-    background-color: $B10;
-    border: 1px solid $B6;
-    color: $D2;
+    background-color: $A4;
+    border: 1px solid $A1;
+    color: $T1;
     outline: none;
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
@@ -108,14 +112,8 @@
 
   &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add:hover,
   &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add:hover {
-    color: $B2;
-  }
-
-  &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add:active,
-  &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add:active,
-  &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add:focus,
-  &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add:focus {
-    color: $A5;
+    color: $PT8;
+    border: 1px solid $PT8;
   }
 
   .#{$rcPrefixCls}-tabs-extra-content {
@@ -129,7 +127,7 @@
 
   .#{$rcPrefixCls}-tabs-ink-bar {
     position: absolute;
-    background: $A5;
+    background: $P1;
     pointer-events: none;
   }
 
@@ -144,13 +142,10 @@
     border: 0;
     outline: none;
     cursor: pointer;
-  }
 
-  .#{$rcPrefixCls}-tabs-tab-btn:focus,
-  .#{$rcPrefixCls}-tabs-tab-remove:focus,
-  .#{$rcPrefixCls}-tabs-tab-btn:active,
-  .#{$rcPrefixCls}-tabs-tab-remove:active {
-    color: $A5;
+    &:hover {
+      color: $PT8;
+    }
   }
 
   .#{$rcPrefixCls}-tabs-tab-btn {
@@ -159,25 +154,24 @@
 
     .#{$rcPrefixCls}-tabs-tab-help {
       display: flex;
-      flex-direction: row-reverse;
       align-items: center;
 
       .#{$prefixCls}-help {
         display: inline-flex;
         margin-left: 4px;
         font-size: $small;
-        color: $D2;
+        color: $T3;
 
         svg {
           margin-right: 0;
           color: inherit;
           font-size: inherit;
         }
-
-        &:hover {
-          color: $A5;
-        }
       }
+    }
+
+    .#{$prefixCls}-radio {
+      margin-right: 8px;
     }
   }
 
@@ -186,13 +180,17 @@
     flex: none;
     margin-right: -4px;
     margin-left: 4px;
-    color: $D1;
+    color: $T2;
     font-size: $small;
     background: transparent;
     border: none;
     outline: none;
     cursor: pointer;
     transition: all 0.3s;
+
+    &:hover {
+      color: $PT8;
+    }
 
     svg {
       color: inherit;
@@ -204,24 +202,8 @@
     }
   }
 
-  .#{$rcPrefixCls}-tabs-tab-remove:hover {
-    color: $B2;
-  }
-
-  .#{$rcPrefixCls}-tabs-tab:hover {
-    color: $B2;
-
-    .#{$prefixCls}-help {
-      color: $A5;
-    }
-
-    .#{$rcPrefixCls}-tabs-tab-remove {
-      color: inherit;
-    }
-  }
-
   .#{$rcPrefixCls}-tabs-tab.#{$rcPrefixCls}-tabs-tab-active {
-    color: $A5;
+    color: $P1;
     font-weight: $normal;
     text-shadow: 0 0 0.25px currentcolor;
 
@@ -231,15 +213,8 @@
   }
 
   .#{$rcPrefixCls}-tabs-tab.#{$rcPrefixCls}-tabs-tab-disabled {
-    color: $D3;;
+    color: $T3;
     cursor: not-allowed;
-  }
-
-  .#{$rcPrefixCls}-tabs-tab.#{$rcPrefixCls}-tabs-tab-disabled .#{$rcPrefixCls}-tabs-tab-btn:focus,
-  .#{$rcPrefixCls}-tabs-tab.#{$rcPrefixCls}-tabs-tab-disabled .#{$rcPrefixCls}-tabs-tab-remove:focus,
-  .#{$rcPrefixCls}-tabs-tab.#{$rcPrefixCls}-tabs-tab-disabled .#{$rcPrefixCls}-tabs-tab-btn:active,
-  .#{$rcPrefixCls}-tabs-tab.#{$rcPrefixCls}-tabs-tab-disabled .#{$rcPrefixCls}-tabs-tab-remove:active {
-    color: $D3;;
   }
 
   .#{$rcPrefixCls}-tabs-tab .#{$rcPrefixCls}-tabs-tab-remove svg {
@@ -276,21 +251,21 @@
   }
 
   //editable line
-  &.#{$prefixCls}-tabs-editable-line, &.#{$prefixCls}-tabs-track {
-
+  &.#{$prefixCls}-tabs-editable-line,
+  &.#{$prefixCls}-tabs-track {
     .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add {
       min-width: initial;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       align-self: center;
       margin-left: 12px;
       padding: 0;
-      background-color: $B9;
-      border-color: $B7;
-      border-radius: 2px;
+      background-color: $A4;
+      border-color: $A1;
+      border-radius: $radius;
     }
   }
 
@@ -299,12 +274,12 @@
     display: inline-flex;
 
     .#{$rcPrefixCls}-tabs-nav {
-      height: 40px;
-      background-color: $B8;
+      height: 32px;
+      background-color: $A3;
       border-radius: $radius;
 
       .#{$rcPrefixCls}-tabs-nav-add {
-        margin-right: 4px;
+        margin-right: $radius;
       }
 
       &:before {
@@ -316,27 +291,25 @@
       }
 
       .#{$rcPrefixCls}-tabs-tab {
-        height: 28px;
-        margin: 6px 4px;
+        height: 24px;
+        margin: 4px;
         padding: 0 8px;
-        border-radius: $radius;
-        transition: .3s;
+        border-radius: 2px;
+        transition: 0.3s;
 
         &.#{$rcPrefixCls}-tabs-tab-active {
-          color: $A5;
+          color: $P1;
           text-shadow: none;
-          background-color: $B10;
+          background-color: $A4;
           font-weight: $normal;
         }
       }
-
-      .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab {
-        margin: 6px 4px;
-      }
     }
 
-    &.#{$rcPrefixCls}-tabs-left, &.#{$rcPrefixCls}-tabs-right {
+    &.#{$rcPrefixCls}-tabs-left,
+    &.#{$rcPrefixCls}-tabs-right {
       .#{$rcPrefixCls}-tabs-nav {
+        max-width: 200px;
         height: auto;
       }
 
@@ -346,7 +319,10 @@
       }
     }
 
-    & .#{$rcPrefixCls}-tabs-content-holder > .#{$rcPrefixCls}-tabs-content > .#{$rcPrefixCls}-tabs-tabpane {
+    &
+      .#{$rcPrefixCls}-tabs-content-holder
+      > .#{$rcPrefixCls}-tabs-content
+      > .#{$rcPrefixCls}-tabs-tabpane {
       padding: 0;
     }
   }
@@ -356,14 +332,8 @@
   &.#{$prefixCls}-tabs-card > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab {
     margin: 0;
     padding: 0 12px;
-    background: $B10;
-    border: 1px solid $B7;
-
-    &:hover {
-      .#{$rcPrefixCls}-tabs-tab-remove {
-        color: inherit;
-      }
-    }
+    background: $A4;
+    border: 1px solid $A1;
 
     .#{$rcPrefixCls}-tabs-tab-remove {
       margin-left: 8px;
@@ -373,8 +343,7 @@
 
   &.#{$prefixCls}-tabs-card > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active,
   &.#{$prefixCls}-tabs-card > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active {
-    color: $A5;
-    background: $B10;
+    color: $P1;
   }
 
   &.#{$prefixCls}-tabs-card > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-ink-bar,
@@ -382,54 +351,111 @@
     visibility: hidden;
   }
 
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-top > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab,
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-bottom > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab,
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-top > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab,
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-bottom > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab {
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-top
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab
+    + .#{$rcPrefixCls}-tabs-tab,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-bottom
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab
+    + .#{$rcPrefixCls}-tabs-tab,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-top
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab
+    + .#{$rcPrefixCls}-tabs-tab,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-bottom
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab
+    + .#{$rcPrefixCls}-tabs-tab {
     margin-left: 0;
     border-left: 0;
   }
 
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-top > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab:first-child {
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-top
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab:first-child {
     border-top-left-radius: $radius;
   }
 
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-top > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab:nth-last-child(2) {
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-top
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab:nth-last-child(2) {
     border-top-right-radius: $radius;
   }
 
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-top > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active,
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-top > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active {
-    border-bottom-color: $B10;
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-top
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab-active,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-top
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab-active {
+    border-bottom-color: $A1;
   }
 
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-bottom > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active,
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-bottom > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active {
-    border-top-color: $B10;
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-bottom
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab-active,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-bottom
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab-active {
+    border-top-color: $A1;
   }
 
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab,
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-right > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab,
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab,
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-right > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab + .#{$rcPrefixCls}-tabs-tab {
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab
+    + .#{$rcPrefixCls}-tabs-tab,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-right
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab
+    + .#{$rcPrefixCls}-tabs-tab,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab
+    + .#{$rcPrefixCls}-tabs-tab,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-right
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab
+    + .#{$rcPrefixCls}-tabs-tab {
     margin-top: 0;
     border-top: 0;
   }
 
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab,
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab {
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab {
     margin-left: 0;
     margin-top: 2px;
   }
 
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active,
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active {
-    border-right-color: $B10;
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab-active,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab-active {
+    border-right-color: $A1;
   }
 
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-right > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active,
-  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-right > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active {
-    border-left-color: $B10;
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-right
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab-active,
+  &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-right
+    > div
+    > .#{$rcPrefixCls}-tabs-nav
+    .#{$rcPrefixCls}-tabs-tab-active {
+    border-left-color: $A1;
   }
 
   &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-right {
@@ -449,18 +475,17 @@
   //card-container
   &.#{$prefixCls}-tabs-card-container {
     > .#{$rcPrefixCls}-tabs-nav {
-
       &:before {
         display: none;
       }
 
       .#{$rcPrefixCls}-tabs-tab {
         border: 0;
-        transition: .3s;
+        transition: 0.3s;
 
         &.#{$rcPrefixCls}-tabs-tab-active {
           border-radius: 4px 4px 0 0;
-          background-color: $Z1;
+          background-color: $A3;
         }
       }
     }
@@ -468,7 +493,7 @@
     .#{$rcPrefixCls}-tabs-content {
       margin-top: -16px;
       padding: 16px;
-      background-color: $Z1;
+      background-color: $A3;
       border-radius: 0 0 4px 4px;
     }
   }
@@ -478,7 +503,4 @@
       margin: 0;
     }
   }
-
 }
-
-

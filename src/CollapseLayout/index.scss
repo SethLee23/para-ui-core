@@ -1,4 +1,4 @@
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
 
 @mixin animation-collapse-layout($transitionProperty) {
   transition-property: $transitionProperty;
@@ -12,11 +12,10 @@
   left: $left;
   width: $width;
   height: $height;
-  background: rgba(171, 176, 185, .12);
+  background: $A3;
   text-align: center;
   cursor: pointer;
-  margin-top: $marginTop;
-  z-index: 1;
+  //margin-top: $marginTop;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -50,21 +49,83 @@
   &.#{$prefixCls}-collapse-layout-top,
   &.#{$prefixCls}-collapse-layout-bottom {
     .collapse-layout-click {
+      position: absolute;
+      z-index: 1;
+
       span {
         font-size: 12px;
         font-weight: 400;
         text-align: center;
-        color: $A5;
+        color: $P1;
+      }
+
+      .switch-btn {
+        z-index: 11;
+      }
+
+      .drag-line {
+        display: none;
+        cursor: no-drop;
+        z-index: 10;
+        position: absolute;
+
+        &:after {
+          position: absolute;
+          content: '';
+          background: $A2;
+        }
+      }
+    }
+
+    // 移动
+    &.#{$prefixCls}-collapse-layout-move {
+      user-select: none !important;
+
+      .collapse-layout-click {
+        transition: none !important;
+
+        .switch-btn {
+          transition: none !important;
+        }
+
+        .drag-line {
+          &:after {
+            background: $P1;
+          }
+        }
+      }
+
+      .collapse-layout-display {
+        transition: none !important;
+
+        .collapse-layout-display-shadow {
+          transition: none !important;
+        }
+      }
+
+      .collapse-layout-default {
+        transition: none !important;
+      }
+    }
+
+    // 展开
+    &.#{$prefixCls}-collapse-layout-true {
+      .collapse-layout-click {
+        .drag-line {
+          display: inline-block;
+        }
       }
     }
   }
 
   &.#{$prefixCls}-collapse-layout-right {
     .collapse-layout-click {
-      @include click-box(50%, '', 20px, 72px, -36px, right);
-      right: 0px;
-      border-radius: 4px 0 0 4px;
-      border-right: 1px solid $A5;
+      .switch-btn {
+        right: -1px;
+        @include click-box(50%, '', 20px, 70px, 0px, right);
+        border-radius: 4px 0 0 4px;
+        border-right: 1px solid $P1;
+      }
     }
 
     .collapse-layout-display-shadow {
@@ -74,9 +135,11 @@
 
   &.#{$prefixCls}-collapse-layout-left {
     .collapse-layout-click {
-      @include click-box(50%, 0, 20px, 72px, -36px, left);
-      border-left: 1px solid $A5;
-      border-radius: 0 4px 4px 0;
+      .switch-btn {
+        @include click-box(50%, 0, 20px, 70px, 0px, left);
+        border-left: 1px solid $P1;
+        border-radius: 0 4px 4px 0;
+      }
     }
 
     .collapse-layout-display-shadow {
@@ -104,15 +167,35 @@
 
     .collapse-layout-click {
       flex-direction: column;
+
+      .switch-btn{
+        transform: translateY(-50%);
+      }
+
+      .drag-line {
+        width: 10px;
+        height: 100%;
+        left: 100%;
+        top: 0;
+        transform: translateX(-50%);
+        cursor: col-resize;
+
+        &:after {
+          left: 5px;
+          width: 1px;
+          height: 100%;
+        }
+      }
     }
   }
 
   &.#{$prefixCls}-collapse-layout-top {
     .collapse-layout-click {
-      @include click-box(0, 50%, 72px, 20px, 0, top);
-      margin-left: -36px;
-      border-top: 1px solid $A5;
-      border-radius: 0 0 4px 4px;
+      .switch-btn {
+        @include click-box(0, 50%, 70px, 20px, 0, top);
+        border-top: 1px solid $P1;
+        border-radius: 0 0 4px 4px;
+      }
     }
 
     .collapse-layout-display-shadow {
@@ -122,11 +205,12 @@
 
   &.#{$prefixCls}-collapse-layout-bottom {
     .collapse-layout-click {
-      @include click-box('', 50%, 72px, 20px, 0, bottom);
-      margin-left: -36px;
-      bottom: 0px;
-      border-bottom: 1px solid $A5;
-      border-radius: 4px 4px 0 0;
+      .switch-btn{
+        @include click-box('', 50%, 70px, 20px, 0, bottom);
+        bottom: -1px;
+        border-bottom: 1px solid $P1;
+        border-radius: 4px 4px 0 0;
+      }
     }
 
     .collapse-layout-display-shadow {
@@ -136,6 +220,11 @@
 
   &.#{$prefixCls}-collapse-layout-top,
   &.#{$prefixCls}-collapse-layout-bottom {
+    & > div {
+      display: block;
+      width: 100%;
+      position: relative;
+    }
 
     .collapse-layout-display,
     .collapse-layout-default {
@@ -146,10 +235,25 @@
       width: 100%;
     }
 
-    & > div {
-      display: block;
-      width: 100%;
-      position: relative;
+    .collapse-layout-click {
+      .switch-btn{
+        transform: translateX(-50%);
+      }
+
+      .drag-line {
+        width: 100%;
+        height: 10px;
+        left: 0;
+        top: 100%;
+        transform: translateY(-50%);
+        cursor: row-resize;
+
+        &:after {
+          top: 5px;
+          height: 1px;
+          width: 100%;
+        }
+      }
     }
   }
 }

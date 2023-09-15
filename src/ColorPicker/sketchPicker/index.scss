@@ -1,0 +1,73 @@
+@import "../../Styles/theme";
+
+.#{$prefixCls}-sketch-picker {
+  width: 236px;
+  box-sizing: border-box;
+  padding: 10px 10px 6px;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0px 2px 8px 0px #eaecf1;
+  .sketch-picker {
+    & > div > div > span > div {
+      position: relative !important;
+      width: 16px !important;
+      height: 16px !important;
+      border: 1px solid rgba(29, 33, 38, 0.4) !important;
+      border-radius: 2px !important;
+      box-shadow: unset !important;
+      box-sizing: border-box !important;
+    }
+    & > div:nth-child(1) {
+      & > div > div > div > div {
+        box-shadow: rgb(255, 255, 255) 0px 0px 0px 1px inset !important;
+        width: 10px !important;
+        height: 10px !important;
+        transform: translate(-5px, -5px) !important;
+      }
+    }
+    & > div:nth-child(4) {
+      margin: 0 !important;
+      padding: 0 !important;
+      padding-top: 10px !important;
+      margin-right: -4px !important;
+      & > div {
+        margin: 0px 4px 4px 0px !important;
+      }
+    }
+    & > div > div > span > div {
+      &.active::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        inset: 4px;
+        background: rgb(255, 255, 255);
+      }
+      &[title="#FFFFFF"]::after {
+        background: rgb(000, 000, 000) !important;
+      }
+    }
+  }
+  // div为正方形，背景白色，边框为rgba(29, 33, 38, 0.4)，圆角2px，有一条对角线，对角线颜色为rgba(255, 255, 255, 0.3)，实现
+
+  .square {
+    width: 16px;
+    height: 16px;
+    background: #ffffff;
+    border: 1px solid rgba(29, 33, 38, 0.4);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    &::before {
+      width: 24px;
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotate(-45deg);
+      height: 1px;
+      background-color: #a4a6a8;
+    }
+  }
+}

@@ -184,6 +184,8 @@ export interface TableProps extends TableHeadBodyPublicProps {
     emptyProps?: EmptyProps;
     /** 刷新表格 */
     refresh?: any;
+    /** 内置刷新 */
+    refreshInside?: boolean;
     /** 请求地址 */
     url?: string;
     /** 请求上下文 */
@@ -216,6 +218,8 @@ export interface TableProps extends TableHeadBodyPublicProps {
     requestCallback?: (data: any, cb: (data: any) => void) => void;
     /** 默认复选框选中值 */
     checkDefaultValue?: any[];
+    /** 显示已选条数 */
+    checkCount?: boolean;
     /** 设置复选框选中值 */
     setCheck?: (arr: any, data: any) => void;
     /** 默认单选选中值 */

@@ -58,6 +58,12 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'realTimeSearch',
+        desc: '实时搜索，showSearch 为 true 时有效',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
         name: 'checkable',
         desc: '选择器支持单选或多选',
         type: 'boolean',
@@ -260,6 +266,11 @@ const apiData: RowsData = [
         name: 'onChange',
         desc: 'value 变化时回调',
         type: '(options) => void'
-    }
+    },
+    {
+        name: 'renderInputContent',
+        desc: '自定义渲染输入框内容',
+        type: '(option) => React.ReactNode'
+    },
 ];
 export default apiData;

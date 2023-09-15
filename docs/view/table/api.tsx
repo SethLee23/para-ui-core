@@ -62,6 +62,11 @@ const apiData: RowsData = [
         type: 'any'
     },
     {
+        name: 'refreshInside',
+        desc: '内置刷新，带url模式，默认开启',
+        type: 'boolean'
+    },
+    {
         name: 'emptyProps',
         desc: '空状态属性',
         type: 'EmptyProps',
@@ -166,6 +171,11 @@ const apiData: RowsData = [
         name: 'checkDefaultValue',
         desc: '默认复选框选中值',
         type: 'any[]'
+    },
+    {
+        name: 'checkCount',
+        desc: '显示已选条数，复选模式下默认开启',
+        type: 'boolean'
     },
     {
         name: 'setCheck',

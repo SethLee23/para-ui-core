@@ -116,7 +116,6 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
                 />
             )
         }
-        return null;
     }
 
     /**

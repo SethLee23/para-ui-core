@@ -51,6 +51,11 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name:'disabledTooltip',
+        desc: '禁用提示',
+        type: 'Omit<TooltipProps, "title" | "children">'
+    },
+    {
         name: 'disabledDate',
         desc: '不可选择的日期',
         type: '(currentDate: dayjs) => boolean'

@@ -8,7 +8,6 @@ import apiData from './api';
 import './index.scss';
 
 const ParaCollapseLayout: FunctionComponent = () => {
-
     return (
         <div className={'paraui-collapse-layout-demo'}>
             <Title name={'分栏收缩容器'}>代码演示</Title>
@@ -32,7 +31,7 @@ const ParaCollapseLayout: FunctionComponent = () => {
                             </div>
                         }
                         displayContent={
-                            <div style={{height: '100%', borderRight: '1px solid rgba(171, 176, 185, 0.40)'}}>
+                            <div style={{height: '100%'}}>
                                 展开收缩容器
                             </div>
                         }
@@ -55,7 +54,7 @@ const ParaCollapseLayout: FunctionComponent = () => {
                             </div>
                         }
                         displayContent={
-                            <div style={{height: '100%', borderLeft: '1px solid rgba(171, 176, 185, 0.40)'}}>
+                            <div style={{height: '100%'}}>
                                 展开收缩容器
                             </div>
                         }
@@ -78,7 +77,7 @@ const ParaCollapseLayout: FunctionComponent = () => {
                             </div>
                         }
                         displayContent={
-                            <div style={{height: '100%', borderBottom: '1px solid rgba(171, 176, 185, 0.40)'}}>
+                            <div style={{height: '100%'}}>
                                 展开收缩容器
                             </div>
                         }
@@ -101,7 +100,7 @@ const ParaCollapseLayout: FunctionComponent = () => {
                             </div>
                         }
                         displayContent={
-                            <div style={{height: '100%', borderTop: '1px solid rgba(171, 176, 185, 0.40)'}}>
+                            <div style={{height: '100%'}}>
                                 展开收缩容器
                             </div>
                         }

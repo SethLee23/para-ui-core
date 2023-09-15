@@ -8,14 +8,14 @@
 
 .#{$prefixCls}-toggle-button {
 
-  &.#{$prefixCls}-button {
-    height: 30px;
-    padding: 0 20px;
-    color: $D1;
-    line-height: 30px;
-
+  &.#{$prefixCls}-button-text {
+    color: $T1;
     &:hover {
       color: $P1;
+      
+      &[disabled] {
+        color: $T1;
+      }
     }
   }
 
@@ -60,7 +60,7 @@
       position: absolute;
       bottom: 0;
       right: 0;
-      border: 10px solid $P1;
+      border: 8px solid $P1;
       border-top-color: transparent;
       border-left-color: transparent;
     }
@@ -69,9 +69,9 @@
       content: ' ';
       position: absolute;
       bottom: 2px;
-      right: 3px;
-      width: 4px;
-      height: 8px;
+      right: 2px;
+      width: 3px;
+      height: 6px;
       border: 2px solid $A4;
       border-top: 0;
       border-left: 0;
@@ -82,8 +82,8 @@
 
   &-disabled#{&} {
     color: $T1;
-    pointer-events: auto;
-    cursor: not-allowed;
+    // pointer-events: auto;
+    // cursor: not-allowed;
 
     &:hover {
       color: $T1;
@@ -104,11 +104,7 @@
     .#{$prefixCls}-toggle-button {
       margin: 0;
       padding: 0 16px;
-
-      &:hover {
-        color: $B2;
-      }
-
+      
       &[disabled] {
         color: $T1;
         background-color: transparent;

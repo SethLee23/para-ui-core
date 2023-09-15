@@ -1,11 +1,11 @@
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
 
 .#{$prefixCls}-collapse {
   font-family: $font-family;
   font-size: $small;
   font-weight: $normal;
   background-color: white;
-  border-bottom: 1px solid $B6;
+  border-bottom: 1px solid $A2;
 
   .collapse-motion-collapse {
     overflow: hidden;
@@ -13,27 +13,27 @@
   }
 
   & > .#{$rcPrefixCls}-collapse-item {
-    border-top: 1px solid $B6;
+    border-top: 1px solid $A2;
 
     & > .#{$rcPrefixCls}-collapse-header {
       display: flex;
       align-items: center;
-      padding: 16px;
-      color: $D1;
+      padding: 10px 20px;
+      color: $T1;
       cursor: pointer;
       font-weight: 700;
 
       & > .collapse-svg-box {
         line-height: 0;
-        margin-right: 16px;
+        margin-right: 8px;
 
         & svg {
-          color: $D1;
+          color: $T1;
         }
 
         & .collapse-expand-svg {
           transition: all 0.3s, visibility 0s;
-          color: $D1;
+          color: $T1;
         }
       }
 
@@ -42,7 +42,7 @@
         margin-left: auto;
 
         & svg {
-          color: $D1;
+          color: $T1;
         }
       }
     }
@@ -53,8 +53,8 @@
       }
 
       & > .#{$rcPrefixCls}-collapse-content-box {
-        padding: 0 16px 16px;
-        color: $D1;
+        padding: 0 20px 10px;
+        color: $T1;
         font-size: $small;
       }
     }
@@ -80,8 +80,9 @@
 
         & > .collapse-svg-box {
           position: absolute;
-          right: 12px;
-          top: 17px;
+          right: 20px;
+          display: flex;
+          align-items: center;
           margin-right: 0;
         }
       }
@@ -92,23 +93,23 @@
   & > .#{$rcPrefixCls}-collapse-item-disabled {
 
     & > .#{$rcPrefixCls}-collapse-header {
-      color: $D1;
+      color: $T1;
       cursor: not-allowed;
-      background-color: $B8;
+      background-color: $A3;
 
       & > .collapse-svg-box {
         & svg {
-          color: $D1;
+          color: $T1;
         }
 
         & .collapse-expand-svg {
-          color: $D1;
+          color: $T1;
         }
       }
 
       & > .#{$rcPrefixCls}-collapse-extra {
         & svg {
-          color: $D1;
+          color: $T1;
         }
       }
     }

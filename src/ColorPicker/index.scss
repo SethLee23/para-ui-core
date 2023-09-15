@@ -5,4 +5,18 @@
   & * {
     box-sizing: content-box !important;
   }
+  // div标签 title为#BD10E0的选择器
+  // & div[title="#BD10E0"] {
+  //   position: relative;
+  //   &::after{
+  //     content: '';
+  //     width: 2px;
+  //     height: 2px;
+  //     background-color: white;
+  //     position: absolute;
+  //     top: 50%;
+  //     left: 50%;
+  //     transform: translate(-50%, -50%);
+  //   }
+  // }
 }

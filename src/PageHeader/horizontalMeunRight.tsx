@@ -545,7 +545,6 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
         if (item.children && item.children.length > 0) return;
         onClickMenu && onClickMenu(item.value, item);
         setShowDialog(false);
-        console.log(123)
     }
 
     const onMouseEnterChild = (item: UserListProps) => {
@@ -568,6 +567,8 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
      * 下拉内容
      * */
     const selectPopover = () => {
+        if (listCom.length === 0) return null;
+
         const handStyleWidth = () => {
             const styleJson: any = {};
             if (posDom && posDom.current) {

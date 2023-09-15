@@ -24,7 +24,7 @@ export interface CollapseLayoutProps {
     /**
      * 显示隐藏的数据
      */
-    displayContent?: React.ReactNode;
+    displayContent?: React.ReactNode
     /**
      * 展开还是收起
      */
@@ -51,8 +51,30 @@ export interface CollapseLayoutProps {
      * 默认20
      */
     spacing?: number;
+    /**
+     * 最小拖拽值
+     * 单位是px
+     * */
+    minDragLength?: number;
     /** 点击回调 bol 显示/展开 */
     onClickBtn?: (bol?: boolean) => void;
+}
+
+interface ConstDataProps {
+    /**
+     * 允许缩放的长度
+     * */
+    zoomLength?: number;
+    /** 按下的距离 */
+    downPos: {
+        pageX?: number;
+        pageY?: number;
+    }
+    /** 初始按下的值 */
+    displayRefOutsideDomRect?: DOMRect;
+    displayRefDomRect?: DOMRect;
+    btnRefDomRect?: DOMRect;
+    comRefDomRect?: DOMRect;
 }
 
 /**
@@ -67,22 +89,51 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
         hideLabel,
         spacing = 20,
         zoomLength = 0,
+        minDragLength = 100,
         unit = 'px',
         style,
         className = '',
         onClickBtn
     } = props;
-
+    const constData = useRef<ConstDataProps>({
+        zoomLength: zoomLength || 0,
+        downPos: {}
+    })
+    const comRef = useRef<HTMLDivElement>(null);
+    const displayRefOutside = useRef<HTMLDivElement>(null);
     const displayRef = useRef<HTMLDivElement>(null);
+    const defaultRef = useRef<HTMLDivElement>(null);
+    const btnRef = useRef<HTMLDivElement>(null);
 
     /**
      * 处理动画时间
      * */
     const handTime = () => {
-        const dom: HTMLDivElement | null = displayRef.current;
-        if (!dom) return 0;
-        const rect = dom.getBoundingClientRect();
-        const durationHand = getAutoHeightDuration(rect.width);
+        const displayRefDom: HTMLDivElement | null = displayRef.current;
+        const defaultRefDom: HTMLDivElement | null = defaultRef.current;
+        if (!displayRefDom || !defaultRefDom) return 0;
+        let dom: HTMLDivElement | null = null;
+        let direction = '';
+        switch (type) {
+            case 'left':
+                dom = displayRefDom;
+                direction = 'lr';
+                break;
+            case 'right':
+                dom = defaultRefDom;
+                direction = 'lr';
+                break;
+            case 'top':
+                dom = defaultRefDom;
+                direction = 'tb';
+                break;
+            case 'bottom':
+                dom = displayRefDom;
+                direction = 'tb';
+                break;
+        }
+        const rect = dom!.getBoundingClientRect();
+        const durationHand = getAutoHeightDuration(direction === 'lr' ? rect.width : rect.height);
         return durationHand;
     }
 
@@ -121,7 +172,7 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
     // 收缩容器的样式
     const handDisplayStyle = () => {
         const json: React.CSSProperties = {};
-        const collapseL = (showBox ? zoomLength : 0) + unit; // 收缩长度
+        const collapseL = (showBox ? constData.current.zoomLength : 0) + unit; // 收缩长度
         let wH: 'width' | 'height' = hangWH();
         json[wH] = collapseL;
         json['transitionDuration'] = duration + 'ms';
@@ -133,8 +184,8 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
         const json: React.CSSProperties = {};
         const direction: TypeDirection = `margin${formatterType(type)}` as TypeDirection;
         let wH: 'width' | 'height' = hangWH();
-        json[wH] = zoomLength + unit;
-        json[direction] = (showBox ? 0 : zoomLength) + unit;
+        json[wH] = constData.current.zoomLength + unit;
+        json[direction] = (showBox ? 0 : constData.current.zoomLength) + unit;
         json['transitionDuration'] = duration + 'ms';
         return json;
     }
@@ -143,7 +194,7 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
     const handDefaultStyle = () => {
         const json: React.CSSProperties = {};
         let wH: 'width' | 'height' = hangWH();
-        const collapseL = showBox ? zoomLength : 0; // 收缩长度
+        const collapseL = showBox ? constData.current.zoomLength! : 0; // 收缩长度
         json[wH] = `calc(100% - ${collapseL + spacing}${unit}`;
         const direction: TypeDirection = `margin${formatterType(type)}` as TypeDirection;
         json[direction] = spacing + unit;
@@ -162,6 +213,7 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
                                 key={idx}
                                 className={`collapse-layout-display`}
                                 style={handDisplayStyle()}
+                                ref={displayRefOutside}
                             >
                                 <div
                                     className={`collapse-layout-display-shadow`}
@@ -178,6 +230,7 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
                                 key={idx}
                                 className={`collapse-layout-default`}
                                 style={handDefaultStyle()}
+                                ref={defaultRef}
                             >
                                 {props.defaultContent}
                             </div>
@@ -193,6 +246,89 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
         onClickBtn && onClickBtn(!showBox);
     }
 
+    /** 鼠标按下事件 */
+    const onmousedown = (e: React.MouseEvent) => {
+        constData.current.downPos.pageX = e.pageX;
+        constData.current.downPos.pageY = e.pageY;
+        const displayRefOutsideDom: HTMLDivElement | null = displayRefOutside.current;
+        const displayRefDom: HTMLDivElement | null = displayRef.current;
+        const btnRefDom: HTMLDivElement | null = btnRef.current;
+        const comRefDom: HTMLDivElement | null = comRef.current;
+        if (!displayRefDom || !displayRefOutsideDom || !btnRefDom || !comRefDom) return;
+        const displayRefOutsideDomRect = displayRefOutsideDom.getBoundingClientRect();
+        const displayRefDomRect = displayRefDom.getBoundingClientRect();
+        const btnRefDomRect = btnRefDom.getBoundingClientRect();
+        const comRefDomRect = comRefDom.getBoundingClientRect();
+        constData.current.displayRefOutsideDomRect = displayRefOutsideDomRect;
+        constData.current.displayRefDomRect = displayRefDomRect;
+        constData.current.btnRefDomRect = btnRefDomRect;
+        constData.current.comRefDomRect = comRefDomRect;
+        comRefDom.classList.add(`${$prefixCls}-collapse-layout-move`);
+        window.addEventListener('mousemove', onmousemove);
+        window.addEventListener("mouseup", onmouseup)
+    }
+
+    /** 鼠标移动 */
+    const onmousemove = (e: MouseEvent) => {
+        const displayRefOutsideDom: HTMLDivElement | null = displayRefOutside.current;
+        const displayRefDom: HTMLDivElement | null = displayRef.current;
+        const defaultRefDom: HTMLDivElement | null = defaultRef.current;
+        const btnRefDom: HTMLDivElement | null = btnRef.current;
+        if (!displayRefDom || !displayRefOutsideDom || !btnRefDom || !defaultRefDom) return;
+        const displayRefOutsideDomRect = constData.current.displayRefOutsideDomRect!;
+        const comRefDomRect = constData.current.comRefDomRect!;
+        switch (type) {
+            case 'left':
+                const moveX = e.pageX - constData.current.downPos.pageX!;
+                const widthHand = displayRefOutsideDomRect.width + moveX;
+                if (comRefDomRect.width! - widthHand < minDragLength || widthHand < minDragLength) return;
+                displayRefOutsideDom.style.width = widthHand + 'px';
+                displayRefDom.style.width = widthHand + 'px';
+                defaultRefDom.style.width = `calc(100% - ${widthHand}px)`;
+                btnRefDom.style.left = widthHand + 'px';
+                constData.current.zoomLength = widthHand;
+                break;
+            case 'right':
+                const moveXR = e.pageX - constData.current.downPos.pageX!;
+                const widthHandR = displayRefOutsideDomRect.width - moveXR;
+                if (comRefDomRect.width! - widthHandR < minDragLength || widthHandR < minDragLength) return;
+                displayRefOutsideDom.style.width = widthHandR + 'px';
+                displayRefDom.style.width = widthHandR + 'px';
+                defaultRefDom.style.width = `calc(100% - ${widthHandR}px)`;
+                btnRefDom.style.right = widthHandR + 'px';
+                constData.current.zoomLength = widthHandR;
+                break;
+            case 'top':
+                const moveY = e.pageY - constData.current.downPos.pageY!;
+                const heightHand = displayRefOutsideDomRect.height + moveY;
+                if (comRefDomRect.height! - heightHand < minDragLength || heightHand < minDragLength) return;
+                displayRefOutsideDom.style.height = heightHand + 'px';
+                displayRefDom.style.height = heightHand + 'px';
+                defaultRefDom.style.height = `calc(100% - ${heightHand}px)`;
+                btnRefDom.style.top = heightHand + 'px';
+                constData.current.zoomLength = heightHand;
+                break;
+            case 'bottom':
+                const moveYB = e.pageY - constData.current.downPos.pageY!;
+                const heightHandB = displayRefOutsideDomRect.height - moveYB;
+                if (comRefDomRect.height! - heightHandB < minDragLength || heightHandB < minDragLength) return;
+                displayRefOutsideDom.style.height = heightHandB + 'px';
+                displayRefDom.style.height = heightHandB + 'px';
+                defaultRefDom.style.height = `calc(100% - ${heightHandB}px)`;
+                btnRefDom.style.bottom = heightHandB + 'px';
+                constData.current.zoomLength = heightHandB;
+                break;
+        }
+    }
+
+    /** 鼠标抬起 */
+    const onmouseup = () => {
+        const comRefDom: HTMLDivElement | null = comRef.current!;
+        comRefDom.classList.remove(`${$prefixCls}-collapse-layout-move`);
+        window.removeEventListener('mousemove', onmousemove);
+        window.removeEventListener("mouseup", onmouseup);
+    }
+
     /**
      * 展开收起按钮
      * */
@@ -206,21 +342,23 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
             <div
                 className={`collapse-layout-click collapse-layout-click-label-${!!computeLabel}`}
                 style={{
-                    [type]: `${showBox ? zoomLength : 0}${unit}`,
+                    [type]: `${showBox ? constData.current.zoomLength : 0}${unit}`,
                     transitionDuration: duration + 'ms'
                 }}
-                onClick={clickBtn}
+                ref={btnRef}
             >
-                {computeLabel &&
-                    <span>
-                  {computeLabel}
-               </span>
-                }
-                {showBox ?
-                    <DoubleLeft className={`collapse-layout-icon-transform-${type}`} />
-                    :
-                    <DoubleRight className={`collapse-layout-icon-transform-${type}`} />
-                }
+                <div className={'switch-btn'} onClick={clickBtn}>
+                    {computeLabel && <span>{computeLabel}</span>}
+                    {showBox ?
+                        <DoubleLeft className={`collapse-layout-icon-transform-${type}`} />
+                        :
+                        <DoubleRight className={`collapse-layout-icon-transform-${type}`} />
+                    }
+                </div>
+                <div
+                    className={'drag-line'}
+                    onMouseDown={onmousedown}
+                ></div>
             </div>
         )
     }
@@ -238,6 +376,7 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
                 `${$prefixCls}-collapse-layout-${type}-${showBox}`,
                 className
             )}
+            ref={comRef}
             style={style}
         >
             {/* 按钮 */}

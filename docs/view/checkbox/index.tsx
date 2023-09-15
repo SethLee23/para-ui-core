@@ -9,7 +9,6 @@ import Title from '../../components/title';
 import {basicCheckbox, basicCheckboxGroup} from './codeString';
 import apiData, {apiDataGroup} from './api';
 import './index.scss';
-import {RadioListProps} from "../../../src";
 
 const list: CheckboxListProps[] = [
     {

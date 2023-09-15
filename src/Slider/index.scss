@@ -3,12 +3,11 @@
 * @date 2021/11/4 下午2:58
 * @description
 */
-
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
 
 .#{$prefixCls}-slider {
   position: relative;
-  height: 8px;
+  height: 2px;
   padding: 0;
   width: 100%;
   border-radius: 4px;
@@ -20,35 +19,35 @@
     &-rail {
       position: absolute;
       width: 100%;
-      background-color: $B7;
-      height: 8px;
+      background-color: $A2;
+      height: 2px;
       border-radius: 4px;
     }
 
     &-track {
       position: absolute;
       left: 0;
-      height: 8px;
+      height: 2px;
       border-radius: 4px;
-      background-color: $A5;
+      background-color: $P1;
     }
 
     &-handle {
       position: absolute;
-      width: 16px;
-      height: 16px;
+      width: 12px;
+      height: 12px;
       cursor: pointer;
-      margin-top: -4px;
+      margin-top: -5px;
       border-radius: 50%;
-      border: solid 2px $A5;
-      background-color: $B10;
+      border: solid 2px $P1;
+      background-color: $A4;
       touch-action: pan-x;
     }
 
     &-handle-dragging {
-      border-color: $A5;
-      box-shadow: 0 0 5px $B4;
-      outline: 2px solid $B4;
+      border-color: $P1;
+      box-shadow: 0 0 5px $PT2;
+      outline: 2px solid $PT2;
     }
 
     &-handle:focus {
@@ -56,18 +55,20 @@
     }
 
     &-handle-click-focused:focus {
-      border-color: $A5;
+      border-color: $P1;
       box-shadow: unset;
     }
 
     &-handle:hover {
-      border-color: $A5;
+      border-color: $P1;
+      box-shadow: 0 0 5px $PT2;
+      outline: 2px solid $PT2;
     }
 
     &-handle:active {
-      border-color: $A5;
-      box-shadow: 0 0 5px $B4;
-      outline: 2px solid $B4;
+      border-color: $P1;
+      box-shadow: 0 0 5px $PT2;
+      outline: 2px solid $PT2;
       cursor: grabbing;
     }
 
@@ -85,35 +86,35 @@
       vertical-align: middle;
       text-align: center;
       cursor: pointer;
-      color: #999;
+      color: $T2;
     }
 
     &-mark-text-active {
-      color: #666;
+      color: $T2;
     }
 
     &-step {
       position: absolute;
       width: 100%;
-      height: 8px;
+      height: 2px;
       background: transparent;
     }
 
     &-dot {
       position: absolute;
-      bottom: -2px;
+      bottom: -3px;
       margin-left: -4px;
-      width: 12px;
-      height: 12px;
-      border: solid 2px $B6;
-      background-color: $B10;
+      width: 8px;
+      height: 8px;
+      border: solid 2px $A2;
+      background-color: $A4;
       cursor: pointer;
       border-radius: 50%;
       vertical-align: middle;
     }
 
     &-dot-active {
-      border-color: $A5;
+      border-color: $P1;
     }
 
     &-dot-reverse {
@@ -122,18 +123,23 @@
   }
 
   &.#{$rcPrefixCls}-slider-disabled {
-    background-color: $B7;
+    background-color: $A2;
+
+    & .#{$rcPrefixCls}-slider-handle {
+      box-shadow: none !important;
+      outline: none !important;
+    }
   }
 
   &.#{$rcPrefixCls}-slider-disabled .#{$rcPrefixCls}-slider-track {
-    background-color: $B6;
+    background-color: $T3;
   }
 
   &.#{$rcPrefixCls}-slider-disabled .#{$rcPrefixCls}-slider-handle,
   &.#{$rcPrefixCls}-slider-disabled .#{$rcPrefixCls}-slider-dot {
-    border-color: #ccc;
+    border-color: $T3;
     box-shadow: none;
-    background-color: $B10;
+    background-color: $A4;
     cursor: not-allowed;
   }
 
@@ -160,7 +166,7 @@
   }
 
   &.#{$rcPrefixCls}-slider-vertical .#{$rcPrefixCls}-slider-handle {
-    margin-left: -6px;
+    margin-left: -4px;
     touch-action: pan-y;
   }
 
@@ -182,10 +188,12 @@
 
   &.#{$rcPrefixCls}-slider-vertical .#{$rcPrefixCls}-slider-dot:first-child {
     margin-bottom: -4px;
+    margin-left: -2px;
   }
 
   &.#{$rcPrefixCls}-slider-vertical .#{$rcPrefixCls}-slider-dot:last-child {
     margin-bottom: -4px;
+    margin-left: -2px;
   }
 }
 
@@ -210,7 +218,7 @@
     min-width: 24px;
     font-size: $small;
     line-height: 1;
-    color: $D2;
+    color: $T2;
     text-align: center;
     text-decoration: none;
     background-color: transparent;
@@ -219,7 +227,7 @@
     box-shadow: none;
   }
 
-  &-tooltip-arrow {
+  /*&-tooltip-arrow {
     display: none;
     position: absolute;
     width: 0;
@@ -234,7 +242,7 @@
     margin-left: -4px;
     border-width: 4px 4px 0;
     border-top-color: #6c6c6c;
-  }
+  }*/
 
   &-tooltip-zoom-down-enter,
   &-tooltip-zoom-down-appear {

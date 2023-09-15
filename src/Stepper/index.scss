@@ -3,21 +3,33 @@
 * @date 2021/10/26 下午2:57
 * @description
 */
-@import "../Styles/theme";
+@import "../Styles/theme-v4.scss";
 
 .#{$prefixCls}-stepper {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  color: $D1;
+  color: $T2;
   font-size: $small;
   font-variant: tabular-nums;
   line-height: 1.5715;
   list-style: none;
-  font-feature-settings: 'tnum';
+  font-feature-settings: "tnum";
   display: flex;
   width: 100%;
   text-align: initial;
+  overflow: auto;
+
+  &.#{$rcPrefixCls}-stepper-label-horizontal{
+    .#{$rcPrefixCls}-stepper-item {
+      min-width: 140px;
+    }
+    .#{$rcPrefixCls}-stepper-item-icon,
+    .#{$rcPrefixCls}-stepper-item-content {
+      width: calc(100% - 40px);
+      line-height: normal;
+    }
+  }
 
   // 子级
   .#{$rcPrefixCls}-stepper-item {
@@ -25,23 +37,31 @@
     display: inline-block;
     flex: 1;
     vertical-align: top;
+    overflow: hidden;
+    margin-inline-start: 10px;
   }
 
   .#{$rcPrefixCls}-stepper-item-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     outline: none;
+    .#{$rcPrefixCls}-stepper-item-icon {
+      margin-inline-start: 0;
+      margin-inline-end: 10px;
+    }
   }
 
-  .#{$rcPrefixCls}-stepper-item:last-child > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-tail,
-  .#{$rcPrefixCls}-stepper-item:last-child > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-content > .#{$rcPrefixCls}-stepper-item-title::after {
+  .#{$rcPrefixCls}-stepper-item:last-child
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-tail,
+  .#{$rcPrefixCls}-stepper-item:last-child
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-content
+    > .#{$rcPrefixCls}-stepper-item-title::after {
     display: none;
   }
 
   .#{$rcPrefixCls}-stepper-item-icon,
   .#{$rcPrefixCls}-stepper-item-content {
-    display: block;
+    display: inline-block;
     vertical-align: top;
   }
 
@@ -55,7 +75,7 @@
     line-height: 30px;
     text-align: center;
     border-radius: 50%;
-    background-color: $B8;
+    background-color: $A2;
     transition: background-color 0.3s, border-color 0.3s;
   }
 
@@ -63,7 +83,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: $D2;
+    color: $T2;
     vertical-align: middle;
 
     svg {
@@ -85,169 +105,272 @@
     height: 1px;
     border-radius: 1px;
     transition: background 0.3s;
-    content: '';
+    content: "";
   }
 
   .#{$rcPrefixCls}-stepper-item-title {
     display: inline-block;
-    color: $D2;
+    color: $T2;
     font-size: $small;
+    padding-inline-end: 10px;
     font-weight: $normal;
     line-height: 30px;
+    position: relative;
+    max-width: 140px;
+    min-width: 50px;
   }
 
   .#{$rcPrefixCls}-stepper-item-title::after {
     position: absolute;
+    top: 16px;
+    inset-inline-start: 100%;
     display: block;
+    width: 9999px;
     height: 1px;
-    content: '';
-    top: 15px;
-    left: calc(50% + 30px);
-    right: calc(-50% + 30px);
+    background: rgba(5, 5, 5, 0.06);
+    content: "";
   }
 
   .#{$rcPrefixCls}-stepper-item-subtitle {
     display: inline;
     margin-left: 8px;
-    color: $D1;
+    color: $T2;
     font-weight: normal;
     font-size: $small;
   }
 
   .#{$rcPrefixCls}-stepper-item-description {
-    color: $D1;
-    font-size: $small;
+    color: $T2;
+    font-size: $smallest;
+    line-height: 17px;
   }
+
+  .#{$rcPrefixCls}-stepper-item-error
+  .#{$rcPrefixCls}-stepper-item-icon
+  > .#{$rcPrefixCls}-stepper-icon {
+  color: $A4;
+  background: $GT8;
+}
 
   .#{$rcPrefixCls}-stepper-item-wait .#{$rcPrefixCls}-stepper-item-icon {
-    background-color: $B8;
+    background-color: $A2;
   }
 
-  .#{$rcPrefixCls}-stepper-item-wait .#{$rcPrefixCls}-stepper-item-icon > .#{$rcPrefixCls}-stepper-icon {
-    color: $D2;
+  .#{$rcPrefixCls}-stepper-item-wait
+    .#{$rcPrefixCls}-stepper-item-icon
+    > .#{$rcPrefixCls}-stepper-icon {
+    color: $T2;
+    background: $A2;
   }
 
-  .#{$rcPrefixCls}-stepper-item-wait .#{$rcPrefixCls}-stepper-item-icon > .#{$rcPrefixCls}-stepper-icon .#{$rcPrefixCls}-stepper-icon-dot {
-    background: $B6;
+  .#{$rcPrefixCls}-stepper-item-wait
+    .#{$rcPrefixCls}-stepper-item-icon
+    > .#{$rcPrefixCls}-stepper-icon
+    .#{$rcPrefixCls}-stepper-icon-dot {
+    background: $A1;
   }
 
-  .#{$rcPrefixCls}-stepper-item-wait > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-content > .#{$rcPrefixCls}-stepper-item-title {
-    color: $D2;
+  .#{$rcPrefixCls}-stepper-item-wait
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-content
+    > .#{$rcPrefixCls}-stepper-item-title {
+    color: $T2;
   }
 
-  .#{$rcPrefixCls}-stepper-item-wait > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-content > .#{$rcPrefixCls}-stepper-item-title::after {
-    border-top: 1px dashed $B6;
+  .#{$rcPrefixCls}-stepper-item-wait
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-content
+    > .#{$rcPrefixCls}-stepper-item-title::after {
+    border-top: 1px dashed $A1;
     height: 0;
     background: transparent;
-
   }
 
-  .#{$rcPrefixCls}-stepper-item-wait > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-content > .#{$rcPrefixCls}-stepper-item-description {
+  .#{$rcPrefixCls}-stepper-item-wait
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-content
+    > .#{$rcPrefixCls}-stepper-item-description {
     color: $C1;
   }
 
-  .#{$rcPrefixCls}-stepper-item-wait > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-tail::after {
-    border-left: 1px dashed $B6;
+  .#{$rcPrefixCls}-stepper-item-wait
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-tail::after {
+    border-left: 1px dashed $A1;
   }
 
   .#{$rcPrefixCls}-stepper-item-process .#{$rcPrefixCls}-stepper-item-icon {
-    background-color: $B10;
+    background-color: $A4;
   }
 
-  .#{$rcPrefixCls}-stepper-item-process .#{$rcPrefixCls}-stepper-item-icon > .#{$rcPrefixCls}-stepper-icon {
-    color: $A5;
+  .#{$rcPrefixCls}-stepper-item-process
+    .#{$rcPrefixCls}-stepper-item-icon
+    > .#{$rcPrefixCls}-stepper-icon {
+    color: $T2;
   }
 
-  .#{$rcPrefixCls}-stepper-item-process .#{$rcPrefixCls}-stepper-item-icon > .#{$rcPrefixCls}-stepper-icon .#{$rcPrefixCls}-stepper-icon-dot {
-    background: $A5;
+  .#{$rcPrefixCls}-stepper-item-process
+    .#{$rcPrefixCls}-stepper-item-icon
+    > .#{$rcPrefixCls}-stepper-icon
+    .#{$rcPrefixCls}-stepper-icon-dot {
+    background: $T2;
   }
 
-  .#{$rcPrefixCls}-stepper-item-process > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-content > .#{$rcPrefixCls}-stepper-item-title {
-    color: $A5;
+  .#{$rcPrefixCls}-stepper-item-process
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-content
+    > .#{$rcPrefixCls}-stepper-item-title {
+    color: $P1;
   }
 
-  .#{$rcPrefixCls}-stepper-item-process > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-content > .#{$rcPrefixCls}-stepper-item-title::after {
-    background: $B1;
+  .#{$rcPrefixCls}-stepper-item-process
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-content
+    > .#{$rcPrefixCls}-stepper-item-title::after {
+    background: $P1;
   }
 
-  .#{$rcPrefixCls}-stepper-item-process > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-content > .#{$rcPrefixCls}-stepper-item-description {
-    color: $D1;
+  @media (min-width: 1200px) and (max-width: 2000px) {
+    .#{$rcPrefixCls}-stepper-item-process
+      > .#{$rcPrefixCls}-stepper-item-container
+      > .#{$rcPrefixCls}-stepper-item-content
+      > .#{$rcPrefixCls}-stepper-item-title::after {
+      // $C1
+      background: linear-gradient(63deg, #2e65e6 1%, #ffffff 83%);
+      background-position: 400px 0;
+      background-size: 400px 100%;
+    }
   }
 
-  .#{$rcPrefixCls}-stepper-item-process > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-tail::after {
-    background: linear-gradient(180deg, rgba(61, 102, 248, 1), rgba(119, 147, 249, 1) 74%, rgba(216, 223, 250, 1));;
+  .#{$rcPrefixCls}-stepper-item-process
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-content
+    > .#{$rcPrefixCls}-stepper-item-description {
+    color: $T2;
   }
 
-  .#{$rcPrefixCls}-stepper-item-process > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-icon {
-    background: $A5;
+  .#{$rcPrefixCls}-stepper-item-process
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-tail::after {
+    background: linear-gradient(
+      180deg,
+      rgba(61, 102, 248, 1),
+      rgba(119, 147, 249, 1) 74%,
+      rgba(216, 223, 250, 1)
+    );
   }
 
-  .#{$rcPrefixCls}-stepper-item-process > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-icon .#{$rcPrefixCls}-stepper-icon {
-    color: $B10;
+  .#{$rcPrefixCls}-stepper-item-process
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-icon {
+    background: $T2;
   }
 
-  .#{$rcPrefixCls}-stepper-item-process > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-title {
+  .#{$rcPrefixCls}-stepper-item-process
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-icon
+    .#{$rcPrefixCls}-stepper-icon {
+    color: $A4;
+  }
+
+  .#{$rcPrefixCls}-stepper-item-process
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-title {
     font-weight: $normal;
   }
 
   .#{$rcPrefixCls}-stepper-item-finish .#{$rcPrefixCls}-stepper-item-icon {
-    background-color: $B2;
+    background-color: $PT8;
   }
 
-  .#{$rcPrefixCls}-stepper-item-finish .#{$rcPrefixCls}-stepper-item-icon > .#{$rcPrefixCls}-stepper-icon {
-    color: $B10;
+  .#{$rcPrefixCls}-stepper-item-finish
+    .#{$rcPrefixCls}-stepper-item-icon
+    > .#{$rcPrefixCls}-stepper-icon {
+    color: $A4;
+    background-color: $PT8;
   }
 
-  .#{$rcPrefixCls}-stepper-item-finish .#{$rcPrefixCls}-stepper-item-icon > .#{$rcPrefixCls}-stepper-icon .#{$rcPrefixCls}-stepper-icon-dot {
-    background: $A5;
+  .#{$rcPrefixCls}-stepper-item-finish
+    .#{$rcPrefixCls}-stepper-item-icon
+    > .#{$rcPrefixCls}-stepper-icon
+    .#{$rcPrefixCls}-stepper-icon-dot {
+    background: $T2;
   }
 
-  .#{$rcPrefixCls}-stepper-item-finish > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-content > .#{$rcPrefixCls}-stepper-item-title {
-    color: $D1;
+  .#{$rcPrefixCls}-stepper-item-finish
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-content
+    > .#{$rcPrefixCls}-stepper-item-title {
+    color: $T2;
   }
 
-  .#{$rcPrefixCls}-stepper-item-finish > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-content > .#{$rcPrefixCls}-stepper-item-title::after {
-    background-color: $B6;
+  .#{$rcPrefixCls}-stepper-item-finish
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-content
+    > .#{$rcPrefixCls}-stepper-item-title::after {
+    background-color: $A1;
   }
 
-  .#{$rcPrefixCls}-stepper-item-finish > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-content > .#{$rcPrefixCls}-stepper-item-description {
-    color: $D1;
+  .#{$rcPrefixCls}-stepper-item-finish
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-content
+    > .#{$rcPrefixCls}-stepper-item-description {
+    color: $T2;
   }
 
-  .#{$rcPrefixCls}-stepper-item-finish > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-tail::after {
-    border-left: 1px solid $B6;
+  .#{$rcPrefixCls}-stepper-item-finish
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-tail::after {
+    border-left: 1px solid $A1;
   }
 
   .#{$rcPrefixCls}-stepper-item-error .#{$rcPrefixCls}-stepper-item-icon {
-    background-color: $B10;
+    background-color: $A4;
     border-color: $C1;
   }
 
-  .#{$rcPrefixCls}-stepper-item-error .#{$rcPrefixCls}-stepper-item-icon > .#{$rcPrefixCls}-stepper-icon {
+  .#{$rcPrefixCls}-stepper-item-error
+    .#{$rcPrefixCls}-stepper-item-icon
+    > .#{$rcPrefixCls}-stepper-icon {
     color: $C1;
   }
 
-  .#{$rcPrefixCls}-stepper-item-error .#{$rcPrefixCls}-stepper-item-icon > .#{$rcPrefixCls}-stepper-icon .#{$rcPrefixCls}-stepper-icon-dot {
+  .#{$rcPrefixCls}-stepper-item-error
+    .#{$rcPrefixCls}-stepper-item-icon
+    > .#{$rcPrefixCls}-stepper-icon
+    .#{$rcPrefixCls}-stepper-icon-dot {
     background: $C1;
   }
 
-  .#{$rcPrefixCls}-stepper-item-error > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-content > .#{$rcPrefixCls}-stepper-item-title {
+  .#{$rcPrefixCls}-stepper-item-error
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-content
+    > .#{$rcPrefixCls}-stepper-item-title {
     color: $C1;
   }
 
-  .#{$rcPrefixCls}-stepper-item-error > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-content > .#{$rcPrefixCls}-stepper-item-title::after {
-    background-color: $B9;
+  .#{$rcPrefixCls}-stepper-item-error
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-content
+    > .#{$rcPrefixCls}-stepper-item-title::after {
+    // background-color: $B9;
   }
 
-  .#{$rcPrefixCls}-stepper-item-error > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-content > .#{$rcPrefixCls}-stepper-item-description {
+  .#{$rcPrefixCls}-stepper-item-error
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-content
+    > .#{$rcPrefixCls}-stepper-item-description {
     color: $C1;
   }
 
-  .#{$rcPrefixCls}-stepper-item-error > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-tail::after {
-    background-color: $B9;
+  .#{$rcPrefixCls}-stepper-item-error
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-tail::after {
+    // background-color: $B9;
   }
 
-  .#{$rcPrefixCls}-stepper-item.#{$rcPrefixCls}-stepper-next-error .#{$rcPrefixCls}-stepper-item-title::after {
+  .#{$rcPrefixCls}-stepper-item.#{$rcPrefixCls}-stepper-next-error
+    .#{$rcPrefixCls}-stepper-item-title::after {
     background: $C1;
   }
 
@@ -255,89 +378,157 @@
     cursor: not-allowed;
   }
 
-  .#{$rcPrefixCls}-stepper .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active) > .#{$rcPrefixCls}-stepper-item-container[role='button'] {
+  .#{$rcPrefixCls}-stepper
+    .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active)
+    > .#{$rcPrefixCls}-stepper-item-container[role="button"] {
     cursor: pointer;
   }
 
-  .#{$rcPrefixCls}-stepper .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active) > .#{$rcPrefixCls}-stepper-item-container[role='button'] .#{$rcPrefixCls}-stepper-item-title,
-  .#{$rcPrefixCls}-stepper .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active) > .#{$rcPrefixCls}-stepper-item-container[role='button'] .#{$rcPrefixCls}-stepper-item-subtitle,
-  .#{$rcPrefixCls}-stepper .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active) > .#{$rcPrefixCls}-stepper-item-container[role='button'] .#{$rcPrefixCls}-stepper-item-description,
-  .#{$rcPrefixCls}-stepper .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active) > .#{$rcPrefixCls}-stepper-item-container[role='button'] .#{$rcPrefixCls}-stepper-item-icon .#{$rcPrefixCls}-stepper-icon {
+  .#{$rcPrefixCls}-stepper
+    .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active)
+    > .#{$rcPrefixCls}-stepper-item-container[role="button"]
+    .#{$rcPrefixCls}-stepper-item-title,
+  .#{$rcPrefixCls}-stepper
+    .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active)
+    > .#{$rcPrefixCls}-stepper-item-container[role="button"]
+    .#{$rcPrefixCls}-stepper-item-subtitle,
+  .#{$rcPrefixCls}-stepper
+    .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active)
+    > .#{$rcPrefixCls}-stepper-item-container[role="button"]
+    .#{$rcPrefixCls}-stepper-item-description,
+  .#{$rcPrefixCls}-stepper
+    .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active)
+    > .#{$rcPrefixCls}-stepper-item-container[role="button"]
+    .#{$rcPrefixCls}-stepper-item-icon
+    .#{$rcPrefixCls}-stepper-icon {
     transition: color 0.3s;
   }
 
-  .#{$rcPrefixCls}-stepper .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active) > .#{$rcPrefixCls}-stepper-item-container[role='button']:hover .#{$rcPrefixCls}-stepper-item-title,
-  .#{$rcPrefixCls}-stepper .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active) > .#{$rcPrefixCls}-stepper-item-container[role='button']:hover .#{$rcPrefixCls}-stepper-item-subtitle,
-  .#{$rcPrefixCls}-stepper .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active) > .#{$rcPrefixCls}-stepper-item-container[role='button']:hover .#{$rcPrefixCls}-stepper-item-description {
-    color: $A5;
+  .#{$rcPrefixCls}-stepper
+    .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active)
+    > .#{$rcPrefixCls}-stepper-item-container[role="button"]:hover
+    .#{$rcPrefixCls}-stepper-item-title,
+  .#{$rcPrefixCls}-stepper
+    .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active)
+    > .#{$rcPrefixCls}-stepper-item-container[role="button"]:hover
+    .#{$rcPrefixCls}-stepper-item-subtitle,
+  .#{$rcPrefixCls}-stepper
+    .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active)
+    > .#{$rcPrefixCls}-stepper-item-container[role="button"]:hover
+    .#{$rcPrefixCls}-stepper-item-description {
+    color: $T2;
   }
 
-  .#{$rcPrefixCls}-stepper .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active):not(.#{$rcPrefixCls}-stepper-item-process) > .#{$rcPrefixCls}-stepper-item-container[role='button']:hover .#{$rcPrefixCls}-stepper-item-icon {
-    border-color: $A5;
+  .#{$rcPrefixCls}-stepper
+    .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active):not(
+      .#{$rcPrefixCls}-stepper-item-process
+    )
+    > .#{$rcPrefixCls}-stepper-item-container[role="button"]:hover
+    .#{$rcPrefixCls}-stepper-item-icon {
+    border-color: $T2;
   }
 
-  .#{$rcPrefixCls}-stepper .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active):not(.#{$rcPrefixCls}-stepper-item-process) > .#{$rcPrefixCls}-stepper-item-container[role='button']:hover .#{$rcPrefixCls}-stepper-item-icon .#{$rcPrefixCls}-stepper-icon {
-    color: $A5;
+  .#{$rcPrefixCls}-stepper
+    .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active):not(
+      .#{$rcPrefixCls}-stepper-item-process
+    )
+    > .#{$rcPrefixCls}-stepper-item-container[role="button"]:hover
+    .#{$rcPrefixCls}-stepper-item-icon
+    .#{$rcPrefixCls}-stepper-icon {
+    color: $T2;
   }
 
-  .#{$rcPrefixCls}-stepper-item-custom > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-icon {
+  .#{$rcPrefixCls}-stepper-item-custom
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-icon {
     height: auto;
     border: 0;
   }
 
-  .#{$rcPrefixCls}-stepper-item-custom > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-icon > .#{$rcPrefixCls}-stepper-icon {
+  .#{$rcPrefixCls}-stepper-item-custom
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-icon
+    > .#{$rcPrefixCls}-stepper-icon {
     top: 0;
     left: 0;
     width: 30px;
     height: 30px;
-    background-color: $B8;
     border-radius: 50%;
   }
 
-  .#{$rcPrefixCls}-stepper-item-custom.#{$rcPrefixCls}-stepper-item-process .#{$rcPrefixCls}-stepper-item-icon > .#{$rcPrefixCls}-stepper-icon {
-    background: $A5
+  .#{$rcPrefixCls}-stepper-item-custom.#{$rcPrefixCls}-stepper-item-process
+    .#{$rcPrefixCls}-stepper-item-icon
+    > .#{$rcPrefixCls}-stepper-icon {
+    background: $P1;
   }
 
   // 同级
-  &.#{$rcPrefixCls}-stepper-horizontal:not(.#{$rcPrefixCls}-stepper-label-vertical) .#{$rcPrefixCls}-stepper-item {
+  &.#{$rcPrefixCls}-stepper-horizontal:not(
+      .#{$rcPrefixCls}-stepper-label-vertical
+    )
+    .#{$rcPrefixCls}-stepper-item {
     white-space: nowrap;
   }
 
-  &.#{$rcPrefixCls}-stepper-horizontal:not(.#{$rcPrefixCls}-stepper-label-vertical) .#{$rcPrefixCls}-stepper-item:first-child {
-    padding-left: 0;
+  &.#{$rcPrefixCls}-stepper-horizontal:not(
+      .#{$rcPrefixCls}-stepper-label-vertical
+    )
+    .#{$rcPrefixCls}-stepper-item:first-child {
+    margin-left: 0;
   }
 
-  &.#{$rcPrefixCls}-stepper-horizontal:not(.#{$rcPrefixCls}-stepper-label-vertical) .#{$rcPrefixCls}-stepper-item:last-child .#{$rcPrefixCls}-stepper-item-title {
+  &.#{$rcPrefixCls}-stepper-horizontal:not(
+      .#{$rcPrefixCls}-stepper-label-vertical
+    )
+    .#{$rcPrefixCls}-stepper-item:last-child
+    .#{$rcPrefixCls}-stepper-item-title {
     padding-right: 0;
   }
 
-  &.#{$rcPrefixCls}-stepper-horizontal:not(.#{$rcPrefixCls}-stepper-label-vertical) .#{$rcPrefixCls}-stepper-item-tail {
+  &.#{$rcPrefixCls}-stepper-horizontal:not(
+      .#{$rcPrefixCls}-stepper-label-vertical
+    )
+    .#{$rcPrefixCls}-stepper-item-tail {
     display: none;
   }
 
-  &.#{$rcPrefixCls}-stepper-horizontal:not(.#{$rcPrefixCls}-stepper-label-vertical) .#{$rcPrefixCls}-stepper-item-description {
-    max-width: 140px;
+  &.#{$rcPrefixCls}-stepper-horizontal:not(
+      .#{$rcPrefixCls}-stepper-label-vertical
+    )
+    .#{$rcPrefixCls}-stepper-item-description {
     white-space: normal;
   }
 
-  &.#{$rcPrefixCls}-stepper:not(.#{$rcPrefixCls}-stepper-vertical) .#{$rcPrefixCls}-stepper-item-custom .#{$rcPrefixCls}-stepper-item-icon {
+  &.#{$rcPrefixCls}-stepper:not(.#{$rcPrefixCls}-stepper-vertical)
+    .#{$rcPrefixCls}-stepper-item-custom
+    .#{$rcPrefixCls}-stepper-item-icon {
     width: auto;
     background: none;
   }
 
-  &.#{$rcPrefixCls}-stepper:not(.#{$rcPrefixCls}-stepper-vertical) .#{$rcPrefixCls}-stepper-item-custom.#{$rcPrefixCls}-stepper-item-process .#{$rcPrefixCls}-stepper-item-icon {
-    background: $A5;
+  &.#{$rcPrefixCls}-stepper:not(.#{$rcPrefixCls}-stepper-vertical)
+    .#{$rcPrefixCls}-stepper-item-custom.#{$rcPrefixCls}-stepper-item-process
+    .#{$rcPrefixCls}-stepper-item-icon {
+    background: $P1;
   }
 
-  &.#{$rcPrefixCls}-stepper:not(.#{$rcPrefixCls}-stepper-vertical) .#{$rcPrefixCls}-stepper-item-custom.#{$rcPrefixCls}-stepper-item-finish .#{$rcPrefixCls}-stepper-item-icon {
-    background: $B2;
+  &.#{$rcPrefixCls}-stepper:not(.#{$rcPrefixCls}-stepper-vertical)
+    .#{$rcPrefixCls}-stepper-item-custom.#{$rcPrefixCls}-stepper-item-finish
+    .#{$rcPrefixCls}-stepper-item-icon {
+    background: $PT8;
   }
 
-  &.#{$rcPrefixCls}-stepper-small.#{$rcPrefixCls}-stepper-horizontal:not(.#{$rcPrefixCls}-stepper-label-vertical) .#{$rcPrefixCls}-stepper-item {
+  &.#{$rcPrefixCls}-stepper-small.#{$rcPrefixCls}-stepper-horizontal:not(
+      .#{$rcPrefixCls}-stepper-label-vertical
+    )
+    .#{$rcPrefixCls}-stepper-item {
     padding-left: 12px;
   }
 
-  &.#{$rcPrefixCls}-stepper-small.#{$rcPrefixCls}-stepper-horizontal:not(.#{$rcPrefixCls}-stepper-label-vertical) .#{$rcPrefixCls}-stepper-item:first-child {
+  &.#{$rcPrefixCls}-stepper-small.#{$rcPrefixCls}-stepper-horizontal:not(
+      .#{$rcPrefixCls}-stepper-label-vertical
+    )
+    .#{$rcPrefixCls}-stepper-item:first-child {
     padding-left: 0;
   }
 
@@ -362,7 +553,7 @@
   }
 
   &.#{$rcPrefixCls}-stepper-small .#{$rcPrefixCls}-stepper-item-description {
-    color: $D1;
+    color: $T2;
     font-size: $small;
   }
 
@@ -370,7 +561,9 @@
     top: 8px;
   }
 
-  &.#{$rcPrefixCls}-stepper-small .#{$rcPrefixCls}-stepper-item-custom .#{$rcPrefixCls}-stepper-item-icon {
+  &.#{$rcPrefixCls}-stepper-small
+    .#{$rcPrefixCls}-stepper-item-custom
+    .#{$rcPrefixCls}-stepper-item-icon {
     width: inherit;
     height: inherit;
     line-height: inherit;
@@ -379,7 +572,10 @@
     border-radius: 0;
   }
 
-  &.#{$rcPrefixCls}-stepper-small .#{$rcPrefixCls}-stepper-item-custom .#{$rcPrefixCls}-stepper-item-icon > .#{$rcPrefixCls}-stepper-icon {
+  &.#{$rcPrefixCls}-stepper-small
+    .#{$rcPrefixCls}-stepper-item-custom
+    .#{$rcPrefixCls}-stepper-item-icon
+    > .#{$rcPrefixCls}-stepper-icon {
     font-size: 24px;
     line-height: 24px;
     transform: none;
@@ -395,34 +591,46 @@
     flex: 1 0 auto;
     padding-left: 0;
     overflow: visible;
-
   }
 
-  &.#{$rcPrefixCls}-stepper-vertical > .#{$rcPrefixCls}-stepper-item .#{$rcPrefixCls}-stepper-item-icon {
+  &.#{$rcPrefixCls}-stepper-vertical
+    > .#{$rcPrefixCls}-stepper-item
+    .#{$rcPrefixCls}-stepper-item-icon {
     float: left;
     margin-right: 16px;
   }
 
-  &.#{$rcPrefixCls}-stepper-vertical > .#{$rcPrefixCls}-stepper-item .#{$rcPrefixCls}-stepper-item-content {
+  &.#{$rcPrefixCls}-stepper-vertical
+    > .#{$rcPrefixCls}-stepper-item
+    .#{$rcPrefixCls}-stepper-item-content {
     display: block;
     min-height: 68px;
     overflow: hidden;
   }
 
-  &.#{$rcPrefixCls}-stepper-vertical > .#{$rcPrefixCls}-stepper-item .#{$rcPrefixCls}-stepper-item-title {
+  &.#{$rcPrefixCls}-stepper-vertical
+    > .#{$rcPrefixCls}-stepper-item
+    .#{$rcPrefixCls}-stepper-item-title {
     line-height: 32px;
   }
 
-  &.#{$rcPrefixCls}-stepper-vertical > .#{$rcPrefixCls}-stepper-item .#{$rcPrefixCls}-stepper-item-description {
+  &.#{$rcPrefixCls}-stepper-vertical
+    > .#{$rcPrefixCls}-stepper-item
+    .#{$rcPrefixCls}-stepper-item-description {
     padding-bottom: 12px;
   }
 
-  &.#{$rcPrefixCls}-stepper-vertical > .#{$rcPrefixCls}-stepper-item > .#{$rcPrefixCls}-stepper-item-container {
+  &.#{$rcPrefixCls}-stepper-vertical
+    > .#{$rcPrefixCls}-stepper-item
+    > .#{$rcPrefixCls}-stepper-item-container {
     flex-direction: row;
     align-items: flex-start;
   }
 
-  &.#{$rcPrefixCls}-stepper-vertical > .#{$rcPrefixCls}-stepper-item > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-tail {
+  &.#{$rcPrefixCls}-stepper-vertical
+    > .#{$rcPrefixCls}-stepper-item
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-tail {
     position: absolute;
     top: 0;
     left: 15px;
@@ -431,30 +639,43 @@
     padding: 36px 0 6px;
   }
 
-  &.#{$rcPrefixCls}-stepper-vertical > .#{$rcPrefixCls}-stepper-item > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-tail::after {
+  &.#{$rcPrefixCls}-stepper-vertical
+    > .#{$rcPrefixCls}-stepper-item
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-tail::after {
     width: 1px;
     height: 100%;
   }
 
-  &.#{$rcPrefixCls}-stepper-vertical > .#{$rcPrefixCls}-stepper-item:not(:last-child) > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-tail {
+  &.#{$rcPrefixCls}-stepper-vertical
+    > .#{$rcPrefixCls}-stepper-item:not(:last-child)
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-tail {
     display: block;
   }
 
-  &.#{$rcPrefixCls}-stepper-vertical > .#{$rcPrefixCls}-stepper-item > .#{$rcPrefixCls}-stepper-item-container > .#{$rcPrefixCls}-stepper-item-content > .#{$rcPrefixCls}-stepper-item-title::after {
+  &.#{$rcPrefixCls}-stepper-vertical
+    > .#{$rcPrefixCls}-stepper-item
+    > .#{$rcPrefixCls}-stepper-item-container
+    > .#{$rcPrefixCls}-stepper-item-content
+    > .#{$rcPrefixCls}-stepper-item-title::after {
     display: none;
   }
 
-  &.#{$rcPrefixCls}-stepper-vertical.#{$rcPrefixCls}-stepper-small .#{$rcPrefixCls}-stepper-item-container .#{$rcPrefixCls}-stepper-item-tail {
+  &.#{$rcPrefixCls}-stepper-vertical.#{$rcPrefixCls}-stepper-small
+    .#{$rcPrefixCls}-stepper-item-container
+    .#{$rcPrefixCls}-stepper-item-tail {
     position: absolute;
     top: 0;
     left: 12px;
     padding: 30px 0 6px;
   }
 
-  &.#{$rcPrefixCls}-stepper-vertical.#{$rcPrefixCls}-stepper-small .#{$rcPrefixCls}-stepper-item-container .#{$rcPrefixCls}-stepper-item-title {
+  &.#{$rcPrefixCls}-stepper-vertical.#{$rcPrefixCls}-stepper-small
+    .#{$rcPrefixCls}-stepper-item-container
+    .#{$rcPrefixCls}-stepper-item-title {
     line-height: 24px;
   }
-
 
   &.#{$rcPrefixCls}-stepper-label-vertical .#{$rcPrefixCls}-stepper-item {
     overflow: visible;
@@ -465,7 +686,8 @@
     padding: 3.5px 24px;
   }
 
-  &.#{$rcPrefixCls}-stepper-label-vertical .#{$rcPrefixCls}-stepper-item-content {
+  &.#{$rcPrefixCls}-stepper-label-vertical
+    .#{$rcPrefixCls}-stepper-item-content {
     display: block;
     width: 116px;
     margin-top: 8px;
@@ -482,20 +704,25 @@
     padding-left: 0;
   }
 
-  &.#{$rcPrefixCls}-stepper-label-vertical .#{$rcPrefixCls}-stepper-item-title::after {
+  &.#{$rcPrefixCls}-stepper-label-vertical
+    .#{$rcPrefixCls}-stepper-item-title::after {
     display: none;
   }
 
-  &.#{$rcPrefixCls}-stepper-label-vertical .#{$rcPrefixCls}-stepper-item-subtitle {
+  &.#{$rcPrefixCls}-stepper-label-vertical
+    .#{$rcPrefixCls}-stepper-item-subtitle {
     display: block;
     margin-bottom: 4px;
     margin-left: 0;
     line-height: 1.5715;
   }
 
-  &.#{$rcPrefixCls}-stepper-label-vertical.#{$rcPrefixCls}-stepper-small:not(.#{$rcPrefixCls}-stepper-dot) .#{$rcPrefixCls}-stepper-item-icon {
+  &.#{$rcPrefixCls}-stepper-label-vertical.#{$rcPrefixCls}-stepper-small:not(
+      .#{$rcPrefixCls}-stepper-dot
+    )
+    .#{$rcPrefixCls}-stepper-item-icon {
     margin-left: 46px;
   }
-
 }
+
 

@@ -25,6 +25,17 @@ const apiData: RowsData = [
         name: 'onChangeComplete',
         desc: '颜色变化完成时回调',
         type: '(color: ColorResult, event: React.ChangeEvent<HTMLInputElement>) => void'
-    }
+    },
+    {
+        name: 'clear',
+        desc: '清除按钮，SketchPicker下有效',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'onClear',
+        desc: '清除按钮回调',
+        type: '() => void',
+    },
 ];
 export default apiData;

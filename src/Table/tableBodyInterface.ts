@@ -71,4 +71,6 @@ export interface TableBodyProps extends TableHeadBodyPublicProps {
     onRefresh?: () => void;
     /** 点击行 */
     onClickRow?: (row: any, e:any) => void;
+    /** 用来计算表格行数 */
+    lineHeight?: number;
 }

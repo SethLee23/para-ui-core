@@ -4,7 +4,7 @@
  * @description 单值框
  */
 import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
-import TextField from '../TextField';
+import TextField, {TextFieldProps} from '../TextField';
 import Label, {LabelTooltipProps} from "../Label";
 import HelperText, {HelperTextDetailProps} from "../HelperText";
 import PlusCircleF from "@para-ui/icons/PlusCircleF";
@@ -45,6 +45,8 @@ export interface SingleBoxProps extends HelperTextDetailProps {
     onChange?: (val: string[]) => void;
     /** 匹配 */
     fetchSuggestions?: (val: string, cb: (data: any[]) => void) => void;
+    /** 输入框其他参数 */
+    otherProps?: (index: number, val: string) => TextFieldProps;
 
     [name: string]: any;
 }
@@ -64,7 +66,8 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
         helperText = '',
         value,
         onChange,
-        fetchSuggestions
+        fetchSuggestions,
+        otherProps
     } = props;
     const isError: boolean = helperText && typeof helperText === 'string' ? true : false;
     const isErrorArr: boolean = helperText instanceof Array;
@@ -183,6 +186,7 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
                                         onChange={changeInput(index)}
                                         fetchSuggestions={fetchSuggestions}
                                         onSelect={selectValue(index)}
+                                        {...(otherProps && otherProps(index, item))}
                                     />
                                 </div>
                                 {/* 操作栏 */}

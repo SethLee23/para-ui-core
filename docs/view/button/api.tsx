@@ -109,19 +109,13 @@ export const splitApiData: RowsData = [
     {
         name: 'placement',
         desc: '浮层位置',
-        type: `'bottom-end'
-              | 'bottom-start'
+        type: `'bottomRight'
+              | 'bottomLeft'
               | 'bottom'
-              | 'left-end'
-              | 'left-start'
-              | 'left'
-              | 'right-end'
-              | 'right-start'
-              | 'right'
-              | 'top-end'
-              | 'top-start'
+              | 'topRight'
+              | 'topLeft'
               | 'top'`,
-        default: 'bottom-end'
+        default: 'bottomRight'
     },
     {
         name: 'variant',
