@@ -9,7 +9,7 @@ import clsx from "clsx";
 import {$prefixCls} from "../GlobalContext/constant";
 import './index.scss';
 
-type Item = { label: string, value: any, selected?: boolean; disabled?: boolean; className?: string };
+type Item = { label: string, value: any, selected?: boolean; disabled?: boolean; toolTipTitle?: NonNullable<React.ReactNode>; className?: string };
 
 //切换按钮组属性
 export interface ToggleButtonGroupProps {
@@ -60,6 +60,9 @@ const ToggleButtonGroup: FunctionComponent<ToggleButtonGroupProps> = (props) => 
     //多选
     const handleChange = (evt: React.MouseEvent, buttonValue: any) => {
         if (!onChange) return;
+        if (!Array.isArray(value)){
+            return;
+        }
         const index = value && value?.indexOf(buttonValue);
         let newValue;
         if (value && index >= 0) {

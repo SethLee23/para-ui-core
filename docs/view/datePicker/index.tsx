@@ -88,19 +88,6 @@ const ParaDatePicker: FunctionComponent = () => {
     return (
         <div className={`paraui-datePicker-demo ${$prefixCls}-form`}>
             <Title name={'日期选择框'}>代码演示</Title>
-            <div>
-                <DatePicker onChange={onChange} size='small' disabled />
-                <br />
-                <DatePicker onChange={onChange}
-                    showToday={true} />
-                    <br />
-                <RangePicker />
-                <br />
-                <RangePicker
-                    showTime={true}
-                    format="YYYY/MM/DD HH:mm:ss" />
-                <br />
-            </div>
             <CodeBox code={basicDatePicker} title={'基本'} description={'最简单的用法，在浮层中可以选择或者输入日期。'}>
                 <section className={'datePicker-code'}>
                     <DatePicker onChange={onChange} />
