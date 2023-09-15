@@ -11,7 +11,7 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
 
 .#{$picker-prefix-cls} {
   @include reset-component;
-  padding: 4px 11px 4px;
+  padding: 4px 10px 4px;
   position: relative;
   width: 100%;
   display: inline-flex;
@@ -96,7 +96,7 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
 
   // Size
   &-large {
-    padding: 4px 11px 4px;
+    padding: 4px 10px 4px;
 
     .#{$picker-prefix-cls}-input > input {
       font-size: $medium;
@@ -215,7 +215,7 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
 
     &-separator {
       align-items: center;
-      padding: 0 8px;
+      padding: 0 10px;
       line-height: 1;
     }
 
