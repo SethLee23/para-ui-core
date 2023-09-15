@@ -3,17 +3,27 @@
 * @date 2021/11/11 下午7:31
 * @description
 */
-@import "../../Styles/theme";
+@import "../../Styles/theme-v4";
 
 .#{$prefixCls}-upload-image {
   display: inline-flex;
   align-items: center;
 
+  /*&-border {
+    .upload-image-select{
+      border: 2px dashed $A1;
+
+      &:hover {
+        border: 2px dashed $PT8;
+      }
+    }
+  }*/
+
   .upload-image-select {
     position: relative;
     width: 100px;
     height: 100px;
-    background-color: $B8;
+    background-color: $A3;
     border-radius: $radius;
     cursor: pointer;
     transition: .3s;
@@ -29,10 +39,8 @@
     }
 
     &:hover {
-      background-color: $B5;
-
       .upload-image-picture-card {
-        color: $A5;
+        color: $P1;
       }
     }
   }
@@ -44,7 +52,7 @@
     height: 100%;
     align-items: center;
     justify-content: center;
-    color: $D1;
+    color: $T1;
     font-size: $small;
 
     .upload-img-wrapper {
@@ -66,7 +74,7 @@
         right: 0;
         bottom: 0;
         top: 0;
-        background-color: $D2;
+        background-color: $T1;
         border-radius: $radius;
         opacity: 0;
         transition: .3s;
@@ -84,9 +92,9 @@
         text-overflow: ellipsis;
         overflow: hidden;
         white-space: nowrap;
-        background-color: $D2;
+        background-color: $T1;
         border-radius: 0 0 $radius $radius;
-        color: $B10;
+        color: $A4;
         transition: .3s;
       }
 
@@ -101,7 +109,7 @@
         transition: .3s;
 
         svg {
-          color: $B10;
+          color: $A4;
         }
       }
 
@@ -121,12 +129,12 @@
     }
 
     .upload-image-icon {
-      color: $A5;
+      color: $P1;
       font-size: 30px;
     }
 
     .upload-image-loading {
-      color: $A5;
+      color: $P1;
       font-size: 30px;
       animation: imageLoadingCircle 1s infinite linear;
     }
@@ -137,7 +145,7 @@
       transition: .3s;
 
       &-loading {
-        color: $A5;
+        color: $P1;
       }
     }
   }

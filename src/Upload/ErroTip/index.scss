@@ -3,7 +3,7 @@
 * @date 2021/11/15 下午7:12
 * @description
 */
-@import "../../Styles/theme";
+@import "../../Styles/theme-v4";
 
 .#{$prefixCls}-upload-error {
   position: absolute;
@@ -14,8 +14,8 @@
   align-items: center;
   padding: 0 12px;
   line-height: 28px;
-  background-color: #FDF6F5;
-  color: $C1;
+  background-color: $G2;
+  color: $G1;
   font-size: $small;
   white-space: nowrap;
   border-radius: 4px;
