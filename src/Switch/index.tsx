@@ -93,6 +93,10 @@ export interface SwitchProps {
    * 禁用提示
    */
   disabledTooltip?: Omit<TooltipProps, "title" | "children">;
+  /**
+   * 标题位置
+   */
+  labelPlacement?: "top" | "bottom" | "start" | "end";
 }
 
 //Switch 开关
@@ -108,9 +112,9 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
     descTooltip,
     disabledTitle,
     disabledTooltip,
+    labelPlacement = 'top',
     ...restProps
   } = props;
-
 
   //cls
   const classes = clsx(
@@ -122,7 +126,7 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
     className
   );
   //label cls
-  const labelClasses = clsx(`${$prefixCls}-switch-label`);
+  const labelClasses = clsx(`${$prefixCls}-switch-label`,`${$prefixCls}-switch-label-${labelPlacement}`);
   //loading circle
   const loadingIcon = (
     <div className={`${$rcPrefixCls}-switch-handle`}>
@@ -181,7 +185,9 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
           <Label
             label={desc}
             {...descTooltip}
-            className={`${$rcPrefixCls}-desc-text ${disabled?`${$rcPrefixCls}-disabled-text`:''}`}
+            className={`${$rcPrefixCls}-desc-text ${
+              disabled ? `${$rcPrefixCls}-disabled-text` : ""
+            }`}
           />
         )}
         <span className={`${$prefixCls}-label-text-container`}>
@@ -189,7 +195,9 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
             <Label
               label={label}
               {...labelTooltip}
-              className={`${$rcPrefixCls}-switch-text ${disabled?`${$rcPrefixCls}-disabled-text`:''}`}
+              className={`${$rcPrefixCls}-switch-text ${
+                disabled ? `${$rcPrefixCls}-disabled-text` : ""
+              }`}
             />
           )}
           {renderSwitch()}
