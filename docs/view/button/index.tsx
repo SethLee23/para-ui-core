@@ -30,13 +30,10 @@ const ParaButton: FunctionComponent = () => {
         <div className={'paraui-button-demo'}>
             <Title name={'按钮'}>代码演示</Title>
             <CodeBox code={btnType} title={'按钮类型'} description={'主按钮、次按钮、文本按钮'}>
-                <Button>
+                <Button variant="contained">
                     contained
                 </Button>
-                <Button variant="outlined">
-                    outlined
-                </Button>
-                <Button variant="text" startIcon={<Plus />}>
+                <Button variant="outlined" startIcon={<Plus />}>
                     新增
                 </Button>
                 <Button variant="text">

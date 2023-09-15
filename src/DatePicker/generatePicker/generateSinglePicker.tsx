@@ -30,6 +30,7 @@ import { $prefixCls } from "../../GlobalContext/constant";
 import { UUID } from '@paraview/lib';
 import PickerTag from '../PickerTag';
 import type { CommonPickerMethods, DatePickRef, PickerComponentClass } from './interface';
+import Tooltip from "../../Tooltip";
 
 
 export default function generatePicker<DateType>(generateConfig: GenerateConfig<DateType>) {
@@ -61,6 +62,8 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     presets,
                     getPopupContainer: customizeContainer,
                     isolationPopupOnHide = false,
+                    disabled,
+                    disabledTooltip,
                     ...restProps
                 } = props;
 
@@ -152,45 +155,60 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     }
                 };
 
-                return (
-                    <div ref={wrapRef} className={clsx(`${prefixCls}-wrapper`, className)} style={style}>
-                        {renderLabel()}
-                        <RCPicker<DateType>
-                            ref={innerRef}
-                            placeholder={getPlaceholder(mergedPicker, newLocale, placeholder)}
-                            suffixIcon={mergedPicker === 'time' ? <TimeIcon /> :
-                                <DateIcon />
-                            }
-                            clearIcon={<CloseCircleOutlined />}
-                            allowClear
-                            {...additionalProps}
-                            {...restProps}
-                            {...additionalOverrideProps}
-                            defaultValue={getValue(defaultValue)}
-                            value={getValue(value)}
-                            locale={newLocale!.lang}
-                            className={clsx(
-                                {
-                                    [`${prefixCls}-borderless`]: !bordered,
-                                    [`${prefixCls}-error`]: error
+                const renderPicker = () => {
+                    const component =  (
+                        <div ref={wrapRef} className={clsx(`${prefixCls}-wrapper`, className)} style={style}>
+                            {renderLabel()}
+                            <RCPicker<DateType>
+                                ref={innerRef}
+                                placeholder={getPlaceholder(mergedPicker, newLocale, placeholder)}
+                                suffixIcon={mergedPicker === 'time' ? <TimeIcon /> :
+                                    <DateIcon />
                                 }
-                            )}
-                            prefixCls={prefixCls}
-                            presets={presetsList}
-                            generateConfig={generateConfig}
-                            prevIcon={<span className={`${prefixCls}-prev-icon`} />}
-                            nextIcon={<span className={`${prefixCls}-next-icon`} />}
-                            superPrevIcon={<span className={`${prefixCls}-super-prev-icon`} />}
-                            superNextIcon={<span className={`${prefixCls}-super-next-icon`} />}
-                            components={Components}
-                            direction={'ltr'}
-                            dropdownClassName={clsx(uuidRef, restProps.dropdownClassName, use12Hours && `${prefixCls}-use12Hours`, `${$prefixCls}-scrollbar-small`)}
-                            getPopupContainer={handlePopupContainer}
-                            onOpenChange={handleOpenChange}
-                        />
-                        <HelperText error={error} helperText={helperText} />
-                    </div>
-                );
+                                clearIcon={<CloseCircleOutlined />}
+                                allowClear
+                                disabled={disabled}
+                                {...additionalProps}
+                                {...restProps}
+                                {...additionalOverrideProps}
+                                defaultValue={getValue(defaultValue)}
+                                value={getValue(value)}
+                                locale={newLocale!.lang}
+                                className={clsx(
+                                    {
+                                        [`${prefixCls}-borderless`]: !bordered,
+                                        [`${prefixCls}-error`]: error
+                                    }
+                                )}
+                                prefixCls={prefixCls}
+                                presets={presetsList}
+                                generateConfig={generateConfig}
+                                prevIcon={<span className={`${prefixCls}-prev-icon`} />}
+                                nextIcon={<span className={`${prefixCls}-next-icon`} />}
+                                superPrevIcon={<span className={`${prefixCls}-super-prev-icon`} />}
+                                superNextIcon={<span className={`${prefixCls}-super-next-icon`} />}
+                                components={Components}
+                                direction={'ltr'}
+                                dropdownClassName={clsx(uuidRef, restProps.dropdownClassName, use12Hours && `${prefixCls}-use12Hours`, `${$prefixCls}-scrollbar-small`)}
+                                getPopupContainer={handlePopupContainer}
+                                onOpenChange={handleOpenChange}
+                            />
+                            <HelperText error={error} helperText={helperText} />
+                        </div>
+                    )
+                    if(disabled && disabledTooltip) {
+                        return (
+                            <Tooltip
+                                {...disabledTooltip}
+                            >
+                                {component}
+                            </Tooltip>
+                        )
+                    }
+                    return component;
+                }
+
+                return renderPicker();
 
 
             }

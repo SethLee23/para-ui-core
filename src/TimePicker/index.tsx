@@ -2,6 +2,7 @@ import React from 'react';
 import {Dayjs} from 'dayjs';
 import DatePicker from '../DatePicker';
 import {PickerTimeProps, RangePickerTimeProps} from '../DatePicker/generatePicker';
+import Tooltip, { TooltipProps } from "../Tooltip";
 
 const {TimePicker: InternalTimePicker, RangePicker: InternalRangePicker} = DatePicker;
 //placeholder
@@ -27,10 +28,22 @@ const RangePicker = React.forwardRef<any, TimeRangePickerProps>((props, ref) => 
 export interface TimePickerProps extends Omit<PickerTimeProps<Dayjs>, 'picker'> {
     addon?: () => React.ReactNode;
     popupClassName?: string;
+    /**
+     * 禁用提示
+     */
+    disabledTooltip?: Omit<TooltipProps, "title" | "children">;
 }
 
 const TimePicker = React.forwardRef<any, TimePickerProps>(
-    ({addon, renderExtraFooter, popupClassName, ...restProps}, ref) => {
+    (props, ref) => {
+        const {
+            addon,
+            renderExtraFooter,
+            popupClassName,
+            disabled,
+            disabledTooltip,
+            ...restProps
+        } = props
         const internalRenderExtraFooter = React.useMemo(() => {
             if (renderExtraFooter) {
                 return renderExtraFooter;
@@ -41,16 +54,33 @@ const TimePicker = React.forwardRef<any, TimePickerProps>(
             return undefined;
         }, [addon, renderExtraFooter]);
 
-        return (
-            <InternalTimePicker
-                {...restProps}
-                picker='time'
-                dropdownClassName={popupClassName}
-                mode={undefined}
-                ref={ref}
-                renderExtraFooter={internalRenderExtraFooter}
-            />
-        );
+        const renderPicker = () => {
+            const component = (
+                <InternalTimePicker
+                    {...restProps}
+                    disabled={disabled}
+                    picker='time'
+                    dropdownClassName={popupClassName}
+                    mode={undefined}
+                    ref={ref}
+                    renderExtraFooter={internalRenderExtraFooter}
+                />
+            );
+
+            if(disabled && disabledTooltip) {
+                return (
+                    <Tooltip
+                        {...disabledTooltip}
+                    >
+                        {component}
+                    </Tooltip>
+                )
+            }
+            return component;
+        
+        }
+
+        return renderPicker();
     },
 );
 
