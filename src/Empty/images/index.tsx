@@ -2,7 +2,7 @@ import React from "react";
 
 export const LargeNull = () => {
     return (
-        <svg xmlns="http://www.w3.org/2000/svg" width="334" height="238" viewBox="0 0 334 238">
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 334 238">
             <g id="暂无内容-大" transform="translate(-294 -691)">
                 <g id="组_20031" data-name="组 20031" transform="translate(-10)">
                     <rect id="矩形_20295" data-name="矩形 20295" width="334" height="238" transform="translate(304 691)"
@@ -143,7 +143,7 @@ export const LargeNull = () => {
 
 export const SmallNull = () => {
     return (
-        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 120 120">
             <g id="暂无内容-小" transform="translate(-508 -232)">
                 <g id="组_19491" data-name="组 19491" transform="translate(132.212 -3057.667)">
                     <g id="组_19489" data-name="组 19489" transform="translate(389 3333.349)">
