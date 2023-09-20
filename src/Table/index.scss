@@ -720,6 +720,11 @@
           height: 100%;
         }
       }
+
+      &.filter-select-none {
+        text-align: center;
+        padding: 20px 0;
+      }
     }
   }
 

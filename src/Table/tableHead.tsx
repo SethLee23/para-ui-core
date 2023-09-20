@@ -21,6 +21,7 @@ import Panel from '@para-ui/icons/Panel';
 import localeJson from './lang';
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 import {$prefixCls} from '../GlobalContext/constant';
+import Empty from '../Empty';
 
 export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadProps) => {
     const {
@@ -344,40 +345,48 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 setFilter: filterCustomConfirm
             });
         }
+        const arr: FilterEnumsProps[] = filterHead.enums || [];
+        let str: string = 'filter-select';
+        if (arr.length === 0) str += ' filter-select-none';
         return (
-            <div className="filter-select">
-                <div className="filter-select-box">
-                    {
-                        (() => {
-                            const arr: FilterEnumsProps[] = filterHead.enums || [];
-                            return arr.map((item: any, index: number) => {
-                                const checked: boolean = filterValue.indexOf(item.value) !== -1;
-                                return (
-                                    <div
-                                        key={index}
-                                        onClick={clickFilter(item)}
-                                        className={checked ? 'filter-select-item filter-select-item-select' : 'filter-select-item'}
-                                    >
-                                        <Checkbox
-                                            checked={checked}
-                                        />
-                                        <span>
+            <div className={str}>
+                {
+                    arr.length === 0 ? (
+                        <Empty size={'small'} imageStyle={{width: '80px', height: '80px'}} />
+                    ) : (
+                        <>
+                            <div className="filter-select-box">
+                                {
+                                    arr.map((item: any, index: number) => {
+                                        const checked: boolean = filterValue.indexOf(item.value) !== -1;
+                                        return (
+                                            <div
+                                                key={index}
+                                                onClick={clickFilter(item)}
+                                                className={checked ? 'filter-select-item filter-select-item-select' : 'filter-select-item'}
+                                            >
+                                                <Checkbox
+                                                    checked={checked}
+                                                />
+                                                <span>
                                             <AutoTips tipMaxWidth={tipMaxWidth}>{item.displayName}</AutoTips>
                                         </span>
-                                    </div>
-                                )
-                            })
-                        })()
-                    }
-                </div>
-                <div className="filter-select-footer">
-                    {/* 清空 */}
-                    <Button onClick={filterFunc('reset')}
-                        variant="text">{intl({id: 'empty'})}</Button>
-                    {/* 确定 */}
-                    <Button onClick={filterFunc('confirm')}
-                        variant="text">{intl({id: 'determine'})}</Button>
-                </div>
+                                            </div>
+                                        )
+                                    })
+                                }
+                            </div>
+                            <div className="filter-select-footer">
+                                {/* 清空 */}
+                                <Button onClick={filterFunc('reset')}
+                                    variant="text">{intl({id: 'empty'})}</Button>
+                                {/* 确定 */}
+                                <Button onClick={filterFunc('confirm')}
+                                    variant="text">{intl({id: 'determine'})}</Button>
+                            </div>
+                        </>
+                    )
+                }
             </div>
         )
     }
