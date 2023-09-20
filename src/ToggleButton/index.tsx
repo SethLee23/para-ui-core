@@ -5,7 +5,7 @@
  */
 import React, { FunctionComponent, useLayoutEffect, useRef, useState } from "react";
 import Button from "../Button";
-import ToggleButtonGroup, { ToggleButtonGroupProps } from './ToggleButtonGroup';
+import ToggleButtonGroup, { ToggleButtonGroupProps, ToggleButtonItemProps } from './ToggleButtonGroup';
 import Tooltip from '../Tooltip';
 import { UUID } from '@paraview/lib';
 import clsx from "clsx";
@@ -111,7 +111,7 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
     );
 };
 
-export type { ToggleButtonGroupProps };
+export type { ToggleButtonGroupProps, ToggleButtonItemProps };
 
 export { ToggleButtonGroup };
 export default ToggleButton;
