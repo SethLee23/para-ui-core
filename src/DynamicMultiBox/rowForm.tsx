@@ -41,29 +41,48 @@ const RowForm = (props: IRowForm) => {
         onFormItemChange && onFormItemChange(name, id, value);
     }
 
+    const handStyle = (style: React.CSSProperties) => {
+        let obj: React.CSSProperties = {
+            ...style
+        };
+        if (!style?.width && !style?.flex) obj.flex = 1;
+        return obj;
+    }
+
     const renderFormItem = () => {
         let rowValue = valueList?.[rowIndex as number];
         let len = config?.length;
         return(<>
             {
                 config?.length > 0 && config.map((data, index) => {
+                    const {
+                        style,
+                        ...othersData
+                    } = data;
                     let formItemProps: IConfig = data?.inputType !== 'Switch' ? {
                         rowIndex,
                         id: rowValue.id,
                         value: rowValue?.[data.name || ''],
                         error: !!rowError?.[data.name || ''],
                         helperText: rowError?.[data.name || ''],
-                        ...data,
+                        ...othersData,
                     } : {
                         rowIndex,
                         id: rowValue.id,
                         checked: rowValue?.[data.name || ''],
-                        ...data
+                        ...othersData
                     }
-                    return(<div key={data.name} className={`form-item ${data?.inputType === 'Switch'? 'row-form-switch': ''}`}>
-                        <FormItem valueList={valueList} errors={errors} formItemProps={formItemProps} onChange={(id, value) => onChange(id, value, data?.name || '')}/>
-                        {index !== len -1 && icon && <div className={'form-item-icon'}>{icon}</div>}
-                    </div>)
+                    return (
+                        <div
+                            key={data.name}
+                            className={`form-item ${data?.inputType === 'Switch' ? 'row-form-switch' : ''}`}
+                            style={handStyle(style as React.CSSProperties)}
+                        >
+                            <FormItem valueList={valueList} errors={errors} formItemProps={formItemProps}
+                                onChange={(id, value) => onChange(id, value, data?.name || '')} />
+                            {index !== len - 1 && <div className={'form-item-icon'}>{icon}</div>}
+                        </div>
+                    )
                 })
             }
         </>)
