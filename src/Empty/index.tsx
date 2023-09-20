@@ -79,7 +79,7 @@ const Empty: FC<EmptyProps> = (props: EmptyProps) => {
         <div className={clsx(`${$prefixCls}-empty`, className, `${$prefixCls}-empty-${size}`)} style={style}>
             {
                 customEmpty ? customEmpty : <>
-                    <div className={'empty-image'} style={imageStyle}>
+                    <div className={`empty-image ${!props?.image ? `empty-image-${size}` : '' }`} style={imageStyle}>
                         {imageNode}
                     </div>
                     {des && <div className={'empty-description'}>

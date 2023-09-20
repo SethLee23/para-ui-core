@@ -25,9 +25,10 @@
         .title-config-row-item {
           display: flex;
           align-items: center;
-          flex: 1;
+          //flex: 1;
           min-width: 180px;
           margin-right: 10px;
+          flex-shrink: 0;
         }
 
         .row-form-switch {
@@ -124,9 +125,10 @@
       .form-item {
         display: flex;
         align-items: flex-start;
-        flex: 1;
+        //flex: 1;
         min-width: 180px;
         margin-right: 10px;
+        flex-shrink: 0;
       }
 
       .form-item-icon {

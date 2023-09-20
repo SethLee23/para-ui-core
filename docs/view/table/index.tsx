@@ -202,7 +202,8 @@ const ParaTable: FunctionComponent = () => {
         {
             name: 'name',
             label: '姓名',
-            selected: true
+            selected: true,
+            filter: true,
         },
         {
             name: 'age',

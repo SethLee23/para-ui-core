@@ -218,10 +218,18 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
                 titleMode === 'all' ? (
                     <div className={'title-config-row'}>
                         {config?.map((item, index) => {
-                            const {label, required, className, inputType} = item;
+                            const {label, required, className, inputType, style} = item;
+                            let str = 'title-config-row-item';
+                            if (inputType === 'Switch') str += ' row-form-switch';
+                            if (className) str += ' ' + className;
+                            let styleCom = {...style};
+                            if (!style?.width && !style?.flex) styleCom.flex = 1;
                             return (
-                                <div key={index}
-                                    className={`title-config-row-item ${inputType === 'Switch' ? 'row-form-switch' : ''} ${className}`}>
+                                <div
+                                    key={index}
+                                    className={str}
+                                    style={styleCom}
+                                >
                                     <Label required={required} label={label} />
                                 </div>
                             )
@@ -297,7 +305,7 @@ const DynamicMultiBox = (props: IMultiValueProps) => {
                                 className={`operator-column-icon delete-icon ${!showDeleteIcon || deleteDisable.includes(id as string) ? 'hidden-icon' : ''}`}
                                 onClick={() => onDeleteEvent(rowIndex)}
                             >
-                                {deleteRender ? deleteRender(rowIndex,item,valueList) : <Delete />}
+                                {deleteRender ? deleteRender(rowIndex, item, valueList) : <Delete />}
                             </div>
                             {isSort && <div
                                 className={!showDeleteIcon || deleteDisable.includes(id as string) ? 'hidden-icon' : 'center-line'}>
