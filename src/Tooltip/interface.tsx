@@ -47,6 +47,8 @@ export interface TooltipProps extends Partial<Omit<RcTooltipProps, 'children'>> 
   followCursor?: boolean;
   /** 容器最大宽度 */
   maxWidth?: number | string;
+  /** 禁用标志 */
+  disabled?: boolean;
 
   [name: string]: any;
 }

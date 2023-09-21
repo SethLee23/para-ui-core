@@ -92,7 +92,7 @@ export interface SwitchProps {
   /**
    * 禁用提示
    */
-  disabledTooltip?: Omit<TooltipProps, "title" | "children">;
+  disabledTooltip?: TooltipProps;
   /**
    * 标题位置
    */
@@ -136,25 +136,12 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
     </div>
   );
 
-  //tooltip title
-  const disabledTooltipTitle = () => {
-    let svgObj = { marginRight: "4px", fontSize: "11px", color: "inherit" };
-    return (
-      <span>
-        <Forbid style={svgObj} />
-        {disabledTitle}
-      </span>
-    );
-  };
-
   // 开关
   const renderSwitch = () => {
     return disabled && disabledTitle ? (
       <Tooltip
-        arrow={false}
-        placement={"top"}
+        disabled={true}
         {...disabledTooltip}
-        title={disabledTooltipTitle()}
       >
         <span className={classes}>
           {
