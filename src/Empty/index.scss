@@ -3,7 +3,7 @@
 * @date 2022/4/2 上午10:55
 * @description
 */
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
 
 .#{$prefixCls}-empty {
   display: inline-flex;
@@ -33,13 +33,13 @@
     line-height: 17px;
     font-size: $small;
     font-weight: $normal;
-    color: $D2;
+    color: $T1;
 
     & > .empty-description-refresh {
       display: inline-block;
 
       span {
-        color: $A5;
+        color: $P1;
         cursor: pointer;
       }
     }
