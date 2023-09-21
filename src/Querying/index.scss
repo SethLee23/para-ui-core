@@ -3,7 +3,7 @@
 * @date 2022/4/2 上午10:55
 * @description
 */
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
 
 .#{$prefixCls}-querying {
   display: inline-flex;
@@ -20,11 +20,20 @@
     }
   }
 
+  .querying-image-large {
+    width: 334px;
+    height: 238px;
+  }
+  .querying-image-small {
+    width: 120px;
+    height: 120px;
+  }
+
   & > .querying-description {
     line-height: 17px;
     font-size: $small;
     font-weight: $normal;
-    color: $D2;
+    color: $T1;
   }
 
   &.#{$prefixCls}-querying-large {
