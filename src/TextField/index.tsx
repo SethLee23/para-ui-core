@@ -11,7 +11,7 @@ import Visibility from "@para-ui/icons/PreviewOpen";
 import CloseCircleF from "@para-ui/icons/CloseCircleF";
 import AutoTips from "../AutoTips";
 import Loading from "../Loading";
-import Tooltip from '../Tooltip';
+import Tooltip, {TooltipProps} from '../Tooltip';
 import HelperText, {HelperTextDetailProps} from "../HelperText";
 import useGlobalProps from "../Hooks/useGlobalProps";
 import Dropdown from '../Dropdown';
@@ -40,12 +40,10 @@ export interface TextFieldProps extends HelperTextDetailProps {
     placeholder?: ReactNode;
     /** 是否禁用 */
     disabled?: boolean;
-    /** 禁用提示 */
-    disabledTip?: ReactNode;
-    /** 禁用提示箭头 */
-    disabledTipArrow?: boolean;
-    /** 禁用提示方向 */
-    disabledTipPlacement?: TooltipPlacement;
+    /**
+     * 禁用提示
+     */
+    disabledTooltip?: TooltipProps;
     /** 多行 */
     multiline?: boolean;
     /** 前缀 */
@@ -121,9 +119,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         label = '',
         labelTooltip,
         disabled = false,
-        disabledTip,
-        disabledTipArrow = false,
-        disabledTipPlacement = 'bottom',
+        disabledTooltip,
         multiline = false,
         required = false,
         labelSign,
@@ -573,12 +569,11 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 </div>
             )
         }
-        if (disabledTip) {
+        if (disabledTooltip) {
             return (
                 <Tooltip
-                    title={disabledTip}
-                    placement={disabledTipPlacement}
-                    arrow={disabledTipArrow}
+                    disabled={true}
+                    {...disabledTooltip}
                 >
                     {contentRender()}
                 </Tooltip>
@@ -586,8 +581,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         }
         return contentRender();
     }, [showText, isFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder,
-        label, disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onClickIcon, allowClear, onClear,
-        disabledTip, disabledTipPlacement, disabledTipArrow])
+        label, disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onClickIcon, allowClear, onClear, disabledTooltip])
 
     // 搜索下拉内容
     const selectContentMemo = useMemo(() => {
