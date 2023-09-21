@@ -79,8 +79,8 @@ const ParaRadio: FunctionComponent = () => {
             >
                 <Radio label={'默认'} />
                 <Radio label={'选中'} checked={true} />
-                <Radio label={'禁用'} disabled={true} />
-                <Radio label={'选中禁用'} disabled={true} checked={true} />
+                <Radio label={'禁用'} disabled={true} disabledTooltip={{title: '禁用提示'}} />
+                <Radio label={'选中禁用'} disabled={true} checked={true} disabledTooltip={{title: '禁用提示'}} />
                 <br />
                 <br />
                 <Radio label={'默认'} labelTooltip={{tooltip: '帮助提示'}} />

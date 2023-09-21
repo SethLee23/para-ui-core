@@ -44,7 +44,7 @@ describe('TextField Component', () => {
                     label="输入框"
                     placeholder="请输入用户名"
                     disabled={true}
-                    disabledTip={'禁用'}
+                    disabledTooltip={{title: '禁用提示'}}
                 />
             )
         }

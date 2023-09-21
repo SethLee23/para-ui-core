@@ -18,9 +18,8 @@ import CloseIcon from "@para-ui/icons/Close";
 import {$prefixCls} from "../GlobalContext/constant";
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 import localeJson from "./lang";
+import Tooltip, {TooltipProps} from "../Tooltip";
 import './index.scss';
-import {TooltipPlacement} from "../Tooltip/interface";
-import Tooltip from "../Tooltip";
 
 //下拉选择器属性
 export interface SelectorPickerProps extends HelperTextDetailProps {
@@ -36,12 +35,10 @@ export interface SelectorPickerProps extends HelperTextDetailProps {
     size?: 'large' | 'medium' | 'small';
     /** 是否禁用 */
     disabled?: boolean;
-    /** 禁用提示 */
-    disabledTip?: ReactNode;
-    /** 禁用提示箭头 */
-    disabledTipArrow?: boolean;
-    /** 禁用提示方向 */
-    disabledTipPlacement?: TooltipPlacement;
+    /**
+     * 禁用提示
+     */
+    disabledTooltip?: TooltipProps;
     /** style */
     style?: React.CSSProperties
     /** placeholder */
@@ -95,9 +92,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         helperText,
         size = 'large',
         disabled = false,
-        disabledTip,
-        disabledTipArrow = false,
-        disabledTipPlacement = 'bottom',
+        disabledTooltip,
         style,
         placeholder = intl('select'),
         multiple = false,
@@ -426,11 +421,10 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
                 getPopupContainer={getPopupContainer}
             >
                 {
-                    disabledTip ? (
+                    disabledTooltip ? (
                         <Tooltip
-                            title={disabledTip}
-                            placement={disabledTipPlacement}
-                            arrow={disabledTipArrow}
+                            disabled={true}
+                            {...disabledTooltip}
                         >
                             {morePopover()}
                         </Tooltip>

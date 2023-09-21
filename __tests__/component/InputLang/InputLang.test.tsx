@@ -74,6 +74,7 @@ describe('InputLang Component', () => {
                     error={true}
                     helperText={'请输入'}
                     disabled={true}
+                    disabledTooltip={{title: '禁用提示'}}
                 />
             )
         }
