@@ -91,16 +91,19 @@ const ParaCheckbox: FunctionComponent = () => {
                 <Checkbox
                     label="默认"
                     disabled={true}
+                    disabledTooltip={{title: '禁用提示'}}
                 />
                 <Checkbox
                     label="选中"
                     checked={true}
                     disabled={true}
+                    disabledTooltip={{title: '禁用提示'}}
                 />
                 <Checkbox
                     label="半选"
                     indeterminate={true}
                     disabled={true}
+                    disabledTooltip={{title: '禁用提示'}}
                 />
                 <br />
                 <br />

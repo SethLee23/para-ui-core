@@ -104,6 +104,7 @@ describe('InputNumber Component', () => {
                         label={'数字输入框(上下加减)'}
                         placeholder="请输入"
                         disabled={true}
+                        disabledTooltip={{title: '禁用提示'}}
                         className={'disabled-input-number'}
                         onChange={(val) => {
                             disabledVal = val;

@@ -44,6 +44,11 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'disabledTooltip',
+        desc: '禁用提示',
+        type: 'TooltipProps'
+    },
+    {
         name: 'inputProps',
         desc: 'input身上的所有属性',
         type: 'object'

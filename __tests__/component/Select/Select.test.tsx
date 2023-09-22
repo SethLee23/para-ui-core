@@ -183,7 +183,7 @@ describe('Select Component', () => {
                     list={list}
                     labelMode={"inside"}
                     disabled={true}
-                    disabledTip={'禁用'}
+                    disabledTooltip={{title: '禁用提示'}}
                     multiple={true}
                     defaultValue={[1, 2]}
                 />

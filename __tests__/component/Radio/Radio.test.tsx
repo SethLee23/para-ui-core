@@ -27,7 +27,7 @@ describe('Radio Component', () => {
     it('Radio disabled', () => {
         const Test = () => {
             return (
-                <Radio label={'默认'} disabled={true} />
+                <Radio label={'默认'} disabled={true} disabledTooltip={{title: '禁用提示'}} />
             )
         }
         const {container} = render(<Test />);

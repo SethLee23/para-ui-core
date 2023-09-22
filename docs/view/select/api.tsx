@@ -83,6 +83,11 @@ const apiData: RowsData = [
         type: 'boolean | any[]'
     },
     {
+        name: 'disabledTooltip',
+        desc: '禁用提示',
+        type: 'TooltipProps'
+    },
+    {
         name: 'multiple',
         desc: '是否多选',
         type: 'boolean',

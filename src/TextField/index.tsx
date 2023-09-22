@@ -16,7 +16,6 @@ import HelperText, {HelperTextDetailProps} from "../HelperText";
 import useGlobalProps from "../Hooks/useGlobalProps";
 import Dropdown from '../Dropdown';
 import {$prefixCls} from '../GlobalContext/constant';
-import {TooltipPlacement} from "../Tooltip/interface";
 import './index.scss'
 
 export interface TextFieldProps extends HelperTextDetailProps {
@@ -569,19 +568,9 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 </div>
             )
         }
-        if (disabledTooltip) {
-            return (
-                <Tooltip
-                    disabled={true}
-                    {...disabledTooltip}
-                >
-                    {contentRender()}
-                </Tooltip>
-            )
-        }
         return contentRender();
     }, [showText, isFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder,
-        label, disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onClickIcon, allowClear, onClear, disabledTooltip])
+        label, disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onClickIcon, allowClear, onClear])
 
     // 搜索下拉内容
     const selectContentMemo = useMemo(() => {
@@ -693,9 +682,8 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         onClickAddonAfter && onClickAddonAfter(event);
     }
 
-    return (
-        <div className={handClass()} style={style}>
-            {outSideMemo}
+    const contentRender = () => {
+        return (
             <div className="text-field-content">
                 {/* 头 */}
                 {
@@ -709,6 +697,28 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                     addonAfter && <div className="text-field-content-after" onClick={clickAfter}>{addonAfter}</div>
                 }
             </div>
+        )
+
+    }
+
+    const handleContentRender = () => {
+        if (disabledTooltip) {
+            return (
+                <Tooltip
+                    disabled={true}
+                    {...disabledTooltip}
+                >
+                    {contentRender()}
+                </Tooltip>
+            )
+        }
+        return contentRender();
+    }
+
+    return (
+        <div className={handClass()} style={style}>
+            {outSideMemo}
+            {handleContentRender()}
             {/* 错误提示 */}
             <HelperText className="text-field-error-text" error={error} helperText={helperText}
                 hideErrorDom={hideErrorDom} />

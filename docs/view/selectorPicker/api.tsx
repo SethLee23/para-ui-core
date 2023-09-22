@@ -39,6 +39,11 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'disabledTooltip',
+        desc: '禁用提示',
+        type: 'TooltipProps'
+    },
+    {
         name: 'error',
         desc: '错误状态',
         type: 'boolean',

@@ -19,11 +19,10 @@ import localeJson from "./lang";
 import AutoTips from "../AutoTips";
 import Loading from "../Loading";
 import Popover from "../Popover";
-import Tooltip from '../Tooltip';
+import Tooltip, {TooltipProps} from '../Tooltip';
 import HelperText, {HelperTextDetailProps} from "../HelperText";
 import useGlobalProps from "../Hooks/useGlobalProps";
 import {$prefixCls} from '../GlobalContext/constant';
-import {TooltipPlacement} from "../Tooltip/interface";
 import './index.scss';
 
 export interface SelectProps extends HelperTextDetailProps {
@@ -53,12 +52,10 @@ export interface SelectProps extends HelperTextDetailProps {
     searchPlaceholder?: string;
     /** 是否禁用 */
     disabled?: boolean | any[];
-    /** 禁用提示 */
-    disabledTip?: ReactNode;
-    /** 禁用提示箭头 */
-    disabledTipArrow?: boolean;
-    /** 禁用提示方向 */
-    disabledTipPlacement?: TooltipPlacement;
+    /**
+     * 禁用提示
+     */
+    disabledTooltip?: TooltipProps;
     /** 是否多选 */
     multiple?: boolean;
     /** 是否必填 */
@@ -160,9 +157,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         label = '',
         input = false,
         disabled = false,
-        disabledTip,
-        disabledTipArrow = false,
-        disabledTipPlacement = 'bottom',
+        disabledTooltip,
         multiple = false,
         required = false,
         labelSign,
@@ -1217,11 +1212,10 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 getPopupContainer={getPopupContainer}
             >
                 {
-                    disabledTip ? (
+                    disabledTooltip ? (
                         <Tooltip
-                            title={disabledTip}
-                            placement={disabledTipPlacement}
-                            arrow={disabledTipArrow}
+                            disabled={true}
+                            {...disabledTooltip}
                         >
                             {ContentMemo}
                         </Tooltip>
