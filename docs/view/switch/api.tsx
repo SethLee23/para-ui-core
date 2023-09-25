@@ -82,6 +82,17 @@ const apiData: RowsData = [
         default: 'default'
     },
     {
+        name: 'labelPlacement',
+        desc: '标题位置',
+        type: '"top" | "bottom" | "start" | "end"',
+        default: 'top'
+    },
+    {
+        name: 'supText',
+        desc: '辅助文本',
+        type: 'ReactNode',
+    },
+    {
         name: 'unCheckedChildren',
         desc: '非选中时的内容，【ui 赞不支持】',
         type: 'ReactNode'

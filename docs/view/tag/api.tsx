@@ -12,6 +12,12 @@ const apiData: RowsData = [
         type: 'string'
     },
     {
+        name: 'type',
+        desc: '描边',
+        type: 'normal | outline',
+        default:'normal'
+    },
+    {
         name: 'style',
         desc: '样式',
         type: 'React.CSSProperties'
@@ -28,6 +34,12 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'editable',
+        desc: '是否可编辑',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
         name: 'closeIcon',
         desc: '自定义关闭按钮',
         type: 'ReactNode'
@@ -36,6 +48,11 @@ const apiData: RowsData = [
         name: 'visible',
         desc: '是否显示标签',
         type: 'boolean'
+    },
+    {
+        name: 'maxWidth',
+        desc: '标签最大宽度',
+        type: 'number'
     },
     {
         name: 'icon',
@@ -58,6 +75,16 @@ const apiData: RowsData = [
         name: 'onClose',
         desc: `关闭时回调函数`,
         type: '(event: React.MouseEvent) => void'
+    },
+    {
+        name: 'editInputClassName',
+        desc: `编辑输入框样式`,
+        type: 'string'
+    },
+    {
+        name: 'editInputWidth',
+        desc: `编辑输入框宽度`,
+        type: 'number'
     }
 ];
 export const tagGroupApiData: RowsData = [
@@ -70,6 +97,11 @@ export const tagGroupApiData: RowsData = [
         name: 'style',
         desc: '样式',
         type: 'React.CSSProperties'
+    },
+    {
+        name: 'inputWidth',
+        desc: '添加输入框的宽度',
+        type: 'number'
     },
     {
         name: 'data',

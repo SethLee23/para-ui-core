@@ -97,6 +97,10 @@ export interface SwitchProps {
    * 标题位置
    */
   labelPlacement?: "top" | "bottom" | "start" | "end";
+  /**
+   * 辅助文本
+   */
+  supText?: ReactNode;
 }
 
 //Switch 开关
@@ -112,7 +116,8 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
     descTooltip,
     disabledTitle,
     disabledTooltip,
-    labelPlacement = 'top',
+    labelPlacement = "top",
+    supText,
     ...restProps
   } = props;
 
@@ -126,7 +131,10 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
     className
   );
   //label cls
-  const labelClasses = clsx(`${$prefixCls}-switch-label`,`${$prefixCls}-switch-label-${labelPlacement}`);
+  const labelClasses = clsx(
+    `${$prefixCls}-switch-label`,
+    `${$prefixCls}-switch-label-${labelPlacement}`
+  );
   //loading circle
   const loadingIcon = (
     <div className={`${$rcPrefixCls}-switch-handle`}>
@@ -157,24 +165,32 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
         title={disabledTooltipTitle()}
       >
         <span className={classes}>
-          {
-            <RcSwitch
-              {...restProps}
-              prefixCls={`${$rcPrefixCls}-switch`}
-              disabled={disabled || loading}
-              loadingIcon={loadingIcon}
-            />
-          }
+          <div className={`${$rcPrefixCls}-label-box`}>
+            {
+              <RcSwitch
+                {...restProps}
+                prefixCls={`${$rcPrefixCls}-switch`}
+                disabled={disabled || loading}
+                loadingIcon={loadingIcon}
+              />
+            }
+            <span className="sup-text">{supText && supText}</span>
+          </div>
         </span>
       </Tooltip>
     ) : (
-      <RcSwitch
-        {...restProps}
-        prefixCls={`${$rcPrefixCls}-switch`}
-        className={classes}
-        disabled={disabled || loading}
-        loadingIcon={loadingIcon}
-      />
+      <>
+        <div className={`${$rcPrefixCls}-label-box`}>
+          <RcSwitch
+            {...restProps}
+            prefixCls={`${$rcPrefixCls}-switch`}
+            className={classes}
+            disabled={disabled || loading}
+            loadingIcon={loadingIcon}
+          />
+          <span className="sup-text">{supText && supText}</span>
+        </div>
+      </>
     );
   };
 

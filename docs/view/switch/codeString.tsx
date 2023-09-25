@@ -13,6 +13,38 @@ const onChange = (checked: boolean) => {
 <Switch defaultChecked onChange={onChange}/>
 `;
 
+export const descSwitch = `
+import Switch from '@para-ui/core/Switch';
+
+const onChange = (checked: boolean) => {
+    console.log(\`switch to \${checked}\`);
+};
+
+<Switch
+label={"标题"}
+desc={"描述"}
+labelTooltip={{ tooltip: "帮助提示" }}
+defaultChecked
+onChange={onChange}
+/>
+`;
+
+export const supSwitch = `
+import Switch from '@para-ui/core/Switch';
+
+const onChange = (checked: boolean) => {
+    console.log(\`switch to \${checked}\`);
+};
+
+<Switch
+label={"标题"}
+supText={"辅助文案"}
+labelTooltip={{ tooltip: "帮助提示" }}
+defaultChecked
+onChange={onChange}
+/>
+`;
+
 export const disabledSwitch = `
 import Switch from '@para-ui/core/Switch';
 

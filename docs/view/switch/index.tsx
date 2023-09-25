@@ -10,6 +10,8 @@ import {
   switchWithText,
   switchWithHelp,
   disabledTipSwitch,
+  descSwitch,
+  supSwitch
 } from "./codeString";
 import apiData from "./api";
 import "./index.scss";
@@ -27,6 +29,50 @@ const ParaSwitch: FunctionComponent = () => {
           code={basicSwitch}
           title={"基本"}
           description={"最简单的用法。"}
+        >
+          <Switch
+            label={"标题"}
+            labelTooltip={{ tooltip: "帮助提示" }}
+            defaultChecked
+            onChange={onChange}
+          />
+        </CodeBox>
+      }
+      {
+        <CodeBox
+          code={descSwitch}
+          title={"带描述"}
+          description={"带描述的开关。"}
+        >
+          <Switch
+            label={"标题"}
+            desc={"描述"}
+            labelTooltip={{ tooltip: "帮助提示" }}
+            defaultChecked
+            onChange={onChange}
+          />
+        </CodeBox>
+      }
+      {
+        <CodeBox
+          code={supSwitch}
+          title={"带辅助文案的开关"}
+          description={"辅助文案的开关。"}
+        >
+          <Switch
+            label={"标题"}
+            supText={"辅助文案"}
+            labelTooltip={{ tooltip: "帮助提示" }}
+            defaultChecked
+            onChange={onChange}
+          />
+        </CodeBox>
+      }
+      {
+        <CodeBox
+          code={basicSwitch}
+          title={"带描述的开关不同位置展示"}
+          description={"带描述的开关不同位置展示"}
         >
           <Switch
             label={"标题"}

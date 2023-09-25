@@ -1,5 +1,5 @@
-.paraui-tree-demo {
-  .code-box-demo {
 
-  }
+// 解决webpack与Rc-devServer ResizeObserver报错的问题，不影响使用，Rc内部错误
+iframe#webpack-dev-server-client-overlay {
+  display: none;
 }

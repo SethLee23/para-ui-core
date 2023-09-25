@@ -1,0 +1,19 @@
+.loading-icon {
+  position: relative;
+  top: 1px;
+  font-size: 10px;
+  vertical-align: top;
+  animation: switchLoadingCircle 1s infinite linear;
+}
+
+@keyframes switchLoadingCircle {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+
+// 解决webpack与Rc-devServer ResizeObserver报错的问题，不影响使用，Rc内部错误
+iframe#webpack-dev-server-client-overlay {
+  display: none;
+}
