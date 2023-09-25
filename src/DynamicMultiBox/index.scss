@@ -25,9 +25,10 @@
         .title-config-row-item {
           display: flex;
           align-items: center;
-          flex: 1;
+          //flex: 1;
           min-width: 180px;
           margin-right: 10px;
+          flex-shrink: 0;
         }
 
         .row-form-switch {
@@ -52,12 +53,22 @@
         height: 32px;
         cursor: pointer;
 
-        svg {
-          font-size: 20px;
-          color: $T2;
+        .svg-box {
+          height: 24px;
+          width: 24px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          background-color: $A3;
+          border-radius: 2px;
 
-          &:hover {
-            color: $PT8;
+          svg {
+            font-size: 20px;
+            color: $T2;
+
+            &:hover {
+              color: $PT8;
+            }
           }
         }
       }
@@ -114,9 +125,10 @@
       .form-item {
         display: flex;
         align-items: flex-start;
-        flex: 1;
+        //flex: 1;
         min-width: 180px;
         margin-right: 10px;
+        flex-shrink: 0;
       }
 
       .form-item-icon {

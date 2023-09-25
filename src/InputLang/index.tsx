@@ -14,6 +14,7 @@ import Internet from "@para-ui/icons/Internet";
 import {ArrayToObject, GetLanguage} from '@paraview/lib';
 import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
+import {TooltipProps} from "../Tooltip";
 
 interface valueProps {
     [name: string]: string;
@@ -38,6 +39,10 @@ export interface InputLangProps extends HelperTextDetailProps {
     placeholderValue?: string;
     /** 是否禁用 */
     disabled?: boolean;
+    /**
+     * 禁用提示
+     */
+    disabledTooltip?: TooltipProps;
     /** 是否必填 */
     required?: boolean;
     /** 弹出框样式class */
@@ -79,9 +84,9 @@ interface ConstDataProps {
 
 export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangProps) => {
     const {
-        className = '',
+        className,
         style,
-        label = '',
+        label,
         labelTooltip,
         size = 'large',
         placeholder,
@@ -96,6 +101,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
         onChange,
         langList = ['zh', 'en'],
         disabled = false,
+        disabledTooltip,
         defaultLang,
         disabledDelete,
         disabledAdd,
@@ -356,9 +362,10 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                 content={langListPopoverContent()}
                 onVisibleChange={handleClose}
                 overlayClassName={popoverHandClass()}
+                maxWidth={'none'}
                 overlayInnerStyle={{
                     minWidth: '290px',
-                    width: refDom.current?.offsetWidth + 'px'
+                    width: refDom.current?.offsetWidth+ 'px'
                 }}
             >
                 <TextField
@@ -366,6 +373,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                     size={size}
                     error={error}
                     disabled={disabled}
+                    disabledTooltip={disabledTooltip}
                     required={required}
                     label={label}
                     labelTooltip={labelTooltip}

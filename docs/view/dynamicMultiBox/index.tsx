@@ -17,10 +17,13 @@ const selectList = [
     {label: '名字', value: 'username'},
     {label: '年龄', value: 'age'},
     {label: '电话', value: 'phone'},
-    {label: '邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱', value: 'email'},
+    {
+        label: '邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱',
+        value: 'email'
+    },
 ]
 
-const configList:IConfig[] = [
+const configList: IConfig[] = [
     {name: 'iamProperty', inputType: 'Select', isFixed: true, label: 'IAM系统内属性', list: selectList,},
     {name: 'tableProperty', inputType: 'Select', isFixed: true, label: '上传表格属性', list: selectList},
     {name: 'test1', inputType: 'TextField', label: '测试1'},
@@ -30,24 +33,24 @@ const configList:IConfig[] = [
 const ParaDynamicMultiBox: FunctionComponent = () => {
 
     const [valueArr, setValueArr] = useState<IValueList[]>([
-        { id: '1',iamProperty: 'code', tableProperty: 'code' },
-        { id: '2',iamProperty: 'remark', tableProperty: 'remark' },
-        { id: '3',iamProperty: 'chinese', tableProperty: 'chinese' },
-        { id: '4',iamProperty: 'english', tableProperty: 'english' },
-        { id: '5',iamProperty: 'username', tableProperty: 'username' },
-        { id: '6',iamProperty: 'age', tableProperty: 'age' },
-        { id: '7',iamProperty: 'phone', tableProperty: 'phone' },
-        { id: '8',iamProperty: 'email', tableProperty: 'email' },
+        {id: '1', iamProperty: 'code', tableProperty: 'code'},
+        {id: '2', iamProperty: 'remark', tableProperty: 'remark'},
+        {id: '3', iamProperty: 'chinese', tableProperty: 'chinese'},
+        {id: '4', iamProperty: 'english', tableProperty: 'english'},
+        {id: '5', iamProperty: 'username', tableProperty: 'username'},
+        {id: '6', iamProperty: 'age', tableProperty: 'age'},
+        {id: '7', iamProperty: 'phone', tableProperty: 'phone'},
+        {id: '8', iamProperty: 'email', tableProperty: 'email'},
     ]);
     const [errors, setErrors] = useState<IErrors[]>([
-        { id: '1',iamProperty: '', tableProperty: '' },
-        { id: '2',iamProperty: '', tableProperty: '' },
-        { id: '3',iamProperty: '', tableProperty: '' },
-        { id: '4',iamProperty: '', tableProperty: '' },
-        { id: '5',iamProperty: '', tableProperty: '' },
-        { id: '6',iamProperty: '', tableProperty: '' },
-        { id: '7',iamProperty: '', tableProperty: '' },
-        { id: '8',iamProperty: '', tableProperty: '' },
+        {id: '1', iamProperty: '', tableProperty: ''},
+        {id: '2', iamProperty: '', tableProperty: ''},
+        {id: '3', iamProperty: '', tableProperty: ''},
+        {id: '4', iamProperty: '', tableProperty: ''},
+        {id: '5', iamProperty: '', tableProperty: ''},
+        {id: '6', iamProperty: '', tableProperty: ''},
+        {id: '7', iamProperty: '', tableProperty: ''},
+        {id: '8', iamProperty: '', tableProperty: ''},
     ])
     const [config, setConfig] = useState<IConfig[]>([
         {
@@ -60,10 +63,22 @@ const ParaDynamicMultiBox: FunctionComponent = () => {
             }
         },
         {name: 'tableProperty', inputType: 'Select', isFixed: true, label: '上传表格属性', list: selectList},
+        /*{name: 'inputDemo', inputType: 'TextField', isFixed: true, label: '输入框'},
+        {name: 'InputNumber', inputType: 'InputNumber', isFixed: true, label: 'InputNumber'},
+        {name: 'Switch', inputType: 'Switch', isFixed: true, label: 'Switch'},
+        {name: 'InputLang', inputType: 'InputLang', isFixed: true, label: 'InputLang'},
+        {name: 'ComboSelect', inputType: 'ComboSelect', isFixed: true, label: 'ComboSelect'},
+        {name: 'DatePicker', inputType: 'DatePicker', isFixed: true, label: 'DatePicker'},
+        {
+            name: 'custom', inputType: 'custom', isFixed: true, label: 'custom', customRender: () => {
+                return '123'
+            }
+        },*/
     ]);
 
     const [checkedValue, setCheckedValue] = useState<string[]>([])
     const onChange = (valueList: IValueList[], currentItem?: ICurrentItem) => {
+        console.log(valueList, currentItem)
         setValueArr(valueList);
     }
 
@@ -80,7 +95,8 @@ const ParaDynamicMultiBox: FunctionComponent = () => {
     }
 
     const onFilter = (data: IFilterParams) => {
-        const { name, checkedVal = [],valueList = [] ,errors = []} = data;
+        console.log(data)
+        const {name, checkedVal = [], valueList = [], errors = []} = data;
         setCheckedValue(checkedVal)
     }
     return (
@@ -99,8 +115,9 @@ const ParaDynamicMultiBox: FunctionComponent = () => {
                         onAdd={onAdd}
                         onDelete={onDelete}
                         errors={errors}
-                        icon={<div className={'arrow-right'}><ArrowRight/></div>}
+                        icon={<div className={'arrow-right'}><ArrowRight /></div>}
                         isSort={true}
+                        checkedValue={[]}
                     />
                 </div>
 
@@ -129,7 +146,7 @@ const ParaDynamicMultiBox: FunctionComponent = () => {
 
             </CodeBox>
             <APITable data={apiData} />
-            <APITable data={apiDataProps} subTitle={'IConfig'}/>
+            <APITable data={apiDataProps} subTitle={'IConfig'} />
         </div>
     );
 };

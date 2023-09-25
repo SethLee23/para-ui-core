@@ -143,7 +143,7 @@ const ParaSwitch: FunctionComponent = () => {
         title={"带禁用tip的开关"}
         description={"带有禁用tip的开关。"}
       >
-        <Switch disabled={true} disabledTitle={"disabled"} />
+        <Switch disabled={true} disabledTooltip={{title:'111'}} />
       </CodeBox>
       <APITable data={apiData} />
     </div>

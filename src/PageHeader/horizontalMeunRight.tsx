@@ -567,6 +567,8 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
      * 下拉内容
      * */
     const selectPopover = () => {
+        if (listCom.length === 0) return null;
+
         const handStyleWidth = () => {
             const styleJson: any = {};
             if (posDom && posDom.current) {

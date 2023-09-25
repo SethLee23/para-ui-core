@@ -39,7 +39,7 @@ describe('Checkbox Component', () => {
     it('Checkbox disabled', () => {
         const Test = () => {
             return (
-                <Checkbox label={'默认'} disabled={true} />
+                <Checkbox label={'默认'} disabled={true} disabledTooltip={{title: '禁用提示'}} />
             )
         }
         const {container} = render(<Test />);
@@ -76,7 +76,12 @@ describe('Checkbox Component', () => {
         const Test = () => {
             return (
                 <Checkbox label={'默认'}
-                    labelTooltip={{tooltip: '帮助提示', className: 'help', tooltipType: "icon", helpClassName: 'help-popover'}} />
+                    labelTooltip={{
+                        tooltip: '帮助提示',
+                        className: 'help',
+                        tooltipType: "icon",
+                        helpClassName: 'help-popover'
+                    }} />
             )
         }
         render(<Test />);

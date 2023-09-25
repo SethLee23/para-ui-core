@@ -78,10 +78,6 @@ export interface SwitchProps {
    */
   desc?: ReactNode;
   /**
-   * 禁用时toolTip提示
-   */
-  disabledTitle?: ReactNode;
-  /**
    * 标题帮助提示
    */
   labelTooltip?: LabelTooltipProps;
@@ -92,7 +88,7 @@ export interface SwitchProps {
   /**
    * 禁用提示
    */
-  disabledTooltip?: Omit<TooltipProps, "title" | "children">;
+  disabledTooltip?: TooltipProps;
   /**
    * 标题位置
    */
@@ -114,7 +110,6 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
     desc,
     labelTooltip,
     descTooltip,
-    disabledTitle,
     disabledTooltip,
     labelPlacement = "top",
     supText,
@@ -144,25 +139,12 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
     </div>
   );
 
-  //tooltip title
-  const disabledTooltipTitle = () => {
-    let svgObj = { marginRight: "4px", fontSize: "11px", color: "inherit" };
-    return (
-      <span>
-        <Forbid style={svgObj} />
-        {disabledTitle}
-      </span>
-    );
-  };
-
   // 开关
   const renderSwitch = () => {
-    return disabled && disabledTitle ? (
+    return disabled && disabledTooltip ? (
       <Tooltip
-        arrow={false}
-        placement={"top"}
+        disabled
         {...disabledTooltip}
-        title={disabledTooltipTitle()}
       >
         <span className={classes}>
           <div className={`${$rcPrefixCls}-label-box`}>

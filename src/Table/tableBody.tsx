@@ -501,14 +501,14 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
     const MoreMemo = useMemo(() => {
         if (!loadMore || !showMoreBtn) return null;
         return (
-            <TableRow className="more-table-row" onClick={clickMore}>
+            <TableRow className="more-table-row" style={{height: lineHeight + 'px'}} onClick={clickMore}>
                 {/* 加载更多 */}
                 <TableCell align="center" colSpan={expandableColSpan}>
                     {loadMoreRender ? loadMoreRender : <span className="more-btn">{intl({id: 'loadMore'})}</span>}
                 </TableCell>
             </TableRow>
         )
-    }, [expandableColSpan, loadMore, loadMoreRender, onClickMore, showMoreBtn, changePage, loadMoreUrl])
+    }, [expandableColSpan, loadMore, loadMoreRender, onClickMore, showMoreBtn, changePage, loadMoreUrl, lineHeight])
 
     const TableBodySubjectContentMemo = useMemo(() => {
         return (

@@ -655,7 +655,7 @@
       }
 
       & > .show-colums-select-footer {
-        height: 40px;
+        height: 36px;
         border-top: 1px solid $A3;
         text-align: center;
 
@@ -711,7 +711,7 @@
       }
 
       & > .filter-select-footer {
-        height: 40px;
+        height: 36px;
         border-top: 1px solid $A3;
         text-align: center;
 
@@ -719,6 +719,11 @@
           width: 50%;
           height: 100%;
         }
+      }
+
+      &.filter-select-none {
+        text-align: center;
+        padding: 20px 0;
       }
     }
   }

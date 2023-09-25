@@ -37,6 +37,7 @@ const ParaInputLang: FunctionComponent = () => {
                 <InputLang
                     label={'国际化'}
                     disabled={true}
+                    disabledTooltip={{title: '禁用提示'}}
                     placeholder={'请输入翻译内容'}
                     placeholderKey={'请输入语种'}
                 />

@@ -27,11 +27,6 @@ const apiData: RowsData = [
         type: 'React.ReactNode',
     },
     {
-        name: 'disabledTitle',
-        desc: '禁用title提示文案',
-        type: 'React.ReactNode'
-    },
-    {
         name: 'labelTooltip',
         desc: '标签帮助提示',
         type: 'LabelTooltipProps',
@@ -44,7 +39,7 @@ const apiData: RowsData = [
     {
         name:'disabledTooltip',
         desc: '禁用提示',
-        type: 'Omit<TooltipProps, "title" | "children">'
+        type: 'TooltipProps'
     },
     {
         name: 'checked',

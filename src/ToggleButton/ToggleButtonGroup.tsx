@@ -9,7 +9,7 @@ import clsx from "clsx";
 import {$prefixCls} from "../GlobalContext/constant";
 import './index.scss';
 
-type Item = { label: string, value: any, selected?: boolean; disabled?: boolean; className?: string };
+export type ToggleButtonItemProps = { label: string, value: any, selected?: boolean; disabled?: boolean; toolTipTitle?: NonNullable<React.ReactNode>; className?: string };
 
 //切换按钮组属性
 export interface ToggleButtonGroupProps {
@@ -37,7 +37,7 @@ export interface ToggleButtonGroupProps {
     /**
      * 按钮组数据源
      */
-    data?: Item[];
+    data?: ToggleButtonItemProps[];
     /**
      * value变化时回调
      * @param event
@@ -60,6 +60,9 @@ const ToggleButtonGroup: FunctionComponent<ToggleButtonGroupProps> = (props) => 
     //多选
     const handleChange = (evt: React.MouseEvent, buttonValue: any) => {
         if (!onChange) return;
+        if (!Array.isArray(value)){
+            return;
+        }
         const index = value && value?.indexOf(buttonValue);
         let newValue;
         if (value && index >= 0) {
@@ -94,7 +97,7 @@ const ToggleButtonGroup: FunctionComponent<ToggleButtonGroupProps> = (props) => 
     //渲染组
     const renderGroup = () => {
         if (!data || !data?.length) return null;
-        return data.map((item: Item, idx: number) => {
+        return data.map((item: ToggleButtonItemProps, idx: number) => {
             let {label, selected, ...rest} = item;
             let hasSelected: boolean = selected === undefined ? hasValueSelected(rest.value, value) : selected;
             return (

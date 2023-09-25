@@ -19,11 +19,10 @@ import localeJson from "./lang";
 import AutoTips from "../AutoTips";
 import Loading from "../Loading";
 import Popover from "../Popover";
-import Tooltip from '../Tooltip';
+import Tooltip, {TooltipProps} from '../Tooltip';
 import HelperText, {HelperTextDetailProps} from "../HelperText";
 import useGlobalProps from "../Hooks/useGlobalProps";
 import {$prefixCls} from '../GlobalContext/constant';
-import {TooltipPlacement} from "../Tooltip/interface";
 import './index.scss';
 
 export interface SelectProps extends HelperTextDetailProps {
@@ -53,12 +52,10 @@ export interface SelectProps extends HelperTextDetailProps {
     searchPlaceholder?: string;
     /** 是否禁用 */
     disabled?: boolean | any[];
-    /** 禁用提示 */
-    disabledTip?: ReactNode;
-    /** 禁用提示箭头 */
-    disabledTipArrow?: boolean;
-    /** 禁用提示方向 */
-    disabledTipPlacement?: TooltipPlacement;
+    /**
+     * 禁用提示
+     */
+    disabledTooltip?: TooltipProps;
     /** 是否多选 */
     multiple?: boolean;
     /** 是否必填 */
@@ -160,9 +157,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         label = '',
         input = false,
         disabled = false,
-        disabledTip,
-        disabledTipArrow = false,
-        disabledTipPlacement = 'bottom',
+        disabledTooltip,
         multiple = false,
         required = false,
         labelSign,
@@ -210,6 +205,8 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         locale
     } = React.useContext(GlobalContext);
     const intl = useFormatMessage('Select', localeJson);
+
+    constData.listCom = listCom;
 
     useEffect(() => {
         if (props.defaultValue !== undefined) {
@@ -408,11 +405,16 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     // 输入框的到焦点
     const inputFocus = () => {
         const inputDom: any = textDom && textDom.current;
-        // 延迟为了解决safari浏览器,页面滚动问题
-        clearTimeout(constData.inputFocusTimer);
-        constData.inputFocusTimer =  setTimeout(() => {
+        const userAgent = navigator.userAgent;
+        if (/Safari/.test(userAgent) && !/Chrome/.test(userAgent) && constData.listCom.length > 0) {
+            // 延迟为了解决safari浏览器,页面滚动问题
+            clearTimeout(constData.inputFocusTimer);
+            constData.inputFocusTimer = setTimeout(() => {
+                inputDom && inputDom.focus({preventScroll: true});
+            }, 800)
+        } else {
             inputDom && inputDom.focus({preventScroll: true});
-        }, 800)
+        }
     }
 
     /**
@@ -1210,11 +1212,10 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 getPopupContainer={getPopupContainer}
             >
                 {
-                    disabledTip ? (
+                    disabledTooltip ? (
                         <Tooltip
-                            title={disabledTip}
-                            placement={disabledTipPlacement}
-                            arrow={disabledTipArrow}
+                            disabled={true}
+                            {...disabledTooltip}
                         >
                             {ContentMemo}
                         </Tooltip>

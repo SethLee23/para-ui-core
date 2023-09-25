@@ -15,33 +15,46 @@ import {
 } from "@para-ui/core";
 
 /**组件类型：输入框，下拉框，开关，数字输入框，国际化输入框，日期框，时间选择框，组合选择器,自定义组件*/
-export type IInputType = 'TextField' | 'Select' | 'Switch' | 'InputNumber' | 'InputLang' | 'ComboSelect' | 'DatePicker' | 'custom'
+export type IInputType =
+    'TextField'
+    | 'Select'
+    | 'Switch'
+    | 'InputNumber'
+    | 'InputLang'
+    | 'ComboSelect'
+    | 'DatePicker'
+    | 'custom'
 /** 配置项*/
-export type IConfig = {
-    /** 字段名，用于匹配*/
-    name?: string,
-    /** 组件类型*/
-    inputType?: IInputType,
-    /** 渲染自定义组件*/
-    customRender?: (name:string, rowIndex: number, valueList: IValueList[], errors?: IErrors[]) => ReactNode,
-    /** 禁用置灰组件*/
-    isDisabled?: boolean | ((rowIndex: number, name: string, valueList?: IValueList) => boolean),
-    /** 固定字段，不需要显示在筛选器中的需要设置为true, 若不设置无法显示表单*/
-    isFixed?: boolean,
-    /** 用于switch*/
-    text?: ReactNode | ((rowIndex: number, name: string, valueList: IValueList[]) => ReactNode),
-    /** 是否必填*/
-    required?: boolean,
-    /** 下拉列表数据，若某一列的每一行的下拉列表数据一致， 则只需传入数组，若需要自定义任意下拉列表数据，则传入函数*/
-    list?: ((rowIndex: number, id: string, name: string, valueList: IValueList[]) => any[]) | any[],
-    /** 其他*/
-    [name: string]: any,
-} & (TextFieldProps | SelectProps | SwitchProps | InputNumberProps | InputLangProps | ComboSelectProps | DatePickerProps)
+export type IConfig =
+    {
+        /** 字段名，用于匹配*/
+        name?: string,
+        /** 组件类型*/
+        inputType?: IInputType,
+        /** 渲染自定义组件*/
+        customRender?: (name: string, rowIndex: number, valueList: IValueList[], errors?: IErrors[]) => ReactNode,
+        /** 禁用置灰组件*/
+        isDisabled?: boolean | ((rowIndex: number, name: string, valueList?: IValueList) => boolean),
+        /** 固定字段，不需要显示在筛选器中的需要设置为true, 若不设置无法显示表单*/
+        isFixed?: boolean,
+        /** 用于switch*/
+        text?: ReactNode | ((rowIndex: number, name: string, valueList: IValueList[]) => ReactNode),
+        /** 是否必填*/
+        required?: boolean,
+        /** 下拉列表数据，若某一列的每一行的下拉列表数据一致， 则只需传入数组，若需要自定义任意下拉列表数据，则传入函数*/
+        list?: ((rowIndex: number, id: string, name: string, valueList: IValueList[]) => any[]) | any[],
+        /** 样式 */
+        style?: React.CSSProperties;
+        /** 其他*/
+        [name: string]: any,
+    }
+    & (TextFieldProps | SelectProps | SwitchProps | InputNumberProps | InputLangProps | ComboSelectProps | DatePickerProps)
 
 /** value集合*/
 export interface IValueList {
     /** id*/
     id: string,
+
     /** 每行value值集合， name映射configItem中的name*/
     [name: string]: any,
 }
@@ -49,9 +62,11 @@ export interface IValueList {
 export interface IErrors {
     /** id*/
     id: string
+
     /** 每行错误集合，name映射configItem中的name*/
     [name: string]: any,
 }
+
 export interface ICurrentItem {
     /** 表单名*/
     name?: string,
@@ -62,6 +77,7 @@ export interface ICurrentItem {
     /** 表单所处下标*/
     rowIndex?: number,
 }
+
 /** 过滤回调出参*/
 export interface IFilterParams {
     /** 当前过滤操作项*/
@@ -89,13 +105,17 @@ export interface IMultiValueProps {
      * @param valueList 整个value值集合
      * @param currentItem 当前操作表单项
      * */
-    onChange?: (valueList: IValueList[], currentItem?:ICurrentItem) => void
+    onChange?: (valueList: IValueList[], currentItem?: ICurrentItem) => void
     /**
      * @desc 新增
      * @param valueList 新增前valueList值集合
      * @param errors 新增后错误集合
      *  */
     onAdd?: (valueList: IValueList[], errors: IErrors[]) => void,
+    /**
+     * 自定义删除
+     * */
+    deleteRender?: (index: number, item: IValueList, valueList: IValueList[]) => ReactNode;
     /**
      * @desc 删除，
      * @param valueList 删除后整个valueList值集合
@@ -154,7 +174,7 @@ export interface IMultiValueProps {
     /**
      * 单个标题名称
      * */
-    singleTitle?: {label: ReactNode, required: boolean},
+    singleTitle?: { label: ReactNode, required: boolean },
     /**
      * 自定义类名
      */

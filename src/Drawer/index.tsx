@@ -33,7 +33,7 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
         afterVisibleChange,
         okButtonProps,
         cancelButtonProps,
-        push = {distance: 180},
+        push = {distance: 100},
         ...restProps
     } = props;
 
@@ -57,8 +57,8 @@ export const Drawer: FunctionComponent<DrawerProps> = (props: DrawerProps) => {
             return {};
         }
         const sizeMap: Record<string, string> = {
-            large: '1008px',
-            medium: '608px',
+            large: '1000px',
+            medium: '630px',
             small: '400px'
         };
         const offsetStyle: any = {};

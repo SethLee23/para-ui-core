@@ -3,7 +3,7 @@
 * @date 2021/11/11 下午3:08
 * @description
 */
-@import "../../Styles/theme";
+@import "../../Styles/theme-v4";
 
 .#{$prefixCls}-upload-list {
   //text
@@ -17,7 +17,7 @@
         padding: 0 8px;
         line-height: 28px;
         font-size: $small;
-        color: $D1;
+        color: $T1;
         border-radius: 4px;
         transition: background-color .3s;
 
@@ -50,14 +50,14 @@
             cursor: pointer;
 
             svg {
-              color: $C1;
+              color: $G1;
               font-size: inherit;
             }
           }
         }
 
         &:hover {
-          background-color: $B8;
+          background-color: $A3;
 
           .upload-list-text {
             .upload-list-actions {
@@ -95,7 +95,7 @@
         right: 0;
         bottom: 0;
         top: 0;
-        background-color: $D2;
+        background-color: $T1;
         border-radius: $radius;
         opacity: 0;
         transition: .3s;
@@ -119,9 +119,9 @@
         text-overflow: ellipsis;
         overflow: hidden;
         white-space: nowrap;
-        background-color: $D2;
+        background-color: $T1;
         border-radius: 0 0 $radius $radius;
-        color: $B10;
+        color: $A4;
         transition: .3s;
       }
 
@@ -136,7 +136,7 @@
         transition: .3s;
 
         svg {
-          color: $B10;
+          color: $A4;
         }
       }
 

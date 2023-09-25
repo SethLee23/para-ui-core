@@ -62,6 +62,18 @@ const apiData: RowsData = [
         name: 'onShowMore',
         desc: '显示更多',
         type: '(bol: boolean) => void'
+    },
+    {
+        name: 'trigger',
+        desc: '更多触发方式',
+        type: 'click | hover',
+        default: 'click'
+    },
+    {
+        name: 'placement',
+        desc: '位置',
+        type: 'TooltipPlacement',
+        default: 'bottomLeft'
     }
 ];
 export default apiData;

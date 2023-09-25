@@ -90,8 +90,8 @@ const ParaTextField: FunctionComponent = () => {
                 <TextField
                     label="输入框"
                     value="禁止修改的文案内容"
-                    disabledTip={'禁止修改的文案内容'}
                     disabled={true}
+                    disabledTooltip={{title: '禁用提示'}}
                 />
                 <TextField
                     label={'输入框'}

@@ -9,6 +9,7 @@ import ExpandLess from "@para-ui/icons/Up";
 import Down from "@para-ui/icons/Down";
 import Label, {LabelTooltipProps} from "../Label";
 import HelperText, {HelperTextDetailProps} from "../HelperText";
+import Tooltip, {TooltipProps} from '../Tooltip';
 import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
 import './index.scss'
 
@@ -39,6 +40,10 @@ export interface InputNumberProps extends HelperTextDetailProps {
     btnMode?: 'lr' | 'tb' | 'none';
     /** 是否禁用 */
     disabled?: boolean;
+    /**
+     * 禁用提示
+     */
+    disabledTooltip?: TooltipProps;
     /** 禁用加 */
     disabledAdd?: boolean;
     /** 禁用减 */
@@ -83,12 +88,13 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         max,
         size = 'large',
         placeholder = '',
-        label = '',
+        label,
         labelTooltip,
         labelMode = 'outside',
         labelSign,
         btnMode = 'tb',
         disabled = false,
+        disabledTooltip,
         readOnly = false,
         disabledAdd = false,
         disabledReduce = false,
@@ -186,7 +192,6 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                 />
             )
         }
-        return null;
     }, [labelMode, label, labelSign, required])
 
     /** 处理placeholder, 内标题 */
@@ -260,25 +265,9 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         return undefined;*/
     }
 
-    /** 处理class */
-    const handClass = () => {
-        let str: string = $prefixCls + '-input-number ';
-        if (className) str += ' ' + className;
-        if (size) str += ` ${$prefixCls}-input-number-${size}`;
-        if (btnMode) {
-            str += ` ${$prefixCls}-input-number-${btnMode === 'none' ? 'none' : 'tb'}`;
-        }
-        if (focus) str += ` ${$prefixCls}-input-number-focus`;
-        if (disabled) str += ` ${$prefixCls}-input-number-disabled`;
-        if (disabledAdd) str += ` ${$prefixCls}-input-number-disabled-add`;
-        if (disabledReduce) str += ` ${$prefixCls}-input-number-disabled-reduce`;
-        if (error) str += ` ${$prefixCls}-input-number-error`;
-        return str;
-    }
-
-    return (
-        <div className={handClass()} style={style}>
-            {outSideMemo}
+    /** 内容渲染 */
+    const contentRender = () => {
+        return (
             <div className="input-number-content">
                 {addonBeforeDom()}
                 <div className="input-number-content-within">
@@ -307,6 +296,44 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                 </div>
                 {addonAfterDom()}
             </div>
+        )
+    }
+
+    /** 处理内容 */
+    const handleContent = ()=>{
+        if (disabledTooltip) {
+            return (
+                <Tooltip
+                    disabled={true}
+                    {...disabledTooltip}
+                >
+                    {contentRender()}
+                </Tooltip>
+            )
+        }
+        return contentRender();
+    }
+
+    /** 处理class */
+    const handClass = () => {
+        let str: string = $prefixCls + '-input-number ';
+        if (className) str += ' ' + className;
+        if (size) str += ` ${$prefixCls}-input-number-${size}`;
+        if (btnMode) {
+            str += ` ${$prefixCls}-input-number-${btnMode === 'none' ? 'none' : 'tb'}`;
+        }
+        if (focus) str += ` ${$prefixCls}-input-number-focus`;
+        if (disabled) str += ` ${$prefixCls}-input-number-disabled`;
+        if (disabledAdd) str += ` ${$prefixCls}-input-number-disabled-add`;
+        if (disabledReduce) str += ` ${$prefixCls}-input-number-disabled-reduce`;
+        if (error) str += ` ${$prefixCls}-input-number-error`;
+        return str;
+    }
+
+    return (
+        <div className={handClass()} style={style}>
+            {outSideMemo}
+            {handleContent()}
             {/* 错误提示 */}
             <HelperText className="input-number-error-text" error={error} helperText={helperText}
                 hideErrorDom={hideErrorDom} />

@@ -6,6 +6,7 @@
 import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
 import Label, {LabelTooltipProps} from '../Label';
 import {$prefixCls} from '../GlobalContext/constant';
+import Tooltip, {TooltipProps} from "../Tooltip";
 import './index.scss';
 
 export interface RadioProps {
@@ -27,6 +28,10 @@ export interface RadioProps {
     checked?: boolean;
     /** 禁用 */
     disabled?: boolean;
+    /**
+     * 禁用提示
+     */
+    disabledTooltip?: TooltipProps;
     /** inputProps */
     inputProps?: {
         type?: string;
@@ -47,6 +52,7 @@ export const Radio: FunctionComponent<RadioProps> = (props: RadioProps) => {
         label = '',
         size = 'large',
         disabled = false,
+        disabledTooltip,
         width,
         onChange,
         style
@@ -105,28 +111,47 @@ export const Radio: FunctionComponent<RadioProps> = (props: RadioProps) => {
         return obj;
     }
 
-    return (
-        <label
-            className={handClass()}
-            style={handStyle()}
-            onClick={clickCheck}
-        >
+    const contentRender = ()=>{
+        return (
+            <label
+                className={handClass()}
+                style={handStyle()}
+                onClick={clickCheck}
+            >
             <span className="radio-box">
                 <input type="radio" value={checkedCom} {...props.inputProps} />
                 <span className="radio-box-inner"></span>
             </span>
-            {
-                label !== undefined && label !== '' && label !== null ? (
-                    <Label
-                        label={label}
-                        {...labelTooltip}
-                        helpClassName={handHelpClassName()}
-                        className={handLabelClass()}
-                    />
-                ) : null
-            }
-        </label>
-    );
+                {
+                    label !== undefined && label !== '' && label !== null ? (
+                        <Label
+                            label={label}
+                            {...labelTooltip}
+                            helpClassName={handHelpClassName()}
+                            className={handLabelClass()}
+                        />
+                    ) : null
+                }
+            </label>
+        )
+    }
+
+    const handleContentRender = () => {
+        if (disabledTooltip) {
+            return (
+                <Tooltip
+                    disabled={true}
+                    {...disabledTooltip}
+                >
+                    {contentRender()}
+                </Tooltip>
+            )
+        }
+        return contentRender();
+    }
+
+
+    return handleContentRender();
 }
 
 export default Radio;

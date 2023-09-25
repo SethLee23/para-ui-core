@@ -275,6 +275,7 @@ const ParaSelectorPicker: FunctionComponent = () => {
                     <SelectorPicker
                         label={'下拉选择器（禁用）'}
                         disabled={true}
+                        disabledTooltip={{title: '禁用提示'}}
                         size={size}
                         allowClear={allowClear}
                         selectorProps={{
@@ -413,7 +414,7 @@ const ParaSelectorPicker: FunctionComponent = () => {
                         label={'下拉选择器（禁用）'}
                         multiple={true}
                         disabled={true}
-                        disabledTip={'禁用提示文字'}
+                        disabledTooltip={{title: '禁用提示'}}
                         size={size}
                         allowClear={allowClear}
                         selectorProps={{

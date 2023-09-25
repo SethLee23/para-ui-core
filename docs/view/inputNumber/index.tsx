@@ -53,6 +53,7 @@ const ParaInputNumber: FunctionComponent = () => {
                 <InputNumber
                     label={'数字输入框(禁用)'}
                     disabled={true}
+                    disabledTooltip={{title: '禁用提示'}}
                     onChange={change}
                 />
                 <InputNumber

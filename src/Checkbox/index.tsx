@@ -6,6 +6,7 @@
 import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
 import Label, {LabelTooltipProps} from '../Label';
 import {$prefixCls} from '../GlobalContext/constant';
+import Tooltip, {TooltipProps} from "../Tooltip";
 import './index.scss';
 
 export interface CheckboxProps {
@@ -27,6 +28,10 @@ export interface CheckboxProps {
     checked?: boolean;
     /** 禁用 */
     disabled?: boolean;
+    /**
+     * 禁用提示
+     */
+    disabledTooltip?: TooltipProps;
     /** 半选 */
     indeterminate?: boolean;
     /** inputProps */
@@ -49,6 +54,7 @@ export const Checkbox: FunctionComponent<CheckboxProps> = (props: CheckboxProps)
         labelTooltip,
         size = 'large',
         disabled = false,
+        disabledTooltip,
         indeterminate = false,
         width,
         onChange,
@@ -105,7 +111,7 @@ export const Checkbox: FunctionComponent<CheckboxProps> = (props: CheckboxProps)
 
     /** 处理帮组classNaem */
     const handHelpClassName = () => {
-        let str:string = ' checkbox-help';
+        let str: string = ' checkbox-help';
         if (labelTooltip && labelTooltip.helpClassName) {
             str += ' ' + labelTooltip.helpClassName
         }
@@ -119,28 +125,47 @@ export const Checkbox: FunctionComponent<CheckboxProps> = (props: CheckboxProps)
         return obj;
     }
 
-    return (
-        <label
-            className={handClass()}
-            onClick={clickCheck}
-            style={handStyle()}
-        >
+    const contentRender = () => {
+        return (
+            <label
+                className={handClass()}
+                onClick={clickCheck}
+                style={handStyle()}
+            >
             <span className="checkbox-box">
                 <input type="checkbox" value={checkedCom} {...props.inputProps} />
                 <span className="checkbox-box-inner"></span>
             </span>
-            {
-                label !== undefined && label !== '' && label !== null ? (
-                    <Label
-                        label={label}
-                        {...labelTooltip}
-                        helpClassName={handHelpClassName()}
-                        className={handLabelClass()}
-                    />
-                ) : null
-            }
-        </label>
-    );
+                {
+                    label !== undefined && label !== '' && label !== null ? (
+                        <Label
+                            label={label}
+                            {...labelTooltip}
+                            helpClassName={handHelpClassName()}
+                            className={handLabelClass()}
+                        />
+                    ) : null
+                }
+            </label>
+        )
+    }
+
+    const handleContentRender = () => {
+        if (disabledTooltip) {
+            return (
+                <Tooltip
+                    disabled={true}
+                    {...disabledTooltip}
+                >
+                    {contentRender()}
+                </Tooltip>
+            )
+        }
+        return contentRender();
+    }
+
+
+    return handleContentRender();
 }
 
 export default Checkbox;

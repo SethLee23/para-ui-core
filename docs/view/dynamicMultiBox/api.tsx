@@ -86,6 +86,11 @@ const apiData: RowsData = [
         type: '(valueList: IValueList[], errors: IErrors[]) => void,'
     },
     {
+        name: 'deleteRender',
+        desc: '自定义删除',
+        type: '(index: number, item: IValueList, valueList: IValueList[]) => ReactNode'
+    },
+    {
         name: 'onDelete',
         desc: '删除表单行事件，valueList更新后的值集合，errors错误集合， 删除一行表单， 默认该行的错误信息也会删除',
         type: '(valueList: IValueList[], errors: IErrors[]) => void,'
@@ -108,6 +113,11 @@ const apiData: RowsData = [
 
 ];
 export const apiDataProps: RowsData = [
+    {
+        name: 'style',
+        desc: 'style',
+        type: 'CSSProperties'
+    },
     {
         name: 'name',
         desc: '字段名',

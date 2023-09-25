@@ -3,8 +3,7 @@
 * @date 2021/11/11 下午1:40
 * @description
 */
-
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
 
 .#{$prefixCls}-upload {
   .#{$rcPrefixCls}-upload {
@@ -17,16 +16,17 @@
   }
 
   .#{$prefixCls}-button {
-    color: $A5;
-    border-color: $A5;
+    color: $T2;
+    border-color: $A1;
 
     &:hover {
-      border-color: $B2;
-      color: $B2;
+      border-color: $PT8;
+      color: $P1;
     }
 
     &-loading {
       .button-icon {
+        color: $P1;
         animation: uploadLoadingCircle 1s infinite linear;
       }
     }
@@ -46,30 +46,30 @@
 
     &-hover {
       .upload-drag-container {
-        border-color: $B3;
-        background-color: $B5;
+        border-color: $PT8;
+        //background-color: $B5;
       }
     }
 
     .upload-drag-container {
       display: inline-flex;
       width: 100%;
-      max-width: 960px;
-      height: 220px;
+      max-width: 590px;
+      height: 200px;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       font-size: $small;
       line-height: 1;
-      border: 2px dashed $B6;
-      background-color: $B8;
+      border: 2px dashed $A1;
+      background-color: $A3;
       border-radius: $radius;
       cursor: pointer;
       transition: .3s;
 
       &:hover {
-        border-color: $B3;
-        background-color: $B5;
+        border-color: $PT8;
+        //background-color: $B5;
       }
 
       .upload-drag-icon {
@@ -77,7 +77,7 @@
 
         svg {
           font-size: 48px;
-          color: $A5;
+          color: $P1;
         }
 
         .upload-drag-loading {
@@ -87,20 +87,20 @@
 
       .upload-drag-text {
         margin: 20px 0 12px 0;
-        color: $D1;
+        color: $T1;
 
         &-loading {
-          color: $A5;
+          color: $P1;
         }
 
         &-filename {
           margin-right: 5px;
-          color: $D1;
+          color: $T1;
         }
       }
 
       .upload-drag-hint {
-        color: $D2;
+        color: $T2;
         padding: 0 20px;
         text-align: center;
       }

@@ -16,13 +16,13 @@
       justify-content: center;
 
       & > img {
-        width: 36px;
-        height: 36px;
+        width: 40px;
+        height: 40px;
       }
 
       & > span {
         display: inline-block;
-        margin-left: 12px;
+        margin-left: 8px;
         white-space: nowrap;
         width: calc(100% - 52px);
         font-size: 22px;
@@ -43,7 +43,7 @@
   &.paraui-menu-demo-small {
     .menu-box {
       &.menu-box-shrink {
-        width: 52px;
+        width: 54px;
       }
     }
   }

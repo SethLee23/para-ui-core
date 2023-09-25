@@ -5,12 +5,13 @@
  */
 import React, { FunctionComponent, useLayoutEffect, useRef, useState } from "react";
 import Button from "../Button";
-import ToggleButtonGroup, { ToggleButtonGroupProps } from './ToggleButtonGroup';
+import ToggleButtonGroup, { ToggleButtonGroupProps, ToggleButtonItemProps } from './ToggleButtonGroup';
 import Tooltip from '../Tooltip';
 import { UUID } from '@paraview/lib';
 import clsx from "clsx";
 import { $prefixCls, $rcPrefixCls } from '../GlobalContext/constant';
 import AutoTips from "../AutoTips";
+import { TooltipProps } from "../Tooltip";
 
 import './index.scss';
 
@@ -32,6 +33,14 @@ export interface ToggleButtonProps {
      * 禁用
      */
     disabled?: boolean;
+    /**
+     * 禁用提示
+     */
+    disabledTooltip?: Omit<TooltipProps, "title" | "children">;
+    /**
+     * 禁用时提示文字 disabled 为true有效
+     */
+    toolTipTitle?: NonNullable<React.ReactNode>;
     /**
      * 是否选中
      */
@@ -61,10 +70,11 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
         style,
         children,
         disabled = false,
+        toolTipTitle,
         selected = false,
         value,
         autoToolTipOverflow = true,
-        width = 120,
+        width,
         onClick,
         ...restProps
     } = props;
@@ -87,11 +97,11 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
         <Button
             data-id={id}
             variant={'outlined'}
-            size={'medium'}
             {...restProps}
             style={{ width, ...style }}
             className={makeCls}
             disabled={disabled}
+            toolTipTitle={toolTipTitle}
             value={value}
             onClick={handleClick}>
             <span className={'toggle-button-text'}>
@@ -101,7 +111,7 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
     );
 };
 
-export type { ToggleButtonGroupProps };
+export type { ToggleButtonGroupProps, ToggleButtonItemProps };
 
 export { ToggleButtonGroup };
 export default ToggleButton;

@@ -3,15 +3,15 @@
 * @date 2021/12/2 下午8:14
 * @description
 */
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
 
 .#{$prefixCls}-help {
   display: inline-block;
   font-size: $medium;
-  color: $D2;
+  color: $T3;
 
   &:hover {
-    color: $A5;
+    color: $PT8;
   }
 
   svg {
