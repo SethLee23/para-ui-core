@@ -205,7 +205,6 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
                 />
             );
         }
-        return null;
     }
 
     /** 下拉浮层 */
