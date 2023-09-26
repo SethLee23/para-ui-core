@@ -7,19 +7,19 @@ import { RowsData } from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
-        name: 'data',
+        name: 'options',
         desc: '数据源',
-        type: 'Option[]'
+        type: 'OptionType[],'
     },
     {
         name: 'value',
         desc: '选中的值',
-        type: 'string[]'
+        type: '(string|number)[]'
     },
     {
         name: 'onChange',
         desc: '选中的值改变时的回调',
-        type: '(value: string[],selectedOptions: Option[]) => void'
+        type: '(value: (string|number)[],selectedOptions: OptionType[]) => void'
     },
     {
         name: 'onDropdownVisibleChange',
@@ -46,7 +46,7 @@ const apiData: RowsData = [
     },
     {
         name: 'loadingIcon',
-        desc: '加载图标',
+        desc: '动态加载展开的图标',
         type: 'React.ReactNode'
     },
     {
@@ -76,13 +76,23 @@ const apiData: RowsData = [
     {
         name: 'loadData',
         desc: '加载数据的方法',
-        type: '(selectedOptions: Option[],setState?: React.Dispatch<React.SetStateAction<Option[]>>) => void'
+        type: '(selectedOptions: OptionType[],setState?: React.Dispatch<React.SetStateAction<Option[]>>) => void'
     },
     {
         name: 'children',
         desc: '子节点',
         type: 'React.ReactNode'
-    }
+    },
+    {
+        name: 'notFoundContent',
+        desc: '空状态节点',
+        type: 'React.ReactNode'
+    },
+    {
+        name: 'loading',
+        desc: '是否展示loading',
+        type: 'boolean'
+    },
 ];
 
 export const apiOptionData: RowsData = [
@@ -94,7 +104,7 @@ export const apiOptionData: RowsData = [
     {
         name: 'value',
         desc: '选中的值',
-        type: 'string'
+        type: 'string | number | null'
     },
     {
         name: 'disabled',
@@ -102,9 +112,14 @@ export const apiOptionData: RowsData = [
         type: 'boolean'
     },
     {
+        name: 'disableTitle',
+        desc: '禁用标题',
+        type: 'boolean'
+    },
+    {
         name: 'children',
         desc: '子选项',
-        type: 'Option[]'
+        type: 'OptionType[]'
     },
     {
         name: 'loading',

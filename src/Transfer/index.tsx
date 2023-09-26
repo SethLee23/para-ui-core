@@ -143,7 +143,6 @@ export const Transfer = (props: TransferProps) => {
     // 上下移动
     const fluctuation = (direction: 'up' | 'down') => {
         setAnimationLock(true);
-        console.log(rightCount);
         if (direction == 'up') {
             // setFluctuationPosition(rightCount[0] - 1)
             // setFluctuationOrther(rightCount[0])

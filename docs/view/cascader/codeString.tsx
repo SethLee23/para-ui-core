@@ -5,103 +5,210 @@
  */
 export const basicCascader = `
 import Cascader from '@para-ui/core/Cascader';
-
-const data = [
+const addressOptions = [
     {
-        'label': '福建',
-        'value': 'fj',
-        'children': [{
-            'label': '福州',
-            'value': 'fuzhou',
-            'children': [{
-                'label': '马尾',
-                'value': 'mawei',
-            }],
-        }, {
-            'label': '泉州',
-            'value': 'quanzhou',
-        }],
-    }, {
-        'label': '浙江',
-        'value': 'zj',
-        'children': [{
-            'label': '杭州',
-            'value': 'hangzhou',
-            'children': [{
-                'label': '余杭',
-                'value': 'yuhang',
-            }],
-        }],
-    }, {
-        'label': '北京',
-        'value': 'bj',
-        'children': [{
-            'label': '朝阳区',
-            'value': 'chaoyang',
-        }, {
-            'label': '海淀区',
-            'value': 'haidian',
-        }],
-    }
-];
+      label: "福建",
+      value: "fj",
+      children: [
+        {
+          label: "福州",
+          value: "fuzhou",
+          children: [
+            {
+              label: "马尾",
+              value: "mawei",
+            },
+          ],
+        },
+        {
+          label: "泉州",
+          value: "quanzhou",
+        },
+      ],
+    },
+    {
+      label: "浙江",
+      value: "zj",
+      children: [
+        {
+          label: "杭州",
+          value: "hangzhou",
+          children: [
+            {
+              label: "余杭",
+              value: "yuhang",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      label: "北京",
+      value: "bj",
+      children: [
+        {
+          label: "朝阳区",
+          value: "chaoyang",
+        },
+        {
+          label: "海淀区",
+          value: "haidian",
+          disabled: true,
+        },
+      ],
+    },
+  ];
 
-<Cascader data={data} onChange={(val) => {
-    console.log(val)
-}} />
+  const [value, setValue] = useState<(string | number)[]>([]);
+  const onChange = (value: (string | number)[]) => {
+    setValue(value);
+  };
+
+<Cascader
+  value={value}
+  options={addressOptions}
+  onChange={onChange}
+></Cascader>
+`;
+
+export const titleCascader = `
+import Cascader from '@para-ui/core/Cascader';
+
+const addressOptions = [
+    {
+      label: "福建",
+      value: "fj",
+      children: [
+        {
+          label: "福州",
+          value: "fuzhou",
+          children: [
+            {
+              label: "马尾",
+              value: "mawei",
+            },
+          ],
+        },
+        {
+          label: "泉州",
+          value: "quanzhou",
+        },
+      ],
+    },
+    {
+      label: "浙江",
+      value: "zj",
+      children: [
+        {
+          label: "杭州",
+          value: "hangzhou",
+          children: [
+            {
+              label: "余杭",
+              value: "yuhang",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      label: "北京",
+      value: "bj",
+      children: [
+        {
+          label: "朝阳区",
+          value: "chaoyang",
+        },
+        {
+          label: "海淀区",
+          value: "haidian",
+          disabled: true,
+        },
+      ],
+    },
+  ];
+
+  const [defaultValue, setDefaultValue] = useState<(string | number)[]>(["fj", "fuzhou", "mawei"]);
+
+
+<Cascader
+  options={addressOptions}
+  optionsTitle={['省','市','区']}
+></Cascader>
 `;
 
 export const valueCascader = `
 import Cascader from '@para-ui/core/Cascader';
 
-const data = [
+const addressOptions = [
     {
-        'label': '福建',
-        'value': 'fj',
-        'children': [{
-            'label': '福州',
-            'value': 'fuzhou',
-            'children': [{
-                'label': '马尾',
-                'value': 'mawei',
-            }],
-        }, {
-            'label': '泉州',
-            'value': 'quanzhou',
-        }],
-    }, {
-        'label': '浙江',
-        'value': 'zj',
-        'children': [{
-            'label': '杭州',
-            'value': 'hangzhou',
-            'children': [{
-                'label': '余杭',
-                'value': 'yuhang',
-            }],
-        }],
-    }, {
-        'label': '北京',
-        'value': 'bj',
-        'children': [{
-            'label': '朝阳区',
-            'value': 'chaoyang',
-        }, {
-            'label': '海淀区',
-            'value': 'haidian',
-        }],
-    }
-];
+      label: "福建",
+      value: "fj",
+      children: [
+        {
+          label: "福州",
+          value: "fuzhou",
+          children: [
+            {
+              label: "马尾",
+              value: "mawei",
+            },
+          ],
+        },
+        {
+          label: "泉州",
+          value: "quanzhou",
+        },
+      ],
+    },
+    {
+      label: "浙江",
+      value: "zj",
+      children: [
+        {
+          label: "杭州",
+          value: "hangzhou",
+          children: [
+            {
+              label: "余杭",
+              value: "yuhang",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      label: "北京",
+      value: "bj",
+      children: [
+        {
+          label: "朝阳区",
+          value: "chaoyang",
+        },
+        {
+          label: "海淀区",
+          value: "haidian",
+          disabled: true,
+        },
+      ],
+    },
+  ];
 
-<Cascader data={data}
-value={['fj', 'fuzhou', 'mawei']}
-onChange={(val, o) => {
-    console.log(val)
-    console.log(o)
-}} />
+  const [defaultValue, setDefaultValue] = useState<(string | number)[]>(["fj", "fuzhou", "mawei"]);
+
+
+<Cascader
+  value={value}
+  options={addressOptions}
+  onChange={(val: React.SetStateAction<(string | number)[]>) => {
+    setDefaultValue(val)
+  }}
+></Cascader>
 `;
 
 export const customJoinCascader = `
 import Cascader from '@para-ui/core/Cascader';
+import Alipay from "@para-ui/icons/Alipay";
 
 const data = [
     {
@@ -141,451 +248,327 @@ const data = [
         }],
     }
 ];
-
-<Cascader data={data}
-expandJoin=" - "
-onChange={(val) => {
-    console.log(val)
-}} />
-`;
-
-export const customExpandIconCascader = `
-import Cascader from '@para-ui/core/Cascader';
-
-const data = [
-    {
-        'label': '福建',
-        'value': 'fj',
-        'children': [{
-            'label': '福州',
-            'value': 'fuzhou',
-            'children': [{
-                'label': '马尾',
-                'value': 'mawei',
-            }],
-        }, {
-            'label': '泉州',
-            'value': 'quanzhou',
-        }],
-    }, {
-        'label': '浙江',
-        'value': 'zj',
-        'children': [{
-            'label': '杭州',
-            'value': 'hangzhou',
-            'children': [{
-                'label': '余杭',
-                'value': 'yuhang',
-            }],
-        }],
-    }, {
-        'label': '北京',
-        'value': 'bj',
-        'children': [{
-            'label': '朝阳区',
-            'value': 'chaoyang',
-        }, {
-            'label': '海淀区',
-            'value': 'haidian',
-        }],
-    }
-];
-
-<Cascader data={data}
-expandIcon={<span>&gt;</span>}
-onChange={(val) => {
-    console.log(val)
-}} />
+const onChange = (value: (string | number)[]) => {
+    setValue(value);
+};
+<Cascader
+options={addressOptions}
+expandJoin=','
+expandIcon={<Alipay/>}
+/>
 `;
 
 export const disabledCascader = `
 import Cascader from '@para-ui/core/Cascader';
 
-const data = [
+const addressOptions = [
     {
-        'label': '福建',
-        'value': 'fj',
-        'children': [{
-            'label': '福州',
-            'value': 'fuzhou',
-            'children': [{
-                'label': '马尾',
-                'value': 'mawei',
-            }],
-        }, {
-            'label': '泉州',
-            'value': 'quanzhou',
-        }],
-    }, {
-        'label': '浙江',
-        'value': 'zj',
-        'children': [{
-            'label': '杭州',
-            'value': 'hangzhou',
-            'children': [{
-                'label': '余杭',
-                'value': 'yuhang',
-            }],
-        }],
-    }, {
-        'label': '北京',
-        'value': 'bj',
-        'children': [{
-            'label': '朝阳区',
-            'value': 'chaoyang',
-        }, {
-            'label': '海淀区',
-            'value': 'haidian',
-        }],
-    }
-];
+      label: "福建",
+      value: "fj",
+      children: [
+        {
+          label: "福州",
+          value: "fuzhou",
+          children: [
+            {
+              label: "马尾",
+              value: "mawei",
+            },
+          ],
+        },
+        {
+          label: "泉州",
+          value: "quanzhou",
+        },
+      ],
+    },
+    {
+      label: "浙江",
+      value: "zj",
+      children: [
+        {
+          label: "杭州",
+          value: "hangzhou",
+          children: [
+            {
+              label: "余杭",
+              value: "yuhang",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      label: "北京",
+      value: "bj",
+      children: [
+        {
+          label: "朝阳区",
+          value: "chaoyang",
+        },
+        {
+          label: "海淀区",
+          value: "haidian",
+          disabled: true,
+        },
+      ],
+    },
+  ];
 
-<Cascader data={data} disabled />
+  const [value, setValue] = useState<(string | number)[]>([]);
+  const onChange = (value: (string | number)[]) => {
+    setValue(value);
+  };
+
+<Cascader
+  disabled
+  options={addressOptions}
+></Cascader>
+`;
+
+export const loadingCascader = `import Cascader from '@para-ui/core/Cascader';
+
+const addressOptions = [
+    {
+      label: "福建",
+      value: "fj",
+      children: [
+        {
+          label: "福州",
+          value: "fuzhou",
+          children: [
+            {
+              label: "马尾",
+              value: "mawei",
+            },
+          ],
+        },
+        {
+          label: "泉州",
+          value: "quanzhou",
+        },
+      ],
+    },
+    {
+      label: "浙江",
+      value: "zj",
+      children: [
+        {
+          label: "杭州",
+          value: "hangzhou",
+          children: [
+            {
+              label: "余杭",
+              value: "yuhang",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      label: "北京",
+      value: "bj",
+      children: [
+        {
+          label: "朝阳区",
+          value: "chaoyang",
+        },
+        {
+          label: "海淀区",
+          value: "haidian",
+          disabled: true,
+        },
+      ],
+    },
+  ];
+
+  const [value, setValue] = useState<(string | number)[]>([]);
+  const [loading, setLoading] = useState(true);
+  setTimeout(() => {
+    setLoading(false);
+  }, 2000);
+  const onChange = (value: (string | number)[]) => {
+    setValue(value);
+  };
+
+  <Cascader
+  value={value}
+  options={addressOptions}
+  loading={loading}
+  onChange={onChange}
+  >
+  </Cascader>
 `;
 
 export const triggerCascader = `
 import Cascader from '@para-ui/core/Cascader';
 
-const data = [
+const addressOptions = [
     {
-        'label': '福建',
-        'value': 'fj',
-        'children': [{
-            'label': '福州',
-            'value': 'fuzhou',
-            'children': [{
-                'label': '马尾',
-                'value': 'mawei',
-            }],
-        }, {
-            'label': '泉州',
-            'value': 'quanzhou',
-        }],
-    }, {
-        'label': '浙江',
-        'value': 'zj',
-        'children': [{
-            'label': '杭州',
-            'value': 'hangzhou',
-            'children': [{
-                'label': '余杭',
-                'value': 'yuhang',
-            }],
-        }],
-    }, {
-        'label': '北京',
-        'value': 'bj',
-        'children': [{
-            'label': '朝阳区',
-            'value': 'chaoyang',
-        }, {
-            'label': '海淀区',
-            'value': 'haidian',
-        }],
-    }
-];
+      label: "福建",
+      value: "fj",
+      children: [
+        {
+          label: "福州",
+          value: "fuzhou",
+          children: [
+            {
+              label: "马尾",
+              value: "mawei",
+            },
+          ],
+        },
+        {
+          label: "泉州",
+          value: "quanzhou",
+        },
+      ],
+    },
+    {
+      label: "浙江",
+      value: "zj",
+      children: [
+        {
+          label: "杭州",
+          value: "hangzhou",
+          children: [
+            {
+              label: "余杭",
+              value: "yuhang",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      label: "北京",
+      value: "bj",
+      children: [
+        {
+          label: "朝阳区",
+          value: "chaoyang",
+        },
+        {
+          label: "海淀区",
+          value: "haidian",
+          disabled: true,
+        },
+      ],
+    },
+  ];
 
-<Cascader data={data}
-expandTrigger="hover"
-onChange={(val) => {
-    console.log(val)
-}} />
+  const [value, setValue] = useState<(string | number)[]>([]);
+  const onChange = (value: (string | number)[]) => {
+    setValue(value);
+  };
+
+<Cascader
+  options={addressOptions}
+  expandTrigger='hover'
+></Cascader>
 `;
 
 export const downChangeCascader = `
 import Cascader from '@para-ui/core/Cascader';
-
-const data = [
-    {
-        'label': '福建',
-        'value': 'fj',
-        'children': [{
-            'label': '福州',
-            'value': 'fuzhou',
-            'children': [{
-                'label': '马尾',
-                'value': 'mawei',
-            }],
-        }, {
-            'label': '泉州',
-            'value': 'quanzhou',
-        }],
-    }, {
-        'label': '浙江',
-        'value': 'zj',
-        'children': [{
-            'label': '杭州',
-            'value': 'hangzhou',
-            'children': [{
-                'label': '余杭',
-                'value': 'yuhang',
-            }],
-        }],
-    }, {
-        'label': '北京',
-        'value': 'bj',
-        'children': [{
-            'label': '朝阳区',
-            'value': 'chaoyang',
-        }, {
-            'label': '海淀区',
-            'value': 'haidian',
-        }],
-    }
-];
-
-<Cascader data={data}
-onDropdownVisibleChange={(visible) => {
-    console.log(visible)
-    alert(visible ? '显示' : '隐藏')
-}}
-onChange={(val) => {
-    console.log(val)
-}} />
-`;
-
-export const changeUpdateCascader = `
-import Cascader from '@para-ui/core/Cascader';
-
-const data = [
-    {
-        'label': '福建',
-        'value': 'fj',
-        'children': [{
-            'label': '福州',
-            'value': 'fuzhou',
-            'children': [{
-                'label': '马尾',
-                'value': 'mawei',
-            }],
-        }, {
-            'label': '泉州',
-            'value': 'quanzhou',
-        }],
-    }, {
-        'label': '浙江',
-        'value': 'zj',
-        'children': [{
-            'label': '杭州',
-            'value': 'hangzhou',
-            'children': [{
-                'label': '余杭',
-                'value': 'yuhang',
-            }],
-        }],
-    }, {
-        'label': '北京',
-        'value': 'bj',
-        'children': [{
-            'label': '朝阳区',
-            'value': 'chaoyang',
-        }, {
-            'label': '海淀区',
-            'value': 'haidian',
-        }],
-    }
-];
-
-<Cascader data={data}
-changeOnSelect
-onChange={(val) => {
-    console.log(val)
-}} />
-`;
-
-export const customFieldCascader = `
-import Cascader from '@para-ui/core/Cascader';
-
-const data = [
-    {
-        'label': '福建',
-        'value': 'fj',
-        'children': [{
-            'label': '福州',
-            'value': 'fuzhou',
-            'children': [{
-                'label': '马尾',
-                'value': 'mawei',
-            }],
-        }, {
-            'label': '泉州',
-            'value': 'quanzhou',
-        }],
-    }, {
-        'label': '浙江',
-        'value': 'zj',
-        'children': [{
-            'label': '杭州',
-            'value': 'hangzhou',
-            'children': [{
-                'label': '余杭',
-                'value': 'yuhang',
-            }],
-        }],
-    }, {
-        'label': '北京',
-        'value': 'bj',
-        'children': [{
-            'label': '朝阳区',
-            'value': 'chaoyang',
-        }, {
-            'label': '海淀区',
-            'value': 'haidian',
-        }],
-    }
-];
-
-<Cascader data={data} onChange={(val) => {
-    console.log(val)
-}} />
-`;
-
-export const placeholderCascader = `
-import Cascader from '@para-ui/core/Cascader';
-
-const data = [
-    {
-        'label': '福建',
-        'value': 'fj',
-        'children': [{
-            'label': '福州',
-            'value': 'fuzhou',
-            'children': [{
-                'label': '马尾',
-                'value': 'mawei',
-            }],
-        }, {
-            'label': '泉州',
-            'value': 'quanzhou',
-        }],
-    }, {
-        'label': '浙江',
-        'value': 'zj',
-        'children': [{
-            'label': '杭州',
-            'value': 'hangzhou',
-            'children': [{
-                'label': '余杭',
-                'value': 'yuhang',
-            }],
-        }],
-    }, {
-        'label': '北京',
-        'value': 'bj',
-        'children': [{
-            'label': '朝阳区',
-            'value': 'chaoyang',
-        }, {
-            'label': '海淀区',
-            'value': 'haidian',
-        }],
-    }
-];
-
-<Cascader data={data} placeholder="来选我呀" onChange={(val) => {
-    console.log(val)
-}} />
-`;
-
-export const loadCascader = `
-import Cascader from '@para-ui/core/Cascader';
+import LoadingOutlined from "@para-ui/icons/LoadingF";
 
 const addressOptions = [
-{
-    label: '福建',
-    isLeaf: false,
-    value: 'fj',
-},
-{
-    label: '浙江',
-    isLeaf: false,
-    value: 'zj',
-},
-];
+    {
+      label: "福建",
+      value: "fj",
+      children: [
+        {
+          label: "福州",
+          value: "fuzhou",
+          children: [
+            {
+              label: "马尾",
+              value: "mawei",
+            },
+          ],
+        },
+        {
+          label: "泉州",
+          value: "quanzhou",
+        },
+      ],
+    },
+    {
+      label: "浙江",
+      value: "zj",
+      children: [
+        {
+          label: "杭州",
+          value: "hangzhou",
+          children: [
+            {
+              label: "余杭",
+              value: "yuhang",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      label: "北京",
+      value: "bj",
+      children: [
+        {
+          label: "朝阳区",
+          value: "chaoyang",
+        },
+        {
+          label: "海淀区",
+          value: "haidian",
+          disabled: true,
+        },
+      ],
+    },
+  ];
 
-<Cascader data={addressOptions}
-loadData={(selectedOptions) => {
-    console.log(selectedOptions)
+  const [value, setValue] = useState<(string | number)[]>([]);
+  const [options, setOptions] = useState(addressOptions);
+  const onChange = (value: (string | number)[]) => {
+    setValue(value);
+  };
+
+  const loadData = (selectedOptions: string | any[]) => {
     const targetOption = selectedOptions[selectedOptions.length - 1];
     targetOption.loading = true;
     // 动态加载下级数据
-    return new Promise((resolve) => {
-        setTimeout(() => {
-            targetOption.loading = false;
-            targetOption.children = [
-                {
-                    label: \`\{targetOption.label}动态加载1\`,
-                    value: 'dynamic1',
-                    isLeaf: false
+    setTimeout(() => {
+      targetOption.loading = false;
+      targetOption.children = [
+        {
+          label:'动态加载1',
+          value: "dynamic1",
+          isLeaf: false,
+        },
+        {
+          label: '动态加载2',
+          value: "dynamic2",
+        },
+      ];
+      setOptions([...options]);
+    }, 500);
+  };
 
-                },
-                {
-                    label: \`\${targetOption.label}动态加载2\`,
-                    value: 'dynamic2',
-                },
-            ];
-            resolve(targetOption);
-        }, 1000);
-    })
-}}
-
-onChange={(val) => {
-    console.log(val)
-}} />
-`;
-
-export const iconCascader = `
-import Cascader from '@para-ui/core/Cascader';
-
-const addressOptions = [
-{
-    label: '福建',
-    isLeaf: false,
-    value: 'fj',
-},
-{
-    label: '浙江',
-    isLeaf: false,
-    value: 'zj',
-},
-];
-
-<Cascader data={addressOptions}
-loadData={(selectedOptions) => {
-    console.log(selectedOptions)
-    const targetOption = selectedOptions[selectedOptions.length - 1];
-    targetOption.loading = true;
-    // 动态加载下级数据
-    return new Promise((resolve) => {
-        setTimeout(() => {
-            targetOption.loading = false;
-            targetOption.children = [
-                {
-                    label: \`\${targetOption.label}动态加载1\`,
-                    value: 'dynamic1',
-                    isLeaf: false
-
-                },
-                {
-                    label: \`\${targetOption.label}动态加载2\`,
-                    value: 'dynamic2',
-                },
-            ];
-            resolve(targetOption);
-        }, 1000);
-    })
-}}
-
-onChange={(val) => {
-    console.log(val)
-}}
-loadingIcon="loading..."
-/>
+<Cascader
+  value={value}
+  options={options}
+  loadingIcon={<LoadingOutlined/>}
+  loadData={loadData}
+  onChange={onChange}
+></Cascader>
 `;
 
 export const childrenCascader = `
 import Cascader from '@para-ui/core/Cascader';
-import More from '@para-ui/icons/More';
+
+const [value, setValue] = useState<(string | number)[]>([]);
+const onChange = (value: (string | number)[]) => {
+  setValue(value);
+};
 
 const data = [
     {
@@ -626,9 +609,7 @@ const data = [
     }
 ];
 
-<Cascader data={data} placeholder="来选我呀" onChange={(val) => {
-    console.log(val)
-}} >
-    <More />
+<Cascader options={addressOptions} onChange={onChange} value={value}>
+<div>这是我得自定义节点</div>
 </Cascader>
 `;

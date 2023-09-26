@@ -1,26 +1,39 @@
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
 
 .#{$prefixCls}-text-editor {
+
+  .w-e-bar-item-menus-container {
+    .w-e-bar-item {
+      padding-left: 0;
+      padding-right: 0;
+      display: flex;
+      & > button {
+        flex: 1;
+        display: flex;
+        justify-content: flex-start;
+      }
+    }
+  }
 
   .w-e-full-screen-container {
     z-index: 1000;
   }
 
   .text-editor-content {
-    border: 1px solid $B6;
+    border: 1px solid $A1;
     border-radius: $radius;
     padding: 1px 0; //解决圆角缺失问题
     background-color: #fff;
 
     &>div:nth-child(1) {
-      border-bottom: 1px solid $B6;
+      border-bottom: 1px solid $A1;
     }
 
     div[contenteditable=false] {
-      background-color: $B8;
+      background-color: $A3;
 
       &:hover {
-        border-color: $B6;
+        border-color: $A1;
         cursor: not-allowed;
       }
 

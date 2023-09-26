@@ -27,11 +27,6 @@ const apiData: RowsData = [
         type: 'React.ReactNode',
     },
     {
-        name: 'disabledTitle',
-        desc: '禁用title提示文案',
-        type: 'React.ReactNode'
-    },
-    {
         name: 'labelTooltip',
         desc: '标签帮助提示',
         type: 'LabelTooltipProps',
@@ -44,7 +39,7 @@ const apiData: RowsData = [
     {
         name:'disabledTooltip',
         desc: '禁用提示',
-        type: 'Omit<TooltipProps, "title" | "children">'
+        type: 'TooltipProps'
     },
     {
         name: 'checked',
@@ -80,6 +75,17 @@ const apiData: RowsData = [
         desc: '开关大小，',
         type: 'default | small，【small暂不支持】',
         default: 'default'
+    },
+    {
+        name: 'labelPlacement',
+        desc: '标题位置',
+        type: '"top" | "bottom" | "start" | "end"',
+        default: 'top'
+    },
+    {
+        name: 'supText',
+        desc: '辅助文本',
+        type: 'ReactNode',
     },
     {
         name: 'unCheckedChildren',

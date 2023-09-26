@@ -3,7 +3,7 @@
 * @date 2021/11/9 下午8:39
 * @description
 */
-@import "../../Styles/theme";
+@import "../../Styles/theme-v4.scss";
 
 $tree-prefix-cls: $prefixCls + '-tree';
 $tree-node-prefix-cls: '#{$tree-prefix-cls}-treenode';
@@ -35,11 +35,11 @@ $select-tree-prefix-cls: $prefixCls + '-select-tree';
 
     //加载更多
     .#{$tree-node-prefix-cls}-more-wrapper {
-      color: $A5;
+      color: $P1;
     }
 
     .#{$tree-prefix-cls} &--active {
-      background-color: $B8 !important;
+      background-color: $A3 !important;
       border-radius: $radius !important;
 
       .sector-anchor {
@@ -77,18 +77,18 @@ $select-tree-prefix-cls: $prefixCls + '-select-tree';
         top: 0;
         width: 1px;
         height: 14px;
-        background-color: $B7;
+        background-color: $A3;
         pointer-events: none;
       }
 
       svg {
         font-size: $small;
-        color: $D2;
+        color: $T2;
       }
 
       &--active.sector-anchor {
         svg {
-          color: $A5;
+          color: $P1;
         }
       }
     }
@@ -114,7 +114,7 @@ $select-tree-prefix-cls: $prefixCls + '-select-tree';
       display: none !important;
 
       &-checked + .#{$prefixCls}-tree-node-content-wrapper {
-        color: $A5;
+        color: $P1;
       }
     }
 

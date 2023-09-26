@@ -69,6 +69,28 @@ const data = [
 <Timeline data={data} align={'alternate'}/>
 `;
 
+export const doubleTimeline = `
+import Timeline from '@para-ui/core/Timeline';
+
+const dableData = [
+    {
+        label:Date(),
+        content: Date(),
+    },
+    {
+        label:Date(),
+        content: Date()
+    },
+    {
+        label:Date(),
+        content: Date(),
+    }
+]
+
+<Timeline data={dableData} align={'double'}/>
+
+`
+
 export const alignTimeline = `
 import Timeline from '@para-ui/core/Timeline';
 
