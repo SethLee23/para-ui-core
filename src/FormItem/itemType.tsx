@@ -110,7 +110,6 @@ const ItemType: FC<ItemTypeProps> = (props) => {
             case 'switch':
                 if (backData[name] === undefined) setValue && setValue(name, 'initValue', !!backData[name]);
                 return <Switch
-                    compact={true}
                     defaultChecked={!!backData[name]}
                     onChange={(checked: boolean) => {
                         validateFunction(checked);

@@ -175,12 +175,12 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             path: '/dataDisplay/autoTips',
             component: lazy(() => import('../view/autoTips'))
         },
-        {
+        /*{
             label: 'AutoBox 超出自适应盒子',
             type: 'router',
             path: '/dataDisplay/autoBox',
             component: lazy(() => import('../view/autoBox'))
-        },
+        },*/
         {label: 'Popover 弹出框', type: 'router', path: '/dataDisplay/popover', component: lazy(() => import('../view/popover'))},
         {
             label: 'Label 表单组件标题',
