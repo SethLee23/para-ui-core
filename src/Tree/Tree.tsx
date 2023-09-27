@@ -497,7 +497,6 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
         if (loadData)
             additionProps.loadData = loadData;
         additionProps.titleRender = internalTitleRender;
-
         return additionProps;
     };
     useEffect(() => {
@@ -650,8 +649,9 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
                         return typeof icon === 'function' ? icon(nodeProps) : icon;
                     }
                     if (nodeProps.checkable === false) return null;
-                    if (!radioable)
+                    if (!radioable) {
                         return null;
+                    }
                     else if (!showRadio)
                         return null;
                     return renderTreeNodeIcon(nodeProps, radioable, inCheckedKeys[0], replaceFields);

@@ -12,8 +12,7 @@ import AutoTips from "../AutoTips";
 import Close from "@para-ui/icons/Close";
 import "./index.scss";
 
-type StepItem =
-  | string
+type StepItem = string
   | {
       label?: React.ReactNode;
       icon?: React.ReactNode;

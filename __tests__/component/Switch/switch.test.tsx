@@ -80,7 +80,7 @@ describe("Switch", () => {
   // 测试 disabledTitle
   it("should display disabled title when disabled", () => {
     const { getByText } = render(
-      <Switch disabled disabledTitle={<span>Disabled</span>} />
+      <Switch disabled  disabledTooltip={{disabledTitle: '<span>Disabled</span>'}} />
     );
     waitFor(
       () => {

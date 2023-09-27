@@ -9,7 +9,7 @@
   position: relative;
   display: inline-block;
   width: 32px;
-  height: 18px;
+  height: 16px;
   vertical-align: middle;
   background-color: transparent;
   border: 0;
@@ -187,13 +187,25 @@
   display: inline-flex;
   align-items: flex-end;
 
+  .sup-text {
+    color: $T2;
+    font-size: $small;
+    margin-left: 12px;
+    line-height: 16px;
+  }
+
   .#{$rcPrefixCls}-disabled-text {
     color: $T3;
+  }
+  .#{$rcPrefixCls}-label-box {
+    display: flex;
+    align-items: center;
   }
 
   .#{$rcPrefixCls}-desc-text {
     margin-bottom: 0;
     margin-right: 10px;
+    line-height: 16px;
     .#{$prefixCls}-help {
       line-height: 1;
     }

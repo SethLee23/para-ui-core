@@ -24,7 +24,7 @@ const apiData: RowsData = [
     {
         name: 'mode / align',
         desc: '内容排列方向',
-        type: 'alternate | left | right',
+        type: 'alternate | left | right | double',
         default: 'left'
     },
     {

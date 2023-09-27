@@ -9,6 +9,13 @@ import Tag from '@para-ui/core/Tag';
 <Tag>Tag</Tag>
 `;
 
+export const editTag = `
+import Tag from '@para-ui/core/Tag';
+
+<Tag editable>Tag</Tag>
+`;
+
+
 export const tagWithIcon = `
 import Tag from '@para-ui/core/Tag';
 import Accelerate from "@para-ui/icons/Accelerate";
