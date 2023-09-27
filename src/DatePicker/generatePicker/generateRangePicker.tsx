@@ -207,6 +207,7 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
             if(disabled && disabledTooltip) {
                 return (
                     <Tooltip
+                        disabled={true}
                         {...disabledTooltip}
                     >
                         {component}

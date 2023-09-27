@@ -3,7 +3,7 @@
 * @date 2021/11/18 上午10:16
 * @description
 */
-@import "../Styles/theme";
+@import "../Styles/theme-v4";
 
 .#{$prefixCls}-comboselect {
   .comboselect-wrapper {
@@ -13,14 +13,14 @@
     min-height: 32px;
     padding: 0 12px;
     font-size: $small;
-    border: 1px solid $B6;
+    border: 1px solid $A1;
     border-radius: $radius;
-    background-color: $B10;
+    background-color: $A4;
     cursor: pointer;
     transition: 0.3s;
 
     &:hover {
-      border-color: $B2;
+      border-color: $PT8;
     }
 
     .comboselect-placeholder {
@@ -30,7 +30,7 @@
       right: 42px;
       transform: translateY(-50%);
       font-size: $small;
-      color: $D3;
+      color: $T3;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -44,7 +44,7 @@
       transition: 0.3s;
 
       svg {
-        color: $D2;
+        color: $T2;
         font-size: 20px;
       }
     }
@@ -59,7 +59,7 @@
       transition: 0.3s;
 
       svg {
-        color: $D2;
+        color: $T2;
         font-size: $medium;
       }
     }
@@ -84,7 +84,7 @@
           text-overflow: ellipsis;
           white-space: nowrap;
           font-size: $small;
-          color: $D1;
+          color: $T1;
         }
       }
 
@@ -99,9 +99,9 @@
           height: 22px;
           margin: 0 8px 4px 0;
           max-width: 100%;
-          color: $D1;
+          color: $T1;
           line-height: 22px;
-          background-color: $B7;
+          background-color: $A2;
           border-radius: 4px;
           user-select: none;
           transition: 0.3s;
@@ -127,12 +127,12 @@
           }
 
           &--disabled {
-            color: $D3;
-            background-color: $B6;
+            color: $T3;
+            background-color: $A1;
             cursor: not-allowed;
 
             .comboselect-item-remove {
-              color: $D2;
+              color: $T2;
             }
           }
 
@@ -148,11 +148,11 @@
 
   &-focused {
     .comboselect-wrapper {
-      border-color: $A5;
+      border-color: $PT8;
 
       .comboselect-arrow {
         transform: rotate(180deg);
-        color: $A5;
+        color: $PT8;
       }
     }
   }
@@ -161,8 +161,8 @@
     cursor: not-allowed;
 
     .comboselect-wrapper {
-      background-color: $B8;
-      border-color: $B6;
+      background-color: $A2;
+      border-color: $A1;
       pointer-events: none;
     }
   }
@@ -223,10 +223,10 @@
 
   &-error {
     .comboselect-wrapper {
-      border-color: $C1;
+      border-color: $G1;
 
       &:hover {
-        border-color: $C1;
+        border-color: $G1;
       }
     }
   }
@@ -247,19 +247,19 @@
 
   //平铺模式
   &-non-popup {
-    border: 1px solid $B6;
+    border: 1px solid $A1;
     border-radius: $radius;
-    background-color: $B10;
+    background-color: $A4;
 
     .comboselect-wrapper {
       border: none;
-      border-bottom: 1px solid $B6;
+      border-bottom: 1px solid $A1;
       border-bottom-right-radius: 0;
       border-bottom-left-radius: 0;
       cursor: default;
 
       &:hover {
-        border-color: $B6;
+        border-color: $A1;
       }
     }
 
@@ -271,14 +271,14 @@
         align-items: center;
         height: 40px;
         padding: 0 18px;
-        border-bottom: 1px solid $B7;
+        border-bottom: 1px solid $A2;
 
         &-icon {
           line-height: 0;
           cursor: pointer;
 
           svg {
-            color: $A5;
+            color: $PT8;
           }
         }
 
@@ -288,11 +288,11 @@
           flex: auto;
           margin: 0 10px 0 10px;
           border: none;
-          color: $D1;
+          color: $T1;
           font-size: $small;
 
           &::placeholder {
-            color: $D3;
+            color: $T3;
             font-size: $small;
           }
         }
@@ -303,11 +303,11 @@
 
           svg {
             font-size: $medium;
-            color: $D2;
+            color: $T2;
             transition: all 0.3s;
 
             &:hover {
-              color: $B2;
+              color: $PT8;
             }
           }
         }
@@ -344,14 +344,14 @@
       align-items: center;
       height: 40px;
       padding: 0 18px;
-      border-bottom: 1px solid $B7;
+      border-bottom: 1px solid $A2;
 
       &-icon {
         line-height: 0;
         cursor: pointer;
 
         svg {
-          color: $A5;
+          color: $PT8;
         }
       }
 
@@ -360,11 +360,11 @@
         flex: auto;
         margin: 0 10px 0 10px;
         border: none;
-        color: $D1;
+        color: $T1;
         font-size: $small;
 
         &::placeholder {
-          color: $D3;
+          color: $T3;
           font-size: $small;
         }
       }
@@ -375,11 +375,11 @@
 
         svg {
           font-size: $medium;
-          color: $D2;
+          color: $T2;
           transition: all 0.3s;
 
           &:hover {
-            color: $B2;
+            color: $PT8;
           }
         }
       }
@@ -409,7 +409,7 @@
       align-items: center;
       padding: 8px 20px 8px 0;
       justify-content: flex-end;
-      border-top: 1px solid $B7;
+      border-top: 1px solid $A2;
 
       button + button {
         margin-left: 10px;
@@ -420,15 +420,15 @@
       height: 34px;
       line-height: 34px;
       padding: 0 12px;
-      border-top: 1px solid $B7;
+      border-top: 1px solid $A2;
       font-size: $small;
-      color: $D1;
+      color: $T1;
 
       span {
         display: inline-block;
         height: 100%;
         padding-right: 10px;
-        border-right: 1px solid $B7;
+        border-right: 1px solid $A2;
       }
     }
 
@@ -457,7 +457,7 @@
           padding: 6px 28px 6px 12px;
 
           &:hover {
-            background-color: $B8;
+            background-color: $A2;
             border-radius: 0;
           }
         }
@@ -465,7 +465,7 @@
         &-checkbox-checked {
           .#{$prefixCls}-tree-node-content-wrapper {
             position: relative;
-            color: $A5;
+            color: $PT8;
 
             &::after {
               position: absolute;
@@ -475,7 +475,7 @@
               right: 12px;
               top: 50%;
               transform: translateY(-50%) rotate(45deg);
-              border: 2px solid $A5;
+              border: 2px solid $PT8;
               border-top: 0;
               border-left: 0;
               border-bottom-right-radius: 2px;
@@ -518,7 +518,7 @@
           padding: 0 12px;
           margin-bottom: 5px;
           font-size: $smallest;
-          color: $D2;
+          color: $T2;
         }
 
         &-content {
@@ -532,7 +532,7 @@
           align-items: center;
           height: 36px;
           font-size: $small;
-          color: $D1;
+          color: $T1;
 
           &-text {
             display: inline-block;
@@ -545,11 +545,11 @@
 
             svg {
               font-size: 20px;
-              color: $D1;
+              color: $T1;
               cursor: pointer;
 
               &:hover {
-                color: $A5;
+                color: $PT8;
               }
             }
           }
@@ -570,21 +570,21 @@
       }
 
       &:-moz-placeholder {
-        color: $D3;
+        color: $T3;
       }
 
       &::-moz-placeholder {
-        color: $D3;
+        color: $T3;
       }
 
       &:-ms-input-placeholder {
         /* Internet Explorer 10-11 */
-        color: $D3;
+        color: $T3;
       }
 
       &::-ms-input-placeholder {
         /* Microsoft Edge */
-        color: $D3;
+        color: $T3;
       }
     }
   }

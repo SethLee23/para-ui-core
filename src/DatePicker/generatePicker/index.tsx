@@ -82,7 +82,7 @@ type InjectDefaultProps<Props, Type> = Omit<
     /**
      * 禁用提示
      */
-    disabledTooltip?: Omit<TooltipProps, "title" | "children">;
+    disabledTooltip?: TooltipProps;
 };
 //format map
 export const pickerFormatMap: { [index: string]: string } = {
