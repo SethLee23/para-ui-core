@@ -16,7 +16,7 @@ const ParaDeskTop: FunctionComponent = () => {
     useEffect(() => {
         const arr: any = [];
         for (let i = 0; i < 100; i++) {
-            arr.push({key: 'app_' + i, name: 'test长度试试呀哈哈哈好搞笑的说测试一下咯呼呼hi hi撒谎塞哦啥' + i});
+            arr.push({key: 'app_' + i, name: 'test' + i});
         }
         arr[0].disable = true;
         setData(arr);
