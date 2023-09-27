@@ -207,6 +207,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const intl = useFormatMessage('Select', localeJson);
 
     constData.listCom = listCom;
+    constData.searchModel = searchModel;
 
     useEffect(() => {
         if (props.defaultValue !== undefined) {
@@ -220,7 +221,6 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             clearTimeout(constData.searchTimer);
             clearTimeout(constData.timer);
             clearTimeout(constData.scrollTimer);
-            clearTimeout(constData.inputFocusTimer);
         }
     }, [])
 
@@ -405,16 +405,8 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     // 输入框的到焦点
     const inputFocus = () => {
         const inputDom: any = textDom && textDom.current;
-        const userAgent = navigator.userAgent;
-        if (/Safari/.test(userAgent) && !/Chrome/.test(userAgent) && constData.listCom.length > 0) {
-            // 延迟为了解决safari浏览器,页面滚动问题
-            clearTimeout(constData.inputFocusTimer);
-            constData.inputFocusTimer = setTimeout(() => {
-                inputDom && inputDom.focus({preventScroll: true});
-            }, 800)
-        } else {
-            inputDom && inputDom.focus({preventScroll: true});
-        }
+        if (constData.searchModel === "inside") return;
+        inputDom && inputDom.focus({preventScroll: true});
     }
 
     /**
@@ -1094,7 +1086,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         }
 
         return (
-            <div className={handClass()}>
+            <div className={handClass()} style={{outline: '1px  solid transparent'}}>
                 {
                     listCom && listCom.length > 0 ? <>
                         {

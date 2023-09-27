@@ -3,39 +3,62 @@ import * as iconList from "@para-ui/icons";
 import Search from 'src/Search';
 import Tabs from 'src/Tabs';
 import Global from '../../context/global';
+import {getType} from "../../services/api";
+import searchNameMapping from "./searchNameMapping";
 import './index.scss';
+
+interface TabsDataProps {
+    label?: string;
+    value?: number;
+    rule?: string;
+}
+
+interface ConstDataProps {
+    timerRef?: NodeJS.Timeout; //防抖timer
+    tabsDataMap?: {
+        [name: number]: TabsDataProps;
+    },
+    tab?: number
+}
 
 //图标库
 const ParaIcons: FunctionComponent = () => {
     const {Message} = useContext(Global);
-    const [tab, setTab] = React.useState<number>(0);
+    const [tabsData, setTabsData] = useState<TabsDataProps[]>([]);
+    const [tab, setTab] = React.useState<number>();
+    const [val, setVal] = useState<string>('');
     const [iconData, setIconData] = useState<any>(() => {
         return Object.keys(iconList).map((k: string) => {
             return {name: k, icon: (iconList as any)[k], hide: false};
         });
     });
-    const inputDom = useRef<any>();
-    const timerRef = useRef<any>(); //防抖timer
-    const [val, setVal] = useState<string>('');
-
-    const tabsData = [
-        {
-            label: '线性',
-            value: 0
-        },
-        {
-            label: '面性',
-            value: 1 // 结尾F
-        },
-        {
-            label: '特殊',
-            value: 2 // 结尾S
-        }
-    ];
+    const inputDom = useRef<HTMLInputElement>(null);
+    const constData = useRef<ConstDataProps>({})
+    constData.current.tab = tab;
 
     useEffect(() => {
-        searchIcon('');
+        getIconTypeCom();
+        return () => {
+            clearTimeout(constData.current.timerRef);
+        }
     }, [])
+
+    // 获取iconType
+    const getIconTypeCom = async () => {
+        const {err, data} = await getType();
+        if (err) return;
+        const arr = data.data || [];
+        setTabsData(arr);
+        let obj: {
+            [name: number]: TabsDataProps;
+        } = {}
+        arr.forEach((item: TabsDataProps) => {
+            obj[item.value!] = item;
+        })
+        constData.current.tabsDataMap = obj;
+        setTab(arr[0]?.value);
+        searchIcon('');
+    }
 
     //copy
     const copyToClip = (content: string) => {
@@ -53,42 +76,47 @@ const ParaIcons: FunctionComponent = () => {
 
     //搜索图标
     const searchIcon = (val: string, tabV?: number) => {
-        const tabCom = tabV !== undefined ? tabV : tab;
+        const tabCom = tabV !== undefined ? tabV : constData.current.tab;
         iconData.forEach((item: any) => {
-            let name = item.name?.toLowerCase();
             if (!val || val.trim() === '') {
                 item.hide = false;
                 // 不存在搜索
-                if (tabCom === 0) {
-                    item.hide = item.name.endsWith('F') || item.name.endsWith('S');
-                }
-                if (tabCom === 1) {
-                    item.hide = !item.name.endsWith('F');
-                }
-                if (tabCom === 2) {
-                    item.hide = !item.name.endsWith('S');
-                }
+                const tabsItem: TabsDataProps = constData.current.tabsDataMap?.[tabCom!] || {};
+                const hideFunc = new Function('name', tabsItem.rule || '');
+                item.hide = hideFunc(item.name);
             } else {
+                const name = item.name;
+                const handVal = val.toLowerCase();
+                const searchNameArr: string[] = searchNameMapping[name] || [];
+                searchNameArr.push(name);
+                let bol = true;
+                for (let i = 0, l = searchNameArr.length; i < l; i++) {
+                    const searchName = searchNameArr[i] && searchNameArr[i].toLowerCase();
+                    if ((searchName.toLowerCase()).indexOf(handVal) !== -1) { // 存在不隐藏
+                        bol = false;
+                        continue;
+                    }
+                }
                 item.hide = !name.includes(val.toLowerCase());
+                item.hide = bol;
             }
         });
         setIconData([...iconData]);
-    };
-
-    //onchange
-    const onchange = (val: string) => {
-        setVal(val);
-        clearTimeout(timerRef.current);
-        timerRef.current = setTimeout(() => {
-            timerRef.current = null;
-            searchIcon(val);
-        }, 300);
     };
 
     //点击清除
     const onClickRightIcon = () => {
         setVal('');
         searchIcon('');
+    };
+
+    //onchange
+    const onchange = (val: string) => {
+        setVal(val);
+        clearTimeout(constData.current.timerRef);
+        constData.current.timerRef = setTimeout(() => {
+            searchIcon(val);
+        }, 300);
     };
 
     const handleChange = (value: number): void => {

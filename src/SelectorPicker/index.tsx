@@ -145,6 +145,9 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
 
     useEffect(() => {
         changeSize();
+        return () => {
+            clearTimeout(constData.current.resizeTimer);
+        }
     }, [valueCom, value]);
 
     /**
@@ -205,7 +208,6 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
                 />
             );
         }
-        return null;
     }
 
     /** 下拉浮层 */
