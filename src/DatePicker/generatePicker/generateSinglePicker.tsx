@@ -199,6 +199,7 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     if(disabled && disabledTooltip) {
                         return (
                             <Tooltip
+                                disabled={true}
                                 {...disabledTooltip}
                             >
                                 {component}

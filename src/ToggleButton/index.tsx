@@ -34,10 +34,6 @@ export interface ToggleButtonProps {
      */
     disabled?: boolean;
     /**
-     * 禁用提示
-     */
-    disabledTooltip?: Omit<TooltipProps, "title" | "children">;
-    /**
      * 禁用时提示文字 disabled 为true有效
      */
     toolTipTitle?: NonNullable<React.ReactNode>;
