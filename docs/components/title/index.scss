@@ -5,6 +5,12 @@
   &-name {
     font-size: 25px;
     font-weight: bold;
+
+    & > .author {
+      font-size: 14px;
+      margin-left: 8px;
+      color: rgb(46, 101, 230);
+    }
   }
 
   &-sub {
