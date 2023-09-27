@@ -52,3 +52,9 @@
         【多值框-MultiBox】修复多值框删除渲染错乱
         【单值框-SingleBox】修复单值框删除渲染错乱
         【表格-Table】修改表格超出文字提示宽度
+        【切换按钮-ToggleButton】导出ToggleButtonItemProps类型
+        【分体式按钮-SplitButton】更新placement参数类型
+        【组合选择器-ComboSelect】禁用表格刷新和已选条数
+        【组合选择器-ComboSelect】新增实时搜索功能，调整图表位置
+        【组合选择器-ComboSelect】自定义渲染输入框内容
+
