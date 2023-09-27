@@ -44,6 +44,12 @@ const apiData: RowsData = [
         type: 'ReactNode'
     },
     {
+        name: 'mask',
+        desc: '是否开启遮罩',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
         name: 'showActions',
         desc: '是否显示底部内容',
         type: 'boolean',

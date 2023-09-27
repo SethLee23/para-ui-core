@@ -14,6 +14,7 @@ const ParaModal: FunctionComponent = () => {
     const [openH, setOpenH] = React.useState<boolean>(false);
     const [openF, setOpenF] = React.useState<boolean>(false);
     const [openBtn, setOpenBtn] = React.useState<boolean>(false);
+    const [openMask, setOpenMask] = React.useState<boolean>(false);
 
     const showModal = () => {
         setOpen(true);
@@ -147,6 +148,20 @@ const ParaModal: FunctionComponent = () => {
                 </Button>
                 <Modal visible={open} title={'基本对话框'}
                          onCancel={handleActions} onOk={handleActions}>
+                    <p>Some contents...</p>
+                    <p>Some contents...</p>
+                    <p>Some contents...</p>
+                </Modal>
+            </CodeBox>
+            <CodeBox code={basicModal} title={'无遮罩'} description={'不含遮罩层。'}>
+                <Button onClick={() => setOpenMask(!openMask)}>
+                    Open Modal
+                </Button>
+                <Modal
+                         mask={false}
+                         visible={openMask} title={'不含遮罩层'}
+                         onCancel={() => setOpenMask(false)}
+                         onOk={() => setOpenMask(true)}>
                     <p>Some contents...</p>
                     <p>Some contents...</p>
                     <p>Some contents...</p>
