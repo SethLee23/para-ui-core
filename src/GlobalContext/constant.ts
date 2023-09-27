@@ -5,5 +5,5 @@
  */
 
 /** 组件全局class前缀 */
-export const $prefixCls = 'paraui-v3';
+export const $prefixCls = 'paraui-v4';
 export const $rcPrefixCls = 'component';

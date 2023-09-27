@@ -1,5 +1,5 @@
-## 版本: 4.0.0
-    para-ui/core@4.0.0 发布
+## 版本: 4.0.0-alpha
+    para-ui/core@4.0.0-alpha 发布
         【linhd】
         【下拉框-Select】去除searchModel为inside，自动得到焦点，防止页面上下抖动
         【下拉框-Select】修复下拉框闪烁渲染

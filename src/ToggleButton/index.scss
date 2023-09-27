@@ -3,7 +3,7 @@
 * @date 2021/11/23 上午9:50
 * @description
 */
-@import "../Styles/theme-v4";
+@import "../Styles/theme";
 
 .#{$prefixCls}-toggle-button {
 
@@ -11,7 +11,7 @@
     color: $T1;
     &:hover {
       color: $P1;
-      
+
       &[disabled] {
         color: $T1;
       }
@@ -103,7 +103,7 @@
     .#{$prefixCls}-toggle-button {
       margin: 0;
       padding: 0 16px;
-      
+
       &[disabled] {
         color: $T1;
         background-color: transparent;
