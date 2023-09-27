@@ -3,7 +3,7 @@
 * @date 2021/11/2 下午7:00
 * @description
 */
-@import "../../Styles/theme";
+@import "../../Styles/theme-v4";
 
 .#{$prefixCls}-confirm {
 
@@ -34,7 +34,7 @@
     &-icon {
       float: left;
       margin-top: 2px;
-      color: $C5;
+      color: $F1;
 
       svg {
         color: inherit;
@@ -42,19 +42,19 @@
       }
 
       &--warn, &-warning {
-        color: $C5;
+        color: $F1;
       }
 
       &--error {
-        color: $C1;
+        color: $G1;
       }
 
       &--success {
-        color: $C3;
+        color: $E1;
       }
 
       &--info {
-        color: $A5;
+        color: $P1;
       }
     }
 
