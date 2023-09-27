@@ -4,7 +4,15 @@ import Modal, {Confirm} from 'src/Modal';
 import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicModal, customHeader, customFooter, actionBtnText, confirmCode, confirmDestroyCode} from './codeString';
+import {
+    basicModal,
+    customHeader,
+    customFooter,
+    actionBtnText,
+    confirmCode,
+    confirmDestroyCode,
+    noMaskModal
+} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -153,7 +161,7 @@ const ParaModal: FunctionComponent = () => {
                     <p>Some contents...</p>
                 </Modal>
             </CodeBox>
-            <CodeBox code={basicModal} title={'无遮罩'} description={'不含遮罩层。'}>
+            <CodeBox code={noMaskModal} title={'无遮罩'} description={'不含遮罩层。'}>
                 <Button onClick={() => setOpenMask(!openMask)}>
                     Open Modal
                 </Button>
@@ -163,6 +171,8 @@ const ParaModal: FunctionComponent = () => {
                          onCancel={() => setOpenMask(false)}
                          onOk={() => setOpenMask(true)}>
                     <p>Some contents...</p>
+                    <p>Some contents...</p>
+                    <p>Some contents...</p><p>Some contents...</p>
                     <p>Some contents...</p>
                     <p>Some contents...</p>
                 </Modal>

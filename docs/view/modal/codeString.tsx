@@ -31,6 +31,34 @@ const handleCancel = () => {
 </Modal>
 `;
 
+export const noMaskModal = `
+import Modal from '@para-ui/core/Modal';
+import Button from '@para-ui/core/Button';
+
+const [open, setOpen] = React.useState<boolean>(false);
+
+const showModal = () => {
+    setOpen(true);
+};
+
+const handleOk = () => {
+    setOpen(false);
+};
+
+const handleCancel = () => {
+    setOpen(false);
+};
+
+<Button onClick={showModal}>
+    Open Modal
+</Button>
+<Modal mask={false} open={open} title={'Basic Modal'} onCancel={handleCancel} onOk={handleOk}>
+    <p>Some contents...</p>
+    <p>Some contents...</p>
+    <p>Some contents...</p>
+</Modal>
+`;
+
 export const customHeader = `
 import Modal from '@para-ui/core/Modal';
 import Button from '@para-ui/core/Button';
