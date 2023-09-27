@@ -2,7 +2,6 @@ import React from 'react';
 import {render, screen, fireEvent, act} from '@testing-library/react';
 import SelectorPicker from '../../../src/SelectorPicker';
 import {sleep} from "../../utils";
-import Select from "../../../src/Select";
 import {$prefixCls} from "../../../src/GlobalContext/constant";
 
 const data: any = [
@@ -229,7 +228,7 @@ describe('SelectorPicker Component', () => {
                 />
             )
         }
-        render(<Test />);
+        const {container} = render(<Test />);
         const disabledDom = document.querySelector(`.${$prefixCls}-selector-picker-disabled`);
         expect(disabledDom).toBeInTheDocument();
     })
@@ -430,7 +429,7 @@ describe('SelectorPicker Component', () => {
             Object.defineProperty(checkDom, 'scrollHeight', {value: 60});
             Object.defineProperty(checkDom, 'clientHeight', {value: 30});
             window.dispatchEvent(new Event('resize'));
-            await sleep(300);
+            await sleep(1000);
         })
     })
 });
