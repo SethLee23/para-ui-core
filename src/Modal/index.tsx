@@ -7,6 +7,7 @@ import localeJson from "../Modal/lang";
 import {Confirm, ConfirmObject} from "./Confirm";
 import clsx from 'clsx';
 import {$prefixCls} from "../GlobalContext/constant";
+import AutoTips from "../AutoTips";
 import './index.scss';
 
 //鼠标位置内部使用
@@ -148,6 +149,7 @@ export const Modal: React.FC<ModalProps> = (props) => {
         size = 'md',
         children,
         closable = true,
+        mask = true,
         ...restProps
     } = props;
 
@@ -177,13 +179,18 @@ export const Modal: React.FC<ModalProps> = (props) => {
         return sizeMap[size];
     };
 
+    const getModalCls = () => {
+        if(mask) return `${prefixCls}-with-mask`;
+        return `${prefixCls}-without-mask`;
+    }
+
     //自定义样式
     const getCStyle = () => {
         return {...customizeSize, ...style};
     };
     //自定义内容样式
     const getContentStyle = () => {
-        return {...bodyStyle, width: contentWidth, height: contentHeight, ...contentStyle};
+        return {...bodyStyle, width: contentWidth, height: contentHeight, maxHeight: 478, minHeight: 118 , ...contentStyle};
     };
     //header
     const renderHeader = () => {
@@ -200,7 +207,7 @@ export const Modal: React.FC<ModalProps> = (props) => {
         );
         return (
             <>
-                {title}
+                <AutoTips className={`${prefixCls}-title-text`}>{title}</AutoTips>
                 {closeNode}
             </>
         );
@@ -257,11 +264,12 @@ export const Modal: React.FC<ModalProps> = (props) => {
         [`${prefixCls}-centered`]: centered
     });
     //modal cls
-    const makeModalClassName = clsx(props.className, `${$prefixCls}-scrollbar-small`, makeSizeCls());
+    const makeModalClassName = clsx(props.className, `${$prefixCls}-scrollbar-small`, makeSizeCls(), getModalCls());
 
     return (
         <Dialog
             {...restProps}
+            mask={mask}
             visible={open ?? visible}
             title={renderHeader()}
             footer={renderFooter()}

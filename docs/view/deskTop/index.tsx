@@ -20,6 +20,7 @@ const ParaDeskTop: FunctionComponent = () => {
         }
         arr[0].disable = true;
         setData(arr);
+        console.log('arr', arr)
     }, [])
 
     const onSort = (sort: any) => {
