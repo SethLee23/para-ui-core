@@ -1,4 +1,4 @@
-@import "../../Styles/theme";
+@import "../../Styles/theme-v4.scss";
 
 .sector-container {
   position: relative;
@@ -20,7 +20,7 @@
       top: 0;
       width: 24px;
       height: 24px;
-      background-color: $B10;
+      background-color: $A4;
       border-radius: 50%;
       box-shadow: 4px 4px 6px rgba(70, 75, 105, .2), -4px -4px 6px rgba(0, 0, 0, .06);
       cursor: pointer;
@@ -28,12 +28,11 @@
 
       svg {
         font-size: $small;
-        color: $D2;
+        color: $T2;
       }
 
       &:hover {
-        color: $A5;
-
+        color: $P1;
         svg {
           color: inherit;
         }
