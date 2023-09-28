@@ -236,12 +236,12 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
     }
 
     // 点击内标题 / placeholder
-    const clickPlaceholder = () => {
-        if (disabled) return;
+    /*const clickPlaceholder = () => {
+        if (disabled || isFocus) return;
         setShowText(false);
         const dom: any = inputDom && inputDom.current;
         dom.focus();
-    }
+    }*/
 
     /**
      * 处理键盘事件 上/下
@@ -553,7 +553,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                         }*/}
                         {
                             !handValue() && (
-                                <span className="text-field-label-placeholder" onClick={clickPlaceholder}>
+                                <span className="text-field-label-placeholder" /*onClick={clickPlaceholder}*/>
                                {handPlaceholderCon()}
                             </span>
                             )

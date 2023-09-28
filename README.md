@@ -1,6 +1,7 @@
 ## 版本: 4.0.0-alpha
     para-ui/core@4.0.0-alpha 发布
         【linhd】
+        【输入框-TextField】修复输入框存在焦点，点击输入框，触发onBlur事件
         【下拉框-Select】去除searchModel为inside，自动得到焦点，防止页面上下抖动
         【下拉框-Select】修复下拉框闪烁渲染
         【表格-Table】修改序号排序，过滤功能默认为关闭
