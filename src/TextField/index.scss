@@ -151,6 +151,7 @@
           text-overflow: ellipsis;
           white-space: nowrap;
           text-align: left;
+          pointer-events: none;
 
           & > .text-field-required {
             margin-left: 2px;

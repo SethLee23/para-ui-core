@@ -86,6 +86,7 @@ const ParaTextField: FunctionComponent = () => {
                 <TextField
                     label="输入框"
                     placeholder="请输入用户名"
+                    onFocus={()=>{console.log(123)}}
                 />
                 <TextField
                     label="输入框"
