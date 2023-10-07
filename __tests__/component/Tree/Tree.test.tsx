@@ -323,7 +323,7 @@ describe("Tree", () => {
       />
     );
     await act(async () => {
-      const icon = container.querySelector('.paraui-v3-tree-switcher')?.querySelector('.paraui-icon')
+      const icon = container.querySelector(`.${$prefixCls}-tree-switcher`)?.querySelector('.paraui-icon')
       const dataName = icon?.getAttribute('data-name');
       expect(dataName).toBe('DownTriangleF')
     });

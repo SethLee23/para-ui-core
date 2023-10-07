@@ -3,6 +3,7 @@
 import React from "react";
 import { render } from "@testing-library/react";
 import Status from "../../../src/Status";
+import {$prefixCls} from "../../../src/GlobalContext/constant";
 
 describe("Status", () => {
   it("should render correct status text", () => {
@@ -12,7 +13,7 @@ describe("Status", () => {
 
   it("should render specific status style", () => {
     const { container } = render(<Status status="error" />);
-    expect(container.firstChild).toHaveClass("paraui-v3-status-error");
+    expect(container.firstChild).toHaveClass(`${$prefixCls}-status-error`);
   });
 
   it("should render built-in icon when type passed", () => {

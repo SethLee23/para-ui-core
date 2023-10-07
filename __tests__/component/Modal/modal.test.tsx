@@ -156,7 +156,7 @@ describe('Modal', () => {
     it('should not close the modal when maskClosable is set to false', async () => {
         const onClose = jest.fn();
         render(<Modal {...defaultProps} open={true} onCancel={onClose} maskClosable={false} />);
-        const mask = document.body.querySelector('.paraui-v3-modal-wrap')
+        const mask = document.body.querySelector(`.${$prefixCls}-modal-wrap`)
         fireEvent.click(mask!);
         expect(onClose).not.toHaveBeenCalled();
     });

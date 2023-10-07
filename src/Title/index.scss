@@ -3,7 +3,7 @@
 * @date 2022/8/11 2:55 PM
 * @description 标题
 */
-@import "../Styles/theme-v4";
+@import "../Styles/theme";
 
 .#{$prefixCls}-title-collapse {
   border-bottom: none;
@@ -16,7 +16,7 @@
       padding: 0;
       padding-right: 16px;
 
-      .paraui-v3-title-content {
+      .#{$prefixCls}-title-content {
         max-width: calc(100% - 32px);
       }
 

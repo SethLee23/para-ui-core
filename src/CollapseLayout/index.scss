@@ -1,4 +1,4 @@
-@import "../Styles/theme-v4";
+@import "../Styles/theme";
 
 @mixin animation-collapse-layout($transitionProperty) {
   transition-property: $transitionProperty;
