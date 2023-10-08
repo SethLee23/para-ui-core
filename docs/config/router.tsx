@@ -430,7 +430,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             type: 'router',
             path: '/feedback/notification',
             component: lazy(() => import('../view/notification')),
-            author: '李思情'
+            author: '周瑞豪'
         },
         {
             label: 'Progress 进度条',
