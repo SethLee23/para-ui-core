@@ -29,7 +29,7 @@ const ParaButtonGroup: FunctionComponent = () => {
                              onClick={handleClick}
                 />
             </CodeBox>
-            <CodeBox code={btnGroupSize} title={'按钮尺寸'} description={'按钮有大、中、小三种尺寸'}>
+            <CodeBox code={btnGroupSize} title={'按钮尺寸'} description={'按钮有大、中两种尺寸'}>
                 <section className={'btn-size'}>
                     <ButtonGroup showToolTip={true}
                                  data={[

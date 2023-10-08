@@ -50,7 +50,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<any> {
 //icon button props
 export interface IconButtonProps extends React.ButtonHTMLAttributes<any> {
     /** 按钮形状 */
-    variant?: 'contained' | 'outlined' | 'text';
+    variant?: 'contained' | 'outlined' | 'text' | 'activate';
     size?: 'small' | 'medium' | 'large';
     /** tooltip title */
     toolTipTitle?: NonNullable<React.ReactNode>;
@@ -169,7 +169,7 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
 
     return (
         (disabled && toolTipTitle) ?
-            <Tooltip arrow={false} placement={'bottom'} {...TooltipProps} title={generateTooltipTitle()}>
+            <Tooltip arrow={false} placement={'bottomLeft'} {...TooltipProps} title={generateTooltipTitle()}>
                 <span className={`${$prefixCls}-button--disabled`}>{renderButton()}</span>
             </Tooltip>
             : renderButton()
@@ -255,7 +255,7 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
             <Tooltip
                 key={+hasLoading}
                 arrow={false}
-                placement={'bottom'}
+                placement={'bottomLeft'}
                 {...TooltipProps}
                 title={generateTooltipTitle()}>
                 {disabled ?
