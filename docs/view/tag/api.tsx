@@ -85,6 +85,11 @@ const apiData: RowsData = [
         name: 'editInputWidth',
         desc: `编辑输入框宽度`,
         type: 'number'
+    },
+    {
+        name: 'tipMaxWidth',
+        desc: `autoTips 最大宽度`,
+        type: 'number | string'
     }
 ];
 export const tagGroupApiData: RowsData = [

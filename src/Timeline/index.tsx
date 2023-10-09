@@ -25,7 +25,6 @@ export interface TimelineProps {
   align?: "left" | "alternate" | "right" | "double";
   /** timeline item */
   data?: TimelineItemProps[];
-
   [name: string]: any;
 }
 

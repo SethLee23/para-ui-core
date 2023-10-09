@@ -58,7 +58,7 @@ const ParaTree: FunctionComponent = () => {
             key: '0-0',
             children: [
                 {
-                    title: 'parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0',
+                    title: 'parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0 parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0',
                     key: '0-0-0',
                     children: [
                         {
@@ -280,7 +280,7 @@ const ParaTree: FunctionComponent = () => {
                 />
             </CodeBox>
             <CodeBox code={overflowTree} title={'文字溢出显示'} description={'添加 blockNode 属性，文字超出容器时鼠标悬浮显示。'}>
-                <div style={{width: 300}}>
+                <div style={{width: 560}}>
                     <Tree
                         treeData={treeDataOverflow}
                         blockNode={true}
@@ -322,13 +322,11 @@ const ParaTree: FunctionComponent = () => {
                     icon={<ProjectIcon/>}
                 />
             </CodeBox>
-            <CodeBox code={radioTree} title={'单选'} description={'单选树。'}>
-                <Tree radioable treeData={treeDataControl}/>
-            </CodeBox>
             <CodeBox code={remoteLoadTree} title={'远程加载数据'} description={'提供快捷简单的远程加载数据。'}>
                 <TextField
                     value={valueR}
                     onChange={onChangeR}
+                    allowClear
                     placeholder="Search"
                 />
                 <Tree ctx={'demo'}
@@ -347,6 +345,7 @@ const ParaTree: FunctionComponent = () => {
                 <TextField
                     value={value}
                     onChange={onChange}
+                    allowClear
                     placeholder="Search"
                 />
                 <Tree treeData={treeDateSearchRef.current}

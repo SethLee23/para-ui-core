@@ -377,6 +377,11 @@ const apiData: RowsData = [
         name: 'onSelect',
         desc: '点击树节点触发',
         type: 'function(selectedKeys, e:{selected: bool, selectedNodes, node, event})'
+    },
+    {
+        name: 'tipMaxWidth',
+        desc: `autoTips 最大宽度`,
+        type: 'number | string'
     }
 ];
 
