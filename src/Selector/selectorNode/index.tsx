@@ -134,8 +134,10 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
         if (nodeMode === 'branch') {
             return (
                 <>
-                    {mainTitle && <span className="main-title"><AutoTips>{mainTitle}</AutoTips></span>}
-                    {subTitle && <span className="sub-title"><AutoTips>{subTitle}</AutoTips></span>}
+                    {mainTitle &&
+                        <span className="main-title"><AutoTips tipMaxWidth={'none'}>{mainTitle}</AutoTips></span>}
+                    {subTitle &&
+                        <span className="sub-title"><AutoTips tipMaxWidth={'none'}>{subTitle}</AutoTips></span>}
                     {tag && <span className="tag" style={tagStyle}>{tag}</span>}
                 </>
             )
@@ -144,10 +146,11 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
             return (
                 <div className="title-box">
                     <div className="main-title-box">
-                        {mainTitle && <span className="main-title"><AutoTips>{mainTitle}</AutoTips></span>}
+                        {mainTitle &&
+                            <span className="main-title"><AutoTips tipMaxWidth={'none'}>{mainTitle}</AutoTips></span>}
                         {tag && <span className="tag" style={tagStyle}>{tag}</span>}
                     </div>
-                    {subTitle && <div className="sub-title"><AutoTips>{subTitle}</AutoTips></div>}
+                    {subTitle && <div className="sub-title"><AutoTips tipMaxWidth={'none'}>{subTitle}</AutoTips></div>}
                 </div>
             )
         }
@@ -175,6 +178,7 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
         str += ` ${$prefixCls}-selector-node-${nodeMode}`;
         if (disabled) str += ` ${$prefixCls}-selector-node-disabled`;
         if (disabledChild) str += ` ${$prefixCls}-selector-node-disabled-child`;
+        if (img) str += ` ${$prefixCls}-selector-node-img`;
         if (className) str += ' ' + className;
         return str;
     }

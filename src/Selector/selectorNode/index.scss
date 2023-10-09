@@ -12,7 +12,7 @@
     padding: 0 4px;
     cursor: pointer;
     height: 24px;
-    line-height: 24px ;
+    line-height: 24px;
     border-radius: 2px;
   }
 
@@ -26,7 +26,7 @@
     align-items: center;
     flex: 1;
     overflow: hidden;
-    padding-right: 16px;
+    padding-right: 10px;
 
     & > .selector-node-radio {
       margin-right: 8px;
@@ -66,8 +66,12 @@
 
   // 分支
   &.#{$prefixCls}-selector-node-branch {
-    height: 36px;
-    padding: 0 16px;
+    height: 30px;
+    padding: 0 10px;
+
+    &.#{$prefixCls}-selector-node-img {
+      height: 44px;
+    }
 
     & > .selector-node-left {
       & > .main-title {
@@ -75,6 +79,7 @@
         color: $T1;
         white-space: nowrap;
         height: 20px;
+        line-height: 20px;
         overflow: hidden;
         text-overflow: ellipsis;
       }
@@ -104,8 +109,8 @@
 
   // 叶子节点
   &.#{$prefixCls}-selector-node-leaf {
-    padding: 6px 16px;
-    height: 48px;
+    padding: 0px 10px;
+    height: 44px;
 
     & > .selector-node-left {
       & > .title-box {
@@ -157,7 +162,7 @@
       @include tag-style;
 
       &:hover {
-        background-color: $A2;
+        background-color: $D3;
       }
     }
 
@@ -184,7 +189,7 @@
       @include tag-style;
 
       &:hover {
-        background-color: $A2;
+        //background-color: $A2;
 
         & > svg {
           color: $P1;
