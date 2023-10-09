@@ -91,6 +91,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>(
       wrapperStyle,
       showLoading = true,
       onLoadedKey,
+      tipMaxWidth = 500,
     } = props;
 
     const [treeData, setTreeData] = useState<DataNode[]>([]); //树数据
@@ -154,7 +155,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>(
         //加载更多节点
         return (
           <span className={`${$prefixCls}-tree-title-wrapper`} title={""}>
-            <AutoTips placement="top-start">{nodeData.title}</AutoTips>
+            <AutoTips placement="top-start" tipMaxWidth={tipMaxWidth}>{nodeData.title}</AutoTips>
           </span>
         );
       }
@@ -166,7 +167,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>(
           onClick={handleTreeNodeClick}
           title={blockNode ? "" : undefined}
         >
-          <AutoTips placement="top-start">
+          <AutoTips tipMaxWidth={tipMaxWidth} placement="top-start">
             {typeof titleRender === "function"
               ? titleRender(nodeData)
               : nodeData.title}

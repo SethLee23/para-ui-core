@@ -58,6 +58,8 @@ export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
   editInputClassName?: string;
   /** 编辑输入框宽度 */
   editInputWidth?: number;
+  /** 提示最大宽度 */
+  tipMaxWidth?: number | string;
 }
 
 //with children
@@ -87,6 +89,7 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
     style,
     visible: visibleTag,
     editInputWidth,
+    tipMaxWidth,
     ...restProps
   } = props;
 
@@ -149,7 +152,7 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
     backgroundColor: editIconEnter
       ? tinycolor(color).setAlpha(0.1).toRgbString()
       : undefined,
-    marginRight:children ? '4px' : undefined
+    marginRight: children ? "4px" : undefined,
   };
 
   //tag cls
@@ -304,7 +307,7 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
         >
           {renderPrefixIcon()}
           {children && (
-            <AutoTips>
+            <AutoTips tipMaxWidth={tipMaxWidth}>
               <span className="tag-text">{inputValue || children}</span>
             </AutoTips>
           )}

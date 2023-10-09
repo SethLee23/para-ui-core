@@ -27,6 +27,7 @@ $select-tree-prefix-cls: $prefixCls + "-select-tree";
 
   &-node-content-wrapper {
     overflow: hidden;
+    display: flex;
 
     .#{$tree-prefix-cls}-title {
       display: flex;

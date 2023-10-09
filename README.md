@@ -58,4 +58,10 @@
         【组合选择器-ComboSelect】禁用表格刷新和已选条数
         【组合选择器-ComboSelect】新增实时搜索功能，调整图表位置
         【组合选择器-ComboSelect】自定义渲染输入框内容
+        【hnj】
+        【标签-tag】增加autoTips参数tipMaxWidth(提示最大高度)暴露
+        【组织树-tree】增加autoTips参数tipMaxWidth(提示最大高度)暴露
+        【级联选择器-Cascader】级联选择器增加dropdownClassName,className字段,修改组件样式,组件暴露clearValue函数清空组件值 (这一条无用，v4级联重构value受控)
+        【穿梭框-Transfer】搜索添加防抖处理，搜索渲染不再反复渲染节点，避免数据过多引起的bug
+        【组织树-Tree】修改组织树icon和title不在同一行的问题
 

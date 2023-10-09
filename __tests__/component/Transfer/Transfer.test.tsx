@@ -54,8 +54,10 @@ describe("Transfer", () => {
     };
     const { container } = render(<Test />);
     await act(async () => {
-      const allCheckBtn = container.querySelector(".footer")?.firstElementChild?.children[0];
-      const reverseCheckBtn = container.querySelector(".footer")?.firstElementChild?.children[1];
+      const allCheckBtn =
+        container.querySelector(".footer")?.firstElementChild?.children[0];
+      const reverseCheckBtn =
+        container.querySelector(".footer")?.firstElementChild?.children[1];
       fireEvent.click(allCheckBtn!);
       await sleep(100);
       const itemArr = container.querySelectorAll(".item");
@@ -77,22 +79,25 @@ describe("Transfer", () => {
           expect(item).toHaveClass("item-checked");
         }
       });
-      const rtnBtn = container.querySelector('.btn-right')
-      fireEvent.click(rtnBtn!)
-      await sleep(300)
-      const rightContent
-      = container.querySelectorAll('.box')[1].querySelector('.context')
-      fireEvent.click(rightContent?.firstElementChild!)
+      const rtnBtn = container.querySelector(".btn-right");
+      fireEvent.click(rtnBtn!);
       await sleep(300);
-      const downBtn = container.querySelector('.moveBtn')?.children[2]
-      fireEvent.click(downBtn!)
-      const targetLabel = rightContent?.children[1].querySelector('.auto-tips-content')
-      expect(targetLabel).toHaveTextContent('content3')
+      const rightContent = container
+        .querySelectorAll(".box")[1]
+        .querySelector(".context");
+      fireEvent.click(rightContent?.firstElementChild!);
       await sleep(300);
-      const upBtn = container.querySelector('.moveBtn')?.children[1]
-      fireEvent.click(upBtn!)
-      const targetLabel2 = rightContent?.children[1].querySelector('.auto-tips-content')
-      expect(targetLabel2).toHaveTextContent('content4')
+      const downBtn = container.querySelector(".moveBtn")?.children[2];
+      fireEvent.click(downBtn!);
+      const targetLabel =
+        rightContent?.children[1].querySelector(".auto-tips-content");
+      expect(targetLabel).toHaveTextContent("content3");
+      await sleep(300);
+      const upBtn = container.querySelector(".moveBtn")?.children[1];
+      fireEvent.click(upBtn!);
+      const targetLabel2 =
+        rightContent?.children[1].querySelector(".auto-tips-content");
+      expect(targetLabel2).toHaveTextContent("content4");
     });
   });
   it("should render left and right box", () => {
@@ -135,7 +140,7 @@ describe("Transfer", () => {
     });
   });
 
-  it("should search item", async() => {
+  it("should search item", async () => {
     const onChange = jest.fn();
     const Test = () => {
       const [val, setVal] = React.useState<any>([]);
@@ -156,12 +161,18 @@ describe("Transfer", () => {
       fireEvent.change(input!, {
         target: { value: "3" },
       });
-      await sleep(100);
-      expect(context?.children.length).toBe(1);
+      await sleep(500);
+      context?.childNodes.forEach((item, index) => {
+        if(index === 2){
+          expect(item).toBeInTheDocument()
+        } else {
+          expect(item).toHaveStyle('display: none')
+        }
+      });
     });
   });
 
-  it("should tagColor item", async() => {
+  it("should tagColor item", async () => {
     const onChange = jest.fn();
     const Test = () => {
       const [val, setVal] = React.useState<any>([]);
@@ -172,14 +183,14 @@ describe("Transfer", () => {
       );
     };
     const { container } = render(<Test />);
-    await act(async() => {
-      await sleep(300)
+    await act(async () => {
+      await sleep(300);
       const item = container.querySelector(".item");
-      expect(item).toHaveClass("item-border")
-    })
+      expect(item).toHaveClass("item-border");
+    });
   });
 
-  it("should righticon content", async() => {
+  it("should righticon content", async () => {
     const Test = () => {
       const [val, setVal] = React.useState<any>([]);
       return (
@@ -190,13 +201,13 @@ describe("Transfer", () => {
     };
     render(<Test />);
     await act(async () => {
-      await sleep(300)
+      await sleep(300);
       const item = document.querySelector(".item");
       expect(item?.children[1]?.textContent).toBe("1111");
-    })
+    });
   });
 
-  it("should call onChange when move items",async() => {
+  it("should call onChange when move items", async () => {
     const onChange = jest.fn();
     const Test = () => {
       const [val, setVal] = React.useState<any>([]);

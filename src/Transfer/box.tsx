@@ -135,6 +135,17 @@ export const Box = (props: IBox) => {
     }
   );
 
+  const itemStyle = (data: ItemDataProps) => {
+    let stlye: React.CSSProperties = {};
+    if (data?.tagColor) {
+      stlye.borderLeft = `4px solid ${data.tagColor}`;
+    }
+    if (data?.hide) {
+      stlye.display = "none";
+    }
+    return stlye;
+  };
+
   return (
     <div className="box" style={style}>
       <div className="box-header">{title}</div>
@@ -161,7 +172,6 @@ export const Box = (props: IBox) => {
         ref={ref as unknown as LegacyRef<HTMLDivElement> | undefined}
       >
         {data.map((item: ItemDataProps, index: number) => {
-          if (item?.hide) return null;
           return (
             <div
               className={clsx(
@@ -173,9 +183,7 @@ export const Box = (props: IBox) => {
                 fluctuationOrther === index && "item-fluctuationOrther"
               )}
               style={
-                item?.tagColor
-                  ? { borderLeft: `4px solid ${item.tagColor}` }
-                  : undefined
+                itemStyle(item)
               }
               key={item[item[customKey]] || item.name}
               onClick={(e) => {
