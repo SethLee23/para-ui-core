@@ -54,8 +54,8 @@ describe("Transfer", () => {
     };
     const { container } = render(<Test />);
     await act(async () => {
-      const allCheckBtn = container.querySelector(".footer")?.children[0];
-      const reverseCheckBtn = container.querySelector(".footer")?.children[1];
+      const allCheckBtn = container.querySelector(".footer")?.firstElementChild?.children[0];
+      const reverseCheckBtn = container.querySelector(".footer")?.firstElementChild?.children[1];
       fireEvent.click(allCheckBtn!);
       await sleep(100);
       const itemArr = container.querySelectorAll(".item");

@@ -3,10 +3,9 @@
 * @date 2022/1/12 上午9:43
 * @description
 */
-@import '../Styles/theme';
+@import "../Styles/theme";
 
-.#{$prefixCls}-tag-outline  {
-
+.#{$prefixCls}-tag-outline {
   &.#{$prefixCls}-tag {
     border: 0.5px solid $T2;
   }
@@ -25,7 +24,6 @@
   &.#{$prefixCls}-tag-red {
     border: 0.5px solid $G1;
   }
-
 }
 
 .#{$prefixCls}-tag-edit-input {
@@ -54,6 +52,16 @@
   border-radius: 4px;
   line-height: 18px;
 
+  .tag-close-icon {
+    &:hover {
+      background-color: $A1;
+    }
+  }
+
+  .tag-edit-icon {
+    display: flex;
+  }
+
 
   // &.#{$prefixCls}-tag-large {
   //   line-height: 28px;
@@ -78,7 +86,6 @@
     & .tag-edit-icon {
       font-size: $smallest;
     }
-
   }
 
   & > svg {
@@ -90,6 +97,9 @@
     color: inherit;
     font-size: $medium;
     cursor: pointer;
+    & > svg {
+      color: $T1;
+    }
   }
 
   & .tag-close-icon {
@@ -165,6 +175,22 @@
   & .tag-group-new {
     .tag-group-new-icon {
       padding: 0 5px;
+    }
+  }
+
+  & .tag-group-add-btn {
+    border: 1px dashed $A1;
+    .tag-edit-icon {
+      background: none !important;
+    }
+    &:hover {
+      cursor: pointer;
+      svg {
+        color: $P1;
+      }
+      .tag-text {
+        color: $P1;
+      }
     }
   }
 }

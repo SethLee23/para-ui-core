@@ -5,13 +5,13 @@
 */
 @import "../../Styles/theme";
 
-$tree-prefix-cls: $prefixCls + '-tree';
-$tree-node-prefix-cls: '#{$tree-prefix-cls}-treenode';
-$select-tree-prefix-cls: $prefixCls + '-select-tree';
+$tree-prefix-cls: $prefixCls + "-tree";
+$tree-node-prefix-cls: "#{$tree-prefix-cls}-treenode";
+$select-tree-prefix-cls: $prefixCls + "-select-tree";
 
-@import './mixin';
-@import './rtl';
-@include paraCheckboxFn($tree-prefix-cls + '-checkbox');
+@import "./mixin";
+@import "./rtl";
+@include paraCheckboxFn($tree-prefix-cls + "-checkbox");
 
 .#{$prefixCls}-tree-wrapper {
   //empty data
@@ -48,7 +48,9 @@ $select-tree-prefix-cls: $prefixCls + '-select-tree';
     }
   }
 
-  &.#{$tree-prefix-cls}-block-node .#{$tree-prefix-cls}-list-holder-inner .#{$tree-prefix-cls}-node-content-wrapper {
+  &.#{$tree-prefix-cls}-block-node
+    .#{$tree-prefix-cls}-list-holder-inner
+    .#{$tree-prefix-cls}-node-content-wrapper {
     flex-grow: 0;
     flex-shrink: 1;
   }
@@ -62,16 +64,13 @@ $select-tree-prefix-cls: $prefixCls + '-select-tree';
 
     .sector-anchor {
       position: relative;
-      width: 14px;
-      height: 14px;
       margin: 1px 0 0 18px;
-      line-height: 14px;
+      line-height: 18px;
       opacity: 0;
-      transition: opacity .3s;
-
+      transition: opacity 0.3s;
 
       &:before {
-        content: ' ';
+        content: " ";
         position: absolute;
         left: -9px;
         top: 0;
@@ -82,8 +81,10 @@ $select-tree-prefix-cls: $prefixCls + '-select-tree';
       }
 
       svg {
-        font-size: $small;
-        color: $T2;
+        color: $P1;
+        &:hover {
+          background: $D3;
+        }
       }
 
       &--active.sector-anchor {
@@ -103,7 +104,6 @@ $select-tree-prefix-cls: $prefixCls + '-select-tree';
 
   //radio tree
   &.#{$prefixCls}-tree-radioable {
-
     .#{$prefixCls}-tree-iconEle {
       position: absolute;
       left: 8px;
@@ -136,6 +136,6 @@ $select-tree-prefix-cls: $prefixCls + '-select-tree';
 //tree collapse animation
 .#{$prefixCls}-tree-motion-collapse {
   overflow: hidden;
-  transition: height 0.2s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.2s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+  transition: height 0.2s cubic-bezier(0.645, 0.045, 0.355, 1),
+    opacity 0.2s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
 }
-

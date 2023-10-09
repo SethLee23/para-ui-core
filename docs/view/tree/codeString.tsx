@@ -94,7 +94,7 @@ import Tree from '@para-ui/core/Tree';
         },
     ];
 
-<div style={{width: 300}}>
+<div style={{width: 560}}>
     <Tree
         treeData={treeData}
         blockNode={true}
@@ -253,7 +253,7 @@ const treeData = [
         key: '0-2',
     }
 ];
- 
+
 const [showLine, setShowLine] = React.useState<boolean | { showLeafIcon: boolean }>(true);
 const [showIcon, setShowIcon] = React.useState<boolean>(false);
 const [showLeafIcon, setShowLeafIcon] = React.useState<boolean>(true);
@@ -317,13 +317,13 @@ const treeData = [
         key: '0-2',
     }
 ];
- 
+
 <Tree radioable treeData={treeData}/>
 `;
 
 export const remoteLoadTree = `
 import Tree from '@para-ui/core/Tree';
- 
+
 <Tree url={'请求url'}
       ctx={'请求上下文'}
       method={"Get"}
@@ -393,7 +393,7 @@ const treeDataSourceRef = React.useRef(treeData);  //避免重复渲染
 const [value, setValue] = React.useState<string>('');
 const [localParam, setLocalParam] = React.useState({searchKey: 'title', searchValue: value});
 const [selectedKeys, setSelectedKeys] = React.useState<React.Key[]>([]);
- 
+
 const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setValue(e.target.value);
     setLocalParam({searchKey: 'title', searchValue: e.target.value});
@@ -403,6 +403,7 @@ const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     value={value}
     onChange={onChange}
     placeholder="Search"
+    allowClear
 />
 <Tree treeData={treeDataSourceRef.current}
       localFilter={true}

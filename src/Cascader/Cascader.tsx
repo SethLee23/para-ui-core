@@ -29,6 +29,7 @@ import {
 import { formatStrategyValues, toPathOptions } from "./utils/treeUtil";
 import { UUID } from "@paraview/lib";
 import { $prefixCls } from "../GlobalContext/constant";
+import ToolTip, { TooltipProps } from "../../src/Tooltip";
 
 export interface ShowSearchType<
   OptionType extends BaseOptionType = DefaultOptionType
@@ -147,6 +148,10 @@ interface BaseCascaderProps<
 
   //Other
   expandJoin?: string;
+  /**
+   * 禁用提示
+   */
+  disabledTooltip?: TooltipProps;
 }
 
 type OnSingleChange<OptionType> = (
@@ -265,6 +270,7 @@ const Cascader = React.forwardRef<CascaderRef, InternalCascaderProps>(
       expandJoin = "/",
       disabled = false,
       loading,
+      disabledTooltip,
 
       // Children
       children,
@@ -406,7 +412,8 @@ const Cascader = React.forwardRef<CascaderRef, InternalCascaderProps>(
         toPathOptions(valueCells, mergedOptions, mergedFieldNames).map(
           (valueOpt) => valueOpt.option
         )
-      );[]
+      );
+      [];
       const triggerValues = nextRawValues[0];
       const triggerOptions = valueOptions[0] as any;
       onChange && onChange(triggerValues, triggerOptions);
@@ -551,7 +558,19 @@ const Cascader = React.forwardRef<CascaderRef, InternalCascaderProps>(
       return (
         <>
           {!inputLabel ? (
-            <span className="select-label-placeholder">{placeholder}</span>
+            disabled && disabledTooltip ? (
+              <ToolTip disabled {...disabledTooltip}>
+                <span className="select-label-placeholder">
+                  {placeholder}
+                </span>
+              </ToolTip>
+            ) : (
+              <span className="select-label-placeholder">{placeholder}</span>
+            )
+          ) : disabled && disabledTooltip ? (
+            <ToolTip disabled>
+              <span className="select-label-text">{inputLabel}</span>
+            </ToolTip>
           ) : (
             <span className="select-label-text">{inputLabel}</span>
           )}
@@ -606,6 +625,7 @@ const Cascader = React.forwardRef<CascaderRef, InternalCascaderProps>(
           {...restProps}
           // MISC
           ref={ref as any}
+          disabled={disabled}
           id={mergedId}
           prefixCls={prefixCls}
           dropdownMatchSelectWidth={dropdownMatchSelectWidth}

@@ -47,6 +47,7 @@ const ParaTag: FunctionComponent = () => {
       <Title name={"标签"}>代码演示</Title>
       <CodeBox code={basicTag} title={"基本"} description={"最简单的用法。"}>
         <Tag>Tag</Tag>
+        <Tag size='small'>Tag</Tag>
       </CodeBox>
       <CodeBox code={editTag} title={"可编辑的标签"} description={"可以编辑的标签，但要注意，标签内容应该以children字符串的形式传入"}>
         <Tag editable>Tag</Tag>
@@ -82,7 +83,7 @@ const ParaTag: FunctionComponent = () => {
         title={"自定义颜色"}
         description={"可以自定义字体颜色。"}
       >
-        <Tag color={"#3666d6"}>
+        <Tag color={"#3666d6"} type='outline' editable closable>
             #3666d6
         </Tag>
       </CodeBox>
@@ -103,7 +104,6 @@ const ParaTag: FunctionComponent = () => {
           onChange={handleChange}
           increased
           increasedTag={{ text: "添加标签" }}
-          defaultInputValue={"/"}
         />
       </CodeBox>
       <APITable data={apiData} subTitle={"Tag props"} />
