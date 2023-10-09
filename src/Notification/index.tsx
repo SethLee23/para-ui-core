@@ -30,7 +30,8 @@ let defaultLeft: number = 20;
 let defaultRight: number = 20;
 let defaultPlacement: NotificationPlacement = 'topRight';
 let defaultGetContainer: () => HTMLElement;
-let defaultCloseIcon: React.ReactNode;
+const prefixCls = `${$prefixCls}-notification`;
+let defaultCloseIcon: React.ReactNode = <CloseIcon className={`${prefixCls}-close-icon`}/>;
 let rtl: boolean = false;
 let maxCount: number;
 
@@ -239,6 +240,7 @@ function getNoticeProps(args: ArgsProps, prefixCls: string) {
         key,
         style,
         className,
+        closeIcon = defaultCloseIcon,
     } = args;
 
     const duration = durationArg === undefined ? defaultDuration : durationArg;
@@ -258,13 +260,13 @@ function getNoticeProps(args: ArgsProps, prefixCls: string) {
 
     return {
         content: (
-            <div className={iconNode ? `${prefixCls}-with-icon` : ''}>
+            <div className={`${iconNode ? `${prefixCls}-with-icon` : ''} ${description?'':prefixCls+'-without-description'}`}>
                 {iconNode}
                 <div className={`${prefixCls}-message`}>
                     {autoMarginTag}
                     {message}
                 </div>
-                <div className={`${prefixCls}-description`}>{description}</div>
+                {description && <div className={`${prefixCls}-description`}>{description}</div>}
                 {btn ? <span className={`${prefixCls}-btn`}>{btn}</span> : null}
             </div>
         ),
@@ -276,7 +278,8 @@ function getNoticeProps(args: ArgsProps, prefixCls: string) {
         style: style || {},
         className: clsx(className, {
             [`${prefixCls}-${type}`]: !!type
-        })
+        }),
+        closeIcon
     };
 }
 

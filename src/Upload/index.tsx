@@ -168,6 +168,8 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
 
     //拖拽区域
     const onFileDrop = (e: React.DragEvent<HTMLDivElement>) => {
+        e.preventDefault()
+        e.stopPropagation()
         setDragState(e.type);
         if (e.type === 'drop') {
             onDrop?.(e);

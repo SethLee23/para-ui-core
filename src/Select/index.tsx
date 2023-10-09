@@ -206,8 +206,10 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     } = React.useContext(GlobalContext);
     const intl = useFormatMessage('Select', localeJson);
 
+    constData.valueCom = [...valueCom];
     constData.listCom = listCom;
     constData.searchModel = searchModel;
+    constData.openMore = openMore;
 
     useEffect(() => {
         if (props.defaultValue !== undefined) {
@@ -235,11 +237,15 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         }
     }, [value, multiple])
 
+    useEffect(() => {
+        changeSize();
+    }, [valueCom, value]);
+
     // 判断组件超出是换行,还是不换行
     useEffect(() => {
-        if (searchModel === 'outside' && input) {
+        if (searchModel === 'outside') {
             if (multiple) return setOverLineCom(true); // 多选,输入框在框里面,超出必须换行
-            // return setOverLineCom(false); // 单选不换行
+            //return setOverLineCom(false); // 单选不换行
         }
         setOverLineCom(overLine);
     }, [overLine, searchModel, multiple, input])
@@ -265,29 +271,19 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         setListJson(json);
     }, [list])
 
-    useEffect(() => {
-        if (multiple) {
-            if (!overLineCom) { // 不换行
-                setMorePos(valueCom.length);
-            }
-        }
-    }, [overLineCom, multiple, valueCom])
-
     // 多行,不换行计算
     useEffect(() => {
         // 多行不换行计算
-        if (!overLineCom) {
-            setTimeout(() => {
-                handMultiline(valueCom.length);
-            })
+        if (!overLineCom && multiple) {
             window.addEventListener("resize", changeSize);
         } else {
-            setMorePos(valueCom.length);
+            //setMorePos(constData.valueCom.length)
+            window.removeEventListener("resize", changeSize);
         }
         return () => {
             window.removeEventListener("resize", changeSize);
         }
-    }, [valueCom, overLineCom])
+    }, [overLineCom, multiple])
 
     // 计算是否显示label,placehold
     useEffect(() => {
@@ -320,7 +316,8 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
 
     useEffect(() => {
         if (open) {
-            setTimeout(() => {
+            clearTimeout(constData.openTimer);
+            constData.openTimer = setTimeout(() => {
                 inputFocus();
                 window.addEventListener("click", clickCom);
                 window.addEventListener("keydown", keydownCom);
@@ -331,6 +328,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             window.removeEventListener("keydown", keydownCom);
         }
         return () => {
+            clearTimeout(constData.openTimer);
             window.removeEventListener("click", clickCom);
             window.removeEventListener("keydown", keydownCom);
         }
@@ -341,6 +339,36 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         if (disabled === true) return
         if (multiple && searchModel === 'outside') handInputLength(searchValue);
     }, [searchValue, multiple, disabled, searchModel, input])
+
+    /**
+     * 多选 不换行 计算
+     * @param index 数组下标
+     */
+    const handMultiline = (index?: number) => {
+        if (index === null || index === 0) return;
+        if (index === undefined) index = constData.valueCom.length;
+        const boxDom: any = document.querySelector('.' + classOne + ' > .select-content > .check-select-content');
+        if (!boxDom) return;
+        if (boxDom.scrollHeight > boxDom.clientHeight) {
+            const num: number = Number(index) - 1;
+            // 超出
+            setMorePos(num);
+            handMultiline(num);
+        } else {
+            // 一行
+            if (constData.valueCom.length <= index!) handleCloseMore();
+        }
+    }
+
+    // 多选 不换行
+    const changeSize = () => {
+        if (constData.valueCom.length === 0) return setMorePos(null);
+        clearTimeout(constData.timer);
+        constData.timer = setTimeout(() => {
+            setMorePos(constData.valueCom.length);
+            handMultiline();
+        }, 50)
+    }
 
     /**
      * 处理初始化数据,让list支持传入字符串
@@ -400,6 +428,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         }
         setListCom(arr);
         setLoading(false);
+        setEmptyBol(arr.length === 0);
     }
 
     // 输入框的到焦点
@@ -455,35 +484,6 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         return bol;
     }
 
-    /**
-     * 多选 不换行 计算
-     * @param index 数组下标
-     */
-    const handMultiline = (index?: any) => {
-        if (index === null || index === 0) return;
-        if (index === undefined) index = valueCom.length;
-        const boxDom: any = document.querySelector('.' + classOne + ' > .select-content > .check-select-content');
-        if (!boxDom) return;
-        if (boxDom.scrollHeight > boxDom.clientHeight) {
-            const num: number = Number(index) - 1;
-            // 超出
-            setMorePos(num);
-            handMultiline(num);
-        } else {
-            // 一行
-            if (valueCom.length <= index) handleCloseMore();
-        }
-    }
-
-    // 多选 不换行
-    const changeSize = () => {
-        clearTimeout(constData.timer);
-        constData.timer = setTimeout(() => {
-            setMorePos(valueCom.length);
-            handMultiline();
-        }, 100)
-    }
-
     // 显示下拉框
     const clickSelect = () => {
         if (disabled === true) return;
@@ -507,7 +507,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
 
     // 关闭显示更多
     const handleCloseMore = () => {
-        setOpenMore(false);
+        if (constData.openMore) setOpenMore(false);
     }
 
     /**
@@ -521,16 +521,16 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         if (typeof disabled === 'object' && disabled.indexOf(val) !== -1) return;
         if (multiple) {
             // 多选
-            const index: number = valueCom.indexOf(val);
+            const index: number = constData.valueCom.indexOf(val);
             if (index !== -1) {
                 // 存在 去除
-                valueCom.splice(index, 1);
+                constData.valueCom.splice(index, 1);
             } else {
-                valueCom.push(val);
+                constData.valueCom.push(val);
             }
-            if (props.value === undefined) setValueCom([...valueCom]);
-            onChange && onChange([...valueCom], e);
-            if (enter) onEnter && onEnter([...valueCom]);
+            if (props.value === undefined) setValueCom([...constData.valueCom]);
+            onChange && onChange([...constData.valueCom], e);
+            if (enter) onEnter && onEnter([...constData.valueCom]);
             inputFocus();
         } else {
             // 单选
@@ -879,7 +879,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             const val: any = listJson[valueCom[0]] && listJson[valueCom[0]][showName] || valueCom[0];
             const renderContentVal = renderContent && renderContent(listJson[valueCom[0]], false);
             if (overLineCom) return renderContentVal || val;
-            return <AutoTips>{renderContentVal || val}</AutoTips>;
+            return <AutoTips placement={"top-start"}>{renderContentVal || val}</AutoTips>;
         }
 
         return (
@@ -925,7 +925,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                                         <div
                                             className={str}
                                             key={index}>
-                                            <span><AutoTips>{handContent(index)}</AutoTips></span>
+                                            <span><AutoTips placement={"top-start"}>{handContent(index)}</AutoTips></span>
                                             {isClose &&
                                                 <CloseIcon onClick={delItem(listJson[valueCom[index]], valueCom[index])} />}
                                         </div>
@@ -1012,7 +1012,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                             }
                             return (
                                 <div className="select-more-content-item" key={index}>
-                                    <span><AutoTips>{handContent(index)}</AutoTips></span>
+                                    <span><AutoTips placement={"top-start"}>{handContent(index)}</AutoTips></span>
                                     {isClose && <CloseIcon
                                         onClick={delItem(listJson[valueCom[index]], valueCom[index])} />}
                                 </div>
@@ -1072,7 +1072,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             return (
                 <>
                     <span className="select-popover-list-item-label">
-                        <AutoTips>{renderContentVal || val}</AutoTips>
+                        <AutoTips placement={"top-start"}>{renderContentVal || val}</AutoTips>
                     </span>
                     {
                         multiple && selectCheckIcon && (

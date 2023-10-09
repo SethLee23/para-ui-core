@@ -33,7 +33,7 @@ function App(props: IProps) {
     // 路由路径
     const [router, setRouter] = React.useState<string>(window.location.hash.split('#')[1] || '');
     const [localeUI] = React.useState({
-        zh: {
+        /*zh: {
             Pagination: {
                 total: '共{total}条',
                 barPage: '条/页',
@@ -260,7 +260,7 @@ function App(props: IProps) {
                 default: 'Restore default',
                 noData: 'There are currently no other attributes available'
             }
-        }
+        }*/
     })
 
     // 存储所选语言

@@ -19,6 +19,7 @@ const ParaDeskTop: FunctionComponent = () => {
             arr.push({key: 'app_' + i, name: 'test' + i});
         }
         arr[0].disable = true;
+        arr[0].disabledTooltip = {title: '这是一个禁用提示'}
         setData(arr);
         console.log('arr', arr)
     }, [])

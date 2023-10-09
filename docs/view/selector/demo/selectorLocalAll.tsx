@@ -504,6 +504,7 @@ const SelectorLocal: FunctionComponent = () => {
                     value={val}
                     selectMode={selectMode}
                     data={data}
+                    //breadcrumbs={false}
                     breadcrumbsHead={{
                         label: '上海派拉',
                         value: ''

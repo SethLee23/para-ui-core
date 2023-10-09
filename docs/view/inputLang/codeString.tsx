@@ -59,12 +59,6 @@ import InputLang from '@para-ui/core/InputLang';
     placeholder={'请输入翻译内容'}
     placeholderKey={'请输入语种'}
 />
-<InputLang
-    label={'国际化(小)'}
-    size={"small"}
-    placeholder={'请输入翻译内容'}
-    placeholderKey={'请输入语种'}
-/>
 `;
 
 export const customInputLang = `

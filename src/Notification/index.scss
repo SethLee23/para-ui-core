@@ -103,6 +103,10 @@
     margin-left: 24px;
   }
 
+  &-notice-without-description &-notice-message {
+    margin-bottom: 0;
+  }
+
   & &-notice-icon {
     position: absolute;
     top: 4px;
