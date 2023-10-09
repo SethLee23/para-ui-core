@@ -103,7 +103,6 @@ const validate: validateFunctionType = (item: FormItemProps, val: any) => {
     const validateObj = item.rules?.validate;
     if (validateObj) {
         const messageObj = item.rules?.message;
-        console.log('validateObj');
         for (const key in validateObj) {
             const tempFuc = validateObj[key];
             let tmsg: string | boolean = ''

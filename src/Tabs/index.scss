@@ -13,6 +13,8 @@
   line-height: 1.5715;
   display: flex;
   background-color: $A4;
+  overflow: hidden;
+  flex-shrink: 0;
 
   &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav,
   &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav {
@@ -49,6 +51,7 @@
   &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-list {
     position: relative;
     display: flex;
+    flex-shrink: 0;
     transition: transform 0.3s;
   }
 
@@ -134,6 +137,7 @@
   .#{$rcPrefixCls}-tabs-tab {
     position: relative;
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     height: 40px;
     padding: 0 12px;
