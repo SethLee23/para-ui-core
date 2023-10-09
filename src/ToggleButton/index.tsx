@@ -12,6 +12,7 @@ import clsx from "clsx";
 import { $prefixCls, $rcPrefixCls } from '../GlobalContext/constant';
 import AutoTips from "../AutoTips";
 import { TooltipProps } from "../Tooltip";
+import Check from "@para-ui/icons/Check";
 
 import './index.scss';
 
@@ -103,6 +104,10 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
             <span className={'toggle-button-text'}>
                 <AutoTips>{children}</AutoTips>
             </span>
+            {/* <div className="toggle-button-badge">
+                <div></div>
+                <Check />
+            </div> */}
         </Button>
     );
 };

@@ -67,11 +67,14 @@ const ParaButton: FunctionComponent = () => {
                 <Button.IconButton variant={'outlined'} toolTipTitle={'search'}>
                     <Search/>
                 </Button.IconButton>
+                <Button.IconButton variant={'activate'} toolTipTitle={'search'}>
+                    <Search/>
+                </Button.IconButton>
                 <Button.IconButton variant={'text'} size={'small'} toolTipTitle={'search'}>
                     <Search/>
                 </Button.IconButton>
             </CodeBox>
-            <CodeBox code={btnSize} title={'按钮尺寸'} description={'按钮有大、中、小三种尺寸'}>
+            <CodeBox code={btnSize} title={'按钮尺寸'} description={'按钮有大、中两种尺寸'}>
                 <Button variant="contained" size={'large'}>
                     large
                 </Button>
@@ -169,7 +172,10 @@ const ParaButton: FunctionComponent = () => {
                                 value: '2',
                                 label: 'btn2',
                                 type: '2',
-                                disabled: true
+                                disabled: true,
+                                disabledTooltip: {
+                                    title: 'disabled'
+                                }
                             },
                             {
                                 value: '3',
