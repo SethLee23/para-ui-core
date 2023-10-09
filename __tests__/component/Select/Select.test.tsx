@@ -431,7 +431,6 @@ describe('Select Component', () => {
             fireEvent.keyDown(document, {keyCode: 40});
             fireEvent.keyDown(document, {keyCode: 13});
             fireEvent.keyDown(document, {keyCode: 40});
-            fireEvent.keyDown(document, {keyCode: 40});
             fireEvent.keyDown(document, {keyCode: 13});
             window.dispatchEvent(new Event('resize'));
             await sleep(300);
@@ -442,7 +441,7 @@ describe('Select Component', () => {
             const moreFirst = document.querySelector('.select-more-content > .select-more-content-item:nth-child(2)')!;
             const svg = moreFirst.querySelector('svg')!;
             fireEvent.click(svg);
-            expect(JSON.stringify(val)).toBe("[\"casd434\",\"选项三4-1\"]");
+            expect(JSON.stringify(val)).toBe("[\"casd434\"]");
             const dom = document.querySelector(`.${$prefixCls}-select-allow-clear`);
             expect(!!dom).toBe(true);
             const clearDom = container.querySelector('.clean-up-icon')!;
