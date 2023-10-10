@@ -58,4 +58,4 @@
         【组合选择器-ComboSelect】禁用表格刷新和已选条数
         【组合选择器-ComboSelect】新增实时搜索功能，调整图表位置
         【组合选择器-ComboSelect】自定义渲染输入框内容
-
+        【提示信息-Message】支持单独使用MessageBar

@@ -8,7 +8,7 @@ import Notification from '@para-ui/core/Notification';
 import Button from '@para-ui/core/Button';
 
 const openNotification = () => {
-    Notification.open({
+    Notification.info({
         message: 'Notification Title',
         description: 'This is the content of the notification.',
         onClick: () => {
@@ -50,7 +50,7 @@ const openCustomNotification = () => {
             Confirm
         </Button>
     );
-    Notification.open({
+    Notification.info({
         message: 'Notification Title',
         description: 'This is the content of the notification.',
         btn,
@@ -88,13 +88,13 @@ import Button from '@para-ui/core/Button';
 
 const openNotificationByKey = () => {
     const key = 'updatable';
-    Notification.open({
+    Notification.info({
         key,
         message: 'Notification Title',
         description: 'description.',
     });
     setTimeout(() => {
-        Notification.open({
+        Notification.info({
             key,
             message: 'New Title',
             description: 'New description.',
