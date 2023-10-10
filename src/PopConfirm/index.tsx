@@ -196,11 +196,11 @@ export const PopConfirm: FC<PopConfirmProps> = (props: PopConfirmProps) => {
     const btns = (
       <>
         {showCancel && (
-          <Button onClick={handleCancel} variant={'outlined'} size={'small'} {...cancelButtonProps}>
+          <Button className={`${$prefixCls}-popconfirm-btn`} onClick={handleCancel} variant={'outlined'} size={'small'} {...cancelButtonProps}>
             {cancelText ?? intl({ id: 'cancel' })}
           </Button>
         )}
-        <Button
+        <Button className={`${$prefixCls}-popconfirm-btn`}
           onClick={handleOk}
           variant={'contained'}
           size={'small'}
