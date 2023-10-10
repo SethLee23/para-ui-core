@@ -141,8 +141,14 @@ export const splitApiData: RowsData = [
         type: `'bottom-end'
               | 'bottom-start'
               | 'bottom'
-              | 'topRight'
-              | 'topLeft'
+              | 'left-end'
+              | 'left-start'
+              | 'left'
+              | 'right-end'
+              | 'right-start'
+              | 'right'
+              | 'top-end'
+              | 'top-start'
               | 'top'`,
         default: 'top-start'
     },
