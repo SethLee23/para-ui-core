@@ -11,7 +11,7 @@ const contentStyle: React.CSSProperties = {
     color: '#fff',
     lineHeight: '160px',
     textAlign: 'center',
-    background: '#364d79'
+    background: '#223666'
 };
 
 const onBeforeChange = (a: number, b: number) => {
@@ -49,7 +49,7 @@ const contentStyle: React.CSSProperties = {
     color: '#fff',
     lineHeight: '160px',
     textAlign: 'center',
-    background: '#364d79'
+    background: '#223666'
 };
 
 const onPositionChange = (value: string) => {
@@ -102,7 +102,7 @@ const contentStyle: React.CSSProperties = {
     color: '#fff',
     lineHeight: '160px',
     textAlign: 'center',
-    background: '#364d79'
+    background: '#223666'
 };
 
 <Carousel autoplay>
@@ -129,10 +129,37 @@ const contentStyle: React.CSSProperties = {
     color: '#fff',
     lineHeight: '160px',
     textAlign: 'center',
-    background: '#364d79'
+    background: '#223666'
 };
 
 <Carousel effect={'fade'}>
+    <div>
+        <h3 style={contentStyle}>1</h3>
+    </div>
+    <div>
+        <h3 style={contentStyle}>2</h3>
+    </div>
+    <div>
+        <h3 style={contentStyle}>3</h3>
+    </div>
+    <div>
+        <h3 style={contentStyle}>4</h3>
+    </div>
+</Carousel>
+`;
+
+export const arrowsCarousel = `
+import Carousel from '@para-ui/core/Carousel';
+
+const contentStyle: React.CSSProperties = {
+    height: '160px',
+    color: '#fff',
+    lineHeight: '160px',
+    textAlign: 'center',
+    background: '#223666'
+};
+
+<Carousel arrows>
     <div>
         <h3 style={contentStyle}>1</h3>
     </div>
@@ -159,7 +186,7 @@ const contentStyle: React.CSSProperties = {
     color: '#fff',
     lineHeight: '160px',
     textAlign: 'center',
-    background: '#364d79'
+    background: '#223666'
 };
 
 const previous = () => {

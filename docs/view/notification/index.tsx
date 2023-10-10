@@ -19,7 +19,7 @@ import './index.scss';
 const ParaNotification: FunctionComponent = () => {
 
     const openNotification = () => {
-        Notification.open({
+        Notification.info({
             message: 'Notification Title',
             description: 'This is the content of the notification.',
             onClick: () => {
@@ -51,7 +51,7 @@ const ParaNotification: FunctionComponent = () => {
                 Confirm
             </Button>
         );
-        Notification.open({
+        Notification.info({
             message: 'Notification Title',
             description: 'This is the content of the notification.',
             btn,
@@ -70,13 +70,13 @@ const ParaNotification: FunctionComponent = () => {
 
     const openNotificationByKey = () => {
         const key = 'updatable';
-        Notification.open({
+        Notification.info({
             key,
             message: 'Notification Title',
             description: 'description.',
         });
         setTimeout(() => {
-            Notification.open({
+            Notification.info({
                 key,
                 message: 'New Title',
                 description: 'New description.',

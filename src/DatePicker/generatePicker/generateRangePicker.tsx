@@ -1,6 +1,6 @@
 import React, { useImperativeHandle, forwardRef } from 'react';
 import clsx from 'clsx';
-import CloseCircleOutlined from '@para-ui/icons/CloseCircle';
+import CloseCircleOutlined from "@para-ui/icons/CloseCircleF";
 import PickerArrowIcon from '@para-ui/icons/SortRight';
 import DateIcon from '@para-ui/icons/Calendar';
 import TimeIcon from '@para-ui/icons/Time';

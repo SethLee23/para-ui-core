@@ -78,11 +78,15 @@
         【多值框-MultiBox】修复多值框删除渲染错乱
         【单值框-SingleBox】修复单值框删除渲染错乱
         【表格-Table】修改表格超出文字提示宽度
+
+        【zrh】
         【切换按钮-ToggleButton】导出ToggleButtonItemProps类型
         【分体式按钮-SplitButton】更新placement参数类型
         【组合选择器-ComboSelect】禁用表格刷新和已选条数
         【组合选择器-ComboSelect】新增实时搜索功能，调整图表位置
         【组合选择器-ComboSelect】自定义渲染输入框内容
+        【提示信息-Message】支持单独使用MessageBar
+
         【hnj】
         【标签-tag】增加autoTips参数tipMaxWidth(提示最大高度)暴露
         【组织树-tree】增加autoTips参数tipMaxWidth(提示最大高度)暴露

@@ -104,7 +104,7 @@ function App(props: IProps) {
                     rangeMonthPlaceholder: ['开始月份', '结束月份'],
                     rangeWeekPlaceholder: ['开始周', '结束周'],
                     today: '选择今天',
-                    now: '当前时间',
+                    now: '此刻',
                     ok: '确 定'
                 },
                 timeLang: {

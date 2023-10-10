@@ -11,15 +11,15 @@ const onChange = (time: Dayjs | null, timeString: string) => {
     console.log(time, timeString);
 };
 
-<TimePicker onChange={onChange} defaultValue={dayjs('00:00:00', 'HH:mm:ss')}/>
-<TimePicker defaultValue={dayjs('00:00:00', 'HH:mm:ss')}
+<TimePicker onChange={onChange}/>
+<TimePicker
             label={'必填'}
             required={true}
             labelTooltip={{tooltip: '帮助提示'}}
             error={true}
             helperText={'请选择'}
 />
-<TimePicker defaultValue={dayjs('00:00:00', 'HH:mm:ss')}
+<TimePicker
             label={'必填'}
             labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
 />
@@ -51,6 +51,7 @@ import dayjs from 'dayjs';
 const format = 'HH:mm';
 
 <TimePicker defaultValue={dayjs('12:08', format)} format={format} />
+<TimePicker defaultValue={dayjs('08:08', 'mm:ss')} format={'mm:ss'} showNow={false}/>
 `;
 
 export const extraTimePicker = `

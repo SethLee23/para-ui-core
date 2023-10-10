@@ -5,7 +5,7 @@ import RadioGroup from 'src/RadioGroup';
 import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicCarousel, carouselPosition, autoplayCarousel, effectCarousel, methodCarousel} from './codeString';
+import {basicCarousel, carouselPosition, autoplayCarousel, effectCarousel, methodCarousel, arrowsCarousel} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -18,7 +18,7 @@ const ParaCarousel: FunctionComponent = () => {
         color: '#fff',
         lineHeight: '160px',
         textAlign: 'center',
-        background: '#364d79'
+        background: '#223666'
     };
 
     const onBeforeChange = (a: number, b: number) => {
@@ -122,6 +122,22 @@ const ParaCarousel: FunctionComponent = () => {
             </CodeBox>
             <CodeBox code={effectCarousel} title={'渐显'} description={'切换效果为渐显。'}>
                 <Carousel effect={'fade'}>
+                    <div>
+                        <h3 style={contentStyle}>1</h3>
+                    </div>
+                    <div>
+                        <h3 style={contentStyle}>2</h3>
+                    </div>
+                    <div>
+                        <h3 style={contentStyle}>3</h3>
+                    </div>
+                    <div>
+                        <h3 style={contentStyle}>4</h3>
+                    </div>
+                </Carousel>
+            </CodeBox>
+            <CodeBox code={arrowsCarousel} title={'箭头'} description={'移入会显示箭头'}>
+                <Carousel arrows>
                     <div>
                         <h3 style={contentStyle}>1</h3>
                     </div>
