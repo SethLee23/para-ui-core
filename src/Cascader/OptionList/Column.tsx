@@ -7,6 +7,7 @@ import { Tooltip } from "../../Tooltip";
 import { Forbid } from "@para-ui/icons";
 import { $prefixCls } from "../../GlobalContext/constant";
 import LoadingOutlined from "@para-ui/icons/LoadingF";
+import AutoTips from "../../AutoTips";
 
 export const FIX_LABEL = "__cascader_fix_label__";
 
@@ -116,7 +117,7 @@ export default function Column({
         {loading ? (
           <div className={`${$prefixCls}-cascader-loading`}>
             <span>加载中</span>
-            <LoadingOutlined className='loading-icon' />
+            <LoadingOutlined className="loading-icon" />
           </div>
         ) : (
           <>
@@ -218,16 +219,16 @@ export default function Column({
                     {disabled ? (
                       <Tooltip
                         arrow={false}
-                        placement={"top"}
+                        placement={"topLeft"}
                         title={disabledTooltipTitle()}
                       >
                         <div className={`${menuItemPrefixCls}-content`}>
-                          {label}
+                          <AutoTips>{label}</AutoTips>
                         </div>
                       </Tooltip>
                     ) : (
                       <div className={`${menuItemPrefixCls}-content`}>
-                        {label}
+                        <AutoTips>{label}</AutoTips>
                       </div>
                     )}
 

@@ -83,6 +83,12 @@ const apiData: RowsData = [
         default: 'top'
     },
     {
+        name: 'descPlacement',
+        desc: '描述位置',
+        type: '"start" | "end"',
+        default: 'start'
+    },
+    {
         name: 'supText',
         desc: '辅助文本',
         type: 'ReactNode',

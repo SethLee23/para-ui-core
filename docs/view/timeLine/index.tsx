@@ -9,31 +9,37 @@ import {
   alternateTimeline,
   alignTimeline,
   doubleTimeline,
+  TimeLineCollapse,
+  customTimeLine,
 } from "./codeString";
 import apiData, { dataItemApi } from "./api";
-import Complete from "@para-ui/icons/CheckCircleF";
+import LoadingOutlined from "@para-ui/icons/LoadingF";
+import Collapse from "src/Collapse";
+import CheckCircleF from "@para-ui/icons/CheckCircleF";
+import CloseCircleF from "@para-ui/icons/CloseCircleF";
 import "./index.scss";
+
+const { Panel } = Collapse;
 
 //timeLine
 const ParaTimeLine: FunctionComponent = () => {
   const iconData = [
     {
-      dotIcon: <Complete />,
+      dotIcon: <CheckCircleF />,
       content: Date(),
     },
     {
-      dotIcon: <Complete />,
+      dotIcon: <CloseCircleF />,
       content: Date(),
     },
     {
-      dotIcon: <Complete />,
+      dotIcon: <LoadingOutlined />,
       content: Date(),
     },
   ];
   const data = [
     {
       content: Date(),
-      disabled: true,
     },
     {
       content: Date(),
@@ -43,18 +49,108 @@ const ParaTimeLine: FunctionComponent = () => {
     },
   ];
 
+  const collapseData = [
+    {
+      label: Date(),
+      content: (
+        <Collapse className={`time-collapse`}>
+          <Panel header={<span style={{ zIndex: "1" }}>这是标题</span>} key="1">
+            {
+              "这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容"
+            }
+          </Panel>
+        </Collapse>
+      ),
+    },
+    {
+      label: Date(),
+      content: (
+        <Collapse className={`time-collapse`}>
+          <Panel header={<span style={{ zIndex: "1" }}>这是标题</span>} key="1">
+            {
+              "这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容"
+            }
+          </Panel>
+        </Collapse>
+      ),
+    },
+    {
+      label: Date(),
+      content: (
+        <Collapse className={`time-collapse`}>
+          <Panel header={<span style={{ zIndex: "1" }}>这是标题</span>} key="1">
+            {
+              "这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容"
+            }
+          </Panel>
+        </Collapse>
+      ),
+    },
+  ];
+
+  const customData = [
+    {
+      dotIcon: <CheckCircleF />,
+      content: (
+        <div className="custom-div">
+          <span>这是标题</span>
+          <span>这是一段内容介绍</span>
+          <span>{Date()}</span>
+        </div>
+      ),
+    },
+    {
+      dotIcon: <CheckCircleF />,
+      content: (
+        <div className="custom-div">
+          <span>这是标题</span>
+          <span>这是一段内容介绍</span>
+          <span>{Date()}</span>
+        </div>
+      ),
+    },
+    {
+      dotIcon: <CheckCircleF />,
+      content: (
+        <div className="custom-div">
+          <span>这是标题</span>
+          <span>这是一段内容介绍</span>
+          <span>{Date()}</span>
+        </div>
+      ),
+    },
+  ];
+
   const dableData = [
     {
       label: Date(),
-      content: Date(),
+      content: (
+        <div className="custom-div">
+          <span>这是标题</span>
+          <span>这是一段内容介绍</span>
+          <span>{Date()}</span>
+        </div>
+      ),
     },
     {
       label: Date(),
-      content: Date(),
+      content: (
+        <div className="custom-div">
+          <span>这是标题</span>
+          <span>这是一段内容介绍</span>
+          <span>{Date()}</span>
+        </div>
+      ),
     },
     {
       label: Date(),
-      content: Date(),
+      content: (
+        <div className="custom-div">
+          <span>这是标题</span>
+          <span>这是一段内容介绍</span>
+          <span>{Date()}</span>
+        </div>
+      ),
     },
   ];
 
@@ -66,7 +162,21 @@ const ParaTimeLine: FunctionComponent = () => {
         title={"基本用法"}
         description={"最基本的用法"}
       >
-        <Timeline reverse data={data} pendingDot={<>33333</>}  />
+        <Timeline reverse data={data} pendingDot={<>33333</>} />
+      </CodeBox>
+      <CodeBox
+        code={TimeLineCollapse}
+        title={"折叠的时间轴"}
+        description={"组件库提供代码模板，需产线自行书写"}
+      >
+        <Timeline reverse data={collapseData} pendingDot={<>33333</>} />
+      </CodeBox>
+      <CodeBox
+        code={customTimeLine}
+        title={"其他形式的时间轴"}
+        description={"时间轴内容自定义，产线自行书写"}
+      >
+        <Timeline reverse data={customData} pendingDot={<>33333</>} />
       </CodeBox>
       <CodeBox
         code={iconTimeLine}

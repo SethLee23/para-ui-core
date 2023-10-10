@@ -25,6 +25,86 @@ const data = [
 <Timeline data={data}/>
 `;
 
+export const TimeLineCollapse = `
+import Timeline from '@para-ui/core/Timeline';
+import Complete from '@para-ui/icons/CheckCircleF';
+import Collapse from "src/Collapse";
+
+const { Panel } = Collapse;
+
+const collapseData = [
+    {
+      label: Date(),
+      content: (
+        <Collapse className={'time-collapse'}>
+          <Panel header={<span style={{zIndex:'1'}}>这是标题</span>} key="1">
+          {'这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容'}
+          </Panel>
+        </Collapse>
+      ),
+    },
+    {
+      label: Date(),
+      content: (
+        <Collapse className={'time-collapse'}>
+          <Panel header={<span style={{zIndex:'1'}}>这是标题</span>} key="1">
+          {'这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容'}
+          </Panel>
+        </Collapse>
+      ),
+    },
+    {
+      label: Date(),
+      content: (
+        <Collapse className={'time-collapse'}>
+          <Panel header={<span style={{zIndex:'1'}}>这是标题</span>} key="1">
+          {'这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容这是一段内容'}
+          </Panel>
+        </Collapse>
+      ),
+    },
+  ];
+
+<Timeline data={collapseData}/>
+`
+
+export const customTimeLine = `
+import Timeline from '@para-ui/core/Timeline';
+const customData = [
+    {
+      dotIcon: <CheckCircleF />,
+      content: (
+        <div className="custom-div">
+          <span>这是标题</span>
+          <span>这是一段内容介绍</span>
+          <span>{Date()}</span>
+        </div>
+      ),
+    },
+    {
+      dotIcon: <CheckCircleF />,
+      content: (
+        <div className="custom-div">
+          <span>这是标题</span>
+          <span>这是一段内容介绍</span>
+          <span>{Date()}</span>
+        </div>
+      ),
+    },
+    {
+      dotIcon: <CheckCircleF />,
+      content: (
+        <div className="custom-div">
+          <span>这是标题</span>
+          <span>这是一段内容介绍</span>
+          <span>{Date()}</span>
+        </div>
+      ),
+    },
+  ];
+  <Timeline reverse data={customData}/>
+`
+
 export const numTimeLine = `
 import Timeline from '@para-ui/core/Timeline';
 
@@ -74,18 +154,36 @@ import Timeline from '@para-ui/core/Timeline';
 
 const dableData = [
     {
-        label:Date(),
-        content: Date(),
+      label: Date(),
+      content: (
+        <div className="custom-div">
+          <span>这是标题</span>
+          <span>这是一段内容介绍</span>
+          <span>{Date()}</span>
+        </div>
+      ),
     },
     {
-        label:Date(),
-        content: Date()
+      label: Date(),
+      content: (
+        <div className="custom-div">
+          <span>这是标题</span>
+          <span>这是一段内容介绍</span>
+          <span>{Date()}</span>
+        </div>
+      ),
     },
     {
-        label:Date(),
-        content: Date(),
-    }
-]
+      label: Date(),
+      content: (
+        <div className="custom-div">
+          <span>这是标题</span>
+          <span>这是一段内容介绍</span>
+          <span>{Date()}</span>
+        </div>
+      ),
+    },
+  ];
 
 <Timeline data={dableData} align={'double'}/>
 

@@ -127,7 +127,7 @@ function App(props: IProps) {
             Transfer: {
                 left: '左侧',
                 right: '右侧',
-                searchPlaceholder: '请输入搜索内容'
+                searchPlaceholder: '请输入'
             },
             Cascader: {
                 placeholder: '请选择'
@@ -243,7 +243,7 @@ function App(props: IProps) {
             Transfer: {
                 left: 'Left',
                 right: 'Right',
-                searchPlaceholder: 'Please enter the search content'
+                searchPlaceholder: 'Please enter'
             },
             Cascader: {
                 placeholder: 'Please select'

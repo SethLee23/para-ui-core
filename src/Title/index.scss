@@ -34,6 +34,11 @@
             background-color: $A2;
           }
         }
+
+        & .title-link:hover {
+          color: $PT8;
+        }
+
         &::after {
           position: absolute;
           background-color: $A3;
@@ -41,6 +46,7 @@
           width: 100%;
           height: calc(100% + 4px);
           left: -10px;
+          border-radius: $radius;
         }
       }
     }
