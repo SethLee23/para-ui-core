@@ -250,7 +250,7 @@ describe("Tree", () => {
     const { container } = render(
       <Tree treeData={treeData} switcherIcon={<ProjectIcon />} />
     );
-    const myIcon = container.querySelector(".paraui-icon");
+    const myIcon = container.querySelector(`.${$prefixCls}-icon`);
     expect(myIcon).toHaveAttribute("data-name", "Project");
   });
 
@@ -323,7 +323,7 @@ describe("Tree", () => {
       />
     );
     await act(async () => {
-      const icon = container.querySelector(`.${$prefixCls}-tree-switcher`)?.querySelector('.paraui-icon')
+      const icon = container.querySelector(`.${$prefixCls}-tree-switcher`)?.querySelector(`.${$prefixCls}-icon`)
       const dataName = icon?.getAttribute('data-name');
       expect(dataName).toBe('DownTriangleF')
     });
