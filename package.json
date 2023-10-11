@@ -18,7 +18,7 @@
     "test": "jest",
     "test:hnj": "jest __tests__/component/Transfer/Transfer.test.tsx",
     "coverage": "jest --coverage",
-    "prepare": "husky install"
+    "prepare": "npx husky install"
   },
   "dependencies": {
     "@para-ui/core": "^3.0.0",
