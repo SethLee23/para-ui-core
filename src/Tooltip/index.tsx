@@ -9,6 +9,7 @@ import { TooltipProps } from './interface';
 import getPlacements, { getDisabledCompatibleChildren, mapLegacyPlacement } from './utils';
 import clsx from 'clsx';
 import { $prefixCls, $rcPrefixCls } from '../GlobalContext/constant';
+import Forbid from "@para-ui/icons/Forbid";
 import './index.scss';
 
 //tooltip
@@ -104,6 +105,7 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
     isPopover,
     followCursor,
     maxWidth,
+    disabled,
     ...restProps
   } = props;
 
@@ -128,7 +130,7 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
       getTooltipContainer={getPopupContainer}
       ref={ref || tRef}
       builtinPlacements={getTooltipPlacements()}
-      overlay={title}
+      overlay={<>{disabled && <Forbid className={'disabled-svg'}/>}{title}</>}
       visible={tempVisible}
       align={{ targetOffset }}
       onVisibleChange={onVisibleChange}

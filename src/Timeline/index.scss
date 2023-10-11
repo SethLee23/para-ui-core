@@ -5,8 +5,9 @@
 */
 @import "../Styles/theme";
 
+
 .#{$prefixCls}-timeline {
-  color: $D1;
+  color: $T1;
   font-size: $small;
   line-height: 1.5715;
   list-style: none;
@@ -22,16 +23,16 @@
     &-disabled {
       .#{$rcPrefixCls}-timeline-item-head {
         &:not(.#{$rcPrefixCls}-timeline-item-head-custom) {
-          background-color: $B6;
+          background-color: $T3;
         }
 
         svg {
-          color: $B6;
+          color: $T3;
         }
       }
 
       .#{$rcPrefixCls}-timeline-item-content {
-        color: $D3;
+        color: $T3;
       }
     }
   }
@@ -41,7 +42,7 @@
     top: 16px;
     bottom: 8px;
     left: 3.5px;
-    border-left: 1px solid $B7;
+    border-left: 1px solid $A1;
   }
 
   .#{$rcPrefixCls}-timeline-item-pending .#{$rcPrefixCls}-timeline-item-head {
@@ -57,7 +58,7 @@
     position: absolute;
     width: 8px;
     height: 8px;
-    background-color: $A5;
+    background-color: $P1;
     border-radius: 100px;
   }
 
@@ -91,8 +92,11 @@
   .#{$rcPrefixCls}-timeline-item-last > .#{$rcPrefixCls}-timeline-item-content {
     min-height: 48px;
   }
-
 }
+
+
+
+
 
 .#{$prefixCls}-timeline.#{$prefixCls}-timeline-alternate .#{$rcPrefixCls}-timeline-item-tail,
 .#{$prefixCls}-timeline.#{$prefixCls}-timeline-right .#{$rcPrefixCls}-timeline-item-tail,
@@ -108,6 +112,7 @@
 
 .#{$prefixCls}-timeline.#{$prefixCls}-timeline-alternate .#{$rcPrefixCls}-timeline-item-head,
 .#{$prefixCls}-timeline.#{$prefixCls}-timeline-right .#{$rcPrefixCls}-timeline-item-head,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-double .#{$rcPrefixCls}-timeline-item-head,
 .#{$prefixCls}-timeline.#{$prefixCls}-timeline-label .#{$rcPrefixCls}-timeline-item-head {
   margin-left: -4px;
 }
@@ -121,6 +126,14 @@
 .#{$prefixCls}-timeline.#{$prefixCls}-timeline-alternate .#{$rcPrefixCls}-timeline-item-left .#{$rcPrefixCls}-timeline-item-content,
 .#{$prefixCls}-timeline.#{$prefixCls}-timeline-right .#{$rcPrefixCls}-timeline-item-left .#{$rcPrefixCls}-timeline-item-content,
 .#{$prefixCls}-timeline.#{$prefixCls}-timeline-label .#{$rcPrefixCls}-timeline-item-left .#{$rcPrefixCls}-timeline-item-content {
+  left: calc(50% - 4px);
+  width: calc(50% - 14px);
+  text-align: left;
+}
+
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-double .#{$rcPrefixCls}-timeline-item-double .#{$rcPrefixCls}-timeline-item-content,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-double .#{$rcPrefixCls}-timeline-item-double .#{$rcPrefixCls}-timeline-item-content,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-label .#{$rcPrefixCls}-timeline-item-double .#{$rcPrefixCls}-timeline-item-content {
   left: calc(50% - 4px);
   width: calc(50% - 14px);
   text-align: left;
@@ -154,7 +167,7 @@
   display: none;
 }
 
-.#{$prefixCls}-timeline.#{$prefixCls}-timeline-reverse .#{$rcPrefixCls}-timeline-item-pending .#{$rcPrefixCls}-timeline-item-tail {
+ .#{$prefixCls}-timeline.#{$prefixCls}-timeline-reverse .#{$rcPrefixCls}-timeline-item-pending .#{$rcPrefixCls}-timeline-item-tail {
   top: 15px;
   display: block;
   height: calc(100% - 15px);
@@ -176,5 +189,28 @@
   left: calc(50% + 14px);
   width: calc(50% - 14px);
   text-align: left;
+}
+
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-alternate .#{$rcPrefixCls}-timeline-item-tail,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-right .#{$rcPrefixCls}-timeline-item-tail,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-double .#{$rcPrefixCls}-timeline-item-tail,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-label .#{$rcPrefixCls}-timeline-item-tail,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-alternate .#{$rcPrefixCls}-timeline-item-head,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-right .#{$rcPrefixCls}-timeline-item-head,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-double .#{$rcPrefixCls}-timeline-item-head,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-label .#{$rcPrefixCls}-timeline-item-head,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-alternate .#{$rcPrefixCls}-timeline-item-head-custom,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-right .#{$rcPrefixCls}-timeline-item-head-custom,
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-label .#{$rcPrefixCls}-timeline-item-head-custom {
+  left: 50%;
+}
+
+.#{$prefixCls}-timeline.#{$prefixCls}-timeline-double {
+  .#{$rcPrefixCls}-timeline-item-label {
+    position: absolute;
+    inset-block-start: -6px;
+    width: calc(50% - 14px);
+    text-align: end;
+  }
 }
 

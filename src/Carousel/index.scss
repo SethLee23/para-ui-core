@@ -6,7 +6,7 @@
 @import "../Styles/theme";
 
 .#{$prefixCls}-carousel {
-    color: $D1;
+    color: $T1;
     font-size: $small;
     line-height: 1.5715;
     list-style: none;
@@ -219,7 +219,7 @@
             padding: 0;
             color: transparent;
             font-size: 0;
-            background: $B10;
+            background: $A4;
             border: 0;
             border-radius: 2px;
             outline: none;
@@ -238,7 +238,7 @@
         }
 
         .slick-dots li.slick-active button {
-            background: $B10;
+            background: $A4;
             opacity: 1;
         }
 

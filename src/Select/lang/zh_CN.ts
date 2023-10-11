@@ -1,4 +1,4 @@
 export default {
-    searchPlaceholder: '请输入搜索名',
+    searchPlaceholder: '请输入',
     more: '更多'
 };

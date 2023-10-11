@@ -4,22 +4,66 @@
   width: 100%;
   height: 100%;
 
+  .#{$prefixCls}-cp {
+    cursor: pointer;
+    font-size: $small;
+    font-weight: $bold;
+    color: $T1;
+  }
+
+  .desktop-title-input {
+    max-width: 440px;
+    min-width: 200px;
+  }
+
+  .desktop-title-input-btn {
+    margin-left: 10px;
+  }
+
+  .desktop-title-wrapper {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    position: relative;
+  }
+
   .desktop-title {
     display: flex;
-    height: 40px;
-    line-height: 40px;
-    font-size: 17px;
-    margin: 15px 0;
+    height: 20px;
+    line-height: 20px;
+    font-size: 14px;
+    margin: 20px 0;
 
     & > .desktop-backlist {
-      float: left;
-      width: 110px;
-      margin: 5px;
+      display: flex;
+      align-items: center;
+
+      & .desktop-back-hotarea {
+        width: 38px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        flex-shrink: 0;
+
+        svg {
+          color: $T1;
+        }
+
+        &:hover {
+          svg {
+            color: $P1;
+          }
+        }
+      }
     }
 
     & > div {
       width: 100%;
       text-align: center;
+      color: $T1;
+      font-weight: 600;
+      font-size: $small;
 
       & > span {
         cursor: pointer;
@@ -28,6 +72,9 @@
     }
   }
 
+  .pd-lr38 {
+    padding: 0 38px;
+  }
   .desktop-box {
     position: relative;
     width: 100%;
@@ -35,38 +82,51 @@
 
     .desktop-item {
       position: absolute;
+      //outline: 1px solid red;
       top: 0;
       left: 0;
-      background-color: #efefef;
       transition: top .5s, left .5s;
       user-select: none;
-      box-shadow: 4px 4px 6px #dcdde3, -4px -4px 6px #f0f0f0;
-      border-radius: 4px;
       cursor: pointer;
-      color: #5b5b5b;
+      background-color: white;
+      border-radius: $radius-lg;
 
       .item-name {
         text-align: center;
         position: absolute;
-        bottom: 10px;
+        font-size: $small;
+        z-index: 0;
         width: 100%;
-        font-size: 14px;
+        padding: 0 5px;
+        color: $T1;
+      }
+
+      .item-dir-body {
+        width: 100px;
+        //height: 70px;
+        margin: 25px auto 10px;
+
+        img {
+          width: 100%;
+          height: 100%;
+        }
       }
 
       .item-dir-name {
-        overflow: hidden;
-        font-size: 17px;
-        font-weight: bold;
-        padding: 25px 15px;
-        word-break: break-word;
+        margin: 0 auto;
+        color: $T1;
+        font-size: $small;
+        max-width: 180px;
+        text-align: center;
       }
 
       .item-body {
         text-align: center;
 
         img {
-          height: 80px;
+          height: 70px;
           margin-top: 25px;
+          margin-bottom: 10px;
           pointer-events: none;
         }
       }
@@ -74,11 +134,18 @@
 
     .item-disable {
       box-shadow: none;
-      background-color: #dbdbdb;
       cursor: not-allowed;
-
-      img {
-        opacity: .3;
+      position: relative;
+      &::before {
+        display: block;
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: $A5;
+        z-index: 1;
       }
     }
 
@@ -88,7 +155,7 @@
     }
 
     [impact="true"] {
-      background-color: #E9EFFD;
+      background-color: $A3;
     }
 
     [in-dir="true"] {
@@ -125,7 +192,7 @@
     position: absolute;
     box-shadow: 4px 4px 6px #dcdde3;
     background-color: #ffffff;
-    font-size: 14px;
+    font-size: $small;
     border-radius: 4px;
     z-index: 10;
     display: none;

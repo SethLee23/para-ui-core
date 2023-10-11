@@ -5,13 +5,14 @@
  */
 import React, { FunctionComponent, useLayoutEffect, useRef, useState } from "react";
 import Button from "../Button";
-import ToggleButtonGroup, { ToggleButtonGroupProps } from './ToggleButtonGroup';
+import ToggleButtonGroup, { ToggleButtonGroupProps, ToggleButtonItemProps } from './ToggleButtonGroup';
 import Tooltip from '../Tooltip';
 import { UUID } from '@paraview/lib';
 import clsx from "clsx";
 import { $prefixCls, $rcPrefixCls } from '../GlobalContext/constant';
 import AutoTips from "../AutoTips";
 import { TooltipProps } from "../Tooltip";
+import Check from "@para-ui/icons/Check";
 
 import './index.scss';
 
@@ -33,10 +34,6 @@ export interface ToggleButtonProps {
      * 禁用
      */
     disabled?: boolean;
-    /**
-     * 禁用提示
-     */
-    disabledTooltip?: Omit<TooltipProps, "title" | "children">;
     /**
      * 禁用时提示文字 disabled 为true有效
      */
@@ -107,11 +104,15 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
             <span className={'toggle-button-text'}>
                 <AutoTips>{children}</AutoTips>
             </span>
+            {/* <div className="toggle-button-badge">
+                <div></div>
+                <Check />
+            </div> */}
         </Button>
     );
 };
 
-export type { ToggleButtonGroupProps };
+export type { ToggleButtonGroupProps, ToggleButtonItemProps };
 
 export { ToggleButtonGroup };
 export default ToggleButton;

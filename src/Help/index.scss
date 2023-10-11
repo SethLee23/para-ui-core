@@ -7,15 +7,16 @@
 
 .#{$prefixCls}-help {
   display: inline-block;
-  font-size: $medium;
-  color: $D2;
+  font-weight: $medium;
+  color: $T3;
 
   &:hover {
-    color: $A5;
+    color: $PT8;
   }
 
   svg {
     font-size: inherit;
     color: inherit;
+    font-size: 16px;
   }
 }

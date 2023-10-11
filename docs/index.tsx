@@ -13,7 +13,7 @@ import './styles/index.scss';
 import Debugger from '@paraview/lib/debugger';/* @dynamic end */
 
 /* @dynamic version */
-window.ParaWeb = {name:'@para-ui/core',version: '3.0.50', env: 'dev', buildTime: '9/11/2023, 9:54:01 AM'}
+window.ParaWeb = {name:'@para-ui/core',version: '4.0.0-alpha', env: 'dev', buildTime: '10/10/2023, 5:39:34 PM'}
 /* @dynamic end */
 
 const init = async (debug: Array<string> = []) => {
@@ -37,5 +37,5 @@ const init = async (debug: Array<string> = []) => {
 };
 
 /* @dynamic init */
-init(["http://192.168.7.27","http://192.168.3.1:10000","http://192.168.2.83:10000","http://10.10.2.48:10000","http://10.10.2.252:10000"])
+init(["http://10.10.2.48:10000","http://192.168.2.124:20000"])
 /* @dynamic end */

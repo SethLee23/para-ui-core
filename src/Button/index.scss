@@ -3,7 +3,7 @@
 * @date 2021/10/21 下午5:16
 * @description
 */
-@import "../Styles/theme-v4.scss";
+@import "../Styles/theme.scss";
 
 @mixin btn-contained {
   color: $A4;
@@ -92,7 +92,7 @@
 
     svg {
       color: inherit;
-      font-size: $medium;
+      font-weight: $medium;
     }
 
     &-end {
@@ -304,7 +304,7 @@
     }
 
     &[disabled] {
-      color: $T1;
+      color: $T3;
       pointer-events: none;
 
       &:hover {
@@ -344,6 +344,31 @@
 
       svg {
         font-size: 20px;
+      }
+    }
+  }
+
+  &-activate {
+    @include btn-outlined;
+
+    color: $P1;
+    border-color: $PT8;
+    box-shadow: none;
+    background-color: $A4;
+
+    &.#{$prefixCls}-button-link-disabled {
+      @include btnLinkDisabled;
+    }
+
+    @include disableBtn;
+
+    &.#{$prefixCls}-icon-button-dangerous {
+      color: $G1;
+      border-color: $G1;
+
+      &:hover {
+        color: $G1;
+        border-color: $GT8;
       }
     }
   }
@@ -403,16 +428,16 @@
 
         &.split-li--hover {
           &:active {
-            color: $P1;
+            // color: $P1;
           }
           &:hover {
             background-color: $A3;
-            color: $P1;
+            // color: $P1;
           }
         }
 
         &.split-li--disabled {
-          color: $T1;
+          color: $T3;
           cursor: not-allowed;
 
           &:hover {

@@ -5,24 +5,42 @@
  */
 import React from 'react';
 
+// 实现 get 方法
+// 支持对象和数组/支持默认值/支持路径/支持字符串模版变量/支持jsx/支持.运算符和[]运算符
+export const get = (obj: any, path: string, defaultValue?: any) => {
+    const pathArr = path.replace(/\[(\d+)\]/g, '.$1').split('.');
+    let result = obj;
+    for (const p of pathArr)
+    {
+        result = Object(result)[p];
+        if (result === undefined)
+        {
+            return defaultValue;
+        }
+    }
+    return result;
+}
 /**
  * 替换字符串模版变量
  * @param str
- * @param params
+ * @param vars
  */
 export const replaceStrTemplateVars = (str: string, vars?: any) => {
     if (!vars) return str;
-    let jsx: boolean = false; // 当替换的vars变量内存在jsx对象，则返回也是jsx数据，否则返回字符串
     str = str.replace(/\"/g, '\\"');
-    const strTemplate = str.replace(/\{(.*?)\}/ig, (s, v) => {
-        if (typeof vars[v] === 'object') jsx = true;
-        return `",vars.${v},"`;
-    });
-    if (jsx)
-        return new Function('vars', `return ["${strTemplate}"];`)(vars)
-            .map((item: any) => <React.Fragment key={Math.random()}>{item}</React.Fragment>);
-    else
-        return new Function('vars', `return ["${strTemplate}"].join('');`)(vars);
+
+    // 模版字符串正则
+    const strTemplateReg = /({[^{}]+})/g;
+    const parts = str.split(strTemplateReg);
+    return parts.map((part: string) => {
+        if (part.match(strTemplateReg))
+        {
+            const key = part.replace(/({|})/g, '');
+            const val = get(vars, key)
+            return val === undefined ? key : val;
+        }
+        return part;
+    })
 }
 
 export interface I18nData {

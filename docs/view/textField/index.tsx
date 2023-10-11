@@ -86,12 +86,13 @@ const ParaTextField: FunctionComponent = () => {
                 <TextField
                     label="输入框"
                     placeholder="请输入用户名"
+                    onFocus={()=>{console.log(123)}}
                 />
                 <TextField
                     label="输入框"
                     value="禁止修改的文案内容"
-                    disabledTip={'禁止修改的文案内容'}
                     disabled={true}
+                    disabledTooltip={{title: '禁用提示'}}
                 />
                 <TextField
                     label={'输入框'}
@@ -137,8 +138,8 @@ const ParaTextField: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={sizeTextField}
-                title={'三种大小'}
-                description={'我们为 <TextField /> 输入框定义了三种尺寸（大、中(默认)、小），高度分别为 36px、32px 和 28px。'}
+                title={'二种大小'}
+                description={'我们为 <TextField /> 输入框定义了二种尺寸（大(默认)、中），高度分别为32px 和 28px。'}
             >
                 <TextField
                     label={'输入框(大)'}
@@ -150,11 +151,13 @@ const ParaTextField: FunctionComponent = () => {
                     placeholder={'请输入'}
                     size={"medium"}
                 />
-                <TextField
+                {/*<TextField
                     label={'输入框(小)'}
                     placeholder={'请输入'}
                     size={"small"}
-                />
+                    addonBefore={'http://'}
+                    addonAfter={'.com'}
+                />*/}
             </CodeBox>
             <CodeBox
                 code={addonTextField}

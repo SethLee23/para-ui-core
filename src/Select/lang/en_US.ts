@@ -1,4 +1,4 @@
 export default {
-    searchPlaceholder: 'Please enter a search name',
+    searchPlaceholder: 'Please enter',
     more: 'More'
 }

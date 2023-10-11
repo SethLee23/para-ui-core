@@ -3,7 +3,7 @@
 * @date 2022/8/2 5:57 PM
 * @description
 */
-@import "../Styles/theme-v4";
+@import "../Styles/theme";
 
 .#{$prefixCls}-selector-picker {
   font-family: $font-family;
@@ -15,7 +15,7 @@
     position: relative;
     display: flex;
     align-items: center;
-    padding: 0 42px 0 12px;
+    padding: 0 38px 0 10px;
     border: 1px solid $A1;
     border-radius: $radius;
     background-color: $A4;
@@ -43,9 +43,9 @@
           display: inline-block;
           background-color: $A2;
           border-radius: 4px;
-          padding: 0 12px 0 12px;
+          padding: 0 10px;
           color: $T1;
-          margin-right: 8px;
+          margin-right: 4px;
           vertical-align: top;
           max-width: 100%;
           white-space: nowrap;
@@ -107,16 +107,19 @@
 
     & > .selector-picker-arrow {
       position: absolute;
-      right: 12px;
+      right: 10px;
       top: 0;
       z-index: 2;
       line-height: 0;
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       transition: all .3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
 
       & > svg {
-        font-size: 20px;
+        font-size: 18px;
         color: $T2;
         transition: all .3s;
       }
@@ -124,21 +127,22 @@
 
     & > .selector-picker-clear {
       position: absolute;
-      right: 12px;
+      right: 10px;
       top: 0;
       z-index: 2;
       line-height: 0;
       opacity: 0;
       transition: all .3s;
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
 
       & > svg {
         font-size: 16px;
-        color: $T2;
-        position: absolute;
-        left: 2px;
-        top: 2px;
+        color: $T3;
       }
 
       &:hover {
@@ -229,88 +233,13 @@
     // 超出换行
     &.#{$prefixCls}-selector-picker-wrap {
       & > .selector-picker-wrapper {
-        min-height: 36px;
-
-        & > .selector-picker-wrapper-content {
-          min-height: 34px;
-
-          & > .selector-picker-wrapper-content-check {
-            padding-bottom: 5px;
-            height: 100%;
-          }
-
-          & > .selector-picker-wrapper-content-radio {
-            min-height: 34px;
-          }
-        }
-      }
-    }
-
-    // 超出不换行
-    &.#{$prefixCls}-selector-picker-nowrap {
-      & > .selector-picker-wrapper {
-        height: 36px;
-
-        & > .selector-picker-wrapper-content {
-          height: 34px;
-
-          & > .selector-picker-wrapper-content-check {
-            height: 34px;
-          }
-
-          & > .selector-picker-wrapper-content-radio {
-            height: 34px;
-          }
-        }
-      }
-    }
-
-    & > .selector-picker-wrapper {
-      & > .selector-picker-wrapper-content {
-        & > .selector-picker-wrapper-content-check {
-          & > .check-select-content-item {
-            margin-top: 5px;
-            height: 24px;
-            line-height: 24px;
-
-            & > svg {
-              top: 3px;
-            }
-          }
-        }
-
-        & > .selector-picker-wrapper-content-radio {
-          padding: 7px 0;
-        }
-      }
-
-      & > .selector-picker-placeholder {
-        height: 34px;
-        line-height: 34px;
-      }
-
-      & > .selector-picker-arrow {
-        top: 8px;
-      }
-
-      & > .selector-picker-clear {
-        top: 8px;
-      }
-    }
-  }
-
-  // 中
-  &.#{$prefixCls}-selector-picker-medium {
-    // 超出换行
-    &.#{$prefixCls}-selector-picker-wrap {
-      & > .selector-picker-wrapper {
         min-height: 32px;
 
         & > .selector-picker-wrapper-content {
           min-height: 30px;
 
           & > .selector-picker-wrapper-content-check {
-            padding-bottom: 4px;
+            padding-bottom: 3px;
             height: 100%;
           }
 
@@ -344,9 +273,9 @@
       & > .selector-picker-wrapper-content {
         & > .selector-picker-wrapper-content-check {
           & > .check-select-content-item {
-            margin-top: 4px;
-            height: 22px;
-            line-height: 22px;
+            margin-top: 3px;
+            height: 24px;
+            line-height: 24px;
 
             & > svg {
               top: 3px;
@@ -370,6 +299,81 @@
 
       & > .selector-picker-clear {
         top: 6px;
+      }
+    }
+  }
+
+  // 中
+  &.#{$prefixCls}-selector-picker-medium {
+    // 超出换行
+    &.#{$prefixCls}-selector-picker-wrap {
+      & > .selector-picker-wrapper {
+        min-height: 28px;
+
+        & > .selector-picker-wrapper-content {
+          min-height: 26px;
+
+          & > .selector-picker-wrapper-content-check {
+            padding-bottom: 3px;
+            height: 100%;
+          }
+
+          & > .selector-picker-wrapper-content-radio {
+            min-height: 26px;
+          }
+        }
+      }
+    }
+
+    // 超出不换行
+    &.#{$prefixCls}-selector-picker-nowrap {
+      & > .selector-picker-wrapper {
+        height: 28px;
+
+        & > .selector-picker-wrapper-content {
+          height: 26px;
+
+          & > .selector-picker-wrapper-content-check {
+            height: 26px;
+          }
+
+          & > .selector-picker-wrapper-content-radio {
+            height: 26px;
+          }
+        }
+      }
+    }
+
+    & > .selector-picker-wrapper {
+      & > .selector-picker-wrapper-content {
+        & > .selector-picker-wrapper-content-check {
+          & > .check-select-content-item {
+            margin-top: 3px;
+            height: 20px;
+            line-height: 20px;
+
+            & > svg {
+              top: 2px;
+            }
+          }
+        }
+
+        & > .selector-picker-wrapper-content-radio {
+          padding: 3px 0;
+        }
+      }
+
+      & > .selector-picker-placeholder {
+        height: 26px;
+        line-height: 26px;
+      }
+
+      & > .selector-picker-arrow {
+        top: 4px;
+      }
+
+      & > .selector-picker-clear {
+        top: 4px;
       }
     }
   }
@@ -469,7 +473,7 @@
     & > .select-more-title {
       font-size: $small;
       padding: 0 10px;
-      color: $T2;
+      color: $T3;
       line-height: 30px;
     }
 
@@ -501,7 +505,9 @@
           color: $T2;
 
           &:hover {
+            background-color: $A2;
             color: $PT8;
+            border-radius: 2px;
           }
         }
       }

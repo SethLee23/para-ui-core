@@ -2,7 +2,7 @@ import React from "react";
 
 export const LargeSearch = () => {
     return (
-        <svg xmlns="http://www.w3.org/2000/svg" width="334" height="238" viewBox="0 0 334 238">
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 334 238">
             <g id="数据查询中-大" transform="translate(-303 -696)">
                 <rect id="矩形_20296" data-name="矩形 20296" width="334" height="238" transform="translate(303 696)"
                     fill="rgba(255,255,255,0)" />
@@ -134,7 +134,7 @@ export const LargeSearch = () => {
 
 export const SmallSearch = () => {
     return (
-        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 120 120">
             <g id="数据查询中-小" transform="translate(-1048 -245)">
                 <g id="边缘框" transform="translate(1048 245)">
                     <rect id="边缘框-2" data-name="边缘框" width="120" height="120" fill="none" />

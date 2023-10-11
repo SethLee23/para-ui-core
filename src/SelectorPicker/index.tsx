@@ -12,15 +12,14 @@ import Selector, {handFieldConfig} from "../Selector";
 import AutoTips from '../AutoTips';
 import Popover from "../Popover";
 import {SelectorFieldConfigProps, SelectorProps} from "../Selector/interface";
-import CloseCircle from "@para-ui/icons/CloseCircle";
+import CloseCircleF from "@para-ui/icons/CloseCircleF";
 import Down from "@para-ui/icons/Down";
 import CloseIcon from "@para-ui/icons/Close";
 import {$prefixCls} from "../GlobalContext/constant";
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 import localeJson from "./lang";
+import Tooltip, {TooltipProps} from "../Tooltip";
 import './index.scss';
-import {TooltipPlacement} from "../Tooltip/interface";
-import Tooltip from "../Tooltip";
 
 //下拉选择器属性
 export interface SelectorPickerProps extends HelperTextDetailProps {
@@ -36,12 +35,10 @@ export interface SelectorPickerProps extends HelperTextDetailProps {
     size?: 'large' | 'medium' | 'small';
     /** 是否禁用 */
     disabled?: boolean;
-    /** 禁用提示 */
-    disabledTip?: ReactNode;
-    /** 禁用提示箭头 */
-    disabledTipArrow?: boolean;
-    /** 禁用提示方向 */
-    disabledTipPlacement?: TooltipPlacement;
+    /**
+     * 禁用提示
+     */
+    disabledTooltip?: TooltipProps;
     /** style */
     style?: React.CSSProperties
     /** placeholder */
@@ -78,6 +75,7 @@ interface ConstDataProps {
     list: Record<string, any>[];
     value?: Record<string, any>[] | Record<string, any>;
     valueCom?: Record<string, any>[] | Record<string, any>;
+    openMore?: boolean;
 }
 
 //下拉选择器
@@ -95,9 +93,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         helperText,
         size = 'large',
         disabled = false,
-        disabledTip,
-        disabledTipArrow = false,
-        disabledTipPlacement = 'bottom',
+        disabledTooltip,
         style,
         placeholder = intl('select'),
         multiple = false,
@@ -119,8 +115,11 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
     const refDom = useRef<HTMLDivElement>(null); // 容器
     const constData = useRef<ConstDataProps>({list: []});
     const prefixCls = $prefixCls + '-selector-picker';
+
     constData.current.value = value;
     constData.current.valueCom = valueCom;
+    constData.current.openMore = openMore;
+
     /** 处理value,defaultValue */
     const handValue = () => {
         if (constData.current.value !== undefined) return constData.current.value;
@@ -135,6 +134,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         }
         return handVal;
     }
+
     constData.current.list = handComVal();
 
     useEffect(() => {
@@ -150,6 +150,9 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
 
     useEffect(() => {
         changeSize();
+        return () => {
+            clearTimeout(constData.current.resizeTimer);
+        }
     }, [valueCom, value]);
 
     /**
@@ -176,11 +179,12 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
 
     /** 改变屏幕大小 */
     const changeSize = () => {
+        if (constData.current.list.length === 0) return setMorePos(null);
         clearTimeout(constData.current.resizeTimer);
         constData.current.resizeTimer = setTimeout(() => {
             setMorePos(constData.current.list.length);
             handMultiline();
-        }, 100)
+        }, 50)
     }
 
     //删除当前选中项
@@ -210,7 +214,6 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
                 />
             );
         }
-        return null;
     }
 
     /** 下拉浮层 */
@@ -252,7 +255,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
 
     // 关闭显示更多
     const handleCloseMore = () => {
-        setOpenMore(false);
+        if (constData.current.openMore) setOpenMore(false);
     }
 
     //全部清空
@@ -289,7 +292,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
                                 <div
                                     className={isClose ? 'check-select-content-item' : 'check-select-content-item check-select-content-item-noclose'}
                                     key={index}>
-                                    <span><AutoTips>{renderVal || val}</AutoTips></span>
+                                    <span><AutoTips placement={"top-start"}>{renderVal || val}</AutoTips></span>
                                     {isClose && <CloseIcon
                                         onClick={(e: React.MouseEvent) => handleTagRemove?.(item, index, e)} />}
                                 </div>
@@ -319,7 +322,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         const resultVal = renderVal || val;
         return (
             <div className={'selector-picker-wrapper-content-radio'}>
-                {overLine ? (resultVal) : <AutoTips>{resultVal}</AutoTips>}
+                {overLine ? (resultVal) : <AutoTips placement={"top-start"}>{resultVal}</AutoTips>}
             </div>
         )
     }
@@ -347,7 +350,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
                 {/* 清除图标 */}
                 {allowClear && constData.current.list.length && !disabled ? (
                     <span className={`selector-picker-clear`} onClick={handleAllClear}>
-                        <CloseCircle />
+                        <CloseCircleF />
                     </span>
                 ) : null}
             </div>
@@ -377,7 +380,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
                             }
                             return (
                                 <div className="select-more-content-item" key={index}>
-                                    <span><AutoTips>{renderVal || val}</AutoTips></span>
+                                    <span><AutoTips placement={"top-start"}>{renderVal || val}</AutoTips></span>
                                     {isClose && <CloseIcon
                                         onClick={(e: React.MouseEvent) => handleTagRemove?.(item, index, e)} />}
                                 </div>
@@ -426,11 +429,10 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
                 getPopupContainer={getPopupContainer}
             >
                 {
-                    disabledTip ? (
+                    disabledTooltip ? (
                         <Tooltip
-                            title={disabledTip}
-                            placement={disabledTipPlacement}
-                            arrow={disabledTipArrow}
+                            disabled={true}
+                            {...disabledTooltip}
                         >
                             {morePopover()}
                         </Tooltip>

@@ -3,7 +3,7 @@
 * @date 2022/5/25 下午7:17
 * @description
 */
-@import '../Styles/theme-v4';
+@import '../Styles/theme';
 
 .#{$prefixCls}-tooltip {
   color: $A4;
@@ -30,10 +30,18 @@
     color: $A4;
     text-align: left;
     text-decoration: none;
-    word-wrap: break-word;
+    word-break: break-all;
     background-color: $D1;
     border-radius: $radius;
     line-height: 21px;
+
+    .disabled-svg {
+      font-size: 12px;
+      position: relative;
+      top: 1px;
+      margin-right: 4px;
+      color: $A4;
+    }
   }
 }
 

@@ -1,4 +1,4 @@
-@import "../Styles/theme-v4";
+@import "../Styles/theme";
 
 .#{$prefixCls}-auto-box {
   width: 100%;
@@ -9,6 +9,7 @@
     display: inline-block;
     height: 100%;
     cursor: pointer;
+    vertical-align: middle;
   }
 }
 

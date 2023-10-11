@@ -114,6 +114,11 @@ const apiData: RowsData = [
 ];
 export const apiDataProps: RowsData = [
     {
+        name: 'style',
+        desc: 'style',
+        type: 'CSSProperties'
+    },
+    {
         name: 'name',
         desc: '字段名',
         type: 'string'

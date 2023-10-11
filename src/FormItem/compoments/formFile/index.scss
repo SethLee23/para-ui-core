@@ -1,4 +1,4 @@
-@import "../../../Styles/theme";
+@import "../../../Styles/theme.scss";
 
 .form-file {
   padding: 6px;
@@ -32,7 +32,7 @@
         display: inline-block;
         vertical-align: middle;
         width: calc(100% - 45px);
-        color: $D2;
+        color: $T2;
       }
 
       & > [data-name="Delete"] {

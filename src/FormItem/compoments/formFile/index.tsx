@@ -50,7 +50,6 @@ const FormFile: FC<FormFileProps> = (props) => {
      * 模拟点击选择文件
      */
     const inputFileClick = () => {
-        console.log('inputFileClick', inputFileEl.current);
         inputFileEl.current?.click();
     }
     /**

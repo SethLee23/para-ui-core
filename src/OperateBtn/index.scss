@@ -3,7 +3,7 @@
 * @date 2022/4/13 10:48 AM
 * @description 表格操作按钮
 */
-@import "../Styles/theme-v4";
+@import "../Styles/theme";
 
 .#{$prefixCls}-operate-btn {
   font-family: $font-family;
@@ -70,6 +70,9 @@
       color: $T1;
       line-height: $dropdownItemHeight;
       text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
 
       &:hover {
         background-color: $A3;
@@ -78,6 +81,10 @@
       &-disabled {
         cursor: not-allowed;
         color: $T3;
+
+        &:hover {
+          background-color: white;
+        }
       }
 
       &-danger {

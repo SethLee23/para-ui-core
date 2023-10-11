@@ -3,18 +3,22 @@
 * @date 2021/11/1 下午5:48
 * @description
 */
-// @import "../Styles/theme";
-@import "../Styles/theme-v4";
+@import "../Styles/theme";
 
 // 消息提示框
 .#{$prefixCls}-message-box {
-  position: fixed;
-  top: 3%;
-  left: 0;
-  z-index: 9999;
-  text-align: center;
-  width: 100%;
-  pointer-events: none;
+
+  // 浮动
+  &--message-float {
+    position: fixed;
+    top: 3%;
+    left: 0;
+    z-index: 9999;
+    text-align: center;
+    width: 100%;
+    pointer-events: none;
+  }
+
 
   .msg-item {
   }
@@ -31,7 +35,7 @@
   }
   .msg-text {
     display: inline-block;
-    max-width: 60vw;
+    max-width: 354px;
     word-wrap: break-word;
     margin-right: 32px;
     margin-left: 22px;
@@ -71,6 +75,12 @@
     svg {
       font-size: $small;
       color: currentColor;
+    }
+  }
+
+  .msg-item-fill {
+    & .msg-wrapper {
+      width: 100%;
     }
   }
 

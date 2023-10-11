@@ -31,7 +31,7 @@ export interface TimePickerProps extends Omit<PickerTimeProps<Dayjs>, 'picker'> 
     /**
      * 禁用提示
      */
-    disabledTooltip?: Omit<TooltipProps, "title" | "children">;
+    disabledTooltip?: TooltipProps;
 }
 
 const TimePicker = React.forwardRef<any, TimePickerProps>(
@@ -70,6 +70,7 @@ const TimePicker = React.forwardRef<any, TimePickerProps>(
             if(disabled && disabledTooltip) {
                 return (
                     <Tooltip
+                        disabled={true}
                         {...disabledTooltip}
                     >
                         {component}

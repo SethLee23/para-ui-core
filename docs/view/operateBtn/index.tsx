@@ -27,7 +27,7 @@ const list: OperateBtnListProps[] = [
     {
         label: '删除',
         icon: <Delete />,
-        danger: true
+        //danger: true
     },
     {
         label: '清理',
@@ -44,7 +44,7 @@ const list: OperateBtnListProps[] = [
     },
     {
         label: '清理',
-        danger: true,
+        //danger: true,
         icon: <Accelerate />
     }
 ]
@@ -72,7 +72,7 @@ const list1: OperateBtnListProps[] = [
         key: 'del',
         label: '删除',
         icon: <Delete />,
-        danger: true
+        //danger: true
     },
     {
         key: 'clean',

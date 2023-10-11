@@ -16,10 +16,10 @@ import clsx from 'clsx';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import { $prefixCls, $rcPrefixCls } from '../GlobalContext/constant';
+import {Tooltip, TooltipProps} from "../Tooltip";
 import './index.scss';
-
 export type TabsType = 'line' | 'card' | 'editable-card' | 'track' | 'card-container';
-export type TabsPosition = 'top' | 'right' | 'bottom' | 'left';
+// export type TabsPosition = 'top' | 'right' | 'bottom' | 'left';
 export type { TabPaneProps };
 
 export interface TabProps {
@@ -31,6 +31,8 @@ export interface TabProps {
   value?: any;
   /** 禁用 */
   disabled?: boolean;
+  /** 禁用文案提示 */
+  disabledTooltip?: TooltipProps
   /** 可关闭标签 */
   closable?: boolean;
   /** 显示帮助提示 Help */
@@ -188,19 +190,20 @@ export const Tabs: FC<TabsProps> = (props) => {
     if (!data?.length) return children;
     const showRadio = mode === 'card-container' && radio;
     return data.map((item: TabProps) => {
-      let { label, content, value, showHelp, helpProps, ...restTabProps } = item;
-      const labelNode =
+      let { label, content, value, showHelp, helpProps, disabledTooltip, ...restTabProps } = item;
+      let labelNode =
         showHelp || showRadio ? (
           <span className={`${$rcPrefixCls}-tabs-tab-help`}>
             {showRadio && (
               <Radio checked={radioValueCom === value} onChange={() => onRadioChangeCom(value)} />
             )}
             {label}
-            {showHelp && <Help {...helpProps} title={helpProps?.title ?? ''} />}
+            {showHelp && <Help placement={'bottom-start'} {...helpProps} title={helpProps?.title ?? ''} />}
           </span>
         ) : (
           label
         );
+      if(disabledTooltip) labelNode = <Tooltip disabled placement={'bottom-start'} {...disabledTooltip}>{labelNode}</Tooltip>
 
       return (
         <TabPane {...restTabProps} tab={labelNode} key={value} closeIcon={renderCloseIcon(item)}>
@@ -243,6 +246,7 @@ export const Tabs: FC<TabsProps> = (props) => {
           [`${prefixCls}-card-container ${prefixCls}-card`]: inType === 'card-container',
           [`${prefixCls}-centered`]: centered,
           [`${prefixCls}-no-child`]: hasChildNode(),
+          [`${prefixCls}-editable-track`]: ( inType === 'track') && editable,
         },
         className
       )}

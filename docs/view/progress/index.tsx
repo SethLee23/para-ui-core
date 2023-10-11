@@ -59,12 +59,12 @@ const ParaButton: FunctionComponent = () => {
                 <Progress percent={60} success={{percent: 30}} type="dashboard"/>
             </CodeBox>
 
-            <CodeBox code={progressLinecap} title={'圆角/方角边缘'}
+            {/*<CodeBox code={progressLinecap} title={'圆角/方角边缘'}
                      description={'通过设定 strokeLinecap="square|round" 可以调整进度条边缘的形状'}>
                 <Progress strokeLinecap="square" percent={75}/>
                 <Progress strokeLinecap="square" type="circle" percent={75}/>
                 <Progress strokeLinecap="square" type="dashboard" percent={75}/>
-            </CodeBox>
+            </CodeBox>*/}
 
             <CodeBox code={progressGradient} title={'自定义进度条渐变色'} description={'linear-gradient 的封装。推荐只传两种颜色。'}>
                 <Progress

@@ -41,6 +41,26 @@ const ParaTabs: FunctionComponent = () => {
       label: 'Tab3',
       value: 2,
     },
+    {
+      label: 'Tab4',
+      value: 3,
+    },
+    {
+      label: 'Tab5',
+      value: 4,
+    },
+    {
+      label: 'Tab6',
+      value: 5,
+    },
+    {
+      label: 'Tab7',
+      value: 6,
+    },
+    {
+      label: 'Tab8',
+      value: 7,
+    },
   ]);
   const initialPanes = [
     { title: 'Tab 1', content: 'Content of Tab 1', key: '1' },
@@ -141,6 +161,7 @@ const ParaTabs: FunctionComponent = () => {
       label: 'Tab2',
       value: 1,
       disabled: true,
+      disabledTooltip: {title: '禁用提示'}
     },
     {
       label: 'Tab3',
@@ -284,7 +305,14 @@ const ParaTabs: FunctionComponent = () => {
         <Tabs mode={'card'} data={tabsData} value={value} onChange={handleChange} />
       </CodeBox>
       <CodeBox code={trackTabs} title={'轨道式页签'} description={'提供轨道式页签样式。'}>
+        <p style={{marginBottom: 20}}>轨道式页签</p>
         <Tabs mode={'track'} data={tabsData} value={value} onChange={handleChange} />
+        <section style={{ width: '500px'}}>
+          <p style={{marginBottom: 20, marginTop: 20}}>轨道式页签:带滚动</p>
+          <Tabs mode={'track'} data={dataScroll} value={value} onChange={handleChange} />
+          <p style={{marginBottom: 20, marginTop: 20}}>轨道式页签: 带滚动和新增</p>
+          <Tabs mode={'track'} editable  onEdit={handleEdit} onAdd={handleAdd} data={data} value={value} onChange={handleChange} />
+        </section>
       </CodeBox>
       <CodeBox code={tabsContainer} title={'页签容器'} description={'页签容器。'}>
         <p>usage1</p>
@@ -315,7 +343,7 @@ const ParaTabs: FunctionComponent = () => {
           onRadioChange={handleTabsRadioChange}
         />
       </CodeBox>
-      <CodeBox code={tabsNewUsage} title={'新用法'} description={'提供新用法。'}>
+      <CodeBox code={tabsNewUsage} title={'TabPane用法'} description={'提供TabPane用法。'}>
         <Tabs defaultActiveKey='2' onChange={handleNewChange}>
           <TabPane tab='Tab1' key='1'>
             Content of Tab Pane 1

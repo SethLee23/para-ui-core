@@ -3,7 +3,7 @@
 * @date 2021/10/26 下午2:57
 * @description
 */
-@import "../Styles/theme-v4.scss";
+@import "../Styles/theme";
 
 .#{$prefixCls}-stepper {
   box-sizing: border-box;
@@ -113,7 +113,7 @@
     color: $T2;
     font-size: $small;
     padding-inline-end: 10px;
-    font-weight: $normal;
+    font-weight: $bold;
     line-height: 30px;
     position: relative;
     max-width: 140px;
@@ -301,7 +301,7 @@
     > .#{$rcPrefixCls}-stepper-item-container
     > .#{$rcPrefixCls}-stepper-item-content
     > .#{$rcPrefixCls}-stepper-item-title {
-    color: $T2;
+    color: $T1;
   }
 
   .#{$rcPrefixCls}-stepper-item-finish

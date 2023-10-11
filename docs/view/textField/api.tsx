@@ -50,6 +50,11 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'disabledTooltip',
+        desc: '禁用提示',
+        type: 'TooltipProps'
+    },
+    {
         name: 'multiline',
         desc: '多行',
         type: 'boolean',

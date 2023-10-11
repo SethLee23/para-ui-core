@@ -20,11 +20,20 @@
     }
   }
 
+  .querying-image-large {
+    width: 334px;
+    height: 238px;
+  }
+  .querying-image-small {
+    width: 120px;
+    height: 120px;
+  }
+
   & > .querying-description {
     line-height: 17px;
     font-size: $small;
     font-weight: $normal;
-    color: $D2;
+    color: $T1;
   }
 
   &.#{$prefixCls}-querying-large {

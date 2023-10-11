@@ -1,4 +1,4 @@
-@import "../Styles/theme-v4";
+@import "../Styles/theme";
 
 .#{$prefixCls}-multi-box {
   width: 100%;
@@ -25,7 +25,7 @@
           flex: 1;
 
           .#{$prefixCls}-helper-text {
-            min-height: 14px;
+            min-height: 10px;
           }
         }
 
@@ -37,6 +37,7 @@
           height: 100%;
           margin: 0 10px;
           line-height: 1;
+          color: $T2;
         }
       }
 

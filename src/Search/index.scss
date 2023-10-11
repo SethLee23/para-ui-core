@@ -1,4 +1,4 @@
-@import "../Styles/theme-v4";
+@import "../Styles/theme";
 
 .#{$prefixCls}-search {
   .search-text-field {
@@ -11,7 +11,7 @@
 
           &:hover {
             svg {
-              color: $PT8;
+              color: $P1;
             }
           }
         }

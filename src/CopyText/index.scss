@@ -3,7 +3,7 @@
 * @date 2023/5/9 13:57
 * @description 复制文本
 */
-@import "../Styles/theme-v4";
+@import "../Styles/theme";
 
 .#{$prefixCls}-copy-text {
   @mixin copyTextIcon {

@@ -3,7 +3,7 @@
 * @date 2021/11/8 下午2:51
 * @description drawer样式
 */
-@import "../Styles/theme-v4";
+@import "../Styles/theme";
 
 .#{$prefixCls}-drawer {
   position: fixed;
@@ -74,6 +74,7 @@
   overflow: auto;
   background: $A4;
   pointer-events: auto;
+  position: relative;
 
   .drawer-content-body {
     display: flex;
@@ -121,6 +122,7 @@
       padding: 20px;
       overflow: auto;
       word-wrap: break-word;
+      position: relative;
     }
 
     .drawer-body-footer {

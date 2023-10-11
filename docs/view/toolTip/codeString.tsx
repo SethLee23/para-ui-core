@@ -10,6 +10,13 @@ import Tooltip from '@para-ui/core/Tooltip';
     <span>鼠标移入显示</span>
 </Tooltip>
 `;
+export const disableTooltip = `
+import Tooltip from '@para-ui/core/Tooltip';
+
+<Tooltip title="禁用原因提示" disabled>
+    <span>禁用原因提示</span>
+</Tooltip>
+`;
 
 export const tooltipPlacement = `
 import Tooltip from '@para-ui/core/Tooltip';

@@ -64,7 +64,7 @@ const Querying: FC<QueryingProps> = (props) => {
         <div className={clsx(`${$prefixCls}-querying`, className, `${$prefixCls}-querying-${size}`)} style={style}>
             {
                 customQuerying ? customQuerying : <>
-                    <div className={'querying-image'} style={imageStyle}>
+                    <div className={`querying-image ${!props?.image ? `querying-image-${size}` : '' }`} style={imageStyle}>
                         {imageNode}
                     </div>
                     {des && <div className={'querying-description'}>

@@ -3,7 +3,39 @@
 * @date 2022/1/12 上午9:43
 * @description
 */
-@import '../Styles/theme';
+@import "../Styles/theme";
+
+.#{$prefixCls}-tag-outline {
+  &.#{$prefixCls}-tag {
+    border: 0.5px solid $T2;
+  }
+  &.#{$prefixCls}-tag-blue {
+    border: 0.5px solid $P1;
+  }
+
+  &.#{$prefixCls}-tag-green {
+    border: 0.5px solid $E1;
+  }
+
+  &.#{$prefixCls}-tag-yellow {
+    border: 0.5px solid $F1;
+  }
+
+  &.#{$prefixCls}-tag-red {
+    border: 0.5px solid $G1;
+  }
+}
+
+.#{$prefixCls}-tag-edit-input {
+  height: 24px;
+  align-self: flex-start;
+  margin: 0 8px 8px 0;
+  font-size: $small;
+  color: $T1;
+  text-indent: 8px;
+  border: 1px solid $P1;
+  border-radius: 4px;
+}
 
 .#{$prefixCls}-tag {
   display: inline-flex;
@@ -12,37 +44,62 @@
   max-width: 100%;
   height: 24px;
   margin: 0 8px 8px 0;
-  padding: 0 12px;
-  font-size: $smallest;
-  color: $D1;
+  padding: 0 10px;
+  font-size: $small;
+  color: $T1;
   white-space: nowrap;
-  background: $B7;
+  background: $A2;
   border-radius: 4px;
+  line-height: 18px;
 
-  &.#{$prefixCls}-tag-bordered {
-    border: 1px solid $B7;
-    line-height: 22px;
+  .tag-close-icon {
+    &:hover {
+      background-color: $A1;
+    }
   }
 
-  /*&.#{$prefixCls}-tag-small {
-    line-height: 24px;
+  .tag-edit-icon {
+    display: flex;
+  }
 
-    &.#{$prefixCls}-tag-bordered {
-      line-height: 22px;
+
+  // &.#{$prefixCls}-tag-large {
+  //   line-height: 28px;
+  // }
+
+  &.#{$prefixCls}-tag-small {
+    height: 20px;
+    font-size: $smallest;
+    padding: 0 6px;
+    & > svg {
+      font-size: $smallest;
     }
-  }*/
 
-  &.#{$prefixCls}-tag-large {
-    line-height: 28px;
+    & > svg + .#{$prefixCls}-auto-tips {
+      margin-left: 2px;
+    }
 
-    &.#{$prefixCls}-tag-bordered {
-      line-height: 26px;
+    & .tag-close-icon {
+      margin-left: 2px;
+    }
+
+    & .tag-edit-icon {
+      font-size: $smallest;
     }
   }
 
   & > svg {
     color: inherit;
     font-size: $medium;
+  }
+
+  & .tag-edit-icon {
+    color: inherit;
+    font-size: $medium;
+    cursor: pointer;
+    & > svg {
+      color: $T1;
+    }
   }
 
   & .tag-close-icon {
@@ -71,23 +128,23 @@
   }
 
   &.#{$prefixCls}-tag-blue {
-    color: $A5;
-    background-color: $B5;
+    color: $P1;
+    background-color: $P2;
   }
 
   &.#{$prefixCls}-tag-green {
-    color: $C3;
-    background-color: $C4;
+    color: $E1;
+    background-color: $E2;
   }
 
   &.#{$prefixCls}-tag-yellow {
-    color: $C5;
-    background-color: $C6;
+    color: $F1;
+    background-color: $F2;
   }
 
   &.#{$prefixCls}-tag-red {
-    color: $C1;
-    background-color: $C2;
+    color: $G1;
+    background-color: $G2;
   }
 
   &.#{$prefixCls}-tag-hidden {
@@ -102,13 +159,12 @@
   flex-flow: row wrap;
 
   & .tag-group-input {
-    width: 78px;
     height: 24px;
     align-self: flex-start;
-    font-size: $smallest;
-    color: $D1;
+    font-size: $small;
+    color: $T1;
     text-indent: 8px;
-    border: 1px solid $B6;
+    border: 1px solid $P1;
     border-radius: 4px;
 
     .tag-group-input-large {
@@ -119,6 +175,22 @@
   & .tag-group-new {
     .tag-group-new-icon {
       padding: 0 5px;
+    }
+  }
+
+  & .tag-group-add-btn {
+    border: 1px dashed $A1;
+    .tag-edit-icon {
+      background: none !important;
+    }
+    &:hover {
+      cursor: pointer;
+      svg {
+        color: $P1;
+      }
+      .tag-text {
+        color: $P1;
+      }
     }
   }
 }

@@ -4,7 +4,7 @@ import Tooltip from 'src/Tooltip';
 import Button from 'src/Button';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import { basicTooltip, tooltipPlacement, tooltipFollowCursor } from './codeString';
+import {basicTooltip, tooltipPlacement, tooltipFollowCursor, disableTooltip} from './codeString';
 import apiData from './api';
 import Badge from '../../components/badge';
 import Faq from '../../components/faq';
@@ -28,6 +28,12 @@ const ParaTooltip: FunctionComponent = () => {
           <span>鼠标移入显示</span>
         </Tooltip>
       </CodeBox>
+        <CodeBox code={disableTooltip} title={'禁用原因提示'} description={'禁用状态下，需要告知禁用原因时。'}>
+        <Tooltip title='禁用原因提示' disabled>
+          <span>禁用原因提示</span>
+        </Tooltip>
+      </CodeBox>
+
       <CodeBox code={tooltipPlacement} title={'位置'} description={'位置有12个方向。'}>
         <div className='demo'>
           <div style={{ marginLeft: buttonWidth, whiteSpace: 'nowrap' }}>

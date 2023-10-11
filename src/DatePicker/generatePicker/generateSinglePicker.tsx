@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import RCPicker from 'rc-picker';
 import { PickerMode, PresetDate } from 'rc-picker/lib/interface';
 import { GenerateConfig } from 'rc-picker/lib/generate/index';
-import CloseCircleOutlined from '@para-ui/icons/CloseCircle';
+import CloseCircleOutlined from "@para-ui/icons/CloseCircleF";
 import DateIcon from '@para-ui/icons/Calendar';
 import TimeIcon from '@para-ui/icons/Time';
 import {
@@ -199,6 +199,7 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
                     if(disabled && disabledTooltip) {
                         return (
                             <Tooltip
+                                disabled={true}
                                 {...disabledTooltip}
                             >
                                 {component}
