@@ -77,11 +77,17 @@
     padding: 8px;
     background: transparent;
     border: 0;
+    &:hover {
+      svg {
+        color: $P1;
+        transition: all 0.3s;
+      }
+    }
 
     svg {
-      color: inherit;
-      font-size: 24px;
+      font-size: $large;
       vertical-align: top;
+      color: $T1;
     }
   }
 
@@ -140,7 +146,7 @@
     flex-shrink: 0;
     align-items: center;
     height: 40px;
-    padding: 0 12px;
+    padding: 0 10px;
     font-size: $small;
     background: transparent;
     border: 0;
@@ -163,8 +169,7 @@
       .#{$prefixCls}-help {
         display: inline-flex;
         margin-left: 4px;
-        font-size: $small;
-        color: $T3;
+        font-size: $medium;
 
         svg {
           margin-right: 0;
@@ -262,25 +267,30 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 28px;
+      width: 24px;
+      height: 24px;
       align-self: center;
-      margin-left: 12px;
+      margin-left: 10px;
       padding: 0;
       background-color: $A4;
       border-color: $A1;
-      border-radius: $radius;
+      border-radius: $radius-sm;
     }
   }
 
   //track
   &.#{$prefixCls}-tabs-track {
     display: inline-flex;
+    max-width: 100%;
+    border-radius: $radius;
 
     .#{$rcPrefixCls}-tabs-nav {
       height: 32px;
-      background-color: $A3;
-      border-radius: $radius;
+
+      .#{$rcPrefixCls}-tabs-nav-wrap {
+        padding: 0 4px;
+        background-color: $A3;
+      }
 
       .#{$rcPrefixCls}-tabs-nav-add {
         margin-right: $radius;
@@ -296,8 +306,8 @@
 
       .#{$rcPrefixCls}-tabs-tab {
         height: 24px;
-        margin: 4px;
-        padding: 0 8px;
+        margin: 4px 0;
+        padding: 0 10px;
         border-radius: 2px;
         transition: 0.3s;
 
@@ -330,12 +340,22 @@
       padding: 0;
     }
   }
+  &.#{$prefixCls}-tabs-editable-track {
+    border-radius: $radius 0 0 $radius;
+    .#{$rcPrefixCls}-tabs-nav {
+      border-radius: $radius;
+    }
+  }
+  &.component-tabs.#{$prefixCls}-tabs-track > .component-tabs-nav .component-tabs-nav-more, {
+    background-color: $A3;
+    border-radius: 0 $radius $radius 0;
+  }
 
   //card
   &.#{$prefixCls}-tabs-card > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab,
   &.#{$prefixCls}-tabs-card > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab {
     margin: 0;
-    padding: 0 12px;
+    padding: 0 10px;
     background: $A4;
     border: 1px solid $A1;
 

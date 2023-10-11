@@ -5,6 +5,9 @@
 */
 @import "../Styles/theme";
 
+.#{$prefixCls}-modal-close {
+  color: $T2;
+}
 .#{$prefixCls}-modal {
   color: $D1;
   font-size: $small;

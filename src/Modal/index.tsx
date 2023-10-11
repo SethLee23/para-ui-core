@@ -218,7 +218,7 @@ export const Modal: React.FC<ModalProps> = (props) => {
         const {okText, cancelText, okButtonProps, cancelButtonProps, confirmLoading = false} = props;
         const okBtn = (
             <Button variant="contained"
-                    size="medium"
+                    size="large"
                     loading={confirmLoading}
                     onClick={handleOk}
                     {...okButtonProps}
@@ -228,7 +228,7 @@ export const Modal: React.FC<ModalProps> = (props) => {
         );
         const cancelBtn = (
             showCancel && <Button variant="outlined"
-                                  size="medium"
+                                  size="large"
                                   onClick={handleCancel}
                                   {...cancelButtonProps}>
                 {cancelText ?? intl({id: 'cancel'})}

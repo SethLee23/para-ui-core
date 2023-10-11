@@ -73,4 +73,8 @@
       }
     }
   }
+
+  & .#{$prefixCls}-popconfirm-btn {
+    min-width: 54px;
+  }
 }
