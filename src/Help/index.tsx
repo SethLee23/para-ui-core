@@ -39,7 +39,7 @@ export interface HelpProps extends Omit<TooltipProps, 'children'> {
 
 //help
 const Help: FunctionComponent<HelpProps> = (props: HelpProps) => {
-    const {title = '', children, arrow = true, className, placement = 'top', ...restProps} = props;
+    const {title = '', children, arrow = true, className, placement = 'top-start', ...restProps} = props;
 
     return (
         <Tooltip title={title} arrow={arrow} placement={placement} {...restProps}>

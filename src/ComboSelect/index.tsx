@@ -781,8 +781,8 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = (props) => {
     const renderOverlay = () => {
         return (
             <div ref={popUpNodeRef as any} className={'comboselect-dropdown-wrapper'}>
-                {showSearch && renderSearch()}
-                <div style={setPopoverWH()} className={`${$prefixCls}-scrollbar-small`}>
+                <div style={setPopoverWH()} className={`${$prefixCls}-scrollbar-small dropdown-content`}>
+                    {showSearch && renderSearch()}
                     {mode === 'table' ? tableMemo : treeMemo}
                     {open && renderFullPath()}
                     {showPopoverActions && renderActions()}
