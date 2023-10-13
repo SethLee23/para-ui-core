@@ -30,10 +30,3 @@ import FeiShu from "@para-ui/icons/FeiShu";
 </Help>
 `;
 
-export const interactiveHelp = `
-import Help from '@para-ui/core/Help';
-
-<Help title={'帮助提示'} interactive leaveDelay={3000}/>
-`;
-
-
