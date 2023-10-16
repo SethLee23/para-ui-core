@@ -36,6 +36,10 @@
   transition: all 0.3s;
 }
 
+.#{$prefixCls}-drawer-resizing .#{$prefixCls}-drawer-content-wrapper{
+  transition: none;
+}
+
 .#{$prefixCls}-drawer-content-wrapper-hidden {
   display: none;
 }
@@ -75,6 +79,24 @@
   background: $A4;
   pointer-events: auto;
   position: relative;
+
+  .drawer-handle {
+    position: absolute;
+    z-index: 999;
+    user-select: none;
+
+    .drawer-handle-icon {
+      background: #2e65e6;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    &:hover .drawer-handle-icon{
+      opacity: 1;
+    }
+  }
 
   .drawer-content-body {
     display: flex;
@@ -135,6 +157,42 @@
       border-top: 1px solid $A2;
     }
   }
+}
+
+.#{$prefixCls}-drawer-left .drawer-handle,
+.#{$prefixCls}-drawer-right .drawer-handle {
+  top: 0;
+  width: 6px;
+  height: 100%;
+  cursor: e-resize;
+}
+
+.#{$prefixCls}-drawer-left .drawer-handle {
+  right: 0;
+  padding: 0 0 0 4px;
+}
+
+.#{$prefixCls}-drawer-right .drawer-handle {
+  left: 0;
+  padding: 0 4px 0 0;
+}
+
+.#{$prefixCls}-drawer-top .drawer-handle,
+.#{$prefixCls}-drawer-bottom .drawer-handle {
+  left: 0;
+  height: 6px;
+  width: 100%;
+  cursor: n-resize;
+}
+
+.#{$prefixCls}-drawer-top .drawer-handle {
+  bottom: 0;
+  padding: 4px 0 0 0;
+}
+
+.#{$prefixCls}-drawer-bottom .drawer-handle {
+  top: 0;
+  padding: 0 0 4px 0;
 }
 
 .panel-motion-enter-start,

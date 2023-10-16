@@ -6,7 +6,7 @@ import RadioGroup from 'src/RadioGroup';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import Badge from '../../components/badge';
-import {basicDrawer, drawerPlace, drawerWithTitle, drawerMultiLevel, drawerRenderDom} from './codeString';
+import {basicDrawer, drawerPlace, drawerWithTitle, drawerWithResize, drawerMultiLevel, drawerRenderDom} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -15,6 +15,7 @@ const ParaDrawer: FunctionComponent = () => {
     const [open, setOpen] = React.useState<boolean>(false);
     const [visible, setVisible] = React.useState<boolean>(false);
     const [vTitle, setVtitle] = React.useState<boolean>(false);
+    const [resizeShow, setResizeShow] = React.useState<boolean>(false);
     const [place, setPlace] = React.useState<any>('right');
     const [vDom, setVdom] = React.useState<boolean>(false);
     const [firstLevel, setFirstLevel] = React.useState(false);
@@ -91,6 +92,26 @@ const ParaDrawer: FunctionComponent = () => {
                     onCancel={onCloseWithTitle}
                     destroyOnClose={true}
                     // extra={<>操作栏</>}
+                >
+                    <section style={{padding: 24}}>
+                        <p>Some contents...</p>
+                        <p>Some contents...</p>
+                        <p>Some contents...</p>
+                    </section>
+                </Drawer>
+            </CodeBox>
+            <CodeBox code={drawerWithResize} title={'拖拽边线调整抽屉尺寸'}
+                description={'鼠标悬浮在抽屉边线时可通过拖拽调整抽屉尺寸，不保存拖拽效果。'}>
+                <Button onClick={() => setResizeShow(true)}>
+                    Open
+                </Button>
+                <Drawer
+                    onClose={() => setResizeShow(false)}
+                    open={resizeShow}
+                    title={'标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏'}
+                    onOk={() => setResizeShow(false)}
+                    onCancel={() => setResizeShow(false)}
+                    resizable
                 >
                     <section style={{padding: 24}}>
                         <p>Some contents...</p>
@@ -179,6 +200,7 @@ const ParaDrawer: FunctionComponent = () => {
                 <Drawer placement={place}
                     onClose={onCloseWithPlace}
                     open={visible}
+                    resizable
                 >
                     <section style={{padding: 24}}>
                         <p>Some contents...</p>
