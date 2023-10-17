@@ -107,49 +107,49 @@
 
   // 消息类型配色
   .msg-info {
-    background-color: $PT05;
-    color: $P1;
+    background-color: $NPT05;
+    color: $NP1;
 
     .msg-close {
-      color: $P1;
+      color: $NP1;
       &:hover {
-        background-color: $P2;
+        background-color: $NP2;
       }
     }
   }
 
   .msg-warn {
-    background-color: $FT05;
-    color: $F1;
+    background-color: $NFT05;
+    color: $NF1;
 
     .msg-close {
-      color: $F1;
+      color: $NF1;
       &:hover {
-        background-color: $F2;
+        background-color: $NF2;
       }
     }
   }
 
   .msg-error {
-    background-color: $GT05;
-    color: $G1;
+    background-color: $NGT05;
+    color: $NG1;
 
     .msg-close {
-      color: $G1;
+      color: $NG1;
       &:hover {
-        background-color: $G2;
+        background-color: $NG2;
       }
     }
   }
 
   .msg-success {
-    background-color: $ET05;
-    color: $E1;
+    background-color: $NET05;
+    color: $NE1;
 
     .msg-close {
-      color: $E1;
+      color: $NE1;
       &:hover {
-        background-color: $E2;
+        background-color: $NE2;
       }
     }
   }

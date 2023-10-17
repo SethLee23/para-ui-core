@@ -8,7 +8,7 @@
 .#{$prefixCls}-pagination {
   font-family: $font-family;
   font-size: 14px;
-  color: $T1;
+  color: $NT1;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -50,7 +50,7 @@
   & > .pagination-content {
     border-radius: $radius;
     height: 32px;
-    background-color: $A4;
+    background-color: $NA4;
 
     & > .left-page, & > .right-page {
       display: inline-block;
@@ -68,14 +68,14 @@
           cursor: not-allowed;
 
           & > svg {
-            color: $T3;
+            color: $NT3;
           }
 
           &:hover {
-            background-color: $A4;
+            background-color: $NA4;
 
             & > svg {
-              color: $T3;
+              color: $NT3;
             }
           }
         }
@@ -85,16 +85,16 @@
         }
 
         &:hover {
-          background-color: $A3;
+          background-color: $NA3;
 
           & > svg {
-            color: $PT8;
+            color: $NPT8;
           }
         }
 
         & > svg {
           font-size: 16px;
-          color: $T2;
+          color: $NT2;
         }
       }
     }
@@ -141,7 +141,7 @@
             svg {
               display: inline-block;
               vertical-align: middle;
-              color: $PT8;
+              color: $NPT8;
             }
 
             span {
@@ -151,19 +151,19 @@
         }
 
         &:hover {
-          background-color: $A3;
-          color: $PT8;
+          background-color: $NA3;
+          color: $NPT8;
         }
 
         &.#{$rcPrefixCls}-pagination-item-active {
-          color: $P1;
+          color: $NP1;
           border: 1px solid;
-          border-color: $P1;
+          border-color: $NP1;
           line-height: 30px;
 
           &:hover {
-            background: $A4;
-            border-color: $PT8;
+            background: $NA4;
+            border-color: $NPT8;
           }
         }
       }
@@ -202,7 +202,7 @@
     align-items: center;
 
     & > span {
-      color: $T2;
+      color: $NT2;
     }
 
     & > .skip-page-text-field {

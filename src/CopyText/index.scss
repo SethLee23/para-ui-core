@@ -13,24 +13,24 @@
 
     &.copy-text-icon-check {
       svg {
-        color: $E1;
+        color: $NE1;
       }
 
       &:hover {
         svg {
-          color: $E1;
+          color: $NE1;
         }
       }
     }
 
     &:hover {
       svg {
-        color: $PT8;
+        color: $NPT8;
       }
     }
 
     svg {
-      color: $T2;
+      color: $NT2;
       font-size: 18px;
     }
   }
@@ -61,7 +61,7 @@
 
     & > .content {
       font-size: 14px;
-      color: $T1;
+      color: $NT1;
       margin-right: 10px;
       line-height: 1.43;
     }
@@ -70,7 +70,7 @@
       @include copyTextIcon;
 
       svg {
-        color: $P1;
+        color: $NP1;
       }
     }
   }

@@ -6,8 +6,8 @@
   padding: 0;
   font-weight: 700;
   font-size: $small;
-  background-color: $A3;
-  border-bottom: 1px solid $A2;
+  background-color: $NA3;
+  border-bottom: 1px solid $NA2;
   height: 100%;
 
   &.th-element-draggable {
@@ -23,7 +23,7 @@
   }
 
   &:hover {
-    background-color: $PT05;
+    background-color: $NPT05;
   }
 
   &.table-operate {
@@ -47,7 +47,7 @@
 
   &:hover {
     & > .th-element-draggable-box {
-      background-color: $PT2;
+      background-color: $NPT2;
       cursor: ew-resize;
     }
   }

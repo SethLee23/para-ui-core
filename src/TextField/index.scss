@@ -10,20 +10,20 @@
   & > .text-field-content {
     border: 1px solid;
     border-radius: $radius;
-    border-color: $A1;
+    border-color: $NA1;
     display: flex;
     width: 100%;
     position: relative;
-    background-color: $A4;
+    background-color: $NA4;
 
     &:hover {
-      border-color: $PT8;
+      border-color: $NPT8;
     }
 
     & > .text-field-content-before {
-      color: $T2;
+      color: $NT2;
       padding: 0 10px;
-      //border-right: 1px solid $A1;
+      //border-right: 1px solid $NA1;
       //background-color: $B8;
       border-bottom-left-radius: $radius;
       border-top-left-radius: $radius;
@@ -37,12 +37,12 @@
         content: "";
         right: 0;
         width: 1px;
-        background-color: $A1;
+        background-color: $NA1;
       }
 
       & svg {
         font-size: 18px;
-        color: $T2;
+        color: $NT2;
       }
     }
 
@@ -66,13 +66,13 @@
         display: none;
 
         & svg {
-          color: $T3;
+          color: $NT3;
           font-size: 16px;
         }
 
         &:hover {
           & svg {
-            color: $P1;
+            color: $NP1;
           }
         }
       }
@@ -83,20 +83,20 @@
         align-items: center;
         margin-right: 10px;
         cursor: pointer;
-        color: $T1;
+        color: $NT1;
         position: relative;
         z-index: 1;
 
         &.right-icon-password {
           &:hover {
             & svg {
-              color: $P1;
+              color: $NP1;
             }
           }
         }
 
         & svg {
-          color: $T2;
+          color: $NT2;
           font-size: 18px;
         }
       }
@@ -106,7 +106,7 @@
         height: 100%;
         align-items: center;
         margin-right: 10px;
-        color: $T2;
+        color: $NT2;
       }
 
       & > .text-field-content-within-input {
@@ -136,7 +136,7 @@
 
         & > input, & > textarea {
           font-size: $small;
-          color: $T1;
+          color: $NT1;
           border: 0;
           border-radius: $radius;
           background: transparent;
@@ -161,7 +161,7 @@
           top: 0;
           height: 100%;
           padding: 0 10px;
-          color: $T3;
+          color: $NT3;
           cursor: text;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -171,16 +171,16 @@
 
           & > .text-field-required {
             margin-left: 2px;
-            color: $G1;
+            color: $NG1;
           }
         }
       }
     }
 
     & > .text-field-content-after {
-      color: $T2;
+      color: $NT2;
       padding: 0 10px;
-      //border-left: 1px solid $A1;
+      //border-left: 1px solid $NA1;
       //background-color: $B8;
       border-bottom-right-radius: $radius;
       border-top-right-radius: $radius;
@@ -194,12 +194,12 @@
         content: "";
         left: 0;
         width: 1px;
-        background-color: $A1;
+        background-color: $NA1;
       }
 
       & svg {
         font-size: 18px;
-        color: $T2;
+        color: $NT2;
       }
     }
   }
@@ -240,10 +240,10 @@
   // 禁用
   &.#{$prefixCls}-text-field-disabled {
     & > .text-field-content {
-      background-color: $A3;
+      background-color: $NA3;
 
       &:hover {
-        border-color: $A1;
+        border-color: $NA1;
       }
 
       & > .text-field-content-before {
@@ -283,10 +283,10 @@
   // 错误样式
   &.#{$prefixCls}-text-field-error {
     & > .text-field-content {
-      border-color: $G1 !important;
+      border-color: $NG1 !important;
 
       &:hover {
-        border-color: $G1;
+        border-color: $NG1;
       }
     }
   }
@@ -294,10 +294,10 @@
   // 超出长度限制
   &.#{$prefixCls}-text-field-limit {
     & > .text-field-content {
-      border-color: $G1 !important;
+      border-color: $NG1 !important;
 
       &:hover {
-        border-color: $G1 !important;
+        border-color: $NG1 !important;
       }
     }
   }
@@ -318,7 +318,7 @@
   // 得到焦点样式
   &.#{$prefixCls}-text-field-focus {
     & > .text-field-content {
-      border-color: $P1;
+      border-color: $NP1;
     }
   }
 
@@ -463,19 +463,19 @@
       & > .text-field-select-content-item {
         display: flex;
         cursor: pointer;
-        color: $T1;
+        color: $NT1;
         padding: 0 10px;
         line-height: $dropdownItemHeight;
 
         &:hover {
-          background-color: $A3;
-          //color: $PT8;
+          background-color: $NA3;
+          //color: $NPT8;
         }
 
         // keydown
         &.text-field-select-content-item-keydown {
-          background-color: $A3;
-          color: $P1;
+          background-color: $NA3;
+          color: $NP1;
         }
       }
 

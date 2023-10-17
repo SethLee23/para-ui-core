@@ -25,7 +25,7 @@
     position: absolute;
     right: 0;
     left: 0;
-    border-bottom: 1px solid $A1;
+    border-bottom: 1px solid $NA1;
     content: '';
   }
 
@@ -419,7 +419,7 @@
     overflow-y: auto;
     text-align: left;
     list-style-type: none;
-    background-color: $A4;
+    background-color: $NA4;
     background-clip: padding-box;
     border-radius: $radius;
     outline: none;
@@ -433,7 +433,7 @@
     margin: 0;
     padding: 7px 12px;
     overflow: hidden;
-    color: $T1;
+    color: $NT1;
     font-weight: normal;
     font-size: $small;
     line-height: 30px;
@@ -451,7 +451,7 @@
         display: inline-flex;
         margin-left: 4px;
         font-size: $small;
-        color: $T3;
+        color: $NT3;
 
         svg {
           color: inherit;
@@ -470,7 +470,7 @@
     flex: none;
     margin-left: 12px;
     margin-top: 2px;
-    color: $T2;
+    color: $NT2;
     background: transparent;
     border: 0;
     cursor: pointer;
@@ -482,16 +482,16 @@
   }
 
   .#{$rcPrefixCls}-tabs-dropdown-menu-item-remove:hover {
-    color: $PT8;
+    color: $NPT8;
   }
 
   .#{$rcPrefixCls}-tabs-dropdown-menu-item:hover {
-    background: $A3;
+    background: $NA3;
   }
 
   .#{$rcPrefixCls}-tabs-dropdown-menu-item-disabled,
   .#{$rcPrefixCls}-tabs-dropdown-menu-item-disabled:hover {
-    color: $T3;
+    color: $NT3;
     background: transparent;
     cursor: not-allowed;
   }

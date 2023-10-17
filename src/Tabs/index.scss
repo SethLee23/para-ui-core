@@ -8,11 +8,11 @@
 @import './position';
 
 .#{$prefixCls}-tabs {
-  color: $T1;
+  color: $NT1;
   font-size: $small;
   line-height: 1.5715;
   display: flex;
-  background-color: $A4;
+  background-color: $NA4;
   overflow: hidden;
   flex-shrink: 0;
 
@@ -79,7 +79,7 @@
     border: 0;
     &:hover {
       svg {
-        color: $P1;
+        color: $NP1;
         transition: all 0.3s;
       }
     }
@@ -87,7 +87,7 @@
     svg {
       font-size: $large;
       vertical-align: top;
-      color: $T1;
+      color: $NT1;
     }
   }
 
@@ -107,9 +107,9 @@
     min-width: 40px;
     margin-left: 2px;
     padding: 0 8px;
-    background-color: $A4;
-    border: 1px solid $A1;
-    color: $T1;
+    background-color: $NA4;
+    border: 1px solid $NA1;
+    color: $NT1;
     outline: none;
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
@@ -121,8 +121,8 @@
 
   &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add:hover,
   &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add:hover {
-    color: $PT8;
-    border: 1px solid $PT8;
+    color: $NPT8;
+    border: 1px solid $NPT8;
   }
 
   .#{$rcPrefixCls}-tabs-extra-content {
@@ -136,7 +136,7 @@
 
   .#{$rcPrefixCls}-tabs-ink-bar {
     position: absolute;
-    background: $P1;
+    background: $NP1;
     pointer-events: none;
   }
 
@@ -154,7 +154,7 @@
     cursor: pointer;
 
     &:hover {
-      color: $PT8;
+      color: $NPT8;
     }
   }
 
@@ -189,7 +189,7 @@
     flex: none;
     margin-right: -4px;
     margin-left: 4px;
-    color: $T2;
+    color: $NT2;
     font-size: $small;
     background: transparent;
     border: none;
@@ -198,7 +198,7 @@
     transition: all 0.3s;
 
     &:hover {
-      color: $PT8;
+      color: $NPT8;
     }
 
     svg {
@@ -212,7 +212,7 @@
   }
 
   .#{$rcPrefixCls}-tabs-tab.#{$rcPrefixCls}-tabs-tab-active {
-    color: $P1;
+    color: $NP1;
     font-weight: $normal;
     text-shadow: 0 0 0.25px currentcolor;
 
@@ -222,7 +222,7 @@
   }
 
   .#{$rcPrefixCls}-tabs-tab.#{$rcPrefixCls}-tabs-tab-disabled {
-    color: $T3;
+    color: $NT3;
     cursor: not-allowed;
   }
 
@@ -272,8 +272,8 @@
       align-self: center;
       margin-left: 10px;
       padding: 0;
-      background-color: $A4;
-      border-color: $A1;
+      background-color: $NA4;
+      border-color: $NA1;
       border-radius: $radius-sm;
     }
   }
@@ -289,7 +289,7 @@
 
       .#{$rcPrefixCls}-tabs-nav-wrap {
         padding: 0 4px;
-        background-color: $A3;
+        background-color: $NA3;
       }
 
       .#{$rcPrefixCls}-tabs-nav-add {
@@ -312,9 +312,9 @@
         transition: 0.3s;
 
         &.#{$rcPrefixCls}-tabs-tab-active {
-          color: $P1;
+          color: $NP1;
           text-shadow: none;
-          background-color: $A4;
+          background-color: $NA4;
           font-weight: $normal;
         }
       }
@@ -347,7 +347,7 @@
     }
   }
   &.component-tabs.#{$prefixCls}-tabs-track > .component-tabs-nav .component-tabs-nav-more, {
-    background-color: $A3;
+    background-color: $NA3;
     border-radius: 0 $radius $radius 0;
   }
 
@@ -356,8 +356,8 @@
   &.#{$prefixCls}-tabs-card > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab {
     margin: 0;
     padding: 0 10px;
-    background: $A4;
-    border: 1px solid $A1;
+    background: $NA4;
+    border: 1px solid $NA1;
 
     .#{$rcPrefixCls}-tabs-tab-remove {
       margin-left: 8px;
@@ -367,7 +367,7 @@
 
   &.#{$prefixCls}-tabs-card > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active,
   &.#{$prefixCls}-tabs-card > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab-active {
-    color: $P1;
+    color: $NP1;
   }
 
   &.#{$prefixCls}-tabs-card > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-ink-bar,
@@ -416,7 +416,7 @@
     > div
     > .#{$rcPrefixCls}-tabs-nav
     .#{$rcPrefixCls}-tabs-tab-active {
-    border-bottom-color: $A1;
+    border-bottom-color: $NA1;
   }
 
   &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-bottom
@@ -426,7 +426,7 @@
     > div
     > .#{$rcPrefixCls}-tabs-nav
     .#{$rcPrefixCls}-tabs-tab-active {
-    border-top-color: $A1;
+    border-top-color: $NA1;
   }
 
   &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-left
@@ -469,7 +469,7 @@
     > div
     > .#{$rcPrefixCls}-tabs-nav
     .#{$rcPrefixCls}-tabs-tab-active {
-    border-right-color: $A1;
+    border-right-color: $NA1;
   }
 
   &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-right
@@ -479,7 +479,7 @@
     > div
     > .#{$rcPrefixCls}-tabs-nav
     .#{$rcPrefixCls}-tabs-tab-active {
-    border-left-color: $A1;
+    border-left-color: $NA1;
   }
 
   &.#{$prefixCls}-tabs-card.#{$rcPrefixCls}-tabs-right {
@@ -509,7 +509,7 @@
 
         &.#{$rcPrefixCls}-tabs-tab-active {
           border-radius: 4px 4px 0 0;
-          background-color: $A3;
+          background-color: $NA3;
         }
       }
     }
@@ -517,7 +517,7 @@
     .#{$rcPrefixCls}-tabs-content {
       margin-top: -16px;
       padding: 16px;
-      background-color: $A3;
+      background-color: $NA3;
       border-radius: 0 0 4px 4px;
     }
   }

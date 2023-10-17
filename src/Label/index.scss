@@ -9,7 +9,7 @@
   font-family: $font-family;
   font-size: $small;
   font-weight: $normal;
-  color: $T2;
+  color: $NT2;
   margin-bottom: 4px;
   display: inline-block;
   line-height: 1.43;
@@ -17,7 +17,7 @@
 
   & > .label-required {
     margin-left: 2px;
-    color: $G1;
+    color: $NG1;
   }
 
   & > .#{$prefixCls}-help {
@@ -25,7 +25,7 @@
     margin-left: 4px;
 
     & svg {
-      //color: $T3;
+      //color: $NT3;
       vertical-align: top;
       position: relative;
       top: 2px;
@@ -35,7 +35,7 @@
   // 下划线且有值
   &.#{$prefixCls}-label-line {
     &.#{$prefixCls}-label-tooltip {
-      border-bottom: 1px dashed $T3;
+      border-bottom: 1px dashed $NT3;
       padding-bottom: 2px;
     }
   }

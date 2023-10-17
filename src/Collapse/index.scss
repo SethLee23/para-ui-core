@@ -5,7 +5,7 @@
   font-size: $small;
   font-weight: $normal;
   background-color: white;
-  border-bottom: 1px solid $A2;
+  border-bottom: 1px solid $NA2;
 
   .collapse-motion-collapse {
     overflow: hidden;
@@ -13,13 +13,13 @@
   }
 
   & > .#{$rcPrefixCls}-collapse-item {
-    border-top: 1px solid $A2;
+    border-top: 1px solid $NA2;
 
     & > .#{$rcPrefixCls}-collapse-header {
       display: flex;
       align-items: center;
       padding: 10px 20px;
-      color: $T1;
+      color: $NT1;
       cursor: pointer;
       font-weight: 700;
 
@@ -28,12 +28,12 @@
         margin-right: 8px;
 
         & svg {
-          color: $T1;
+          color: $NT1;
         }
 
         & .collapse-expand-svg {
           transition: all 0.3s, visibility 0s;
-          color: $T1;
+          color: $NT1;
         }
       }
 
@@ -42,7 +42,7 @@
         margin-left: auto;
 
         & svg {
-          color: $T1;
+          color: $NT1;
         }
       }
     }
@@ -54,7 +54,7 @@
 
       & > .#{$rcPrefixCls}-collapse-content-box {
         padding: 0 20px 10px;
-        color: $T1;
+        color: $NT1;
         font-size: $small;
       }
     }
@@ -93,23 +93,23 @@
   & > .#{$rcPrefixCls}-collapse-item-disabled {
 
     & > .#{$rcPrefixCls}-collapse-header {
-      color: $T1;
+      color: $NT1;
       cursor: not-allowed;
-      background-color: $A3;
+      background-color: $NA3;
 
       & > .collapse-svg-box {
         & svg {
-          color: $T1;
+          color: $NT1;
         }
 
         & .collapse-expand-svg {
-          color: $T1;
+          color: $NT1;
         }
       }
 
       & > .#{$rcPrefixCls}-collapse-extra {
         & svg {
-          color: $T1;
+          color: $NT1;
         }
       }
     }
