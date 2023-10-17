@@ -76,6 +76,7 @@ export interface IconButtonProps extends React.ButtonHTMLAttributes<any> {
     [name: string]: any;
 }
 
+
 //按钮
 const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
     const {
@@ -260,6 +261,7 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
                 title={generateTooltipTitle()}>
                 {disabled ?
                     <span className={`${$prefixCls}-button--disabled`}>{renderIconButton()}</span> : renderIconButton()}
+                    {}
             </Tooltip>
             : renderIconButton()
     );

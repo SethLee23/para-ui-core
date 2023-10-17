@@ -317,6 +317,7 @@ const SelectorLocal: FunctionComponent = () => {
     return (
         <CodeBox
             code={SelectorLocalAllDemo}
+            components={{useState,Selector,Confirm,ToggleButtonGroup,Delay}}
             title={'本地数据集合'}
             description={
                 <div>

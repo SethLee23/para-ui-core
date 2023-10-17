@@ -58,31 +58,31 @@ const ParaToggleButton: FunctionComponent = () => {
     return (
         <div className={'paraui-toggleButton-demo'}>
             <Title name={'切换按钮'}>代码演示</Title>
-            <CodeBox code={basicToggleBtn} title={'基本'} description={'最简单的切换按钮。'}>
+            <CodeBox components={{ToggleButton,ToggleButtonGroup}} code={basicToggleBtn} title={'基本'} description={'最简单的切换按钮。'}>
                 <ToggleButton selected={selected}
                               value={'toggle button'}
                               onClick={handleClick}>
                     点击切换
                 </ToggleButton>
             </CodeBox>
-            <CodeBox code={selectedToggleBtn} title={'默认选中'} description={'添加 selected 属性即可选中。'}>
+            <CodeBox components={{ToggleButton,ToggleButtonGroup}} code={selectedToggleBtn} title={'默认选中'} description={'添加 selected 属性即可选中。'}>
                 <ToggleButton selected>
                     selected
                 </ToggleButton>
             </CodeBox>
-            <CodeBox code={disabledToggleBtn} title={'不可用'} description={'添加 disabled 属性即可处于不可用状态。'}>
+            <CodeBox components={{ToggleButton}} code={disabledToggleBtn} title={'不可用'} description={'添加 disabled 属性即可处于不可用状态。'}>
                 <ToggleButton disabled>
                     disabled
                 </ToggleButton>
             </CodeBox>
-            <CodeBox code={toggleBtnGroup} title={'切换按钮组'} description={'提供方便使用的切换按钮组'}>
+            <CodeBox components={{ToggleButton,ToggleButtonGroup}} code={toggleBtnGroup} title={'切换按钮组'} description={'提供方便使用的切换按钮组'}>
                 <ToggleButtonGroup
                     data={data}
                     value={value}
                     onChange={handleChange}
                 />
             </CodeBox>
-            <CodeBox code={exclusiveToggleBtnGroup} title={'切换按钮组（互斥）'} description={'互斥的切换按钮组'}>
+            <CodeBox components={{ToggleButtonGroup}} code={exclusiveToggleBtnGroup} title={'切换按钮组（互斥）'} description={'互斥的切换按钮组'}>
                 <ToggleButtonGroup
                     data={data}
                     value={valueE}
@@ -90,7 +90,7 @@ const ParaToggleButton: FunctionComponent = () => {
                     onChange={handleExclusiveChange}
                 />
             </CodeBox>
-            <CodeBox code={exclusiveTextBtnGroup} title={'文字类型（互斥）'} description={'文字类型切换按钮组，默认互斥且当前选中项不可切换'}>
+            <CodeBox components={{ToggleButtonGroup}} code={exclusiveTextBtnGroup} title={'文字类型（互斥）'} description={'文字类型切换按钮组，默认互斥且当前选中项不可切换'}>
                 <ToggleButtonGroup
                     data={data}
                     value={valueE}

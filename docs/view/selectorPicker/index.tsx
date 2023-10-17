@@ -175,7 +175,7 @@ const ParaSelectorPicker: FunctionComponent = () => {
     return (
         <div className={`paraui-selector-picker ${$prefixCls}-form`}>
             <Title name={'下拉选择器'}>代码演示</Title>
-            <CodeBox code={basicPicker} title={'基本'} description={
+            <CodeBox components={{ButtonGroup,useState,SelectorPicker}} code={basicPicker} title={'基本'} description={
                 <div>
                     <p>最基本用法。</p>
                     <p>下拉浮层具体看选择器组件。</p>
@@ -495,7 +495,7 @@ const ParaSelectorPicker: FunctionComponent = () => {
                     />
                 </div>
             </CodeBox>
-            <CodeBox code={controlPicker} title={'受控选择器'} description={
+            <CodeBox components={{ButtonGroup,useState,SelectorPicker}} code={controlPicker} title={'受控选择器'} description={
                 <div>
                     <p>可控的下拉选择器。</p>
                     <p>下拉浮层具体看选择器组件。</p>

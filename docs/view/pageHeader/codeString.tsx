@@ -138,7 +138,9 @@ const clickUserMenu = (val: any, item: any) => {
     setUserSelect(val)
 }
 
-<div className="page-header-box">
+return(
+    <>
+    <div className="page-header-box">
     <PageHeader
         leftRender={'当前菜单'}
         menuListProps={{
@@ -249,4 +251,8 @@ const clickUserMenu = (val: any, item: any) => {
         }
     />
 </div>
+</>
+)
+
+
 `;

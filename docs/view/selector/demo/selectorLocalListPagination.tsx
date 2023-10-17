@@ -149,6 +149,7 @@ const SelectorLocalListPagination: FunctionComponent = () => {
     return (
         <CodeBox
             code={SelectorLocalListPaginationDemo}
+            components={{Selector,useState}}
             title={'本地数据平铺分页'}
             description={
                 <div>

@@ -103,6 +103,7 @@ const ParaDynamicMultiBox: FunctionComponent = () => {
         <div className={'dynamic-multi-box'}>
             <Title name={'动态多值框'}>代码演示</Title>
             <CodeBox
+                components={{DynamicMultiBox,useState,ArrowRight,React}}
                 code={basicDynamicMultiBox}
                 title={'基本用法'}
                 description={'新增，删除，自定义禁用表单，隐藏/显示删除按钮，自定义列之间icon'}
@@ -126,6 +127,9 @@ const ParaDynamicMultiBox: FunctionComponent = () => {
                 code={basicDynamicMultiBox2}
                 title={'其他功能用法'}
                 description={'拖拽排序，筛选组件'}
+                components={{
+                    DynamicMultiBox,useState,ArrowRight
+                }}
             >
                 <div style={{width: '100%'}}>
                     <DynamicMultiBox

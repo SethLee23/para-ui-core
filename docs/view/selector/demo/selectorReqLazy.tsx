@@ -177,6 +177,7 @@ const SelectorReqLazy: FunctionComponent = () => {
     return (
         <CodeBox
             code={SelectorReqLazyDemo}
+            components={{Selector,Confirm,ToggleButtonGroup,useState,Delay}}
             title={'远程数据懒加载不分页'}
             description={
                 <div>

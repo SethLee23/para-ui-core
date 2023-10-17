@@ -74,6 +74,7 @@ const ParaRadio: FunctionComponent = () => {
             <Title name={'单选框'}>代码演示</Title>
             <CodeBox
                 code={basicRadio}
+                components={{AutoTips,useState,Radio,RadioGroup}}
                 title={'基本'}
                 description={'最简单的用法。'}
             >
@@ -101,6 +102,7 @@ const ParaRadio: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={basicRadioGroup}
+                components={{AutoTips,useState,Radio,RadioGroup,ButtonGroup}}
                 title={'单选框组'}
                 description={'单选框组。'}
             >

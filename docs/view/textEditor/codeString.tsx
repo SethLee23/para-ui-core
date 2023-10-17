@@ -29,6 +29,7 @@ export const excludeControltEditor = `
 import TextEditor,{TextEditorRef} from '@para-ui/core/TextEditor';
 
 const ref = useRef<TextEditorRef>(null)
+const [value, setValue] = useState<string>('<p>hellow</p>')
 
 useEffect(() => {
     console.log('ref',ref.current)
@@ -60,6 +61,7 @@ export const unControltEditor = `
 import TextEditor,{TextEditorRef} from '@para-ui/core/TextEditor';
 
 const ref = useRef<TextEditorRef>(null)
+const [value, setValue] = useState<string>('<p>hellow</p>');
 
 useEffect(() => {
     console.log('ref',ref.current)
@@ -88,6 +90,8 @@ return (
 
 export const uploadImgEditor = `
 import TextEditor,{UpLoadImgConfig,UpLoadVideoConfig} from '@para-ui/core/TextEditor';
+
+const [value, setValue] = useState<string>('<p>hellow</p>');
 
 const uploadImage:Partial<UpLoadImgConfig> = {
     server:'/api/xxxxx',

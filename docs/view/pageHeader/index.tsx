@@ -166,6 +166,7 @@ const ParaPageHeader: FunctionComponent = () => {
             <Title name={'页头'}>代码演示</Title>
             <CodeBox
                 code={basicPageHeader}
+                components={{PageHeader,InfoCircle,LanguageChinese,LanguageEnglish,Application,Quit,Voice,useState,ArrowRightFull}}
                 title={'基本'}
                 description={'基本。'}
             >
