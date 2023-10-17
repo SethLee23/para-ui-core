@@ -7,12 +7,12 @@
 
 .#{$prefixCls}-toggle-button {
     &.#{$prefixCls}-button-text {
-        color: $T1;
+        color: $NT1;
         &:hover {
-            color: $P1;
+            color: $NP1;
 
             &[disabled] {
-                color: $T1;
+                color: $NT1;
             }
         }
     }
@@ -29,25 +29,25 @@
     }
 
     &.#{$prefixCls}-toggle-button-selected {
-        border-color: $P1;
-        color: $P1;
+        border-color: $NP1;
+        color: $NP1;
 
         &:hover {
-            border-color: $P1;
-            color: $P1;
+            border-color: $NP1;
+            color: $NP1;
         }
 
         &[disabled] {
-            color: $T1;
-            background-color: $A3;
-            border: 1px solid $A1;
+            color: $NT1;
+            background-color: $NA3;
+            border: 1px solid $NA1;
 
             &:hover {
-                background-color: $A3;
+                background-color: $NA3;
             }
 
             &::before {
-                border-color: $T1;
+                border-color: $NT1;
                 border-top-color: transparent;
                 border-left-color: transparent;
             }
@@ -58,7 +58,7 @@
             position: absolute;
             bottom: 0;
             right: 0;
-            border: 8px solid $P1;
+            border: 8px solid $NP1;
             border-top-color: transparent;
             border-left-color: transparent;
         }
@@ -70,7 +70,7 @@
             right: 2px;
             width: 3px;
             height: 6px;
-            border: 2px solid $A4;
+            border: 2px solid $NA4;
             border-top: 0;
             border-left: 0;
             border-radius: 2px;
@@ -79,12 +79,12 @@
     }
 
     &-disabled#{&} {
-        color: $T1;
+        color: $NT1;
         // pointer-events: auto;
         // cursor: not-allowed;
 
         &:hover {
-            color: $T1;
+            color: $NT1;
         }
     }
 
@@ -127,7 +127,7 @@
             padding: 0 16px;
 
             &[disabled] {
-                color: $T1;
+                color: $NT1;
                 background-color: transparent;
                 border: 0;
             }
@@ -140,20 +140,20 @@
                 content: "";
                 width: 1px;
                 height: 14px;
-                background-color: $A1;
+                background-color: $NA1;
             }
 
             &-selected {
-                color: $P1;
+                color: $NP1;
                 border: 0;
                 font-weight: $bold;
 
                 &:hover {
-                    color: $P1;
+                    color: $NP1;
                 }
 
                 &[disabled] {
-                    color: $T1;
+                    color: $NT1;
                     background-color: transparent;
                     border: 0;
 
@@ -174,7 +174,7 @@
                     content: "";
                     width: 1px;
                     height: 14px;
-                    background-color: $A1;
+                    background-color: $NA1;
                     border: 0;
                 }
 

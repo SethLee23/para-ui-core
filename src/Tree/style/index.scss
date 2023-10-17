@@ -36,11 +36,11 @@ $select-tree-prefix-cls: $prefixCls + "-select-tree";
 
     //加载更多
     .#{$tree-node-prefix-cls}-more-wrapper {
-      color: $P1;
+      color: $NP1;
     }
 
     .#{$tree-prefix-cls} &--active {
-      background-color: $A3 !important;
+      background-color: $NA3 !important;
       border-radius: $radius !important;
 
       .sector-anchor {
@@ -77,20 +77,20 @@ $select-tree-prefix-cls: $prefixCls + "-select-tree";
         top: 0;
         width: 1px;
         height: 14px;
-        background-color: $A3;
+        background-color: $NA3;
         pointer-events: none;
       }
 
       svg {
-        color: $P1;
+        color: $NP1;
         &:hover {
-          background: $D3;
+          background: $ND3;
         }
       }
 
       &--active.sector-anchor {
         svg {
-          color: $P1;
+          color: $NP1;
         }
       }
     }
@@ -115,7 +115,7 @@ $select-tree-prefix-cls: $prefixCls + "-select-tree";
       display: none !important;
 
       &-checked + .#{$prefixCls}-tree-node-content-wrapper {
-        color: $P1;
+        color: $NP1;
       }
     }
 

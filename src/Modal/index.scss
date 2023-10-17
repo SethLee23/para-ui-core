@@ -6,10 +6,10 @@
 @import "../Styles/theme";
 
 .#{$prefixCls}-modal-close {
-  color: $T2;
+  color: $NT2;
 }
 .#{$prefixCls}-modal {
-  color: $D1;
+  color: $ND1;
   font-size: $small;
   line-height: 1.5715;
   pointer-events: none;
@@ -96,7 +96,7 @@
   // 无遮罩
   &.#{$prefixCls}-modal-without-mask {
     .#{$prefixCls}-modal-content{
-      box-shadow: 0 2px 8px 0 $A2;
+      box-shadow: 0 2px 8px 0 $NA2;
     }
   }
 
@@ -105,7 +105,7 @@
     height: 50px;
     padding: 15px 20px;
     font-size: $small;
-    color: $T1;
+    color: $NT1;
     font-weight: $bold;
     line-height: 20px;
     overflow-wrap: break-word;

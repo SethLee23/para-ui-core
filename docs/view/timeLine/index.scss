@@ -19,7 +19,7 @@
         }
 
         & .collapse-svg-box {
-          color: $T1;
+          color: $NT1;
           margin-right: 0;
         }
         &:hover {
@@ -29,17 +29,17 @@
           }
           & > .collapse-svg-box {
             &:hover {
-              background-color: $A2;
+              background-color: $NA2;
             }
           }
 
           & .title-link:hover {
-            color: $PT8;
+            color: $NPT8;
           }
 
           &::after {
             position: absolute;
-            background-color: $A3;
+            background-color: $NA3;
             content: "";
             width: 100%;
             height: calc(100% + 4px);

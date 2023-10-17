@@ -16,8 +16,8 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
   width: 100%;
   display: inline-flex;
   align-items: center;
-  background: $A4;
-  border: 1px solid $A1;
+  background: $NA4;
+  border: 1px solid $NA1;
   border-radius: $radius;
   transition: border 0.3s, box-shadow 0.3s;
 
@@ -31,19 +31,19 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
 
   & {
     &-disabled {
-      background: $A3;
-      border-color: $A1;
+      background: $NA3;
+      border-color: $NA1;
       cursor: not-allowed;
 
       &:hover {
-        border-color: $A1;
+        border-color: $NA1;
       }
     }
   }
 
   & {
     &-disabled &-suffix {
-      color: $T2;
+      color: $NT2;
     }
   }
 
@@ -110,7 +110,7 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
   &-suffix {
     align-self: center;
     margin-left: 4px;
-    color: $T2;
+    color: $NT2;
     line-height: 1;
     pointer-events: none;
 
@@ -128,9 +128,9 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
     position: absolute;
     top: 50%;
     right: 0;
-    color: $T3;
+    color: $NT3;
     line-height: 1;
-    background: $A4;
+    background: $NA4;
     transform: translateY(-50%);
     cursor: pointer;
     opacity: 0;
@@ -146,7 +146,7 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
     }
 
     &:hover {
-      color: $T2;
+      color: $NT2;
     }
   }
 
@@ -155,7 +155,7 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
     display: inline-block;
     width: 1em;
     height: 16px;
-    color: $T2;
+    color: $NT2;
     font-size: $medium;
     vertical-align: top;
     cursor: default;
@@ -166,7 +166,7 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
     }
 
     .#{$picker-prefix-cls}-focused & {
-      color: $T2;
+      color: $NT2;
 
       svg {
         color: inherit;
@@ -201,7 +201,7 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
       bottom: -1px;
       height: 2px;
       margin-left: 11px;
-      background: $P1;
+      background: $NP1;
       opacity: 0;
       transition: all 0.3s ease-out;
       pointer-events: none;
@@ -300,7 +300,7 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
     flex-direction: column;
     min-width: 120px;
     max-width: 200px;
-    border-right: 1px solid $A2;
+    border-right: 1px solid $NA2;
     ul {
       padding: 10px;
       box-sizing: border-box;
@@ -326,7 +326,7 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
       display: flex;
 
       > .#{$picker-prefix-cls}-presets {
-        border-right: 1px solid $A2;
+        border-right: 1px solid $NA2;
       }
     }
   }
@@ -336,7 +336,7 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
       flex-direction: row-reverse;
 
       > .#{$picker-prefix-cls}-presets {
-        border-left: 1px solid $A2;
+        border-left: 1px solid $NA2;
       }
     }
   }
@@ -387,7 +387,7 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
       right: 1px;
       width: 10px;
       height: 10px;
-      border: 5px solid $A2;
+      border: 5px solid $NA2;
       border-color: #fff #fff transparent transparent;
       content: "";
     }
@@ -414,7 +414,7 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
       border-radius: 0;
 
       &-focused {
-        border-color: $A2;
+        border-color: $NA2;
       }
     }
   }
@@ -427,18 +427,18 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
       display: none;
     }
     &:-moz-placeholder {
-      color: $T3;
+      color: $NT3;
     }
     &::-moz-placeholder {
-      color: $T3;
+      color: $NT3;
     }
     &:-ms-input-placeholder {
       /* Internet Explorer 10-11 */
-      color: $T3;
+      color: $NT3;
     }
     &::-ms-input-placeholder {
       /* Microsoft Edge */
-      color: $T3;
+      color: $NT3;
     }
   }
 }

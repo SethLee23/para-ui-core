@@ -11,10 +11,10 @@
 
   /*&-border {
     .upload-image-select{
-      border: 2px dashed $A1;
+      border: 2px dashed $NA1;
 
       &:hover {
-        border: 2px dashed $PT8;
+        border: 2px dashed $NPT8;
       }
     }
   }*/
@@ -23,7 +23,7 @@
     position: relative;
     width: 100px;
     height: 100px;
-    background-color: $A3;
+    background-color: $NA3;
     border-radius: $radius;
     cursor: pointer;
     transition: .3s;
@@ -40,7 +40,7 @@
 
     &:hover {
       .upload-image-picture-card {
-        color: $P1;
+        color: $NP1;
       }
     }
   }
@@ -52,7 +52,7 @@
     height: 100%;
     align-items: center;
     justify-content: center;
-    color: $T1;
+    color: $NT1;
     font-size: $small;
 
     .upload-img-wrapper {
@@ -74,7 +74,7 @@
         right: 0;
         bottom: 0;
         top: 0;
-        background-color: $T1;
+        background-color: $NT1;
         border-radius: $radius;
         opacity: 0;
         transition: .3s;
@@ -92,9 +92,9 @@
         text-overflow: ellipsis;
         overflow: hidden;
         white-space: nowrap;
-        background-color: $T1;
+        background-color: $NT1;
         border-radius: 0 0 $radius $radius;
-        color: $A4;
+        color: $NA4;
         transition: .3s;
       }
 
@@ -109,7 +109,7 @@
         transition: .3s;
 
         svg {
-          color: $A4;
+          color: $NA4;
         }
       }
 
@@ -129,12 +129,12 @@
     }
 
     .upload-image-icon {
-      color: $P1;
+      color: $NP1;
       font-size: 30px;
     }
 
     .upload-image-loading {
-      color: $P1;
+      color: $NP1;
       font-size: 30px;
       animation: imageLoadingCircle 1s infinite linear;
     }
@@ -145,7 +145,7 @@
       transition: .3s;
 
       &-loading {
-        color: $P1;
+        color: $NP1;
       }
     }
   }

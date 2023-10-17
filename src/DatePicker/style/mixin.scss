@@ -2,7 +2,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  color: $T1;
+  color: $NT1;
   font-size: $small;
   font-variant: tabular-nums;
   line-height: 1.5715;
@@ -11,7 +11,7 @@
 }
 
 @mixin hover {
-  border-color: $P1;
+  border-color: $NP1;
   border-right-width: 1px !important;
 }
 
@@ -21,7 +21,7 @@
   }
 
   &::placeholder {
-    color: $T3;
+    color: $NT3;
     font-size: $small;
   }
 
@@ -31,19 +31,19 @@
 }
 
 @mixin active {
-  border-color: $P1;
+  border-color: $NP1;
   border-right-width: 1px !important;
   outline: 0;
 }
 
 @mixin disabled {
-  color: $T1;
-  background-color: $A3;
+  color: $NT1;
+  background-color: $NA3;
   cursor: not-allowed;
   opacity: 1;
 
   &:hover {
-    border-color: $A1;
+    border-color: $NA1;
     border-right-width: 1px !important;
   }
 }
@@ -54,10 +54,10 @@
   width: 100%;
   min-width: 0;
   padding: 4px 11px;
-  color: $T1;
+  color: $NT1;
   font-size: $small;
   line-height: 1.5715;
-  background-color: $A4;
+  background-color: $NA4;
   background-image: none;
   transition: all 0.3s;
   @include placeholder; // Reset placeholder
