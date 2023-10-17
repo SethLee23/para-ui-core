@@ -1,4 +1,4 @@
-@import "../Styles/theme-v4";
+@import "../Styles/theme";
 
 .#{$prefixCls}-text-field {
   font-family: $font-family;
@@ -23,16 +23,26 @@
     & > .text-field-content-before {
       color: $T2;
       padding: 0 10px;
-      border-right: 1px solid $A1;
+      //border-right: 1px solid $A1;
       //background-color: $B8;
       border-bottom-left-radius: $radius;
       border-top-left-radius: $radius;
       white-space: nowrap;
       display: flex;
       align-items: center;
+      position: relative;
+
+      &:after {
+        position: absolute;
+        content: "";
+        right: 0;
+        width: 1px;
+        background-color: $A1;
+      }
 
       & svg {
-        font-size: 20px;
+        font-size: 18px;
+        color: $T2;
       }
     }
 
@@ -42,12 +52,18 @@
       display: flex;
       flex-grow: 1;
 
+      &:hover {
+        & > .clean-up-icon {
+          display: flex;
+        }
+      }
+
       & > .clean-up-icon {
-        display: flex;
         height: 100%;
         align-items: center;
         margin-right: 10px;
         cursor: pointer;
+        display: none;
 
         & svg {
           color: $T3;
@@ -56,7 +72,7 @@
 
         &:hover {
           & svg {
-            color: $PT8;
+            color: $P1;
           }
         }
       }
@@ -67,21 +83,21 @@
         align-items: center;
         margin-right: 10px;
         cursor: pointer;
-        color: $T2;
+        color: $T1;
         position: relative;
         z-index: 1;
 
         &.right-icon-password {
           &:hover {
             & svg {
-              color: $PT8;
+              color: $P1;
             }
           }
         }
 
         & svg {
           color: $T2;
-          font-size: 20px;
+          font-size: 18px;
         }
       }
 
@@ -151,6 +167,7 @@
           text-overflow: ellipsis;
           white-space: nowrap;
           text-align: left;
+          pointer-events: none;
 
           & > .text-field-required {
             margin-left: 2px;
@@ -163,16 +180,26 @@
     & > .text-field-content-after {
       color: $T2;
       padding: 0 10px;
-      border-left: 1px solid $A1;
+      //border-left: 1px solid $A1;
       //background-color: $B8;
       border-bottom-right-radius: $radius;
       border-top-right-radius: $radius;
       white-space: nowrap;
       display: flex;
       align-items: center;
+      position: relative;
+
+      &:after {
+        position: absolute;
+        content: "";
+        left: 0;
+        width: 1px;
+        background-color: $A1;
+      }
 
       & svg {
-        font-size: 20px;
+        font-size: 18px;
+        color: $T2;
       }
     }
   }
@@ -302,6 +329,11 @@
 
       & > .text-field-content-before {
         line-height: 26px;
+
+        &:after {
+          top: 5px;
+          height: 16px;
+        }
       }
 
       & > .text-field-content-within {
@@ -320,6 +352,11 @@
 
       & .text-field-content-after {
         line-height: 26px;
+
+        &:after {
+          top: 5px;
+          height: 16px;
+        }
       }
     }
   }
@@ -331,6 +368,11 @@
 
       & > .text-field-content-before {
         line-height: 26px;
+
+        &:after {
+          top: 5px;
+          height: 16px;
+        }
       }
 
       & > .text-field-content-within {
@@ -349,6 +391,11 @@
 
       & .text-field-content-after {
         line-height: 26px;
+
+        &:after {
+          top: 5px;
+          height: 16px;
+        }
       }
     }
   }
@@ -360,6 +407,11 @@
 
       & > .text-field-content-before {
         line-height: 30px;
+
+        &:after {
+          top: 7px;
+          height: 16px;
+        }
       }
 
       & > .text-field-content-within {
@@ -378,6 +430,11 @@
 
       & .text-field-content-after {
         line-height: 30px;
+
+        &:after {
+          top: 7px;
+          height: 16px;
+        }
       }
     }
   }
@@ -418,7 +475,7 @@
         // keydown
         &.text-field-select-content-item-keydown {
           background-color: $A3;
-          color: $PT8;
+          color: $P1;
         }
       }
 

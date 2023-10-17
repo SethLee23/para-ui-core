@@ -3,7 +3,7 @@
 * @date 2021/11/3 下午5:58
 * @description
 */
-@import "../Styles/theme-v4";
+@import "../Styles/theme";
 
 .#{$prefixCls}-switch {
   position: relative;
@@ -19,6 +19,7 @@
 
   .#{$rcPrefixCls}-switch {
     border: none;
+    cursor: pointer;
   }
 
   &:before {
@@ -183,35 +184,55 @@
   }
 }
 
+.#{$rcPrefixCls}-label-box {
+  display: flex;
+  align-items: center;
+  .sup-text {
+    color: $T2;
+    font-size: $small;
+    margin-left: 10px;
+    line-height: 16px;
+
+   & > a {
+      text-decoration: none;
+      cursor: pointer;
+      color: $P1;
+    }
+  }
+}
+
+
 .#{$prefixCls}-switch-label {
   display: inline-flex;
   align-items: flex-end;
 
-  .sup-text {
-    color: $T2;
-    font-size: $small;
-    margin-left: 12px;
-    line-height: 16px;
-  }
+
 
   .#{$rcPrefixCls}-disabled-text {
-    color: $T3;
-  }
-  .#{$rcPrefixCls}-label-box {
-    display: flex;
-    align-items: center;
+    color: $T2;
   }
 
   .#{$rcPrefixCls}-desc-text {
     margin-bottom: 0;
     margin-right: 10px;
     line-height: 16px;
+    color: $T1;
     .#{$prefixCls}-help {
       line-height: 1;
+      svg {
+        top: 0;
+      }
     }
   }
   .#{$prefixCls}-label-text-container {
     display: flex;
     flex-direction: column;
+  }
+}
+
+.#{$prefixCls}-switch-desc-end {
+  flex-direction: row-reverse;
+  .#{$rcPrefixCls}-desc-text {
+    margin-right: 0;
   }
 }

@@ -18,14 +18,14 @@ const ParaStepper: FunctionComponent = () => {
     const steps = ['邮件验证', '密码重置', '完成重置'];
 
     const stepsWithIcon = [
-        {label: '邮件验证', icon: <Accelerate/>},
-        {label: '密码重置', icon: <Unlock/>},
-        {label: '完成重置', icon: <StopCircle/>}
+        {label: '邮件验证', icon: <Accelerate size='medium'/>},
+        {label: '密码重置', icon: <Unlock size='medium'/>},
+        {label: '完成重置', icon: <StopCircle size='medium'/>}
     ];
     const descData = [
-        {label: '邮件验证', icon: <Accelerate/>,description:'这是描述'},
-        {label: '密码重置', icon: <Unlock/>,description:'这是描述'},
-        {label: '完成重置', icon: <StopCircle/>,description:'这是描述'}
+        {label: '邮件验证', icon: <Accelerate size='medium'/>,description:'这是描述'},
+        {label: '密码重置', icon: <Unlock size='medium'/>,description:'这是描述'},
+        {label: '完成重置', icon: <StopCircle size='medium'/>,description:'这是描述'}
     ];
     const handleNext = () => {
         setActiveStep((prevActiveStep) => prevActiveStep + 1);

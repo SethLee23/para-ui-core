@@ -117,11 +117,11 @@ export const Stepper: StepsType = (props) => {
       const isErr = index === errorStep;
       if (typeof item === "string") {
         label = item;
-        icon = isErr ? <Close /> : IconsMap[index + 1];
+        icon = isErr ? <Close size='medium' /> : IconsMap[index + 1];
       } else if (typeof item === "object") {
         label = item.label;
         description = item.description;
-        icon = isErr ? <Close /> : item.icon || IconsMap[index + 1];
+        icon = isErr ? <Close size='medium' /> : item.icon || IconsMap[index + 1];
       }
       return (
         <Stepper.Step

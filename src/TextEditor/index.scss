@@ -1,6 +1,19 @@
-@import "../Styles/theme-v4";
+@import "../Styles/theme";
 
 .#{$prefixCls}-text-editor {
+
+  .w-e-max-length-info {
+    color: $T2;
+  }
+
+  .w-e-bar-item {
+    & > button {
+      &:hover {
+        background: $A3;
+        border-radius: 2px;
+      }
+    }
+  }
 
   .w-e-bar-item-menus-container {
     .w-e-bar-item {
@@ -11,6 +24,10 @@
         flex: 1;
         display: flex;
         justify-content: flex-start;
+        &:hover {
+          background: $A3;
+          border-radius: 2px;
+        }
       }
     }
   }

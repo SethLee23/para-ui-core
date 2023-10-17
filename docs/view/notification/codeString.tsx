@@ -8,7 +8,7 @@ import Notification from '@para-ui/core/Notification';
 import Button from '@para-ui/core/Button';
 
 const openNotification = () => {
-    Notification.open({
+    Notification.info({
         message: 'Notification Title',
         description: 'This is the content of the notification.',
         onClick: () => {
@@ -39,6 +39,22 @@ const openNotificationWithIcon = (type: 'success' | 'warning' | 'error' | 'info'
 <Button onClick={() => openNotificationWithIcon('error')}>Error</Button>
 `;
 
+export const notificationWithoutClose = `
+import Notification from '@para-ui/core/Notification';
+import Button from '@para-ui/core/Button';
+
+const openNotificationWithoutClose = (type: 'success' | 'warning' | 'error' | 'info') => {
+         Notification[type]({
+            message:  <div style={{fontWeight: 'normal'}}>系统正在删除您选择的内容，您可到【我的批量】中查看结果。<Button style={{ height: '28px', marginLeft: '24px' }} variant="outlined">前往查看</Button></div>,
+            style: { width: '620px', padding: '12px 20px' },
+            closeIcon: null,
+            // duration: 0
+        });
+    }
+    
+<Button onClick={() => openNotificationWithoutClose('success')}>不带关闭图标/自定义样式</Button>
+`
+
 export const customBtnNotifi = `
 import Notification from '@para-ui/core/Notification';
 import Button from '@para-ui/core/Button';
@@ -50,7 +66,7 @@ const openCustomNotification = () => {
             Confirm
         </Button>
     );
-    Notification.open({
+    Notification.info({
         message: 'Notification Title',
         description: 'This is the content of the notification.',
         btn,
@@ -88,13 +104,13 @@ import Button from '@para-ui/core/Button';
 
 const openNotificationByKey = () => {
     const key = 'updatable';
-    Notification.open({
+    Notification.info({
         key,
         message: 'Notification Title',
         description: 'description.',
     });
     setTimeout(() => {
-        Notification.open({
+        Notification.info({
             key,
             message: 'New Title',
             description: 'New description.',

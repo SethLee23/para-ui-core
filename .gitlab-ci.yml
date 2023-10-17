@@ -1,0 +1,23 @@
+variables:
+    GIT_DEPTH: 0 # 处理gitlab-runner缓存
+build:
+  tags:
+   - fed-server
+  stage: build
+  script: 
+    - npm set registry https://registry.npmjs.org/      # 配置npm源
+    - git config --global user.email "${USER_EMAIL}" # 配置git账号
+    - git config --global user.name  "${USER_NAME}"
+    - echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc  # 将配置的NPM_TOKEN写入.npmrc文件
+    - echo "unsafe-perm = true" >> ~/.npmrc  #由于ci里面用root账号发布，需要加这个
+    - npm install
+    - npm run build
+    - cd dist
+    - npm publish --access public
+    - curl "http://fed.paraview.cn/cnpm-sync/sync?name=%40para-ui%2Fcore"
+  only:
+    - master
+    - v3.x
+    - v4.x
+  environment:
+    name: production

@@ -17,6 +17,7 @@ import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import {$prefixCls} from '../GlobalContext/constant';
 import Box, {ItemDataProps,Sortablejs} from './box'
+import { debounce } from '../ComboSelect/utils';
 import './style/index.scss'
 
 /**
@@ -186,30 +187,30 @@ export const Transfer = (props: TransferProps) => {
         }
     }
 
-    const onSearch = (e: string, direction: 'left' | 'right') => {
+    const onSearch = debounce((e: string, direction: "left" | "right") => {
         const str = trim ? e.toUpperCase().trim() : e.toUpperCase();
-        if (direction === 'left') {
-            leftData.forEach((item: ItemDataProps) => {
-                item.hide = false;
-                const name: string = (item.name || '').toUpperCase()
-                const description: string = (item.description || '').toUpperCase()
-                if (!(name.indexOf(str) !== -1 || description.indexOf(str) !== -1)) {
-                    item.hide = true;
-                }
-            });
-            setLeftData([...leftData])
+        if (direction === "left") {
+          leftData.forEach((item: ItemDataProps) => {
+            item.hide = false;
+            const name: string = (item.name || "").toUpperCase();
+            const description: string = (item.description || "").toUpperCase();
+            if (!(name.indexOf(str) !== -1 || description.indexOf(str) !== -1)) {
+              item.hide = true;
+            }
+          });
+          setLeftData([...leftData]);
         } else {
-            rightData.filter((item: ItemDataProps) => {
-                item.hide = false;
-                const name: string = (item.name || '').toUpperCase()
-                const description: string = (item.description || '').toUpperCase()
-                if (!(name.indexOf(str) !== -1 || description.indexOf(str) !== -1)) {
-                    item.hide = true;
-                }
-            });
-            setRightData([...rightData])
+          rightData.filter((item: ItemDataProps) => {
+            item.hide = false;
+            const name: string = (item.name || "").toUpperCase();
+            const description: string = (item.description || "").toUpperCase();
+            if (!(name.indexOf(str) !== -1 || description.indexOf(str) !== -1)) {
+              item.hide = true;
+            }
+          });
+          setRightData([...rightData]);
         }
-    }
+      }, 500);
 
     const onEndSort = useCallback((oldIndex, newIndex) => {
         setRightData((pre) => {

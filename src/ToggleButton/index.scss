@@ -3,163 +3,185 @@
 * @date 2021/11/23 上午9:50
 * @description
 */
-@import "../Styles/theme-v4";
+@import "../Styles/theme";
 
 .#{$prefixCls}-toggle-button {
-
-  &.#{$prefixCls}-button-text {
-    color: $T1;
-    &:hover {
-      color: $P1;
-      
-      &[disabled] {
+    &.#{$prefixCls}-button-text {
         color: $T1;
-      }
-    }
-  }
+        &:hover {
+            color: $P1;
 
-  &-wrap {
-    display: inline-block;
-  }
-
-  .toggle-button-text {
-    display: inline-block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  &.#{$prefixCls}-toggle-button-selected {
-    border-color: $P1;
-    color: $P1;
-
-    &:hover {
-      border-color: $P1;
-      color: $P1;
+            &[disabled] {
+                color: $T1;
+            }
+        }
     }
 
-    &[disabled] {
-      color: $T1;
-      background-color: $A3;
-      border: 1px solid $A1;
-
-      &:hover {
-        background-color: $A3;
-      }
-
-      &::before {
-        border-color: $T1;
-        border-top-color: transparent;
-        border-left-color: transparent;
-      }
+    &-wrap {
+        display: inline-block;
     }
 
-    &::before {
-      content: ' ';
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      border: 8px solid $P1;
-      border-top-color: transparent;
-      border-left-color: transparent;
+    .toggle-button-text {
+        display: inline-block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
-    &::after {
-      content: ' ';
-      position: absolute;
-      bottom: 2px;
-      right: 2px;
-      width: 3px;
-      height: 6px;
-      border: 2px solid $A4;
-      border-top: 0;
-      border-left: 0;
-      border-radius: 2px;
-      transform: rotate(45deg);
-    }
-  }
-
-  &-disabled#{&} {
-    color: $T1;
-    // pointer-events: auto;
-    // cursor: not-allowed;
-
-    &:hover {
-      color: $T1;
-    }
-  }
-}
-
-.#{$prefixCls}-togglebutton-group {
-  display: flex;
-  flex-flow: row wrap;
-
-  .#{$prefixCls}-toggle-button {
-    margin: 0 10px;
-  }
-
-  &-text {
-
-    .#{$prefixCls}-toggle-button {
-      margin: 0;
-      padding: 0 16px;
-      
-      &[disabled] {
-        color: $T1;
-        background-color: transparent;
-        border: 0;
-      }
-
-      & ~ .#{$prefixCls}-toggle-button::before {
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        content: '';
-        width: 1px;
-        height: 14px;
-        background-color: $A1;
-      }
-
-      &-selected {
+    &.#{$prefixCls}-toggle-button-selected {
+        border-color: $P1;
         color: $P1;
-        border: 0;
-        font-weight: $bold;
 
         &:hover {
-          color: $P1;
+            border-color: $P1;
+            color: $P1;
         }
 
         &[disabled] {
-          color: $T1;
-          background-color: transparent;
-          border: 0;
+            color: $T1;
+            background-color: $A3;
+            border: 1px solid $A1;
 
-          &:hover {
-            background-color: transparent;
-          }
+            &:hover {
+                background-color: $A3;
+            }
+
+            &::before {
+                border-color: $T1;
+                border-top-color: transparent;
+                border-left-color: transparent;
+            }
         }
 
-        &:first-child:before {
-          display: none;
-        }
-
-        &:not(:first-child)::before {
-          position: absolute;
-          left: 0;
-          top: 50%;
-          transform: translateY(-50%);
-          content: '';
-          width: 1px;
-          height: 14px;
-          background-color: $A1;
-          border: 0;
+        &::before {
+            content: " ";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            border: 8px solid $P1;
+            border-top-color: transparent;
+            border-left-color: transparent;
         }
 
         &::after {
-          display: none;
+            content: " ";
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 3px;
+            height: 6px;
+            border: 2px solid $A4;
+            border-top: 0;
+            border-left: 0;
+            border-radius: 2px;
+            transform: rotate(45deg);
         }
-      }
     }
-  }
+
+    &-disabled#{&} {
+        color: $T1;
+        // pointer-events: auto;
+        // cursor: not-allowed;
+
+        &:hover {
+            color: $T1;
+        }
+    }
+
+    // 角标
+    .toggle-button-badge {
+        position: absolute;
+        right: 0;
+        bottom: 16px;
+        & > div {
+            position: absolute;
+            top: 0;
+            right: 0;
+            border: 8px solid rgb(46, 101, 230);
+            border-top-color: transparent;
+            border-left-color: transparent;
+        }
+        & > svg {
+            position: absolute;
+            top: 7px;
+            right: 1px;
+            color: #fff;
+            font-weight: 600;
+            width: 8px;
+            height: 8px;
+        }
+    }
+}
+
+.#{$prefixCls}-togglebutton-group {
+    display: flex;
+    flex-flow: row wrap;
+
+    .#{$prefixCls}-toggle-button {
+        margin: 0 10px;
+    }
+
+    &-text {
+        .#{$prefixCls}-toggle-button {
+            margin: 0;
+            padding: 0 16px;
+
+            &[disabled] {
+                color: $T1;
+                background-color: transparent;
+                border: 0;
+            }
+
+            & ~ .#{$prefixCls}-toggle-button::before {
+                position: absolute;
+                left: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                content: "";
+                width: 1px;
+                height: 14px;
+                background-color: $A1;
+            }
+
+            &-selected {
+                color: $P1;
+                border: 0;
+                font-weight: $bold;
+
+                &:hover {
+                    color: $P1;
+                }
+
+                &[disabled] {
+                    color: $T1;
+                    background-color: transparent;
+                    border: 0;
+
+                    &:hover {
+                        background-color: transparent;
+                    }
+                }
+
+                &:first-child:before {
+                    display: none;
+                }
+
+                &:not(:first-child)::before {
+                    position: absolute;
+                    left: 0;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    content: "";
+                    width: 1px;
+                    height: 14px;
+                    background-color: $A1;
+                    border: 0;
+                }
+
+                &::after {
+                    display: none;
+                }
+            }
+        }
+    }
 }

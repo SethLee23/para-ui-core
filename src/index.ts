@@ -166,9 +166,6 @@ export * from './SingleBox';
 export { default as Slider } from './Slider';
 export * from './Slider';
 
-export { default as Split } from './Split';
-export * from './Split';
-
 export { default as Status } from './Status';
 export * from './Status';
 

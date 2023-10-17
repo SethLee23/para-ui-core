@@ -16,7 +16,7 @@ import './index.scss';
 //默认扇形按钮图标
 const getIconMap = (intl: Function) => ({
     'add': {
-        icon: <AddOutlinedIcon/>,
+        icon: <AddOutlinedIcon />,
         text: intl({id: 'add'})
     },
     'edit': {

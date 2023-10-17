@@ -1,4 +1,4 @@
-@import "../../Styles/theme-v4";
+@import "../../Styles/theme";
 
 .#{$prefixCls}-sketch-picker {
   width: 236px;
@@ -23,6 +23,14 @@
         width: 10px !important;
         height: 10px !important;
         transform: translate(-5px, -5px) !important;
+      }
+    }
+    & > div:nth-child(3) {
+      #rc-editable-input-1, #rc-editable-input-2, #rc-editable-input-3, #rc-editable-input-4, #rc-editable-input-5{
+        box-shadow: unset !important;
+        border: 1px solid #d4dae3 !important;
+        border-radius: 2px !important;
+        color: $T1 !important;
       }
     }
     & > div:nth-child(4) {

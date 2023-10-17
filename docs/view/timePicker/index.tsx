@@ -29,15 +29,15 @@ const ParaTimePicker: FunctionComponent = () => {
             <Title name={'时间选择框'}>代码演示</Title>
             <CodeBox code={basicTimePicker} title={'基本'} description={'点击 TimePicker，然后可以在浮层中选择或者输入某一时间。'}>
                 <section className={'timePicker-code'}>
-                    <TimePicker onChange={onChange} defaultValue={dayjs('00:00:00', 'HH:mm:ss')}/>
-                    <TimePicker defaultValue={dayjs('00:00:00', 'HH:mm:ss')}
+                    <TimePicker onChange={onChange} />
+                    <TimePicker
                                 label={'必填'}
                                 required={true}
                                 labelTooltip={{tooltip: '帮助提示'}}
                                 error={true}
                                 helperText={'请选择'}
                     />
-                    <TimePicker defaultValue={dayjs('00:00:00', 'HH:mm:ss')}
+                    <TimePicker
                                 label={'必填'}
                                 labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
                     />
@@ -45,7 +45,9 @@ const ParaTimePicker: FunctionComponent = () => {
             </CodeBox>
             <CodeBox code={stepTimePicker} title={'步长选项'}
                      description={'可以使用 hourStep minuteStep secondStep 按步长展示可选的时分秒。'}>
-                <TimePicker minuteStep={15} secondStep={10}/>
+                     <section className={'timePicker-code'}>
+                        <TimePicker minuteStep={15} secondStep={10}/>
+                     </section>
             </CodeBox>
             <CodeBox code={use12HoursTimePicker} title={'12 小时制'} description={'12 小时制的时间选择器，默认的 format 为 h:mm:ss a。'}>
                 <section className={'timePicker-code'}>
@@ -54,13 +56,16 @@ const ParaTimePicker: FunctionComponent = () => {
                     <TimePicker use12Hours format="h:mm a" onChange={onChange}/>
                 </section>
             </CodeBox>
-            <CodeBox code={formatTimePicker} title={'选择时分'}
+            <CodeBox code={formatTimePicker} title={'选择时分/分秒'}
                      description={'TimePicker 浮层中的列会随着 format 变化，当略去 format 中的某部分时，浮层中对应的列也会消失。'}>
-                <TimePicker defaultValue={dayjs('12:08', format)} format={format} showNow={false}/>
+                     <section className={'timePicker-code'}>
+                        <TimePicker defaultValue={dayjs('12:08', format)} format={format} showNow={false}/>
+                        <TimePicker defaultValue={dayjs('08:08', 'mm:ss')} format={'mm:ss'} showNow={false}/>
+                     </section>
             </CodeBox>
-            <CodeBox code={extraTimePicker} title={'附加内容'} description={'在 TimePicker 选择框底部显示自定义的内容。'}>
+            {/* <CodeBox code={extraTimePicker} title={'附加内容'} description={'在 TimePicker 选择框底部显示自定义的内容。'}>
                 <TimePicker renderExtraFooter={() => 'extra footer'}/>
-            </CodeBox>
+            </CodeBox> */}
             <CodeBox code={rangeTimePicker} title={'范围选择器'} description={'通过 TimePicker.RangePicker 使用时间范围选择器。'}>
                 <TimePicker.RangePicker/>
             </CodeBox>

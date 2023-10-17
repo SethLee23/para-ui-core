@@ -44,7 +44,8 @@ const tabsDataWithDisabled = [
     {
         label: 'Tab2',
         value: 1,
-        disabled: true
+        disabled: true,
+        disabledTooltip: {title: '禁用提示'}
     },
     {
         label: 'Tab3',
@@ -125,18 +126,38 @@ import Tabs from '@para-ui/core/Tabs';
 
 const [data, setData] = React.useState<any>([
     {
-        label: 'Tab1',
-        value: 0
+      label: 'Tab1',
+      value: 0,
     },
     {
-        label: 'Tab2',
-        value: 1
+      label: 'Tab2',
+      value: 1,
     },
     {
-        label: 'Tab3',
-        value: 2
-    }
-]);
+      label: 'Tab3',
+      value: 2,
+    },
+    {
+      label: 'Tab4',
+      value: 3,
+    },
+    {
+      label: 'Tab5',
+      value: 4,
+    },
+    {
+      label: 'Tab6',
+      value: 5,
+    },
+    {
+      label: 'Tab7',
+      value: 6,
+    },
+    {
+      label: 'Tab8',
+      value: 7,
+    },
+  ]);
 const [value, setValue] = React.useState<any>(0);
 
 const handleChange = (value: any, selectItem: any): void => {
@@ -286,13 +307,70 @@ const tabsData = [
         value: 2
     }
 ];
+const [data, setData] = React.useState<any>([
+    {
+      label: 'Tab1',
+      value: 0,
+    },
+    {
+      label: 'Tab2',
+      value: 1,
+    },
+    {
+      label: 'Tab3',
+      value: 2,
+    },
+    {
+      label: 'Tab4',
+      value: 3,
+    },
+    {
+      label: 'Tab5',
+      value: 4,
+    },
+    {
+      label: 'Tab6',
+      value: 5,
+    },
+    {
+      label: 'Tab7',
+      value: 6,
+    },
+    {
+      label: 'Tab8',
+      value: 7,
+    },
+  ]);
+const dataScroll = Array(10).fill(undefined).map((_: undefined, i) => ({label: \`Tabs\${i + 1}\`, value: i}));
 
 const handleChange = (value: any, selectItem: any): void => {
     setValue(value);
     console.log('::::onchange', value, selectItem);
 };
 
-<Tabs mode={'track'} data={tabsData} value={value} onChange={handleChange}/>
+const handleEdit = (tab: any) => {
+    let idx = data.findIndex((_: any) => _.key === tab.key);
+    data.splice(idx, 1);
+    setData([...data]);
+    setValue(0);
+};
+
+const handleAdd = () => {
+    data.push({
+        label: 'New Tab',
+        value: Math.ceil(Math.random() * 100)
+    });
+    setData([...data]);
+};
+
+        <p style={{marginBottom: 20}}>轨道式页签</p>
+        <Tabs mode={'track'} data={tabsData} value={value} onChange={handleChange} />
+        <section style={{ width: '500px'}}>
+          <p style={{marginBottom: 20, marginTop: 20}}>轨道式页签:带滚动</p>
+          <Tabs mode={'track'} data={dataScroll} value={value} onChange={handleChange} />
+          <p style={{marginBottom: 20, marginTop: 20}}>轨道式页签: 带滚动和新增</p>
+          <Tabs mode={'track'} editable  onEdit={handleEdit} onAdd={handleAdd} data={data} value={value} onChange={handleChange} />
+        </section>
 `;
 
 export const tabsContainer = `
@@ -372,18 +450,38 @@ import Tabs from '@para-ui/core/Tabs';
 
 const [data, setData] = React.useState<any>([
     {
-        label: 'Tab1',
-        value: 0
+      label: 'Tab1',
+      value: 0,
     },
     {
-        label: 'Tab2',
-        value: 1
+      label: 'Tab2',
+      value: 1,
     },
     {
-        label: 'Tab3',
-        value: 2
-    }
-]);
+      label: 'Tab3',
+      value: 2,
+    },
+    {
+      label: 'Tab4',
+      value: 3,
+    },
+    {
+      label: 'Tab5',
+      value: 4,
+    },
+    {
+      label: 'Tab6',
+      value: 5,
+    },
+    {
+      label: 'Tab7',
+      value: 6,
+    },
+    {
+      label: 'Tab8',
+      value: 7,
+    },
+  ]);
 
 const handleEdit = (tab: any) => {
     let idx = data.findIndex((_: any) => _.key === tab.key);

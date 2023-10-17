@@ -44,7 +44,7 @@ const ParaButtonGroup: FunctionComponent = () => {
         components={{ ButtonGroup, Search, Off, Delete }}
         code={btnGroupSize}
         title={"按钮尺寸"}
-        description={"按钮有大、中、小三种尺寸"}
+        description={"按钮有大、中两种尺寸"}
       >
         <section className={"btn-size"}>
           <ButtonGroup

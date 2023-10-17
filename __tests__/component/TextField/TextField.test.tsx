@@ -199,11 +199,10 @@ describe('TextField Component', () => {
                 />
             )
         }
-        render(<Test />);
-        const placeholderDom = document.querySelector('.text-field-label-placeholder')!;
-        fireEvent.click(placeholderDom);
+        const {container} = render(<Test />);
+        const inputDom = container.querySelector('input')!;
+        fireEvent.focus(inputDom);
         expect(isFocus).toBe(true);
-        const inputDom = document.querySelector('input')!;
         fireEvent.change(inputDom, {target: {value: '123'}});
         expect(val).toBe('123');
     })

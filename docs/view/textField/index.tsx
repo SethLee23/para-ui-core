@@ -124,9 +124,9 @@ const ParaTextField: FunctionComponent = () => {
       <CodeBox
         code={sizeTextField}
         components={{ TextField, Users, useState }}
-        title={"三种大小"}
+        title={"二种大小"}
         description={
-          "我们为 <TextField /> 输入框定义了三种尺寸（大、中(默认)、小），高度分别为 36px、32px 和 28px。"
+          "我们为 <TextField /> 输入框定义了二种尺寸（大(默认)、中），高度分别为 32px 和 28px。"
         }
       >
         <TextField label={"输入框(大)"} placeholder={"请输入"} size={"large"} />
@@ -135,7 +135,7 @@ const ParaTextField: FunctionComponent = () => {
           placeholder={"请输入"}
           size={"medium"}
         />
-        <TextField label={"输入框(小)"} placeholder={"请输入"} size={"small"} />
+        {/* <TextField label={"输入框(小)"} placeholder={"请输入"} size={"small"} /> */}
       </CodeBox>
       <CodeBox
         components={{ TextField, Users, useState }}

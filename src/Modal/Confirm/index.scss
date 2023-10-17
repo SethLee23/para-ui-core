@@ -33,28 +33,28 @@
 
     &-icon {
       float: left;
-      margin-top: 2px;
-      color: $C5;
+      margin-top: 3px;
+      color: $F1;
 
       svg {
         color: inherit;
-        font-size: $medium;
+        font-size: $small;
       }
 
       &--warn, &-warning {
-        color: $C5;
+        color: $F1;
       }
 
       &--error {
-        color: $C1;
+        color: $G1;
       }
 
       &--success {
-        color: $C3;
+        color: $E1;
       }
 
       &--info {
-        color: $A5;
+        color: $P1;
       }
     }
 

@@ -1,4 +1,4 @@
-@import "../Styles/theme-v4";
+@import "../Styles/theme";
 
 .#{$prefixCls}-input-lang {
   display: inline-block;
@@ -46,6 +46,22 @@
 
       .input-lang-multi-box {
         padding-bottom: 0;
+
+        .multi-box-content {
+          .multi-box-content-item {
+            .multi-box-content-item-input {
+              .multi-box-text-field {
+                &:first-child {
+                  flex: 1;
+                }
+
+                &:last-child {
+                  flex: 3;
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

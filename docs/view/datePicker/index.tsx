@@ -218,7 +218,7 @@ const ParaDatePicker: FunctionComponent = () => {
                     />
                 </section>
             </CodeBox>
-            <CodeBox code={extraFooterDatePicker} title={'额外的页脚'}
+            {/* <CodeBox code={extraFooterDatePicker} title={'额外的页脚'}
                 components={{DatePicker,dayjs,Dayjs,RangePicker}}
                 description={'在浮层中加入额外的页脚，以满足某些定制信息的需求。'}>
                 <section className={'datePicker-code'}>
@@ -228,7 +228,7 @@ const ParaDatePicker: FunctionComponent = () => {
                     <RangePicker renderExtraFooter={() => 'extra footer'} showTime />
                     <DatePicker renderExtraFooter={() => 'extra footer'} picker="month" />
                 </section>
-            </CodeBox>
+            </CodeBox>  */}
 
             <APITable data={apiData} subTitle={'DatePicker、 RangePicker 共享的 API。'} />
             <APITable data={datePickerApiData} showApi={false} subTitle={'DatePicker'} />

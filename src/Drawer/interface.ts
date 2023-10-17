@@ -10,6 +10,11 @@ type GetContainer = string | HTMLElement | (() => HTMLElement) | false;
 type ILevelMove = number | [number, number];
 type IPlacement = 'left' | 'top' | 'right' | 'bottom';
 
+export interface IOffsetStyle {
+    width?: string | number;
+    height?: string | number;
+}
+
 export interface DrawerProps {
     /** 类名 */
     className?: string;
@@ -17,6 +22,10 @@ export interface DrawerProps {
     width?: string | number;
     /** 高度 */
     height?: string | number;
+    /** 可拖拽边线调整大小 */
+    resizable?: boolean;
+    /** 拖拽最小尺寸，抽屉方向为纵向时表示最小高度，横向时表示最小宽度，默认400 */
+    resizeMinimum?: number;
     /** 打开 */
     open?: boolean;
     /** 默认打开 */

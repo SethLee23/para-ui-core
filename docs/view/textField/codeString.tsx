@@ -80,11 +80,6 @@ return (
             placeholder={'请输入'}
             size={"medium"}
         />
-        <TextField
-            label={'输入框'}
-            placeholder={'请输入'}
-            size={"small"}
-        />
     </>
 )
 

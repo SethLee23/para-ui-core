@@ -7,6 +7,7 @@ export const basicTag = `
 import Tag from '@para-ui/core/Tag';
 
 <Tag>Tag</Tag>
+<Tag size='small'>Tag</Tag>
 `;
 
 export const editTag = `
@@ -95,7 +96,6 @@ const handleChange = (data: unknown, value: string[]) => {
           onChange={handleChange}
           increased
           increasedTag={{text: '请输入'}}
-          defaultInputValue={'/'}
 />
 `;
 

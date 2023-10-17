@@ -1,7 +1,7 @@
 {
   "name": "@para-ui/core",
   "private": false,
-  "version": "3.0.50",
+  "version": "4.0.0-alpha",
   "main": "./index.js",
   "typings": "./index.d.ts",
   "description": "Powered by Para FED",
@@ -16,14 +16,13 @@
     "build:umd": "webpack --config=./config/webpack.umd.config.js",
     "npm:publish": "./publish.sh",
     "test": "jest",
-    "test:hnj": "jest __tests__/component/Tree/Tree.test.tsx",
+    "test:hnj": "jest __tests__/component/Transfer/Transfer.test.tsx",
     "coverage": "jest --coverage",
-    "prepare": "husky install"
+    "prepare": "npx husky install"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.6.0",
-    "@para-ui/core": "^3.0.0",
-    "@para-ui/icons": "^3.0.0",
+    "@para-ui/core": "4.0.0-alpha",
     "@paraview/lib": "^2.0.3",
     "@wangeditor/editor": "^5.1.15",
     "@wangeditor/editor-for-react": "^1.0.5",
@@ -47,6 +46,7 @@
     "rc-switch": "3.2.2",
     "rc-tabs": "11.16.0",
     "rc-tooltip": "5.1.1",
+    "rc-tree": "4.2.2",
     "rc-upload": "4.3.1",
     "react": "^16.8.0 || ^17.0.0",
     "react-color": "2.19.3",
@@ -61,6 +61,7 @@
     "sucrase": "^3.34.0"
   },
   "devDependencies": {
+    "@para-ui/icons": "^4.0.0",
     "@babel/core": "^7.18.6",
     "@babel/plugin-proposal-decorators": "^7.18.6",
     "@babel/plugin-transform-runtime": "^7.18.6",
@@ -88,6 +89,7 @@
     "@types/react-syntax-highlighter": "^13.5.2",
     "@types/react-transition-group": "^4.4.4",
     "@types/sortablejs": "^1.15.0",
+    "@types/tinycolor2": "^1.4.4",
     "babel-jest": "^26.6.2",
     "copy-webpack-plugin": "^11.0.0",
     "core-js": "^3.21.1",
@@ -121,6 +123,7 @@
     "sass-loader": "^8.0.2",
     "style-loader": "^1.1.3",
     "swc-loader": "^0.1.15",
+    "tinycolor2": "^1.6.0",
     "ts-jest": "^26.5.4",
     "ts-loader": "^9.2.3",
     "typescript": "^4.2.3",
@@ -180,11 +183,8 @@
   },
   "dev": {
     "debug": [
-      "http://192.168.7.27",
-      "http://192.168.3.1:10000",
-      "http://192.168.2.83:10000",
       "http://10.10.2.48:10000",
-      "http://10.10.2.252:10000"
+      "http://192.168.2.124:20000"
     ]
   }
 }

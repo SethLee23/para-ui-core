@@ -28,7 +28,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
   &-time-panel {
     display: flex;
     flex-direction: column;
-    width: 300px;
+    width: 276px;
   }
 
   // ======================= Header =======================
@@ -184,7 +184,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     &:hover:not(&-in-view),
     &:hover:not(&-selected):not(&-range-start):not(&-range-end):not(&-range-hover-start):not(&-range-hover-end) {
       .#{$cellClassName} {
-        background: #ededed;
+        background: $A3;
         border-radius: $radius;
       }
     }
@@ -193,13 +193,16 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     &-in-view#{$pre}-today .#{$cellClassName} {
       &::before {
         position: absolute;
-        top: 0;
-        right: 0;
         bottom: 0;
-        left: 0;
+        left: 50%;
+        transform: translateX(-50%);
         z-index: 1;
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background-color: $P1;
         //border: 1px solid $P1;
-        background-color: $A3;
+        // background-color: $A3;
         border-radius: $radius;
         content: '';
       }
@@ -392,7 +395,8 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
   &-quarter-panel,
   &-month-panel {
     .#{$picker-prefix-cls}-content {
-      height: 264px;
+      // height: 264px;
+      margin: 8px 0;
     }
 
     .#{$picker-cell-inner-cls} {
@@ -408,7 +412,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
 
   &-quarter-panel {
     .#{$picker-prefix-cls}-content {
-      height: 56px;
+      // height: 56px;
     }
   }
 
@@ -416,7 +420,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
   &-footer {
     width: min-content;
     min-width: 100%;
-    line-height: 43px;
+    line-height: 36px;
     text-align: center;
 
     .#{$picker-prefix-cls}-panel & {
@@ -439,7 +443,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
 
     &-btn {
       color: $P1;
-      font-size: $smallest;
+      font-size: $small;
       cursor: pointer;
     }
   }
@@ -521,7 +525,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
   // ====================== Week Panel ======================
   &-week-panel {
     .#{$picker-prefix-cls}-body {
-      padding: 8px 12px;
+      padding: 8px 10px;
     }
 
     // Clear cell style
@@ -539,27 +543,39 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
       }
 
       &:hover td {
-        background: #ededed;
+        &::before{
+          background: $A3;
+        }
 
         &:first-child {
-          border-radius: 4px 0 0 4px;
+          &::before{
+            border-radius: 4px 0 0 4px;
+          }
         }
 
         &:last-child {
-          border-radius: 0 4px 4px 0;
+          &::before{
+            border-radius: 0 4px 4px 0;
+          }
         }
       }
 
       &-selected td,
       &-selected:hover td {
-        background: $P1;
+        &::before{
+          background: $P1;
+        }
 
         &:first-child {
-          border-radius: 4px 0 0 4px;
+          &::before{
+            border-radius: 4px 0 0 4px;
+          }
         }
 
         &:last-child {
-          border-radius: 0 4px 4px 0;
+          &::before{
+            border-radius: 0 4px 4px 0;
+          }
         }
 
         &.#{$picker-prefix-cls}-cell-week {
@@ -580,11 +596,11 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
   // ====================== Date Panel ======================
   &-date-panel {
     .#{$picker-prefix-cls}-body {
-      padding: 8px 12px;
+      padding: 8px 10px;
     }
 
     .#{$picker-prefix-cls}-content {
-      width: 272px;
+      width: 252px;
 
       th {
         width: 36px
@@ -660,7 +676,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
       }
 
       &:not(:first-child) {
-        border-left: 1px solid $A2;
+        
       }
 
       &-active {
@@ -682,14 +698,14 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
             height: 28px;
             margin: 0;
             padding: 0 0 0 28px;
-            color: #6E7488;
+            color: $T1;
             line-height: 28px;
             border-radius: 0;
             cursor: pointer;
             transition: background 0.3s;
 
             &:hover {
-              background: #ededed;
+              background: $A3;
             }
           }
 

@@ -12,6 +12,7 @@ import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import { $prefixCls } from '../GlobalContext/constant';
 import AutoTips, { AutoTipsProps } from '../AutoTips';
+import Tooltip, { TooltipProps } from "../Tooltip";
 
 
 import './index.scss';
@@ -30,6 +31,10 @@ interface Option {
      * 禁用按钮
      */
     disabled?: boolean;
+    /**
+     * 禁用提示
+     */
+    disabledTooltip?: TooltipProps;
 
     [name: string]: any;
 }
@@ -123,6 +128,22 @@ export default function SplitButton(props: SplitButtonProps) {
 
     //渲染按钮列表
     const renderButtonList = () => {
+        // 渲染item
+        const renderItem = (item: Option) => {
+            const com = optionRender?.(item) || <AutoTips placement={optionTipsPlacement}>{item.label}</AutoTips>
+            const { disabled, disabledTooltip } = item;
+            if(disabled && disabledTooltip) {
+                return (
+                    <Tooltip
+                        disabled={true}
+                        {...disabledTooltip}
+                    >
+                        {optionRender?.(item) || item.label}
+                    </Tooltip>
+                )
+            }
+            return com
+        }
         //分组列表
         const generateLiGroup = (opt: GroupOption, index: number) => {
             return (
@@ -140,7 +161,7 @@ export default function SplitButton(props: SplitButtonProps) {
                                     style={{maxWidth: optionMaxWidth}}
                                     onClick={(evt: React.MouseEvent<HTMLElement>) =>
                                         handleButtonClick(gItem, idx, evt)}>
-                                    {optionRender?.(gItem) || <AutoTips placement={optionTipsPlacement}>{gItem.label}</AutoTips>}
+                                    {renderItem(gItem)}
                                 </div>
                             );
                         })
@@ -166,7 +187,7 @@ export default function SplitButton(props: SplitButtonProps) {
                                     style={{maxWidth: optionMaxWidth}}
                                     onClick={(evt: React.MouseEvent<HTMLElement>) =>
                                         handleButtonClick(opt, index, evt)}>
-                                    {optionRender?.(opt) || <AutoTips placement={optionTipsPlacement}>{opt.label}</AutoTips>}
+                                    {renderItem(opt)}
                                 </li>
                             );
                         }
