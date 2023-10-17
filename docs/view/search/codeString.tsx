@@ -19,39 +19,43 @@ const change = (str: any) => {
     setValue(str)
 }
 
-<div style={{marginBottom: '20px'}}>
-    <ButtonGroup
-        mode={'text'}
-        onClick={clickBtnSize}
-        data={[
-            {
-                text: '小(small)',
-                value: 'small'
-            },
-            {
-                text: '中(medium)',
-                value: 'medium'
-            },
-            {
-                text: '大(large)',
-                value: 'large'
-            },
-        ]}
-    />
-</div>
-<Search
-    size={size}
-    value={value}
-    onChange={change}
-    placeholder="请输入搜索内容"
-/>
-<br />
-<br />
-<Search
-    size={size}
-    value={value}
-    onChange={change}
-    placeholder="请输入搜索内容"
-    radius={true}
-/>
+return(
+    <>
+        <div style={{marginBottom: '20px'}}>
+        <ButtonGroup
+            mode={'text'}
+            onClick={clickBtnSize}
+            data={[
+                {
+                    text: '小(small)',
+                    value: 'small'
+                },
+                {
+                    text: '中(medium)',
+                    value: 'medium'
+                },
+                {
+                    text: '大(large)',
+                    value: 'large'
+                },
+            ]}
+        />
+        </div>
+        <Search
+            size={size}
+            value={value}
+            onChange={change}
+            placeholder="请输入搜索内容"
+        />
+        <br />
+        <br />
+        <Search
+            size={size}
+            value={value}
+            onChange={change}
+            placeholder="请输入搜索内容"
+            radius={true}
+        />
+    </>
+)
 `;

@@ -12,7 +12,9 @@ import Global from "../../context/global";
 import { withSandbox } from "../codeEditor/utils/sandbox";
 import { compileWithSucrase, renderWithDependency } from "../codeEditor/utils";
 import Editor from "@monaco-editor/react";
+import { debounce } from 'src/ComboSelect/utils';
 import "./index.scss";
+
 
 const IconButton = Button.IconButton;
 
@@ -45,7 +47,7 @@ window.define = null;
 
 //code box
 const CodeBox: FC<CodeBoxProps> = (props) => {
-  const { code, children, title, description, components={} } = props;
+  const { code, children, title, description, components = {} } = props;
   const { Message } = useContext(Global);
   const [expandCode, setExpandCode] = useState<boolean>(false);
   const [renderCode, setRenderCode] = React.useState(code); //初始化移除import语句
@@ -54,32 +56,36 @@ const CodeBox: FC<CodeBoxProps> = (props) => {
 
   useEffect(() => {
     // 匹配所有导出常量的值
-    try {
-      if (ref.current&&code) {
-        const el = ref.current;
-        const sandbox = withSandbox({ React, console, alert, ...components });
-        const Template = () => {
-          return `
-          <>{
-            (() => {
-                 const Test = () => {
-                  ${renderCode.replace(/import[^;]*;/g, "").trim()}
-                 }
-                 return <Test />
-             })()
-         }</>`;
-        };
-        const compiledCode = compileWithSucrase(Template());
-        const Component = renderWithDependency(
-          compiledCode!,
-          sandbox
-        ) as JSX.Element;
-        ReactDOM.render(Component, el);
+      try {
+        if (ref.current && code) {
+          const el = ref.current;
+          const sandbox = withSandbox({ React, console, alert, ...components,setTimeout,document });
+          const Template = () => {
+            return `
+                <>{
+                  (() => {
+                       const Test = () => {
+                        ${renderCode.replace(/import[^;]*;/g, "").trim()}
+                       }
+                       return <Test />
+                   })()
+               }</>`;
+          };
+          const compiledCode = compileWithSucrase(Template());
+          const Component = renderWithDependency(
+            compiledCode!,
+            sandbox
+          ) as JSX.Element;
+          ReactDOM.render(Component, el);
+        }
+      } catch (error) {
+        console.log("transform error", error);
       }
-    } catch (error) {
-      console.log("transform error", error);
-    }
   }, [renderCode]);
+
+  const handleCodeChange = debounce((value?:string) => {
+    setRenderCode(value!);
+  },300)
 
   //代码展开和收缩
   const handleCodeExpand = () => {
@@ -133,9 +139,7 @@ const CodeBox: FC<CodeBoxProps> = (props) => {
               theme="vs-dark"
               defaultLanguage="javascript"
               defaultValue={code}
-              onChange={(value) => {
-                setRenderCode(value!);
-              }}
+              onChange={(value) => handleCodeChange(value)}
             />
           </div>
         </Collapse>

@@ -10,18 +10,22 @@ const mockData: IItemDataProps[] = [];
 for (let i = 0; i < 4; i++) {
     mockData.push({
         key: i.toString(),
-        name: 'content\${i + 1}',
+        name: \`content\${i + 1}\`,
         disabled: i === 1
     });
 }
 
-<Transfer
-    data={mockData}
-    value={val}
-    onChange={(val) => {
-        console.log(val)
-    }} 
-/>
+return(
+    <>
+        <Transfer
+            data={mockData}
+            value={val}
+            onChange={(val) => {
+                console.log(val)
+            }}
+        />
+    </>
+)
 `;
 
 export const colorTransfer = `
@@ -36,13 +40,17 @@ for (let i = 0; i < 5; i++) {
     });
 }
 
-<Transfer
-    data={mockData}
-    value={val}
-    onChange={(val) => {
-        console.log(val)
-    }} 
-/>
+return(
+    <>
+        <Transfer
+            data={mockData}
+            value={val}
+            onChange={(val) => {
+                console.log(val)
+            }}
+        />
+    </>
+)
 `;
 
 
@@ -59,50 +67,56 @@ for (let i = 0; i < 5; i++) {
     });
 }
 
-<Transfer
-    data={mockData}
-    value={val}
-    rightIcon={(item: IItemDataProps) => {
-        return (
-            <Popover
-                content={(
-                    <div style={{width: '60px', height: '60px'}}></div>
-                )}
-                placement={'bottomLeft'}
-                getPopupContainer={() => document.body}
-            >
-                <span className="help-box" onClick={(e: any) => {
-                    e.stopPropagation()
-                }}>
-                    <Help />
-                </span>
-            </Popover>
-        )
-    }}
-    onChange={(val) => {
-        console.log(val)
-    }} 
-/>
 
-.help-box {
-    width: 24px;
-    height: 24px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 2px;
+return(
+    <>
+        <Transfer
+            data={mockData}
+            value={val}
+            rightIcon={(item: IItemDataProps) => {
+                return (
+                    <Popover
+                        content={(
+                            <div style={{width: '60px', height: '60px'}}></div>
+                        )}
+                        placement={'bottomLeft'}
+                        getPopupContainer={() => document.body}
+                    >
+                        <span className="help-box" onClick={(e: any) => {
+                            e.stopPropagation()
+                        }}>
+                            <Help />
+                        </span>
+                    </Popover>
+                )
+            }}
+            onChange={(val) => {
+                console.log(val)
+            }}
+        />
+    </>
+)
 
-    svg {
-      color: rgba(46, 55, 67, 0.7);
-    }
 
-    &:hover {
-      background: rgba(54, 102, 214, 0.05);
+// .help-box {
+//     width: 24px;
+//     height: 24px;
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     border-radius: 2px;
 
-      svg {
-        color: rgba(54, 102, 214, 1);
-      }
-    }
-  }
+//     svg {
+//       color: rgba(46, 55, 67, 0.7);
+//     }
+
+//     &:hover {
+//       background: rgba(54, 102, 214, 0.05);
+
+//       svg {
+//         color: rgba(54, 102, 214, 1);
+//       }
+//     }
+//   }
 `;
 

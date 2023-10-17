@@ -40,13 +40,19 @@ const tableProps: TableProps = {
     data: getTableData()
 };
 
-<ComboSelect
-    mode={'table'}
-    allowClear={true}
-    TableProps={tableProps}
-    value={value}
-    onChange={onChange}
-/>
+return(
+    <>
+        <ComboSelect
+            mode={'table'}
+            allowClear={true}
+            TableProps={tableProps}
+            value={value}
+            onChange={onChange}
+        />
+    </>
+)
+
+
 `;
 
 export const treeCombo = `
@@ -96,13 +102,17 @@ const treeProps: TreeProps = {
     checkStrictly: true
 };
 
-<ComboSelect
-    mode={'tree'}
-    allowClear={true}
-    TreeProps={treeProps}
-    value={value}
-    onChange={onChange}
-/>
+return(
+    <>
+        <ComboSelect
+            mode={'tree'}
+            allowClear={true}
+            TreeProps={treeProps}
+            value={value}
+            onChange={onChange}
+        />
+    </>
+)
 `;
 
 export const listCombo = `
@@ -147,15 +157,21 @@ const listData = [
     }
 ];
 
-<ComboSelect
-    mode={'list'}
-    allowClear={true}
-    TreeProps={{
-        treeData: listData
-    }}
-    value={value}
-    onChange={onChange}
-/>
+return(
+    <>
+        <ComboSelect
+            mode={'list'}
+            allowClear={true}
+            TreeProps={{
+                treeData: listData
+            }}
+            value={value}
+            onChange={onChange}
+        />
+    </>
+)
+
+
 `;
 
 export const radioTableCombo = `
@@ -195,14 +211,18 @@ const tableProps: TableProps = {
     data: getTableData()
 };
 
-<ComboSelect
-    mode={'table'}
-    checkable={false}
-    allowClear={true}
-    TableProps={tableProps}
-    value={value}
-    onChange={onChange}
-/>
+return(
+    <>
+        <ComboSelect
+            mode={'table'}
+            checkable={false}
+            allowClear={true}
+            TableProps={tableProps}
+            value={value}
+            onChange={onChange}
+        />
+    </>
+    )
 `;
 
 export const radioTreeCombo = `
@@ -251,16 +271,19 @@ const treeProps: TreeProps = {
     treeData
 };
 
-<ComboSelect
-    mode={'tree'}
-    checkable={false}
-    allowClear={true}
-    TreeProps={treeProps}
-    value={value}
-    onChange={onChange}
-/>
+return(
+    <>
+        <ComboSelect
+            mode={'tree'}
+            checkable={false}
+            allowClear={true}
+            TreeProps={treeProps}
+            value={value}
+            onChange={onChange}
+        />
+    </>
+)
 `;
-
 
 export const radiosListCombo = `
 import ComboSelect from '@para-ui/core/ComboSelect';
@@ -304,18 +327,21 @@ const listData = [
     }
 ];
 
-<ComboSelect
-    mode={'list'}
-    checkable={false}
-    allowClear={true}
-    TreeProps={{
-        treeData: listData
-    }}
-    value={value}
-    onChange={onChange}
-/>
+return(
+    <>
+        <ComboSelect
+            mode={'list'}
+            checkable={false}
+            allowClear={true}
+            TreeProps={{
+                treeData: listData
+            }}
+            value={value}
+            onChange={onChange}
+        />
+    </>
+)
 `;
-
 
 export const defaultValueCombo = `
 import ComboSelect from '@para-ui/core/ComboSelect';
@@ -367,14 +393,18 @@ const defaultValue: SelectedOptions = [
     }
 ];
 
-<ComboSelect
-    mode={'tree'}
-    TreeProps={{
-        treeData,
-        checkStrictly: true
-    }}
-    value={defaultValue}
-/>
+return(
+    <>
+        <ComboSelect
+            mode={'tree'}
+            TreeProps={{
+                treeData,
+                checkStrictly: true
+            }}
+            value={defaultValue}
+        />
+    </>
+)
 `;
 
 export const maxCountCombo = `
@@ -411,13 +441,17 @@ const listData = [
     }
 ];
 
-<ComboSelect
-    mode={'list'}
-    TreeProps={{
-        treeData: listData
-    }}
-    maxCount={3}
-/>
+return(
+    <>
+        <ComboSelect
+            mode={'list'}
+            TreeProps={{
+                treeData: listData
+            }}
+            maxCount={3}
+        />
+    </>
+)
 `;
 
 export const comboWithSearch = `
@@ -454,15 +488,18 @@ const tableProps: TableProps = {
     data: getTableData()
 };
 
-<ComboSelect
-    mode={'table'}
-    TableProps={tableProps}
-    allowClear={true}
-    showSearch={true}
-    onSearch={onSearch}
-/>
+return(
+    <>
+        <ComboSelect
+            mode={'table'}
+            TableProps={tableProps}
+            allowClear={true}
+            showSearch={true}
+            onSearch={onSearch}
+        />
+    </>
+)
 `;
-
 
 export const comboWithError = `
 import ComboSelect from '@para-ui/core/ComboSelect';
@@ -498,28 +535,32 @@ const treeData = [
     }
 ];
 
-<ComboSelect
-    mode={'tree'}
-    TreeProps={{
-        treeData,
-        checkStrictly: true
-    }}
-    error={true}
-    helperText={'请选择'}
-    label={'必填'}
-    required={true}
-    labelTooltip={{tooltip: '帮助提示'}}
-/>
+return(
+    <>
+        <ComboSelect
+            mode={'tree'}
+            TreeProps={{
+                treeData,
+                checkStrictly: true
+            }}
+            error={true}
+            helperText={'请选择'}
+            label={'必填'}
+            required={true}
+            labelTooltip={{tooltip: '帮助提示'}}
+        />
 
-<ComboSelect
-    mode={'tree'}
-    TreeProps={{
-        treeData,
-        checkStrictly: true
-    }}
-    label={'选填'}
-    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
-/>
+        <ComboSelect
+            mode={'tree'}
+            TreeProps={{
+                treeData,
+                checkStrictly: true
+            }}
+            label={'选填'}
+            labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
+        />
+    </>
+)
 `;
 
 export const disablePopupCombo = `
@@ -552,78 +593,92 @@ const tableProps: TableProps = {
     data: getTableData()
 };
 
-<ComboSelect
-    mode={'table'}
-    TableProps={tableProps}
-    allowClear={true}
-    disablePopup={true}
-    showSearch={true}
-/>
+return(
+    <>
+        <ComboSelect
+            mode={'table'}
+            TableProps={tableProps}
+            allowClear={true}
+            disablePopup={true}
+            showSearch={true}
+        />
+    </>
+)
 `;
 
 export const emptyCombo = `
 import ComboSelect from '@para-ui/core/ComboSelect';
 
-<ComboSelect
-    mode={'list'}
-    TreeProps={{treeData: []}} //数据为空时
-/>
+return(
+    <>
+        <ComboSelect
+            mode={'list'}
+            TreeProps={{treeData: []}} //数据为空时
+        />
+    </>
+)
+
 `;
 
 export const remoteLoadCombo = `
 import ComboSelect from '@para-ui/core/ComboSelect';
 
-<ComboSelect
-    //mode: table、tree、list
-    mode={"list"}
-    url={'请求url'}
-    ctx={'请求上下文'}
-    method={"Get"}
-    params={'请求参数'}
-    showSearch={true}
-    paramsCallback={(params: { [name: string]: any }) => {
-        //接口请求之前，处理参数
-        return params;
-    }}
-    // TableProps={{
-    //     //表格可用属性
-    // }}
-    // TreeProps={{
-    //     //树可用属性
-    // }}
-/>
-`;
 
+return(
+    <>
+        <ComboSelect
+            //mode: table、tree、list
+            mode={"list"}
+            url={'请求url'}
+            ctx={'请求上下文'}
+            method={"Get"}
+            params={'请求参数'}
+            showSearch={true}
+            paramsCallback={(params: { [name: string]: any }) => {
+                //接口请求之前，处理参数
+                return params;
+            }}
+            // TableProps={{
+            //     //表格可用属性
+            // }}
+            // TreeProps={{
+            //     //树可用属性
+            // }}
+        />
+    </>
+)
+`;
 
 export const customOptionLabel = `
 import ComboSelect from '@para-ui/core/ComboSelect';
 
-<ComboSelect
-    //mode: table、tree、list
-    mode={"list"}
-    url={'请求url'}
-    ctx={'请求上下文'}
-    method={"Get"}
-    params={'请求参数'}
-    showSearch={true}
-    paramsCallback={(params: { [name: string]: any }) => {
-        //接口请求之前，处理参数
-        return params;
-    }}
-    getOptionLabel={(nodeData: any) => {
-        return \`\${nodeData.key}: \${nodeData.title}\`;
-    }}
-    optionRender={(nodeData: any) => {
-        return \`\${nodeData.key}: \${nodeData.title}\`;
-    }}
-    // TableProps={{
-    //     //表格可用属性
-    // }}
-    // TreeProps={{
-    //     //树可用属性
-    // }}
-/>
+return(
+    <>
+        <ComboSelect
+            //mode: table、tree、list
+            mode={"list"}
+            url={'请求url'}
+            ctx={'请求上下文'}
+            method={"Get"}
+            params={'请求参数'}
+            showSearch={true}
+            paramsCallback={(params: { [name: string]: any }) => {
+                //接口请求之前，处理参数
+                return params;
+            }}
+            getOptionLabel={(nodeData: any) => {
+                return \`\${nodeData.key}: \${nodeData.title}\`;
+            }}
+            optionRender={(nodeData: any) => {
+                return \`\${nodeData.key}: \${nodeData.title}\`;
+            }}
+            // TableProps={{
+            //     //表格可用属性
+            // }}
+            // TreeProps={{
+            //     //树可用属性
+            // }}
+        />
+    </>
+)
 `;
-
-
-

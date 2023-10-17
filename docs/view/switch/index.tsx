@@ -27,6 +27,7 @@ const ParaSwitch: FunctionComponent = () => {
       {
         <CodeBox
           code={basicSwitch}
+          components={{Switch}}
           title={"基本"}
           description={"最简单的用法。"}
         >
@@ -40,6 +41,7 @@ const ParaSwitch: FunctionComponent = () => {
       {
         <CodeBox
           code={descSwitch}
+          components={{Switch}}
           title={"带描述"}
           description={"带描述的开关。"}
         >
@@ -56,6 +58,7 @@ const ParaSwitch: FunctionComponent = () => {
       {
         <CodeBox
           code={supSwitch}
+          components={{Switch}}
           title={"带辅助文案的开关"}
           description={"辅助文案的开关。"}
         >
@@ -70,6 +73,7 @@ const ParaSwitch: FunctionComponent = () => {
             {
         <CodeBox
           code={supButtonSwitch}
+          components={{Switch}}
           title={"带辅助文案的开关"}
           description={"辅助文案是跳转的开关。"}
         >
@@ -84,6 +88,7 @@ const ParaSwitch: FunctionComponent = () => {
       {
         <CodeBox
           code={descOtherSwitch}
+          components={{Switch}}
           title={"带描述的开关不同位置展示"}
           description={"带描述的开关不同位置展示"}
         >
@@ -98,6 +103,7 @@ const ParaSwitch: FunctionComponent = () => {
       {
         <CodeBox
           code={switchWithLoading}
+          components={{Switch}}
           title={"加载中"}
           description={"标识开关操作仍在执行中。"}
         >
@@ -106,6 +112,7 @@ const ParaSwitch: FunctionComponent = () => {
       }
       <CodeBox
         code={switchWithHelp}
+        components={{Switch}}
         title={"帮助提示"}
         description={"带有帮助提示的开关。"}
       >
@@ -125,6 +132,7 @@ const ParaSwitch: FunctionComponent = () => {
       </CodeBox>
       <CodeBox
         code={disabledTipSwitch}
+        components={{Switch}}
         title={"带禁用tip的开关"}
         description={"带有禁用tip的开关。"}
       >

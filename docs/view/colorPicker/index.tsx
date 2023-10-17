@@ -23,10 +23,10 @@ const ParaColorPicker: FunctionComponent = () => {
     return (
         <div className={'paraui-colorPicker-demo'}>
             <Title name={'颜色选择器'}>代码演示</Title>
-            <CodeBox code={SketchCode} title={'基本'} description={'最简单的用法。'}>
+            <CodeBox components={{SketchPicker}} code={SketchCode} title={'基本'} description={'最简单的用法。'}>
                 <SketchPicker color={color.color} onChange={handleChange}/>
             </CodeBox>
-            <CodeBox code={SketchClearCode} title={'清除'} description={'带清除按钮'}>
+            <CodeBox components={{SketchPicker}} code={SketchClearCode} title={'清除'} description={'带清除按钮'}>
                 <SketchPicker color={color.color} onChange={handleChange} clear onClear={onClear}/>
             </CodeBox>
             {/* <CodeBox code={ChromeCode} title={'ChromePicker'} description={'ChromePicker。'}>
@@ -35,7 +35,7 @@ const ParaColorPicker: FunctionComponent = () => {
             <CodeBox code={SwatchesCode} title={'SwatchesPicker'} description={'SwatchesPicker。'}>
                 <SwatchesPicker color={color.color} onChange={handleChange}/>
             </CodeBox> */}
-            <CodeBox code={CompactCode} title={'CompactPicker'} description={'CompactPicker。'}>
+            <CodeBox components={{SketchPicker,CompactPicker}} code={CompactCode} title={'CompactPicker'} description={'CompactPicker。'}>
                 <CompactPicker color={color.color} onChange={handleChange}/>
             </CodeBox>
             <APITable data={apiData} link={'https://casesandberg.github.io/react-color/#api'}/>
