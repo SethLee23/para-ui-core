@@ -3,13 +3,13 @@
 .#{$prefixCls}-text-editor {
 
   .w-e-max-length-info {
-    color: $T2;
+    color: $NT2;
   }
 
   .w-e-bar-item {
     & > button {
       &:hover {
-        background: $A3;
+        background: $NA3;
         border-radius: 2px;
       }
     }
@@ -25,7 +25,7 @@
         display: flex;
         justify-content: flex-start;
         &:hover {
-          background: $A3;
+          background: $NA3;
           border-radius: 2px;
         }
       }
@@ -37,20 +37,20 @@
   }
 
   .text-editor-content {
-    border: 1px solid $A1;
+    border: 1px solid $NA1;
     border-radius: $radius;
     padding: 1px 0; //解决圆角缺失问题
     background-color: #fff;
 
     &>div:nth-child(1) {
-      border-bottom: 1px solid $A1;
+      border-bottom: 1px solid $NA1;
     }
 
     div[contenteditable=false] {
-      background-color: $A3;
+      background-color: $NA3;
 
       &:hover {
-        border-color: $A1;
+        border-color: $NA1;
         cursor: not-allowed;
       }
 

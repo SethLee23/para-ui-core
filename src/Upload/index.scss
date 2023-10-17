@@ -16,17 +16,17 @@
   }
 
   .#{$prefixCls}-button {
-    color: $T2;
-    border-color: $A1;
+    color: $NT2;
+    border-color: $NA1;
 
     &:hover {
-      border-color: $PT8;
-      color: $P1;
+      border-color: $NPT8;
+      color: $NP1;
     }
 
     &-loading {
       .button-icon {
-        color: $P1;
+        color: $NP1;
         animation: uploadLoadingCircle 1s infinite linear;
       }
     }
@@ -46,7 +46,7 @@
 
     &-hover {
       .upload-drag-container {
-        border-color: $PT8;
+        border-color: $NPT8;
         //background-color: $B5;
       }
     }
@@ -61,14 +61,14 @@
       align-items: center;
       font-size: $small;
       line-height: 1;
-      border: 2px dashed $A1;
-      background-color: $A3;
+      border: 2px dashed $NA1;
+      background-color: $NA3;
       border-radius: $radius;
       cursor: pointer;
       transition: .3s;
 
       &:hover {
-        border-color: $PT8;
+        border-color: $NPT8;
         //background-color: $B5;
       }
 
@@ -77,7 +77,7 @@
 
         svg {
           font-size: 48px;
-          color: $P1;
+          color: $NP1;
         }
 
         .upload-drag-loading {
@@ -87,20 +87,20 @@
 
       .upload-drag-text {
         margin: 20px 0 12px 0;
-        color: $T1;
+        color: $NT1;
 
         &-loading {
-          color: $P1;
+          color: $NP1;
         }
 
         &-filename {
           margin-right: 5px;
-          color: $T1;
+          color: $NT1;
         }
       }
 
       .upload-drag-hint {
-        color: $T2;
+        color: $NT2;
         padding: 0 20px;
         text-align: center;
       }

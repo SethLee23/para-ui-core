@@ -34,66 +34,66 @@
     }
 
     .status-icon-success  {
-      color: $E1;
+      color: $NE1;
     }
 
     .status-icon-error  {
-      color: $G1;
+      color: $NG1;
     }
   }
 
   .status-text {
     margin-left: 4px;
     font-size: $small;
-    color: $D1;
+    color: $ND1;
   }
 
   &-info {
     .status-ink {
-      background: $P2;
+      background: $NP2;
 
       &:before {
-        background-color: $P1;
+        background-color: $NP1;
       }
     }
   }
 
   &-success {
     .status-ink {
-      background-color: $E2;
+      background-color: $NE2;
 
       &:before {
-        background-color: $E1;
+        background-color: $NE1;
       }
     }
   }
 
   &-warning {
     .status-ink {
-      background-color: $F2;
+      background-color: $NF2;
 
       &:before {
-        background-color: $F1;
+        background-color: $NF1;
       }
     }
   }
 
   &-error {
     .status-ink {
-      background-color: $G2;
+      background-color: $NG2;
 
       &:before {
-        background-color: $G1;
+        background-color: $NG1;
       }
     }
   }
 
   &-completed {
     .status-ink {
-      background-color: $A3;
+      background-color: $NA3;
 
       &:before {
-        background-color: $T3;
+        background-color: $NT3;
       }
     }
   }

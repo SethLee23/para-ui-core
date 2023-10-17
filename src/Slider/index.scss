@@ -19,7 +19,7 @@
     &-rail {
       position: absolute;
       width: 100%;
-      background-color: $A2;
+      background-color: $NA2;
       height: 2px;
       border-radius: 4px;
     }
@@ -29,7 +29,7 @@
       left: 0;
       height: 2px;
       border-radius: 4px;
-      background-color: $P1;
+      background-color: $NP1;
     }
 
     &-handle {
@@ -39,15 +39,15 @@
       cursor: pointer;
       margin-top: -5px;
       border-radius: 50%;
-      border: solid 2px $P1;
-      background-color: $A4;
+      border: solid 2px $NP1;
+      background-color: $NA4;
       touch-action: pan-x;
     }
 
     &-handle-dragging {
-      border-color: $P1;
-      box-shadow: 0 0 5px $PT2;
-      outline: 2px solid $PT2;
+      border-color: $NP1;
+      box-shadow: 0 0 5px $NPT2;
+      outline: 2px solid $NPT2;
     }
 
     &-handle:focus {
@@ -55,20 +55,20 @@
     }
 
     &-handle-click-focused:focus {
-      border-color: $P1;
+      border-color: $NP1;
       box-shadow: unset;
     }
 
     &-handle:hover {
-      border-color: $P1;
-      box-shadow: 0 0 5px $PT2;
-      outline: 2px solid $PT2;
+      border-color: $NP1;
+      box-shadow: 0 0 5px $NPT2;
+      outline: 2px solid $NPT2;
     }
 
     &-handle:active {
-      border-color: $P1;
-      box-shadow: 0 0 5px $PT2;
-      outline: 2px solid $PT2;
+      border-color: $NP1;
+      box-shadow: 0 0 5px $NPT2;
+      outline: 2px solid $NPT2;
       cursor: grabbing;
     }
 
@@ -86,11 +86,11 @@
       vertical-align: middle;
       text-align: center;
       cursor: pointer;
-      color: $T2;
+      color: $NT2;
     }
 
     &-mark-text-active {
-      color: $T2;
+      color: $NT2;
     }
 
     &-step {
@@ -106,15 +106,15 @@
       margin-left: -4px;
       width: 8px;
       height: 8px;
-      border: solid 2px $A2;
-      background-color: $A4;
+      border: solid 2px $NA2;
+      background-color: $NA4;
       cursor: pointer;
       border-radius: 50%;
       vertical-align: middle;
     }
 
     &-dot-active {
-      border-color: $P1;
+      border-color: $NP1;
     }
 
     &-dot-reverse {
@@ -123,7 +123,7 @@
   }
 
   &.#{$rcPrefixCls}-slider-disabled {
-    background-color: $A2;
+    background-color: $NA2;
 
     & .#{$rcPrefixCls}-slider-handle {
       box-shadow: none !important;
@@ -132,14 +132,14 @@
   }
 
   &.#{$rcPrefixCls}-slider-disabled .#{$rcPrefixCls}-slider-track {
-    background-color: $T3;
+    background-color: $NT3;
   }
 
   &.#{$rcPrefixCls}-slider-disabled .#{$rcPrefixCls}-slider-handle,
   &.#{$rcPrefixCls}-slider-disabled .#{$rcPrefixCls}-slider-dot {
-    border-color: $T3;
+    border-color: $NT3;
     box-shadow: none;
-    background-color: $A4;
+    background-color: $NA4;
     cursor: not-allowed;
   }
 
@@ -218,7 +218,7 @@
     min-width: 24px;
     font-size: $small;
     line-height: 1;
-    color: $T2;
+    color: $NT2;
     text-align: center;
     text-decoration: none;
     background-color: transparent;

@@ -23,10 +23,10 @@
 
       .breadcrumbs-item-content {
         white-space: nowrap;
-        color: $T2;
+        color: $NT2;
 
         svg {
-          color: $T2;
+          color: $NT2;
           font-size: 14px;
           margin-right: 4px;
           vertical-align: -2px;
@@ -40,13 +40,13 @@
         }
 
         &:hover {
-          background-color: $A3;
+          background-color: $NA3;
 
           .breadcrumbs-item-content {
-            color: $P1;
+            color: $NP1;
 
             svg {
-              color: $P1;
+              color: $NP1;
             }
           }
         }
@@ -55,10 +55,10 @@
       // 当前菜单
       &.breadcrumbs-item-current {
         .breadcrumbs-item-content {
-          color: $T1;
+          color: $NT1;
 
           svg {
-            color: $T1;
+            color: $NT1;
           }
         }
       }
@@ -68,10 +68,10 @@
         cursor: not-allowed;
 
         .breadcrumbs-item-content {
-          color: $T3;
+          color: $NT3;
 
           svg {
-            color: $T3;
+            color: $NT3;
           }
         }
       }
@@ -85,20 +85,20 @@
       cursor: pointer;
 
       svg {
-        color: $T2;
+        color: $NT2;
       }
 
       &:hover {
-        background-color: $A3;
+        background-color: $NA3;
 
         svg {
-          color: $P1;
+          color: $NP1;
         }
       }
     }
 
     & > .separator {
-      color: $A1;
+      color: $NA1;
       margin: 0 4px;
       // 字符有向下的1像素偏差
       position: relative;
@@ -114,7 +114,7 @@
       display: inline-block;
       width: 1px;
       height: 14px;
-      background-color: $A1;
+      background-color: $NA1;
       margin: 0 8px;
     }
 
@@ -123,22 +123,22 @@
       align-items: center;
       flex-wrap: nowrap;
       height: 100%;
-      color: $T2;
+      color: $NT2;
       padding: 0 4px;
       border-radius: 2px;
       cursor: pointer;
 
       &:hover {
-        background-color: $A3;
-        color: $P1;
+        background-color: $NA3;
+        color: $NP1;
 
         svg {
-          color: $P1;
+          color: $NP1;
         }
       }
 
       svg {
-        color: $T2;
+        color: $NT2;
         font-size: 14px;
         margin-right: 4px;
       }
@@ -167,12 +167,12 @@
       height: $dropdownItemHeight;
       line-height: $dropdownItemHeight;
       padding: 0 12px;
-      color: $T1;
+      color: $NT1;
       display: flex;
       align-items: center;
 
       svg {
-        color: $T1;
+        color: $NT1;
         margin-right: 4px;
       }
 
@@ -181,7 +181,7 @@
         cursor: pointer;
 
         &:hover {
-          background-color: $A3;
+          background-color: $NA3;
         }
       }
 
@@ -195,10 +195,10 @@
         cursor: not-allowed;
 
         svg {
-          color: $T3;
+          color: $NT3;
         }
 
-        color: $T3;
+        color: $NT3;
       }
     }
   }

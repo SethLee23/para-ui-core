@@ -17,7 +17,7 @@
         padding: 0 8px;
         line-height: 28px;
         font-size: $small;
-        color: $T1;
+        color: $NT1;
         border-radius: 4px;
         transition: background-color .3s;
 
@@ -50,14 +50,14 @@
             cursor: pointer;
 
             svg {
-              color: $G1;
+              color: $NG1;
               font-size: inherit;
             }
           }
         }
 
         &:hover {
-          background-color: $A3;
+          background-color: $NA3;
 
           .upload-list-text {
             .upload-list-actions {
@@ -95,7 +95,7 @@
         right: 0;
         bottom: 0;
         top: 0;
-        background-color: $T1;
+        background-color: $NT1;
         border-radius: $radius;
         opacity: 0;
         transition: .3s;
@@ -119,9 +119,9 @@
         text-overflow: ellipsis;
         overflow: hidden;
         white-space: nowrap;
-        background-color: $T1;
+        background-color: $NT1;
         border-radius: 0 0 $radius $radius;
-        color: $A4;
+        color: $NA4;
         transition: .3s;
       }
 
@@ -136,7 +136,7 @@
         transition: .3s;
 
         svg {
-          color: $A4;
+          color: $NA4;
         }
       }
 

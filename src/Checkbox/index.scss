@@ -11,11 +11,11 @@
 
   &:hover {
     /*& > .checkbox-label {
-      color: $B2;
+      color: $NB2;
       cursor: pointer;
 
       svg {
-        color: $B2;
+        color: $NB2;
       }
     }
 
@@ -24,18 +24,18 @@
       padding: 0 8px;
 
       & > .checkbox-label {
-        color: $B2;
+        color: $NB2;
         cursor: pointer;
 
         svg {
-          color: $B2;
+          color: $NB2;
         }
       }
     }*/
 
     & > .checkbox-box {
       & > .checkbox-box-inner {
-        border-color: $PT8;
+        border-color: $NPT8;
       }
     }
   }
@@ -63,7 +63,7 @@
       display: block;
       border-radius: 2px;
       background-color: white;
-      border: 1px solid $A1;
+      border: 1px solid $NA1;
 
       &:after {
         position: absolute;
@@ -74,7 +74,7 @@
   }
 
   & > .checkbox-label {
-    color: $T1;
+    color: $NT1;
     padding: 0 8px;
     margin: 0;
     display: inline-flex;
@@ -102,7 +102,7 @@
 
     & > .checkbox-label {
       width: 100%;
-      color: $T1;
+      color: $NT1;
       margin: 0;
       display: inline-flex;
       align-items: center;
@@ -116,7 +116,7 @@
     &:hover {
       & > .checkbox-box {
         & > .checkbox-box-inner {
-          background-color: $PT8;
+          background-color: $NPT8;
           border-color: transparent;
         }
       }
@@ -124,7 +124,7 @@
 
     & > .checkbox-box {
       & > .checkbox-box-inner {
-        background-color: $P1;
+        background-color: $NP1;
         border-color: transparent;
 
         &:after {
@@ -142,7 +142,7 @@
     &:hover {
       & > .checkbox-box {
         & > .checkbox-box-inner {
-          background-color: $PT8;
+          background-color: $NPT8;
           border-color: transparent;
         }
       }
@@ -150,7 +150,7 @@
 
     & > .checkbox-box {
       & > .checkbox-box-inner {
-        background-color: $P1;
+        background-color: $NP1;
         border-color: transparent;
 
         &:after {
@@ -168,22 +168,22 @@
     cursor: not-allowed;
 
     & > .checkbox-label {
-      color: $T3;
+      color: $NT3;
       cursor: not-allowed;
 
       svg {
-        color: $T3;
+        color: $NT3;
       }
     }
 
     // 帮组下划线
     & > .checkbox-help {
       & > .checkbox-label {
-        color: $T3;
+        color: $NT3;
         cursor: not-allowed;
 
         svg {
-          color: $T3;
+          color: $NT3;
         }
       }
     }
@@ -194,8 +194,8 @@
       }
 
       & > .checkbox-box-inner {
-        background-color: $A2;
-        border-color: $A1;
+        background-color: $NA2;
+        border-color: $NA1;
       }
     }
 
@@ -204,8 +204,8 @@
       &:hover {
         & > .checkbox-box {
           & > .checkbox-box-inner {
-            background-color: $A2;
-            border-color: $A1;
+            background-color: $NA2;
+            border-color: $NA1;
           }
         }
       }
@@ -213,7 +213,7 @@
       & > .checkbox-box {
         & > .checkbox-box-inner {
           &:after {
-            border-color: $A1;
+            border-color: $NA1;
           }
         }
       }
@@ -224,8 +224,8 @@
       &:hover {
         & > .checkbox-box {
           & > .checkbox-box-inner {
-            background-color: $A2;
-            border-color: $A1;
+            background-color: $NA2;
+            border-color: $NA1;
           }
         }
       }
@@ -233,7 +233,7 @@
       & > .checkbox-box {
         & > .checkbox-box-inner {
           &:after {
-            background-color: $A1;
+            background-color: $NA1;
           }
         }
       }

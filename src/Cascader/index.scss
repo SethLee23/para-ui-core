@@ -5,18 +5,18 @@
   line-height: 0;
   border: 1px solid;
   border-radius: $radius;
-  border-color: $A1;
+  border-color: $NA1;
   padding-right: 38px;
   position: relative;
   cursor: pointer;
   font-size: 14px;
-  background-color: $A4;
+  background-color: $NA4;
   &:hover {
-    border-color: $PT8;
+    border-color: $NPT8;
 
     & > .select-svg {
       & > svg {
-        color: $P1;
+        color: $NP1;
       }
     }
   }
@@ -37,14 +37,14 @@
     }
   }
   &.#{$prefixCls}-cascader-select-disabled {
-    background-color: $A3;
+    background-color: $NA3;
     cursor: not-allowed;
     &:hover {
-      border: 1px solid $A1;
+      border: 1px solid $NA1;
     }
     .select-svg {
       svg {
-        color: $T2;
+        color: $NT2;
       }
     }
   }
@@ -54,7 +54,7 @@
     height: 100%;
     padding: 0 10px;
     line-height: 30px;
-    color: $T3;
+    color: $NT3;
     display: inline-block;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -70,7 +70,7 @@
     height: 100%;
     padding: 0 10px;
     line-height: 30px;
-    color: $T1;
+    color: $NT1;
     display: inline-block;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -85,7 +85,7 @@
     transform: rotate(180deg);
 
     & > svg {
-      color: $P1 !important;
+      color: $NP1 !important;
     }
   }
 
@@ -100,7 +100,7 @@
     & > svg {
       font-size: 18px;
       transition: all 0.3s;
-      color: $T2;
+      color: $NT2;
     }
 
     & > .clean-up-icon {
@@ -116,12 +116,12 @@
       & > svg {
         font-size: 16px;
         transition: all 0.3s;
-        color: $T3;
+        color: $NT3;
       }
 
       &:hover {
         & > svg {
-          color: $P1;
+          color: $NP1;
         }
       }
     }
@@ -135,9 +135,9 @@
 .#{$prefixCls}-cascader-dropdown {
   min-height: auto;
   position: absolute;
-  background: $A4;
+  background: $NA4;
   border-radius: $radius;
-  box-shadow: 0px 2px 8px 0px $D3;
+  box-shadow: 0px 2px 8px 0px $ND3;
   .#{$prefixCls}-cascader-menus {
     display: flex;
     flex-wrap: nowrap;
@@ -166,7 +166,7 @@
     margin: 0;
     padding: 4px 0;
     list-style: none;
-    border-left: 1px solid $A2;
+    border-left: 1px solid $NA2;
     overflow: auto;
     min-width: 120px;
     &:first-child {
@@ -176,7 +176,7 @@
     .menu-title {
       padding-left: 10px;
       font-size: $smallest;
-      color: $T3;
+      color: $NT3;
       line-height: 21px;
       margin-bottom: 5px;
       display: inline-block;
@@ -192,7 +192,7 @@
       cursor: pointer;
 
       &:hover {
-        background: $A3;
+        background: $NA3;
       }
 
       &.#{$prefixCls}-cascader-menu-selected {
@@ -200,24 +200,24 @@
       }
 
       &.#{$prefixCls}-cascader-menu-item-active {
-        color: $P1;
+        color: $NP1;
         .#{$prefixCls}-cascader-menu-item-expand-icon {
           position: absolute;
           right: 4px;
           top: 50%;
           transform: translateY(-50%);
           & > svg {
-            color: $P1;
+            color: $NP1;
           }
         }
       }
 
       &.#{$prefixCls}-cascader-menu-item-disabled {
-        color: $T3;
+        color: $NT3;
         pointer-events: none;
         .#{$prefixCls}-cascader-menu-item-expand-icon {
           svg {
-            color: $T3;
+            color: $NT3;
           }
         }
       }
@@ -235,7 +235,7 @@
         top: 50%;
         transform: translateY(-50%);
         & > svg {
-          color: $T2;
+          color: $NT2;
         }
       }
     }
