@@ -18,7 +18,7 @@ const ParaStatus: FunctionComponent = () => {
     return (
         <div className={'paraui-status-demo'}>
             <NavTitle name={'状态'}>代码演示</NavTitle>
-            <CodeBox code={basicUsage} title={'基本用法'} description={'基本用法'}>
+            <CodeBox components={{Status,CheckCircleF,CloseCircleF}} code={basicUsage} title={'基本用法'} description={'基本用法'}>
                 <Status text={'信息'} status={'info'}/>
                 <br/>
                 <Status text={'成功'} status={'success'}/>
@@ -29,7 +29,7 @@ const ParaStatus: FunctionComponent = () => {
                 <br/>
                 <Status text={'完成'} status={'completed'}/>
             </CodeBox>
-            <CodeBox code={iconUsage} title={'图标用法'} description={'图标用法'}>
+            <CodeBox components={{Status,CheckCircleF,CloseCircleF}} code={iconUsage} title={'图标用法'} description={'图标用法'}>
                 <Status text={'已成功'} icon={<CheckCircleF/>}/>
                 <br/>
                 <Status text={'失败了'} icon={<CloseCircleF/>}/>

@@ -12,9 +12,9 @@ import Global from "../../context/global";
 import { withSandbox } from "../codeEditor/utils/sandbox";
 import { compileWithSucrase, renderWithDependency } from "../codeEditor/utils";
 import Editor from "@monaco-editor/react";
-import { debounce } from 'src/ComboSelect/utils';
+import { debounce } from "src/ComboSelect/utils";
+import EditFile from "@para-ui/icons/EditFile";
 import "./index.scss";
-
 
 const IconButton = Button.IconButton;
 
@@ -50,18 +50,30 @@ const CodeBox: FC<CodeBoxProps> = (props) => {
   const { code, children, title, description, components = {} } = props;
   const { Message } = useContext(Global);
   const [expandCode, setExpandCode] = useState<boolean>(false);
+  const [editCode, setEditCode] = useState<boolean>(false);
   const [renderCode, setRenderCode] = React.useState(code); //初始化移除import语句
 
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // 匹配所有导出常量的值
-      try {
-        if (ref.current && code) {
-          const el = ref.current;
-          const sandbox = withSandbox({ React, console, alert, ...components,setTimeout,document });
-          const Template = () => {
-            return `
+    try {
+      if (ref.current && code) {
+        const el = ref.current;
+        const sandbox = withSandbox({
+          React,
+          ReactDOM,
+          console,
+          alert,
+          ...components,
+          setTimeout,
+          document,
+          Array,
+          Date,
+          localStorage,
+        });
+        const Template = () => {
+          return `
                 <>{
                   (() => {
                        const Test = () => {
@@ -70,26 +82,31 @@ const CodeBox: FC<CodeBoxProps> = (props) => {
                        return <Test />
                    })()
                }</>`;
-          };
-          const compiledCode = compileWithSucrase(Template());
-          const Component = renderWithDependency(
-            compiledCode!,
-            sandbox
-          ) as JSX.Element;
-          ReactDOM.render(Component, el);
-        }
-      } catch (error) {
-        console.log("transform error", error);
+        };
+        const compiledCode = compileWithSucrase(Template());
+        const Component = renderWithDependency(
+          compiledCode!,
+          sandbox
+        ) as JSX.Element;
+        ReactDOM.render(Component, el);
       }
+    } catch (error) {
+      console.log("transform error", error);
+    }
   }, [renderCode]);
 
-  const handleCodeChange = debounce((value?:string) => {
+  const handleCodeChange = debounce((value?: string) => {
     setRenderCode(value!);
-  },300)
+  }, 300);
 
   //代码展开和收缩
   const handleCodeExpand = () => {
     setExpandCode(!expandCode);
+  };
+
+  //编辑代码展开和搜索
+  const handleCodeEdit = () => {
+    setEditCode(!editCode);
   };
   //复制代码
   const handleCodeCopy = () => {
@@ -128,14 +145,34 @@ const CodeBox: FC<CodeBoxProps> = (props) => {
               <CodeExpand style={{ fontSize: "18px" }} />
             )}
           </IconButton>
+          <IconButton
+            variant={"text"}
+            TooltipProps={{ placement: "top" }}
+            toolTipTitle={editCode ? "隐藏编辑" : "动态编辑"}
+            onClick={handleCodeEdit}
+          >
+            <EditFile style={{ fontSize: "18px" }} />
+          </IconButton>
         </div>
       </section>
       {/*代码高亮*/}
       <section className="highlight-wrapper">
         <Collapse in={expandCode}>
+          <SyntaxHighlighter
+            language="tsx"
+            style={materialDark}
+            wrapLines
+            wrapLongLines
+          >
+            {code.replace(/^\s+|\s+$/g, "")}
+          </SyntaxHighlighter>
+        </Collapse>
+      </section>
+      <section className="edit-wrapper">
+        <Collapse in={editCode}>
           <div className={`live-editor`}>
             <Editor
-              height="20vh"
+              height="500px"
               theme="vs-dark"
               defaultLanguage="javascript"
               defaultValue={code}

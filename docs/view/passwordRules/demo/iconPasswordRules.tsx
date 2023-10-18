@@ -47,6 +47,7 @@ const IconPasswordRules: FunctionComponent = () => {
         <CodeBox
             code={iconPasswordRules}
             title={'图标'}
+            components={{TextField,PasswordRules,useState}}
             description={
                 <div>
                     <p>1. 图标</p>

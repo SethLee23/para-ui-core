@@ -17,9 +17,13 @@ const openNotification = () => {
     });
 };
 
-<Button onClick={openNotification}>
-    Open the notification
-</Button>
+return(
+    <>
+        <Button onClick={openNotification}>
+        Open the notification
+        </Button>
+    </>
+)
 `;
 
 export const notificationWithIcon = `
@@ -33,10 +37,16 @@ const openNotificationWithIcon = (type: 'success' | 'warning' | 'error' | 'info'
     });
 };
 
-<Button onClick={() => openNotificationWithIcon('success')}>Success</Button>
-<Button onClick={() => openNotificationWithIcon('info')}>Info</Button>
-<Button onClick={() => openNotificationWithIcon('warning')}>Warning</Button>
-<Button onClick={() => openNotificationWithIcon('error')}>Error</Button>
+return(
+    <>
+        <section className={'notification-code'}>
+            <Button onClick={() => openNotificationWithIcon('success')}>Success</Button>
+            <Button onClick={() => openNotificationWithIcon('info')}>Info</Button>
+            <Button onClick={() => openNotificationWithIcon('warning')}>Warning</Button>
+            <Button onClick={() => openNotificationWithIcon('error')}>Error</Button>
+        </section>
+    </>
+)
 `;
 
 export const notificationWithoutClose = `
@@ -44,15 +54,20 @@ import Notification from '@para-ui/core/Notification';
 import Button from '@para-ui/core/Button';
 
 const openNotificationWithoutClose = (type: 'success' | 'warning' | 'error' | 'info') => {
-         Notification[type]({
-            message:  <div style={{fontWeight: 'normal'}}>系统正在删除您选择的内容，您可到【我的批量】中查看结果。<Button style={{ height: '28px', marginLeft: '24px' }} variant="outlined">前往查看</Button></div>,
-            style: { width: '620px', padding: '12px 20px' },
-            closeIcon: null,
-            // duration: 0
-        });
-    }
-    
-<Button onClick={() => openNotificationWithoutClose('success')}>不带关闭图标/自定义样式</Button>
+    Notification[type]({
+       message:  <div style={{fontWeight: 'normal'}}>系统正在删除您选择的内容，您可到【我的批量】中查看结果。<Button style={{ height: '28px', marginLeft: '24px' }} variant="outlined">前往查看</Button></div>,
+       style: { width: '620px', padding: '12px 20px' },
+       closeIcon: null,
+       // duration: 0
+   });
+}
+
+
+return(
+    <>
+        <Button onClick={() => openNotificationWithoutClose('success')}>不带关闭图标/自定义样式</Button>
+    </>
+)
 `
 
 export const customBtnNotifi = `
@@ -74,28 +89,37 @@ const openCustomNotification = () => {
     });
 };
 
-<Button onClick={openCustomNotification}>
-    Open the notification
-</Button>
+return(
+    <>
+        <Button onClick={openCustomNotification}>
+        Open the notification
+        </Button>
+    </>
+)
 `;
 
 export const placementNotifi = `
 import Notification from '@para-ui/core/Notification';
 import Button from '@para-ui/core/Button';
 
-const openPlacement = (placement: any) => () => {
-    Notification.info?.({
-        message: \`Notification \${placement}\`,
-        description:
-            'This is the content of the notification. This is the content of the notification. This is the content of the notification.',
-        placement,
+const openCustomNotification = (placement) => {
+    Notification.info({
+        message: 'Notification Title',
+        description: 'This is the content of the notification.',
+        placement
     });
 };
 
-<Button onClick={openPlacement('topLeft')}>topLeft</Button>
-<Button onClick={openPlacement('topRight')}>topRight</Button>
-<Button onClick={openPlacement('bottomLeft')}>bottomLeft</Button>
-<Button onClick={openPlacement('bottomRight')}>bottomRight</Button>
+return(
+    <>
+        <section className={'notification-code'}>
+            <Button onClick={() => openCustomNotification('topLeft')}>topLeft</Button>
+            <Button onClick={() => openCustomNotification('topRight')}>topRight</Button>
+            <Button onClick={() => openCustomNotification('bottomLeft')}>bottomLeft</Button>
+            <Button onClick={() => openCustomNotification('bottomRight')}>bottomRight</Button>
+        </section>
+    </>
+)
 `;
 
 export const updatableNotifi = `
@@ -118,9 +142,13 @@ const openNotificationByKey = () => {
     }, 1000);
 };
 
-<Button onClick={openNotificationByKey}>
-    Open the notification
-</Button>
+return(
+    <>
+        <Button onClick={openNotificationByKey}>
+        Open the notification
+        </Button>
+    </>
+)
 `;
 
 

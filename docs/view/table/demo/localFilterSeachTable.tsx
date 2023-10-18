@@ -91,6 +91,7 @@ const LocalFilterSearchTable: FunctionComponent = () => {
     return (
         <CodeBox
             code={localFilterSearchTable}
+            components={{Table,useEffect,useState,TextField}}
             title={'本地过滤搜索'}
             description={<div>
                 <p>1. searchKeyName 指定搜索条件匹配字段。</p>

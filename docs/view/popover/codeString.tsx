@@ -1,37 +1,36 @@
-/**
- * @author Hanz
- * @date 2022/2/9 下午5:54
- * @description
- */
 export const basicPopover = `
 import Popover from '@para-ui/core/Popover';
 import Button from '@para-ui/core/Button';
 
 const content = (
-    <div>
+    <div style={{width: '200px', padding: '16px 24px'}}>
         <p>Content</p>
         <p>Content</p>
     </div>
 );
 
+return(
+<>
+<div className={'paraui-popover-demo'}>
 <Popover content={content} trigger={'hover'}>
     <Button variant={'outlined'}>Hover me</Button>
 </Popover>
-`;
-
+</div>
+</>)`
 export const triggerPopover = `
 import Popover from '@para-ui/core/Popover';
 import Button from '@para-ui/core/Button';
 
 const content = (
-    <div>
+    <div style={{width: '200px', padding: '16px 24px'}}>
         <p>Content</p>
         <p>Content</p>
     </div>
 );
-
-<div>
-    <Popover content={content} title="Title" trigger="hover">
+return(
+    <>
+<div className={'paraui-popover-demo'}>
+<Popover content={content} title="Title" trigger="hover">
         <Button variant={'outlined'}>Hover me</Button>
     </Popover>
     <Popover content={content} title="Title" trigger="focus">
@@ -41,22 +40,23 @@ const content = (
         <Button variant={'outlined'}>Click me</Button>
     </Popover>
 </div>
-`;
-
+</>)`
 export const placementPopover = `
 import Popover from '@para-ui/core/Popover';
 import Button from '@para-ui/core/Button';
 const content = (
-    <div>
+    <div style={{width: '200px', padding: '16px 24px'}}>
         <p>Content</p>
         <p>Content</p>
     </div>
 );
 const buttonWidth = 70;
-    
+
+return(
+<>
 <div className="popover-placement">
     <div style={{marginLeft: buttonWidth, whiteSpace: 'nowrap'}}>
-        <Popover placement="topLeft" content={content}>
+<Popover placement="topLeft" content={content}>
             <Button variant='outlined'>TL</Button>
         </Popover>
         <Popover placement="top" content={content}>
@@ -100,7 +100,7 @@ const buttonWidth = 70;
         </Popover>
     </div>
 </div>
-`;
+</>)`
 export const controlPopover = `
 import Popover from '@para-ui/core/Popover';
 import Button from '@para-ui/core/Button';
@@ -115,6 +115,9 @@ const handleVisibleChange = (vis: boolean) => {
     setVisible(vis);
 };
 
+return(
+<>
+<div className={'paraui-popover-demo'}>
 <Popover
     content={
         <div style={{width: '200px', padding: '16px 24px'}}>
@@ -127,6 +130,5 @@ const handleVisibleChange = (vis: boolean) => {
 >
     <Button variant="outlined">Click me</Button>
 </Popover>
-`;
-
-
+</div>
+</>)`

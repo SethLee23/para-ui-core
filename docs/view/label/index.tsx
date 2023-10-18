@@ -15,6 +15,7 @@ const ParaLabel: FunctionComponent = () => {
             <Title name={'标题'}>代码演示</Title>
             <CodeBox
                 code={iconLabel}
+                components={{WarningCircle,Label}}
                 title={'提示带图标的标题'}
                 description={'提示带图标的标题。'}
             >
@@ -47,6 +48,7 @@ const ParaLabel: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={lineLabel}
+                components={{WarningCircle,Label}}
                 title={'提示下划线的标题'}
                 description={'提示下划线的标题。'}
             >

@@ -8,7 +8,7 @@ const filePath = path.join(
   __dirname,
   "docs",
   "view",
-  "search",
+  "loading",
   "codeString.tsx"
 );
 

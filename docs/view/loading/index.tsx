@@ -13,6 +13,7 @@ const ParaLoading: FunctionComponent = () => {
             <Title name={'Loading'}>代码演示</Title>
             <CodeBox
                 code={basicLoading}
+                components={{Loading}}
                 title={'基本'}
                 description={'基本。'}
             >

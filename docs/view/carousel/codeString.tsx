@@ -22,20 +22,24 @@ const onAfterChange = (a: number) => {
     console.log('onAfterChange:::', a);
 };
 
-<Carousel beforeChange={onBeforeChange} afterChange={onAfterChange}>
-    <div>
-        <h3 style={contentStyle}>1</h3>
-    </div>
-    <div>
-        <h3 style={contentStyle}>2</h3>
-    </div>
-    <div>
-        <h3 style={contentStyle}>3</h3>
-    </div>
-    <div>
-        <h3 style={contentStyle}>4</h3>
-    </div>
-</Carousel>
+return(
+    <>
+        <Carousel beforeChange={onBeforeChange} afterChange={onAfterChange}>
+        <div>
+            <h3 style={contentStyle}>1</h3>
+        </div>
+        <div>
+            <h3 style={contentStyle}>2</h3>
+        </div>
+        <div>
+            <h3 style={contentStyle}>3</h3>
+        </div>
+        <div>
+            <h3 style={contentStyle}>4</h3>
+        </div>
+        </Carousel>
+    </>
+)
 `;
 
 export const carouselPosition = `
@@ -56,42 +60,46 @@ const onPositionChange = (value: string) => {
     setDotPosition(value);
 };
 
-<RadioGroup
-    list={[
-        {
-            label: 'top',
-            name: 'top'
-        },
-        {
-            label: 'bottom',
-            name: 'bottom'
-        },
-        {
-            label: 'left',
-            name: 'left'
-        },
-        {
-            label: 'right',
-            name: 'right'
-        }
-    ]}
-    onChange={onPositionChange}
-    value={dotPosition}
-/>
-<Carousel dotPosition={dotPosition}>
-    <div>
-        <h3 style={contentStyle}>1</h3>
-    </div>
-    <div>
-        <h3 style={contentStyle}>2</h3>
-    </div>
-    <div>
-        <h3 style={contentStyle}>3</h3>
-    </div>
-    <div>
-        <h3 style={contentStyle}>4</h3>
-    </div>
-</Carousel>
+return(
+    <>
+        <RadioGroup
+        list={[
+            {
+                label: 'top',
+                name: 'top'
+            },
+            {
+                label: 'bottom',
+                name: 'bottom'
+            },
+            {
+                label: 'left',
+                name: 'left'
+            },
+            {
+                label: 'right',
+                name: 'right'
+            }
+        ]}
+        onChange={onPositionChange}
+        value={dotPosition}
+        />
+        <Carousel dotPosition={dotPosition}>
+            <div>
+                <h3 style={contentStyle}>1</h3>
+            </div>
+            <div>
+                <h3 style={contentStyle}>2</h3>
+            </div>
+            <div>
+                <h3 style={contentStyle}>3</h3>
+            </div>
+            <div>
+                <h3 style={contentStyle}>4</h3>
+            </div>
+        </Carousel>
+    </>
+)
 `;
 
 export const autoplayCarousel = `
@@ -105,20 +113,24 @@ const contentStyle: React.CSSProperties = {
     background: '#223666'
 };
 
-<Carousel autoplay>
-    <div>
-        <h3 style={contentStyle}>1</h3>
-    </div>
-    <div>
-        <h3 style={contentStyle}>2</h3>
-    </div>
-    <div>
-        <h3 style={contentStyle}>3</h3>
-    </div>
-    <div>
-        <h3 style={contentStyle}>4</h3>
-    </div>
-</Carousel>
+return(
+    <>
+        <Carousel autoplay>
+        <div>
+            <h3 style={contentStyle}>1</h3>
+        </div>
+        <div>
+            <h3 style={contentStyle}>2</h3>
+        </div>
+        <div>
+            <h3 style={contentStyle}>3</h3>
+        </div>
+        <div>
+            <h3 style={contentStyle}>4</h3>
+        </div>
+        </Carousel>
+    </>
+)
 `;
 
 export const effectCarousel = `
@@ -132,20 +144,24 @@ const contentStyle: React.CSSProperties = {
     background: '#223666'
 };
 
-<Carousel effect={'fade'}>
-    <div>
-        <h3 style={contentStyle}>1</h3>
-    </div>
-    <div>
-        <h3 style={contentStyle}>2</h3>
-    </div>
-    <div>
-        <h3 style={contentStyle}>3</h3>
-    </div>
-    <div>
-        <h3 style={contentStyle}>4</h3>
-    </div>
-</Carousel>
+return(
+    <>
+        <Carousel effect={'fade'}>
+        <div>
+            <h3 style={contentStyle}>1</h3>
+        </div>
+        <div>
+            <h3 style={contentStyle}>2</h3>
+        </div>
+        <div>
+            <h3 style={contentStyle}>3</h3>
+        </div>
+        <div>
+            <h3 style={contentStyle}>4</h3>
+        </div>
+        </Carousel>
+    </>
+)
 `;
 
 export const arrowsCarousel = `
@@ -159,20 +175,24 @@ const contentStyle: React.CSSProperties = {
     background: '#223666'
 };
 
-<Carousel arrows>
-    <div>
-        <h3 style={contentStyle}>1</h3>
-    </div>
-    <div>
-        <h3 style={contentStyle}>2</h3>
-    </div>
-    <div>
-        <h3 style={contentStyle}>3</h3>
-    </div>
-    <div>
-        <h3 style={contentStyle}>4</h3>
-    </div>
-</Carousel>
+return(
+    <>
+        <Carousel arrows>
+        <div>
+            <h3 style={contentStyle}>1</h3>
+        </div>
+        <div>
+            <h3 style={contentStyle}>2</h3>
+        </div>
+        <div>
+            <h3 style={contentStyle}>3</h3>
+        </div>
+        <div>
+            <h3 style={contentStyle}>4</h3>
+        </div>
+        </Carousel>
+    </>
+)
 `;
 
 export const methodCarousel = `
@@ -180,7 +200,7 @@ import Carousel from '@para-ui/core/Carousel';
 import Button from '@para-ui/core/Button';
 
 const carouselRef = React.useRef<any>();
- 
+
 const contentStyle: React.CSSProperties = {
     height: '160px',
     color: '#fff',
@@ -202,33 +222,37 @@ const pause = () => {
     carouselRef.current.pause();
 };
 
-<Carousel ref={carouselRef}>
-    <div>
-        <h3 style={contentStyle}>1</h3>
-    </div>
-    <div>
-        <h3 style={contentStyle}>2</h3>
-    </div>
-    <div>
-        <h3 style={contentStyle}>3</h3>
-    </div>
-    <div>
-        <h3 style={contentStyle}>4</h3>
-    </div>
-</Carousel>
-<div>
-    <Button onClick={previous}>
-        Previous
-    </Button>
-    <Button onClick={next}>
-        Next
-    </Button>
-    <Button onClick={play}>
-        Play
-    </Button>
-    <Button onClick={pause}>
-        Pause
-    </Button>
-</div>
+return(
+    <>
+        <Carousel ref={carouselRef}>
+        <div>
+            <h3 style={contentStyle}>1</h3>
+        </div>
+        <div>
+            <h3 style={contentStyle}>2</h3>
+        </div>
+        <div>
+            <h3 style={contentStyle}>3</h3>
+        </div>
+        <div>
+            <h3 style={contentStyle}>4</h3>
+        </div>
+        </Carousel>
+        <div className={'btns'}>
+            <Button onClick={previous}>
+                Previous
+            </Button>
+            <Button onClick={next}>
+                Next
+            </Button>
+            <Button onClick={play}>
+                Play
+            </Button>
+            <Button onClick={pause}>
+                Pause
+            </Button>
+        </div>
+    </>
+)
 `;
 

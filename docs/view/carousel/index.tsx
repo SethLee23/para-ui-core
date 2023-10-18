@@ -49,7 +49,7 @@ const ParaCarousel: FunctionComponent = () => {
     return (
         <div className={'paraui-carousel-demo'}>
             <Title name={'走马灯'}>代码演示</Title>
-            <CodeBox code={basicCarousel} title={'基本'} description={'最简单的用法。'}>
+            <CodeBox components={{Carousel,RadioGroup,Button}} code={basicCarousel} title={'基本'} description={'最简单的用法。'}>
                 <Carousel beforeChange={onBeforeChange} afterChange={onAfterChange}>
                     <div>
                         <h3 style={contentStyle}>1</h3>
@@ -65,7 +65,7 @@ const ParaCarousel: FunctionComponent = () => {
                     </div>
                 </Carousel>
             </CodeBox>
-            <CodeBox code={carouselPosition} title={'位置'} description={'位置有4个方向。'}>
+            <CodeBox components={{Carousel,RadioGroup,Button}} code={carouselPosition} title={'位置'} description={'位置有4个方向。'}>
                 <RadioGroup
                     list={[
                         {
@@ -104,7 +104,7 @@ const ParaCarousel: FunctionComponent = () => {
                     </div>
                 </Carousel>
             </CodeBox>
-            <CodeBox code={autoplayCarousel} title={'自动切换'} description={'定时切换下一张。'}>
+            <CodeBox components={{Carousel,RadioGroup,Button}} code={autoplayCarousel} title={'自动切换'} description={'定时切换下一张。'}>
                 <Carousel autoplay>
                     <div>
                         <h3 style={contentStyle}>1</h3>
@@ -120,7 +120,7 @@ const ParaCarousel: FunctionComponent = () => {
                     </div>
                 </Carousel>
             </CodeBox>
-            <CodeBox code={effectCarousel} title={'渐显'} description={'切换效果为渐显。'}>
+            <CodeBox components={{Carousel,RadioGroup,Button}} code={effectCarousel} title={'渐显'} description={'切换效果为渐显。'}>
                 <Carousel effect={'fade'}>
                     <div>
                         <h3 style={contentStyle}>1</h3>
@@ -136,7 +136,7 @@ const ParaCarousel: FunctionComponent = () => {
                     </div>
                 </Carousel>
             </CodeBox>
-            <CodeBox code={arrowsCarousel} title={'箭头'} description={'移入会显示箭头'}>
+            <CodeBox components={{Carousel,RadioGroup,Button}} code={arrowsCarousel} title={'箭头'} description={'移入会显示箭头'}>
                 <Carousel arrows>
                     <div>
                         <h3 style={contentStyle}>1</h3>
@@ -152,7 +152,7 @@ const ParaCarousel: FunctionComponent = () => {
                     </div>
                 </Carousel>
             </CodeBox>
-            <CodeBox code={methodCarousel} title={'方法'} description={'提供一些简单的方法。'}>
+            <CodeBox components={{Carousel,RadioGroup,Button}} code={methodCarousel} title={'方法'} description={'提供一些简单的方法。'}>
                 <Carousel ref={carouselRef}>
                     <div>
                         <h3 style={contentStyle}>1</h3>

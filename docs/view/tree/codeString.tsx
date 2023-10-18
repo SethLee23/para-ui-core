@@ -44,16 +44,20 @@ const onCheck = (checkedKeys: React.Key[], info: any) => {
     console.log('onCheck', checkedKeys, info);
 };
 
-<Tree
-    checkable
-    defaultExpandedKeys={['0-0-0', '0-0-1']}
-    defaultSelectedKeys={['0-0-0', '0-0-1']}
-    defaultCheckedKeys={['0-0-0', '0-0-1']}
-    onSelect={onSelect}
-    onCheck={onCheck}
-    treeData={treeData}
-    draggable
-/>
+return(
+    <>
+        <Tree
+            checkable
+            defaultExpandedKeys={['0-0-0', '0-0-1']}
+            defaultSelectedKeys={['0-0-0', '0-0-1']}
+            defaultCheckedKeys={['0-0-0', '0-0-1']}
+            onSelect={onSelect}
+            onCheck={onCheck}
+            treeData={treeData}
+            draggable
+        />
+    </>
+)
 `;
 
 export const overflowTree = `
@@ -94,12 +98,16 @@ import Tree from '@para-ui/core/Tree';
         },
     ];
 
-<div style={{width: 560}}>
-    <Tree
-        treeData={treeData}
-        blockNode={true}
-    />
-</div>
+    return(
+        <>
+            <div style={{width: 560}}>
+                <Tree
+                    treeData={treeData}
+                    blockNode={true}
+                />
+            </div>
+        </>
+    )
 `;
 
 export const controlTree = `
@@ -155,16 +163,22 @@ const onSelectControl = (selectedKeysValue: React.Key[], info: any) => {
     setSelectedKeys(selectedKeysValue);
 };
 
-<Tree
-    checkable
-    onExpand={onExpandControl}
-    expandedKeys={expandedKeys}
-    onCheck={onCheckControl}
-    checkedKeys={checkedKeys}
-    onSelect={onSelectControl}
-    selectedKeys={selectedKeys}
-    treeData={treeDataControl}
-/>
+return(
+    <>
+        <div style={{width: 560}}>
+            <Tree
+                checkable
+                onExpand={onExpandControl}
+                expandedKeys={expandedKeys}
+                onCheck={onCheckControl}
+                checkedKeys={checkedKeys}
+                onSelect={onSelectControl}
+                selectedKeys={selectedKeys}
+                treeData={treeDataControl}
+            />
+        </div>
+    </>
+)
 `;
 
 export const asyncLoadTree = `
@@ -215,7 +229,13 @@ export const asyncLoadTree = `
         });
     };
 
-    <Tree loadData={onLoadData} treeData={loadTreeData}/>
+    return(
+        <>
+            <div style={{width: 560}}>
+                 <Tree loadData={onLoadData} treeData={loadTreeData}/>
+            </div>
+        </>
+    )
 `;
 
 export const showLineTree = `
@@ -267,21 +287,25 @@ const onSetShowLine = (checked: boolean) => {
     setShowLine(checked ? {showLeafIcon} : false);
 };
 
-<div style={{marginBottom: 16}}>
-    showLine: <Switch checked={!!showLine} onChange={onSetShowLine}/>
-    <br/>
-    <br/>
-    showIcon: <Switch checked={showIcon} onChange={setShowIcon}/>
-    <br/>
-    <br/>
-    showLeafIcon: <Switch checked={showLeafIcon} onChange={onSetLeafIcon}/>
-</div>
-<Tree
-    showLine={showLine}
-    showIcon={showIcon}
-    treeData={treeData}
-    icon={<ProjectIcon/>}
-/>
+return(
+    <>
+        <div style={{marginBottom: 16}}>
+            showLine: <Switch checked={!!showLine} onChange={onSetShowLine}/>
+            <br/>
+            <br/>
+            showIcon: <Switch checked={showIcon} onChange={setShowIcon}/>
+            <br/>
+            <br/>
+            showLeafIcon: <Switch checked={showLeafIcon} onChange={onSetLeafIcon}/>
+        </div>
+        <Tree
+            showLine={showLine}
+            showIcon={showIcon}
+            treeData={treeData}
+            icon={<ProjectIcon/>}
+        />
+    </>
+)
 `;
 
 export const radioTree = `
@@ -318,25 +342,33 @@ const treeData = [
     }
 ];
 
-<Tree radioable treeData={treeData}/>
+return(
+    <>
+        <Tree radioable treeData={treeData}/>
+    </>
+)
 `;
 
 export const remoteLoadTree = `
 import Tree from '@para-ui/core/Tree';
 
-<Tree url={'请求url'}
-      ctx={'请求上下文'}
-      method={"Get"}
-      params={'请求参数'}
-      requestCallback={(treeData: DataNode[]) => {
-          //接口请求之后，处理返回数据
-          return treeData;
-      }}
-      paramsCallback={(params: { [name: string]: any }) => {
-          //接口请求之前，处理参数
-          return params;
-      }}
-/>
+return(
+    <>
+        <Tree url={'请求url'}
+            ctx={'请求上下文'}
+            method={"Get"}
+            params={'请求参数'}
+            requestCallback={(treeData: DataNode[]) => {
+                //接口请求之后，处理返回数据
+                return treeData;
+            }}
+            paramsCallback={(params: { [name: string]: any }) => {
+                //接口请求之前，处理参数
+                return params;
+            }}
+        />
+    </>
+)
 `;
 
 export const localSearchTree = `
@@ -399,20 +431,24 @@ const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setLocalParam({searchKey: 'title', searchValue: e.target.value});
 };
 
-<TextField
-    value={value}
-    onChange={onChange}
-    placeholder="Search"
-    allowClear
-/>
-<Tree treeData={treeDataSourceRef.current}
-      localFilter={true}
-      localParams={localParam}
-      selectedKeys={selectedKeys}
-      onSelect={(selectedKeys: React.Key[]) => {
-          setSelectedKeys(selectedKeys);
-      }}
-/>
+return(
+    <>
+        <TextField
+        value={value}
+        onChange={onChange}
+        placeholder="Search"
+        allowClear
+        />
+        <Tree treeData={treeDataSourceRef.current}
+            localFilter={true}
+            localParams={localParam}
+            selectedKeys={selectedKeys}
+            onSelect={(selectedKeys: React.Key[]) => {
+                setSelectedKeys(selectedKeys);
+            }}
+        />
+    </>
+)
 `;
 
 export const showActionsTree = `
@@ -483,11 +519,15 @@ const handleActionsCallback = (nodeData: DataNode, type: 'add' | 'edit' | 'enabl
 //       del: true
 //   }}
 
-<Tree treeData={treeData}
-      actionsCallback={handleActionsCallback}
-      //启用全部内置按钮
-      showActions={true}
-/>
+return(
+    <>
+            <Tree treeData={treeData}
+            actionsCallback={handleActionsCallback}
+            //启用全部内置按钮
+            showActions={true}
+            />
+    </>
+)
 `;
 
 

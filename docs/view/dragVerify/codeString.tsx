@@ -29,7 +29,11 @@ const finishVerify = (bol: boolean, result: any) => {
     console.log(bol, result);
 }
 
-<div style={{width: '300px'}}>
-    <DragVerify getImgInfo={getImgInfo} verifyData={verifyData} finishVerify={finishVerify} />
-</div>
+return(
+    <>
+        <div style={{width: '300px'}}>
+        <DragVerify getImgInfo={getImgInfo} verifyData={verifyData} finishVerify={finishVerify} />
+        </div>
+    </>
+)
 `;

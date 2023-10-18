@@ -59,13 +59,17 @@ const headData: HeadDataProps[] = [
     }
 ];
 
-<div style={{width: '100%', height: '600px'}}>
-    <Table
-        data={dataSource}
-        headData={headData}
-        operate={operate}
-    />
-</div>
+return(
+    <>
+        <div style={{width: '100%', height: '600px'}}>
+        <Table
+            data={dataSource}
+            headData={headData}
+            operate={operate}
+        />
+        </div>
+    </>
+)
 `;
 
 export const fixedTable = `
@@ -127,13 +131,17 @@ const headData: HeadDataProps[] = [
     }
 ];
 
-<div style={{width: '100%', height: '600px'}}>
-    <Table
-        data={dataSource}
-        headData={headData}
-        operate={operate}
-    />
-</div>
+return(
+    <>
+        <div style={{width: '100%', height: '600px'}}>
+        <Table
+            data={dataSource}
+            headData={headData}
+            operate={operate}
+        />
+        </div>
+    </>
+)
 `;
 
 export const customTable = `
@@ -199,13 +207,17 @@ const formatter = (row: any, item: any, value: any, index: any) => {
     return value;
 }
 
-<div style={{width: '100%', height: '600px'}}>
-    <Table
-        data={dataSource}
-        headData={headData}
-        //formatter={formatter}
-    />
-</div>
+return(
+    <>
+        <div style={{width: '100%', height: '600px'}}>
+        <Table
+            data={dataSource}
+            headData={headData}
+            //formatter={formatter}
+        />
+        </div>
+    </>
+)
 `;
 
 export const selectTableCheck = `
@@ -263,17 +275,21 @@ const changeCheck = (a: any, b: any) => {
     setCheckValue(a);
 }
 
-<div style={{width: '100%', height: '600px'}}>
-    <Table
-        data={dataSource}
-        headData={headData}
-        check={true}
-        checkDefaultValue={checkValue}
-        setCheck={changeCheck}
-        disabledArr={['1key']}
-        checkRememberPage={true}
-    />
-</div>
+return(
+    <>
+        <div style={{width: '100%', height: '600px'}}>
+        <Table
+            data={dataSource}
+            headData={headData}
+            check={true}
+            checkDefaultValue={checkValue}
+            setCheck={changeCheck}
+            disabledArr={['1key']}
+            checkRememberPage={true}
+        />
+        </div>
+    </>
+)
 `;
 
 export const selectTableRadio = `
@@ -331,17 +347,21 @@ const changeRadio = (a: any, b: any) => {
     setRadioValue(a);
 }
 
-<div style={{width: '100%', height: '600px'}}>
-    <Table
-        data={dataSource}
-        headData={headData}
-        radio={true}
-        radioDefaultValue={radioValue}
-        setRadio={changeRadio}
-        disabledArr={['1key']}
-        checkRememberPage={true}
-    />
-</div>
+return(
+    <>
+        <div style={{width: '100%', height: '600px'}}>
+            <Table
+                data={dataSource}
+                headData={headData}
+                radio={true}
+                radioDefaultValue={radioValue}
+                setRadio={changeRadio}
+                disabledArr={['1key']}
+                checkRememberPage={true}
+            />
+        </div>
+    </>
+)
 `;
 
 export const expandableTable = `
@@ -399,13 +419,17 @@ const expandable = (row: any) => {
     )
 }
 
-<div style={{width: '100%', height: '600px'}}>
-    <Table
-        data={dataSource}
-        headData={headData}
-        expandable={expandable}
-    />
-</div>
+return(
+    <>
+        <div style={{width: '100%', height: '600px'}}>
+            <Table
+                data={dataSource}
+                headData={headData}
+                expandable={expandable}
+            />
+        </div>
+    </>
+)
 `;
 
 export const reqTable = `
@@ -441,13 +465,17 @@ const headData: HeadDataProps[] = [
     }
 ];
 
-<div style={{width: '100%', height: '600px'}}>
-    <Table
-        ctx={'demo'}
-        url={'/list'}
-        headData={headData}
-    />
-</div>
+return(
+    <>
+        <div style={{width: '100%', height: '600px'}}>
+            <Table
+                ctx={'demo'}
+                url={'/list'}
+                headData={headData}
+            />
+        </div>
+    </>
+)
 `;
 
 export const filterSortTable = `
@@ -507,15 +535,19 @@ const headData: HeadDataProps[] = [
     }
 ];
 
-<div style={{width: '100%', height: '600px'}}>
-    <Table
-        ctx={'demo'}
-        url={'/list'}
-        headData={headData}
-        sortTable={true}
-        filter={true}
-    />
-</div>
+return(
+    <>
+        <div style={{width: '100%', height: '600px'}}>
+            <Table
+                ctx={'demo'}
+                url={'/list'}
+                headData={headData}
+                sortTable={true}
+                filter={true}
+            />
+        </div>
+    </>
+)
 `;
 
 export const loadMoreTable = `
@@ -551,28 +583,36 @@ const headData: HeadDataProps[] = [
     }
 ];
 
-<div style={{width: '100%', height: '600px'}}>
-    <Table
-        ctx={'demo'}
-        url={'/list'}
-        headData={headData}
-        loadMore={true}
-    />
-</div>
+return(
+    <>
+        <div style={{width: '100%', height: '600px'}}>
+            <Table
+                ctx={'demo'}
+                url={'/list'}
+                headData={headData}
+                loadMore={true}
+            />
+        </div>
+    </>
+)
 `;
 
 export const reqAllTable = `
 import Table from '@para-ui/core/Table';
 import {HeadDataProps} from '@para-ui/core/Table/interface';
 
-<div style={{width: '100%', height: '600px'}}>
-    <Table
-        ctx={'demo'}
-        url={'/list/all'}
-        sortTable={true}
-        filter={true}
-    />
-</div>
+return(
+    <>
+        <div style={{width: '100%', height: '600px'}}>
+            <Table
+                ctx={'demo'}
+                url={'/list/all'}
+                sortTable={true}
+                filter={true}
+            />
+        </div>
+    </>
+)
 `;
 
 export const nullTable = `
@@ -608,13 +648,17 @@ const headData: HeadDataProps[] = [
     }
 ];
 
-<div style={{width: '100%', height: '600px'}}>
-    <Table
-        ctx={'demo'}
-        url={'/list/null'}
-        headData={headData}
-    />
-</div>
+return(
+    <>
+        <div style={{width: '100%', height: '600px'}}>
+        <Table
+            ctx={'demo'}
+            url={'/list/null'}
+            headData={headData}
+        />
+        </div>
+    </>
+)
 `;
 
 export const operateTable = `
@@ -721,22 +765,26 @@ const handBtnList = (row: any): OperateBtnListProps[] => {
     ]
 }
 
-<div style={{width: '100%', height: '600px'}}>
-    <Table
-        ctx={'demo'}
-        url={'/list'}
-        headData={headData}
-        operate={{
-            label: '操作',
-            operateBtnRender: (row: any) => {
-                return {
-                    list: handBtnList(row),
-                    loadingMapping: loadingMapping[row.key]
-                };
-            }
-        }}
-    />
-</div>
+return(
+    <>
+        <div style={{width: '100%', height: '600px'}}>
+        <Table
+            ctx={'demo'}
+            url={'/list'}
+            headData={headData}
+            operate={{
+                label: '操作',
+                operateBtnRender: (row: any) => {
+                    return {
+                        list: handBtnList(row),
+                        loadingMapping: loadingMapping[row.key]
+                    };
+                }
+            }}
+        />
+        </div>
+    </>
+)
 `
 
 export const dragTable = `
@@ -797,15 +845,19 @@ const headData: HeadDataProps[] = [
     }
 ];
 
-<div style={{width: '100%', height: '600px'}}>
-    <Table
-        ctx={'demo'}
-        url={'/list'}
-        headData={headData}
-        sortTable={true}
-        filter={true}
-    />
-</div>
+return(
+    <>
+        <div style={{width: '100%', height: '600px'}}>
+            <Table
+                ctx={'demo'}
+                url={'/list'}
+                headData={headData}
+                sortTable={true}
+                filter={true}
+            />
+        </div>
+    </>
+)
 `
 
 export const localFilterSearchTable = `
@@ -889,17 +941,21 @@ const headData: HeadDataProps[] = [
     }
 ];
 
-<div style={{width: '100%', height: '600px'}}>
-    <TextField value={searchKey} onChange={(e:any)=>setSearchKey(e.target.value)} style={{marginBottom: '20px'}}/>
-    <Table
-        data={dataSource}
-        headData={headData}
-        sortTable={true}
-        filter={true}
-        searchKeyName={['key', 'name']}
-        search={{searchKey: searchKey}}
-    />
-</div>
+return(
+    <>
+        <div style={{width: '100%', height: '600px'}}>
+        <TextField value={searchKey} onChange={(e:any)=>setSearchKey(e.target.value)} style={{marginBottom: '20px'}}/>
+        <Table
+            data={dataSource}
+            headData={headData}
+            sortTable={true}
+            filter={true}
+            searchKeyName={['key', 'name']}
+            search={{searchKey: searchKey}}
+        />
+        </div>
+    </>
+)
 `
 
 export const defaultFilterSortTable = `
@@ -959,21 +1015,25 @@ const headData: HeadDataProps[] = [
     }
 ];
 
-<div style={{width: '100%', height: '600px'}}>
-    <Table
-        ctx={'demo'}
-        url={'/list'}
-        headData={headData}
-        sortTable={true}
-        filter={true}
-        defaultSortValue={{
-            age: 'desc',
-            sex: 'asc'
-        }}
-        defaultFilterValue={{
-            age: [18],
-            sex: [0]
-        }}
-    />
-</div>
+return(
+    <>
+        <div style={{width: '100%', height: '600px'}}>
+            <Table
+                ctx={'demo'}
+                url={'/list'}
+                headData={headData}
+                sortTable={true}
+                filter={true}
+                defaultSortValue={{
+                    age: 'desc',
+                    sex: 'asc'
+                }}
+                defaultFilterValue={{
+                    age: [18],
+                    sex: [0]
+                }}
+            />
+        </div>
+    </>
+)
 `

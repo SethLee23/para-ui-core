@@ -22,7 +22,11 @@ const data = [
     }
 ];
 
-<Timeline data={data}/>
+return(
+  <>
+    <Timeline data={data}/>
+  </>
+)
 `;
 
 export const TimeLineCollapse = `
@@ -65,7 +69,11 @@ const collapseData = [
     },
   ];
 
-<Timeline data={collapseData}/>
+  return(
+    <>
+      <Timeline data={collapseData}/>
+    </>
+  )
 `
 
 export const customTimeLine = `
@@ -102,7 +110,11 @@ const customData = [
       ),
     },
   ];
-  <Timeline reverse data={customData}/>
+  return(
+    <>
+      <Timeline reverse data={customData}/>
+    </>
+  )
 `
 
 export const numTimeLine = `
@@ -119,16 +131,12 @@ const data = [
         content: Date(),
     }
 ];
-<p>usage1</p>
-<Timeline data={data}/>
-<br/>
-<br/>
-<p>usage2</p>
-<Timeline>
-    <Timeline.Item>Create a services site 2015-09-01</Timeline.Item>
-    <Timeline.Item>Solve initial network problems 2015-09-01</Timeline.Item>
-    <Timeline.Item>Technical testing 2015-09-01</Timeline.Item>
-</Timeline>
+
+return(
+  <>
+    <Timeline reverse data={data} pendingDot={<>33333</>} />
+  </>
+)
 `;
 
 export const alternateTimeline = `
@@ -146,7 +154,11 @@ const data = [
     }
 ];
 
-<Timeline data={data} align={'alternate'}/>
+return(
+  <>
+    <Timeline data={data} align={'alternate'}/>
+  </>
+)
 `;
 
 export const doubleTimeline = `
@@ -185,8 +197,11 @@ const dableData = [
     },
   ];
 
-<Timeline data={dableData} align={'double'}/>
-
+  return(
+    <>
+      <Timeline data={dableData} align={'double'}/>
+    </>
+  )
 `
 
 export const alignTimeline = `
@@ -204,7 +219,11 @@ const data = [
     }
 ];
 
-<Timeline data={data} align={'right'}/>
+return(
+  <>
+    <Timeline data={data} align={'right'}/>
+  </>
+)
 `;
 
 
