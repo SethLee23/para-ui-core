@@ -42,7 +42,7 @@ export const getOverlaySize = (mode: string, isRemoteLoad: boolean = false, maxH
         }
         return isRemoteLoad ? {height: largeListOverlayH} : {[fixHeight]: largeListOverlayH};
     } else { //table
-        return {height: `${maxHeight ?? height ?? 380}px`};
+        return {width: '900px', height: `${maxHeight ?? height ?? 380}px`};
     }
 };
 

@@ -12,7 +12,7 @@
   left: $left;
   width: $width;
   height: $height;
-  background: $A3;
+  background: $NA3;
   text-align: center;
   cursor: pointer;
   //margin-top: $marginTop;
@@ -56,7 +56,7 @@
         font-size: 12px;
         font-weight: 400;
         text-align: center;
-        color: $P1;
+        color: $NP1;
       }
 
       .switch-btn {
@@ -72,7 +72,7 @@
         &:after {
           position: absolute;
           content: '';
-          background: $A2;
+          background: $NA2;
         }
       }
     }
@@ -90,7 +90,7 @@
 
         .drag-line {
           &:after {
-            background: $P1;
+            background: $NP1;
           }
         }
       }
@@ -124,7 +124,7 @@
         right: -1px;
         @include click-box(50%, '', 20px, 70px, 0px, right);
         border-radius: 4px 0 0 4px;
-        border-right: 1px solid $P1;
+        border-right: 1px solid $NP1;
       }
     }
 
@@ -137,7 +137,7 @@
     .collapse-layout-click {
       .switch-btn {
         @include click-box(50%, 0, 20px, 70px, 0px, left);
-        border-left: 1px solid $P1;
+        border-left: 1px solid $NP1;
         border-radius: 0 4px 4px 0;
       }
     }
@@ -193,7 +193,7 @@
     .collapse-layout-click {
       .switch-btn {
         @include click-box(0, 50%, 70px, 20px, 0, top);
-        border-top: 1px solid $P1;
+        border-top: 1px solid $NP1;
         border-radius: 0 0 4px 4px;
       }
     }
@@ -208,7 +208,7 @@
       .switch-btn{
         @include click-box('', 50%, 70px, 20px, 0, bottom);
         bottom: -1px;
-        border-bottom: 1px solid $P1;
+        border-bottom: 1px solid $NP1;
         border-radius: 4px 4px 0 0;
       }
     }

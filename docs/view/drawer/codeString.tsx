@@ -63,6 +63,39 @@ const onClose = () => {
 </Drawer>
 `;
 
+export const drawerWithResize = `
+import Drawer from '@para-ui/core/Drawer';
+import Button from '@para-ui/core/Button';
+
+const [open, setOpen] = React.useState<boolean>(false);
+
+const showDrawer = () => {
+    setOpen(true);
+};
+
+const onClose = () => {
+    setOpen(false);
+};
+
+<Button onClick={showDrawer}>
+    Open
+</Button>
+<Drawer 
+        onClose={onClose}
+        open={open}
+        title={'标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏'}
+        onOk={onClose}
+        onCancel={onClose}
+        resizable
+>
+    <section style={{padding: 24}}>
+        <p>Some contents...</p>
+        <p>Some contents...</p>
+        <p>Some contents...</p>
+    </section>
+</Drawer>
+`;
+
 export const drawerRenderDom = `
 import Drawer from '@para-ui/core/Drawer';
 import Button from '@para-ui/core/Button';
@@ -192,6 +225,7 @@ const onRadioChange = (val: string) => {
 <Drawer placement={place}
         onClose={onCloseWithPlace}
         open={visible}
+        resizable
 >
     <section style={{padding: 24}}>
         <p>Some contents...</p>

@@ -7,7 +7,7 @@
 
 
 .#{$prefixCls}-timeline {
-  color: $T1;
+  color: $NT1;
   font-size: $small;
   line-height: 1.5715;
   list-style: none;
@@ -23,16 +23,16 @@
     &-disabled {
       .#{$rcPrefixCls}-timeline-item-head {
         &:not(.#{$rcPrefixCls}-timeline-item-head-custom) {
-          background-color: $T3;
+          background-color: $NT3;
         }
 
         svg {
-          color: $T3;
+          color: $NT3;
         }
       }
 
       .#{$rcPrefixCls}-timeline-item-content {
-        color: $T3;
+        color: $NT3;
       }
     }
   }
@@ -42,7 +42,7 @@
     top: 16px;
     bottom: 8px;
     left: 3.5px;
-    border-left: 1px solid $A1;
+    border-left: 1px solid $NA1;
   }
 
   .#{$rcPrefixCls}-timeline-item-pending .#{$rcPrefixCls}-timeline-item-head {
@@ -58,7 +58,7 @@
     position: absolute;
     width: 8px;
     height: 8px;
-    background-color: $P1;
+    background-color: $NP1;
     border-radius: 100px;
   }
 

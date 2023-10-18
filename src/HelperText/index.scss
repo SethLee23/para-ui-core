@@ -10,9 +10,9 @@
   font-size: 12px;
   font-weight: $normal;
   line-height: 20px;
-  color: $T2;
+  color: $NT2;
 
   &.#{$prefixCls}-helper-text-error {
-    color: $G1;
+    color: $NG1;
   }
 }

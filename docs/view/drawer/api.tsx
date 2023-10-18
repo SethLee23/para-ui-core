@@ -102,6 +102,17 @@ const apiData: RowsData = [
         default: '378'
     },
     {
+        name: 'resizable',
+        desc: '可拖拽边线调整大小',
+        type: 'boolean',
+    },
+    {
+        name: 'resizeMinimum',
+        desc: '拖拽最小尺寸，抽屉方向为纵向时表示最小高度，横向时表示最小宽度',
+        type: 'number',
+        default: '400'
+    },
+    {
         name: 'keyboard',
         desc: '是否支持键盘 esc 关闭',
         type: 'boolean',

@@ -37,7 +37,7 @@
           height: 100%;
           margin: 0 10px;
           line-height: 1;
-          color: $T2;
+          color: $NT2;
         }
       }
 
@@ -54,16 +54,16 @@
           align-items: center;
 
           &:hover {
-            background-color: $A3;
+            background-color: $NA3;
 
             svg {
-              color: $PT8;
+              color: $NPT8;
             }
           }
 
           svg {
             font-size: 20px;
-            color: $T2;
+            color: $NT2;
           }
         }
       }
@@ -73,25 +73,25 @@
   & > .multi-box-add {
     text-align: center;
     border: 1px dashed;
-    border-color: $A1;
+    border-color: $NA1;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: $radius;
     cursor: pointer;
-    background-color: $A3;
-    color: $P1;
+    background-color: $NA3;
+    color: $NP1;
     font-size: 14px;
 
     & > svg {
       font-size: 16px;
-      color: $P1;
+      color: $NP1;
       margin-right: 10px;
     }
 
     &:hover {
-      border-color: $PT8;
-      background-color: $PT05;
+      border-color: $NPT8;
+      background-color: $NPT05;
     }
   }
 
@@ -120,12 +120,12 @@
               background-color: transparent;
 
               svg {
-                color: $T2;
+                color: $NT2;
               }
             }
 
             svg {
-              color: $T2;
+              color: $NT2;
             }
           }
         }
@@ -133,18 +133,18 @@
     }
 
     & > .multi-box-add {
-      border-color: $A1;
+      border-color: $NA1;
       cursor: not-allowed;
-      background-color: $A3;
-      color: $T3;
+      background-color: $NA3;
+      color: $NT3;
 
       & > svg {
-        color: $T3;
+        color: $NT3;
       }
 
       &:hover {
-        border-color: $A1;
-        color: $T3;
+        border-color: $NA1;
+        color: $NT3;
       }
     }
   }

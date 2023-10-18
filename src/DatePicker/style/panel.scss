@@ -7,12 +7,12 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     flex-direction: column;
     text-align: center;
     background: #fff;
-    border: 1px solid $A2;
+    border: 1px solid $NA2;
     border-radius: 2px;
     outline: none;
 
     &-focused {
-      border-color: $P1;
+      border-color: $NP1;
     }
   }
 
@@ -35,8 +35,8 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
   &-header {
     display: flex;
     padding: 0 10px;
-    color: $T1;
-    border-bottom: 1px solid $A2;
+    color: $NT1;
+    border-bottom: 1px solid $NA2;
 
     > * {
       flex: none;
@@ -44,7 +44,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
 
     button {
       padding: 0;
-      color: $T1;
+      color: $NT1;
       line-height: 40px;
       background: transparent;
       border: 0;
@@ -56,10 +56,10 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
       min-width: 1.6em;
       line-height: 0;
       font-size: $medium;
-      color: $T1;
+      color: $NT1;
 
       &:hover {
-        color: $T1;
+        color: $NT1;
       }
     }
 
@@ -69,7 +69,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
       font-size: $small;
 
       button {
-        color: $T1;
+        color: $NT1;
         font-weight: 400;
 
         &:not(:first-child) {
@@ -77,7 +77,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
         }
 
         &:hover {
-          color: $P1;
+          color: $NP1;
         }
       }
     }
@@ -146,7 +146,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
 
     th {
       height: 30px;
-      color: $T1;
+      color: $NT1;
       line-height: 30px;
     }
   }
@@ -184,7 +184,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     &:hover:not(&-in-view),
     &:hover:not(&-selected):not(&-range-start):not(&-range-end):not(&-range-hover-start):not(&-range-hover-end) {
       .#{$cellClassName} {
-        background: $A3;
+        background: $NA3;
         border-radius: $radius;
       }
     }
@@ -200,9 +200,9 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
         width: 3px;
         height: 3px;
         border-radius: 50%;
-        background-color: $P1;
-        //border: 1px solid $P1;
-        // background-color: $A3;
+        background-color: $NP1;
+        //border: 1px solid $NP1;
+        // background-color: $NA3;
         border-radius: $radius;
         content: '';
       }
@@ -211,10 +211,10 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     // >>> In Range
     &-in-view#{$pre}-in-range {
       position: relative;
-      color: $P1;
+      color: $NP1;
 
       &::before {
-        background: $A3;
+        background: $NA3;
       }
     }
 
@@ -222,15 +222,15 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     &-in-view#{$pre}-selected .#{$cellClassName},
     &-in-view#{$pre}-range-start .#{$cellClassName},
     &-in-view#{$pre}-range-end .#{$cellClassName} {
-      color: $A4;
-      background: $P1;
+      color: $NA4;
+      background: $NP1;
       border-radius: 4px;
     }
 
     &-in-view#{$pre}-range-start:not(&-range-start-single),
     &-in-view#{$pre}-range-end:not(&-range-end-single) {
       &::before {
-        background: $A3;
+        background: $NA3;
       }
     }
 
@@ -255,8 +255,8 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
         top: 50%;
         z-index: 0;
         height: 24px;
-        border-top: 1px dashed $P1;
-        border-bottom: 1px dashed $P1;
+        border-top: 1px dashed $NP1;
+        border-bottom: 1px dashed $NP1;
         transform: translateY(-50%);
         content: '';
       }
@@ -303,7 +303,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
         top: 0;
         bottom: 0;
         z-index: -1;
-        background: $A3;
+        background: $NA3;
         content: '';
       }
     }
@@ -336,7 +336,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     &-in-view#{$pre}-range-hover-edge-start:not(&-range-hover-edge-start-near-range)::after,
     &-in-view#{$pre}-range-hover-start::after {
       left: 6px;
-      border-left: 1px dashed $P1;
+      border-left: 1px dashed $NP1;
       border-top-left-radius: 4px;
       border-bottom-left-radius: 4px;
     }
@@ -348,7 +348,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     &-in-view#{$pre}-range-hover-edge-end:not(&-range-hover-edge-end-near-range)::after,
     &-in-view#{$pre}-range-hover-end::after {
       right: 6px;
-      border-right: 1px dashed $P1;
+      border-right: 1px dashed $NP1;
       border-top-right-radius: 4px;
       border-bottom-right-radius: 4px;
     }
@@ -368,18 +368,18 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     }
 
     &-disabled#{$pre}-today .#{$cellClassName}::before {
-      border-color: $T3;
+      border-color: $NT3;
     }
   }
 
   &-cell {
     padding: 3px 0;
-    color: $T3;
+    color: $NT3;
     cursor: pointer;
 
     // In view
     &-in-view {
-      color: $T1;
+      color: $NT1;
     }
 
     // Disabled
@@ -424,7 +424,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     text-align: center;
 
     .#{$picker-prefix-cls}-panel & {
-      border-top: 1px solid $A2;
+      border-top: 1px solid $NA2;
     }
 
     &-extra {
@@ -433,7 +433,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
       text-align: left;
 
       &:not(:last-child) {
-        border-bottom: 1px solid $A2;
+        border-bottom: 1px solid $NA2;
       }
     }
   }
@@ -442,29 +442,29 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     text-align: left;
 
     &-btn {
-      color: $P1;
+      color: $NP1;
       font-size: $small;
       cursor: pointer;
     }
   }
 
   &-today-btn {
-    color: $P1;
+    color: $NP1;
     cursor: pointer;
     font-size: $small;
 
     &:hover {
-      color: $P1;
+      color: $NP1;
     }
 
     &:active {
-      color: $P1;
+      color: $NP1;
     }
 
     &-disabled {
       &-disabled {
         cursor: not-allowed;
-        color: $T3;
+        color: $NT3;
         cursor: not-allowed;
       }
     }
@@ -544,7 +544,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
 
       &:hover td {
         &::before{
-          background: $A3;
+          background: $NA3;
         }
 
         &:first-child {
@@ -563,7 +563,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
       &-selected td,
       &-selected:hover td {
         &::before{
-          background: $P1;
+          background: $NP1;
         }
 
         &:first-child {
@@ -583,11 +583,11 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
         }
 
         &.#{$picker-prefix-cls}-cell-today .#{$picker-cell-inner-cls}::before {
-          border-color: $A4;
+          border-color: $NA4;
         }
 
         .#{$picker-cell-inner-cls} {
-          color: $A4;
+          color: $NA4;
         }
       }
     }
@@ -613,7 +613,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     display: flex;
 
     .#{$picker-prefix-cls}-time-panel {
-      border-left: 1px solid $A2;
+      border-left: 1px solid $NA2;
     }
 
     .#{$picker-prefix-cls}-date-panel,
@@ -698,21 +698,21 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
             height: 28px;
             margin: 0;
             padding: 0 0 0 28px;
-            color: $T1;
+            color: $NT1;
             line-height: 28px;
             border-radius: 0;
             cursor: pointer;
             transition: background 0.3s;
 
             &:hover {
-              background: $A3;
+              background: $NA3;
             }
           }
 
           &-selected {
             .#{$picker-prefix-cls}-time-panel-cell-inner {
-              background: $A3;
-              color: $P1;
+              background: $NA3;
+              color: $NP1;
             }
           }
 
