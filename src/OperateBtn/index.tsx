@@ -178,7 +178,7 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                                 onClick={clickItem(item, index + showNum)}
                                 style={style}
                             >
-                                <AutoTips tipMaxWidth={'none'}>{item.label || item.toolTipTitle}</AutoTips>
+                                <AutoTips tipMaxWidth={'none'} placement={'top-start'}>{item.label || item.toolTipTitle}</AutoTips>
                             </div>
                         )
                     })

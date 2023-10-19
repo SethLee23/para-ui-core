@@ -492,6 +492,13 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             component: lazy(() => import('../view/loading')),
             author: '林海东'
         },
+        {
+            label: '滚动条',
+            type: 'router',
+            path: '/other/scroll',
+            component: lazy(() => import('../view/scroll')),
+            author: '林海东'
+        },
         {label: '国际化', type: 'router', path: '/locale', component: lazy(() => import('../view/locale'))},
     ];
 }

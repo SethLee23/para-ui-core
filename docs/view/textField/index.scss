@@ -1,3 +1,11 @@
 .paraui-text-field-demo {
+  .before-icon {
+    .text-field-content-before {
+      padding-right: 0;
 
+      &:after {
+        display: none;
+      }
+    }
+  }
 }
