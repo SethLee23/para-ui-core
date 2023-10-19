@@ -2,16 +2,15 @@ import React, {FunctionComponent} from 'react';
 import CodeBox from '../../components/codeBox';
 import Title from "../../components/title";
 import {basicScrollBar} from './codeString';
-import './index.scss';
 
-const ParaScroll: FunctionComponent = () => {
+const ParaScrollBar: FunctionComponent = () => {
     return (
-        <div className={`paraui-scroll-demo`}>
+        <div className={`paraui-scroll-bar-demo`}>
             <Title name={'滚动条'}>代码演示</Title>
             <CodeBox
                 code={basicScrollBar}
                 title={'基本'}
-                description={'最简单的用法。'}
+                description={'通过className来控制滚动条'}
             >
                 <div style={{display: 'flex', flexWrap: 'wrap'}}>
                     <div style={{width: '200px', height: '200px', overflow: 'auto', margin: '20px'}}>
@@ -97,4 +96,4 @@ const ParaScroll: FunctionComponent = () => {
     )
 }
 
-export default ParaScroll;
+export default ParaScrollBar;
