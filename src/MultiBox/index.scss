@@ -17,6 +17,12 @@
         align-items: center;
         align-items: flex-start;
 
+        &.multi-box-content-item-input-error {
+          & > .multi-box-separator {
+            padding-bottom: 20px;
+          }
+        }
+
         & > .multi-box-text-field:first-child {
           margin-right: 10px;
         }
@@ -30,7 +36,7 @@
         }
 
         & > .multi-box-separator {
-          padding-bottom: 20px;
+          padding-bottom: 10px;
           display: flex;
           justify-content: center;
           align-items: center;

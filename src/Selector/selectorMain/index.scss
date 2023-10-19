@@ -12,6 +12,15 @@
 
     .text-field-content {
       border: none;
+      height: 32px;
+
+      .text-field-content-within-input {
+        height: 32px !important;
+
+        .text-field-label-placeholder {
+          line-height: 32px !important;
+        }
+      }
     }
   }
 
@@ -27,7 +36,7 @@
       width: 100%;
 
       & > .nav-box {
-        padding: 0 10px;
+        padding: 0 6px;
         margin-bottom: 4px;
         margin-top: 10px;
         line-height: 0;
@@ -219,8 +228,9 @@
   &.#{$prefixCls}-selector-main-search {
     & > .selector-main-box {
       height: calc(100% - 49px);
-      .selector-main-content{
-        .nav-box{
+
+      .selector-main-content {
+        .nav-box {
           margin-top: 0;
         }
       }

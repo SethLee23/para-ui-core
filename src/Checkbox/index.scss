@@ -35,7 +35,7 @@
 
     & > .checkbox-box {
       & > .checkbox-box-inner {
-        border-color: $NPT8;
+        border-color: $NP1;
       }
     }
   }
@@ -116,7 +116,7 @@
     &:hover {
       & > .checkbox-box {
         & > .checkbox-box-inner {
-          background-color: $NPT8;
+          background-color: $NP1;
           border-color: transparent;
         }
       }
@@ -142,7 +142,7 @@
     &:hover {
       & > .checkbox-box {
         & > .checkbox-box-inner {
-          background-color: $NPT8;
+          background-color: $NP1;
           border-color: transparent;
         }
       }
@@ -204,7 +204,7 @@
       &:hover {
         & > .checkbox-box {
           & > .checkbox-box-inner {
-            background-color: $NA2;
+            background-color: $NA1;
             border-color: $NA1;
           }
         }
@@ -212,8 +212,10 @@
 
       & > .checkbox-box {
         & > .checkbox-box-inner {
+          background-color: $NA1;
+
           &:after {
-            border-color: $NA1;
+            border-color: $NA4;
           }
         }
       }
@@ -224,7 +226,7 @@
       &:hover {
         & > .checkbox-box {
           & > .checkbox-box-inner {
-            background-color: $NA2;
+            background-color: $NA1;
             border-color: $NA1;
           }
         }
@@ -232,8 +234,10 @@
 
       & > .checkbox-box {
         & > .checkbox-box-inner {
+          background-color: $NA1;
+
           &:after {
-            background-color: $NA1;
+            background-color: $NA4;
           }
         }
       }
