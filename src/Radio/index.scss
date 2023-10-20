@@ -11,11 +11,11 @@
 
   &:hover {
     /*& > .radio-label {
-      color: $NPT8;
+      color: $NP1;
       cursor: pointer;
 
       svg {
-        color: $NPT8;
+        color: $NP1;
       }
     }*/
 
@@ -33,7 +33,7 @@
 
     & > .radio-box {
       & > .radio-box-inner {
-        border-color: $NPT8;
+        border-color: $NP1;
       }
     }
   }
@@ -127,7 +127,7 @@
       & > .radio-box {
         & > .radio-box-inner {
           border-color: transparent;
-          background-color: $NPT8;
+          background-color: $NP1;
         }
       }
     }

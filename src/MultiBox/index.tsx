@@ -180,16 +180,20 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
         const valValue: string = item[replaceFieldsCom.value || ''] || '';
         const disabledKey: boolean = disabled instanceof Array ? disabled[index]?.[keyValue] : disabled;
         const disabledVal: boolean = disabled instanceof Array ? disabled[index]?.[valValue] : disabled;
-
+        const errorKeyObj = handError(index, replaceFieldsCom.key || '');
+        const errorValueObj = handError(index, replaceFieldsCom.value || '');
+        let str: string = 'multi-box-content-item-input';
+        if (errorKeyObj.error || errorValueObj.error) str += ' multi-box-content-item-input-error';
+        
         return (
-            <div className="multi-box-content-item-input">
+            <div className={str}>
                 <TextField
                     className={'multi-box-text-field'}
                     size={size}
                     disabled={disabledKey}
                     placeholder={placeholderKey}
                     value={keyValue}
-                    {...handError(index, replaceFieldsCom.key || '')}
+                    {...errorKeyObj}
                     onChange={changeValue(replaceFieldsCom.key || '', index)}
                     fetchSuggestions={fetchSuggestionsKey ? fetchSuggestions('key') : undefined}
                     onSelect={selectValue(replaceFieldsCom.key || '', index)}
@@ -204,7 +208,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
                     disabled={disabledVal}
                     placeholder={placeholderValue}
                     value={valValue}
-                    {...handError(index, replaceFieldsCom.value || '')}
+                    {...errorValueObj}
                     onChange={changeValue(replaceFieldsCom.value || '', index)}
                     fetchSuggestions={fetchSuggestionsValue ? fetchSuggestions('value') : undefined}
                     onSelect={selectValue(replaceFieldsCom.value || '', index)}

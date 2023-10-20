@@ -61,6 +61,9 @@
       svg {
         color: $NT2;
         font-size: $medium;
+        &:hover {
+          color: $NP1;
+        }
       }
     }
 
@@ -307,7 +310,7 @@
             transition: all 0.3s;
 
             &:hover {
-              color: $NPT8;
+              color: $NP1;
             }
           }
         }
@@ -381,10 +384,9 @@
           font-size: $medium;
           color: $NT2;
           transition: all 0.3s;
-
-          &:hover {
-            color: $NPT8;
-          }
+            &:hover {
+              color: $NP1;
+            }
         }
       }
     }
@@ -399,6 +401,12 @@
         box-shadow: none;
         .table-pagination{
           padding-right: 20px;
+        }
+        .table-pagination{
+          height: 52px;
+        }
+        .table-contain {
+          height: calc(100% - 52px);
         }
       }
     }
@@ -466,8 +474,8 @@
           padding: 6px 28px 6px 12px;
 
           &:hover {
-            background-color: $NA2;
-            border-radius: 0;
+            background-color: $NA3;
+            border-radius: 0 !important;
           }
         }
 

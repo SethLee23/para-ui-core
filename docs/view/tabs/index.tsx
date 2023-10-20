@@ -301,9 +301,9 @@ const ParaTabs: FunctionComponent = () => {
         <br />
         <Tabs data={tabsData} tabPosition={place} />
       </CodeBox>
-      <CodeBox code={cardTabs} title={'卡片式页签'} description={'提供卡片式页签样式。'}>
+      {/* <CodeBox code={cardTabs} title={'卡片式页签'} description={'提供卡片式页签样式。'}>
         <Tabs mode={'card'} data={tabsData} value={value} onChange={handleChange} />
-      </CodeBox>
+      </CodeBox> */}
       <CodeBox code={trackTabs} title={'轨道式页签'} description={'提供轨道式页签样式。'}>
         <p style={{marginBottom: 20}}>轨道式页签</p>
         <Tabs mode={'track'} data={tabsData} value={value} onChange={handleChange} />
