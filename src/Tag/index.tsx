@@ -145,6 +145,7 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
     backgroundColor: closeIconEnter
       ? tinycolor(color).setAlpha(0.1).toRgbString()
       : undefined,
+    borderRadius:'2px'
   };
 
   //tag editIcon style
@@ -153,6 +154,7 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
       ? tinycolor(color).setAlpha(0.1).toRgbString()
       : undefined,
     marginRight: children ? "4px" : undefined,
+    borderRadius:'2px'
   };
 
   //tag cls
@@ -172,6 +174,7 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
   const handleCloseClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     onClose?.(e);
+    setCloseIconEnter(false)
     if (e.defaultPrevented) {
       return;
     }
@@ -202,6 +205,7 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
     if (e.defaultPrevented) {
       return;
     }
+    setEditIconEnter(false)
     // 显示输入框
     setInputVisible(true);
   };

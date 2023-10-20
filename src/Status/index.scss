@@ -16,9 +16,7 @@
     border-radius: 50%;
     width: 10px;
     height: 10px;
-
-    &:before {
-      content: " ";
+    .status-radius {
       width: 6px;
       height: 6px;
       border-radius: 50%;
@@ -52,7 +50,7 @@
     .status-ink {
       background: $NP2;
 
-      &:before {
+      .status-radius {
         background-color: $NP1;
       }
     }
@@ -62,7 +60,7 @@
     .status-ink {
       background-color: $NE2;
 
-      &:before {
+      .status-radius {
         background-color: $NE1;
       }
     }
@@ -72,7 +70,7 @@
     .status-ink {
       background-color: $NF2;
 
-      &:before {
+      .status-radius {
         background-color: $NF1;
       }
     }
@@ -82,7 +80,7 @@
     .status-ink {
       background-color: $NG2;
 
-      &:before {
+      .status-radius{
         background-color: $NG1;
       }
     }
@@ -92,7 +90,7 @@
     .status-ink {
       background-color: $NA3;
 
-      &:before {
+      .status-radius {
         background-color: $NT3;
       }
     }

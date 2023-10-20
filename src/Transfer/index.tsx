@@ -288,7 +288,7 @@ export const Transfer = (props: TransferProps) => {
                 toolTipTitle={leftCount.length <= 0 ? intl({id: 'rightBtnTips'}) : ''}
                 TooltipProps={{
                     arrow: false,
-                    placement: 'bottomRight'
+                    placement: 'bottomLeft'
                 }}
                 onClick={() => {
                     onMove("right")
@@ -303,7 +303,7 @@ export const Transfer = (props: TransferProps) => {
                 toolTipTitle={rightCount.length <= 0 || rightData[0]?.checked ? intl({id: 'leftBtnTips'}) : ''}
                 TooltipProps={{
                     arrow: false,
-                    placement: 'bottomRight'
+                    placement: 'bottomLeft'
                 }}
                 onClick={() => {
                     fluctuation('up')
@@ -318,7 +318,7 @@ export const Transfer = (props: TransferProps) => {
                 toolTipTitle={rightCount.length <= 0 || rightData[rightData.length - 1]?.checked ? intl({id: 'leftBtnTips'}) : ''}
                 TooltipProps={{
                     arrow: false,
-                    placement: 'bottomRight'
+                    placement: 'bottomLeft'
                 }}
                 onClick={() => {
                     fluctuation('down')
@@ -333,7 +333,7 @@ export const Transfer = (props: TransferProps) => {
                 toolTipTitle={rightCount.length <= 0 ? intl({id: 'leftBtnTips'}) : ''}
                 TooltipProps={{
                     arrow: false,
-                    placement: 'bottomRight'
+                    placement: 'bottomLeft'
                 }}
                 onClick={() => {
                     onMove('left')

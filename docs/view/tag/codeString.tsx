@@ -8,12 +8,15 @@ import Tag from '@para-ui/core/Tag';
 
 <Tag>Tag</Tag>
 <Tag size='small'>Tag</Tag>
+<Tag type='outline'>Tag</Tag>
+<Tag type='outline' size='small'>Tag</Tag>
 `;
 
 export const editTag = `
 import Tag from '@para-ui/core/Tag';
 
 <Tag editable>Tag</Tag>
+<Tag size="small" editable>Tag</Tag>
 `;
 
 
@@ -22,6 +25,7 @@ import Tag from '@para-ui/core/Tag';
 import Accelerate from "@para-ui/icons/Accelerate";
 
 <Tag icon={<Accelerate/>} closable>带图标</Tag>
+<Tag size='small' icon={<Accelerate />}>带图标</Tag>
 `;
 
 export const tagClosable = `
@@ -34,6 +38,9 @@ const handleClose = (e: React.MouseEvent) => {
 
 <Tag closable onClose={handleClose} icon={<Accelerate/>}>
     可关闭
+</Tag>
+<Tag size='small'  closable onClose={handleClose} icon={<Accelerate />}>
+可关闭
 </Tag>
 `;
 
