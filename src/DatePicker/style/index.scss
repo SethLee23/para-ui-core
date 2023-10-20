@@ -146,7 +146,7 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
     }
 
     &:hover {
-      color: $NT2;
+      color: $NP1;
     }
   }
 
@@ -343,7 +343,7 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
 
   // Time picker with additional style
   &-dropdown &-panel > &-time-panel {
-    padding-top: 4px;
+    padding-top: 10px;
   }
 
   // ======================== Ranges ========================

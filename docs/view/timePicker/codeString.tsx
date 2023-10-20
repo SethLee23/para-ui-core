@@ -51,7 +51,7 @@ import dayjs from 'dayjs';
 const format = 'HH:mm';
 
 <TimePicker defaultValue={dayjs('12:08', format)} format={format} />
-<TimePicker defaultValue={dayjs('08:08', 'mm:ss')} format={'mm:ss'} showNow={false}/>
+<TimePicker defaultValue={dayjs('08:08', 'mm:ss')} format={'mm:ss'} />
 `;
 
 export const extraTimePicker = `

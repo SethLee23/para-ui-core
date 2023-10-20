@@ -59,8 +59,8 @@ const ParaTimePicker: FunctionComponent = () => {
             <CodeBox code={formatTimePicker} title={'选择时分/分秒'}
                      description={'TimePicker 浮层中的列会随着 format 变化，当略去 format 中的某部分时，浮层中对应的列也会消失。'}>
                      <section className={'timePicker-code'}>
-                        <TimePicker defaultValue={dayjs('12:08', format)} format={format} showNow={false}/>
-                        <TimePicker defaultValue={dayjs('08:08', 'mm:ss')} format={'mm:ss'} showNow={false}/>
+                        <TimePicker defaultValue={dayjs('12:08', format)} format={format}/>
+                        <TimePicker defaultValue={dayjs('08:08', 'mm:ss')} format={'mm:ss'}/>
                      </section>
             </CodeBox>
             {/* <CodeBox code={extraTimePicker} title={'附加内容'} description={'在 TimePicker 选择框底部显示自定义的内容。'}>

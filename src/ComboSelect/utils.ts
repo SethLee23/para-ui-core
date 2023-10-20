@@ -38,9 +38,9 @@ export const getOverlaySize = (mode: string, isRemoteLoad: boolean = false, maxH
         return isRemoteLoad ? {height: largeTreeOverlayH} : {[fixHeight]: largeTreeOverlayH};
     } else if (mode === 'list') { //list
         if (clientH <= screenH) {
-            return isRemoteLoad ? {height: listOverlay} : {[fixHeight]: listOverlay};
+            return isRemoteLoad ? {[fixHeight]: listOverlay} : {[fixHeight]: listOverlay};
         }
-        return isRemoteLoad ? {height: largeListOverlayH} : {[fixHeight]: largeListOverlayH};
+        return isRemoteLoad ? {[fixHeight]: largeListOverlayH} : {[fixHeight]: largeListOverlayH};
     } else { //table
         return {width: '900px', height: `${maxHeight ?? height ?? 380}px`};
     }

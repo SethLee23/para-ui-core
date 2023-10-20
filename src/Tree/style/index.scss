@@ -41,7 +41,7 @@ $select-tree-prefix-cls: $prefixCls + "-select-tree";
 
     .#{$tree-prefix-cls} &--active {
       background-color: $NA3 !important;
-      border-radius: $radius !important;
+      border-radius: 100px !important;
 
       .sector-anchor {
         opacity: 1 !important;

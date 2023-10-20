@@ -101,6 +101,17 @@ import Off from "@para-ui/icons/Off";
 </Button.IconButton>
 `;
 
+export const btnActivate = `
+import Button from '@para-ui/core/Button';
+import Plus from "@para-ui/icons/Plus";
+
+const [active, setActive] = React.useState(false)
+
+<Button.IconButton variant={active ? 'activate' : 'outlined'} onClick={() => setActive(!active)}>
+    <Plus />
+</Button.IconButton>
+`
+
 export const btnDisabled = `
 import Button from '@para-ui/core/Button';
 import Off from "@para-ui/icons/Off";
