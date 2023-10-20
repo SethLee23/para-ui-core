@@ -47,14 +47,6 @@ const ParaButtonGroup: FunctionComponent = () => {
                                  ]}
                                  onClick={handleClick}
                     />
-                    <ButtonGroup showToolTip={true}
-                                 data={[
-                                     {icon: <Search/>, text: '搜索', size: 'small'},
-                                     {icon: <Off/>, text: '退出', size: 'small'},
-                                     {icon: <Delete/>, text: '删除', size: 'small'}
-                                 ]}
-                                 onClick={handleClick}
-                    />
                 </section>
             </CodeBox>
             <CodeBox code={splitBtnGroup} title={'按钮分离'} description={'按钮分离式的按钮组'}>
