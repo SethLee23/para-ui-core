@@ -58,7 +58,7 @@ const ParaTree: FunctionComponent = () => {
             key: '0-0',
             children: [
                 {
-                    title: 'parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0 parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0',
+                    title: 'parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0 parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent 1-0parent',
                     key: '0-0-0',
                     children: [
                         {
@@ -280,7 +280,7 @@ const ParaTree: FunctionComponent = () => {
                 />
             </CodeBox>
             <CodeBox code={overflowTree} title={'文字溢出显示'} description={'添加 blockNode 属性，文字超出容器时鼠标悬浮显示。'}>
-                <div style={{width: 560}}>
+                <div style={{width: 300}}>
                     <Tree
                         treeData={treeDataOverflow}
                         blockNode={true}
@@ -306,15 +306,6 @@ const ParaTree: FunctionComponent = () => {
             </CodeBox>
             <CodeBox code={showLineTree} title={'连接线'}
                      description={'节点之间带连接线的树，常用于文件目录结构。使用 showLine 开启，可以用 switcherIcon 修改图标。'}>
-                <div style={{marginBottom: 16}}>
-                    showLine: <Switch checked={!!showLine} onChange={onSetShowLine}/>
-                    <br/>
-                    <br/>
-                    showIcon: <Switch checked={showIcon} onChange={setShowIcon}/>
-                    <br/>
-                    <br/>
-                    showLeafIcon: <Switch checked={showLeafIcon} onChange={onSetLeafIcon}/>
-                </div>
                 <Tree
                     showLine={showLine}
                     showIcon={showIcon}

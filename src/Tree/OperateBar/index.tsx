@@ -220,6 +220,9 @@ const OperateBar: FunctionComponent<OperateBarProps> = (props: OperateBarProps) 
     //渲染操作栏
     const renderOperateBar = () => {
         const actionArr = toActionArr(showActions, nodeData as DataNode, getIconMap(intl));
+        const temp = actionArr[0]
+        actionArr[0] = actionArr[1]
+        actionArr[1] = temp
         if (!actionArr?.length) return null;
         return actionArr.map((item: any, idx: number) => {
             let {action, text, icon} = item ?? {};

@@ -5,6 +5,7 @@ import APITable from '../../components/apiTable';
 import NavTitle from '../../components/title';
 import {
     basicUsage,
+    customUsage,
     iconUsage
 } from './codeString';
 import apiData from './api';
@@ -37,6 +38,9 @@ const ParaStatus: FunctionComponent = () => {
                 <Status text={'成功了'} icon={'success'}/>
                 <br/>
                 <Status text={'失败了'} icon={'error'}/>
+            </CodeBox>
+            <CodeBox code={customUsage} title={'自定义颜色'} description={'自定义颜色传入color，背景色自动适配'}>
+                <Status text={'已成功'} color='red' />
             </CodeBox>
             <APITable data={apiData}/>
         </div>
