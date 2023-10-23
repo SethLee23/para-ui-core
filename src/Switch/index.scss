@@ -197,6 +197,9 @@
       text-decoration: none;
       cursor: pointer;
       color: $NP1;
+      &:hover {
+        color: $NPT8;
+      }
     }
   }
 }

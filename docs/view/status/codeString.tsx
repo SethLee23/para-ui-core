@@ -30,4 +30,10 @@ import Status from '@para-ui/core/Status';
 // 内置success和error图标
 `;
 
+export const customUsage = `
+import Status from '@para-ui/core/Status';
+
+<Status text={'已成功'} color='red' />
+`;
+
 

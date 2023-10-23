@@ -208,6 +208,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
                 }
                 return <ParaInput
                     defaultValue={backData[name] || ''}
+                    autocomplete="off"
                     error={errorStatus}
                     placeholder={tipsStr}
                     onChange={(e: any) => {

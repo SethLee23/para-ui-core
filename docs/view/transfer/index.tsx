@@ -91,6 +91,7 @@ const ParaTransfer: FunctionComponent = () => {
                                     <div style={{width: '60px', height: '60px'}}></div>
                                 )}
                                 placement={'bottomLeft'}
+                                trigger={"hover"}
                                 getPopupContainer={() => document.body}
                             >
                                 <span className="help-box" onClick={(e: any) => {

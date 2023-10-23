@@ -3,6 +3,7 @@ import ParaDelete from "@para-ui/icons/Delete";
 import ParaLinkGroup from "@para-ui/icons/LinkGroup";
 import AutoTips from "../../../AutoTips";
 import Button, {ButtonProps} from "../../../Button";
+import UploadIcon from '@para-ui/icons/UploadFile';
 import './index.scss';
 
 export interface FormFileProps {
@@ -84,6 +85,7 @@ const FormFile: FC<FormFileProps> = (props) => {
                 <Button
                     variant="outlined"
                     {...buttonProps}
+                    startIcon={<UploadIcon />}
                     onClick={inputFileClick}
                 >
                     {buttonLabel || '选择文件'}

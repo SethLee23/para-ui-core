@@ -12,7 +12,10 @@ import Title from '@para-ui/core/Title';
 export const titleWithDesc = `
 import Title from '@para-ui/core/Title';
 
-<Title titleTooltip={"提示"} title={'标题文本'} subTitle={'简短的说明'}/>
+<Title titleTooltip={"提示"} title={'标题文本'} link={{
+    href: "http://fed.paraview.cn/fed/",
+    text: "点击跳转",
+  }} subTitle={'简短的说明'}/>
 `;
 
 export const titleWithLink = `

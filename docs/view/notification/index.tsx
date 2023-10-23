@@ -37,10 +37,10 @@ const ParaNotification: FunctionComponent = () => {
 
     const openNotificationWithoutClose = (type: 'success' | 'warning' | 'error' | 'info') => {
         Notification[type]({
-            message:  <div style={{fontWeight: 'normal'}}><span>系统正在删除您选择的内容，您可到【我的批量】中查看结果。</span><Button style={{ height: '28px', marginLeft: '24px' }} variant="outlined">前往查看</Button></div>,
+            message:  <div style={{fontWeight: 'normal'}}><span>系统正在删除您选择的内容，您可到【我的批量】中查看结果。</span><Button style={{ height: '28px', marginLeft: '24px', position: 'absolute', top: '50%', transform: 'translate(0, -50%)' }} variant="outlined">前往查看</Button></div>,
             style: { width: '620px', padding: '12px 20px' },
             closeIcon: null,
-            duration: 0
+            duration: null
         });
     }
 
@@ -87,7 +87,7 @@ const ParaNotification: FunctionComponent = () => {
     return (
         <div className={'paraui-notification-demo'}>
             <Title name={'通知提醒框'}>代码演示</Title>
-            <CodeBox code={basicNotifi} title={'基本'} description={'最简单的用法，4.5 秒后自动关闭。'}>
+            <CodeBox code={basicNotifi} title={'基本'} description={'最简单的用法，5 秒后自动关闭。'}>
                 <Button onClick={openNotification}>
                     Open the notification
                 </Button>

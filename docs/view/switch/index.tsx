@@ -121,6 +121,7 @@ const ParaSwitch: FunctionComponent = () => {
           label={"禁用"}
           disabled
           labelTooltip={{ tooltip: "帮助提示", tooltipType: "line" }}
+          disabledTooltip={{title:'禁用原因'}}
         />
       </CodeBox>
       <CodeBox
