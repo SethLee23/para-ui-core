@@ -261,7 +261,6 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
                 title={generateTooltipTitle()}>
                 {disabled ?
                     <span className={`${$prefixCls}-button--disabled`}>{renderIconButton()}</span> : renderIconButton()}
-                    {}
             </Tooltip>
             : renderIconButton()
     );
