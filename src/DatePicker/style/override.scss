@@ -4,12 +4,12 @@
   display: inline-block;
 
   .#{$picker-prefix-cls}-error {
-    border-color: $C1;
+    border-color: $NC1;
   }
 
   .#{$picker-prefix-cls}-helperText {
     margin: 5px 0 0 12px;
-    color: $C1;
+    color: $NC1;
     font-size: $small;
   }
 }

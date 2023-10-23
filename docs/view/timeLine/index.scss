@@ -13,13 +13,14 @@
         justify-content: space-between;
         padding: 0;
         padding-right: 16px;
+        font-weight: normal;
 
         .#{$prefixCls}-title-content {
           max-width: calc(100% - 32px);
         }
 
         & .collapse-svg-box {
-          color: $T1;
+          color: $NT1;
           margin-right: 0;
         }
         &:hover {
@@ -29,17 +30,19 @@
           }
           & > .collapse-svg-box {
             &:hover {
-              background-color: $A2;
+              svg {
+                color: rgba(46, 101, 230, 1);
+              }
             }
           }
 
           & .title-link:hover {
-            color: $PT8;
+            color: $NPT8;
           }
 
           &::after {
             position: absolute;
-            background-color: $A3;
+            background-color: $NA3;
             content: "";
             width: 100%;
             height: calc(100% + 4px);
@@ -52,7 +55,8 @@
       & > .#{$rcPrefixCls}-collapse-content {
         margin-top: 20px;
         & > .#{$rcPrefixCls}-collapse-content-box {
-          padding-left: 20px;
+          padding-left: 0;
+          color: rgba(92, 101, 115, 1);
         }
       }
     }
@@ -60,5 +64,11 @@
   .custom-div {
     display: flex;
     flex-direction: column;
+    & > span:nth-child(2){
+      color:rgba(92, 101, 115, 1);
+   }
+    & > span:last-child {
+     color:rgba(161, 168, 179, 1);
   }
+}
 }

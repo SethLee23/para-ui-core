@@ -12,18 +12,18 @@
     line-height: 0;
     border: 1px solid;
     border-radius: $radius;
-    border-color: $A1;
+    border-color: $NA1;
     padding-right: 10px;
     position: relative;
     cursor: pointer;
-    background-color: $A4;
+    background-color: $NA4;
 
     &:hover {
-      border-color: $PT8;
+      border-color: $NPT8;
 
       & > .select-svg {
         & > svg {
-          color: $P1;
+          color: $NP1;
         }
       }
     }
@@ -32,7 +32,7 @@
       width: 100%;
       height: 100%;
       padding: 0 10px;
-      color: $T3;
+      color: $NT3;
       display: inline-block;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -44,7 +44,7 @@
 
       & > .select-required {
         margin-left: 2px;
-        color: $G1;
+        color: $NG1;
       }
     }
 
@@ -58,7 +58,7 @@
       & > svg {
         font-size: 18px;
         transition: all .3s;
-        color: $T2;
+        color: $NT2;
         opacity: 0;
       }
 
@@ -76,12 +76,12 @@
         & > svg {
           font-size: 16px;
           transition: all .3s;
-          color: $T3;
+          color: $NT3;
         }
 
         &:hover {
           & > svg {
-            color: $P1;
+            color: $NP1;
           }
         }
       }
@@ -92,7 +92,7 @@
       padding-left: 10px;
       font-size: $small;
       line-height: 1.43;
-      color: $T1;
+      color: $NT1;
       word-break: break-all;
     }
 
@@ -107,7 +107,7 @@
       padding: 0 30px 0 10px;
       font-size: $small;
       cursor: pointer;
-      color: $T1;
+      color: $NT1;
       border: 0;
       border-radius: $radius;
       background: transparent;
@@ -120,10 +120,10 @@
 
       & > .check-select-content-item {
         display: inline-block;
-        background-color: $A2;
+        background-color: $NA2;
         border-radius: 4px;
         padding: 0 10px;
-        color: $T1;
+        color: $NT1;
         margin-right: 4px;
         vertical-align: top;
         max-width: 100%;
@@ -132,14 +132,14 @@
         // 更多
         &.check-select-content-item-more {
           cursor: pointer;
-          color: $T1;
+          color: $NT1;
 
           & > span {
             max-width: none;
           }
 
           &:hover {
-            color: $PT8;
+            color: $NPT8;
           }
         }
 
@@ -155,13 +155,13 @@
         & > svg {
           cursor: pointer;
           margin-left: 4px;
-          color: $T1;
+          color: $NT1;
           font-size: 16px;
           position: relative;
           z-index: 10;
 
           &:hover {
-            color: $PT8;
+            color: $NPT8;
           }
         }
 
@@ -178,7 +178,7 @@
         max-width: 100% !important;
         display: none;
         border: 0;
-        color: $T1;
+        color: $NT1;
         font-size: $small;
         cursor: pointer;
       }
@@ -275,15 +275,15 @@
   // 禁用
   &.#{$prefixCls}-select-disabled {
     & > .select-content {
-      background-color: $A3;
+      background-color: $NA3;
       cursor: not-allowed;
 
       &:hover {
-        border-color: $A1;
+        border-color: $NA1;
 
         & > .select-svg {
           & > svg {
-            color: $T2;
+            color: $NT2;
           }
         }
       }
@@ -301,7 +301,7 @@
   // 错误
   &.#{$prefixCls}-select-error {
     & > .select-content {
-      border-color: $G1 !important;
+      border-color: $NG1 !important;
     }
   }
 
@@ -313,12 +313,12 @@
   // 下拉
   &.#{$prefixCls}-select-open {
     & > .select-content {
-      border-color: $P1;
+      border-color: $NP1;
 
       & > .select-svg {
         & > svg {
           transform: rotate(180deg);
-          color: $P1;
+          color: $NP1;
         }
       }
 
@@ -469,14 +469,14 @@
         align-items: center;
         padding: 0 10px;
         border-bottom: 1px solid;
-        border-color: $A2;
+        border-color: $NA2;
         height: 30px;
 
         & > input {
           border: 0;
           outline: none;
           font-size: $small;
-          color: $T1;
+          color: $NT1;
           width: 100%;
           height: 100%;
           line-height: 1.43;
@@ -484,7 +484,7 @@
           &::placeholder {
             font-size: $small;
             opacity: 1;
-            color: $T3;
+            color: $NT3;
           }
 
           &::-ms-clear {
@@ -496,24 +496,24 @@
           }
 
           &:-moz-placeholder {
-            color: $T3;
+            color: $NT3;
           }
 
           &::-moz-placeholder {
-            color: $T3;
+            color: $NT3;
           }
 
           &:-ms-input-placeholder { /* Internet Explorer 10-11 */
-            color: $T3;
+            color: $NT3;
           }
 
           &::-ms-input-placeholder { /* Microsoft Edge */
-            color: $T3;
+            color: $NT3;
           }
         }
 
         & > svg {
-          color: $T2;
+          color: $NT2;
           font-size: 18px;
           cursor: pointer;
         }
@@ -539,7 +539,7 @@
           & > .select-popover-list-item-label {
             flex: 1;
             overflow: hidden;
-            color: $T1;
+            color: $NT1;
             font-size: $small;
           }
 
@@ -549,14 +549,14 @@
 
             & > svg {
               font-size: 18px;
-              color: $P1;
+              color: $NP1;
             }
           }
 
           // 选中项
           &.select-popover-list-item-select {
             & > .select-popover-list-item-label {
-              color: $P1;
+              color: $NP1;
             }
 
             & > .select-popover-list-item-svg {
@@ -566,19 +566,19 @@
 
           // 鼠标移入
           &.select-popover-list-item-hover {
-            background-color: $A3;
+            background-color: $NA3;
 
             & > .select-popover-list-item-label {
-              //color: $P1;
+              //color: $NP1;
             }
           }
 
           // 键盘选择
           &.select-popover-list-item-keydown {
-            background-color: $A3;
+            background-color: $NA3;
 
             & > .select-popover-list-item-label {
-              //color: $A5;
+              //color: $NA5;
             }
           }
 
@@ -587,7 +587,7 @@
             cursor: not-allowed;
 
             & > .select-popover-list-item-label {
-              color: $T3 !important;
+              color: $NT3 !important;
             }
           }
         }
@@ -597,7 +597,7 @@
             display: inline-block;
             width: 100%;
             padding: 0 10px;
-            color: $T3;
+            color: $NT3;
             font-size: 12px;
             height: $dropdownItemHeight;
             line-height: $dropdownItemHeight;
@@ -611,7 +611,7 @@
         & > .select-nodata {
           text-align: center;
           font-size: $small;
-          color: $T1;
+          color: $NT1;
           margin-top: 16px;
           margin-bottom: 29px;
         }
@@ -709,7 +709,7 @@
     & > .select-more-title {
       font-size: 12px;
       padding: 0 10px;
-      color: $T3;
+      color: $NT3;
       line-height: 30px;
     }
 
@@ -725,7 +725,7 @@
         line-height: $dropdownItemHeight;
 
         &:hover {
-          background-color: $A3;
+          background-color: $NA3;
         }
 
         & > span {
@@ -739,11 +739,11 @@
           font-size: 18px;
           position: relative;
           cursor: pointer;
-          color: $T2;
+          color: $NT2;
 
           &:hover {
-            background-color: $A2;
-            color: $PT8;
+            //background-color: $NA2;
+            color: $NP1;
             border-radius: 2px;
           }
         }

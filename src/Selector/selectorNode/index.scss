@@ -7,7 +7,7 @@
   cursor: pointer;
 
   @mixin tag-style {
-    color: $P1;
+    color: $NP1;
     white-space: nowrap;
     padding: 0 4px;
     cursor: pointer;
@@ -17,7 +17,7 @@
   }
 
   &:hover {
-    background-color: $A3;
+    background-color: $NA3;
   }
 
   // 分支 / 叶子 公用
@@ -76,7 +76,7 @@
     & > .selector-node-left {
       & > .main-title {
         font-size: 14px;
-        color: $T1;
+        color: $NT1;
         white-space: nowrap;
         height: 20px;
         line-height: 20px;
@@ -87,7 +87,7 @@
       & > .sub-title {
         margin-left: 8px;
         font-size: 14px;
-        color: $T3;
+        color: $NT3;
         white-space: nowrap;
         height: 20px;
         overflow: hidden;
@@ -96,13 +96,14 @@
 
       & > .tag {
         margin-left: 8px;
-        background-color: $P2;
-        color: $P1;
+        background-color: $NP2;
+        color: $NP1;
         border-radius: 2px;
         font-size: 12px;
         padding: 0px 6px;
         white-space: nowrap;
-        height: 17px;
+        height: 20px;
+        line-height: 20px;
       }
     }
   }
@@ -119,11 +120,12 @@
 
         & > .main-title-box {
           display: flex;
+          align-items: center;
           white-space: nowrap;
 
           & > .main-title {
             font-size: 14px;
-            color: $T1;
+            color: $NT1;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -131,18 +133,20 @@
 
           & > .tag {
             margin-left: 8px;
-            background-color: $P2;
-            color: $P1;
+            background-color: $NP2;
+            color: $NP1;
             border-radius: 2px;
             font-size: 12px;
-            padding: 1px 6px;
+            padding: 0px 6px;
             white-space: nowrap;
+            height: 20px;
+            line-height: 20px;
           }
         }
 
         & > .sub-title {
           font-size: 12px;
-          color: $T3;
+          color: $NT3;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -162,12 +166,12 @@
       @include tag-style;
 
       &:hover {
-        background-color: $D3;
+        background-color: $ND3;
       }
     }
 
     & > .line {
-      border-left: 1px solid $PT2;
+      border-left: 1px solid $NPT2;
       margin: 0 8px;
       content: '';
       display: inline-block;
@@ -179,7 +183,7 @@
       @include tag-style;
 
       &:hover {
-        background-color: $A2;
+        background-color: $NA2;
       }
     }
 
@@ -189,16 +193,16 @@
       @include tag-style;
 
       &:hover {
-        //background-color: $A2;
+        //background-color: $NA2;
 
         & > svg {
-          color: $P1;
+          color: $NP1;
         }
       }
 
       & > svg {
         font-size: 16px;
-        color: $T2;
+        color: $NT2;
       }
     }
   }
@@ -207,10 +211,10 @@
   &.#{$prefixCls}-selector-node-edit {
     & > .selector-node-right {
       & > .detail, & > .lower-child {
-        color: $T2;
+        color: $NT2;
 
         &:hover {
-          color: $P1;
+          color: $NP1;
         }
       }
     }
@@ -224,7 +228,7 @@
     &.#{$prefixCls}-selector-node-branch {
       & > .selector-node-left {
         & > .main-title {
-          color: $T3;
+          color: $NT3;
         }
       }
     }
@@ -235,7 +239,7 @@
         & > .title-box {
           & > .main-title-box {
             & > .main-title {
-              color: $T3;
+              color: $NT3;
             }
           }
         }
@@ -246,7 +250,7 @@
     & > .selector-node-right {
       & > .lower-child {
         cursor: not-allowed;
-        color: $T3;
+        color: $NT3;
       }
     }
   }
@@ -257,7 +261,7 @@
     & > .selector-node-right {
       & > .lower-child {
         cursor: not-allowed;
-        color: $T3;
+        color: $NT3;
       }
     }
   }

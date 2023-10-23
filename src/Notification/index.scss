@@ -9,7 +9,7 @@
 .#{$prefixCls}-notification {
   position: fixed;
   padding: 0;
-  color: $T1;
+  color: $NT1;
   font-size: $small;
   z-index: 9999;
 
@@ -65,7 +65,7 @@
 
   &-notice-message {
     margin-bottom: 10px;
-    color: $T1;
+    color: $NT1;
     font-size: $small;
     font-weight: $bold;
     line-height: 20px;
@@ -115,39 +115,39 @@
   }
 
   & &-notice-icon-success {
-    color: $E1;
+    color: $NE1;
   }
 
   & &-notice-icon-info {
-    color: $P1;
+    color: $NP1;
   }
 
   & &-notice-icon-warning {
-    color: $F1;
+    color: $NF1;
   }
 
   & &-notice-icon-error {
-    color: $G1;
+    color: $NG1;
   }
 
   &-notice-close {
     position: absolute;
     top: 16px;
     right: 16px;
-    color: $T2;
+    color: $NT2;
     outline: none;
   }
 
   &-notice-close:hover {
-    color: $T2;
+    color: $NT2;
   }
 
   & &-close-icon {
     font-size: $large;
     cursor: pointer;
-    color: $T2;
+    color: $NT2;
     &:hover{
-      color: $P1;
+      color: $NP1;
     }
   }
 

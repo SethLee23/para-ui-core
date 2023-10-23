@@ -151,6 +151,8 @@ export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 
     loadMoreNode?: ReactNode;
     /** 请求之前参数的回调 */
     paramsCallback?: (params: { [name: string]: any }) => any;
+    /** 空状态容器样式 */
+    emptyClassName?:string;
     /** 空状态属性 */
     emptyProps?: EmptyProps;
     /** 自定义空数据节点 */
@@ -161,6 +163,8 @@ export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 
     wrapperStyle?: React.CSSProperties;
     /** 接口请求时显示loading */
     showLoading?: boolean;
+    /** 接口请求时显示loading的节点*/
+    loadingNode?: ReactNode;
     /** 提示最大宽度 */
     tipMaxWidth?: number | string;
     [key: string]: any;

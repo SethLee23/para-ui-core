@@ -9,7 +9,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  color: $T2;
+  color: $NT2;
   font-size: $small;
   font-variant: tabular-nums;
   line-height: 1.5715;
@@ -75,7 +75,7 @@
     line-height: 30px;
     text-align: center;
     border-radius: 50%;
-    background-color: $A2;
+    background-color: $NA2;
     transition: background-color 0.3s, border-color 0.3s;
   }
 
@@ -83,7 +83,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: $T2;
+    color: $NT2;
     vertical-align: middle;
 
     svg {
@@ -110,7 +110,7 @@
 
   .#{$rcPrefixCls}-stepper-item-title {
     display: inline-block;
-    color: $T2;
+    color: $NT2;
     font-size: $small;
     padding-inline-end: 10px;
     font-weight: $bold;
@@ -134,54 +134,54 @@
   .#{$rcPrefixCls}-stepper-item-subtitle {
     display: inline;
     margin-left: 8px;
-    color: $T2;
+    color: $NT2;
     font-weight: normal;
     font-size: $small;
   }
 
   .#{$rcPrefixCls}-stepper-item-description {
-    color: $T2;
+    color: $NT2;
     font-size: $smallest;
-    line-height: 17px;
+    line-height: 12px;
   }
 
   .#{$rcPrefixCls}-stepper-item-error
   .#{$rcPrefixCls}-stepper-item-icon
   > .#{$rcPrefixCls}-stepper-icon {
-  color: $A4;
-  background: $GT8;
+  color: $NA4;
+  background: $NGT8;
 }
 
   .#{$rcPrefixCls}-stepper-item-wait .#{$rcPrefixCls}-stepper-item-icon {
-    background-color: $A2;
+    background-color: $NA2;
   }
 
   .#{$rcPrefixCls}-stepper-item-wait
     .#{$rcPrefixCls}-stepper-item-icon
     > .#{$rcPrefixCls}-stepper-icon {
-    color: $T2;
-    background: $A2;
+    color: $NT2;
+    background: $NA2;
   }
 
   .#{$rcPrefixCls}-stepper-item-wait
     .#{$rcPrefixCls}-stepper-item-icon
     > .#{$rcPrefixCls}-stepper-icon
     .#{$rcPrefixCls}-stepper-icon-dot {
-    background: $A1;
+    background: $NA1;
   }
 
   .#{$rcPrefixCls}-stepper-item-wait
     > .#{$rcPrefixCls}-stepper-item-container
     > .#{$rcPrefixCls}-stepper-item-content
     > .#{$rcPrefixCls}-stepper-item-title {
-    color: $T2;
+    color: $NT2;
   }
 
   .#{$rcPrefixCls}-stepper-item-wait
     > .#{$rcPrefixCls}-stepper-item-container
     > .#{$rcPrefixCls}-stepper-item-content
     > .#{$rcPrefixCls}-stepper-item-title::after {
-    border-top: 1px dashed $A1;
+    border-top: 1px dashed $NA1;
     height: 0;
     background: transparent;
   }
@@ -190,44 +190,44 @@
     > .#{$rcPrefixCls}-stepper-item-container
     > .#{$rcPrefixCls}-stepper-item-content
     > .#{$rcPrefixCls}-stepper-item-description {
-    color: $C1;
+    color: $NC1;
   }
 
   .#{$rcPrefixCls}-stepper-item-wait
     > .#{$rcPrefixCls}-stepper-item-container
     > .#{$rcPrefixCls}-stepper-item-tail::after {
-    border-left: 1px dashed $A1;
+    border-left: 1px dashed $NA1;
   }
 
   .#{$rcPrefixCls}-stepper-item-process .#{$rcPrefixCls}-stepper-item-icon {
-    background-color: $A4;
+    background-color: $NA4;
   }
 
   .#{$rcPrefixCls}-stepper-item-process
     .#{$rcPrefixCls}-stepper-item-icon
     > .#{$rcPrefixCls}-stepper-icon {
-    color: $T2;
+    color: $NT2;
   }
 
   .#{$rcPrefixCls}-stepper-item-process
     .#{$rcPrefixCls}-stepper-item-icon
     > .#{$rcPrefixCls}-stepper-icon
     .#{$rcPrefixCls}-stepper-icon-dot {
-    background: $T2;
+    background: $NT2;
   }
 
   .#{$rcPrefixCls}-stepper-item-process
     > .#{$rcPrefixCls}-stepper-item-container
     > .#{$rcPrefixCls}-stepper-item-content
     > .#{$rcPrefixCls}-stepper-item-title {
-    color: $P1;
+    color: $NP1;
   }
 
   .#{$rcPrefixCls}-stepper-item-process
     > .#{$rcPrefixCls}-stepper-item-container
     > .#{$rcPrefixCls}-stepper-item-content
     > .#{$rcPrefixCls}-stepper-item-title::after {
-    background: $P1;
+    background: $NP1;
   }
 
   @media (min-width: 1200px) and (max-width: 2000px) {
@@ -235,7 +235,7 @@
       > .#{$rcPrefixCls}-stepper-item-container
       > .#{$rcPrefixCls}-stepper-item-content
       > .#{$rcPrefixCls}-stepper-item-title::after {
-      // $C1
+      // $NC1
       background: linear-gradient(63deg, #2e65e6 1%, #ffffff 83%);
       background-position: 400px 0;
       background-size: 400px 100%;
@@ -246,7 +246,7 @@
     > .#{$rcPrefixCls}-stepper-item-container
     > .#{$rcPrefixCls}-stepper-item-content
     > .#{$rcPrefixCls}-stepper-item-description {
-    color: $T2;
+    color: $NT2;
   }
 
   .#{$rcPrefixCls}-stepper-item-process
@@ -263,14 +263,14 @@
   .#{$rcPrefixCls}-stepper-item-process
     > .#{$rcPrefixCls}-stepper-item-container
     > .#{$rcPrefixCls}-stepper-item-icon {
-    background: $T2;
+    background: $NT2;
   }
 
   .#{$rcPrefixCls}-stepper-item-process
     > .#{$rcPrefixCls}-stepper-item-container
     > .#{$rcPrefixCls}-stepper-item-icon
     .#{$rcPrefixCls}-stepper-icon {
-    color: $A4;
+    color: $NA4;
   }
 
   .#{$rcPrefixCls}-stepper-item-process
@@ -280,73 +280,73 @@
   }
 
   .#{$rcPrefixCls}-stepper-item-finish .#{$rcPrefixCls}-stepper-item-icon {
-    background-color: $PT8;
+    background-color: $NPT8;
   }
 
   .#{$rcPrefixCls}-stepper-item-finish
     .#{$rcPrefixCls}-stepper-item-icon
     > .#{$rcPrefixCls}-stepper-icon {
-    color: $A4;
-    background-color: $PT8;
+    color: $NA4;
+    background-color: $NPT8;
   }
 
   .#{$rcPrefixCls}-stepper-item-finish
     .#{$rcPrefixCls}-stepper-item-icon
     > .#{$rcPrefixCls}-stepper-icon
     .#{$rcPrefixCls}-stepper-icon-dot {
-    background: $T2;
+    background: $NT2;
   }
 
   .#{$rcPrefixCls}-stepper-item-finish
     > .#{$rcPrefixCls}-stepper-item-container
     > .#{$rcPrefixCls}-stepper-item-content
     > .#{$rcPrefixCls}-stepper-item-title {
-    color: $T1;
+    color: $NT1;
   }
 
   .#{$rcPrefixCls}-stepper-item-finish
     > .#{$rcPrefixCls}-stepper-item-container
     > .#{$rcPrefixCls}-stepper-item-content
     > .#{$rcPrefixCls}-stepper-item-title::after {
-    background-color: $A1;
+    background-color: $NA1;
   }
 
   .#{$rcPrefixCls}-stepper-item-finish
     > .#{$rcPrefixCls}-stepper-item-container
     > .#{$rcPrefixCls}-stepper-item-content
     > .#{$rcPrefixCls}-stepper-item-description {
-    color: $T2;
+    color: $NT2;
   }
 
   .#{$rcPrefixCls}-stepper-item-finish
     > .#{$rcPrefixCls}-stepper-item-container
     > .#{$rcPrefixCls}-stepper-item-tail::after {
-    border-left: 1px solid $A1;
+    border-left: 1px solid $NA1;
   }
 
   .#{$rcPrefixCls}-stepper-item-error .#{$rcPrefixCls}-stepper-item-icon {
-    background-color: $A4;
-    border-color: $C1;
+    background-color: $NA4;
+    border-color: $NC1;
   }
 
   .#{$rcPrefixCls}-stepper-item-error
     .#{$rcPrefixCls}-stepper-item-icon
     > .#{$rcPrefixCls}-stepper-icon {
-    color: $C1;
+    color: $NC1;
   }
 
   .#{$rcPrefixCls}-stepper-item-error
     .#{$rcPrefixCls}-stepper-item-icon
     > .#{$rcPrefixCls}-stepper-icon
     .#{$rcPrefixCls}-stepper-icon-dot {
-    background: $C1;
+    background: $NC1;
   }
 
   .#{$rcPrefixCls}-stepper-item-error
     > .#{$rcPrefixCls}-stepper-item-container
     > .#{$rcPrefixCls}-stepper-item-content
     > .#{$rcPrefixCls}-stepper-item-title {
-    color: $C1;
+    color: $NC1;
   }
 
   .#{$rcPrefixCls}-stepper-item-error
@@ -360,7 +360,7 @@
     > .#{$rcPrefixCls}-stepper-item-container
     > .#{$rcPrefixCls}-stepper-item-content
     > .#{$rcPrefixCls}-stepper-item-description {
-    color: $C1;
+    color: $NC1;
   }
 
   .#{$rcPrefixCls}-stepper-item-error
@@ -371,7 +371,7 @@
 
   .#{$rcPrefixCls}-stepper-item.#{$rcPrefixCls}-stepper-next-error
     .#{$rcPrefixCls}-stepper-item-title::after {
-    background: $C1;
+    background: $NC1;
   }
 
   .#{$rcPrefixCls}-stepper-item-disabled {
@@ -416,7 +416,7 @@
     .#{$rcPrefixCls}-stepper-item:not(.#{$rcPrefixCls}-stepper-item-active)
     > .#{$rcPrefixCls}-stepper-item-container[role="button"]:hover
     .#{$rcPrefixCls}-stepper-item-description {
-    color: $T2;
+    color: $NT2;
   }
 
   .#{$rcPrefixCls}-stepper
@@ -425,7 +425,7 @@
     )
     > .#{$rcPrefixCls}-stepper-item-container[role="button"]:hover
     .#{$rcPrefixCls}-stepper-item-icon {
-    border-color: $T2;
+    border-color: $NT2;
   }
 
   .#{$rcPrefixCls}-stepper
@@ -435,7 +435,7 @@
     > .#{$rcPrefixCls}-stepper-item-container[role="button"]:hover
     .#{$rcPrefixCls}-stepper-item-icon
     .#{$rcPrefixCls}-stepper-icon {
-    color: $T2;
+    color: $NT2;
   }
 
   .#{$rcPrefixCls}-stepper-item-custom
@@ -459,7 +459,7 @@
   .#{$rcPrefixCls}-stepper-item-custom.#{$rcPrefixCls}-stepper-item-process
     .#{$rcPrefixCls}-stepper-item-icon
     > .#{$rcPrefixCls}-stepper-icon {
-    background: $P1;
+    background: $NP1;
   }
 
   // 同级
@@ -509,13 +509,13 @@
   &.#{$rcPrefixCls}-stepper:not(.#{$rcPrefixCls}-stepper-vertical)
     .#{$rcPrefixCls}-stepper-item-custom.#{$rcPrefixCls}-stepper-item-process
     .#{$rcPrefixCls}-stepper-item-icon {
-    background: $P1;
+    background: $NP1;
   }
 
   &.#{$rcPrefixCls}-stepper:not(.#{$rcPrefixCls}-stepper-vertical)
     .#{$rcPrefixCls}-stepper-item-custom.#{$rcPrefixCls}-stepper-item-finish
     .#{$rcPrefixCls}-stepper-item-icon {
-    background: $PT8;
+    background: $NPT8;
   }
 
   &.#{$rcPrefixCls}-stepper-small.#{$rcPrefixCls}-stepper-horizontal:not(
@@ -553,7 +553,7 @@
   }
 
   &.#{$rcPrefixCls}-stepper-small .#{$rcPrefixCls}-stepper-item-description {
-    color: $T2;
+    color: $NT2;
     font-size: $small;
   }
 

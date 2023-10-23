@@ -100,7 +100,7 @@ import Tree from '@para-ui/core/Tree';
 
     return(
         <>
-            <div style={{width: 560}}>
+            <div style={{width: 300}}>
                 <Tree
                     treeData={treeData}
                     blockNode={true}
@@ -278,26 +278,9 @@ const [showLine, setShowLine] = React.useState<boolean | { showLeafIcon: boolean
 const [showIcon, setShowIcon] = React.useState<boolean>(false);
 const [showLeafIcon, setShowLeafIcon] = React.useState<boolean>(true);
 
-const onSetLeafIcon = (checked: boolean) => {
-    setShowLeafIcon(checked);
-    setShowLine({showLeafIcon: checked});
-};
-
-const onSetShowLine = (checked: boolean) => {
-    setShowLine(checked ? {showLeafIcon} : false);
-};
 
 return(
     <>
-        <div style={{marginBottom: 16}}>
-            showLine: <Switch checked={!!showLine} onChange={onSetShowLine}/>
-            <br/>
-            <br/>
-            showIcon: <Switch checked={showIcon} onChange={setShowIcon}/>
-            <br/>
-            <br/>
-            showLeafIcon: <Switch checked={showLeafIcon} onChange={onSetLeafIcon}/>
-        </div>
         <Tree
             showLine={showLine}
             showIcon={showIcon}

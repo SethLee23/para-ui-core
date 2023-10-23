@@ -108,17 +108,40 @@ import TextField from '@para-ui/core/TextField';
 return(
     <>
         <TextField
+        label="请输入"
         placeholder={'请输入'}
         addonBefore={'http://'}
         addonAfter={'.com'}
         />
         <TextField
         placeholder={'请输入'}
+        className={'before-icon'}
         addonBefore={<Users />}
+        />
+        <TextField
+        label="请输入"
+        placeholder="请输入"
+        disabled={true}
+        addonBefore={'addonBefore'}
+        addonAfter={'addonAfter'}
+        />
+        <TextField
+            label="请输入"
+            placeholder="请输入"
+            required={true}
+            addonBefore={'addonBefore'}
+            addonAfter={'addonAfter'}
+        />
+        <TextField
+            label="请输入"
+            placeholder="请输入"
+            error={true}
+            helperText="请输入"
+            addonBefore={'addonBefore'}
+            addonAfter={'addonAfter'}
         />
     </>
 )
-
 `;
 
 export const passwordTextField = `

@@ -15,7 +15,7 @@
   font-size: $small;
   font-weight: $normal;
   line-height: 1.5715;
-  background-color: $A4;
+  background-color: $NA4;
   box-shadow: $boxShadow;
   border-radius: $radius;
 
@@ -48,7 +48,7 @@
   &.#{$rcPrefixCls}-dropdown-placement-topLeft .#{$rcPrefixCls}-dropdown-arrow,
   &.#{$rcPrefixCls}-dropdown-placement-topRight .#{$rcPrefixCls}-dropdown-arrow {
     bottom: 4px;
-    border-top-color: $A4;
+    border-top-color: $NA4;
   }
 
   &.#{$rcPrefixCls}-dropdown-placement-top .#{$rcPrefixCls}-dropdown-arrow {
@@ -67,7 +67,7 @@
   &.#{$rcPrefixCls}-dropdown-placement-bottomLeft .#{$rcPrefixCls}-dropdown-arrow,
   &.#{$rcPrefixCls}-dropdown-placement-bottomRight .#{$rcPrefixCls}-dropdown-arrow {
     top: 4px;
-    border-bottom-color: $A4;
+    border-bottom-color: $NA4;
   }
 
   &.#{$rcPrefixCls}-dropdown-placement-bottom .#{$rcPrefixCls}-dropdown-arrow {

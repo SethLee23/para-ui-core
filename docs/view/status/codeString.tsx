@@ -28,3 +28,13 @@ return (
   </>
 );
 `
+
+export const customUsage = `
+import Status from '@para-ui/core/Status';
+
+return(
+  <>
+    <Status text={'已成功'} color='red' />
+  </>
+)
+`;

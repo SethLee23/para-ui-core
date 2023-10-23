@@ -12,7 +12,7 @@
     cursor: pointer;
     display: none;
     font-size: 24px;
-    color: $A4;
+    color: $NA4;
     opacity: 0.7;
 
     &:hover {
@@ -53,10 +53,10 @@
       left: 0;
       right: 0;
       top: 0;
-      background-color: $A3;
+      background-color: $NA3;
       height: 32px;
       border-radius: $radius;
-      border: 1px solid $A1;
+      border: 1px solid $NA1;
     }
 
     & > .slider-move-mask {
@@ -74,24 +74,24 @@
         left: -1px;
         width: 32px;
         height: 32px;
-        background: $A4;
+        background: $NA4;
         //box-shadow: $boxShadow;
         cursor: pointer;
         border-radius: $radius;
         display: flex;
         align-items: center;
         justify-content: center;
-        border: 1px solid $A1;
+        border: 1px solid $NA1;
 
         &:hover {
           .svg-right {
-            color: $P1;
+            color: $NP1;
           }
         }
 
         .svg-right {
           display: inline-block;
-          color: $T2;
+          color: $NT2;
         }
 
         .svg-close {
@@ -105,7 +105,7 @@
     }
 
     & > .slider-move-text {
-      color: $T3;
+      color: $NT3;
       font-size: 14px;
     }
   }
@@ -114,20 +114,20 @@
   &.#{$prefixCls}-drag-verify-move {
     & > .slider-move {
       & > .slider-move-mask {
-        border: 1px solid $P1;
+        border: 1px solid $NP1;
         border-width: 1px 0 1px 1px;
-        background-color: $PT2;
+        background-color: $NPT2;
 
         & > .slider-move-box {
-          background-color: $P1;
-          border-top: 1px solid $P1;
-          border-bottom: 1px solid $P1;
+          background-color: $NP1;
+          border-top: 1px solid $NP1;
+          border-bottom: 1px solid $NP1;
           top: -1px;
           border-bottom-left-radius: 0;
           border-top-left-radius: 0;
 
           & > .svg-right {
-            color: $A4;
+            color: $NA4;
           }
         }
       }
@@ -138,21 +138,21 @@
   &.#{$prefixCls}-drag-verify-error {
     & > .slider-move {
       & > .slider-move-mask {
-        border: 1px solid $G1;
+        border: 1px solid $NG1;
         border-width: 1px 0 1px 1px;
-        background-color: $G2;
+        background-color: $NG2;
 
         & > .slider-move-box {
-          background-color: $G1;
-          border-top: 1px solid $G1;
-          border-bottom: 1px solid $G1;
+          background-color: $NG1;
+          border-top: 1px solid $NG1;
+          border-bottom: 1px solid $NG1;
           top: -1px;
           border-bottom-left-radius: 0;
           border-top-left-radius: 0;
 
           & > .svg-close {
             display: inline-block;
-            color: $A4;
+            color: $NA4;
           }
 
           & > .svg-right {
@@ -171,14 +171,14 @@
   &.#{$prefixCls}-drag-verify-success {
     & > .slider-move {
       & > .slider-move-mask {
-        border: 1px solid $E1;
+        border: 1px solid $NE1;
         border-width: 1px 0 1px 1px;
-        background-color: $E2;
+        background-color: $NE2;
 
         & > .slider-move-box {
-          background-color: $E1;
-          border-top: 1px solid $E1;
-          border-bottom: 1px solid $E1;
+          background-color: $NE1;
+          border-top: 1px solid $NE1;
+          border-bottom: 1px solid $NE1;
           top: -1px;
           border-bottom-left-radius: 0;
           border-top-left-radius: 0;
@@ -193,7 +193,7 @@
 
           .svg-check {
             display: inline-block;
-            color: $A4;
+            color: $NA4;
           }
         }
       }

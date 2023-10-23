@@ -18,7 +18,7 @@
 
     & > .password-rules-item-title {
       font-size: 14px;
-      color: $T1;
+      color: $NT1;
       font-weight: $bold;
       margin-bottom: 6px;
       margin-top: 10px;
@@ -40,7 +40,7 @@
         & > .item-label {
           flex: 1;
           font-size: 14px;
-          color: $T1;
+          color: $NT1;
         }
 
         // 有图标
@@ -52,7 +52,7 @@
 
             svg {
               font-size: 16px;
-              color: $T3;
+              color: $NT3;
               margin-top: 2px;
             }
           }
@@ -60,9 +60,11 @@
 
         // 有数字
         &.rules-item-detail-order {
+          font-size: 14px;
+
           & > .item-flag {
             margin-top: -1px;
-            color: $T1;
+            color: $NT1;
           }
         }
 
@@ -71,7 +73,7 @@
           &.rules-item-detail-icon {
             & > .item-flag {
               svg {
-                color: $E1;
+                color: $NE1;
               }
             }
           }
@@ -81,11 +83,11 @@
         &.rules-item-detail-error {
           &.rules-item-detail-order {
             & > .item-flag {
-              color: $G1;
+              color: $NG1;
             }
 
             & > .item-label {
-              color: $G1;
+              color: $NG1;
             }
           }
         }

@@ -6,27 +6,27 @@
   user-select: none;
 
   .blue-background-class {
-    background-color: $PT05;
+    background-color: $NPT05;
   }
 
   .box {
     border-radius: $radius;
-    border: 1px solid $A1;
+    border: 1px solid $NA1;
     overflow: hidden;
 
     .box-header {
-      background: $A3;
-      color: $T1;
+      background: $NA3;
+      color: $NT1;
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding-left: 10px;
       height: 36px;
-      border-bottom: 1px solid $A1;
+      border-bottom: 1px solid $NA1;
     }
 
     .count {
-      color: $T1;
+      color: $NT1;
       letter-spacing: 1px;
     }
 
@@ -54,22 +54,22 @@
         &.item-checked {
 
           &:hover {
-            background-color: $A3 !important;
+            background-color: $NA3 !important;
           }
 
           & > .item-label {
-            color: $P1;
+            color: $NP1;
           }
         }
 
         & > .item-label {
           flex: 1;
           overflow: hidden;
-          color: $T1;
+          color: $NT1;
         }
 
         &:hover {
-          background-color: $A3;
+          background-color: $NA3;
         }
 
         &.item-disabled {
@@ -79,7 +79,7 @@
           }
 
           & > .item-label {
-            color: $T3;
+            color: $NT3;
           }
         }
 
@@ -88,11 +88,11 @@
           display: flex;
           align-content: center;
           svg{
-            color: $T2;
+            color: $NT2;
           }
           &:hover {
             svg{
-              color: $PT8;
+              color:$NP1;
             }
           }
         }
@@ -105,13 +105,13 @@
     .text-field-content {
       border: none;
       border-radius: 0;
-      border-bottom: 1px solid $A1;
+      border-bottom: 1px solid $NA1;
     }
 
     .footer {
       display: flex;
       align-items: center;
-      border-top: 1px solid $A1;
+      border-top: 1px solid $NA1;
       height: 36px;
       justify-content: space-between;
       padding: 0 10px;
@@ -120,15 +120,15 @@
 
       & > div:nth-child(1) {
         button {
-          color: $P1;
+          color: $NP1;
           &:hover {
-            color: $PT8;
+            color: $NPT8;
           }
         }
         .btn-off {
-          color: $T3;
+          color: $NT3;
           &:hover {
-            color: $T3;
+            color: $NT3;
           }
         }
         & > button{
@@ -143,7 +143,7 @@
 
   ::-webkit-scrollbar-thumb {
     border-radius: $radius;
-    background: $A5;
+    background: $NA5;
   }
 
   .moveBtn {
@@ -154,9 +154,8 @@
     margin: 0 20px;
 
     > button {
-      background-color: $P1;
-      color: $A4;
-      border:none;
+      background-color: $NP1;
+      color: $NA4;
     }
 
     .btn-left {

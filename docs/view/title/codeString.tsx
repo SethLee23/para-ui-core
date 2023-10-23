@@ -3,6 +3,10 @@ export const basicUsage = `import Title from "@para-ui/core/Title";
 return (
   <>
     <Title title={"标题文本"} />
+    <Title titleTooltip={"提示"} title={'标题文本'} link={{
+        href: "http://fed.paraview.cn/fed/",
+        text: "点击跳转",
+      }} subTitle={'简短的说明'}/>
   </>
 );
 `

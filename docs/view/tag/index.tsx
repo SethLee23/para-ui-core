@@ -48,9 +48,12 @@ const ParaTag: FunctionComponent = () => {
       <CodeBox code={basicTag} components={{Tag,TagGroup}} title={"基本"} description={"最简单的用法。"}>
         <Tag>Tag</Tag>
         <Tag size='small'>Tag</Tag>
+        <Tag type='outline'>Tag</Tag>
+        <Tag type='outline' size='small'>Tag</Tag>
       </CodeBox>
       <CodeBox components={{Tag,TagGroup}}  code={editTag} title={"可编辑的标签"} description={"可以编辑的标签，但要注意，标签内容应该以children字符串的形式传入"}>
         <Tag editable>Tag</Tag>
+        <Tag size="small" editable>Tag</Tag>
       </CodeBox>
       <CodeBox
         code={tagWithIcon}
@@ -59,6 +62,7 @@ const ParaTag: FunctionComponent = () => {
         description={"带有图标的标签。"}
       >
         <Tag icon={<Accelerate />}>带图标</Tag>
+        <Tag size='small' icon={<Accelerate />}>带图标</Tag>
       </CodeBox>
       <CodeBox
         code={tagClosable}
@@ -67,6 +71,9 @@ const ParaTag: FunctionComponent = () => {
         components={{Tag,TagGroup,Accelerate}}
       >
         <Tag closable onClose={handleClose} icon={<Accelerate />}>
+          可关闭
+        </Tag>
+        <Tag size='small'  closable onClose={handleClose} icon={<Accelerate />}>
           可关闭
         </Tag>
       </CodeBox>

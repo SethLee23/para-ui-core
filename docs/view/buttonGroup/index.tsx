@@ -65,15 +65,6 @@ const ParaButtonGroup: FunctionComponent = () => {
             ]}
             onClick={handleClick}
           />
-          <ButtonGroup
-            showToolTip={true}
-            data={[
-              { icon: <Search />, text: "搜索", size: "small" },
-              { icon: <Off />, text: "退出", size: "small" },
-              { icon: <Delete />, text: "删除", size: "small" },
-            ]}
-            onClick={handleClick}
-          />
         </section>
       </CodeBox>
       <CodeBox

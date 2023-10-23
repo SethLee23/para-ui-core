@@ -4,6 +4,8 @@ return (
   <>
     <Tag>Tag</Tag>
     <Tag size="small">Tag</Tag>
+    <Tag type='outline'>Tag</Tag>
+    <Tag type='outline' size='small'>Tag</Tag>
   </>
 );
 `
@@ -12,6 +14,7 @@ export const editTag = `import Tag from "@para-ui/core/Tag";
 return (
   <>
     <Tag editable>Tag</Tag>
+    <Tag size="small" editable>Tag</Tag>
   </>
 );
 `
@@ -23,6 +26,7 @@ return (
     <Tag icon={<Accelerate />} closable>
       带图标
     </Tag>
+    <Tag size='small' icon={<Accelerate />}>带图标</Tag>
   </>
 );
 `
@@ -37,6 +41,9 @@ return (
   <>
     <Tag closable onClose={handleClose} icon={<Accelerate />}>
       可关闭
+    </Tag>
+    <Tag size='small'  closable onClose={handleClose} icon={<Accelerate />}>
+        可关闭
     </Tag>
   </>
 );

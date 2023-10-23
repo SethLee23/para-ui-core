@@ -16,19 +16,19 @@
     display: flex;
     align-items: center;
     padding: 0 38px 0 10px;
-    border: 1px solid $A1;
+    border: 1px solid $NA1;
     border-radius: $radius;
-    background-color: $A4;
+    background-color: $NA4;
     cursor: pointer;
     transition: .3s;
     padding-right: 40px;
 
     &:hover {
-      border-color: $PT8;
+      border-color: $NPT8;
 
       & > .selector-picker-arrow {
         & > svg {
-          color: $PT8;
+          color: $NPT8;
         }
       }
     }
@@ -41,10 +41,10 @@
 
         & > .check-select-content-item {
           display: inline-block;
-          background-color: $A2;
+          background-color: $NA2;
           border-radius: 4px;
           padding: 0 10px;
-          color: $T1;
+          color: $NT1;
           margin-right: 4px;
           vertical-align: top;
           max-width: 100%;
@@ -52,7 +52,7 @@
 
           &.check-select-content-item-more {
             cursor: pointer;
-            color: $T1;
+            color: $NT1;
 
             & > span {
               max-width: none;
@@ -60,7 +60,7 @@
           }
 
           & > span {
-            color: $T1;
+            color: $NT1;
             display: inline-block;
             height: 100%;
             vertical-align: top;
@@ -72,12 +72,12 @@
           & > svg {
             cursor: pointer;
             margin-left: 8px;
-            color: $T1;
+            color: $NT1;
             font-size: 16px;
             position: relative;
 
             &:hover {
-              color: $PT8;
+              color: $NPT8;
             }
           }
         }
@@ -92,14 +92,14 @@
       & > .selector-picker-wrapper-content-radio {
         font-size: $small;
         line-height: 1.429;
-        color: $T1;
+        color: $NT1;
         word-break: break-all;
       }
     }
 
     & > .selector-picker-placeholder {
       flex: 1;
-      color: $T3;
+      color: $NT3;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -120,7 +120,7 @@
 
       & > svg {
         font-size: 18px;
-        color: $T2;
+        color: $NT2;
         transition: all .3s;
       }
     }
@@ -142,12 +142,12 @@
 
       & > svg {
         font-size: 16px;
-        color: $T3;
+        color: $NT3;
       }
 
       &:hover {
         & > svg {
-          color: $PT8;
+          color: $NPT8;
         }
       }
     }
@@ -156,12 +156,12 @@
   // 得到焦点
   &.#{$prefixCls}-selector-picker-focused {
     & > .selector-picker-wrapper {
-      border-color: $P1;
+      border-color: $NP1;
 
       & > .selector-picker-arrow {
         svg {
           transform: rotate(180deg);
-          color: $P1;
+          color: $NP1;
         }
       }
     }
@@ -170,7 +170,7 @@
   // 禁用
   &.#{$prefixCls}-selector-picker-disabled {
     & > .selector-picker-wrapper {
-      background-color: $A3;
+      background-color: $NA3;
       cursor: not-allowed;
 
       & > .selector-picker-wrapper-content {
@@ -184,11 +184,11 @@
       }
 
       &:hover {
-        border-color: $A1;
+        border-color: $NA1;
 
         & > .selector-picker-arrow {
           & > svg {
-            color: $T2;
+            color: $NT2;
           }
         }
       }
@@ -198,7 +198,7 @@
   // 错误
   &.#{$prefixCls}-selector-picker-error {
     & > .selector-picker-wrapper {
-      border-color: $G1 !important;
+      border-color: $NG1 !important;
     }
   }
 
@@ -473,7 +473,7 @@
     & > .select-more-title {
       font-size: $small;
       padding: 0 10px;
-      color: $T3;
+      color: $NT3;
       line-height: 30px;
     }
 
@@ -489,7 +489,7 @@
         line-height: $dropdownItemHeight;
 
         &:hover {
-          background-color: $A3;
+          background-color: $NA3;
         }
 
         & > span {
@@ -502,11 +502,11 @@
           font-size: 18px;
           position: relative;
           cursor: pointer;
-          color: $T2;
+          color: $NT2;
 
           &:hover {
-            background-color: $A2;
-            color: $PT8;
+            //background-color: $NA2;
+            color: $NP1;
             border-radius: 2px;
           }
         }

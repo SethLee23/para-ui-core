@@ -32,16 +32,17 @@ $select-tree-prefix-cls: $prefixCls + "-select-tree";
     .#{$tree-prefix-cls}-title {
       display: flex;
       align-items: center;
+      width: 100%;
     }
 
     //加载更多
     .#{$tree-node-prefix-cls}-more-wrapper {
-      color: $P1;
+      color: $NP1;
     }
 
     .#{$tree-prefix-cls} &--active {
-      background-color: $A3 !important;
-      border-radius: $radius !important;
+      background-color: $NA3 !important;
+      border-radius: $radius-sm !important;
 
       .sector-anchor {
         opacity: 1 !important;
@@ -60,13 +61,13 @@ $select-tree-prefix-cls: $prefixCls + "-select-tree";
     display: inline-flex;
     align-items: center;
     margin: 0 -6px;
-    padding: 0 6px;
+    padding: 0 8px;
     overflow: hidden;
 
     .sector-anchor {
       position: relative;
-      margin: 1px 0 0 18px;
-      line-height: 18px;
+      margin: 1px 0 0 10px;
+      line-height: 14px;
       opacity: 0;
       transition: opacity 0.3s;
 
@@ -77,20 +78,23 @@ $select-tree-prefix-cls: $prefixCls + "-select-tree";
         top: 0;
         width: 1px;
         height: 14px;
-        background-color: $A3;
+        background-color: $NA3;
         pointer-events: none;
       }
 
       svg {
-        color: $P1;
+        color: $NP1;
         &:hover {
-          background: $D3;
+          background: $ND3;
+          border-radius: $radius-sm;
         }
       }
 
       &--active.sector-anchor {
         svg {
-          color: $P1;
+          color: $NP1;
+          background: $ND3;
+          border-radius: $radius-sm;
         }
       }
     }
@@ -115,7 +119,7 @@ $select-tree-prefix-cls: $prefixCls + "-select-tree";
       display: none !important;
 
       &-checked + .#{$prefixCls}-tree-node-content-wrapper {
-        color: $P1;
+        color: $NP1;
       }
     }
 

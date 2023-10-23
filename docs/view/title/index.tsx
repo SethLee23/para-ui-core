@@ -37,6 +37,10 @@ const ParaTitle: FunctionComponent = () => {
           title={"标题文本"}
           titleTooltip={"提示"}
           subTitle={"简短的说明"}
+          link={{
+            href: "http://fed.paraview.cn/fed/",
+            text: "点击跳转",
+          }}
         />
       </CodeBox>
       <CodeBox

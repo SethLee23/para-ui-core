@@ -21,7 +21,7 @@
       }
 
       & .collapse-svg-box {
-        color: $T1;
+        color: $NT1;
         margin-right: 0;
       }
       &:hover {
@@ -31,17 +31,19 @@
         }
         & > .collapse-svg-box {
           &:hover {
-            background-color: $A2;
+            svg {
+              color: $NP1;
+            }
           }
         }
 
         & .title-link:hover {
-          color: $PT8;
+          color: $NPT8;
         }
 
         &::after {
           position: absolute;
-          background-color: $A3;
+          background-color: $NA3;
           content: "";
           width: 100%;
           height: calc(100% + 4px);
@@ -54,7 +56,8 @@
     & > .#{$rcPrefixCls}-collapse-content {
       margin-top: 20px;
       & > .#{$rcPrefixCls}-collapse-content-box {
-        padding-left: 20px;
+        padding-left: 0px;
+        padding-right: 0px;
       }
     }
   }
@@ -69,7 +72,7 @@
     .title-ink {
       width: 4px;
       height: 14px;
-      background-color: $P1;
+      background-color: $NP1;
       border-radius: 2px;
     }
 
@@ -81,7 +84,7 @@
       margin-left: 8px;
       font-size: $small;
       font-weight: $bold;
-      color: $T1;
+      color: $NT1;
       display: flex;
       align-items: center;
       white-space: nowrap;
@@ -97,7 +100,7 @@
       margin-left: 10px;
       font-size: $small;
       font-weight: $normal;
-      color: $T3;
+      color: $NT3;
     }
 
     .title-link {
@@ -107,7 +110,10 @@
       font-size: $small;
       font-weight: $normal;
       white-space: nowrap;
-      color: $P1;
+      color: $NP1;
+      &:hover {
+        color: $NPT8;
+      }
     }
 
     &.#{$prefixCls}-title-content-large {
@@ -130,7 +136,7 @@
       }
 
       .title-text {
-        font-size: $medium;
+        font-size: 16px;
       }
     }
 

@@ -29,7 +29,7 @@ const apiData: RowsData = [
   {
     name: 'mode',
     desc: '标签模式',
-    type: 'line | card | track',
+    type: 'line | track | card-container',
     default: 'line',
   },
   {

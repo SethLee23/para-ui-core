@@ -12,7 +12,7 @@
     padding: 0;
     font-size: $small;
     color: initial;
-    background-color: $A4;
+    background-color: $NA4;
     box-shadow: $boxShadow;
     border-radius: 8px;
   }
@@ -32,7 +32,7 @@
       &-icon {
         position: absolute;
         top: 2px;
-        color: $F1;
+        color: $NF1;
         line-height: 0;
         font-size: $medium;
 
@@ -46,7 +46,7 @@
         padding-left: 24px;
         line-height: 20px;
         font-size: $small;
-        color: $T1;
+        color: $NT1;
       }
 
       &-title {
@@ -60,7 +60,7 @@
 
       &-description {
         margin-top: 4px;
-        color: $T2;
+        color: $NT2;
       }
     }
 

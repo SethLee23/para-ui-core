@@ -6,7 +6,7 @@
 @import '../Styles/theme';
 
 .#{$prefixCls}-tooltip {
-  color: $A4;
+  color: $NA4;
   font-size: $small;
   line-height: 1.5715;
   position: absolute;
@@ -27,20 +27,20 @@
     min-width: 30px;
     min-height: 32px;
     padding: 5px 12px;
-    color: $A4;
+    color: $NA4;
     text-align: left;
     text-decoration: none;
     word-break: break-all;
-    background-color: $D1;
+    background-color: $ND1;
     border-radius: $radius;
     line-height: 21px;
 
     .disabled-svg {
-      font-size: 12px;
+      font-size: 16px;
       position: relative;
-      top: 1px;
+      top: 3px;
       margin-right: 4px;
-      color: $A4;
+      color: $NA4;
     }
   }
 }

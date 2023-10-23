@@ -10,20 +10,20 @@
   & > .input-number-content {
     border: 1px solid;
     border-radius: $radius;
-    border-color: $A1;
+    border-color: $NA1;
     display: flex;
     width: 100%;
     position: relative;
-    background-color: $A4;
+    background-color: $NA4;
 
     &:hover {
-      border-color: $PT8;
+      border-color: $NPT8;
     }
 
     & > .input-number-content-before {
       width: 34px;
-      color: $T2;
-      border-right: 1px solid $A1;
+      color: $NT2;
+      border-right: 1px solid $NA1;
       //border-bottom-left-radius: $radius;
       border-top-left-radius: $radius;
     }
@@ -54,7 +54,7 @@
             padding: 10px 0 10px 10px;
             background: transparent;
             font-size: $small;
-            color: $T1;
+            color: $NT1;
 
             &::-ms-clear {
               display: none;
@@ -70,7 +70,7 @@
         &.#{$rcPrefixCls}-out-of-range {
           & > .#{$rcPrefixCls}-input-wrap {
             & > input {
-              color: $G1;
+              color: $NG1;
             }
           }
         }
@@ -83,7 +83,7 @@
         top: 0;
         height: 100%;
         padding: 0 12px;
-        color: $T3;
+        color: $NT3;
         cursor: text;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -91,15 +91,15 @@
 
         & > .input-number-required {
           margin-left: 2px;
-          color: $G1;
+          color: $NG1;
         }
       }
     }
 
     & > .input-number-content-after {
       width: 34px;
-      color: $T2;
-      //border-left: 1px solid $A1;
+      color: $NT2;
+      //border-left: 1px solid $NA1;
       border-bottom-right-radius: $radius;
       border-top-right-radius: $radius;
     }
@@ -130,12 +130,12 @@
 
                   &:hover {
                     & > svg {
-                      color: $T3;
+                      color: $NT3;
                     }
                   }
 
                   & > svg {
-                    color: $T3;
+                    color: $NT3;
                   }
                 }
               }
@@ -151,12 +151,12 @@
 
                 &:hover {
                   & > svg {
-                    color: $PT8;
+                    color: $NPT8;
                   }
                 }
 
                 & > svg {
-                  color: $T2;
+                  color: $NT2;
                 }
 
                 &:last-child {
@@ -173,12 +173,12 @@
 
                   &:hover {
                     & > svg {
-                      color: $T3;
+                      color: $NT3;
                     }
                   }
 
                   & > svg {
-                    color: $T3;
+                    color: $NT3;
                   }
                 }
               }
@@ -194,12 +194,12 @@
 
                 &:hover {
                   & > svg {
-                    color: $PT8;
+                    color: $NPT8;
                   }
                 }
 
                 & > svg {
-                  color: $T2;
+                  color: $NT2;
                 }
 
                 &:last-child {
@@ -240,12 +240,12 @@
 
                   &:hover {
                     & > svg {
-                      color: $D3;
+                      color: $ND3;
                     }
                   }
 
                   & > svg {
-                    color: $D3;
+                    color: $ND3;
                   }
                 }
               }
@@ -261,12 +261,12 @@
 
                 &:hover {
                   & > svg {
-                    color: $A5;
+                    color: $NA5;
                   }
                 }
 
                 & > svg {
-                  color: $D2;
+                  color: $ND2;
                   font-size: 20px;
                 }
               }
@@ -287,12 +287,12 @@
 
                   &:hover {
                     & > svg {
-                      color: $D3;
+                      color: $ND3;
                     }
                   }
 
                   & > svg {
-                    color: $D3;
+                    color: $ND3;
                   }
                 }
               }
@@ -308,12 +308,12 @@
 
                 &:hover {
                   & > svg {
-                    color: $A5;
+                    color: $NA5;
                   }
                 }
 
                 & > svg {
-                  color: $D2;
+                  color: $ND2;
                   font-size: 20px;
                 }
               }
@@ -327,17 +327,17 @@
   // 得到焦点
   &.#{$prefixCls}-input-number-focus {
     & > .input-number-content {
-      border-color: $P1;
+      border-color: $NP1;
     }
   }
 
   // 错误
   &.#{$prefixCls}-input-number-error {
     & > .input-number-content {
-      border-color: $G1;
+      border-color: $NG1;
 
       &:hover {
-        border-color: $G1;
+        border-color: $NG1;
       }
     }
   }
@@ -345,10 +345,10 @@
   // 禁用
   &.#{$prefixCls}-input-number-disabled {
     & > .input-number-content {
-      background-color: $A3;
+      background-color: $NA3;
 
       &:hover {
-        border-color: $A1;
+        border-color: $NA1;
       }
 
       & > .input-number-content-within {
@@ -370,12 +370,12 @@
 
                 &:hover {
                   & > svg {
-                    color: $T3;
+                    color: $NT3;
                   }
                 }
 
                 & > svg {
-                  color: $T3;
+                  color: $NT3;
                 }
               }
             }
@@ -387,12 +387,12 @@
 
                 &:hover {
                   & > svg {
-                    color: $T3;
+                    color: $NT3;
                   }
                 }
 
                 & > svg {
-                  color: $T3;
+                  color: $NT3;
                 }
               }
             }
@@ -420,12 +420,12 @@
 
                   &:hover {
                     & > svg {
-                      color: $T3;
+                      color: $NT3;
                     }
                   }
 
                   & > svg {
-                    color: $T3;
+                    color: $NT3;
                   }
                 }
               }
@@ -447,12 +447,12 @@
 
                   &:hover {
                     & > svg {
-                      color: $D3;
+                      color: $ND3;
                     }
                   }
 
                   & > svg {
-                    color: $D3;
+                    color: $ND3;
                   }
                 }
               }
@@ -477,12 +477,12 @@
 
                   &:hover {
                     & > svg {
-                      color: $T3;
+                      color: $NT3;
                     }
                   }
 
                   & > svg {
-                    color: $T3;
+                    color: $NT3;
                   }
                 }
               }
@@ -504,12 +504,12 @@
 
                   &:hover {
                     & > svg {
-                      color: $D3;
+                      color: $ND3;
                     }
                   }
 
                   & > svg {
-                    color: $D3;
+                    color: $ND3;
                   }
                 }
               }

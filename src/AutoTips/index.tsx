@@ -87,10 +87,10 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
     }
 
     // 处理最大宽度
-    const handMaxWidth = () => {
+    /*const handMaxWidth = () => {
         if (tipMaxWidth) return tipMaxWidth;
         return tipsElm && tipsElm.current ? tipsElm.current.offsetWidth : 0;
-    }
+    }*/
 
     // 判断浏览器是否是safari
     const isSafari = () => {
@@ -122,7 +122,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
                 interactive={interactive}
                 boundariesElement={'viewport'}
                 overlayClassName={$prefixCls + '-auto-tips-tooltip'}
-                maxWidth={handMaxWidth()}
+                maxWidth={tipMaxWidth}
             >
                 <div className="auto-tips-content" ref={textElm}>
                     {children}

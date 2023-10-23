@@ -10,7 +10,7 @@
   justify-content: space-between;
   box-shadow: $boxShadow;
   padding: 0 20px;
-  color: $T2;
+  color: $NT2;
 
   // 左侧
   & > .page-header-left {
@@ -50,23 +50,23 @@
         }
 
         &:hover {
-          background-color: $A3;
+          background-color: $NA3;
 
           /*& > .menu-item-icon {
             & > svg {
-              color: $A5;
+              color: $NA5;
             }
           }
 
           & > .menu-item-label {
-            color: $A5;
+            color: $NA5;
           }
 
           & > .menu-item-arrow {
-            color: $A5;
+            color: $NA5;
 
             svg {
-              color: $A5;
+              color: $NA5;
             }
           }*/
         }
@@ -74,14 +74,14 @@
         & > .menu-item-icon {
           & > svg {
             font-size: 18px;
-            color: $T2;
+            color: $NT2;
             margin-right: 4px;
           }
         }
 
         & > .menu-item-label {
           font-size: 14px;
-          color: $T2;
+          color: $NT2;
           white-space: nowrap;
         }
 
@@ -89,7 +89,7 @@
           & > svg {
             font-size: 18px;
             transition: all .3s;
-            color: $T2;
+            color: $NT2;
             margin-left: 2px;
           }
         }
@@ -98,42 +98,42 @@
         &.horizontal-menu-list-item-select {
           & > .menu-item-icon {
             & > svg {
-              color: $P1;
+              color: $NP1;
             }
           }
 
           & > .menu-item-label {
-            color: $P1;
+            color: $NP1;
           }
 
           & > .menu-item-arrow {
-            color: $P1;
+            color: $NP1;
 
             svg {
-              color: $P1;
+              color: $NP1;
             }
           }
         }
 
         // 鼠标hover
         &.horizontal-menu-list-item-hover {
-          background-color: $A3;
+          background-color: $NA3;
 
           /*& > .menu-item-icon {
             & > svg {
-              color: $A5;
+              color: $NA5;
             }
           }
 
           & > .menu-item-label {
-            color: $A5;
+            color: $NA5;
           }
 
           & > .menu-item-arrow {
-            color: $A5;
+            color: $NA5;
 
             svg {
-              color: $A5;
+              color: $NA5;
             }
           }*/
         }
@@ -162,16 +162,16 @@
       padding: 0 10px;
 
       &:hover {
-        background-color: $A3;
+        background-color: $NA3;
 
         /*& > .icon {
           & > svg {
-            color: $P1;
+            color: $NP1;
           }
         }
 
         & > .label {
-          color: $P1;
+          color: $NP1;
         }*/
       }
 
@@ -181,14 +181,14 @@
 
         svg {
           font-size: 18px;
-          color: $T2;
+          color: $NT2;
         }
       }
 
       & > .label {
         white-space: nowrap;
         font-size: 14px;
-        color: $T2;
+        color: $NT2;
       }
     }
 
@@ -205,21 +205,21 @@
         position: relative;
 
         &:hover {
-          background-color: $A3;
+          background-color: $NA3;
 
           /*& > .language-item-icon {
             & > svg {
-              color: $P1;
+              color: $NP1;
             }
           }
 
           & > .language-item-label {
-            color: $A5;
+            color: $NA5;
           }
 
           & > .language-item-arrow {
             & > svg {
-              color: $A5;
+              color: $NA5;
             }
           }*/
         }
@@ -229,13 +229,13 @@
 
           & > svg {
             font-size: 18px;
-            color: $T2;
+            color: $NT2;
           }
         }
 
         & > .language-item-label {
           font-size: 14px;
-          color: $T2;
+          color: $NT2;
           white-space: nowrap;
           margin-left: 4px;
           display: inline-block;
@@ -247,12 +247,12 @@
         & .language-item {
           & > .language-item-icon {
             & > svg {
-              color: $P1;
+              color: $NP1;
             }
           }
 
           & > .language-item-label {
-            color: $P1;
+            color: $NP1;
           }
         }
       }
@@ -281,22 +281,22 @@
               width: 6px;
               height: 6px;
               border-radius: 50%;
-              background-color: $G1;
+              background-color: $NG1;
             }
           }
         }
 
         &:hover {
-          background-color: $A3;
+          background-color: $NA3;
 
           /*& > .btn-list-item-icon {
             & > svg {
-              color: $A5;
+              color: $NA5;
             }
           }
 
           & > .btn-list-item-label {
-            color: $A5;
+            color: $NA5;
           }*/
         }
 
@@ -307,7 +307,7 @@
 
           & > svg {
             font-size: 18px;
-            color: $T2;
+            color: $NT2;
             position: relative;
 
             &:after {
@@ -324,7 +324,7 @@
 
         & > .btn-list-item-label {
           font-size: 14px;
-          color: $T2;
+          color: $NT2;
           width: 100%;
           white-space: nowrap;
           margin-left: 4px;
@@ -341,11 +341,11 @@
       cursor: pointer;
 
       &.logo-show-dialog {
-        background-color: $A3;
+        background-color: $NA3;
       }
 
       &:hover {
-        background-color: $A3;
+        background-color: $NA3;
       }
 
       & > img {
@@ -356,7 +356,7 @@
 
       & > .label {
         font-size: 14px;
-        color: $T2;
+        color: $NT2;
         font-weight: 700;
         white-space: nowrap;
         margin-left: 12px;
@@ -370,11 +370,11 @@
         justify-content: center;
         align-items: center;
         margin-left: 4px;
-        color: $T2;
+        color: $NT2;
         font-size: 18px;
 
         & > svg {
-          color: $T2;
+          color: $NT2;
           font-size: 18px;
         }
       }
@@ -386,7 +386,7 @@
 .#{$prefixCls}-horizontal-menu-popper {
   & .menu-item-popper, &.menu-item-popper {
     & > .menu-item-popper-content {
-      color: $T1;
+      color: $NT1;
       padding: 4px 0;
 
       & > .menu-item-popper-content-item {
@@ -403,21 +403,21 @@
           text-decoration: none;
 
           &:hover {
-            background-color: $A3;
+            background-color: $NA3;
 
             /*& > .menu-item-icon {
               & > svg {
-                color: $A5;
+                color: $NA5;
               }
             }
 
             & > .menu-item-label {
-              color: $A5;
+              color: $NA5;
             }
 
             & > .menu-item-arrow {
               & > svg {
-                color: $A5;
+                color: $NA5;
               }
             }*/
           }
@@ -430,7 +430,7 @@
 
             & > svg {
               font-size: 18px;
-              color: $T1;
+              color: $NT1;
 
               &:after {
                 position: absolute;
@@ -446,7 +446,7 @@
 
           & > .menu-item-label {
             font-size: 14px;
-            color: $T1;
+            color: $NT1;
             width: 100%;
             white-space: nowrap;
             text-align: left;
@@ -460,7 +460,7 @@
             & > svg {
               font-size: 18px;
               transition: all .3s;
-              color: $T1;
+              color: $NT1;
               transform: rotate(270deg);
               position: relative;
 
@@ -490,17 +490,17 @@
           & > .menu-item-popper-content-item-content {
             & > .menu-item-icon {
               & > svg {
-                color: $P1;
+                color: $NP1;
               }
             }
 
             & > .menu-item-label {
-              color: $P1;
+              color: $NP1;
             }
 
             & > .menu-item-arrow {
               & > svg {
-                color: $P1;
+                color: $NP1;
               }
             }
           }
@@ -550,16 +550,16 @@
       align-items: center;
 
       &:hover {
-        background-color: $A3;
+        background-color: $NA3;
 
         /*& > .icon {
           & > svg {
-            color: $A5;
+            color: $NA5;
           }
         }
 
         & > .label {
-          color: $A5;
+          color: $NA5;
         }*/
       }
 
@@ -570,7 +570,7 @@
 
         & > svg {
           font-size: 18px;
-          color: $T1;
+          color: $NT1;
 
           &:after {
             position: absolute;
@@ -586,7 +586,7 @@
 
       & > .label {
         font-size: 14px;
-        color: $T1;
+        color: $NT1;
         width: 100%;
         white-space: nowrap;
         text-align: left;
@@ -595,18 +595,18 @@
       }
 
       &.menu-popover-item-hover {
-        background-color: $A3;
+        background-color: $NA3;
       }
 
       &.menu-popover-item-select {
         & > .icon {
           & > svg {
-            color: $P1;
+            color: $NP1;
           }
         }
 
         & > .label {
-          color: $P1;
+          color: $NP1;
         }
       }
     }

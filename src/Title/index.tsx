@@ -41,6 +41,8 @@ export interface TitleProps {
   titoleTooltipIcon?: ReactNode;
   /** 折叠内容 */
   collapseContent?: ReactNode;
+  /** 折叠容器样式 */
+  collapseClassName?: string;
   /** 副标题 **/
   subTitle?: ReactNode;
   /** 图标 **/
@@ -60,7 +62,7 @@ export interface TitleProps {
   style?: React.CSSProperties;
 }
 
-const MARGIN_WIDTH = 20 + 12
+const MARGIN_WIDTH = 20 + 12;
 
 //标题
 export const Title: FC<TitleProps> = (props) => {
@@ -72,6 +74,7 @@ export const Title: FC<TitleProps> = (props) => {
     link,
     size = "medium",
     className,
+    collapseClassName,
     titleTooltip,
     titoleTooltipIcon,
     placement,
@@ -97,15 +100,22 @@ export const Title: FC<TitleProps> = (props) => {
   );
 
   const calcDescWidth = (titleWidth: number, linkWidth: number) => {
-    const width = titleWidth + linkWidth + MARGIN_WIDTH
+    const width = titleWidth + linkWidth + MARGIN_WIDTH;
     setDescWith(`calc(100% - ${width}px)`);
   };
 
   useEffect(() => {
-    let titleWidth = titleTextRef.current?.offsetWidth || 0
-    let linkWidth = linkTextRef.current?.offsetWidth ||0
+    let titleWidth = titleTextRef.current?.offsetWidth || 0;
+    let linkWidth = linkTextRef.current?.offsetWidth || 0;
     calcDescWidth(titleWidth, linkWidth);
   }, [title, subTitle, link, collapseContent]);
+
+  const cloCls = () => {
+    return clsx(
+       `${$prefixCls}-title-collapse`,
+        collapseClassName
+    )
+  }
 
   const titleContent = () => {
     return (
@@ -124,10 +134,7 @@ export const Title: FC<TitleProps> = (props) => {
           )}
         </span>
         {subTitle && (
-          <span
-            className={`title-subtext`}
-            style={{ maxWidth: descWith }}
-          >
+          <span className={`title-subtext`} style={{ maxWidth: descWith }}>
             <AutoTips>{subTitle}</AutoTips>
           </span>
         )}
@@ -149,7 +156,7 @@ export const Title: FC<TitleProps> = (props) => {
   return (
     <div className={`${$prefixCls}-title`}>
       {collapseContent ? (
-        <Collapse className={`${$prefixCls}-title-collapse`}>
+        <Collapse className={cloCls()}>
           <Panel header={titleContent()} key="1">
             {collapseContent}
           </Panel>

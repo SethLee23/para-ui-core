@@ -348,7 +348,7 @@ const ParaTabs: FunctionComponent = () => {
         <br />
         <Tabs data={tabsData} tabPosition={place} />
       </CodeBox>
-      <CodeBox
+      {/* <CodeBox
         code={cardTabs}
         components={{ Tabs, RadioGroup, Badge, TabPane }}
         title={"卡片式页签"}
@@ -360,7 +360,7 @@ const ParaTabs: FunctionComponent = () => {
           value={value}
           onChange={handleChange}
         />
-      </CodeBox>
+      </CodeBox> */}
       <CodeBox
         components={{ Tabs, RadioGroup, Badge, TabPane }}
         code={trackTabs}

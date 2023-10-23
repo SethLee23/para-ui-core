@@ -33,13 +33,13 @@
     line-height: 17px;
     font-size: $small;
     font-weight: $normal;
-    color: $T1;
+    color: $NT1;
 
     & > .empty-description-refresh {
       display: inline-block;
 
       span {
-        color: $P1;
+        color: $NP1;
         cursor: pointer;
       }
     }

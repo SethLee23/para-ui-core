@@ -105,7 +105,7 @@
                 height: 16px;
                 min-width: 16px;
                 color: white;
-                background: $P1;
+                background: $NP1;
                 border-radius: 8px;
                 margin-left: 10px;
                 margin-right: 10px;
@@ -268,7 +268,7 @@
                 height: 16px;
                 min-width: 16px;
                 color: white;
-                background: $P1;
+                background: $NP1;
                 border-radius: 8px;
                 display: flex;
                 align-items: center;
@@ -475,7 +475,7 @@
             height: 16px;
             min-width: 16px;
             color: white;
-            background: $P1;
+            background: $NP1;
             border-radius: 8px;
             margin-left: 10px;
             margin-right: 10px;
@@ -535,7 +535,7 @@
 
 // 深色
 .#{$prefixCls}-vertical-menu-deep {
-  background-color: $B1;
+  background-color: $NB1;
 
   // logo
   & > .menu-logo {
@@ -555,7 +555,7 @@
 
         &:hover {
           & > svg {
-            color: $P1;
+            color: $NP1;
           }
         }
       }
@@ -567,7 +567,7 @@
         & .vertical-menu-list-item {
           & > .vertical-menu-list-item-content {
             &:hover {
-              background-color: $B2;
+              background-color: $NB2;
             }
 
             & > .menu-item-icon {
@@ -590,7 +590,7 @@
           // 选中
           &.vertical-menu-list-item-select-last, &.vertical-menu-list-item-select-retract {
             & > .vertical-menu-list-item-content {
-              background-color: $B2;
+              background-color: $NB2;
 
               & > .menu-item-content {
                 //font-weight: 700;
@@ -605,7 +605,7 @@
   // 尾部
   & > .footer-expansion {
     & > .icon {
-      background: $B2;
+      background: $NB2;
 
       svg {
         color: white;
@@ -613,7 +613,7 @@
 
       &:hover {
         svg {
-          color: $PT8;
+          color: $NPT8;
         }
       }
     }
@@ -633,7 +633,7 @@
           & .vertical-menu-list-item-shrink {
             &:hover {
               & > .vertical-menu-list-item-shrink-content {
-                background-color: $B2;
+                background-color: $NB2;
               }
             }
 
@@ -648,14 +648,14 @@
             // 选中
             &.vertical-menu-list-item-shrink-select {
               & > .vertical-menu-list-item-shrink-content {
-                background-color: $B2;
+                background-color: $NB2;
               }
             }
 
             // 移上去
             &.vertical-menu-list-item-shrink-hover {
               & > .vertical-menu-list-item-shrink-content {
-                background-color: $B2;
+                background-color: $NB2;
               }
             }
           }
@@ -667,14 +667,14 @@
 
 // 浅色
 .#{$prefixCls}-vertical-menu-light {
-  background: $A3;
+  background: $NA3;
 
   // logo
   & > .menu-logo {
-    color: $P1;
+    color: $NP1;
 
     svg {
-      color: $P1;
+      color: $NP1;
     }
   }
 
@@ -682,12 +682,12 @@
     & > .scroll-top, & > .scroll-bottom {
       & > span {
         & > svg {
-          color: $T1;
+          color: $NT1;
         }
 
         &:hover {
           & > svg {
-            color: $P1;
+            color: $NP1;
           }
         }
       }
@@ -699,22 +699,22 @@
         & .vertical-menu-list-item {
           & > .vertical-menu-list-item-content {
             &:hover {
-              background-color: $A2;
+              background-color: $NA2;
             }
 
             & > .menu-item-icon {
               & > svg {
-                color: $P1;
+                color: $NP1;
               }
             }
 
             & > .menu-item-content {
-              color: $T1;
+              color: $NT1;
             }
 
             & > .menu-item-arrow {
               & > svg {
-                color: $T1;
+                color: $NT1;
               }
             }
           }
@@ -722,7 +722,7 @@
           // 选中
           &.vertical-menu-list-item-select-last, &.vertical-menu-list-item-select-retract {
             & > .vertical-menu-list-item-content {
-              background-color: $A2;
+              background-color: $NA2;
             }
           }
         }
@@ -733,21 +733,21 @@
   // 尾部
   & > .footer-expansion {
     & > .icon {
-      background: $A2;
+      background: $NA2;
 
       svg {
-        color: $T1;
+        color: $NT1;
       }
 
       &:hover {
         svg {
-          color: $PT8;
+          color: $NPT8;
         }
       }
     }
 
     & > .version {
-      color: $T1;
+      color: $NT1;
     }
   }
 
@@ -761,26 +761,26 @@
           & .vertical-menu-list-item-shrink {
             &:hover {
               & > .vertical-menu-list-item-shrink-content {
-                background-color: $A2;
+                background-color: $NA2;
               }
             }
 
             & > .vertical-menu-list-item-shrink-content {
-              color: $P1;
+              color: $NP1;
 
               & > svg {
-                color: $P1;
+                color: $NP1;
               }
             }
 
             // 选中
             &.vertical-menu-list-item-shrink-select {
               & > .vertical-menu-list-item-shrink-content {
-                background-color: $A2;
-                color: $P1;
+                background-color: $NA2;
+                color: $NP1;
 
                 & > svg {
-                  color: $P1;
+                  color: $NP1;
                 }
               }
             }
@@ -788,11 +788,11 @@
             // 移上去
             &.vertical-menu-list-item-shrink-hover {
               & > .vertical-menu-list-item-shrink-content {
-                background-color: $A2;
-                color: $P1;
+                background-color: $NA2;
+                color: $NP1;
 
                 & > svg {
-                  color: $P1;
+                  color: $NP1;
                 }
               }
             }
@@ -807,7 +807,7 @@
 @mixin vertical-menu-item-popper-tooltip {
   &.#{$prefixCls}-vertical-menu-item-popper-tooltip {
     & > .menu-item-popper-content {
-      background-color: $D1;
+      background-color: $ND1;
 
       & > .menu-item-popper-content-item {
         & > .menu-item-popper-content-item-content {
@@ -845,7 +845,7 @@
   @include vertical-menu-item-popper-tooltip;
 
   & > .menu-item-popper-content {
-    background-color: $B1;
+    background-color: $NB1;
     color: white;
 
     & > .menu-item-popper-content-item {
@@ -869,14 +869,14 @@
 
         // 移上去
         &.menu-item-popper-content-item-hover {
-          background-color: $B2;
+          background-color: $NB2;
         }
       }
 
       // 选中
       &.menu-item-popper-content-item-select {
         & > .menu-item-popper-content-item-content {
-          background-color: $B2;
+          background-color: $NB2;
 
           & > .menu-item-content {
             //font-weight: 700;
@@ -892,41 +892,41 @@
   @include vertical-menu-item-popper-tooltip;
 
   & > .menu-item-popper-content {
-    background-color: $A4;
-    color: $T1;
+    background-color: $NA4;
+    color: $NT1;
 
     & > .menu-item-popper-content-item {
       & > .menu-item-popper-content-item-content {
         &:hover {
-          background-color: $A2;
+          background-color: $NA2;
         }
 
         & > .menu-item-icon {
           & > svg {
-            color: $P1;
+            color: $NP1;
           }
         }
 
         & > .menu-item-content {
-          color: $T1;
+          color: $NT1;
         }
 
         & > .menu-item-arrow {
           & > svg {
-            color: $T1;
+            color: $NT1;
           }
         }
 
         // 移上去
         &.menu-item-popper-content-item-hover {
-          background-color: $A2;
+          background-color: $NA2;
         }
       }
 
       // 选中
       &.menu-item-popper-content-item-select {
         & > .menu-item-popper-content-item-content {
-          background-color: $A2;
+          background-color: $NA2;
         }
       }
     }

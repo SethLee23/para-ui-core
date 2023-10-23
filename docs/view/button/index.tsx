@@ -5,25 +5,28 @@ import Button from "src/Button";
 import APITable from "../../components/apiTable";
 import Title from "../../components/title";
 import {
-  btnType,
-  btnWithIcon,
-  btnSize,
-  btnWithLoading,
-  btnDisabled,
-  btnDanger,
-  splitButton,
-  linkBtnType,
-} from "./codeString";
-import apiData, { splitApiData } from "./api";
+    btnType,
+    btnWithIcon,
+    btnSize,
+    btnWithLoading,
+    btnDisabled,
+    btnDanger,
+    splitButton,
+    linkBtnType,
+    btnActivate
+} from './codeString';
+import apiData, {splitApiData} from './api';
 import Search from "@para-ui/icons/Search";
 import Off from "@para-ui/icons/Off";
 import More from "@para-ui/icons/More";
+import Plus from '@para-ui/icons/Plus';
 import "./index.scss";
 
 
 //按钮
 const ParaButton: FunctionComponent = () => {
   const [loading, setLoading] = React.useState(false);
+  const [active, setActive] = React.useState(false)
 
   return (
     <div className={"paraui-button-demo"}>
@@ -85,12 +88,9 @@ const ParaButton: FunctionComponent = () => {
         <Button.IconButton variant={"outlined"} toolTipTitle={"search"}>
           <Search />
         </Button.IconButton>
-        <Button.IconButton variant={'activate'} toolTipTitle={'search'}>
-            <Search/>
-        </Button.IconButton>
         <Button.IconButton
           variant={"text"}
-          size={"small"}
+          size={"medium"}
           toolTipTitle={"search"}
         >
           <Search />
@@ -108,16 +108,10 @@ const ParaButton: FunctionComponent = () => {
         <Button variant="contained" size={"medium"}>
           medium
         </Button>
-        <Button variant="contained" size={"small"}>
-          small
-        </Button>
         <Button.IconButton toolTipTitle={"search"} size={"large"}>
           <Search />
         </Button.IconButton>
         <Button.IconButton toolTipTitle={"search"} size={"medium"}>
-          <Search />
-        </Button.IconButton>
-        <Button.IconButton toolTipTitle={"search"} size={"small"}>
           <Search />
         </Button.IconButton>
         <Button.IconButton
@@ -131,13 +125,6 @@ const ParaButton: FunctionComponent = () => {
           variant={"text"}
           toolTipTitle={"search"}
           size={"medium"}
-        >
-          <Search />
-        </Button.IconButton>
-        <Button.IconButton
-          variant={"text"}
-          toolTipTitle={"search"}
-          size={"small"}
         >
           <Search />
         </Button.IconButton>
@@ -173,6 +160,11 @@ const ParaButton: FunctionComponent = () => {
           <Off />
         </Button.IconButton>
       </CodeBox>
+      <CodeBox components={{Button,Plus}} code={btnActivate} title={'激活状态'} description={'点击切换激活状态'}>
+                <Button.IconButton variant={active ? 'activate' : 'outlined'} onClick={() => setActive(!active)}>
+                    <Plus />
+                </Button.IconButton>
+            </CodeBox>
       <CodeBox
         code={btnDisabled}
         title={"不可用状态"}

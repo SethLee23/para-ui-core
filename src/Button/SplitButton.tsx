@@ -99,7 +99,7 @@ export default function SplitButton(props: SplitButtonProps) {
         disabled = false,
         onClick,
         optionRender,
-        placement = 'bottomRight',
+        placement = 'bottomLeft',
         buttonProps,
         iconButton = false,
         popperStyle,
