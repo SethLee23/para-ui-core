@@ -180,24 +180,28 @@ const submitFuc = () => {
     console.log(formData, formCom);
 }
 
-<div className="para-form-demo-context">
-    <Form
-        type="horizontal"
-        form={formCom}
-        configList={list}
-        onChange={(name, val) => {
-            if (name === 'switch2') {
-                const tArr = [...configList];
-                tArr[7].hide = !val;
-                setConfigList([...tArr]);
-            }
-        }}
-    />
-    <Button
-        variant="outlined"
-        onClick={submitFuc}
-    >
+return(
+    <>
+        <div className="para-form-demo-context">
+        <Form
+            type="horizontal"
+            form={formCom}
+            configList={list}
+            onChange={(name, val) => {
+                if (name === 'switch2') {
+                    const tArr = [...configList];
+                    tArr[7].hide = !val;
+                    setConfigList([...tArr]);
+                }
+            }}
+        />
+        <Button
+            variant="outlined"
+            onClick={submitFuc}
+        >
         校验表单
-    </Button>
-</div>
+        </Button>
+        </div>
+    </>
+)
 `;

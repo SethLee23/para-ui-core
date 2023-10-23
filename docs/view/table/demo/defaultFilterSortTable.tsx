@@ -67,6 +67,7 @@ const LocalFilterSearchTable: FunctionComponent = () => {
     return (
         <CodeBox
             code={defaultFilterSortTable}
+            components={{Table}}
             title={'默认排序,过滤'}
             description={<div>
                 <p>1. defaultSortValue 默认排序</p>

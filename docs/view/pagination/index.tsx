@@ -21,6 +21,7 @@ const ParaPagination: FunctionComponent = () => {
         <div className={'paraui-pagination-demo'}>
             <Title name={'分页'}>代码演示</Title>
             <CodeBox
+                components={{Pagination}}
                 code={basicPagination}
                 title={'极简'}
                 description={'简单模式的分页。'}
@@ -35,6 +36,7 @@ const ParaPagination: FunctionComponent = () => {
             <CodeBox
                 code={complexPagination}
                 title={'多功能'}
+                components={{Pagination}}
                 description={'多功能分页,可通过设置autoType属性来控制是否自动切换模式。'}
             >
                 <Pagination
@@ -48,6 +50,7 @@ const ParaPagination: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={customerPagination}
+                components={{Pagination}}
                 title={'自定义'}
                 description={
                     <div>

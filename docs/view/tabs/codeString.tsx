@@ -28,7 +28,11 @@ const handleChange = (value: any, selectItem: any): void => {
     console.log('::::onchange', value, selectItem);
 };
 
-<Tabs data={tabsData} value={value} onChange={handleChange}/>
+return(
+    <>
+        <Tabs data={tabsData} value={value} onChange={handleChange}/>
+    </>
+)
 `;
 
 export const disabledTabsItem = `
@@ -58,7 +62,11 @@ const handleChange = (value: any, selectItem: any): void => {
     console.log('::::onchange', value, selectItem);
 };
 
-<Tabs data={tabsDataWithDisabled} value={value} onChange={handleChange}/>
+return(
+    <>
+        <Tabs data={tabsDataWithDisabled} value={value} onChange={handleChange}/>
+    </>
+)
 `;
 
 export const tabsWithTip = `
@@ -90,7 +98,11 @@ const handleChange = (value: any, selectItem: any): void => {
     console.log('::::onchange', value, selectItem);
 };
 
-<Tabs data={tabsData} value={value} onChange={handleChange} showToolTip/>
+return(
+    <>
+        <Tabs data={tabsData} value={value} onChange={handleChange} showToolTip/>
+    </>
+)
 `;
 
 export const centerTabs = `
@@ -118,7 +130,11 @@ const handleChange = (value: any, selectItem: any): void => {
     console.log('::::onchange', value, selectItem);
 };
 
-<Tabs data={tabsData} value={value} onChange={handleChange} centered/>
+return(
+    <>
+        <Tabs data={tabsData} value={value} onChange={handleChange} centered/>
+    </>
+)
 `;
 
 export const tabsWithEdit = `
@@ -180,15 +196,19 @@ const handleAdd = () => {
     setData([...data]);
 };
 
-<Tabs data={data}
-      value={value}
-      editable
-      showAdd
-      showPopConfirm
-      onChange={handleChange}
-      onEdit={handleEdit}
-      onAdd={handleAdd}
-/>
+return(
+    <>
+        <Tabs data={data}
+        value={value}
+        editable
+        showAdd
+        showPopConfirm
+        onChange={handleChange}
+        onEdit={handleEdit}
+        onAdd={handleAdd}
+        />
+    </>
+)
 `;
 
 export const tabsScrollable = `
@@ -203,9 +223,13 @@ const handleChange = (value: any, selectItem: any): void => {
     console.log('::::onchange', value, selectItem);
 };
 
-<section style={{width: '500px'}}>
-    <Tabs data={dataScroll} value={value} onChange={handleChange}/>
-</section>
+return(
+    <>
+        <section style={{width: '500px'}}>
+            <Tabs data={dataScroll} value={value} onChange={handleChange}/>
+        </section>
+    </>
+)
 `;
 
 export const tabsPosition = `
@@ -233,31 +257,35 @@ const onRadioChange = (val: string) => {
     setPlace(val);
 };
 
-<RadioGroup
-    list={[
-        {
-            label: 'left',
-            name: 'left'
-        },
-        {
-            label: 'right',
-            name: 'right'
-        },
-        {
-            label: 'top',
-            name: 'top'
-        },
-        {
-            label: 'bottom',
-            name: 'bottom'
-        }
-    ]}
-    onChange={onRadioChange}
-    value={place}
-/>
-<br/>
-<br/>
-<Tabs data={tabsData} tabPosition={place}/>
+return(
+    <>
+        <RadioGroup
+            list={[
+                {
+                    label: 'left',
+                    name: 'left'
+                },
+                {
+                    label: 'right',
+                    name: 'right'
+                },
+                {
+                    label: 'top',
+                    name: 'top'
+                },
+                {
+                    label: 'bottom',
+                    name: 'bottom'
+                }
+            ]}
+            onChange={onRadioChange}
+            value={place}
+        />
+        <br/>
+        <br/>
+        <Tabs data={tabsData} tabPosition={place}/>
+    </>
+)
 `;
 
 export const cardTabs = `
@@ -285,7 +313,11 @@ const handleChange = (value: any, selectItem: any): void => {
     console.log('::::onchange', value, selectItem);
 };
 
-<Tabs mode={'card'} data={tabsData} value={value} onChange={handleChange}/>
+return(
+    <>
+        <Tabs mode={'card'} data={tabsData} value={value} onChange={handleChange}/>
+    </>
+)
 `;
 
 export const trackTabs = `
@@ -363,14 +395,18 @@ const handleAdd = () => {
     setData([...data]);
 };
 
+return(
+    <>
         <p style={{marginBottom: 20}}>轨道式页签</p>
         <Tabs mode={'track'} data={tabsData} value={value} onChange={handleChange} />
         <section style={{ width: '500px'}}>
-          <p style={{marginBottom: 20, marginTop: 20}}>轨道式页签:带滚动</p>
-          <Tabs mode={'track'} data={dataScroll} value={value} onChange={handleChange} />
-          <p style={{marginBottom: 20, marginTop: 20}}>轨道式页签: 带滚动和新增</p>
-          <Tabs mode={'track'} editable  onEdit={handleEdit} onAdd={handleAdd} data={data} value={value} onChange={handleChange} />
+        <p style={{marginBottom: 20, marginTop: 20}}>轨道式页签:带滚动</p>
+        <Tabs mode={'track'} data={dataScroll} value={value} onChange={handleChange} />
+        <p style={{marginBottom: 20, marginTop: 20}}>轨道式页签: 带滚动和新增</p>
+        <Tabs mode={'track'} editable  onEdit={handleEdit} onAdd={handleAdd} data={data} value={value} onChange={handleChange} />
         </section>
+    </>
+)
 `;
 
 export const tabsContainer = `
@@ -393,22 +429,27 @@ const tabsData = [
         content: 'Content of Tab Pane 3'
     }
 ];
-<p>usage1</p>
-<Tabs mode={'card-container'} data={tabsData}/>
-<br/>
-<br/>
-<p>usage2</p>
-<Tabs type={'card-container'}>
-    <Tabs.TabPane tab="Tab1" key="1">
-        Content of Tab Pane 1
-    </Tabs.TabPane>
-    <Tabs.TabPane tab="Tab2" key="2">
-        Content of Tab Pane 2
-    </Tabs.TabPane>
-    <Tabs.TabPane tab="Tab3" key="3">
-        Content of Tab Pane 3
-    </Tabs.TabPane>
-</Tabs>
+
+return(
+    <>
+        <p>usage1</p>
+        <Tabs mode={'card-container'} data={tabsData}/>
+        <br/>
+        <br/>
+        <p>usage2</p>
+        <Tabs type={'card-container'}>
+            <Tabs.TabPane tab="Tab1" key="1">
+                Content of Tab Pane 1
+            </Tabs.TabPane>
+            <Tabs.TabPane tab="Tab2" key="2">
+                Content of Tab Pane 2
+            </Tabs.TabPane>
+            <Tabs.TabPane tab="Tab3" key="3">
+                Content of Tab Pane 3
+            </Tabs.TabPane>
+        </Tabs>
+    </>
+)
 `;
 
 export const tabsRadio = `
@@ -436,13 +477,17 @@ const tabsData = [
     }
 ];
 
-<Tabs
-    mode={'card-container'}
-    data={tabsData}
-    radio={true}
-    defaultRadioValue={2}
-    onRadioChange={handleTabsRadioChange}
-/>
+return(
+    <>
+        <Tabs
+        mode={'card-container'}
+        data={tabsData}
+        radio={true}
+        defaultRadioValue={2}
+        onRadioChange={handleTabsRadioChange}
+        />
+    </>
+)
 `;
 
 export const tabsWithConfirm = `
@@ -497,12 +542,16 @@ const handleAdd = () => {
     setData([...data]);
 };
 
-<Tabs data={data}
-      editable
-      onEdit={handleEdit}
-      onAdd={handleAdd}
-      showPopConfirm
-/>
+return(
+    <>
+        <Tabs data={data}
+        editable
+        onEdit={handleEdit}
+        onAdd={handleAdd}
+        showPopConfirm
+        />
+    </>
+)
 `;
 
 export const tabsNewUsage = `
@@ -513,15 +562,19 @@ const handleChange = (key: string) => {
     console.log(key);
 };
 
-<Tabs defaultActiveKey="2" onChange={handleChange}>
-    <TabPane tab="Tab1" key="1">
-        Content of Tab Pane 1
-    </TabPane>
-    <TabPane tab="Tab2" key="2">
-        Content of Tab Pane 2
-    </TabPane>
-    <TabPane tab="Tab3" key="3">
-        Content of Tab Pane 3
-    </TabPane>
-</Tabs>
+return(
+    <>
+        <Tabs defaultActiveKey="2" onChange={handleChange}>
+        <TabPane tab="Tab1" key="1">
+            Content of Tab Pane 1
+        </TabPane>
+        <TabPane tab="Tab2" key="2">
+            Content of Tab Pane 2
+        </TabPane>
+        <TabPane tab="Tab3" key="3">
+            Content of Tab Pane 3
+        </TabPane>
+        </Tabs>
+    </>
+)
 `;

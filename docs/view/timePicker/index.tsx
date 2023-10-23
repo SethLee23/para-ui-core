@@ -27,7 +27,7 @@ const ParaTimePicker: FunctionComponent = () => {
     return (
         <div className={`paraui-timePicker-demo ${$prefixCls}-form`}>
             <Title name={'时间选择框'}>代码演示</Title>
-            <CodeBox code={basicTimePicker} title={'基本'} description={'点击 TimePicker，然后可以在浮层中选择或者输入某一时间。'}>
+            <CodeBox components={{TimePicker,dayjs,Dayjs}} code={basicTimePicker} title={'基本'} description={'点击 TimePicker，然后可以在浮层中选择或者输入某一时间。'}>
                 <section className={'timePicker-code'}>
                     <TimePicker onChange={onChange} />
                     <TimePicker
@@ -43,20 +43,20 @@ const ParaTimePicker: FunctionComponent = () => {
                     />
                 </section>
             </CodeBox>
-            <CodeBox code={stepTimePicker} title={'步长选项'}
+            <CodeBox components={{TimePicker,dayjs,Dayjs}} code={stepTimePicker} title={'步长选项'}
                      description={'可以使用 hourStep minuteStep secondStep 按步长展示可选的时分秒。'}>
                      <section className={'timePicker-code'}>
                         <TimePicker minuteStep={15} secondStep={10}/>
                      </section>
             </CodeBox>
-            <CodeBox code={use12HoursTimePicker} title={'12 小时制'} description={'12 小时制的时间选择器，默认的 format 为 h:mm:ss a。'}>
+            <CodeBox components={{TimePicker,dayjs,Dayjs}} code={use12HoursTimePicker} title={'12 小时制'} description={'12 小时制的时间选择器，默认的 format 为 h:mm:ss a。'}>
                 <section className={'timePicker-code'}>
                     <TimePicker use12Hours onChange={onChange}/>
                     <TimePicker use12Hours format="h:mm:ss A" onChange={onChange}/>
                     <TimePicker use12Hours format="h:mm a" onChange={onChange}/>
                 </section>
             </CodeBox>
-            <CodeBox code={formatTimePicker} title={'选择时分/分秒'}
+            <CodeBox components={{TimePicker,dayjs,Dayjs}} code={formatTimePicker} title={'选择时分/分秒'}
                      description={'TimePicker 浮层中的列会随着 format 变化，当略去 format 中的某部分时，浮层中对应的列也会消失。'}>
                      <section className={'timePicker-code'}>
                         <TimePicker defaultValue={dayjs('12:08', format)} format={format}/>
@@ -66,7 +66,7 @@ const ParaTimePicker: FunctionComponent = () => {
             {/* <CodeBox code={extraTimePicker} title={'附加内容'} description={'在 TimePicker 选择框底部显示自定义的内容。'}>
                 <TimePicker renderExtraFooter={() => 'extra footer'}/>
             </CodeBox> */}
-            <CodeBox code={rangeTimePicker} title={'范围选择器'} description={'通过 TimePicker.RangePicker 使用时间范围选择器。'}>
+            <CodeBox components={{TimePicker,dayjs,Dayjs}} code={rangeTimePicker} title={'范围选择器'} description={'通过 TimePicker.RangePicker 使用时间范围选择器。'}>
                 <TimePicker.RangePicker/>
             </CodeBox>
 

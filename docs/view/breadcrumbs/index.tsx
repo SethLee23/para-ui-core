@@ -95,6 +95,7 @@ const ParaBreadcrumbs: FunctionComponent = () => {
             <Title name={'面包屑'}>代码演示</Title>
             <CodeBox
                 code={basicBreadcrumbs}
+                components={{Breadcrumbs,useState,AdvancedSet,ArrowLeft}}
                 title={'基本'}
                 description={<div>
                     <p>1. 默认超过3个菜单,才会自动收缩</p>
@@ -111,6 +112,7 @@ const ParaBreadcrumbs: FunctionComponent = () => {
             <CodeBox
                 code={numBreadcrumbs}
                 title={'控制收缩个数'}
+                components={{Breadcrumbs,useState,AdvancedSet,ArrowLeft}}
                 description={<div>
                     <p>1. 可以通过 minNum 来控制最后保留几个面包屑</p>
                 </div>}
@@ -121,6 +123,7 @@ const ParaBreadcrumbs: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={separatorIconBreadcrumbs}
+                components={{Breadcrumbs,useState,Button,AdvancedSet,ArrowLeft}}
                 title={'带图标, 中间符号'}
                 description={'中间符号。'}
             >
@@ -135,6 +138,7 @@ const ParaBreadcrumbs: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={shrinkBreadcrumbs}
+                components={{Breadcrumbs,useState,AdvancedSet,ArrowLeft}}
                 title={'不自动收缩'}
                 description={<div>
                     <p>1. isShrink 来控制是否自动收缩 </p>
@@ -146,6 +150,7 @@ const ParaBreadcrumbs: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={widthBreadcrumbs}
+                components={{Breadcrumbs,useState,AdvancedSet,ArrowLeft}}
                 title={'自定义宽度'}
                 description={<div>
                     <p>1. 通过设置maxWidth控制长度 </p>
@@ -158,6 +163,7 @@ const ParaBreadcrumbs: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={disabledBreadcrumbs}
+                components={{Breadcrumbs,useState,AdvancedSet,ArrowLeft}}
                 title={'禁用项'}
                 description={<div>
                     <p>2. 可以设置list里面每一项的disabled来控制是否禁用 </p>
@@ -169,6 +175,7 @@ const ParaBreadcrumbs: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={backBreadcrumbs}
+                components={{Breadcrumbs,useState,AdvancedSet,ArrowLeft}}
                 title={'自定义返回内容'}
                 description={<div>
                     <p>1. 可以通过 backRender 来自定义返回内容</p>

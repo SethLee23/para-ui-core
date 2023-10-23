@@ -13,6 +13,7 @@ const ParaHelperText: FunctionComponent = () => {
         <div className={'paraui-help-text-demo'}>
             <Title name={'错误提示'}>代码演示</Title>
             <CodeBox
+               components={{HelperText}}
                 code={basicHelperText}
                 title={'基本'}
                 description={'标题。'}

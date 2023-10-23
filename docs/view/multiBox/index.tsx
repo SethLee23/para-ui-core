@@ -49,6 +49,7 @@ const ParaMultiBox: FunctionComponent = () => {
         <div className={`paraui-multi-box-demo ${$prefixCls}-form`}>
             <Title name={'多值框'}>代码演示</Title>
             <CodeBox
+                components={{MultiBox,useState}}
                 code={basicMultiBox}
                 title={'基本'}
                 description={'基本。'}
@@ -91,6 +92,7 @@ const ParaMultiBox: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={sizeMultiBox}
+                components={{MultiBox,useState}}
                 title={'大小'}
                 description={'36px, 32px, 28px。'}
             >
@@ -109,6 +111,7 @@ const ParaMultiBox: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={selectMultiBox}
+                components={{MultiBox,useState}}
                 title={'输入框模糊匹配'}
                 description={'输入框带下拉搜索。'}
             >

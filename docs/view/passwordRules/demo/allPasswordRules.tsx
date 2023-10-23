@@ -104,6 +104,7 @@ const AllPasswordRules: FunctionComponent = () => {
         <CodeBox
             code={allPasswordRules}
             title={'集合'}
+            components={{TextField,PasswordRules,useState}}
             description={
                 <div>
                     <p>1. 集合</p>

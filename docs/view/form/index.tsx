@@ -204,6 +204,7 @@ const ParaForm: FunctionComponent = () => {
                 code={basicForm}
                 title={'基本'}
                 description={'表单。'}
+                components={{Form,Button,TextField,SingleBox}}
             >
                 <div className="para-form-demo-context">
                     <Form

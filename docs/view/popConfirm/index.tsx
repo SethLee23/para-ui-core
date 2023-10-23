@@ -41,7 +41,7 @@ const ParaPopConfirm: FunctionComponent = () => {
       >
         代码演示
       </Title>
-      <CodeBox code={basicPopConfirm} title={'基本'} description={'最简单用法。'}>
+      <CodeBox components={{PopConfirm,Button}} code={basicPopConfirm} title={'基本'} description={'最简单用法。'}>
         <PopConfirm
           title={'Delete the task'}
           content={'Are you sure to delete this task？'}
@@ -54,6 +54,7 @@ const ParaPopConfirm: FunctionComponent = () => {
         </PopConfirm>
       </CodeBox>
       <CodeBox
+        components={{PopConfirm,Button}}
         code={popConfirmDanger}
         title={'确认按钮高危状态'}
         description={'确认按钮为高危样式，警示用户操作需谨慎。'}
@@ -71,6 +72,7 @@ const ParaPopConfirm: FunctionComponent = () => {
       </CodeBox>
       <CodeBox
         code={popConfirmCountdown}
+        components={{PopConfirm,Button}}
         title={'确认按钮倒计时状态'}
         description={'确认按钮展示倒计时时间，倒计时进行时按钮为禁用，倒计时完成后解除禁用。'}
       >
@@ -90,6 +92,7 @@ const ParaPopConfirm: FunctionComponent = () => {
       </CodeBox>
       <CodeBox
         code={i18nPopConfirm}
+        components={{PopConfirm,Button}}
         title={'国际化'}
         description={'使用 okText 和 cancelText 自定义按钮文字。'}
       >
@@ -104,7 +107,7 @@ const ParaPopConfirm: FunctionComponent = () => {
           <Button variant='outlined'>删除</Button>
         </PopConfirm>
       </CodeBox>
-      <CodeBox code={controlPopConfirm} title={'可控'} description={'可控显示或隐藏。'}>
+      <CodeBox components={{PopConfirm,Button}} code={controlPopConfirm} title={'可控'} description={'可控显示或隐藏。'}>
         <PopConfirm
           title={'are you sure？'}
           placement={'top'}
@@ -118,7 +121,7 @@ const ParaPopConfirm: FunctionComponent = () => {
           </Button>
         </PopConfirm>
       </CodeBox>
-      <CodeBox code={popConfirmCode} title={'气泡确认框'} description={'气泡确认框所有用法。'}>
+      <CodeBox components={{PopConfirm,Button}} code={popConfirmCode} title={'气泡确认框'} description={'气泡确认框所有用法。'}>
         <section className={'popConfirm-code'}>
           <div>
             <PopConfirm

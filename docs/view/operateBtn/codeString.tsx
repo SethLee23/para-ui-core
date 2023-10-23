@@ -44,11 +44,15 @@ const list: OperateBtnListProps[] = [
     }
 ];
 
-<OperateBtn size={"small"} list={list} />
-<br />
-<OperateBtn size={"medium"} list={list} />
-<br />
-<OperateBtn size={"large"} list={list} />
+return(
+    <>
+        <OperateBtn size={"small"} list={list} />
+        <br />
+        <OperateBtn size={"medium"} list={list} />
+        <br />
+        <OperateBtn size={"large"} list={list} />
+    </>
+)
 `;
 
 export const clickOperateBtn = `
@@ -96,7 +100,11 @@ const clickBtn = (item: OperateBtnListProps) => {
     console.log(item, 'clickBtn')
 }
 
-<OperateBtn list={list} onClick={clickBtn} />
+return(
+    <>
+        <OperateBtn list={list} onClick={clickBtn} />
+    </>
+)
 `;
 
 export const loadingOperateBtn = `
@@ -157,9 +165,13 @@ const clickBtn = async (item: OperateBtnListProps) => {
     return reslut;
 }
 
-<OperateBtn
-    list={list}
-    onClick={clickBtn}
-    loadingMapping={loadingMapping}
-/>
+return(
+    <>
+        <OperateBtn
+        list={list}
+        onClick={clickBtn}
+        loadingMapping={loadingMapping}
+        />
+    </>
+)
 `;

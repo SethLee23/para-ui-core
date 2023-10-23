@@ -13,6 +13,7 @@ const ParaAutoTips: FunctionComponent = () => {
             <Title name={'超出省略'}>代码演示</Title>
             <CodeBox
                 code={basicAutoTips}
+                components={{AutoTips,AutoTipsMultiline}}
                 title={'基本（单行）'}
                 description={'当文本超出外容器,自动省略,鼠标移入显示。'}
             >
@@ -22,6 +23,7 @@ const ParaAutoTips: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={posAutoTips}
+                components={{AutoTips,AutoTipsMultiline}}
                 title={'文字提示位置（单行）'}
                 description={'修改placement的值,改变文本提示的位置。'}
             >
@@ -34,6 +36,7 @@ const ParaAutoTips: FunctionComponent = () => {
             <CodeBox
                 code={contentAutoTips}
                 title={'自定义超出内容（单行）'}
+                components={{AutoTips,AutoTipsMultiline}}
                 description={'传入tips属性,值为超出后鼠标移上去显示的内容。'}
             >
                 <div style={{width: '100px'}}>
@@ -46,6 +49,7 @@ const ParaAutoTips: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={autoTipsMultilineDemo}
+                components={{AutoTips,AutoTipsMultiline}}
                 title={'多行文本...'}
                 description={
                     <div>

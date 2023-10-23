@@ -19,6 +19,7 @@ const ParaInputLang: FunctionComponent = () => {
         <div className={`paraui-input-lang-demo ${$prefixCls}-form`}>
             <Title name={'国际化输入框'}>代码演示</Title>
             <CodeBox
+                components={{InputLang,useState}}
                 code={basicInputLang}
                 title={'基本'}
                 description={'默认语言列表有中文跟英文。'}
@@ -64,6 +65,7 @@ const ParaInputLang: FunctionComponent = () => {
             <CodeBox
                 code={sizeInputLang}
                 title={'尺寸'}
+                components={{InputLang,useState}}
                 description={'尺寸。'}
             >
                 <InputLang
@@ -88,6 +90,7 @@ const ParaInputLang: FunctionComponent = () => {
             <CodeBox
                 code={customInputLang}
                 title={'自定义语言列表'}
+                components={{InputLang,useState}}
                 description={'自定义语言列表, langList 下拉选项。'}
             >
                 <InputLang
