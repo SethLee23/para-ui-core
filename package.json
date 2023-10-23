@@ -16,7 +16,7 @@
     "build:umd": "webpack --config=./config/webpack.umd.config.js",
     "npm:publish": "./publish.sh",
     "test": "jest",
-    "test:hnj": "jest __tests__/component/Transfer/Transfer.test.tsx",
+    "test:hnj": "jest __tests__/component/Tree/OperateBar.test.tsx",
     "coverage": "jest --coverage",
     "prepare": "npx husky install"
   },

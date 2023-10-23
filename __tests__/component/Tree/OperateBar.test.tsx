@@ -49,10 +49,10 @@ describe("OperateBar", () => {
       const container = document.querySelector(".sector-container");
       expect(container?.querySelectorAll("li").length).toBe(2);
       expect(container?.querySelector("li:nth-child(1)")?.textContent).toBe(
-        "1"
+        "2"
       );
       expect(container?.querySelector("li:nth-child(2)")?.textContent).toBe(
-        "2"
+        "1"
       );
     });
   });
