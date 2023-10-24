@@ -18,7 +18,7 @@
     "test": "jest",
     "test:hnj": "jest __tests__/component/Tree/OperateBar.test.tsx",
     "coverage": "jest --coverage",
-    "prepare": "npx husky install"
+    "prepare": "if [ \"$CI\" != \"true\" ]; then npx husky install; fi"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.6.0",
