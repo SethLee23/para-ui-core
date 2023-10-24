@@ -28,7 +28,7 @@ const ParaButton: FunctionComponent = () => {
         <div className={'paraui-progress-demo'}>
             <Title name={'进度条'}>代码演示</Title>
 
-            <CodeBox code={progressNomal} title={'进度条'} description={'标准的进度条。'}>
+            <CodeBox components={{Progress}} code={progressNomal} title={'进度条'} description={'标准的进度条。'}>
                 <Progress percent={30}/>
                 <Progress percent={50} status="active"/>
                 <Progress percent={70} status="exception"/>
@@ -36,24 +36,24 @@ const ParaButton: FunctionComponent = () => {
                 <Progress percent={50} showInfo={false}/>
             </CodeBox>
 
-            <CodeBox code={progressCircle} title={'进度圈'} description={'圆形的进度。'}>
+            <CodeBox  components={{Progress}} code={progressCircle} title={'进度圈'} description={'圆形的进度。'}>
                 <Progress type="circle" percent={75}/>
                 <Progress type="circle" percent={70} status="exception"/>
                 <Progress type="circle" percent={100} width={80}/>
             </CodeBox>
 
-            <CodeBox code={progressDashboard} title={'仪表盘'}
+            <CodeBox components={{Progress}} code={progressDashboard} title={'仪表盘'}
                      description={'通过设置 type=dashboard，可以很方便地实现仪表盘样式的进度条。若想要修改缺口的角度，可以设置 gapDegree 为你想要的值。'}>
                 <Progress type="dashboard" percent={75}/>
                 <Progress type="dashboard" percent={75} gapDegree={30}/>
             </CodeBox>
 
-            <CodeBox code={progressFormat} title={'自定义文字格式'} description={'format 属性指定格式。'}>
+            <CodeBox components={{Progress}} code={progressFormat} title={'自定义文字格式'} description={'format 属性指定格式。'}>
                 <Progress type="circle" percent={75} format={percent => `${percent} Days`}/>
                 <Progress type="circle" percent={100} format={() => 'Done'}/>
             </CodeBox>
 
-            <CodeBox code={progressDivided} title={'分段进度条'} description={'标准的进度条。type="circle|dashboard" 时不支持分段颜色。'}>
+            <CodeBox components={{Progress}} code={progressDivided} title={'分段进度条'} description={'标准的进度条。type="circle|dashboard" 时不支持分段颜色。'}>
                 <Progress percent={60} success={{percent: 70}}/>
                 <Progress percent={60} success={{percent: 30}} type="circle"/>
                 <Progress percent={60} success={{percent: 30}} type="dashboard"/>
@@ -66,7 +66,7 @@ const ParaButton: FunctionComponent = () => {
                 <Progress strokeLinecap="square" type="dashboard" percent={75}/>
             </CodeBox>*/}
 
-            <CodeBox code={progressGradient} title={'自定义进度条渐变色'} description={'linear-gradient 的封装。推荐只传两种颜色。'}>
+            <CodeBox components={{Progress}} code={progressGradient} title={'自定义进度条渐变色'} description={'linear-gradient 的封装。推荐只传两种颜色。'}>
                 <Progress
                     strokeColor={{
                         '0%': 'rgba(46,101,230,1)',
@@ -111,7 +111,7 @@ const ParaButton: FunctionComponent = () => {
                 />
             </CodeBox>
 
-            <CodeBox code={progressSteps} title={'步骤进度条'} description={'带步骤的进度条'}>
+            <CodeBox components={{Progress}} code={progressSteps} title={'步骤进度条'} description={'带步骤的进度条'}>
                 <Progress percent={50} steps={3}/>
                 <br/>
                 <Progress percent={30} steps={5}/>

@@ -9,12 +9,15 @@ import Switch from '@para-ui/core/Switch';
 const onChange = (checked: boolean) => {
     console.log(\`switch to \${checked}\`);
 };
-
-<Switch
-label={"标题"}
-labelTooltip={{ tooltip: "帮助提示" }}
-onChange={onChange}
-/>
+return(
+    <>
+    <Switch
+        label={"标题"}
+        labelTooltip={{ tooltip: "帮助提示" }}
+        onChange={onChange}
+        />
+    </>
+)
 `;
 
 export const descOtherSwitch = `
@@ -24,12 +27,16 @@ const onChange = (checked: boolean) => {
     console.log(\`switch to \${checked}\`);
 };
 
-<Switch
-desc={"描述"}
-descPlacement={'end'}
-defaultChecked
-onChange={onChange}
-/>
+return(
+    <>
+    <Switch
+    desc={"描述"}
+    descPlacement={'end'}
+    defaultChecked
+    onChange={onChange}
+    />
+    </>
+)
 `;
 
 export const descSwitch = `
@@ -39,14 +46,18 @@ const onChange = (checked: boolean) => {
     console.log(\`switch to \${checked}\`);
 };
 
-<Switch
-desc={"描述"}
-required
-descTooltip={{
-  tooltip: "帮助提示"
-}}
-onChange={onChange}
-/>
+return(
+    <>
+        <Switch
+            desc={"描述"}
+            required
+            descTooltip={{
+            tooltip: "帮助提示"
+            }}
+            onChange={onChange}
+        />
+    </>
+)
 `;
 
 export const supSwitch = `
@@ -56,12 +67,16 @@ const onChange = (checked: boolean) => {
     console.log(\`switch to \${checked}\`);
 };
 
-<Switch
-supText={"辅助文案"}
-desc={"描述"}
-labelTooltip={{ tooltip: "帮助提示" }}
-onChange={onChange}
-/>
+return(
+    <>
+        <Switch
+            supText={"辅助文案"}
+            desc={"描述"}
+            labelTooltip={{ tooltip: "帮助提示" }}
+            onChange={onChange}
+        />
+    </>
+)
 `;
 
 export const supButtonSwitch = `
@@ -71,32 +86,48 @@ const onChange = (checked: boolean) => {
     console.log(\`switch to \${checked}\`);
 };
 
-<Switch
-supText={<a href='www.baidu.com'>点击操作</a>}
-desc={"描述"}
-labelTooltip={{ tooltip: "帮助提示" }}
-onChange={onChange}
-/>
+return(
+    <>
+        <Switch
+            supText={<a href='www.baidu.com'>点击操作</a>}
+            desc={"描述"}
+            labelTooltip={{ tooltip: "帮助提示" }}
+            onChange={onChange}
+        />
+    </>
+)
 `;
 
 
 export const switchWithLoading = `
 import Switch from '@para-ui/core/Switch';
 
-<Switch loadingTitle='正在执行中' loading  defaultChecked />
+return(
+    <>
+        <Switch loadingTitle='正在执行中' loading  defaultChecked />
+    </>
+)
 `;
 
 export const switchWithHelp = `
 import Switch from '@para-ui/core/Switch';
 
-<Switch label={'启用'} labelTooltip={{tooltip: '帮助提示'}}/>
-<Switch label={'禁用'}  disabled labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
+return(
+    <>
+        <Switch label={'启用'} labelTooltip={{tooltip: '帮助提示'}}/>
+        <Switch label={'禁用'}  disabled labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
+    </>
+)
 `;
 
 export const disabledTipSwitch = `
 import Switch from '@para-ui/core/Switch';
 
-<Switch disabled={true} disabledTitle={"disabled"}/>
+return(
+    <>
+        <Switch disabled={true} disabledTitle={"disabled"}/>
+    </>
+)
 `;
 
 

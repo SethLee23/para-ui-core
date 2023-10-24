@@ -75,6 +75,7 @@ const OrderPasswordRules: FunctionComponent = () => {
     return (
         <CodeBox
             code={iconPasswordRules}
+            components={{TextField,PasswordRules,useState}}
             title={'序号'}
             description={
                 <div>

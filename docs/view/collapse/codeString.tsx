@@ -1,8 +1,3 @@
-/**
- * @author linhd
- * @date 2022/2/14 2:04 PM
- * @description 源码字符串
- */
 export const basicCollapse = `
 import Collapse from '@para-ui/core/Collapse';
 const {Panel} = Collapse;
@@ -17,6 +12,10 @@ Known for its loyalty and faithfulness,
 it can be found as a welcome guest in many households across the world.
 \`;
 
+
+
+return(
+<>
 <Collapse defaultActiveKey={['1']} onChange={callback}>
     <Panel header="This is panel header 1" key="1">
         <p>{text}</p>
@@ -28,8 +27,7 @@ it can be found as a welcome guest in many households across the world.
         <p>{text}</p>
     </Panel>
 </Collapse>
-`;
-
+</>)`
 export const accordionCollapse = `
 import Collapse from '@para-ui/core/Collapse';
 const {Panel} = Collapse;
@@ -40,6 +38,8 @@ Known for its loyalty and faithfulness,
 it can be found as a welcome guest in many households across the world.
 \`;
 
+return(
+<>
 <Collapse accordion>
     <Panel header="This is panel header 1" key="1">
         <p>{text}</p>
@@ -51,8 +51,7 @@ it can be found as a welcome guest in many households across the world.
         <p>{text}</p>
     </Panel>
 </Collapse>
-`;
-
+</>)`
 export const nestCollapse = `
 import Collapse from '@para-ui/core/Collapse';
 const {Panel} = Collapse;
@@ -67,6 +66,8 @@ Known for its loyalty and faithfulness,
 it can be found as a welcome guest in many households across the world.
 \`;
 
+return(
+<>
 <Collapse onChange={callback}>
     <Panel header="This is panel header 1" key="1">
         <Collapse defaultActiveKey="1">
@@ -82,8 +83,7 @@ it can be found as a welcome guest in many households across the world.
         <p>{text}</p>
     </Panel>
 </Collapse>
-`;
-
+</>)`
 export const arrowCollapse = `
 import Collapse from '@para-ui/core/Collapse';
 const {Panel} = Collapse;
@@ -98,6 +98,8 @@ Known for its loyalty and faithfulness,
 it can be found as a welcome guest in many households across the world.
 \`;
 
+return(
+<>
 <Collapse defaultActiveKey={['1']} onChange={callback}>
     <Panel header="This is panel header with arrow icon" key="1">
         <p>{text}</p>
@@ -106,8 +108,7 @@ it can be found as a welcome guest in many households across the world.
         <p>{text}</p>
     </Panel>
 </Collapse>
-`;
-
+</>)`
 export const posCollapse = `
 import Collapse from '@para-ui/core/Collapse';
 const {Panel} = Collapse;
@@ -125,7 +126,7 @@ it can be found as a welcome guest in many households across the world.
 \`;
 
 const genExtra = () => (
-    <AdvancedSet
+<AdvancedSet
         onClick={(event: any) => {
             // If you don't want click extra trigger collapse, you can prevent this:
             event.stopPropagation();
@@ -137,6 +138,8 @@ const clickBtn = (type: any) => () => {
     setExpandIconPosition(type)
 }
 
+return(
+    <>
 <Collapse
     defaultActiveKey={['1']}
     onChange={callback}
@@ -157,8 +160,7 @@ const clickBtn = (type: any) => () => {
     <Button onClick={clickBtn('left')} variant={"outlined"} style={{marginRight: '10px'}}>left</Button>
     <Button onClick={clickBtn('right')} variant={"outlined"}>right</Button>
 </div>
-`;
-
+</>)`
 export const disabledCollapse = `
 import Collapse from '@para-ui/core/Collapse';
 const {Panel} = Collapse;
@@ -169,6 +171,8 @@ Known for its loyalty and faithfulness,
 it can be found as a welcome guest in many households across the world.
 \`;
 
+return(
+<>
 <Collapse collapsible="header" defaultActiveKey={['1']}>
     <Panel header="This panel can only be collapsed by clicking text" key="1">
         <p>{text}</p>
@@ -183,4 +187,4 @@ it can be found as a welcome guest in many households across the world.
         <p>{text}</p>
     </Panel>
 </Collapse>
-`;
+</>)`

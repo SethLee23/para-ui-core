@@ -60,6 +60,8 @@
 
         // 有数字
         &.rules-item-detail-order {
+          font-size: 14px;
+
           & > .item-flag {
             margin-top: -1px;
             color: $NT1;

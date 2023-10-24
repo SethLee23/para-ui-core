@@ -33,12 +33,12 @@ const ParaPopover: FunctionComponent = () => {
     return (
         <div className={'paraui-popover-demo'}>
             <Title name={'弹出框'}>代码演示</Title>
-            <CodeBox code={basicPopover} title={'基本'} description={'简单的用法。'}>
+            <CodeBox components={{Button,Popover}} code={basicPopover} title={'基本'} description={'简单的用法。'}>
                 <Popover content={content} trigger={'hover'}>
                     <Button variant={'outlined'}>Hover me</Button>
                 </Popover>
             </CodeBox>
-            <CodeBox code={triggerPopover} title={'三种触发方式'} description={'鼠标移入、聚集、点击。'}>
+            <CodeBox components={{Button,Popover}} code={triggerPopover} title={'三种触发方式'} description={'鼠标移入、聚集、点击。'}>
                 <div className="popover-trigger">
                     <Popover content={content} title="Title" trigger="hover">
                         <Button variant={'outlined'}>Hover me</Button>
@@ -51,7 +51,7 @@ const ParaPopover: FunctionComponent = () => {
                     </Popover>
                 </div>
             </CodeBox>
-            <CodeBox code={placementPopover} title={'位置'} description={'位置有12个方向。'}>
+            <CodeBox components={{Button,Popover}} code={placementPopover} title={'位置'} description={'位置有12个方向。'}>
                 <div className="popover-placement">
                     <div style={{marginLeft: buttonWidth, whiteSpace: 'nowrap'}}>
                         <Popover placement="topLeft" content={content}>
@@ -99,7 +99,7 @@ const ParaPopover: FunctionComponent = () => {
                     </div>
                 </div>
             </CodeBox>
-            <CodeBox code={controlPopover} title={'从浮层内关闭'} description={'使用 visible 属性控制浮层显示。'}>
+            <CodeBox components={{Button,Popover}} code={controlPopover} title={'从浮层内关闭'} description={'使用 visible 属性控制浮层显示。'}>
                 <Popover
                     content={
                         <div style={{width: '200px', padding: '15px'}}>

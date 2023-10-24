@@ -1,8 +1,3 @@
-/**
- * @author Hanz
- * @date 2022/2/9 下午5:54
- * @description
- */
 export const basicDrawer = `
 import Drawer from '@para-ui/core/Drawer';
 import Button from '@para-ui/core/Button';
@@ -17,6 +12,8 @@ const onClose = () => {
     setOpen(false);
 };
 
+return(
+<>
 <Button onClick={showDrawer}>
     Open
 </Button>
@@ -29,8 +26,7 @@ const onClose = () => {
         <p>Some contents...</p>
     </section>
 </Drawer>
-`;
-
+</>)`
 export const drawerWithTitle = `
 import Drawer from '@para-ui/core/Drawer';
 import Button from '@para-ui/core/Button';
@@ -45,6 +41,8 @@ const onClose = () => {
     setOpen(false);
 };
 
+return(
+<>
 <Button onClick={showDrawer}>
     Open
 </Button>
@@ -61,8 +59,7 @@ const onClose = () => {
         <p>Some contents...</p>
     </section>
 </Drawer>
-`;
-
+</>)`
 export const drawerWithResize = `
 import Drawer from '@para-ui/core/Drawer';
 import Button from '@para-ui/core/Button';
@@ -77,10 +74,12 @@ const onClose = () => {
     setOpen(false);
 };
 
+return(
+<>
 <Button onClick={showDrawer}>
     Open
 </Button>
-<Drawer 
+<Drawer
         onClose={onClose}
         open={open}
         title={'标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏'}
@@ -94,8 +93,7 @@ const onClose = () => {
         <p>Some contents...</p>
     </section>
 </Drawer>
-`;
-
+</>)`
 export const drawerRenderDom = `
 import Drawer from '@para-ui/core/Drawer';
 import Button from '@para-ui/core/Button';
@@ -110,25 +108,28 @@ const onClose = () => {
     setOpen(false);
 };
 
-<Button onClick={showDrawer}>
-    Open
-</Button>
-<Drawer
-    open={open}
-    onClose={onClose}
-    getContainer={false}
-    style={{position: 'absolute'}}
-    destroyOnClose={true}
->
-    <section style={{padding: 24}}>
-        <p>Some contents...</p>
-        <p>Some contents...</p>
-        <p>Some contents...</p>
-    </section>
-</Drawer>
-`;
-
-
+return(
+<>
+<section className="drawer-render-current-wrapper">
+    <Button onClick={showDrawer}>
+        Open
+    </Button>
+    <Drawer
+        open={open}
+        onClose={onClose}
+        getContainer={false}
+        style={{position: 'absolute'}}
+        width={300}
+        destroyOnClose={true}
+    >
+        <section style={{padding: 24}}>
+            <p>Some contents...</p>
+            <p>Some contents...</p>
+            <p>Some contents...</p>
+        </section>
+    </Drawer>
+</section>
+</>)`
 export const drawerMultiLevel = `
 import Drawer from '@para-ui/core/Drawer';
 import Button from '@para-ui/core/Button';
@@ -152,8 +153,9 @@ const onSecondClose = () => {
     setSecondLevel(false);
 };
 
+return(
 <>
-    <Button onClick={showFirstDrawer}>
+<Button onClick={showFirstDrawer}>
         Open first drawer
     </Button>
     <Drawer title="First-level drawer"
@@ -174,9 +176,7 @@ const onSecondClose = () => {
             This is two-level drawer
         </Drawer>
     </Drawer>
-</>
-`;
-
+</>)`
 export const drawerPlace = `
 import Drawer from '@para-ui/core/Drawer';
 import RadioGroup from '@para-ui/core/RadioGroup';
@@ -197,6 +197,9 @@ const onRadioChange = (val: string) => {
     setPlace(val);
 };
 
+return(
+<>
+<div className='radio-group-content'>
 <RadioGroup
     list={[
         {
@@ -219,6 +222,8 @@ const onRadioChange = (val: string) => {
     onChange={onRadioChange}
     value={place}
 />
+</div>
+<br />
 <Button onClick={showDrawerWithPlace}>
     Open
 </Button>
@@ -233,5 +238,4 @@ const onRadioChange = (val: string) => {
         <p>Some contents...</p>
     </section>
 </Drawer>
-`;
-
+</>)`

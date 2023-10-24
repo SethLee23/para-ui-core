@@ -149,324 +149,328 @@ const [size, setSize] = useState<any>('large');
 const [allowClear, setAllowClear] = useState<boolean>(false);
 
 const clickBtnClean = (item: any) => {
-    setAllowClear(item.value === 'true' ? true : false);
+    setAllowClear(item.value === 'true' ? true : false)
 }
 
 const clickBtnSize = (item: any) => {
     setSize(item.value)
 }
 
-<div style={{marginBottom: '20px'}}>
-    <ButtonGroup
-        mode={'text'}
-        onClick={clickBtnSize}
-        data={[
-            {
-                text: '小(small)',
-                value: 'small'
-            },
-            {
-                text: '中(medium)',
-                value: 'medium'
-            },
-            {
-                text: '大(large)',
-                value: 'large'
-            },
-        ]}
-    />
-</div>
-<div style={{marginBottom: '20px'}}>
-    <ButtonGroup
-        mode={'text'}
-        onClick={clickBtnClean}
-        data={[
-            {
-                text: '清空',
-                value: 'true'
-            },
-            {
-                text: '无清空',
-                value: 'false'
-            }
-        ]}
-    />
-</div>
-<div className="paraui-select-demo-item">
-    <h3>单选</h3>
-    <SelectorPicker
-        label={'下拉选择器（超出不换行）'}
-        size={size}
-        allowClear={allowClear}
-        selectorProps={{
-            data,
-            fieldConfig: {
-                img: 'img',
-                subTitle: 'subTitle',
-                tag: 'tag'
-            },
-            breadcrumbsHead: {
-                label: '上海派拉',
-                value: ''
-            }
-        }}
-    />
-    <SelectorPicker
-        label={'下拉选择器（超出换行）'}
-        overLine={true}
-        size={size}
-        allowClear={allowClear}
-        selectorProps={{
-            data,
-            fieldConfig: {
-                img: 'img',
-                subTitle: 'subTitle',
-                tag: 'tag'
-            },
-            breadcrumbsHead: {
-                label: '上海派拉',
-                value: ''
-            }
-        }}
-    />
-    <SelectorPicker
-        label={'下拉选择器（必填）'}
-        required={true}
-        size={size}
-        allowClear={allowClear}
-        selectorProps={{
-            data,
-            fieldConfig: {
-                img: 'img',
-                subTitle: 'subTitle',
-                tag: 'tag'
-            },
-            breadcrumbsHead: {
-                label: '上海派拉',
-                value: ''
-            }
-        }}
-    />
-    <SelectorPicker
-        label={'下拉选择器（禁用）'}
-        disabled={true}
-        size={size}
-        allowClear={allowClear}
-        selectorProps={{
-            data,
-            fieldConfig: {
-                img: 'img',
-                subTitle: 'subTitle',
-                tag: 'tag'
-            },
-            breadcrumbsHead: {
-                label: '上海派拉',
-                value: ''
-            }
-        }}
-    />
-    <SelectorPicker
-        label={'下拉选择器（错误）'}
-        error={true}
-        helperText={'请选择'}
-        size={size}
-        allowClear={allowClear}
-        selectorProps={{
-            data,
-            fieldConfig: {
-                img: 'img',
-                subTitle: 'subTitle',
-                tag: 'tag'
-            },
-            breadcrumbsHead: {
-                label: '上海派拉',
-                value: ''
-            }
-        }}
-    />
-    <SelectorPicker
-        label={'下拉选择器'}
-        labelTooltip={{
-            tooltip: '帮助提示'
-        }}
-        size={size}
-        allowClear={allowClear}
-        selectorProps={{
-            data,
-            fieldConfig: {
-                img: 'img',
-                subTitle: 'subTitle',
-                tag: 'tag'
-            },
-            breadcrumbsHead: {
-                label: '上海派拉',
-                value: ''
-            }
-        }}
-    />
-    <SelectorPicker
-        label={'下拉选择器'}
-        labelTooltip={{
-            tooltip: '帮助提示',
-            tooltipType: 'line'
-        }}
-        size={size}
-        allowClear={allowClear}
-        selectorProps={{
-            data,
-            fieldConfig: {
-                img: 'img',
-                subTitle: 'subTitle',
-                tag: 'tag'
-            },
-            breadcrumbsHead: {
-                label: '上海派拉',
-                value: ''
-            }
-        }}
-    />
-</div>
-<div className="paraui-select-demo-item">
-    <h3>多选</h3>
-    <SelectorPicker
-        label={'下拉选择器（超出不换行）'}
-        multiple={true}
-        size={size}
-        allowClear={allowClear}
-        selectorProps={{
-            data,
-            fieldConfig: {
-                img: 'img',
-                subTitle: 'subTitle',
-                tag: 'tag'
-            },
-            breadcrumbsHead: {
-                label: '上海派拉',
-                value: ''
-            }
-        }}
-    />
-    <SelectorPicker
-        label={'下拉选择器（超出换行）'}
-        multiple={true}
-        overLine={true}
-        size={size}
-        allowClear={allowClear}
-        selectorProps={{
-            data,
-            fieldConfig: {
-                img: 'img',
-                subTitle: 'subTitle',
-                tag: 'tag'
-            },
-            breadcrumbsHead: {
-                label: '上海派拉',
-                value: ''
-            }
-        }}
-    />
-    <SelectorPicker
-        label={'下拉选择器（必填）'}
-        multiple={true}
-        required={true}
-        size={size}
-        allowClear={allowClear}
-        selectorProps={{
-            data,
-            fieldConfig: {
-                img: 'img',
-                subTitle: 'subTitle',
-                tag: 'tag'
-            },
-            breadcrumbsHead: {
-                label: '上海派拉',
-                value: ''
-            }
-        }}
-    />
-    <SelectorPicker
-        label={'下拉选择器（禁用）'}
-        multiple={true}
-        disabled={true}
-        size={size}
-        allowClear={allowClear}
-        selectorProps={{
-            data,
-            fieldConfig: {
-                img: 'img',
-                subTitle: 'subTitle',
-                tag: 'tag'
-            },
-            breadcrumbsHead: {
-                label: '上海派拉',
-                value: ''
-            }
-        }}
-    />
-    <SelectorPicker
-        label={'下拉选择器（错误）'}
-        multiple={true}
-        error={true}
-        helperText={'请选择'}
-        size={size}
-        allowClear={allowClear}
-        selectorProps={{
-            data,
-            fieldConfig: {
-                img: 'img',
-                subTitle: 'subTitle',
-                tag: 'tag'
-            },
-            breadcrumbsHead: {
-                label: '上海派拉',
-                value: ''
-            }
-        }}
-    />
-    <SelectorPicker
-        label={'下拉选择器'}
-        multiple={true}
-        labelTooltip={{
-            tooltip: '帮助提示'
-        }}
-        size={size}
-        allowClear={allowClear}
-        selectorProps={{
-            data,
-            fieldConfig: {
-                img: 'img',
-                subTitle: 'subTitle',
-                tag: 'tag'
-            },
-            breadcrumbsHead: {
-                label: '上海派拉',
-                value: ''
-            }
-        }}
-    />
-    <SelectorPicker
-        label={'下拉选择器'}
-        multiple={true}
-        labelTooltip={{
-            tooltip: '帮助提示',
-            tooltipType: 'line'
-        }}
-        size={size}
-        allowClear={allowClear}
-        selectorProps={{
-            data,
-            fieldConfig: {
-                img: 'img',
-                subTitle: 'subTitle',
-                tag: 'tag'
-            },
-            breadcrumbsHead: {
-                label: '上海派拉',
-                value: ''
-            }
-        }}
-    />
-</div>
+return(
+    <>
+        <div style={{marginBottom: '20px'}}>
+            <ButtonGroup
+                mode={'text'}
+                onClick={clickBtnSize}
+                data={[
+                    {
+                        text: '小(small)',
+                        value: 'small'
+                    },
+                    {
+                        text: '中(medium)',
+                        value: 'medium'
+                    },
+                    {
+                        text: '大(large)',
+                        value: 'large'
+                    },
+                ]}
+            />
+        </div>
+        <div style={{marginBottom: '20px'}}>
+            <ButtonGroup
+                mode={'text'}
+                onClick={clickBtnClean}
+                data={[
+                    {
+                        text: '清空',
+                        value: 'true'
+                    },
+                    {
+                        text: '无清空',
+                        value: 'false'
+                    }
+                ]}
+            />
+        </div>
+        <div className="paraui-select-demo-item">
+            <h3>单选</h3>
+            <SelectorPicker
+                label={'下拉选择器（超出不换行）'}
+                size={size}
+                allowClear={allowClear}
+                selectorProps={{
+                    data,
+                    fieldConfig: {
+                        img: 'img',
+                        subTitle: 'subTitle',
+                        tag: 'tag'
+                    },
+                    breadcrumbsHead: {
+                        label: '上海派拉',
+                        value: ''
+                    }
+                }}
+            />
+            <SelectorPicker
+                label={'下拉选择器（超出换行）'}
+                overLine={true}
+                size={size}
+                allowClear={allowClear}
+                selectorProps={{
+                    data,
+                    fieldConfig: {
+                        img: 'img',
+                        subTitle: 'subTitle',
+                        tag: 'tag'
+                    },
+                    breadcrumbsHead: {
+                        label: '上海派拉',
+                        value: ''
+                    }
+                }}
+            />
+            <SelectorPicker
+                label={'下拉选择器（必填）'}
+                required={true}
+                size={size}
+                allowClear={allowClear}
+                selectorProps={{
+                    data,
+                    fieldConfig: {
+                        img: 'img',
+                        subTitle: 'subTitle',
+                        tag: 'tag'
+                    },
+                    breadcrumbsHead: {
+                        label: '上海派拉',
+                        value: ''
+                    }
+                }}
+            />
+            <SelectorPicker
+                label={'下拉选择器（禁用）'}
+                disabled={true}
+                size={size}
+                allowClear={allowClear}
+                selectorProps={{
+                    data,
+                    fieldConfig: {
+                        img: 'img',
+                        subTitle: 'subTitle',
+                        tag: 'tag'
+                    },
+                    breadcrumbsHead: {
+                        label: '上海派拉',
+                        value: ''
+                    }
+                }}
+            />
+            <SelectorPicker
+                label={'下拉选择器（错误）'}
+                error={true}
+                helperText={'请选择'}
+                size={size}
+                allowClear={allowClear}
+                selectorProps={{
+                    data,
+                    fieldConfig: {
+                        img: 'img',
+                        subTitle: 'subTitle',
+                        tag: 'tag'
+                    },
+                    breadcrumbsHead: {
+                        label: '上海派拉',
+                        value: ''
+                    }
+                }}
+            />
+            <SelectorPicker
+                label={'下拉选择器'}
+                labelTooltip={{
+                    tooltip: '帮助提示'
+                }}
+                size={size}
+                allowClear={allowClear}
+                selectorProps={{
+                    data,
+                    fieldConfig: {
+                        img: 'img',
+                        subTitle: 'subTitle',
+                        tag: 'tag'
+                    },
+                    breadcrumbsHead: {
+                        label: '上海派拉',
+                        value: ''
+                    }
+                }}
+            />
+            <SelectorPicker
+                label={'下拉选择器'}
+                labelTooltip={{
+                    tooltip: '帮助提示',
+                    tooltipType: 'line'
+                }}
+                size={size}
+                allowClear={allowClear}
+                selectorProps={{
+                    data,
+                    fieldConfig: {
+                        img: 'img',
+                        subTitle: 'subTitle',
+                        tag: 'tag'
+                    },
+                    breadcrumbsHead: {
+                        label: '上海派拉',
+                        value: ''
+                    }
+                }}
+            />
+        </div>
+        <div className="paraui-select-demo-item">
+            <h3>多选</h3>
+            <SelectorPicker
+                label={'下拉选择器（超出不换行）'}
+                multiple={true}
+                size={size}
+                allowClear={allowClear}
+                selectorProps={{
+                    data,
+                    fieldConfig: {
+                        img: 'img',
+                        subTitle: 'subTitle',
+                        tag: 'tag'
+                    },
+                    breadcrumbsHead: {
+                        label: '上海派拉',
+                        value: ''
+                    }
+                }}
+            />
+            <SelectorPicker
+                label={'下拉选择器（超出换行）'}
+                multiple={true}
+                overLine={true}
+                size={size}
+                allowClear={allowClear}
+                selectorProps={{
+                    data,
+                    fieldConfig: {
+                        img: 'img',
+                        subTitle: 'subTitle',
+                        tag: 'tag'
+                    },
+                    breadcrumbsHead: {
+                        label: '上海派拉',
+                        value: ''
+                    }
+                }}
+            />
+            <SelectorPicker
+                label={'下拉选择器（必填）'}
+                multiple={true}
+                required={true}
+                size={size}
+                allowClear={allowClear}
+                selectorProps={{
+                    data,
+                    fieldConfig: {
+                        img: 'img',
+                        subTitle: 'subTitle',
+                        tag: 'tag'
+                    },
+                    breadcrumbsHead: {
+                        label: '上海派拉',
+                        value: ''
+                    }
+                }}
+            />
+            <SelectorPicker
+                label={'下拉选择器（禁用）'}
+                multiple={true}
+                disabled={true}
+                size={size}
+                allowClear={allowClear}
+                selectorProps={{
+                    data,
+                    fieldConfig: {
+                        img: 'img',
+                        subTitle: 'subTitle',
+                        tag: 'tag'
+                    },
+                    breadcrumbsHead: {
+                        label: '上海派拉',
+                        value: ''
+                    }
+                }}
+            />
+            <SelectorPicker
+                label={'下拉选择器（错误）'}
+                multiple={true}
+                error={true}
+                helperText={'请选择'}
+                size={size}
+                allowClear={allowClear}
+                selectorProps={{
+                    data,
+                    fieldConfig: {
+                        img: 'img',
+                        subTitle: 'subTitle',
+                        tag: 'tag'
+                    },
+                    breadcrumbsHead: {
+                        label: '上海派拉',
+                        value: ''
+                    }
+                }}
+            />
+            <SelectorPicker
+                label={'下拉选择器'}
+                multiple={true}
+                labelTooltip={{
+                    tooltip: '帮助提示'
+                }}
+                size={size}
+                allowClear={allowClear}
+                selectorProps={{
+                    data,
+                    fieldConfig: {
+                        img: 'img',
+                        subTitle: 'subTitle',
+                        tag: 'tag'
+                    },
+                    breadcrumbsHead: {
+                        label: '上海派拉',
+                        value: ''
+                    }
+                }}
+            />
+            <SelectorPicker
+                label={'下拉选择器'}
+                multiple={true}
+                labelTooltip={{
+                    tooltip: '帮助提示',
+                    tooltipType: 'line'
+                }}
+                size={size}
+                allowClear={allowClear}
+                selectorProps={{
+                    data,
+                    fieldConfig: {
+                        img: 'img',
+                        subTitle: 'subTitle',
+                        tag: 'tag'
+                    },
+                    breadcrumbsHead: {
+                        label: '上海派拉',
+                        value: ''
+                    }
+                }}
+            />
+        </div>
+    </>
+)
 `;
 
 export const controlPicker = `
@@ -623,47 +627,51 @@ const onChangeRadio = (val: any) => {
     setValueRadio(val)
 }
 
-<div className="paraui-select-demo-item">
-    <h3>单选</h3>
-    <SelectorPicker
-        label={'下拉选择器'}
-        value={valueRadio}
-        onChange={onChangeRadio}
-        selectorProps={{
-            data,
-            fieldConfig: {
-                img: 'img',
-                subTitle: 'subTitle',
-                tag: 'tag'
-            },
-            breadcrumbsHead: {
-                label: '上海派拉',
-                value: ''
-            }
-        }}
-    />
-</div>
-<div className="paraui-select-demo-item">
-    <h3>多选</h3>
-    <SelectorPicker
-        label={'下拉选择器'}
-        multiple={true}
-        value={valueCheck}
-        onChange={onChangeCheck}
-        selectorProps={{
-            data,
-            fieldConfig: {
-                img: 'img',
-                subTitle: 'subTitle',
-                tag: 'tag'
-            },
-            breadcrumbsHead: {
-                label: '上海派拉',
-                value: ''
-            }
-        }}
-    />
-</div>
+return (
+    <>
+        <div className="paraui-select-demo-item">
+            <h3>单选</h3>
+            <SelectorPicker
+                label={'下拉选择器'}
+                value={valueRadio}
+                onChange={onChangeRadio}
+                selectorProps={{
+                    data,
+                    fieldConfig: {
+                        img: 'img',
+                        subTitle: 'subTitle',
+                        tag: 'tag'
+                    },
+                    breadcrumbsHead: {
+                        label: '上海派拉',
+                        value: ''
+                    }
+                }}
+            />
+        </div>
+        <div className="paraui-select-demo-item">
+            <h3>多选</h3>
+            <SelectorPicker
+                label={'下拉选择器'}
+                multiple={true}
+                value={valueCheck}
+                onChange={onChangeCheck}
+                selectorProps={{
+                    data,
+                    fieldConfig: {
+                        img: 'img',
+                        subTitle: 'subTitle',
+                        tag: 'tag'
+                    },
+                    breadcrumbsHead: {
+                        label: '上海派拉',
+                        value: ''
+                    }
+                }}
+            />
+        </div>
+    </>
+)
 `;
 
 

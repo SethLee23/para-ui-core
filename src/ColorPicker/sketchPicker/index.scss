@@ -26,7 +26,7 @@
       }
     }
     & > div:nth-child(3) {
-      #rc-editable-input-1, #rc-editable-input-2, #rc-editable-input-3, #rc-editable-input-4, #rc-editable-input-5{
+      &> div>div>input{
         box-shadow: unset !important;
         border: 1px solid #d4dae3 !important;
         border-radius: 2px !important;
@@ -55,8 +55,8 @@
       }
     }
   }
-  // div为正方形，背景白色，边框为rgba(29, 33, 38, 0.4)，圆角2px，有一条对角线，对角线颜色为rgba(255, 255, 255, 0.3)，实现
 
+  // div为正方形，背景白色，边框为rgba(29, 33, 38, 0.4)，圆角2px，有一条对角线，对角线颜色为rgba(255, 255, 255, 0.3)，实现
   .square {
     width: 16px;
     height: 16px;

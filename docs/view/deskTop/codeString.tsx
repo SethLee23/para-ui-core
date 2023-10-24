@@ -1,10 +1,6 @@
-/**
- * @author linhd
- * @date 2022/6/28 5:45 PM
- * @description 文件夹
- */
 export const basicDeskTop = `
 import Desktop from '@para-ui/core/Desktop';
+import {ToObject} from "@paraview/lib";
 
 const [data, setData] = useState<any[]>([]);
 const [sort, setSort] = useState(ToObject(localStorage.getItem('testsort'), {}));
@@ -24,7 +20,9 @@ const onSort = (sort: any) => {
     setSort(sort);
 }
 
-<div style={{height: '600px', overflowY: 'auto', overflowX: 'hidden'}}>
+return(
+<>
+    <div style={{height: '600px', overflowY: 'auto', overflowX: 'hidden'}}>
     <Desktop data={data} onSort={onSort} sort={sort} />
-</div>
-`;
+    </div>
+</>)`

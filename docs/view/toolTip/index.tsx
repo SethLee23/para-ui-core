@@ -23,18 +23,18 @@ const ParaTooltip: FunctionComponent = () => {
       >
         代码演示
       </Title>
-      <CodeBox code={basicTooltip} title={'基本'} description={'最简单的用法。'}>
+      <CodeBox components={{Badge,Faq,Tooltip,Button}} code={basicTooltip} title={'基本'} description={'最简单的用法。'}>
         <Tooltip title='文字提示'>
           <span>鼠标移入显示</span>
         </Tooltip>
       </CodeBox>
-        <CodeBox code={disableTooltip} title={'禁用原因提示'} description={'禁用状态下，需要告知禁用原因时。'}>
+        <CodeBox components={{Badge,Faq,Tooltip,Button}} code={disableTooltip} title={'禁用原因提示'} description={'禁用状态下，需要告知禁用原因时。'}>
         <Tooltip title='禁用原因提示' disabled>
           <span>禁用原因提示</span>
         </Tooltip>
       </CodeBox>
 
-      <CodeBox code={tooltipPlacement} title={'位置'} description={'位置有12个方向。'}>
+      <CodeBox components={{Badge,Faq,Tooltip,Button}} code={tooltipPlacement} title={'位置'} description={'位置有12个方向。'}>
         <div className='demo'>
           <div style={{ marginLeft: buttonWidth, whiteSpace: 'nowrap' }}>
             <Tooltip placement='topLeft' title={text}>
@@ -82,7 +82,7 @@ const ParaTooltip: FunctionComponent = () => {
           </div>
         </div>
       </CodeBox>
-      <CodeBox code={tooltipFollowCursor} title={'跟随光标'} description={'跟随光标移动。'}>
+      <CodeBox components={{Badge,Faq,Tooltip,Button}} code={tooltipFollowCursor} title={'跟随光标'} description={'跟随光标移动。'}>
         <Tooltip title='文字提示' followCursor={true}>
           <div
             style={{ width: '200px', height: '100px', backgroundColor: 'rgb(248, 249, 251)' }}

@@ -32,6 +32,7 @@ const ParaDragVerify: FunctionComponent = () => {
         <div className={'paraui-drag-verify-demo'}>
             <Title name={'滑块校验'}>代码演示</Title>
             <CodeBox
+                components={{DragVerify,Get}}
                 code={basicDragVerify}
                 title={'基本'}
                 description={'基本。'}

@@ -28,9 +28,15 @@ const clickItem = (item: listOptions) => {
     console.log(item)
 }
 
-<div style={{width: '100%'}}>
-    <Breadcrumbs list={list} isBack={true} onClickItem={clickItem} />
-</div>
+return(
+    <>
+        <div style={{width: '100%'}}>
+            <Breadcrumbs list={list} isBack={true} onClickItem={clickItem} />
+        </div>
+    </>
+)
+
+
 `;
 
 export const numBreadcrumbs = `
@@ -58,9 +64,13 @@ const clickItem = (item: listOptions) => {
     console.log(item)
 }
 
-<div style={{width: '100%'}}>
-    <Breadcrumbs list={list} minNum={0} isBack={true} onClickItem={clickItem} />
-</div>
+return(
+    <>
+        <div style={{width: '100%'}}>
+        <Breadcrumbs list={list} minNum={0} isBack={true} onClickItem={clickItem} />
+        </div>
+    </>
+)
 `;
 
 export const separatorIconBreadcrumbs = `
@@ -100,14 +110,20 @@ const clickItem = (item: listOptions) => {
     console.log(item)
 }
 
-<div className="para-breadcrumbs-item-btn">
-    <Button variant="outlined" onClick={clickBtn('/')}>/</Button>
-    <Button variant="outlined" onClick={clickBtn('>')}>{'>'}</Button>
-    <Button variant="outlined" onClick={clickBtn('-')}>-</Button>
-</div>
-<div style={{width: '100%'}}>
-    <Breadcrumbs list={list} separator={separator} isBack={true} onClickItem={clickItem} />
-</div>
+return(
+    <>
+        <div className="para-breadcrumbs-item-btn">
+            <Button variant="outlined" onClick={clickBtn('/')}>/</Button>
+            <Button variant="outlined" onClick={clickBtn('>')}>{'>'}</Button>
+            <Button variant="outlined" onClick={clickBtn('-')}>-</Button>
+        </div>
+        <div style={{width: '100%'}}>
+            <Breadcrumbs list={list} separator={separator} isBack={true} onClickItem={clickItem} />
+        </div>
+    </>
+)
+
+
 `;
 
 export const shrinkBreadcrumbs = `
@@ -135,9 +151,15 @@ const clickItem = (item: listOptions) => {
     console.log(item)
 }
 
-<div style={{width: '100%'}}>
-    <Breadcrumbs list={list} isShrink={false} isBack={true} onClickItem={clickItem} />
-</div>
+return(
+    <>
+        <div style={{width: '100%'}}>
+            <Breadcrumbs list={list} isShrink={false} isBack={true} onClickItem={clickItem} />
+        </div>
+    </>
+)
+
+
 `;
 
 export const widthBreadcrumbs = `
@@ -165,9 +187,15 @@ const clickItem = (item: listOptions) => {
     console.log(item)
 }
 
-<div style={{width: '100%'}}>
-    <Breadcrumbs list={list} isBack={true} maxWidth={'100px'} onClickItem={clickItem} />
-</div>
+return(
+    <>
+        <div style={{width: '100%'}}>
+            <Breadcrumbs list={list} isBack={true} maxWidth={'100px'} onClickItem={clickItem} />
+        </div>
+    </>
+)
+
+
 `;
 
 export const disabledBreadcrumbs = `
@@ -196,9 +224,15 @@ const clickItem = (item: listOptions) => {
     console.log(item)
 }
 
-<div style={{width: '100%'}}>
-    <Breadcrumbs list={list} isBack={true} onClickItem={clickItem} />
-</div>
+return(
+    <>
+        <div style={{width: '100%'}}>
+             <Breadcrumbs list={list} isBack={true} onClickItem={clickItem} />
+        </div>
+    </>
+)
+
+
 `;
 
 export const backBreadcrumbs = `
@@ -227,17 +261,21 @@ const clickItem = (item: listOptions) => {
     console.log(item)
 }
 
-<div style={{width: '100%'}}>
-    <Breadcrumbs
-        list={list}
-        isBack={true}
-        onClickItem={clickItem}
-        backRender={(
-            <>
-                <ArrowLeft />
-                <span>返回上级</span>
-            </>
-        )}
-    />
-</div>
+return(
+    <>
+        <div style={{width: '100%'}}>
+            <Breadcrumbs
+                list={list}
+                isBack={true}
+                onClickItem={clickItem}
+                 backRender={(
+                    <>
+                        <ArrowLeft />
+                        <span>返回上级</span>
+                    </>
+                )}
+            />
+        </div>
+    </>
+)
 `;

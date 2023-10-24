@@ -31,7 +31,6 @@ import AutoTips from "../AutoTips";
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 import localeJson from "./lang";
 import { $prefixCls } from "../GlobalContext/constant";
-import Checkbox from "../Checkbox";
 
 //默认分页信息
 const defaultPageSize = { page: 1, size: 10 };
@@ -86,10 +85,12 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>(
       paramsCallback,
       titleRender,
       emptyProps,
+      emptyClassName,
       notFoundContent,
       wrapperClassName,
       wrapperStyle,
       showLoading = true,
+      loadingNode,
       onLoadedKey,
       tipMaxWidth = 500,
     } = props;
@@ -155,7 +156,9 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>(
         //加载更多节点
         return (
           <span className={`${$prefixCls}-tree-title-wrapper`} title={""}>
-            <AutoTips placement="top-start" tipMaxWidth={tipMaxWidth}>{nodeData.title}</AutoTips>
+            <AutoTips placement="top-start" tipMaxWidth={tipMaxWidth}>
+              {nodeData.title}
+            </AutoTips>
           </span>
         );
       }
@@ -675,7 +678,8 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>(
       <div
         className={clsx(
           `${$prefixCls}-tree ${$prefixCls}-tree-empty`,
-          className
+          className,
+          emptyClassName
         )}
         style={props.style}
       >
@@ -689,7 +693,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>(
         firstRender.current = false;
         return null;
       } else if (!treeData?.length) {
-        return renderEmpty;
+        return !loading ? renderEmpty : null;
       }
 
       let tCheckedKeys: ICheckedKeys = inCheckedKeys;
@@ -770,7 +774,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>(
           style={wrapperStyle}
         >
           {treeMemo}
-          {loading && <Loading />}
+          {loading && (loadingNode||<Loading />)}
         </div>
         {renderOperateBar()}
       </>

@@ -42,6 +42,7 @@ const ParaTransfer: FunctionComponent = () => {
         <div className={'paraui-transfer-demo'}>
             <Title name={'穿梭框'}>代码演示</Title>
             <CodeBox
+                components={{Transfer,useState,Help,Popover,Math}}
                 code={basicTransfer}
                 title={'基本'}
                 description={<div>
@@ -58,6 +59,7 @@ const ParaTransfer: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={colorTransfer}
+                components={{Transfer,useState,Help,Popover,Math}}
                 title={'带颜色条'}
                 description={
                     <div>
@@ -74,6 +76,7 @@ const ParaTransfer: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={helpTransfer}
+                components={{Transfer,useState,Help,Popover,Math}}
                 title={'带右侧内容'}
                 description={
                     <div>
@@ -91,6 +94,7 @@ const ParaTransfer: FunctionComponent = () => {
                                     <div style={{width: '60px', height: '60px'}}></div>
                                 )}
                                 placement={'bottomLeft'}
+                                trigger={"hover"}
                                 getPopupContainer={() => document.body}
                             >
                                 <span className="help-box" onClick={(e: any) => {

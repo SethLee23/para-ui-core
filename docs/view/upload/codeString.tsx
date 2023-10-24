@@ -11,13 +11,17 @@ const onChange = (files: UploadFile[]) => {
     console.log('onChange:::', files);
 };
 
-<Upload
-    name={'file'}
-    action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
-    onChange={onChange}
->
-    点击上传
-</Upload>
+return(
+    <>
+        <Upload
+        name={'file'}
+        action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+        onChange={onChange}
+        >
+        点击上传
+        </Upload>
+    </>
+)
 `;
 
 export const imageUpload = `
@@ -40,13 +44,17 @@ const onChange = (files: UploadFile[]) => {
     console.log('onChange:::', files);
 };
 
-<ImageUpload
-    action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
-    defaultFileList={defaultImageList}
-    onChange={onChange}
->
-    上传图片
-</ImageUpload>
+return(
+    <>
+        <ImageUpload
+        action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+        defaultFileList={defaultImageList}
+        onChange={onChange}
+        >
+        上传图片
+        </ImageUpload>
+    </>
+)
 `;
 
 export const updateAvatar = `
@@ -59,18 +67,22 @@ const onChange = (files: UploadFile[]) => {
     console.log('onChange:::', files);
 };
 
-<ImageUpload
-    defaultImage={{
-        imageUrl: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
-        imageName: 'avatar'
-    }}
-    showUploadList={false}
-    stash={true}
-    beforeUpload={(file) => false}
-    onChange={onChange}
->
-    更换头像
-</ImageUpload>
+return(
+    <>
+        <ImageUpload
+            defaultImage={{
+                imageUrl: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+                imageName: 'avatar'
+            }}
+            showUploadList={false}
+            stash={true}
+            beforeUpload={(file) => false}
+            onChange={onChange}
+            >
+            更换头像
+        </ImageUpload>
+    </>
+)
 `;
 
 
@@ -84,33 +96,37 @@ const onChange = (files: UploadFile[]) => {
     console.log('onChange:::', files);
 };
 
-// 1. 基本用法
-<ImgCrop rotate>
-    <ImageUpload
-        showUploadList={false}
-        stash={true}
-        beforeUpload={(file) => false}
-        onChange={onChange}
-    >
-        裁切图片
-    </ImageUpload>
-</ImgCrop>
+return(
+    <>
+        <p style={{marginBottom: 10}}> 1. 基本用法 </p>
+        <ImgCrop rotate>
+            <ImageUpload
+                showUploadList={false}
+                stash={true}
+                beforeUpload={(file) => false}
+                onChange={onChange}
+            >
+                裁切图片
+            </ImageUpload>
+        </ImgCrop>
 
-// 2. 无限制拖动与指定裁剪大小
-<ImgCrop rotate
-         minZoom={0}
-         cropperProps={{restrictPosition: false}}
-         fixedCropSize={{width: 120, height: 120}}
->
-    <ImageUpload
-        showUploadList={false}
-        stash={true}
-        beforeUpload={(file) => false}
-        onChange={onChange}
-    >
-        裁切图片
-    </ImageUpload>
-</ImgCrop>
+        <p style={{marginBottom: 10}}> 2. 无限制拖动与指定裁剪大小</p>
+        <ImgCrop rotate
+                minZoom={0}
+                cropperProps={{restrictPosition: false}}
+                fixedCropSize={{width: 120, height: 120}}
+        >
+            <ImageUpload
+                showUploadList={false}
+                stash={true}
+                beforeUpload={(file) => false}
+                onChange={onChange}
+            >
+                裁切图片
+            </ImageUpload>
+        </ImgCrop>
+    </>
+)
 `;
 
 export const alreadyUploadList = `
@@ -137,13 +153,17 @@ const onChange = (files: UploadFile[]) => {
     console.log('onChange:::', files);
 };
 
-<Upload
-    action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
-    defaultFileList={defaultFileList}
-    onChange={onChange}
->
-    上传文件
-</Upload>
+return(
+    <>
+        <Upload
+        action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+        defaultFileList={defaultFileList}
+        onChange={onChange}
+        >
+        上传文件
+        </Upload>
+    </>
+)
 `;
 
 export const controlUpload = `
@@ -159,22 +179,30 @@ const onChange = (files: UploadFile[]) => {
    setFileList(files);
 };
 
-<Upload
-    action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
-    fileList={fileList}
-    maxCount={3}
-    onChange={onChange}
->
-    上传文件
-</Upload>
+return(
+    <>
+        <Upload
+        action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+        fileList={fileList}
+        maxCount={3}
+        onChange={onChange}
+        >
+        上传文件
+        </Upload>
+    </>
+)
 `;
 
 export const directoryUpload = `
 import Upload from '@para-ui/core/Upload';
 
-<Upload action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'} directory>
-    上传文件夹
-</Upload>
+return(
+    <>
+        <Upload action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'} directory>
+        上传文件夹
+        </Upload>
+    </>
+)
 `;
 
 export const manualUpload = `
@@ -209,22 +237,26 @@ const handleUpload = async () => {
     Message.success('upload successfully');
 };
 
-<Upload
-    stash={true}
-    fileList={manualFileList}
-    beforeUpload={(file: any) => false}
-    onChange={onChange}
->
-    手动上传
-</Upload>
-<Button
-    onClick={handleUpload}
-    disabled={manualFileList.length === 0}
-    loading={uploading}
-    style={{marginTop: 16}}
->
-    {uploading ? 'Uploading' : 'Start Upload'}
-</Button>
+return(
+    <>
+        <Upload
+        stash={true}
+        fileList={manualFileList}
+        beforeUpload={(file: any) => false}
+        onChange={onChange}
+        >
+            手动上传
+        </Upload>
+        <Button
+            onClick={handleUpload}
+            disabled={manualFileList.length === 0}
+            loading={uploading}
+            style={{marginTop: 16}}
+        >
+            {uploading ? 'Uploading' : 'Start Upload'}
+        </Button>
+    </>
+)
 `;
 
 export const dragUpload = `
@@ -253,13 +285,17 @@ const onChange = (files: UploadFile[]) => {
    console.log('onChange:::', files);
 };
 
-<Dragger
-    action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
-    multiple={true}
-    name={'file'}
-    defaultFileList={defaultFileList}
-    onChange={onChange}
-/>
+return(
+    <>
+        <Dragger
+        action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+        multiple={true}
+        name={'file'}
+        defaultFileList={defaultFileList}
+        onChange={onChange}
+        />
+    </>
+)
 `;
 
 

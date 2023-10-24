@@ -34,6 +34,7 @@ const ParaDeskTop: FunctionComponent = () => {
         <div className={'paraui-desk-top-demo'}>
             <Title name={'文件夹'}>代码演示</Title>
             <CodeBox
+                components={{Desktop,useState,ToObject,useEffect}}
                 code={basicDeskTop}
                 title={'基本'}
                 description={'基本。'}

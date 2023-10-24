@@ -22,6 +22,7 @@ const ParaCollapseBox: FunctionComponent = () => {
             <Title name={'折叠容器'}>代码演示</Title>
             <CodeBox
                 code={basicCollapseBox}
+                components={{Button,CollapseBox,useState}}
                 title={'折叠容器'}
                 description={'折叠容器,具有下拉收起过度动画的容器'}
             >

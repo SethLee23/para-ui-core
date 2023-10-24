@@ -51,7 +51,7 @@ const ParaEditor: FunctionComponent = () => {
 
     return <>
         <Title name={'富文本编辑器'}>代码演示</Title>
-        <CodeBox code={controltEditor} title={'基本（受控）'} description={'受控组件的方式调用(请传入server地址，否则视频和图片插入可能会报错)'}>
+        <CodeBox components={{TextEditor,useState,useRef,useEffect}} code={controltEditor} title={'基本（受控）'} description={'受控组件的方式调用(请传入server地址，否则视频和图片插入可能会报错)'}>
             <TextEditor
                 label="富文本编辑器"
                 value={value}
@@ -60,7 +60,7 @@ const ParaEditor: FunctionComponent = () => {
                 onChange={handleChange}
             />
         </CodeBox>
-        <CodeBox code={unControltEditor} title={'基本（非受控）'} description={'非受控组件的方式调用（请传入server地址，否则视频和图片插入可能会报错）'}>
+        <CodeBox components={{TextEditor,useState,useRef,useEffect}}  code={unControltEditor} title={'基本（非受控）'} description={'非受控组件的方式调用（请传入server地址，否则视频和图片插入可能会报错）'}>
             <TextEditor
                 label="富文本编辑器"
                 defaultValue={value}
@@ -69,7 +69,7 @@ const ParaEditor: FunctionComponent = () => {
                 max={1000}
             />
         </CodeBox>
-        <CodeBox code={excludeControltEditor} title={'基本（非受控）'} description={'排除视频上传和图片上传功能'}>
+        <CodeBox components={{TextEditor,useState,useRef,useEffect}}  code={excludeControltEditor} title={'基本（非受控）'} description={'排除视频上传和图片上传功能'}>
             <TextEditor
                 label="富文本编辑器"
                 defaultValue={value}
@@ -79,7 +79,7 @@ const ParaEditor: FunctionComponent = () => {
                 max={1000}
             />
         </CodeBox>
-        <CodeBox code={uploadImgEditor}
+        <CodeBox  components={{TextEditor,useState,useRef,useEffect}} code={uploadImgEditor}
             title={'图片和视频上传相关配置'}
             description={<>
                 <p>插入图片和视频相关配置较为繁琐，组件内置默认超过2M图片以下转为Base64格式，超过2M则上传到服务器，

@@ -38,19 +38,19 @@ const ParaStepper: FunctionComponent = () => {
     return (
         <div className={'paraui-stepper-demo'}>
             <Title name={'步骤条'}>代码演示</Title>
-            <CodeBox code={basicStepper} title={'基本'} description={'数字步骤条'}>
+            <CodeBox components={{Stepper,Accelerate,Unlock,StopCircle}}code={basicStepper} title={'基本'} description={'数字步骤条'}>
                 <Stepper  steps={steps} activeStep={0}/>
             </CodeBox>
-            <CodeBox code={stepperWithIcon} title={'带图标的步骤条'} description={'图标步骤条'}>
-                <Stepper steps={stepsWithIcon} current={1}/>
+            <CodeBox components={{Stepper,Accelerate,Unlock,StopCircle}}  code={stepperWithIcon} title={'带图标的步骤条'} description={'图标步骤条'}>
+                 <Stepper steps={stepsWithIcon} current={1}/>
             </CodeBox>
-            <CodeBox code={errWithIcon} title={'带失败状态的步骤条'} description={'失败状态的步骤条'}>
+            <CodeBox components={{Stepper,Accelerate,Unlock,StopCircle}}  code={errWithIcon} title={'带失败状态的步骤条'} description={'失败状态的步骤条'}>
                 <Stepper errorStep={1} steps={stepsWithIcon} current={1}/>
             </CodeBox>
-            <CodeBox code={descIcon} title={'带描述的步骤条'} description={'有描述的步骤条'}>
+            <CodeBox components={{Stepper,Accelerate,Unlock,StopCircle}}   code={descIcon} title={'带描述的步骤条'} description={'有描述的步骤条'}>
                 <Stepper  steps={descData} current={1}/>
             </CodeBox>
-            <CodeBox code={changeStepper} title={'步骤切换'} description={'通常配合内容及按钮使用，表示一个流程的处理进度。'}>
+            <CodeBox components={{Stepper,Accelerate,Unlock,StopCircle,Button}} code={changeStepper} title={'步骤切换'} description={'通常配合内容及按钮使用，表示一个流程的处理进度。'}>
                 <Stepper steps={steps} current={activeStep}/>
                 <br/>
                 <Stepper steps={stepsWithIcon} current={activeStep}/>

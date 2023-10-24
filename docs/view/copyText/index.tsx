@@ -12,6 +12,7 @@ const ParaAutoBox: FunctionComponent = () => {
         <div className={'paraui-copy-text-demo'}>
             <Title name={'复制文本'}>代码演示</Title>
             <CodeBox
+                components={{CopyText}}
                 code={basicCopyText}
                 title={'基本'}
                 description={'基本。'}

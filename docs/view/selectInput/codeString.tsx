@@ -32,88 +32,92 @@ const list1: any[] = [
     },
 ];
 
-<div className="paraui-select-input-demo-item">
-    <h3>单选</h3>
-    <SelectInput
-        label="下拉输入(超出不换行)(输入框在里)"
-        placeholder="请选择"
-        list={list1}
-        value={valueRadio1}
-        onChange={changeRadio1}
-        overLine={false}
-        searchModel={"outside"}
-    />
-    <SelectInput
-        label="下拉输入(超出换行)(输入框在里)"
-        placeholder="请选择"
-        list={list1}
-        value={valueRadio1}
-        onChange={changeRadio1}
-        overLine={true}
-        searchModel={"outside"}
-    />
-    <SelectInput
-        label="下拉输入(超出不换行)(输入框在外)"
-        placeholder="请选择"
-        list={list1}
-        value={valueRadio1}
-        onChange={changeRadio1}
-        overLine={false}
-        searchModel={"inside"}
-    />
-    <SelectInput
-        label="下拉输入(超出换行)(输入框在外)"
-        placeholder="请选择"
-        list={list1}
-        value={valueRadio1}
-        onChange={changeRadio1}
-        overLine={true}
-        searchModel={"inside"}
-    />
-</div>
-<div className="paraui-select-input-demo-item">
-    <h3>多选</h3>
-    <SelectInput
-        label="下拉输入(超出不换行)(输入框在里)(无效的overLine参数)"
-        placeholder="请选择"
-        list={list1}
-        value={valueCheck1}
-        onChange={changeCheck1}
-        multiple={true}
-        overLine={false}
-        searchModel={"outside"}
-    />
-    <SelectInput
-        label="下拉输入(超出换行)(输入框在里)"
-        placeholder="请选择"
-        list={list1}
-        value={valueCheck1}
-        onChange={changeCheck1}
-        multiple={true}
-        overLine={true}
-        searchModel={"outside"}
-    />
-    <SelectInput
-        label="下拉输入(超出不换行)(输入框在外)"
-        placeholder="请选择"
-        list={list1}
-        value={valueCheck1}
-        onChange={changeCheck1}
-        multiple={true}
-        overLine={false}
-        searchModel={"inside"}
-    />
-    <SelectInput
-        label="下拉输入(超出换行)(输入框在外)"
-        placeholder="请选择"
-        list={list1}
-        value={valueCheck1}
-        onChange={changeCheck1}
-        multiple={true}
-        overLine={true}
-        searchModel={"inside"}
-    />
-</div>
+return(
+    <>
+        <div className="paraui-select-input-demo-item">
+            <h3>单选</h3>
+            <SelectInput
+                label="下拉输入(超出不换行)(输入框在里)"
+                placeholder="请选择"
+                list={list1}
+                value={valueRadio1}
+                onChange={changeRadio1}
+                overLine={false}
+                searchModel={"outside"}
+            />
+            <SelectInput
+                label="下拉输入(超出换行)(输入框在里)"
+                placeholder="请选择"
+                list={list1}
+                value={valueRadio1}
+                onChange={changeRadio1}
+                overLine={true}
+                searchModel={"outside"}
+            />
+            <SelectInput
+                label="下拉输入(超出不换行)(输入框在外)"
+                placeholder="请选择"
+                list={list1}
+                value={valueRadio1}
+                onChange={changeRadio1}
+                overLine={false}
+                searchModel={"inside"}
+            />
+            <SelectInput
+                label="下拉输入(超出换行)(输入框在外)"
+                placeholder="请选择"
+                list={list1}
+                value={valueRadio1}
+                onChange={changeRadio1}
+                overLine={true}
+                searchModel={"inside"}
+            />
+        </div>
+        <div className="paraui-select-input-demo-item">
+            <h3>多选</h3>
+            <SelectInput
+                label="下拉输入(超出不换行)(输入框在里)(无效的overLine参数)"
+                placeholder="请选择"
+                list={list1}
+                value={valueCheck1}
+                onChange={changeCheck1}
+                multiple={true}
+                overLine={false}
+                searchModel={"outside"}
+            />
+            <SelectInput
+                label="下拉输入(超出换行)(输入框在里)"
+                placeholder="请选择"
+                list={list1}
+                value={valueCheck1}
+                onChange={changeCheck1}
+                multiple={true}
+                overLine={true}
+                searchModel={"outside"}
+            />
+            <SelectInput
+                label="下拉输入(超出不换行)(输入框在外)"
+                placeholder="请选择"
+                list={list1}
+                value={valueCheck1}
+                onChange={changeCheck1}
+                multiple={true}
+                overLine={false}
+                searchModel={"inside"}
+            />
+            <SelectInput
+                label="下拉输入(超出换行)(输入框在外)"
+                placeholder="请选择"
+                list={list1}
+                value={valueCheck1}
+                onChange={changeCheck1}
+                multiple={true}
+                overLine={true}
+                searchModel={"inside"}
+            />
+        </div>
+    </>
+)
 `;
 
 export const inputSelectInput = `
@@ -130,25 +134,29 @@ const changeCheck1 = (val: any, e: any) => {
     setValueCheck1(val);
 }
 
-<div className="paraui-select-input-demo-item">
-    <h3>单选</h3>
-    <SelectInput
-        label="下拉输入"
-        placeholder="请选择"
-        value={valueRadio1}
-        onChange={changeRadio1}
-        showSelect={false}
-    />
-</div>
-<div className="paraui-select-input-demo-item">
-    <h3>多选</h3>
-    <SelectInput
-        label="下拉输入"
-        placeholder="请选择"
-        value={valueCheck1}
-        onChange={changeCheck1}
-        multiple={true}
-        showSelect={false}
-    />
-</div>
+return(
+    <>
+        <div className="paraui-select-input-demo-item">
+        <h3>单选</h3>
+        <SelectInput
+            label="下拉输入"
+            placeholder="请选择"
+            value={valueRadio1}
+            onChange={changeRadio1}
+            showSelect={false}
+        />
+        </div>
+        <div className="paraui-select-input-demo-item">
+            <h3>多选</h3>
+            <SelectInput
+                label="下拉输入"
+                placeholder="请选择"
+                value={valueCheck1}
+                onChange={changeCheck1}
+                multiple={true}
+                showSelect={false}
+            />
+        </div>
+    </>
+)
 `;
