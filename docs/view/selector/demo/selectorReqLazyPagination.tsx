@@ -178,6 +178,7 @@ const SelectorReqLazyPagination: FunctionComponent = () => {
         <CodeBox
             code={SelectorReqLazyPaginationDemo}
             title={'远程数据懒加载分页'}
+            components={{Confirm,ToggleButtonGroup,useState,Selector,Delay}}
             description={
                 <div>
                     <p>1. 远程数据懒加载必须传入 isLazy=true 来告诉组件是懒加载。</p>

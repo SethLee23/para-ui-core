@@ -16,17 +16,19 @@
     "build:umd": "webpack --config=./config/webpack.umd.config.js",
     "npm:publish": "./publish.sh",
     "test": "jest",
-    "test:hnj": "jest __tests__/component/Transfer/Transfer.test.tsx",
+    "test:hnj": "jest __tests__/component/Tree/OperateBar.test.tsx",
     "coverage": "jest --coverage",
     "prepare": "npx husky install"
   },
   "dependencies": {
+    "@monaco-editor/react": "^4.6.0",
     "@para-ui/core": "4.0.0-alpha",
     "@paraview/lib": "^2.0.3",
     "@wangeditor/editor": "^5.1.15",
     "@wangeditor/editor-for-react": "^1.0.5",
     "clsx": "1.1.1",
     "dayjs": "^1.11.3",
+    "prettier": "^2.6.0",
     "rc-cascader": "^3.8.0",
     "rc-collapse": "3.1.2",
     "rc-cropping": "1.0.1",
@@ -55,7 +57,8 @@
     "react-slick": "0.28.1",
     "react-sortablejs": "6.1.0",
     "react-transition-group": "4.4.2",
-    "sortablejs": "^1.15.0"
+    "sortablejs": "^1.15.0",
+    "sucrase": "^3.34.0"
   },
   "devDependencies": {
     "@para-ui/icons": "^4.0.0",
@@ -75,6 +78,7 @@
     "@swc/core": "^1.2.118",
     "@testing-library/jest-dom": "^5.11.4",
     "@testing-library/react": "^11.2.5",
+    "@types/babel__standalone": "^7.1.5",
     "@types/jest": "^29.5.1",
     "@types/react": "17.0.44",
     "@types/react-color": "^3.0.6",

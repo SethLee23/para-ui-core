@@ -8,8 +8,8 @@ import clsx from "clsx";
 import { $prefixCls } from "../GlobalContext/constant";
 import Error from "@para-ui/icons/CloseCircleF";
 import Success from "@para-ui/icons/CheckCircleF";
+import tinycolor from "tinycolor2";
 import "./index.scss";
-
 
 type iconType = "success" | "error"; //内置图标类型
 
@@ -25,11 +25,13 @@ export interface StatusProps {
   className?: string;
   /** style */
   style?: React.CSSProperties;
+  /** 自定义状态颜色 */
+  color?: string;
 }
 
 //状态
 export const Status: FC<StatusProps> = (props) => {
-  const { text, status = "info", icon, className, style } = props;
+  const { text, status = "info", icon, className, style, color } = props;
 
   //cls
   const makeCls = clsx(
@@ -44,9 +46,9 @@ export const Status: FC<StatusProps> = (props) => {
       if (typeof icon === "string") {
         switch (icon) {
           case "success":
-            return <Success  className={`status-icon-${icon}`} />;
+            return <Success className={`status-icon-${icon}`} />;
           case "error":
-            return <Error  className={`status-icon-${icon}`} />;
+            return <Error className={`status-icon-${icon}`} />;
           default:
             return null;
         }
@@ -61,7 +63,17 @@ export const Status: FC<StatusProps> = (props) => {
       {icon ? (
         <span className={`status-icon`}>{renderIcon()}</span>
       ) : (
-        <span className={`status-ink`} />
+        <div className={`status-ink`} style={{
+          backgroundColor: color
+          ? tinycolor(color).setAlpha(0.1).toRgbString()
+          : undefined,
+        }}>
+          <span className={'status-radius'} style={{
+                backgroundColor: color
+                ? color
+                : undefined,
+          }}></span>
+        </div>
       )}
       <span className={`status-text`}>{text}</span>
     </span>

@@ -1,8 +1,3 @@
-/**
- * @author linhd
- * @date 2022/2/14 2:04 PM
- * @description 级联选择器
- */
 export const basicCascader = `
 import Cascader from '@para-ui/core/Cascader';
 const addressOptions = [
@@ -64,13 +59,15 @@ const addressOptions = [
     setValue(value);
   };
 
-<Cascader
-  value={value}
-  options={addressOptions}
-  onChange={onChange}
-></Cascader>
-`;
-
+return(
+  <>
+    <Cascader
+      value={value}
+      options={addressOptions}
+      onChange={onChange}
+    ></Cascader>
+  </>
+)`
 export const titleCascader = `
 import Cascader from '@para-ui/core/Cascader';
 
@@ -131,12 +128,14 @@ const addressOptions = [
   const [defaultValue, setDefaultValue] = useState<(string | number)[]>(["fj", "fuzhou", "mawei"]);
 
 
-<Cascader
-  options={addressOptions}
-  optionsTitle={['省','市','区']}
-></Cascader>
-`;
-
+return(
+  <>
+    <Cascader
+      options={addressOptions}
+      optionsTitle={['省','市','区']}
+    ></Cascader>
+  </>
+)`
 export const valueCascader = `
 import Cascader from '@para-ui/core/Cascader';
 
@@ -197,15 +196,17 @@ const addressOptions = [
   const [defaultValue, setDefaultValue] = useState<(string | number)[]>(["fj", "fuzhou", "mawei"]);
 
 
-<Cascader
-  value={value}
-  options={addressOptions}
-  onChange={(val: React.SetStateAction<(string | number)[]>) => {
-    setDefaultValue(val)
-  }}
-></Cascader>
-`;
-
+return(
+  <>
+    <Cascader
+      value={defaultValue}
+      options={addressOptions}
+      onChange={(val: React.SetStateAction<(string | number)[]>) => {
+        setDefaultValue(val)
+      }}
+    ></Cascader>
+  </>
+)`
 export const customJoinCascader = `
 import Cascader from '@para-ui/core/Cascader';
 import Alipay from "@para-ui/icons/Alipay";
@@ -251,13 +252,15 @@ const data = [
 const onChange = (value: (string | number)[]) => {
     setValue(value);
 };
-<Cascader
-options={addressOptions}
-expandJoin=','
-expandIcon={<Alipay/>}
-/>
-`;
-
+return(
+  <>
+    <Cascader
+    options={addressOptions}
+    expandJoin=','
+    expandIcon={<Alipay/>}
+    />
+  </>
+)`
 export const disabledCascader = `
 import Cascader from '@para-ui/core/Cascader';
 
@@ -320,13 +323,18 @@ const addressOptions = [
     setValue(value);
   };
 
-<Cascader
-  disabled
-  options={addressOptions}
-></Cascader>
-`;
-
+return(
+  <>
+    <Cascader
+      disabled
+      options={addressOptions}
+    ></Cascader>
+  </>
+)`
 export const loadingCascader = `import Cascader from '@para-ui/core/Cascader';
+
+const [value, setValue] = useState<(string | number)[]>([]);
+const [loading, setLoading] = useState(true);
 
 const addressOptions = [
     {
@@ -382,27 +390,29 @@ const addressOptions = [
     },
   ];
 
-  const [value, setValue] = useState<(string | number)[]>([]);
-  const [loading, setLoading] = useState(true);
-  setTimeout(() => {
-    setLoading(false);
-  }, 2000);
   const onChange = (value: (string | number)[]) => {
     setValue(value);
   };
 
-  <Cascader
-  value={value}
-  options={addressOptions}
-  loading={loading}
-  onChange={onChange}
-  >
-  </Cascader>
-`;
-
+  return(
+  <>
+    <Cascader
+      value={value}
+      options={addressOptions}
+      loading={loading}
+      onChange={onChange}
+      >
+      </Cascader>
+  </>
+)`
 export const triggerCascader = `
 import Cascader from '@para-ui/core/Cascader';
 
+const [value, setValue] = useState<(string | number)[]>([]);
+const onChange = (value: (string | number)[]) => {
+  setValue(value);
+};
+
 const addressOptions = [
     {
       label: "福建",
@@ -457,20 +467,17 @@ const addressOptions = [
     },
   ];
 
-  const [value, setValue] = useState<(string | number)[]>([]);
-  const onChange = (value: (string | number)[]) => {
-    setValue(value);
-  };
 
-<Cascader
-  options={addressOptions}
-  expandTrigger='hover'
-></Cascader>
-`;
-
+return(
+  <>
+    <Cascader
+      options={addressOptions}
+      expandTrigger='hover'
+    ></Cascader>
+  </>
+)`
 export const downChangeCascader = `
 import Cascader from '@para-ui/core/Cascader';
-import LoadingOutlined from "@para-ui/icons/LoadingF";
 
 const addressOptions = [
     {
@@ -532,36 +539,17 @@ const addressOptions = [
     setValue(value);
   };
 
-  const loadData = (selectedOptions: string | any[]) => {
-    const targetOption = selectedOptions[selectedOptions.length - 1];
-    targetOption.loading = true;
-    // 动态加载下级数据
-    setTimeout(() => {
-      targetOption.loading = false;
-      targetOption.children = [
-        {
-          label:'动态加载1',
-          value: "dynamic1",
-          isLeaf: false,
-        },
-        {
-          label: '动态加载2',
-          value: "dynamic2",
-        },
-      ];
-      setOptions([...options]);
-    }, 500);
-  };
 
-<Cascader
-  value={value}
-  options={options}
-  loadingIcon={<LoadingOutlined/>}
-  loadData={loadData}
-  onChange={onChange}
-></Cascader>
-`;
-
+return(
+  <>
+    <Cascader
+      value={value}
+      changeOnSelect
+      options={options}
+      onChange={onChange}
+    ></Cascader>
+  </>
+)`
 export const childrenCascader = `
 import Cascader from '@para-ui/core/Cascader';
 
@@ -570,7 +558,7 @@ const onChange = (value: (string | number)[]) => {
   setValue(value);
 };
 
-const data = [
+const addressOptions = [
     {
         'label': '福建',
         'value': 'fj',
@@ -609,7 +597,10 @@ const data = [
     }
 ];
 
-<Cascader options={addressOptions} onChange={onChange} value={value}>
-<div>这是我得自定义节点</div>
-</Cascader>
-`;
+return(
+  <>
+    <Cascader options={addressOptions} onChange={onChange} value={value}>
+    <div>这是我得自定义节点</div>
+    </Cascader>
+  </>
+)`

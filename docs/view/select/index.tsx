@@ -153,6 +153,7 @@ const ParaSelect: FunctionComponent = () => {
             <Title name={'下拉框'}>代码演示</Title>
             <CodeBox
                 code={basicSelect}
+                components={{Select,CloseIcon,ButtonGroup,useState,useEffect}}
                 title={'基本'}
                 description={'最简单的用法。'}
             >
@@ -350,6 +351,7 @@ const ParaSelect: FunctionComponent = () => {
                 </div>
             </CodeBox>
             <CodeBox
+                components={{Select,CloseIcon,ButtonGroup,useState,useEffect}}
                 code={searchSelect}
                 title={'搜索'}
                 description={'下拉框带搜索,默认搜索,通过label筛选。也可以通过fetchSuggestions参数自定义筛选,立即返回没有loading,延迟返回则会有loading状态。'}
@@ -419,6 +421,7 @@ const ParaSelect: FunctionComponent = () => {
             <CodeBox
                 code={customSelect}
                 title={'自定义'}
+                components={{Select,CloseIcon,ButtonGroup,useState,useEffect}}
                 description={
                     <div>
                         <p>1. 通过修改list，label属性下拉显示内容。</p>

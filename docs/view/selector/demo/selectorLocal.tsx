@@ -159,6 +159,7 @@ const SelectorLocal: FunctionComponent = () => {
 
     return (
         <CodeBox
+            components={{useState,Selector}}
             code={SelectorLocalDemo}
             title={'本地数据分级不分页'}
             description={

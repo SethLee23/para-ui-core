@@ -2,7 +2,7 @@ import React, {FunctionComponent, useState, useEffect, useRef, useMemo, useImper
 import Down from '@para-ui/icons/Down';
 import SearchIcon from '@para-ui/icons/Search';
 import CloseIcon from '@para-ui/icons/Close';
-import CloseCircle from "@para-ui/icons/CloseCircle";
+import CloseCircle from "@para-ui/icons/CloseCircleF";
 import Table from '../Table';
 import Tree, {DataNode} from '../Tree';
 import Button from "../Button";

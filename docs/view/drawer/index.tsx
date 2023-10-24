@@ -66,7 +66,7 @@ const ParaDrawer: FunctionComponent = () => {
     return (
         <div className={'paraui-drawer-demo'}>
             <Title name={'抽屉'} badge={<Badge content={'rc-drawer'} link={'https://www.npmjs.com/package/rc-drawer'} />}>代码演示</Title>
-            <CodeBox code={basicDrawer} title={'基础抽屉'} description={'基础抽屉，点击触发按钮抽屉从右滑出，点击遮罩区关闭。'}>
+            <CodeBox  components={{Button,Drawer,RadioGroup,Badge}} code={basicDrawer} title={'基础抽屉'} description={'基础抽屉，点击触发按钮抽屉从右滑出，点击遮罩区关闭。'}>
                 <Button onClick={showDrawer}>
                     Open
                 </Button>
@@ -80,7 +80,7 @@ const ParaDrawer: FunctionComponent = () => {
                     </section>
                 </Drawer>
             </CodeBox>
-            <CodeBox code={drawerWithTitle} title={'标题和额外操作'}
+            <CodeBox components={{Button,Drawer,RadioGroup,Badge}}  code={drawerWithTitle} title={'标题和额外操作'}
                 description={'带有标题和额外操作的抽屉。title 属性自定义标题，extra 属性可自定义右侧操作栏。'}>
                 <Button onClick={showDrawerWithTitle}>
                     Open
@@ -100,7 +100,7 @@ const ParaDrawer: FunctionComponent = () => {
                     </section>
                 </Drawer>
             </CodeBox>
-            <CodeBox code={drawerWithResize} title={'拖拽边线调整抽屉尺寸'}
+            <CodeBox components={{Button,Drawer,RadioGroup,Badge}} code={drawerWithResize} title={'拖拽边线调整抽屉尺寸'}
                 description={'鼠标悬浮在抽屉边线时可通过拖拽调整抽屉尺寸，不保存拖拽效果。'}>
                 <Button onClick={() => setResizeShow(true)}>
                     Open
@@ -120,7 +120,7 @@ const ParaDrawer: FunctionComponent = () => {
                     </section>
                 </Drawer>
             </CodeBox>
-            <CodeBox code={drawerRenderDom} title={'渲染在当前 DOM'}
+            <CodeBox components={{Button,Drawer,RadioGroup,Badge}} code={drawerRenderDom} title={'渲染在当前 DOM'}
                 description={'渲染在当前 dom 里。自定义容器，查看 getContainer。'}>
                 <section className="drawer-render-current-wrapper">
                     <Button onClick={() => setVdom(true)}>
@@ -144,7 +144,7 @@ const ParaDrawer: FunctionComponent = () => {
                     </Drawer>
                 </section>
             </CodeBox>
-            <CodeBox code={drawerMultiLevel} title={'多层抽屉'} description={'在抽屉内打开新的抽屉'}>
+            <CodeBox components={{Button,Drawer,RadioGroup,Badge}} code={drawerMultiLevel} title={'多层抽屉'} description={'在抽屉内打开新的抽屉'}>
                 <>
                     <Button onClick={showFirstDrawer}>
                         Open first drawer
@@ -170,7 +170,7 @@ const ParaDrawer: FunctionComponent = () => {
                     </Drawer>
                 </>
             </CodeBox>
-            <CodeBox code={drawerPlace} title={'自定义位置'} description={'自定义位置，点击触发按钮抽屉从相应的位置滑出，点击遮罩区关闭。'}>
+            <CodeBox components={{Button,Drawer,RadioGroup,Badge}} code={drawerPlace} title={'自定义位置'} description={'自定义位置，点击触发按钮抽屉从相应的位置滑出，点击遮罩区关闭。'}>
                 <RadioGroup
                     list={[
                         {

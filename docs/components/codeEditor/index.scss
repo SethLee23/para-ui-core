@@ -1,0 +1,23 @@
+.code-editor-box{
+  display: flex;
+  & > div {
+    flex: 1;
+  }
+  .decorationsOverviewRuler {
+    width: 4px !important;
+
+  }
+  .scrollbar  {
+    width: 4px !important;
+    border-radius: 4px;
+  }
+  .monaco-editor  {
+    // background-color: #f9f9f9;
+    & .margin {
+      // background-color: #f9f9f9;
+    }
+    .minimap-decorations-layer {
+      // background-color: #f9f9f9;
+    }
+  }
+}

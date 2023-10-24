@@ -96,41 +96,47 @@ const changeValue = (event: React.ChangeEvent<HTMLInputElement>) => {
     setValue(event.target.value);
 }
 
-<TextField
-    style={{marginBottom: '20px'}}
-    value={value}
-    onChange={changeValue}
-/>
-<PasswordRules
-    style={{width: '310px'}}
-    boxShadow={true}
-    config={config}
-    value={value?.trim()}
-/>
+return(
+    <>
+        <TextField
+            style={{marginBottom: '20px'}}
+            value={value}
+            onChange={changeValue}
+        />
+        <PasswordRules
+            style={{width: '310px'}}
+            boxShadow={true}
+            config={config}
+            value={value}
+        />
+    </>
+)
 
-.validator-label {
-    & > span {
-      display: inline-block;
-      padding: 0 2px;
-      background: rgba(171, 176, 185, 0.12);
-      border-radius: 1px;
-      margin-right: 2px;
-      color: rgba(46, 55, 67, 0.7);
-    
-      &:first-child {
-        margin-left: 2px;
-      }
-    
-      &.success-tips {
-        color: rgba(46, 55, 67, 0.7);
-      }
-    
-      &.error-tips {
-        background: rgba(235, 96, 84, 0.05);
-        color: rgba(235, 96, 84, 1);
-      }
-    }
-}
+
+
+// .validator-label {
+//     & > span {
+//       display: inline-block;
+//       padding: 0 2px;
+//       background: rgba(171, 176, 185, 0.12);
+//       border-radius: 1px;
+//       margin-right: 2px;
+//       color: rgba(46, 55, 67, 0.7);
+
+//       &:first-child {
+//         margin-left: 2px;
+//       }
+
+//       &.success-tips {
+//         color: rgba(46, 55, 67, 0.7);
+//       }
+
+//       &.error-tips {
+//         background: rgba(235, 96, 84, 0.05);
+//         color: rgba(235, 96, 84, 1);
+//       }
+//     }
+// }
 `;
 
 export const iconPasswordRules = `
@@ -169,41 +175,45 @@ const changeValue = (event: React.ChangeEvent<HTMLInputElement>) => {
     setValue(event.target.value);
 }
 
-<TextField
-    style={{marginBottom: '20px'}}
-    value={value}
-    onChange={changeValue}
-/>
-<PasswordRules
-    style={{width: '310px'}}
-    boxShadow={true}
-    config={config}
-    value={value?.trim()}
-/>
+return(
+    <>
+        <TextField
+            style={{marginBottom: '20px'}}
+            value={value}
+            onChange={changeValue}
+        />
+        <PasswordRules
+            style={{width: '310px'}}
+            boxShadow={true}
+            config={config}
+            value={value}
+        />
+    </>
+)
 
-.validator-label {
-    & > span {
-      display: inline-block;
-      padding: 0 2px;
-      background: rgba(171, 176, 185, 0.12);
-      border-radius: 1px;
-      margin-right: 2px;
-      color: rgba(46, 55, 67, 0.7);
-    
-      &:first-child {
-        margin-left: 2px;
-      }
-    
-      &.success-tips {
-        color: rgba(46, 55, 67, 0.7);
-      }
-    
-      &.error-tips {
-        background: rgba(235, 96, 84, 0.05);
-        color: rgba(235, 96, 84, 1);
-      }
-    }
-}
+// .validator-label {
+//     & > span {
+//       display: inline-block;
+//       padding: 0 2px;
+//       background: rgba(171, 176, 185, 0.12);
+//       border-radius: 1px;
+//       margin-right: 2px;
+//       color: rgba(46, 55, 67, 0.7);
+
+//       &:first-child {
+//         margin-left: 2px;
+//       }
+
+//       &.success-tips {
+//         color: rgba(46, 55, 67, 0.7);
+//       }
+
+//       &.error-tips {
+//         background: rgba(235, 96, 84, 0.05);
+//         color: rgba(235, 96, 84, 1);
+//       }
+//     }
+// }
 `;
 
 export const orderPasswordRules = `
@@ -299,39 +309,44 @@ const changeValue = (event: React.ChangeEvent<HTMLInputElement>) => {
     setValue(event.target.value);
 }
 
-<TextField
-    style={{marginBottom: '20px'}}
-    value={value}
-    onChange={changeValue}
-/>
-<PasswordRules
-    style={{width: '310px'}}
-    boxShadow={true}
-    config={config}
-    value={value?.trim()}
-/>
+return(
+    <>
+        <TextField
+        style={{marginBottom: '20px'}}
+        value={value}
+        onChange={changeValue}
+        />
+        <PasswordRules
+            style={{width: '310px'}}
+            boxShadow={true}
+            config={config}
+            value={value}
+        />
+    </>
+)
 
-.validator-label {
-    & > span {
-      display: inline-block;
-      padding: 0 2px;
-      background: rgba(171, 176, 185, 0.12);
-      border-radius: 1px;
-      margin-right: 2px;
-      color: rgba(46, 55, 67, 0.7);
-    
-      &:first-child {
-        margin-left: 2px;
-      }
-    
-      &.success-tips {
-        color: rgba(46, 55, 67, 0.7);
-      }
-    
-      &.error-tips {
-        background: rgba(235, 96, 84, 0.05);
-        color: rgba(235, 96, 84, 1);
-      }
-    }
-}
+
+// .validator-label {
+//     & > span {
+//       display: inline-block;
+//       padding: 0 2px;
+//       background: rgba(171, 176, 185, 0.12);
+//       border-radius: 1px;
+//       margin-right: 2px;
+//       color: rgba(46, 55, 67, 0.7);
+
+//       &:first-child {
+//         margin-left: 2px;
+//       }
+
+//       &.success-tips {
+//         color: rgba(46, 55, 67, 0.7);
+//       }
+
+//       &.error-tips {
+//         background: rgba(235, 96, 84, 0.05);
+//         color: rgba(235, 96, 84, 1);
+//       }
+//     }
+// }
 `;

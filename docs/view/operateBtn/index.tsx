@@ -117,11 +117,13 @@ const ParaOperateBtn: FunctionComponent = () => {
                 code={basicOperateBtn}
                 title={'基本'}
                 description={'表格操作按钮。'}
+                components={{OperateBtn,Delete,EditOutline,BlacklistAudit,Accelerate,useState}}
             >
                 <OperateBtn list={list} onClick={clickBtn} />
             </CodeBox>
             <CodeBox
                 code={clickOperateBtn}
+                components={{OperateBtn,Delete,EditOutline,BlacklistAudit,Accelerate,useState}}
                 title={'点击事件'}
                 description={
                     <>
@@ -133,6 +135,7 @@ const ParaOperateBtn: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={loadingOperateBtn}
+                components={{OperateBtn,Delete,EditOutline,BlacklistAudit,Accelerate,useState}}
                 title={'loading'}
                 description={
                     <>

@@ -43,6 +43,9 @@ export * from './ComboSelect';
 export { default as Container } from './Container';
 export * from './Container';
 
+export { default as CopyText } from './CopyText';
+export * from './CopyText';
+
 export { default as DatePicker } from './DatePicker';
 export * from './DatePicker';
 
@@ -210,4 +213,7 @@ export * from './Tree';
 
 export { default as Upload } from './Upload';
 export * from './Upload';
+
+export { default as locale } from './locale';
+export * from './locale';
 

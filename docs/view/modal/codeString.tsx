@@ -1,8 +1,3 @@
-/**
- * @author Hanz
- * @date 2022/2/9 下午5:54
- * @description
- */
 export const basicModal = `
 import Modal from '@para-ui/core/Modal';
 import Button from '@para-ui/core/Button';
@@ -21,6 +16,8 @@ const handleCancel = () => {
     setOpen(false);
 };
 
+return(
+<>
 <Button onClick={showModal}>
     Open Modal
 </Button>
@@ -29,8 +26,7 @@ const handleCancel = () => {
     <p>Some contents...</p>
     <p>Some contents...</p>
 </Modal>
-`;
-
+</>)`
 export const noMaskModal = `
 import Modal from '@para-ui/core/Modal';
 import Button from '@para-ui/core/Button';
@@ -49,6 +45,8 @@ const handleCancel = () => {
     setOpen(false);
 };
 
+return(
+<>
 <Button onClick={showModal}>
     Open Modal
 </Button>
@@ -57,8 +55,7 @@ const handleCancel = () => {
     <p>Some contents...</p>
     <p>Some contents...</p>
 </Modal>
-`;
-
+</>)`
 export const customHeader = `
 import Modal from '@para-ui/core/Modal';
 import Button from '@para-ui/core/Button';
@@ -77,6 +74,8 @@ const handleCancel = () => {
     setOpen(false);
 };
 
+return(
+<>
 <Button onClick={showModal}>
     Custom Header
 </Button>
@@ -85,8 +84,7 @@ const handleCancel = () => {
     <p>Some contents...</p>
     <p>Some contents...</p>
 </Modal>
-`;
-
+</>)`
 export const customFooter = `
 import Modal from '@para-ui/core/Modal';
 import Button from '@para-ui/core/Button';
@@ -105,6 +103,8 @@ const handleCancel = () => {
     setOpen(false);
 };
 
+return(
+<>
 <Button onClick={showModal}>
     Custom Footer
 </Button>
@@ -121,8 +121,7 @@ const handleCancel = () => {
     <p>Some contents...</p>
     <p>Some contents...</p>
 </Modal>
-`;
-
+</>)`
 export const actionBtnText = `
 import Modal from '@para-ui/core/Modal';
 import Button from '@para-ui/core/Button';
@@ -141,6 +140,8 @@ const handleCancel = () => {
     setOpen(false);
 };
 
+return(
+<>
 <Button onClick={showModal}>
     Custom Button Text
 </Button>
@@ -154,8 +155,7 @@ const handleCancel = () => {
     <p>Some contents...</p>
     <p>Some contents...</p>
 </Modal>
-`;
-
+</>)`
 export const confirmCode = `
 import {Confirm} from '@para-ui/core/Modal';
 import Button from '@para-ui/core/Button';
@@ -207,13 +207,16 @@ const warnWithPromise = async () => {
     console.log('warnWithPromise:::', result);
 };
 
-<Button onClick={info}>Info</Button>
-<Button onClick={success}>Success</Button>
-<Button onClick={warn}>Warn</Button>
-<Button onClick={error}>Error</Button>
-<Button onClick={warnWithPromise}>Warn with Promise</Button>
-`;
-
+return(
+<>
+    <div className='confirm-code'>
+    <Button onClick={info}>Info</Button>
+    <Button onClick={success}>Success</Button>
+    <Button onClick={warn}>Warn</Button>
+    <Button onClick={error}>Error</Button>
+    <Button onClick={warnWithPromise}>Warn with Promise</Button>
+    </div>
+</>)`
 export const confirmDestroyCode = `
 import {Confirm} from '@para-ui/core/Modal';
 import Button from '@para-ui/core/Button';
@@ -239,12 +242,14 @@ const showConfirmWithUUID = () => {
 };
 
 const destroyAll = (uuid?: string) => {
-    Confirm.destroyAll?.(uuid);
+    // 注释此文档里写此句会报React找不到；项目上可写
+    // Confirm.destroyAll?.(uuid);
 };
 
-<Button onClick={showConfirm}>Destroy All</Button>
-<Button onClick={showConfirmWithUUID}>Destroy Self</Button>
-`;
-
-
-
+return(
+    <>
+    <div className='confirm-code'>
+        <Button onClick={showConfirm}>Destroy All</Button>
+        <Button onClick={showConfirmWithUUID}>Destroy Self</Button>
+    </div>
+</>)`

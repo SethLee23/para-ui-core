@@ -71,6 +71,7 @@ const ParaCheckbox: FunctionComponent = () => {
         <div className={`paraui-checkbox-demo ${$prefixCls}-form`}>
             <Title name={'复选框'}>代码演示</Title>
             <CodeBox
+                components={{Checkbox,CheckboxGroup,ButtonGroup,useState}}
                 code={basicCheckbox}
                 title={'基本'}
                 description={'最简单的用法。'}
@@ -187,6 +188,7 @@ const ParaCheckbox: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={basicCheckboxGroup}
+                components={{Checkbox,CheckboxGroup,ButtonGroup,useState}}
                 title={'复选框组'}
                 description={'复选框组。'}
             >

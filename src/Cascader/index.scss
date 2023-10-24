@@ -214,7 +214,10 @@
 
       &.#{$prefixCls}-cascader-menu-item-disabled {
         color: $NT3;
-        pointer-events: none;
+        cursor: default;
+        &:hover {
+          background: none;
+        }
         .#{$prefixCls}-cascader-menu-item-expand-icon {
           svg {
             color: $NT3;
@@ -227,6 +230,7 @@
         padding: 0 10px;
         font-size: 14px;
         width: 100%;
+        color: $NT1;
       }
 
       .#{$prefixCls}-cascader-menu-item-expand-icon {

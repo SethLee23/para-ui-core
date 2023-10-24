@@ -230,7 +230,9 @@ const clickMenu = (item: any) => {
     setMenuId(item.path);
 }
 
-<div className={expansion ? 'menu-box' : 'menu-box menu-box-shrink'}>
+return(
+    <>
+    <div className={expansion ? 'menu-box' : 'menu-box menu-box-shrink'}>
     <Menu
         color={"deep"}
         logoProps={{
@@ -272,57 +274,59 @@ const clickMenu = (item: any) => {
         onClickMenu={clickMenu}
     />
 </div>
+</>
+)
 
-<style>
-.paraui-menu-demo {
-  .menu-box {
-    display: inline-block;
-    width: 240px;
-    height: 700px;
-    transition: all .3s;
-    margin-right: 250px;
+//<style>
+// .paraui-menu-demo {
+//   .menu-box {
+//     display: inline-block;
+//     width: 240px;
+//     height: 700px;
+//     transition: all .3s;
+//     margin-right: 250px;
 
-    &:last-child {
-      margin-right: 0;
-    }
+//     &:last-child {
+//       margin-right: 0;
+//     }
 
-    .logo-render {
-      display: flex;
-      align-items: center;
-      justify-content: center;
+//     .logo-render {
+//       display: flex;
+//       align-items: center;
+//       justify-content: center;
 
-      & > img {
-        width: 40px;
-        height: 40px;
-      }
+//       & > img {
+//         width: 40px;
+//         height: 40px;
+//       }
 
-      & > span {
-        display: inline-block;
-        margin-left: 12px;
-        white-space: nowrap;
-        width: calc(100% - 52px);
-        font-size: 22px;
-      }
-    }
+//       & > span {
+//         display: inline-block;
+//         margin-left: 12px;
+//         white-space: nowrap;
+//         width: calc(100% - 52px);
+//         font-size: 22px;
+//       }
+//     }
 
-    &.menu-box-shrink {
-      width: 64px;
+//     &.menu-box-shrink {
+//       width: 64px;
 
-      .logo-render {
-        & > span {
-          display: none;
-        }
-      }
-    }
-  }
+//       .logo-render {
+//         & > span {
+//           display: none;
+//         }
+//       }
+//     }
+//   }
 
-  &.paraui-menu-demo-small {
-    .menu-box {
-      &.menu-box-shrink {
-        width: 52px;
-      }
-    }
-  }
-}
-</style>
+//   &.paraui-menu-demo-small {
+//     .menu-box {
+//       &.menu-box-shrink {
+//         width: 52px;
+//       }
+//     }
+//   }
+// }
+// </style>//
 `;

@@ -12,6 +12,7 @@ const ParaCollapseLayout: FunctionComponent = () => {
         <div className={'paraui-collapse-layout-demo'}>
             <Title name={'分栏收缩容器'}>代码演示</Title>
             <CodeBox
+                components={{CollapseLayout}}
                 code={LeltDemo}
                 title={'基本'}
                 description={
@@ -40,6 +41,7 @@ const ParaCollapseLayout: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={RightDemo}
+                components={{CollapseLayout}}
                 title={'向右收缩'}
                 description={'向右收缩'}
             >
@@ -62,6 +64,7 @@ const ParaCollapseLayout: FunctionComponent = () => {
                 </div>
             </CodeBox>
             <CodeBox
+                components={{CollapseLayout}}
                 code={TopDemo}
                 title={'向上收缩'}
                 description={'向上收缩'}
@@ -86,6 +89,7 @@ const ParaCollapseLayout: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={BottomDemo}
+                components={{CollapseLayout}}
                 title={'向下收缩'}
                 description={'向下收缩'}
             >

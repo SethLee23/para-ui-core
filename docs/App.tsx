@@ -12,7 +12,6 @@ import {Confirm} from 'src/Modal';
 import {SnackSDK} from "@para-snack/core";
 import Interceptors from './config/interceptors';
 import 'dayjs/locale/zh-cn';
-import DynamicMultiBox from "../src/DynamicMultiBox";
 
 // 全局拦截器
 Interceptors(Message);

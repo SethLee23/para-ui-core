@@ -88,7 +88,7 @@ const ParaDatePicker: FunctionComponent = () => {
     return (
         <div className={`paraui-datePicker-demo ${$prefixCls}-form`}>
             <Title name={'日期选择框'}>代码演示</Title>
-            <CodeBox code={basicDatePicker} title={'基本'} description={'最简单的用法，在浮层中可以选择或者输入日期。'}>
+            <CodeBox components={{DatePicker,dayjs,Dayjs,RangePicker}} code={basicDatePicker} title={'基本'} description={'最简单的用法，在浮层中可以选择或者输入日期。'}>
                 <section className={'datePicker-code'}>
                     <DatePicker onChange={onChange} />
                     <DatePicker onChange={onChange} showTime placeholder={'请选择日期时间'} />
@@ -104,7 +104,7 @@ const ParaDatePicker: FunctionComponent = () => {
                     <DatePicker label={'必填'} labelTooltip={{ tooltip: '帮助提示', tooltipType: 'line' }} />
                 </section>
             </CodeBox>
-            <CodeBox code={rangeDatePicker} title={'范围选择器'} description={'通过设置 picker 属性，指定范围选择器类型。'}>
+            <CodeBox components={{DatePicker,dayjs,Dayjs}}  code={rangeDatePicker} title={'范围选择器'} description={'通过设置 picker 属性，指定范围选择器类型。'}>
                 <section className={'datePicker-code'}>
                     <RangePicker />
                     <RangePicker showTime />
@@ -120,7 +120,7 @@ const ParaDatePicker: FunctionComponent = () => {
                     <RangePicker label={'必填'} labelTooltip={{ tooltip: '帮助提示', tooltipType: 'line' }} />
                 </section>
             </CodeBox>
-            <CodeBox code={formatDatePicker} title={'日期格式'} description={'使用 format 属性，可以自定义日期显示格式。'}>
+            <CodeBox components={{DatePicker,dayjs,Dayjs}}  code={formatDatePicker} title={'日期格式'} description={'使用 format 属性，可以自定义日期显示格式。'}>
                 <section className={'datePicker-code'}>
                     <DatePicker defaultValue={dayjs('2015/01/01', dateFormat)} format={dateFormat} />
                     <DatePicker defaultValue={dayjs('01/01/2015', dateFormatList[0])} format={dateFormatList} />
@@ -133,7 +133,7 @@ const ParaDatePicker: FunctionComponent = () => {
                     <DatePicker defaultValue={dayjs('2015/01/01', dateFormat)} format={customFormat} />
                 </section>
             </CodeBox>
-            <CodeBox code={notSelectDatePicker} title={'不可选择日期和时间'}
+            <CodeBox components={{DatePicker,dayjs,Dayjs,RangePicker}}  code={notSelectDatePicker} title={'不可选择日期和时间'}
                 description={'可用 disabledDate 和 disabledTime 分别禁止选择部分日期和时间，其中 disabledTime 需要和 showTime 一起使用。'}>
                 <section className={'datePicker-code'}>
                     <DatePicker
@@ -155,7 +155,7 @@ const ParaDatePicker: FunctionComponent = () => {
                     />
                 </section>
             </CodeBox>
-            <CodeBox code={presetRangePicker} title={'预设范围'}
+            <CodeBox components={{DatePicker,dayjs,Dayjs,RangePicker}} code={presetRangePicker} title={'预设范围'}
                 description={'可以预设常用的日期范围以提高用户体验。'}>
                 <section className={'datePicker-code'}>
                     <RangePicker
@@ -206,7 +206,7 @@ const ParaDatePicker: FunctionComponent = () => {
                     />
                 </section>
             </CodeBox>
-            <CodeBox code={notOverSevenRangePicker} title={'选择不超过七天的范围'}
+            <CodeBox components={{DatePicker,dayjs,Dayjs,RangePicker}}  code={notOverSevenRangePicker} title={'选择不超过七天的范围'}
                 description={'这里举例如何用 onCalendarChange 和 disabledDate 来限制动态的日期区间选择。'}>
                 <section className={'datePicker-code'}>
                     <RangePicker
@@ -219,6 +219,7 @@ const ParaDatePicker: FunctionComponent = () => {
                 </section>
             </CodeBox>
             {/* <CodeBox code={extraFooterDatePicker} title={'额外的页脚'}
+                components={{DatePicker,dayjs,Dayjs,RangePicker}}
                 description={'在浮层中加入额外的页脚，以满足某些定制信息的需求。'}>
                 <section className={'datePicker-code'}>
                     <DatePicker renderExtraFooter={() => 'extra footer'} />
@@ -227,7 +228,7 @@ const ParaDatePicker: FunctionComponent = () => {
                     <RangePicker renderExtraFooter={() => 'extra footer'} showTime />
                     <DatePicker renderExtraFooter={() => 'extra footer'} picker="month" />
                 </section>
-            </CodeBox> */}
+            </CodeBox>  */}
 
             <APITable data={apiData} subTitle={'DatePicker、 RangePicker 共享的 API。'} />
             <APITable data={datePickerApiData} showApi={false} subTitle={'DatePicker'} />

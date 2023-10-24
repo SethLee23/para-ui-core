@@ -64,164 +64,170 @@ const list: any[] = [
 const clickBtnSize = (item: any) => {
     setSize(item.value)
 }
-    
-<div style={{marginBottom: '20px'}}>
-    <ButtonGroup
-        mode={'text'}
-        onClick={clickBtnSize}
-        data={[
-            {
-                text: '小(small)',
-                value: 'small'
-            },
-            {
-                text: '中(medium)',
-                value: 'medium'
-            },
-            {
-                text: '大(large)',
-                value: 'large'
-            },
-        ]}
-    />
-</div>
-<div style={{marginBottom: '20px'}}>
-    <ButtonGroup
-        mode={'text'}
-        onClick={clickBtnClean}
-        data={[
-            {
-                text: '清空',
-                value: 'true'
-            },
-            {
-                text: '无清空',
-                value: 'false'
-            }
-        ]}
-    />
-</div>
-<div className="paraui-select-demo-item">
-    <h3>单选</h3>
-    <Select
-        label={'下拉框'}
-        placeholder={'请选择'}
-        list={list}
-        size={size}
-    />
-    <Select
-        label={'下拉框(超出换行)'}
-        placeholder={'请选择'}
-        list={list}
-        overLine={true}
-        size={size}
-    />
-    <Select
-        label={'下拉框(必填)'}
-        placeholder={'请选择'}
-        list={list}
-        required={true}
-        size={size}
-    />
-    <Select
-        label={'下拉框(禁用)'}
-        placeholder={'请选择'}
-        list={list}
-        disabled={true}
-        size={size}
-    />
-    <Select
-        label={'下拉框(错误)'}
-        placeholder={'请选择'}
-        list={list}
-        error={true}
-        helperText={'请选择'}
-        size={size}
-    />
-    <Select
-        label={'下拉框'}
-        placeholder={'请选择'}
-        list={list}
-        size={size}
-        labelTooltip={{
-            tooltip: '帮助提示'
-        }}
-    />
-    <Select
-        label={'下拉框'}
-        placeholder={'请选择'}
-        list={list}
-        size={size}
-        labelTooltip={{
-            tooltip: '帮助提示',
-            tooltipType: 'line'
-        }}
-    />
-</div>
-<div className="paraui-select-demo-item">
-    <h3>多选</h3>
-    <Select
-        label={'下拉框'}
-        placeholder={'请选择'}
-        list={list}
-        multiple={true}
-        size={size}
-    />
-    <Select
-        label={'下拉框(超出换行)'}
-        placeholder={'请选择'}
-        list={list}
-        overLine={true}
-        multiple={true}
-        size={size}
-    />
-    <Select
-        label={'下拉框(必填)'}
-        placeholder={'请选择'}
-        list={list}
-        required={true}
-        multiple={true}
-        size={size}
-    />
-    <Select
-        label={'下拉框(禁用)'}
-        placeholder={'请选择'}
-        list={list}
-        disabled={true}
-        multiple={true}
-        size={size}
-    />
-    <Select
-        label={'下拉框(错误)'}
-        placeholder={'请选择'}
-        list={list}
-        error={true}
-        helperText={'请选择'}
-        multiple={true}
-        size={size}
-    />
-    <Select
-        label={'下拉框'}
-        placeholder={'请选择'}
-        list={list}
-        multiple={true}
-        size={size}
-        labelTooltip={{
-            tooltip: '帮助提示'
-        }}
-    />
-    <Select
-        label={'下拉框'}
-        placeholder={'请选择'}
-        list={list}
-        multiple={true}
-        size={size}
-        labelTooltip={{
-            tooltip: '帮助提示',
-            tooltipType: 'line'
-        }}
-    />
-</div>
+
+return(
+    <>
+        <div style={{marginBottom: '20px'}}>
+        <ButtonGroup
+            mode={'text'}
+            onClick={clickBtnSize}
+            data={[
+                {
+                    text: '小(small)',
+                    value: 'small'
+                },
+                {
+                    text: '中(medium)',
+                    value: 'medium'
+                },
+                {
+                    text: '大(large)',
+                    value: 'large'
+                },
+            ]}
+        />
+    </div>
+    <div style={{marginBottom: '20px'}}>
+        <ButtonGroup
+            mode={'text'}
+            onClick={clickBtnClean}
+            data={[
+                {
+                    text: '清空',
+                    value: 'true'
+                },
+                {
+                    text: '无清空',
+                    value: 'false'
+                }
+            ]}
+        />
+    </div>
+    <div className="paraui-select-demo-item">
+        <h3>单选</h3>
+        <Select
+            label={'下拉框'}
+            placeholder={'请选择'}
+            list={list}
+            size={size}
+        />
+        <Select
+            label={'下拉框(超出换行)'}
+            placeholder={'请选择'}
+            list={list}
+            overLine={true}
+            size={size}
+        />
+        <Select
+            label={'下拉框(必填)'}
+            placeholder={'请选择'}
+            list={list}
+            required={true}
+            size={size}
+        />
+        <Select
+            label={'下拉框(禁用)'}
+            placeholder={'请选择'}
+            list={list}
+            disabled={true}
+            size={size}
+        />
+        <Select
+            label={'下拉框(错误)'}
+            placeholder={'请选择'}
+            list={list}
+            error={true}
+            helperText={'请选择'}
+            size={size}
+        />
+        <Select
+            label={'下拉框'}
+            placeholder={'请选择'}
+            list={list}
+            size={size}
+            labelTooltip={{
+                tooltip: '帮助提示'
+            }}
+        />
+        <Select
+            label={'下拉框'}
+            placeholder={'请选择'}
+            list={list}
+            size={size}
+            labelTooltip={{
+                tooltip: '帮助提示',
+                tooltipType: 'line'
+            }}
+        />
+    </div>
+    <div className="paraui-select-demo-item">
+        <h3>多选</h3>
+        <Select
+            label={'下拉框'}
+            placeholder={'请选择'}
+            list={list}
+            multiple={true}
+            size={size}
+        />
+        <Select
+            label={'下拉框(超出换行)'}
+            placeholder={'请选择'}
+            list={list}
+            overLine={true}
+            multiple={true}
+            size={size}
+        />
+        <Select
+            label={'下拉框(必填)'}
+            placeholder={'请选择'}
+            list={list}
+            required={true}
+            multiple={true}
+            size={size}
+        />
+        <Select
+            label={'下拉框(禁用)'}
+            placeholder={'请选择'}
+            list={list}
+            disabled={true}
+            multiple={true}
+            size={size}
+        />
+        <Select
+            label={'下拉框(错误)'}
+            placeholder={'请选择'}
+            list={list}
+            error={true}
+            helperText={'请选择'}
+            multiple={true}
+            size={size}
+        />
+        <Select
+            label={'下拉框'}
+            placeholder={'请选择'}
+            list={list}
+            multiple={true}
+            size={size}
+            labelTooltip={{
+                tooltip: '帮助提示'
+            }}
+        />
+        <Select
+            label={'下拉框'}
+            placeholder={'请选择'}
+            list={list}
+            multiple={true}
+            size={size}
+            labelTooltip={{
+                tooltip: '帮助提示',
+                tooltipType: 'line'
+            }}
+        />
+    </div>
+    </>
+)
+
+
 `;
 
 export const searchSelect = `
@@ -315,67 +321,73 @@ const fetchSuggestions = (val: string, cb: Function) => {
     }, 1000)
 }
 
-<div className="paraui-select-demo-item">
-    <h3>单选</h3>
-    <Select
-        label="下拉框(搜索框在下拉里面)"
-        placeholder="请选择"
-        list={list}
-        value={valueRadio}
-        onChange={changeRadio}
-        search={true}
-    />
-    <Select
-        label="下拉框(搜索框在文本框里面)"
-        placeholder="请选择"
-        list={list}
-        value={valueRadio}
-        onChange={changeRadio}
-        search={true}
-        searchModel={"outside"}
-    />
-    <Select
-        label="下拉框(搜索框在下拉里面)(自定义)"
-        placeholder="请选择"
-        list={list1}
-        value={valueRadio}
-        onChange={changeRadio}
-        search={true}
-        fetchSuggestions={fetchSuggestions}
-    />
-</div>
-<div className="paraui-select-demo-item">
-    <h3>多选</h3>
-    <Select
-        label="下拉框(搜索框在下拉里面)"
-        placeholder="请选择"
-        list={list}
-        value={valueCheck}
-        onChange={changeCheck}
-        search={true}
-        multiple={true}
-    />
-    <Select
-        label="下拉框(搜索框在文本框里面,默认超出换行)"
-        placeholder="请选择"
-        list={list}
-        value={valueCheck}
-        onChange={changeCheck}
-        search={true}
-        searchModel={"outside"}
-        multiple={true}
-    />
-    <Select
-        label="下拉框(搜索框在下拉里面)(自定义)"
-        placeholder="请选择"
-        list={list}
-        value={valueCheck}
-        onChange={changeCheck}
-        search={true}
-        multiple={true}
-        fetchSuggestions={fetchSuggestions}
-    />
-</div>
+return (
+    <>
+        <div className="paraui-select-demo-item">
+        <h3>单选</h3>
+        <Select
+            label="下拉框(搜索框在下拉里面)"
+            placeholder="请选择"
+            list={list}
+            value={valueRadio}
+            onChange={changeRadio}
+            search={true}
+        />
+        <Select
+            label="下拉框(搜索框在文本框里面)"
+            placeholder="请选择"
+            list={list}
+            value={valueRadio}
+            onChange={changeRadio}
+            search={true}
+            searchModel={"outside"}
+        />
+        <Select
+            label="下拉框(搜索框在下拉里面)(自定义)"
+            placeholder="请选择"
+            list={list1}
+            value={valueRadio}
+            onChange={changeRadio}
+            search={true}
+            fetchSuggestions={fetchSuggestions}
+        />
+        </div>
+        <div className="paraui-select-demo-item">
+            <h3>多选</h3>
+            <Select
+                label="下拉框(搜索框在下拉里面)"
+                placeholder="请选择"
+                list={list}
+                value={valueCheck}
+                onChange={changeCheck}
+                search={true}
+                multiple={true}
+            />
+            <Select
+                label="下拉框(搜索框在文本框里面,默认超出换行)"
+                placeholder="请选择"
+                list={list}
+                value={valueCheck}
+                onChange={changeCheck}
+                search={true}
+                searchModel={"outside"}
+                multiple={true}
+            />
+            <Select
+                label="下拉框(搜索框在下拉里面)(自定义)"
+                placeholder="请选择"
+                list={list}
+                value={valueCheck}
+                onChange={changeCheck}
+                search={true}
+                multiple={true}
+                fetchSuggestions={fetchSuggestions}
+            />
+        </div>
+    </>
+)
+
+
 `;
 
 export const customSelect = `
@@ -405,54 +417,61 @@ const list: any[] = [
     }
 ];
 
-<div className="paraui-select-demo-item">
-    <Select
-        label={'下拉框（自定义下拉）'}
-        placeholder={'请选择'}
-        list={list}
-    />
-</div>
-<div className="paraui-select-demo-item">
-    <Select
-        label={'下拉框（自定义下拉）'}
-        placeholder={'请选择'}
-        list={list}
-        multiple={true}
-        overLine={true}
-        className={'custom-select-multiple'}
-        renderContent={(item: any, type: boolean | 'more') => {
-            if (type === false) {
-                return <span style={{
-                    background: item.bg,
-                    padding: '0 10px',
-                    display: 'flex',
-                    alignItems: 'center'
-                }}>
-                    <span>{item.label}</span>
-                    <CloseIcon style={{color: item.value, marginLeft: '4px'}} />
-                </span>
-            }
-        }}
-    />
-</div>
+return (
+    <>
+        <div className="paraui-select-demo-item">
+        <Select
+            label={'下拉框（自定义下拉）'}
+            placeholder={'请选择'}
+            list={list}
+        />
+        </div>
+        <div className="paraui-select-demo-item">
+            <Select
+                label={'下拉框（自定义下拉）'}
+                placeholder={'请选择'}
+                list={list}
+                multiple={true}
+                overLine={true}
+                className={'custom-select-multiple'}
+                renderContent={(item: any, type: boolean | 'more') => {
+                    if (type === false) {
+                        return <span style={{
+                            background: item.bg,
+                            padding: '0 10px',
+                            display: 'flex',
+                            alignItems: 'center'
+                        }}>
+                            <span>{item.label}</span>
+                            <CloseIcon style={{color: item.value, marginLeft: '4px'}} />
+                        </span>
+                    }
+                }}
+            />
+        </div>
+    </>
+)
 
-<style>
-.custom-select-multiple {
-    .check-select-content-item {
-      &.check-select-content-item-select{
-        padding: 0 !important;
-        background: transparent !important;
-      }
-    
-      & > span {
-        max-width: 100% !important;
-        border-radius: 4px;
-      }
-    
-      & > svg {
-        display: none;
-      }
-    }
-}
-</style>
+
+
+// <style>
+// .custom-select-multiple {
+//     .check-select-content-item {
+//       &.check-select-content-item-select{
+//         padding: 0 !important;
+//         background: transparent !important;
+//       }
+
+//       & > span {
+//         max-width: 100% !important;
+//         border-radius: 4px;
+//       }
+
+//       & > svg {
+//         display: none;
+//       }
+//     }
+// }
+// </style>
+
 `;

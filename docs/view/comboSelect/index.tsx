@@ -166,7 +166,7 @@ const ParaComboSelect: FunctionComponent = () => {
     return (
         <div className={'paraui-comboSelect-demo paraui-form'}>
             <Title name={'组合选择器'}>代码演示</Title>
-            <CodeBox code={tableCombo} title={'表格用法'} description={'数据以表格形式展示。'}>
+            <CodeBox components={{useRef,ComboSelect}} code={tableCombo} title={'表格用法'} description={'数据以表格形式展示。'}>
                 <ComboSelect
                     mode={'table'}
                     TableProps={{
@@ -216,7 +216,7 @@ const ParaComboSelect: FunctionComponent = () => {
                     }}
                 />
             </CodeBox>
-            <CodeBox code={treeCombo} title={'树用法'} description={'数据以树形式展示。（严格模式）checkStrictly 设置为 true'}>
+            <CodeBox components={{useRef,ComboSelect}} code={treeCombo} title={'树用法'} description={'数据以树形式展示。（严格模式）checkStrictly 设置为 true'}>
                 <ComboSelect
                     mode={'tree'}
                     allowClear={true}
@@ -225,7 +225,7 @@ const ParaComboSelect: FunctionComponent = () => {
                     onChange={onTreeChange}
                 />
             </CodeBox>
-            <CodeBox code={listCombo} title={'列表用法'} description={'数据以列表形式展示。'}>
+            <CodeBox components={{useRef,ComboSelect}} code={listCombo} title={'列表用法'} description={'数据以列表形式展示。'}>
                 <ComboSelect
                     mode={'list'}
                     allowClear={true}
@@ -236,7 +236,7 @@ const ParaComboSelect: FunctionComponent = () => {
                     onChange={onListChange}
                 />
             </CodeBox>
-            <CodeBox code={radioTableCombo} title={'单选表格用法'} description={'单选表格用法。添加 checkable 属性可设置单选'}>
+            <CodeBox components={{useRef,ComboSelect}} code={radioTableCombo} title={'单选表格用法'} description={'单选表格用法。添加 checkable 属性可设置单选'}>
                 <ComboSelect
                     mode={'table'}
                     checkable={false}
@@ -246,7 +246,7 @@ const ParaComboSelect: FunctionComponent = () => {
                     onChange={onChange}
                 />
             </CodeBox>
-            <CodeBox code={radioTreeCombo} title={'单选树用法'}
+            <CodeBox components={{useRef,ComboSelect}} code={radioTreeCombo} title={'单选树用法'}
                      description={'单选树用法。添加 checkable 属性可设置单选，toggleSelectedOnSingle 可设置切换选中值。'}>
                 <ComboSelect
                     mode={'tree'}
@@ -258,7 +258,7 @@ const ParaComboSelect: FunctionComponent = () => {
                     onChange={onTreeChange}
                 />
             </CodeBox>
-            <CodeBox code={radiosListCombo} title={'单选列表用法'} description={'单选列表用法。添加 checkable 属性可设置单选。'}>
+            <CodeBox components={{useRef,ComboSelect}} code={radiosListCombo} title={'单选列表用法'} description={'单选列表用法。添加 checkable 属性可设置单选。'}>
                 <ComboSelect
                     mode={'list'}
                     checkable={false}
@@ -270,7 +270,7 @@ const ParaComboSelect: FunctionComponent = () => {
                     onChange={onListChange}
                 />
             </CodeBox>
-            <CodeBox code={defaultValueCombo} title={'默认选中项'} description={'使用 defaultValue 设置默认选中项。'}>
+            <CodeBox components={{useRef,ComboSelect}} code={defaultValueCombo} title={'默认选中项'} description={'使用 defaultValue 设置默认选中项。'}>
                 <ComboSelect
                     mode={'tree'}
                     TreeProps={{
@@ -281,7 +281,7 @@ const ParaComboSelect: FunctionComponent = () => {
                 />
             </CodeBox>
 
-            <CodeBox code={maxCountCombo} title={'最大显示数'} description={'使用 maxCount 限制最大显示数。'}>
+            <CodeBox components={{useRef,ComboSelect}} code={maxCountCombo} title={'最大显示数'} description={'使用 maxCount 限制最大显示数。'}>
                 <ComboSelect
                     mode={'list'}
                     TreeProps={{
@@ -293,7 +293,7 @@ const ParaComboSelect: FunctionComponent = () => {
                 />
             </CodeBox>
 
-            <CodeBox code={comboWithSearch} title={'搜索'} description={'带有搜索的选择器。'}>
+            <CodeBox components={{useRef,ComboSelect}} code={comboWithSearch} title={'搜索'} description={'带有搜索的选择器。'}>
                 <ComboSelect
                     mode={'table'}
                     TableProps={tableProps}
@@ -302,7 +302,7 @@ const ParaComboSelect: FunctionComponent = () => {
                     onSearch={onSearch}
                 />
             </CodeBox>
-            <CodeBox code={comboWithError} title={'错误提示、帮助提示'} description={'带有错误提示和帮助提示。'}>
+            <CodeBox components={{useRef,ComboSelect}} code={comboWithError} title={'错误提示、帮助提示'} description={'带有错误提示和帮助提示。'}>
                 <ComboSelect
                     mode={'tree'}
                     TreeProps={{
@@ -326,7 +326,7 @@ const ParaComboSelect: FunctionComponent = () => {
                     labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
                 />
             </CodeBox>
-            <CodeBox code={disablePopupCombo} title={'非弹框模式'} description={'非弹框模式，添加 disablePopup 即内容直接平铺展示。'}>
+            <CodeBox components={{useRef,ComboSelect}} code={disablePopupCombo} title={'非弹框模式'} description={'非弹框模式，添加 disablePopup 即内容直接平铺展示。'}>
                 <ComboSelect
                     mode={'table'}
                     TableProps={tableProps}
@@ -335,13 +335,13 @@ const ParaComboSelect: FunctionComponent = () => {
                     showSearch={true}
                 />
             </CodeBox>
-            <CodeBox code={emptyCombo} title={'数据为空'} description={'数据为空时状态。'}>
+            <CodeBox components={{useRef,ComboSelect}} code={emptyCombo} title={'数据为空'} description={'数据为空时状态。'}>
                 <ComboSelect
                     mode={'list'}
                     TreeProps={{treeData: []}}
                 />
             </CodeBox>
-            <CodeBox code={remoteLoadCombo} title={'远程加载数据'} description={'提供快捷简单的远程加载数据。'}>
+            <CodeBox components={{useRef,ComboSelect}} code={remoteLoadCombo} title={'远程加载数据'} description={'提供快捷简单的远程加载数据。'}>
                 <ComboSelect
                     mode={'list'}
                     ctx={'demo'}
@@ -366,7 +366,7 @@ const ParaComboSelect: FunctionComponent = () => {
                 />
             </CodeBox>
 
-            <CodeBox code={customOptionLabel} title={'自定义列表和选中项label'} description={'可以自定义列表和选中项label。'}>
+            <CodeBox components={{useRef,ComboSelect}} code={customOptionLabel} title={'自定义列表和选中项label'} description={'可以自定义列表和选中项label。'}>
                 <ComboSelect
                     mode={'list'}
                     ctx={'demo'}

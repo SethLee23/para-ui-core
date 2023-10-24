@@ -27,6 +27,7 @@ const ParaSearch: FunctionComponent = () => {
             <CodeBox
                 code={basicSearch}
                 title={'分离按钮'}
+                components={{Search,ButtonGroup,useState}}
                 description={'分离按钮。'}
             >
                 <div style={{marginBottom: '20px'}}>
@@ -34,10 +35,10 @@ const ParaSearch: FunctionComponent = () => {
                         mode={'text'}
                         onClick={clickBtnSize}
                         data={[
-                            {
+                            /*{
                                 text: '小(small)',
                                 value: 'small'
-                            },
+                            },*/
                             {
                                 text: '中(medium)',
                                 value: 'medium'

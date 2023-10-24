@@ -186,7 +186,7 @@ const ParaCascader: FunctionComponent = () => {
   return (
     <div className={"paraui-cascader-demo"}>
       <Title name={"级联选择器"}>代码演示</Title>
-      <CodeBox code={basicCascader} title={"基本"} description={"基本。"}>
+      <CodeBox components={{Cascader,useState,Alipay,LoadingOutlined}} code={basicCascader} title={"基本"} description={"基本。"}>
         <Cascader
           value={value}
           options={addressOptions}
@@ -195,6 +195,7 @@ const ParaCascader: FunctionComponent = () => {
       </CodeBox>
       <CodeBox
         code={valueCascader}
+        components={{Cascader,useState,Alipay,LoadingOutlined}}
         title={"带默认值"}
         description={"带默认值。"}
       >
@@ -208,6 +209,7 @@ const ParaCascader: FunctionComponent = () => {
       </CodeBox>
       <CodeBox
         code={titleCascader}
+        components={{Cascader,useState,Alipay,LoadingOutlined}}
         title={"带标题的级联选择器"}
         description={
           "带标题的级联选择器，对应的层级标题按照数组顺序会加载到对应层级的菜单里，如果对应层级的菜单没有标题，则传null，例如['省',null,'区']"
@@ -218,6 +220,7 @@ const ParaCascader: FunctionComponent = () => {
 
       <CodeBox
         code={disabledCascader}
+        components={{Cascader,useState,Alipay,LoadingOutlined}}
         title={"禁用状态"}
         description={"禁用状态的级联选择器"}
       >
@@ -226,6 +229,7 @@ const ParaCascader: FunctionComponent = () => {
 
       <CodeBox
         code={loadingCascader}
+        components={{Cascader,useState,Alipay,LoadingOutlined}}
         title={"loading状态"}
         description={"loading状态可由外部控制"}
       >
@@ -239,6 +243,7 @@ const ParaCascader: FunctionComponent = () => {
 
       <CodeBox
         code={triggerCascader}
+        components={{Cascader,useState,Alipay,LoadingOutlined}}
         title={"触发选择:hover|click"}
         description={"触发选择:hover|click"}
       >
@@ -247,6 +252,7 @@ const ParaCascader: FunctionComponent = () => {
 
       <CodeBox
         code={downChangeCascader}
+        components={{Cascader,useState,Alipay,LoadingOutlined}}
         title={"每次选择触发修改"}
         description={"每次选择的时候触发修改"}
       >
@@ -260,6 +266,7 @@ const ParaCascader: FunctionComponent = () => {
 
       <CodeBox
         code={childrenCascader}
+        components={{Cascader,useState,Alipay,LoadingOutlined}}
         title={"自定义子节点"}
         description={"自定义子节点"}
       >

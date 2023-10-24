@@ -68,6 +68,7 @@ const DragTable: FunctionComponent = () => {
         <CodeBox
             code={dragTable}
             title={'拖动列'}
+            components={{Table}}
             description={
                 <div>
                     <p>1. 通过 dragColumn 参数来控制是否有拖动列,默认是true,可拖动。</p>

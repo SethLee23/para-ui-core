@@ -6,7 +6,8 @@ declare interface Window {
         env: string
         buildTime: string
     },
-    SnackD: any
+    SnackD: any,
+    define:any
 }
 
 declare module '*.svg'
