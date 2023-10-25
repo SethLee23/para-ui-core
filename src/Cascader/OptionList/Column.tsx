@@ -7,7 +7,9 @@ import { Tooltip } from "../../Tooltip";
 import { Forbid } from "@para-ui/icons";
 import { $prefixCls } from "../../GlobalContext/constant";
 import LoadingOutlined from "@para-ui/icons/LoadingF";
+import localeJson from '../lang';
 import AutoTips from "../../AutoTips";
+import useFormatMessage from '../../GlobalContext/useFormatMessage';
 
 export const FIX_LABEL = "__cascader_fix_label__";
 
@@ -61,6 +63,7 @@ export default function Column({
   } = React.useContext(CascaderContext);
 
   const hoverOpen = expandTrigger === "hover";
+  const intl = useFormatMessage('OptionList', localeJson);
 
   // ============================ Option ============================
   const optionInfoList = React.useMemo(
@@ -172,7 +175,7 @@ export default function Column({
                   return (
                     <span>
                       <Forbid style={svgObj} />
-                      {disableTitle || "禁用"}
+                      {disableTitle || intl({id:'disableTilte'})}
                     </span>
                   );
                 };

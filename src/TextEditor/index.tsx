@@ -11,6 +11,8 @@ import HelperText, { HelperTextDetailProps } from "../HelperText";
 import { $prefixCls } from '../GlobalContext/constant';
 import { TOOL_BAR_CONFIG } from './common';
 import { UUID } from '@paraview/lib';
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
 import './index.scss';
 import '@wangeditor/editor/dist/css/style.css';
 
@@ -139,6 +141,7 @@ export interface TextEditorRef {
 }
 
 const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
+  const intl = useFormatMessage('TextEditor', localeJson);
   const {
     style,
     toolbarStyle = {},
@@ -152,7 +155,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     labelSign,
     label,
     labelTooltip,
-    placeholder = '请输入内容',
+    placeholder = intl({id:'pleaseEnter'}),
     onChange,
     onFocus,
     onBlur,
@@ -174,6 +177,8 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
       timeout: 15 * 1000
     }
   } = props;
+
+
 
   // editor 实例
   const [editor, setEditor] = useState<IDomEditor | null>(null);

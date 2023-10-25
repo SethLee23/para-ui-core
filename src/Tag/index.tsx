@@ -49,7 +49,7 @@ export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** 图标 */
   icon?: React.ReactNode;
   /** 标签最大宽度 */
-  maxWidth?: number;
+  maxWidth?: number | string;
   /** cls */
   className?: string;
   /** 大小 */
