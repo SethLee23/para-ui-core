@@ -44,7 +44,7 @@ export interface FormFileProps {
  */
 const FormFile: FC<FormFileProps> = (props) => {
     const {fileType = '', defaultValue, onChange, disabled, buttonLabel, inputProps, buttonProps} = props;
-    const intl = useFormatMessage('Transfer', localeJson);
+    const intl = useFormatMessage('FormFile', localeJson);
     /**
      * 存储文件输入框真实dom
      * @type {HTMLInputElement}
@@ -91,7 +91,7 @@ const FormFile: FC<FormFileProps> = (props) => {
                     startIcon={<UploadIcon />}
                     onClick={inputFileClick}
                 >
-                    {buttonLabel || intl({id:'choseFile'})}
+                    {buttonLabel || intl({id:'chooseFile'})}
                 </Button>
             }
             <input

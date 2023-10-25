@@ -3,7 +3,6 @@
  * @date 2021/8/5
  * @description switch 开关
  */
-import Forbid from "@para-ui/icons/Forbid";
 import LoadingOutlined from "@para-ui/icons/LoadingF";
 import RcSwitch from "rc-switch";
 import clsx from "clsx";
@@ -11,6 +10,8 @@ import React, { FunctionComponent, ReactNode, useEffect } from "react";
 import { $prefixCls, $rcPrefixCls } from "../GlobalContext/constant";
 import Label, { LabelTooltipProps } from "../Label";
 import Tooltip, { TooltipProps } from "../Tooltip";
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
 import "./index.scss";
 
 type SwitchChangeEventHandler = (
@@ -113,6 +114,7 @@ export interface SwitchProps {
 
 //Switch 开关
 export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
+  const intl = useFormatMessage('Switch', localeJson);
   const {
     size = "default",
     loading,
@@ -124,7 +126,7 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
     labelTooltip,
     descTooltip,
     disabledTooltip,
-    loadingTitle = "正在执行中",
+    loadingTitle = intl({id:'ing'}),
     labelPlacement = "top",
     descPlacement = "start",
     supText,

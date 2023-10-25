@@ -1,3 +1,3 @@
 export default {
-  choseFile:'选择文件'
+  chooseFile:'选择文件'
 };

@@ -30,6 +30,8 @@ import { formatStrategyValues, toPathOptions } from "./utils/treeUtil";
 import { UUID } from "@paraview/lib";
 import { $prefixCls } from "../GlobalContext/constant";
 import ToolTip, { TooltipProps } from "../../src/Tooltip";
+import localeJson from './lang';
+import useFormatMessage from '../GlobalContext/useFormatMessage';
 
 export interface ShowSearchType<
   OptionType extends BaseOptionType = DefaultOptionType
@@ -217,6 +219,7 @@ function toRawValues(value: ValueType): SingleValueType[] {
 
 const Cascader = React.forwardRef<CascaderRef, InternalCascaderProps>(
   (props, ref) => {
+    const intl = useFormatMessage('Cascader', localeJson);
     const {
       // MISC
       id,
@@ -258,7 +261,7 @@ const Cascader = React.forwardRef<CascaderRef, InternalCascaderProps>(
       loadingIcon,
 
       // Placeholder
-      placeholder = "请选择",
+      placeholder = intl({id:'placeholder'}),
 
       // Clear
       allClear = true,

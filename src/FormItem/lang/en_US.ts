@@ -1,3 +1,3 @@
 export default {
-  choseFile:'Chose File'
+  chooseFile:'Choose File'
 };
