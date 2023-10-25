@@ -3,7 +3,7 @@
  * @date 2022/11/7 10:32 AM
  * @description 多值框组件
  */
-import React, {ReactNode, useEffect, useMemo, useRef, useState} from "react";
+import React, {ReactNode,FunctionComponent, useEffect, useMemo, useRef, useState} from "react";
 import {IConfig, IErrors, IMultiValueProps, IValueList} from './interface';
 import Popover from "../Popover";
 import Label from "../Label";
@@ -24,7 +24,7 @@ interface ConstDataProps {
     timerScroll?: NodeJS.Timeout,
 }
 
-const DynamicMultiBox = (props: IMultiValueProps) => {
+const DynamicMultiBox:FunctionComponent<IMultiValueProps>  = (props: IMultiValueProps) => {
     const {
         valueList,
         config = [],

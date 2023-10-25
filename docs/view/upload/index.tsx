@@ -101,7 +101,7 @@ const ParaUpload: FunctionComponent = () => {
     return (
         <div className={'paraui-upload-demo'}>
             <Title name={'上传'}>代码演示</Title>
-            <CodeBox code={basicUpload} title={'基本'} description={'经典款式，用户点击按钮弹出文件选择框。'}>
+            <CodeBox components={{Upload,Button,Message}} code={basicUpload} title={'基本'} description={'经典款式，用户点击按钮弹出文件选择框。'}>
                 <Upload
                     name={'file'}
                     action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
@@ -110,7 +110,7 @@ const ParaUpload: FunctionComponent = () => {
                     点击上传
                 </Upload>
             </CodeBox>
-            <CodeBox code={imageUpload} title={'照片墙'} description={'用户可以上传图片并在列表中显示缩略图。'}>
+            <CodeBox components={{Upload,Button,Message}} code={imageUpload} title={'照片墙'} description={'用户可以上传图片并在列表中显示缩略图。'}>
                 <ImageUpload
                     action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
                     onChange={onChange}
@@ -119,7 +119,7 @@ const ParaUpload: FunctionComponent = () => {
                     上传图片
                 </ImageUpload>
             </CodeBox>
-            <CodeBox code={imageUpload} title={'照片墙 readonly 模式'} description={'照片墙预览模式'}>
+            <CodeBox components={{Upload,Button,Message}} code={imageUpload} title={'照片墙 readonly 模式'} description={'照片墙预览模式'}>
                 <ImageUpload
                     action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
                     onChange={onChange}
@@ -129,7 +129,7 @@ const ParaUpload: FunctionComponent = () => {
                     上传图片
                 </ImageUpload>
             </CodeBox>
-            <CodeBox code={updateAvatar} title={'更换头像'} description={'点击上传头像。'}>
+            <CodeBox components={{Upload,Button,Message,imageUpload}} code={updateAvatar} title={'更换头像'} description={'点击上传头像。'}>
                 <ImageUpload
                     defaultImage={image}
                     showUploadList={false}
@@ -140,7 +140,7 @@ const ParaUpload: FunctionComponent = () => {
                     更换头像
                 </ImageUpload>
             </CodeBox>
-            <CodeBox code={cropImage} title={'上传前裁切图片'} description={'配合 ImgCrop 实现上传前裁切图片。'}>
+            <CodeBox components={{Upload,Button,Message}} code={cropImage} title={'上传前裁切图片'} description={'配合 ImgCrop 实现上传前裁切图片。'}>
                 <p style={{marginBottom: 10}}>1. 基本用法</p>
                 <ImgCrop rotate>
                     <ImageUpload
@@ -170,7 +170,7 @@ const ParaUpload: FunctionComponent = () => {
                     </ImageUpload>
                 </ImgCrop>
             </CodeBox>
-            <CodeBox code={alreadyUploadList} title={'已上传的文件列表'} description={'使用 defaultFileList 设置已上传的内容。'}>
+            <CodeBox components={{Upload,Button,Message}}  code={alreadyUploadList} title={'已上传的文件列表'} description={'使用 defaultFileList 设置已上传的内容。'}>
                 <Upload
                     action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
                     defaultFileList={defaultFileList}
@@ -179,7 +179,7 @@ const ParaUpload: FunctionComponent = () => {
                     上传文件
                 </Upload>
             </CodeBox>
-            <CodeBox code={controlUpload} title={'完全控制的上传列表'}
+            <CodeBox components={{Upload,Button,Message}} code={controlUpload} title={'完全控制的上传列表'}
                      description={'使用 fileList 对列表进行完全控制，可以实现各种自定义功能。maxCount 限制上传数量'}>
                 <Upload
                     action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
@@ -190,13 +190,13 @@ const ParaUpload: FunctionComponent = () => {
                     上传文件
                 </Upload>
             </CodeBox>
-            <CodeBox code={directoryUpload} title={'文件夹上传'}
+            <CodeBox components={{Upload,Button,Message}} code={directoryUpload} title={'文件夹上传'}
                      description={'支持上传一个文件夹里的所有文件'}>
                 <Upload action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'} directory>
                     上传文件夹
                 </Upload>
             </CodeBox>
-            <CodeBox code={manualUpload} title={'手动上传'}
+            <CodeBox components={{Upload,Button,Message}} code={manualUpload} title={'手动上传'}
                      description={'beforeUpload 返回 false 后，手动上传文件。'}>
                 <Upload
                     stash={true}
@@ -215,7 +215,7 @@ const ParaUpload: FunctionComponent = () => {
                     {uploading ? 'Uploading' : 'Start Upload'}
                 </Button>
             </CodeBox>
-            <CodeBox code={dragUpload} title={'拖拽上传'}
+            <CodeBox components={{Upload,Button,Message}} code={dragUpload} title={'拖拽上传'}
                      description={`把文件拖入指定区域，完成上传，同样支持点击上传。设置 multiple 后，可以一次上传多个文件;
                      dragArea 属性可配置拖拽区域元素`}>
                 <Dragger

@@ -1,52 +1,61 @@
-/**
- * @author Hanz
- * @date 2022/1/24 下午3:12
- * @description
- */
-export const basicUsage = `
-import Title from '@para-ui/core/Title';
+export const basicUsage = `import Title from "@para-ui/core/Title";
 
-<Title title={'标题文本'}/>
-`;
-
-export const titleWithDesc = `
-import Title from '@para-ui/core/Title';
-
-<Title titleTooltip={"提示"} title={'标题文本'} link={{
-    href: "http://fed.paraview.cn/fed/",
-    text: "点击跳转",
-  }} subTitle={'简短的说明'}/>
-`;
-
-export const titleWithLink = `
-import Title from '@para-ui/core/Title';
-
-<Title title={'标题文本'}
-       link={{
-           href: 'http://fed.paraview.cn/fed/',
-           text: '点击跳转'
-       }}/>
-`;
-
-export const titleIcon = `
-import Title from '@para-ui/core/Title';
-import Docker from "@para-ui/icons/Docker";
-
-<Title title={'标题文本'} icon={<Docker/>} size={'large'}/>
-<br/>
-<Title title={'标题文本'} icon={<Docker/>}/>
-<br/>
-<Title title={'标题文本'} icon={<Docker/>} size={'small'}/>
-`;
-
-export const titleCollapseContentTip = `
-import Title from '@para-ui/core/Title';
-<Title
-    title={"标题文本"}
-    link={{
+return (
+  <>
+    <Title title={"标题文本"} />
+    <Title titleTooltip={"提示"} title={'标题文本'} link={{
         href: "http://fed.paraview.cn/fed/",
         text: "点击跳转",
-    }}
-    collapseContent={<>这里是折叠内容</>}
-/>
-`;
+      }} subTitle={'简短的说明'}/>
+  </>
+);
+`
+export const titleWithDesc = `import Title from "@para-ui/core/Title";
+
+return (
+  <>
+    <Title titleTooltip={"提示"} title={"标题文本"} subTitle={"简短的说明"} />
+  </>
+);
+`
+export const titleWithLink = `import Title from "@para-ui/core/Title";
+
+return (
+  <>
+    <Title
+      title={"标题文本"}
+      link={{
+        href: "http://fed.paraview.cn/fed/",
+        text: "点击跳转",
+      }}
+    />
+  </>
+);
+`
+export const titleIcon = `import Title from "@para-ui/core/Title";
+import Docker from "@para-ui/icons/Docker";
+
+return (
+  <>
+    <Title title={"标题文本"} icon={<Docker />} size={"large"} />
+    <br />
+    <Title title={"标题文本"} icon={<Docker />} />
+    <br />
+    <Title title={"标题文本"} icon={<Docker />} size={"small"} />
+  </>
+);
+`
+export const titleCollapseContentTip = `import Title from "@para-ui/core/Title";
+return (
+  <>
+    <Title
+      title={"标题文本"}
+      link={{
+        href: "http://fed.paraview.cn/fed/",
+        text: "点击跳转",
+      }}
+      collapseContent={<>这里是折叠内容</>}
+    />
+  </>
+);
+`

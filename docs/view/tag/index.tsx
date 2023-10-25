@@ -45,19 +45,20 @@ const ParaTag: FunctionComponent = () => {
   return (
     <div className={"paraui-tag-demo"}>
       <Title name={"标签"}>代码演示</Title>
-      <CodeBox code={basicTag} title={"基本"} description={"最简单的用法。"}>
+      <CodeBox code={basicTag} components={{Tag,TagGroup}} title={"基本"} description={"最简单的用法。"}>
         <Tag>Tag</Tag>
         <Tag size='small'>Tag</Tag>
         <Tag type='outline'>Tag</Tag>
         <Tag type='outline' size='small'>Tag</Tag>
       </CodeBox>
-      <CodeBox code={editTag} title={"可编辑的标签"} description={"可以编辑的标签，但要注意，标签内容应该以children字符串的形式传入"}>
+      <CodeBox components={{Tag,TagGroup}}  code={editTag} title={"可编辑的标签"} description={"可以编辑的标签，但要注意，标签内容应该以children字符串的形式传入"}>
         <Tag editable>Tag</Tag>
         <Tag size="small" editable>Tag</Tag>
       </CodeBox>
       <CodeBox
         code={tagWithIcon}
         title={"带有图标"}
+        components={{Tag,TagGroup,Accelerate}}
         description={"带有图标的标签。"}
       >
         <Tag icon={<Accelerate />}>带图标</Tag>
@@ -67,6 +68,7 @@ const ParaTag: FunctionComponent = () => {
         code={tagClosable}
         title={"可关闭"}
         description={"可关闭的标签。"}
+        components={{Tag,TagGroup,Accelerate}}
       >
         <Tag closable onClose={handleClose} icon={<Accelerate />}>
           可关闭
@@ -79,6 +81,7 @@ const ParaTag: FunctionComponent = () => {
         code={presetTag}
         title={"预设"}
         description={"提供一些预设标签。"}
+        components={{Tag,TagGroup,Accelerate}}
       >
         <Tag color={"red"}>red</Tag>
         <Tag color={"blue"}>blue</Tag>
@@ -89,6 +92,7 @@ const ParaTag: FunctionComponent = () => {
         code={customColor}
         title={"自定义颜色"}
         description={"可以自定义字体颜色。"}
+        components={{Tag,TagGroup,Accelerate}}
       >
         <Tag color={"#3666d6"} type='outline' editable closable>
             #3666d6
@@ -98,6 +102,7 @@ const ParaTag: FunctionComponent = () => {
         code={tagGroupCode}
         title={"标签组"}
         description={"提供方便使用的标签组"}
+        components={{Tag,TagGroup,Accelerate}}
       >
         <TagGroup
           data={tagData}

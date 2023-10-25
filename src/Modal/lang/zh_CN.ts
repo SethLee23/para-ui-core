@@ -1,4 +1,4 @@
 export default {
-    cancel: '取消',
-    ok: '确定',
+    cancel: '取 消',
+    ok: '确 定',
 };

@@ -39,18 +39,18 @@ const ParaSlider: FunctionComponent = () => {
     return (
         <div className={'paraui-slider-demo'}>
             <Title name={'滑动输入条'}>代码演示</Title>
-            <CodeBox code={basicSlider} title={'基本'} description={'基本滑动条。当range为true时，渲染为双滑块。' +
+            <CodeBox components={{Slider}} code={basicSlider} title={'基本'} description={'基本滑动条。当range为true时，渲染为双滑块。' +
             '当disabled为true时，滑块处于不可用状态'}>
                 <Slider defaultValue={30} tooltipVisible disabled={false}/>
                 <Slider range defaultValue={[20, 50]}/>
                 <Slider defaultValue={60} disabled={true}/>
             </CodeBox>
-            <CodeBox code={tipFormatter} title={'自定义提示'} description={'使用 tipFormatter 可以格式化 Tooltip 的内容，' +
+            <CodeBox components={{Slider}} code={tipFormatter} title={'自定义提示'} description={'使用 tipFormatter 可以格式化 Tooltip 的内容，' +
             '设置 tipFormatter={null}，则隐藏 Tooltip'}>
                 <Slider tipFormatter={(val?: number) => `${val}%`}/>
                 <Slider tipFormatter={null}/>
             </CodeBox>
-            <CodeBox code={sliderEvt} title={'事件'} description={'当 Slider 的值发生改变时，会触发 onChange 事件，并把改变后的值作为参数传入。' +
+            <CodeBox components={{Slider}} code={sliderEvt} title={'事件'} description={'当 Slider 的值发生改变时，会触发 onChange 事件，并把改变后的值作为参数传入。' +
             '在 onmouseup 时，会触发 onAfterChange 事件，并把当前值作为参数传入。'}>
                 <Slider defaultValue={30} onChange={onChange} onAfterChange={onAfterChange}/>
                 <Slider
@@ -61,7 +61,7 @@ const ParaSlider: FunctionComponent = () => {
                     onAfterChange={onAfterChange}
                 />
             </CodeBox>
-            <CodeBox code={sliderWithMarks} title={'带标签的滑块'}
+            <CodeBox components={{Slider}} code={sliderWithMarks} title={'带标签的滑块'}
                      description={'使用 marks 属性标注分段式滑块，使用 value / defaultValue 指定滑块位置。当 included=false 时，表明不同标记间为并列关系。' +
                      '当 step=null 时，Slider 的可选值仅有 marks 标出来的部分。'}>
                 <h4>included=true</h4>
@@ -84,7 +84,7 @@ const ParaSlider: FunctionComponent = () => {
                     <Slider vertical range marks={marks} defaultValue={[26, 37]}/>
                 </div>
             </CodeBox>*/}
-            <CodeBox code={draggableTrack} title={'范围可拖拽'} description={'可以设置 range.draggableTrack，使得范围刻度整体可拖拽。'}>
+            <CodeBox components={{Slider}} code={draggableTrack} title={'范围可拖拽'} description={'可以设置 range.draggableTrack，使得范围刻度整体可拖拽。'}>
                 <Slider range={{draggableTrack: true}} defaultValue={[20, 50]}/>
             </CodeBox>
             <APITable data={apiData}/>

@@ -16,6 +16,7 @@ const ParaContainer: FunctionComponent = () => {
                 code={ltrbContainer}
                 title={'ltrb'}
                 description={'左 上中下。'}
+                components={{Container}}
             >
                 <div style={{height: '500px'}}>
                     <Container
@@ -35,6 +36,7 @@ const ParaContainer: FunctionComponent = () => {
                 code={tlrbContainer}
                 title={'tlrb'}
                 description={'上 左右 下。'}
+                components={{Container}}
             >
                 <div style={{height: '500px'}}>
                     <Container
@@ -54,6 +56,7 @@ const ParaContainer: FunctionComponent = () => {
                 code={tlrContainer}
                 title={'tlr'}
                 description={'上 左右。'}
+                components={{Container}}
             >
                 <div style={{height: '500px'}}>
                     <Container
@@ -71,6 +74,7 @@ const ParaContainer: FunctionComponent = () => {
                 code={trbContainer}
                 title={'trb'}
                 description={'上 中 下。'}
+                components={{Container}}
             >
                 <div style={{height: '500px'}}>
                     <Container

@@ -27,6 +27,7 @@ const ParaSearch: FunctionComponent = () => {
             <CodeBox
                 code={basicSearch}
                 title={'分离按钮'}
+                components={{Search,ButtonGroup,useState}}
                 description={'分离按钮。'}
             >
                 <div style={{marginBottom: '20px'}}>

@@ -28,6 +28,7 @@ const SelectorReqAllData: FunctionComponent = () => {
     return (
         <CodeBox
             code={SelectorReqAllDataDemo}
+            components={{Selector,useState,ToggleButtonGroup}}
             title={'远程全量数据'}
             description={
                 <div>

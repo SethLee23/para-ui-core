@@ -46,6 +46,9 @@ const SelectorSearch: FunctionComponent = () => {
     return (
         <CodeBox
             code={SelectorSearchDemo}
+            components={{
+                Selector,Delay,Get,useState
+            }}
             title={'远程数据自带搜索'}
             description={
                 <div>

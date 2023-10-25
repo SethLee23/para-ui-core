@@ -39,6 +39,9 @@ const ParaSelect: FunctionComponent = () => {
         <div className={`paraui-select-input-demo ${$prefixCls}-form`}>
             <Title name={'下拉输入'}>代码演示</Title>
             <CodeBox
+                components={{
+                    SelectInput,useState
+                }}
                 code={inputSelectInput}
                 title={'输入框回车输入'}
                 description={<div>
@@ -70,6 +73,9 @@ const ParaSelect: FunctionComponent = () => {
             <CodeBox
                 code={basicSelectInput}
                 title={'多种模式'}
+                components={{
+                    SelectInput,useState
+                }}
                 description={<div>
                     <p>多选模式下, overLine参数无效, 会自动根据searchModel参数来控制是否超出换行</p>
                     <p>注意: 其他禁用,必填,错误等模式,都与下拉框一致, 可参数Select组件用户</p>

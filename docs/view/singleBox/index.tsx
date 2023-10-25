@@ -39,6 +39,7 @@ const ParaSingleBox: FunctionComponent = () => {
             <Title name={'单值框'}>代码演示</Title>
             <CodeBox
                 code={basicSingleBox}
+                components={{SingleBox,useState}}
                 title={'基本'}
                 description={'基本。'}
             >
@@ -80,6 +81,7 @@ const ParaSingleBox: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={sizeSingleBox}
+                components={{SingleBox,useState}}
                 title={'大小'}
                 description={'36px, 32px, 28px。'}
             >
@@ -99,6 +101,7 @@ const ParaSingleBox: FunctionComponent = () => {
             <CodeBox
                 code={selectSingleBox}
                 title={'输入框模糊匹配'}
+                components={{SingleBox,useState}}
                 description={'输入框带下拉搜索。'}
             >
                 <SingleBox

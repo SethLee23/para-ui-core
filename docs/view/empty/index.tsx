@@ -13,21 +13,21 @@ const ParaEmpty: FunctionComponent = () => {
     return (
         <div className={'paraui-empty-demo'}>
             <Title name={'空状态'}>代码演示</Title>
-            <CodeBox code={basicEmpty} title={'基本'} description={'简单的展示。'}>
+            <CodeBox components={{Empty}} code={basicEmpty} title={'基本'} description={'简单的展示。'}>
                 <Empty/>
             </CodeBox>
-            <CodeBox code={sizeEmpty} title={'尺寸'} description={'size 属性定义大小尺寸，默认为large。'}>
+            <CodeBox components={{Empty}} code={sizeEmpty} title={'尺寸'} description={'size 属性定义大小尺寸，默认为large。'}>
                 <section className={'empty-code'}>
                     <Empty size={'small'}/>
                     <Empty/>
                 </section>
             </CodeBox>
-            <CodeBox code={customEmpty} title={'自定义'} description={'自定义图片、描述。'}>
+            <CodeBox components={{Empty}} code={customEmpty} title={'自定义'} description={'自定义图片、描述。'}>
                 <Empty image={'https://gw.alipayobjects.com/zos/antfincdn/ZHrcdLPrvN/empty.svg'}
                        description={'自定义描述'}
                        size={'small'}/>
             </CodeBox>
-            <CodeBox code={refreshEmpty} title={'点击刷新'} description={'显示点击刷新按钮。'}>
+            <CodeBox components={{Empty}} code={refreshEmpty} title={'点击刷新'} description={'显示点击刷新按钮。'}>
                 <Empty size={'small'}
                        showRefresh
                        onRefresh={() => {
