@@ -175,6 +175,8 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     }
   } = props;
 
+
+
   // editor 实例
   const [editor, setEditor] = useState<IDomEditor | null>(null);
 

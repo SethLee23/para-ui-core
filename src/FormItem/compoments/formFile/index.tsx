@@ -4,6 +4,8 @@ import ParaLinkGroup from "@para-ui/icons/LinkGroup";
 import AutoTips from "../../../AutoTips";
 import Button, {ButtonProps} from "../../../Button";
 import UploadIcon from '@para-ui/icons/UploadFile';
+import useFormatMessage from '../../../GlobalContext/useFormatMessage';
+import localeJson from '../../lang';
 import './index.scss';
 
 export interface FormFileProps {
@@ -42,6 +44,7 @@ export interface FormFileProps {
  */
 const FormFile: FC<FormFileProps> = (props) => {
     const {fileType = '', defaultValue, onChange, disabled, buttonLabel, inputProps, buttonProps} = props;
+    const intl = useFormatMessage('Transfer', localeJson);
     /**
      * 存储文件输入框真实dom
      * @type {HTMLInputElement}
@@ -88,7 +91,7 @@ const FormFile: FC<FormFileProps> = (props) => {
                     startIcon={<UploadIcon />}
                     onClick={inputFileClick}
                 >
-                    {buttonLabel || '选择文件'}
+                    {buttonLabel || intl({id:'choseFile'})}
                 </Button>
             }
             <input
