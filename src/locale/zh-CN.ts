@@ -25,7 +25,7 @@ export default {
       "rangeMonthPlaceholder": "[开始月份, 结束月份]",
       "rangeWeekPlaceholder": "[开始周, 结束周]",
       "today": "选择今天",
-      "now": "当前时间",
+      "now": "此刻",
       "ok": "确 定"
     },
     "timePickerLocale": {},
@@ -39,8 +39,13 @@ export default {
     "rangeMonthPlaceholder": "[开始月份, 结束月份]",
     "rangeWeekPlaceholder": "[开始周, 结束周]",
     "today": "选择今天",
-    "now": "当前时间",
+    "now": "此刻",
     "ok": "确 定"
+  },
+  "Desktop": {
+    "createDir": "新建文件夹",
+    "save": "保 存",
+    "outDir": "移出文件夹"
   },
   "DragVerify": {
     "tryAgain": "再试一次",
@@ -87,7 +92,7 @@ export default {
     "querying": "数据查询中"
   },
   "Select": {
-    "searchPlaceholder": "请输入搜索名",
+    "searchPlaceholder": "请输入",
     "more": "更多"
   },
   "Selector": {
@@ -126,7 +131,7 @@ export default {
     "right": "右侧",
     "allCheck": "全选",
     "inVertCheck": "反选",
-    "searchPlaceholder": "请输入搜索内容",
+    "searchPlaceholder": "请输入",
     "leftBtnTips": "请先勾选右侧内容",
     "rightBtnTips": "请先勾选左侧内容"
   },

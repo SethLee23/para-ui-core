@@ -42,6 +42,11 @@ export default {
     "now": "Now",
     "ok": "Ok"
   },
+  "Desktop": {
+    "createDir": "Create Folder",
+    "save": "Save",
+    "outDir": "Move out of folder"
+  },
   "DragVerify": {
     "tryAgain": "Try again",
     "swipe": "Swipe right to fill puzzle"
@@ -87,7 +92,7 @@ export default {
     "querying": "Data querying"
   },
   "Select": {
-    "searchPlaceholder": "Please enter a search name",
+    "searchPlaceholder": "Please enter",
     "more": "More"
   },
   "Selector": {
@@ -126,7 +131,7 @@ export default {
     "right": "Right",
     "allCheck": "Select All",
     "inVertCheck": "Invert selection",
-    "searchPlaceholder": "Please enter the search content",
+    "searchPlaceholder": "Please enter",
     "leftBtnTips": "Please check the content on the right first",
     "rightBtnTips": "Please check the content on the left first"
   },
