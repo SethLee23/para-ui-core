@@ -44,7 +44,7 @@ export interface FormFileProps {
  */
 const FormFile: FC<FormFileProps> = (props) => {
     const {fileType = '', defaultValue, onChange, disabled, buttonLabel, inputProps, buttonProps} = props;
-    const intl = useFormatMessage('FormFile', localeJson);
+    const intl = useFormatMessage('FormItem', localeJson);
     /**
      * 存储文件输入框真实dom
      * @type {HTMLInputElement}

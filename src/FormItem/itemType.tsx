@@ -10,6 +10,8 @@ import { formInputType, FormItemProps } from './index';
 import InputNumber from '../InputNumber';
 import ComboSelect from '../ComboSelect';
 import DefaultCompoments from './compoments/defaultCompoments';
+import useFormatMessage from "../GlobalContext/useFormatMessage";
+import localeJson from "./lang";
 
 export interface ItemTypeProps extends FormItemProps {
     /**
@@ -51,6 +53,7 @@ export interface ItemTypeProps extends FormItemProps {
  */
 const ItemType: FC<ItemTypeProps> = (props) => {
     const { itemType, error, placeholder, label, inputProps, name, rules, setValue, setError, backData, disabled, change } = props;
+    const intl = useFormatMessage('FormItem', localeJson);
     const tipsStr = placeholder || `${label}`;
     /**
      * 报错信息
@@ -66,7 +69,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
         // 没有校验规则直接退出
         if (!rules) return;
         const item = { ...props, setErrorMsg, setAndValidateValue }
-        const errorMessage = validate(item, val) || '';
+        const errorMessage = validate(item, val,intl) || '';
         setErrorMsg(errorMessage);
     }
     /**
