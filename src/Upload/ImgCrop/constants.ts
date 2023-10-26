@@ -1,4 +1,4 @@
-import {$prefixCls} from "../../GlobalContext/constant";
+import { $prefixCls } from '../../GlobalContext/constant';
 
 export const PREFIX = `${$prefixCls}-img-crop`;
 

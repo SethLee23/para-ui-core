@@ -46,7 +46,7 @@ const ParaLabel: FunctionComponent = () => {
                     tooltipIcon={<WarningCircle />}
                 />
             </CodeBox>
-            <CodeBox
+            {/*<CodeBox
                 code={lineLabel}
                 components={{WarningCircle,Label}}
                 title={'提示下划线的标题'}
@@ -54,13 +54,13 @@ const ParaLabel: FunctionComponent = () => {
             >
                 <Label
                     label={'标题'}
-                    tooltipType={'line'}
+                    tooltip={'帮组提示'}
                 />
                 <br />
                 <Label
                     label={'标题'}
                     required={true}
-                    tooltipType={'line'}
+                    tooltip={'帮组提示'}
                 />
                 <br />
                 <Label
@@ -75,7 +75,7 @@ const ParaLabel: FunctionComponent = () => {
                     tooltip={'帮组提示'}
                     tooltipType={'line'}
                 />
-            </CodeBox>
+            </CodeBox>*/}
             <APITable data={apiData} />
         </div>
     );

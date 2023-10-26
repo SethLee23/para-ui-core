@@ -55,12 +55,6 @@ const ParaInputLang: FunctionComponent = () => {
                     placeholder={'请输入翻译'}
                     placeholderKey={'请输入语种'}
                 />
-                <InputLang
-                    label={'国际化'}
-                    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
-                    placeholder={'请输入翻译'}
-                    placeholderKey={'请输入语种'}
-                />
             </CodeBox>
             <CodeBox
                 code={sizeInputLang}

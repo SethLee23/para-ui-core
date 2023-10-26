@@ -1,3 +1,3 @@
 export default {
-  ing:'In Progress'
+    ing: 'In Progress'
 };

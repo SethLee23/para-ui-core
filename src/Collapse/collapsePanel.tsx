@@ -3,9 +3,9 @@
  * @date 2022/3/7 4:12 PM
  * @description 折叠面板
  */
-import React, {FunctionComponent} from 'react';
+import React, { FunctionComponent } from 'react';
 import RcCollapse from 'rc-collapse';
-import {$rcPrefixCls} from '../GlobalContext/constant';
+import { $rcPrefixCls } from '../GlobalContext/constant';
 
 export type CollapsibleType = 'header' | 'disabled';
 
@@ -32,7 +32,7 @@ export interface CollapsePanelProps {
 }
 
 export const CollapsePanelProps: FunctionComponent<CollapsePanelProps> = (props: CollapsePanelProps) => {
-    const {className = '', showArrow = true} = props;
+    const { className = '', showArrow = true } = props;
 
     /** 处理className */
     const handClass = () => {
@@ -40,15 +40,15 @@ export const CollapsePanelProps: FunctionComponent<CollapsePanelProps> = (props:
         if (className) str += className;
         if (!showArrow) str += ' collapse-panel-no-arrow';
         return str;
-    }
+    };
 
     return (
         <RcCollapse.Panel
             {...props}
             className={handClass()}
-            prefixCls={$rcPrefixCls + '-collapse'}
+            prefixCls={`${$rcPrefixCls}-collapse`}
         />
-    )
-}
+    );
+};
 
 export default CollapsePanelProps;

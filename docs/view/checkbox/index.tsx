@@ -158,7 +158,7 @@ const ParaCheckbox: FunctionComponent = () => {
                     labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
                 />
                 <br />
-                <br />
+                {/*<br />
                 <Checkbox
                     label="默认"
                     disabled={true}
@@ -176,7 +176,7 @@ const ParaCheckbox: FunctionComponent = () => {
                     disabled={true}
                     labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
                 />
-                <br />
+                <br />*/}
                 <br />
                 <Checkbox
                     label="默认默认默认默认默认"
@@ -251,14 +251,6 @@ const ParaCheckbox: FunctionComponent = () => {
                     value={value}
                     size={size}
                     labelTooltip={{tooltip: '帮组提示'}}
-                />
-                <CheckboxGroup
-                    label={'复选框组'}
-                    list={list}
-                    onChange={onChange}
-                    value={value}
-                    size={size}
-                    labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
                 />
                 <CheckboxGroup
                     label={'复选框组'}

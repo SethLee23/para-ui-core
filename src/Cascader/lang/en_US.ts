@@ -1,4 +1,4 @@
 export default {
-  placeholder:'Please Choose',
-  disableTilte:'Disable'
+    placeholder: 'Please Choose',
+    disableTilte: 'Disable'
 };

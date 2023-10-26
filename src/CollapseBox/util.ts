@@ -1,12 +1,9 @@
 export function getTransitionProps(props: any, options: any) {
-    const {timeout, style = {}} = props;
+    const { timeout, style = {} } = props;
 
     return {
-        duration:
-            style.transitionDuration || typeof timeout === 'number'
-                ? timeout
-                : timeout[options.mode] || 0,
-        delay: style.transitionDelay,
+        duration: style.transitionDuration || typeof timeout === 'number' ? timeout : timeout[options.mode] || 0,
+        delay: style.transitionDelay
     };
 }
 

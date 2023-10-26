@@ -7,5 +7,5 @@ export default {
     zh_CN: zh,
     en_US: en,
     'en-US': en,
-    'zh-CN': zh,
-}
+    'zh-CN': zh
+};

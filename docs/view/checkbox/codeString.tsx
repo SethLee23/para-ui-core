@@ -3,7 +3,7 @@ import Checkbox from '@para-ui/core/Checkbox';
 
 return(
 <>
-<Checkbox
+    <Checkbox
         label="默认"
     />
     <Checkbox
@@ -19,16 +19,19 @@ return(
     <Checkbox
         label="默认"
         disabled={true}
+        disabledTooltip={{title: '禁用提示'}}
     />
     <Checkbox
         label="选中"
         checked={true}
         disabled={true}
+        disabledTooltip={{title: '禁用提示'}}
     />
     <Checkbox
         label="半选"
         indeterminate={true}
         disabled={true}
+        disabledTooltip={{title: '禁用提示'}}
     />
     <br />
     <br />
@@ -51,56 +54,21 @@ return(
     <Checkbox
         label="默认"
         disabled={true}
-        labelTooltip={{tooltip: '帮组提示'}}
+        disabledTooltip={{title: '禁用提示'}}
     />
     <Checkbox
         label="选中"
         checked={true}
         disabled={true}
-        labelTooltip={{tooltip: '帮组提示'}}
+        disabledTooltip={{title: '禁用提示'}}
     />
     <Checkbox
         label="半选"
         indeterminate={true}
         disabled={true}
-        labelTooltip={{tooltip: '帮组提示'}}
+        disabledTooltip={{title: '禁用提示'}}
     />
     <br />
-    <br />
-    <Checkbox
-        label="默认"
-        labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
-    />
-    <Checkbox
-        label="选中"
-        checked={true}
-        labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
-    />
-    <Checkbox
-        label="半选"
-        indeterminate={true}
-        labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
-    />
-    <br />
-    <br />
-    <Checkbox
-        label="默认"
-        disabled={true}
-        labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
-    />
-    <Checkbox
-        label="选中"
-        checked={true}
-        disabled={true}
-        labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
-    />
-    <Checkbox
-        label="半选"
-        indeterminate={true}
-        disabled={true}
-        labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
-    />
-    <br/>
     <br/>
     <Checkbox
         label="默认默认默认默认默认"
@@ -174,24 +142,24 @@ const onChange = (val: any) => {
 return(
 <>
     <div style={{marginBottom: '20px'}}>
-<ButtonGroup
-                mode={'text'}
-                onClick={clickBtnSize}
-                data={[
-                    {
-                        text: '小(small)',
-                        value: 'small'
-                    },
-                    {
-                        text: '中(medium)',
-                        value: 'medium'
-                    },
-                    {
-                        text: '大(large)',
-                        value: 'large'
-                    },
-                ]}
-            />
+    <ButtonGroup
+        mode={'text'}
+        onClick={clickBtnSize}
+        data={[
+            {
+                text: '小(small)',
+                value: 'small'
+            },
+            {
+                text: '中(medium)',
+                value: 'medium'
+            },
+            {
+                text: '大(large)',
+                value: 'large'
+            },
+        ]}
+    />
     </div>
     <CheckboxGroup
         label={'复选框组'}
@@ -234,11 +202,11 @@ return(
         labelTooltip={{tooltip: '帮组提示'}}
     />
     <CheckboxGroup
-        label={'复选框组'}
-        list={list}
+        size={size}
+        label={'复选框组（多行）'}
+        list={list1}
         onChange={onChange}
         value={value}
-        size={size}
-        labelTooltip={{tooltip: '帮组提示', tooltipType: 'line'}}
+        itemWidth={'100px'}
     />
 </>)`

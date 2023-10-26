@@ -1,61 +1,60 @@
 //获取替换字段
 export const getReplaceField = (mode: string, repl: any, tableP: any, treeP: any) => {
     let t = {};
-    if (mode === 'tree')
-        t = treeP?.replaceFields;
-    else
-        t = tableP?.replaceFields;
-    return {...repl, ...t};
+    if (mode === 'tree') t = treeP?.replaceFields;
+    else t = tableP?.replaceFields;
+    return { ...repl, ...t };
 };
 //to array
 export const toArray = (list: any): any[] => {
     if (!list) return [];
-    return Array.isArray(list) ? list : (JSON.stringify(list) === '{}' ? [] : [list]);
+    return Array.isArray(list) ? list : JSON.stringify(list) === '{}' ? [] : [list];
 };
 
 export const isRemoteLoad = (mode: string, props: any) => {
     if (mode === 'table') {
-        return !(props && Array.isArray(props.data))
+        return !(props && Array.isArray(props.data));
     }
     return !(props && Array.isArray(props.treeData));
 };
 
 export const getOverlaySize = (mode: string, isRemoteLoad: boolean = false, maxHeight?: number, height?: number) => {
-    let screenH = 720;
-    let treeOverlay = `${maxHeight || 254}px`;
-    let listOverlay = `${maxHeight || 232}px`;
+    const screenH = 720;
+    const treeOverlay = `${maxHeight || 254}px`;
+    const listOverlay = `${maxHeight || 232}px`;
     // let largeScreenH = 880;
-    let largeTreeOverlayH = `${maxHeight || 338}px`;
-    let largeListOverlayH = `${maxHeight || 304}px`;
-    let clientH = document.documentElement.clientHeight;
-    let fixHeight = height !== undefined ? 'height' : 'maxHeight';
+    const largeTreeOverlayH = `${maxHeight || 338}px`;
+    const largeListOverlayH = `${maxHeight || 304}px`;
+    const clientH = document.documentElement.clientHeight;
+    const fixHeight = height !== undefined ? 'height' : 'maxHeight';
 
-    if (mode === 'tree') { //tree
-        if (clientH <= screenH) { //小屏幕
-            return isRemoteLoad ? {height: treeOverlay} : {[fixHeight]: treeOverlay};
+    if (mode === 'tree') {
+        //tree
+        if (clientH <= screenH) {
+            //小屏幕
+            return isRemoteLoad ? { height: treeOverlay } : { [fixHeight]: treeOverlay };
         }
         //大屏幕
-        return isRemoteLoad ? {height: largeTreeOverlayH} : {[fixHeight]: largeTreeOverlayH};
-    } else if (mode === 'list') { //list
+        return isRemoteLoad ? { height: largeTreeOverlayH } : { [fixHeight]: largeTreeOverlayH };
+    } else if (mode === 'list') {
+        //list
         if (clientH <= screenH) {
-            return isRemoteLoad ? {[fixHeight]: listOverlay} : {[fixHeight]: listOverlay};
+            return isRemoteLoad ? { [fixHeight]: listOverlay } : { [fixHeight]: listOverlay };
         }
-        return isRemoteLoad ? {[fixHeight]: largeListOverlayH} : {[fixHeight]: largeListOverlayH};
-    } else { //table
-        return {width: '900px', height: `${maxHeight ?? height ?? 380}px`};
+        return isRemoteLoad ? { [fixHeight]: largeListOverlayH } : { [fixHeight]: largeListOverlayH };
+    } else {
+        //table
+        return { width: '900px', height: `${maxHeight ?? height ?? 380}px` };
     }
 };
 
 // 实现一个防抖函数，debounce接受一个函数func和delay时间作为参数,返回一个防抖函数。使用泛型T保证返回防抖函数的类型与原func一致
-export function debounce<T extends (...args: any[]) => any>(
-    func: T,
-    delay: number
-  ) {
+export function debounce<T extends (...args: any[]) => any>(func: T, delay: number) {
     let timer: any;
     return function (this: any, ...args: any[]) {
-      if (timer) clearTimeout(timer);
-      timer = setTimeout(() => {
-        func.apply(this, args);
-      }, delay);
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(() => {
+            func.apply(this, args);
+        }, delay);
     } as T;
-  }
+}

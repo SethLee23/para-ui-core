@@ -3,10 +3,10 @@
  * @date 2022/4/26 11:00 AM
  * @description 表格th元素
  */
-import React, {FunctionComponent, useRef} from "react";
-import {closest, getStringInNumber} from "../util";
-import {$prefixCls} from "../../GlobalContext/constant";
-import {HeadDataProps} from "../interface";
+import React, { FunctionComponent, useRef } from 'react';
+import { closest, getStringInNumber } from '../util';
+import { $prefixCls } from '../../GlobalContext/constant';
+import { HeadDataProps } from '../interface';
 import './index.scss';
 
 export interface DragResultProps {
@@ -46,16 +46,7 @@ interface ConstDataProps {
 }
 
 export const ThElement: FunctionComponent<ThElementProps> = (props: ThElementProps) => {
-    const {
-        className,
-        style,
-        children,
-        draggable,
-        lineWidth = 80,
-        headCell,
-        onDragDown,
-        ...otherProps
-    } = props;
+    const { className, style, children, draggable, lineWidth = 80, headCell, onDragDown, ...otherProps } = props;
     const domRef = useRef<any>(null);
 
     const constData = useRef<ConstDataProps>({
@@ -65,7 +56,7 @@ export const ThElement: FunctionComponent<ThElementProps> = (props: ThElementPro
         tableContainer: null,
         lineDom: null,
         th: null
-    })
+    });
 
     // 处理最小宽度
     const handMinWidth = (e: any): DragResultProps => {
@@ -90,25 +81,25 @@ export const ThElement: FunctionComponent<ThElementProps> = (props: ThElementPro
             width: handWidth, // 宽度
             left // 定位线居左距离
         };
-    }
+    };
 
     // 鼠标移动事件
     const mousemove = (e: any) => {
         const result: DragResultProps = handMinWidth(e);
-        constData.current.lineDom!.style.left = result.left + 'px';
-    }
+        constData.current.lineDom!.style.left = `${result.left}px`;
+    };
 
     // 鼠标抬起
     const mouseup = (e: any) => {
         const dom: any = domRef.current;
         const result: DragResultProps = handMinWidth(e);
-        dom.style.width = result.width + 'px';
+        dom.style.width = `${result.width}px`;
         constData.current.tableContainer?.removeChild(constData.current.lineDom!);
         constData.current.table?.classList.remove(`${$prefixCls}-table-draggable`);
-        onDragDown && onDragDown(result)
+        onDragDown && onDragDown(result);
         window.removeEventListener('mousemove', mousemove);
         window.removeEventListener('mouseup', mouseup);
-    }
+    };
 
     // 鼠标按下
     const onMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -120,23 +111,23 @@ export const ThElement: FunctionComponent<ThElementProps> = (props: ThElementPro
         appendLine();
         window.addEventListener('mousemove', mousemove);
         window.addEventListener('mouseup', mouseup);
-    }
+    };
 
     /** 添加定位线 */
     const appendLine = () => {
         if (!constData.current.tableContainer || !constData.current.th) return;
         const tableDom = closest(domRef.current, `.${$prefixCls}-table .table-container table`);
         const tableContainerHeight = constData.current.tableContainer.offsetHeight;
-        const tableDomHeight = tableDom.offsetHeight
-        let div: HTMLDivElement = document.createElement('div');
+        const tableDomHeight = tableDom.offsetHeight;
+        const div: HTMLDivElement = document.createElement('div');
         div.setAttribute('class', 'table-pos-line');
         // 定位线高度
-        div.style.height = (tableDomHeight > tableContainerHeight ? tableContainerHeight : tableDomHeight) + 'px';
+        div.style.height = `${tableDomHeight > tableContainerHeight ? tableContainerHeight : tableDomHeight}px`;
         // 定位线的居左距离
-        div.style.left = constData.current.th.offsetLeft + constData.current.th.offsetWidth + 'px';
+        div.style.left = `${constData.current.th.offsetLeft + constData.current.th.offsetWidth}px`;
         constData.current.lineDom = div;
         constData.current.tableContainer.appendChild(div);
-    }
+    };
 
     /** 拖动元素 */
     const handDrag = () => {
@@ -146,16 +137,16 @@ export const ThElement: FunctionComponent<ThElementProps> = (props: ThElementPro
                 className="th-element-draggable-box"
                 onMouseDown={onMouseDown}
             ></div>
-        )
-    }
+        );
+    };
 
     // 处理className
     const handClass = () => {
         let str: string = 'th-element';
         if (draggable) str += ' th-element-draggable';
-        if (className) str += ' ' + className;
+        if (className) str += ` ${className}`;
         return str;
-    }
+    };
 
     return (
         <th
@@ -167,7 +158,7 @@ export const ThElement: FunctionComponent<ThElementProps> = (props: ThElementPro
             {children}
             {handDrag()}
         </th>
-    )
-}
+    );
+};
 
 export default ThElement;

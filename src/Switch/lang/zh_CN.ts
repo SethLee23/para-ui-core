@@ -1,3 +1,3 @@
 export default {
-  ing:'正在进行中'
+    ing: '正在进行中'
 };

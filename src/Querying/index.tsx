@@ -3,13 +3,13 @@
  * @date 2022/4/2 上午10:45
  * @description
  */
-import React, {FC} from "react";
-import clsx from "clsx";
-import {LargeSearch, SmallSearch} from './images';
+import React, { FC } from 'react';
+import clsx from 'clsx';
+import { LargeSearch, SmallSearch } from './images';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
-import {$prefixCls} from '../GlobalContext/constant';
-import useGlobalProps from "../Hooks/useGlobalProps";
+import { $prefixCls } from '../GlobalContext/constant';
+import useGlobalProps from '../Hooks/useGlobalProps';
 import './index.scss';
 
 export interface QueryingProps {
@@ -32,12 +32,12 @@ export interface QueryingProps {
 }
 
 const imageMap: Record<string, any> = {
-    'large': <LargeSearch />,
-    'small': <SmallSearch />
+    large: <LargeSearch />,
+    small: <SmallSearch />
 };
 
 //Querying 查询中
-const Querying: FC<QueryingProps> = (props) => {
+const Querying: FC<QueryingProps> = props => {
     const {
         className,
         style,
@@ -50,28 +50,39 @@ const Querying: FC<QueryingProps> = (props) => {
 
     const intl = useFormatMessage('Querying', localeJson);
 
-    const des = typeof description !== 'undefined' ? description : intl({id: 'querying'});
+    const des = typeof description !== 'undefined' ? description : intl({ id: 'querying' });
     const alt = typeof des === 'string' ? des : 'querying';
     let imageNode: React.ReactNode = null;
 
     if (typeof image === 'string') {
-        imageNode = <img src={image} alt={alt} />;
+        imageNode = (
+            <img
+                src={image}
+                alt={alt}
+            />
+        );
     } else {
         imageNode = image;
     }
 
     return (
-        <div className={clsx(`${$prefixCls}-querying`, className, `${$prefixCls}-querying-${size}`)} style={style}>
-            {
-                customQuerying ? customQuerying : <>
-                    <div className={`querying-image ${!props?.image ? `querying-image-${size}` : '' }`} style={imageStyle}>
+        <div
+            className={clsx(`${$prefixCls}-querying`, className, `${$prefixCls}-querying-${size}`)}
+            style={style}
+        >
+            {customQuerying ? (
+                customQuerying
+            ) : (
+                <>
+                    <div
+                        className={`querying-image ${!props?.image ? `querying-image-${size}` : ''}`}
+                        style={imageStyle}
+                    >
                         {imageNode}
                     </div>
-                    {des && <div className={'querying-description'}>
-                        {des}
-                    </div>}
+                    {des && <div className={'querying-description'}>{des}</div>}
                 </>
-            }
+            )}
         </div>
     );
 };

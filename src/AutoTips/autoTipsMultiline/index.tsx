@@ -3,10 +3,10 @@
  * @date 2023/3/29 14:18
  * @description 超出多行显示
  */
-import React, {FunctionComponent, useRef, useState, useMemo, useEffect} from 'react';
-import {AutoTipsProps} from "../index";
-import {$prefixCls} from "../../GlobalContext/constant";
-import Tooltip from "../../Tooltip";
+import React, { FunctionComponent, useRef, useState, useMemo, useEffect } from 'react';
+import { AutoTipsProps } from '../index';
+import { $prefixCls } from '../../GlobalContext/constant';
+import Tooltip from '../../Tooltip';
 import './index.scss';
 
 export interface AutoTipsMultilineProps extends Omit<AutoTipsProps, 'children'> {
@@ -20,9 +20,9 @@ export interface AutoTipsMultilineProps extends Omit<AutoTipsProps, 'children'> 
 
 interface LineClamp {
     /** 内容数组 */
-    lineArr: string[]
+    lineArr: string[];
     /** 是否showTooltip */
-    showTooltip: boolean
+    showTooltip: boolean;
 }
 
 interface ConstDataProps {
@@ -34,7 +34,7 @@ const AutoTipsMultiline: FunctionComponent<AutoTipsMultilineProps> = (props: Aut
     const {
         children,
         arrow = false,
-        placement = "bottom-start",
+        placement = 'bottom-start',
         tips = '',
         className = '',
         interactive = true,
@@ -46,22 +46,22 @@ const AutoTipsMultiline: FunctionComponent<AutoTipsMultilineProps> = (props: Aut
     const boxRef = useRef<HTMLDivElement>(null);
     const singleWordRefs = useRef<HTMLSpanElement[]>([]);
     const [lineClamp, setLineClamp] = useState<LineClamp>();
-    const constData = useRef<ConstDataProps>({line, tips});
+    const constData = useRef<ConstDataProps>({ line, tips });
     constData.current.line = line;
     constData.current.tips = tips;
 
     const [tTips, setTTips] = useState<React.ReactNode>('');
 
     useEffect(() => {
-        window.addEventListener('resize', calcLine)
+        window.addEventListener('resize', calcLine);
         return () => {
-            window.removeEventListener('resize', calcLine)
-        }
-    }, [])
+            window.removeEventListener('resize', calcLine);
+        };
+    }, []);
 
     useEffect(() => {
         calcLine();
-    }, [children, refresh])
+    }, [children, refresh]);
 
     // 计算行数
     const calcLine = () => {
@@ -95,8 +95,8 @@ const AutoTipsMultiline: FunctionComponent<AutoTipsMultilineProps> = (props: Aut
                 }
             }
         }
-        setLineClamp({lineArr, showTooltip});
-    }
+        setLineClamp({ lineArr, showTooltip });
+    };
 
     /**
      * 描述文字span包裹
@@ -105,39 +105,39 @@ const AutoTipsMultiline: FunctionComponent<AutoTipsMultilineProps> = (props: Aut
         singleWordRefs.current = [];
         return (
             <div className={'hidden'}>
-                {
-                    children?.split('').map((word: string, wIdx: number) => (
-                        <span
-                            ref={(dom: HTMLSpanElement) => dom && singleWordRefs.current.push(dom)}
-                            key={wIdx}
-                        >{word}</span>
-                    ))
-                }
+                {children?.split('').map((word: string, wIdx: number) => (
+                    <span
+                        ref={(dom: HTMLSpanElement) => dom && singleWordRefs.current.push(dom)}
+                        key={wIdx}
+                    >
+                        {word}
+                    </span>
+                ))}
             </div>
-        )
-    }, [children])
+        );
+    }, [children]);
 
     // 判断浏览器是否是safari
     const isSafari = () => {
         const userAgent = navigator.userAgent;
-        if (userAgent.indexOf("Safari") > -1) {
+        if (userAgent.indexOf('Safari') > -1) {
             return true;
         }
-    }
+    };
 
     // 处理最大宽度
     const handMaxWidth = () => {
         if (tipMaxWidth) return tipMaxWidth;
         return boxRef && boxRef.current ? boxRef.current.offsetWidth : 0;
-    }
+    };
 
     // 处理class
     const handClass = (): string => {
-        let str: string = $prefixCls + '-auto-tips-multiline';
-        if (isSafari()) str += ' ' + $prefixCls + '-auto-tips-multiline-safari';
-        if (className) str += ' ' + className;
+        let str: string = `${$prefixCls}-auto-tips-multiline`;
+        if (isSafari()) str += ` ${$prefixCls}-auto-tips-multiline-safari`;
+        if (className) str += ` ${className}`;
         return str;
-    }
+    };
 
     return (
         <div
@@ -151,20 +151,23 @@ const AutoTipsMultiline: FunctionComponent<AutoTipsMultilineProps> = (props: Aut
                 placement={placement}
                 interactive={interactive}
                 boundariesElement={'viewport'}
-                overlayClassName={$prefixCls + '-auto-tips-multiline-tooltip'}
+                overlayClassName={`${$prefixCls}-auto-tips-multiline-tooltip`}
                 maxWidth={handMaxWidth()}
             >
                 <div className="auto-tips-multiline-content-box">
                     <div className={'auto-tips-multiline-content'}>
-                        {
-                            lineClamp?.lineArr.map((line: string, lIdx: number) => {
-                                let str: string = 'line-text';
-                                if (lIdx === lineClamp.lineArr.length - 1) str += ' last-line';
-                                return (
-                                    <div className={str} key={lIdx}>{line}</div>
-                                )
-                            })
-                        }
+                        {lineClamp?.lineArr.map((line: string, lIdx: number) => {
+                            let str: string = 'line-text';
+                            if (lIdx === lineClamp.lineArr.length - 1) str += ' last-line';
+                            return (
+                                <div
+                                    className={str}
+                                    key={lIdx}
+                                >
+                                    {line}
+                                </div>
+                            );
+                        })}
                     </div>
                     {/** 隐藏内容，用来切割字符串 */}
                     {descriptionRender}

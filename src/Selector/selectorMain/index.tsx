@@ -3,14 +3,14 @@
  * @date 2022/7/22 3:32 PM
  * @description 选择器主体
  */
-import React, {FunctionComponent, ReactNode, useRef, useState, useEffect, Fragment} from 'react';
-import SelectorNode from "../selectorNode";
+import React, { FunctionComponent, ReactNode, useRef, useState, useEffect, Fragment } from 'react';
+import SelectorNode from '../selectorNode';
 import Search from '../../Search';
-import Breadcrumbs from "../../Breadcrumbs";
-import Loading from "../../Loading";
-import Empty from "../../Empty";
+import Breadcrumbs from '../../Breadcrumbs';
+import Loading from '../../Loading';
+import Empty from '../../Empty';
 import SearchIcon from '@para-ui/icons/Search';
-import Refresh from "@para-ui/icons/Refresh";
+import Refresh from '@para-ui/icons/Refresh';
 import {
     SelectorAnyJson,
     SelectorNodeProps,
@@ -19,10 +19,10 @@ import {
     SelectorListTypeItem,
     SelectorFieldConfigProps
 } from '../interface';
-import {ArrayToObject} from "@paraview/lib";
-import useFormatMessage from "../../GlobalContext/useFormatMessage";
-import localeJson from "../lang";
-import {$prefixCls} from "../../GlobalContext/constant";
+import { ArrayToObject } from '@paraview/lib';
+import useFormatMessage from '../../GlobalContext/useFormatMessage';
+import localeJson from '../lang';
+import { $prefixCls } from '../../GlobalContext/constant';
 import './index.scss';
 
 interface SelectorMainContentConstDataProps {
@@ -66,7 +66,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         onSelect,
         onLoad,
         onAllCheck
-    } = props
+    } = props;
     const intl = useFormatMessage('Selector', localeJson);
     const [listCom, setListCom] = useState<Record<string, SelectorAnyJson[]>>({});
     const constData = useRef<SelectorMainContentConstDataProps>({
@@ -83,8 +83,8 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         changeResize();
         return () => {
             clearTimeout(constData.current.resizeTimer);
-        }
-    }, [])
+        };
+    }, []);
 
     useEffect(() => {
         if (list && groupType && groupType.length > 0) {
@@ -97,22 +97,26 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
             }
             setListCom(json);
         }
-    }, [list])
+    }, [list]);
 
     /** 屏幕发生改变 */
     const changeResize = () => {
         clearTimeout(constData.current.resizeTimer);
         constData.current.resizeTimer = setTimeout(() => {
             onScroll();
-        }, 100)
-    }
+        }, 100);
+    };
 
     /** 滚动 */
     const onScroll = () => {
         if (!contentRef.current || !scrolltRef.current) return;
         const scrollBox: HTMLDivElement = scrolltRef.current;
         const contentBox: HTMLDivElement = contentRef.current;
-        contentBox.classList.remove('selector-main-list-scroll-top', 'selector-main-list-scroll-bottom', 'selector-main-list-scroll-middle');
+        contentBox.classList.remove(
+            'selector-main-list-scroll-top',
+            'selector-main-list-scroll-bottom',
+            'selector-main-list-scroll-middle'
+        );
         if (scrollBox.scrollHeight <= scrollBox.clientHeight) return;
         // 滚动条初始化
         if (scrollBox.scrollTop === 0) {
@@ -126,14 +130,14 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         }
         // 滚动条在中间
         contentBox.classList.add('selector-main-list-scroll-middle');
-    }
+    };
 
     /** 判断是否全选,半选 */
     const handAllCheckFunc = () => {
         const json = {
             checked: false,
             indeterminate: false
-        }
+        };
         // 不存在value, 没有数据, 全选没转态
         if (!value || !list || list.length === 0) return json;
         for (let i = 0, l = list.length; i < l; i++) {
@@ -161,7 +165,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
             return json;
         }
         return json;
-    }
+    };
 
     /** 处理禁用状态 */
     const handDisabled = (item: SelectorAnyJson) => {
@@ -175,7 +179,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         }
         if (item.disabled) return true;
         return false;
-    }
+    };
 
     /** 处理禁用下级状态 */
     const handDisabledChild = (item: SelectorAnyJson) => {
@@ -189,57 +193,60 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         }
         if (item.disabledChild) return true;
         return false;
-    }
+    };
 
     /** 全选 */
     const handAllCheck = () => {
         // 只存在复选框模式
-        if (!isAllCheck || selectMode !== "check") return null;
+        if (!isAllCheck || selectMode !== 'check') return null;
         const checkJson = handAllCheckFunc();
         const onAllCheckCom = () => {
             let bol: boolean = true;
             if (checkJson.checked) bol = false;
-            onAllCheck && onAllCheck(bol)
-        }
+            onAllCheck && onAllCheck(bol);
+        };
         return (
             <SelectorNode
                 disabled={disabled === true}
                 nodeMode={'branch'}
-                mainTitle={intl({id: 'selectAll'})} // 全选
+                mainTitle={intl({ id: 'selectAll' })} // 全选
                 selectMode={'check'}
                 {...checkJson}
                 onSelect={onAllCheckCom}
                 className={'selector-all-check'}
             />
-        )
-    }
+        );
+    };
 
     /** 点击查看更多 */
     const clickLoad = () => {
         onLoad && onLoad();
-    }
+    };
 
     /** 查看更多 */
     const handLoadMore = () => {
         if (!loadMore) return null;
         return (
-            <div className="selector-main-list-more" onClick={clickLoad}>
+            <div
+                className="selector-main-list-more"
+                onClick={clickLoad}
+            >
                 {/* 查看更多 */}
-                <span className="more-btn">{intl({id: 'seeMore'})}</span>
+                <span className="more-btn">{intl({ id: 'seeMore' })}</span>
             </div>
-        )
-    }
+        );
+    };
 
     /** 判断是否选中 */
     const handCheck = (item: SelectorAnyJson): boolean => {
         let bol: boolean = false;
         if (value && value[item.key!]) bol = true;
         return bol;
-    }
+    };
 
     /** 处理每个节点的配置 */
     const handNodeConfig = (item: SelectorAnyJson): SelectorNodeProps => {
-        let json: SelectorNodeProps = {
+        const json: SelectorNodeProps = {
             useCase: 'view',
             detail,
             nodeMode,
@@ -248,7 +255,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
             onLevel: () => onLevel && onLevel(item),
             onSelect: () => onSelect && onSelect(item),
             checked: handCheck(item)
-        }
+        };
         /** 节点类型 */
         if (item.leaf !== undefined) json.nodeMode = item.leaf ? 'leaf' : 'branch';
         /** 渲染字段 */
@@ -258,7 +265,8 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
             json[key] = item[key];
         }
         /** 判断是否具有选择 */
-        if (item.choice !== false) { // 当前节点可选择
+        if (item.choice !== false) {
+            // 当前节点可选择
             if (selectMode) json.selectMode = selectMode;
         }
         /** 判断是否具有下级 */
@@ -279,25 +287,23 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
             json.detailRender = async () => {
                 const Dom: ReactNode = await detailRender(item, true);
                 return Dom;
-            }
+            };
         }
         if (item.detail !== undefined) json.detail = item.detail;
         return json;
-    }
+    };
 
     /** 渲染list节点 */
     const handListNode = (arr: SelectorAnyJson[]) => {
-        return (
-            arr?.map((item: SelectorAnyJson, index: number) => {
-                return (
-                    <SelectorNode
-                        key={index}
-                        {...handNodeConfig(item)}
-                    />
-                )
-            })
-        )
-    }
+        return arr?.map((item: SelectorAnyJson, index: number) => {
+            return (
+                <SelectorNode
+                    key={index}
+                    {...handNodeConfig(item)}
+                />
+            );
+        });
+    };
 
     /** 处理节点dom */
     const handNode = () => {
@@ -312,25 +318,21 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
                         if (index === 0) str += ' selector-group-title-first';
                         return (
                             <Fragment key={index}>
-                                {
-                                    listData.length > 0 && <div className={str}>{item.label || type}</div>
-                                }
+                                {listData.length > 0 && <div className={str}>{item.label || type}</div>}
                                 {handListNode(listData)}
                             </Fragment>
-                        )
+                        );
                     })}
                 </>
-            )
+            );
         }
-        return (
-            handListNode(list || [])
-        )
-    }
+        return handListNode(list || []);
+    };
 
     /** 点击面包屑 */
     const onClickBreadcrums = (item: Partial<BreadcrumbsListItem>) => {
         onClickBreadcrumbs && onClickBreadcrumbs(item as BreadcrumbsListItem);
-    }
+    };
 
     /** 面包屑dom */
     const handBreadcrumbs = () => {
@@ -343,20 +345,21 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
                     onClickItem={onClickBreadcrums}
                 />
             </div>
-        )
-    }
+        );
+    };
 
     /** 处理内容 */
     const handContent = () => {
-        if (list?.length === 0 && !loading) { // 空状态
+        if (list?.length === 0 && !loading) {
+            // 空状态
             return (
                 <div className="selector-main-list-no-data">
                     <Empty
                         {...emptyProps}
-                        size={emptyProps?.size || "small"}
+                        size={emptyProps?.size || 'small'}
                     />
                 </div>
-            )
+            );
         }
         return (
             <div className="selector-main-list">
@@ -378,17 +381,17 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
                 {/* 查看更多 */}
                 {handLoadMore()}
             </div>
-        )
-    }
+        );
+    };
 
     const handClass = () => {
         let str: string = 'selector-main-content';
-        if (className) str += ' ' + className;
+        if (className) str += ` ${className}`;
         if (disabled) str += ' selector-main-content-disabled';
-        if (isAllCheck && selectMode === "check") str += ' selector-main-content-all-check';
+        if (isAllCheck && selectMode === 'check') str += ' selector-main-content-all-check';
         if (loadMore) str += ' selector-main-content-load-more';
         return str;
-    }
+    };
 
     changeResize();
 
@@ -399,8 +402,8 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
             {/* 内容 */}
             {handContent()}
         </div>
-    )
-}
+    );
+};
 
 const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainProps) => {
     const {
@@ -440,7 +443,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         onAllCheck,
         onSearch,
         onRefresh
-    } = props
+    } = props;
     const intl = useFormatMessage('Selector', localeJson);
     const [showSearch, setShowSearch] = useState<boolean>(false); // 显示搜索/
     const [searchStr, setSearchStr] = useState<string>('');
@@ -454,29 +457,29 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         constData.current.searchStr = searchVal.val;
         setSearchStr(searchVal.val);
         if (searchVal.val !== '') setShowSearch(true);
-    }, [searchVal])
+    }, [searchVal]);
 
     /** 改变搜索框 */
     const changeSearch = (val: string) => {
         setSearchStr(val);
         constData.current.searchStr = val;
         if (searchTrigger !== 'onEnter') onSearchCom();
-    }
+    };
 
     /** 搜索框回车事件 */
     const onEnterSearch = () => {
         onSearchCom(true);
-    }
+    };
 
     /** 点击搜索按钮 */
     const onClickRightIcon = () => {
         onSearchCom(true);
-    }
+    };
 
     /** 点击清除按钮 */
     const onClear = () => {
         onSearchCom();
-    }
+    };
 
     /** 向外抛出搜索事件 */
     const onSearchCom = (bol?: boolean) => {
@@ -484,8 +487,8 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         constData.current.searchTimer = setTimeout(() => {
             setShowSearch(!!constData.current.searchStr);
             onSearch && onSearch(constData.current.searchStr, !!bol);
-        }, 300)
-    }
+        }, 300);
+    };
 
     /** 搜索dom */
     const handSearchDom = () => {
@@ -498,29 +501,27 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                 return <Refresh />;
             }
             return <SearchIcon />;
-        }
+        };
         return (
             <>
-                {
-                    search && (
-                        <Search
-                            className={'selectot-main-search'}
-                            value={searchStr}
-                            rightIconExist={true}
-                            showBtn={false}
-                            rightIcon={handSearchIcon()}
-                            btnType="inside"
-                            onChange={changeSearch}
-                            onEnter={onEnterSearch}
-                            onClear={onClear}
-                            placeholder={searchPlaceholder || intl({id: 'pleaseEnter'})}
-                            onClickRightIcon={onClickRightIcon}
-                        />
-                    )
-                }
+                {search && (
+                    <Search
+                        className={'selectot-main-search'}
+                        value={searchStr}
+                        rightIconExist={true}
+                        showBtn={false}
+                        rightIcon={handSearchIcon()}
+                        btnType="inside"
+                        onChange={changeSearch}
+                        onEnter={onEnterSearch}
+                        onClear={onClear}
+                        placeholder={searchPlaceholder || intl({ id: 'pleaseEnter' })}
+                        onClickRightIcon={onClickRightIcon}
+                    />
+                )}
             </>
-        )
-    }
+        );
+    };
 
     /** 点击下级
      * @param isSearch {boolean}
@@ -532,7 +533,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
             setShowSearch(false);
         }
         onLevel && onLevel(item, isSearch);
-    }
+    };
 
     /**
      * 加载更多
@@ -540,7 +541,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
      * */
     const onLoadCom = (isSearch: boolean) => () => {
         onLoad && onLoad(isSearch);
-    }
+    };
 
     /** 渲染列表 */
     const handListDom = () => {
@@ -561,7 +562,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                 isLazy={isLazy}
                 list={list}
                 loading={loading}
-                groupType={(groupRange === 'list' || groupRange === 'searchList') ? groupType : undefined}
+                groupType={groupRange === 'list' || groupRange === 'searchList' ? groupType : undefined}
                 breadcrumbs={breadcrumbs}
                 breadcrumbsSeparator={breadcrumbsSeparator}
                 breadcrumbsList={breadcrumbsList}
@@ -572,8 +573,8 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                 onLoad={onLoadCom(false)}
                 onAllCheck={onAllCheck}
             />
-        )
-    }
+        );
+    };
 
     /** 渲染搜索列表 */
     const handSearchList = () => {
@@ -594,36 +595,39 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                 detailRender={detailRender}
                 isLazy={isLazy}
                 list={searchList}
-                groupType={(groupRange === 'search' || groupRange === 'searchList') ? groupType : undefined}
+                groupType={groupRange === 'search' || groupRange === 'searchList' ? groupType : undefined}
                 fieldConfig={fieldConfig}
                 loading={searchLoading}
                 onSelect={onSelect}
                 onLevel={onLevelCom(true)}
                 onLoad={onLoadCom(true)}
             />
-        )
-    }
+        );
+    };
 
     /** 处理loading */
     const handLoading = () => {
         if (searchLoading || loading) {
-            return <Loading />
+            return <Loading />;
         }
-    }
+    };
 
     // 处理class
     const handClass = () => {
-        let str: string = $prefixCls + '-selector-main';
-        if (className) str += ' ' + className;
+        let str: string = `${$prefixCls}-selector-main`;
+        if (className) str += ` ${className}`;
         if (selectMode === 'check') str += ` ${$prefixCls}-selector-main-select`;
         if (showSearch) str += ` ${$prefixCls}-selector-main-show-search`;
         if (search) str += ` ${$prefixCls}-selector-main-search`;
         if (disabled === true) str += ` ${$prefixCls}-selector-main-disabled`;
         return str;
-    }
+    };
 
     return (
-        <div className={handClass()} style={style}>
+        <div
+            className={handClass()}
+            style={style}
+        >
             {/* 搜索 */}
             {handSearchDom()}
             <div className="selector-main-box">
@@ -635,8 +639,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                 {handLoading()}
             </div>
         </div>
-    )
-}
+    );
+};
 
 export default SelectorMain;
-

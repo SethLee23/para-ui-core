@@ -45,13 +45,7 @@ const list: OperateBtnListProps[] = [
 ];
 
 return(
-    <>
-        <OperateBtn size={"small"} list={list} />
-        <br />
-        <OperateBtn size={"medium"} list={list} />
-        <br />
-        <OperateBtn size={"large"} list={list} />
-    </>
+    <OperateBtn list={list} onClick={clickBtn} />
 )
 `;
 
@@ -168,9 +162,9 @@ const clickBtn = async (item: OperateBtnListProps) => {
 return(
     <>
         <OperateBtn
-        list={list}
-        onClick={clickBtn}
-        loadingMapping={loadingMapping}
+            list={list}
+            onClick={clickBtn}
+            loadingMapping={loadingMapping}
         />
     </>
 )

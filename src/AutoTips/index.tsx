@@ -3,11 +3,11 @@
  * @date 2021/8/9 15:15
  * @description 超出...
  */
-import React, {FunctionComponent, useRef, useState, useEffect, ReactNode} from 'react';
+import React, { FunctionComponent, useRef, useState, useEffect, ReactNode } from 'react';
 import Tooltip from '../Tooltip';
-import {$prefixCls} from '../GlobalContext/constant';
-import {isIE} from '@paraview/lib';
-import AutoTipsMultiline from "./autoTipsMultiline";
+import { $prefixCls } from '../GlobalContext/constant';
+import { isIE } from '@paraview/lib';
+import AutoTipsMultiline from './autoTipsMultiline';
 import './index.scss';
 
 export interface AutoTipsProps {
@@ -22,7 +22,20 @@ export interface AutoTipsProps {
     /** 显示文字还是元素 */
     beyondText?: boolean;
     /** 定位方向 */
-    placement?: "top-start" | "bottom-end" | "bottom-start" | "bottom" | "left-end" | "left-start" | "left" | "right-end" | "right-start" | "right" | "top-end" | "top" | undefined;
+    placement?:
+        | 'top-start'
+        | 'bottom-end'
+        | 'bottom-start'
+        | 'bottom'
+        | 'left-end'
+        | 'left-start'
+        | 'left'
+        | 'right-end'
+        | 'right-start'
+        | 'right'
+        | 'top-end'
+        | 'top'
+        | undefined;
     /** 提示最大宽度 */
     tipMaxWidth?: number | string;
     /** interactive */
@@ -40,7 +53,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
     const {
         children,
         arrow = false,
-        placement = "bottom-start",
+        placement = 'bottom-start',
         tips = '',
         className = '',
         beyondText = true,
@@ -53,8 +66,8 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
     const [tTips, setTTips] = useState<React.ReactNode>('');
 
     useEffect(() => {
-        setTTips(tips)
-    }, [tips])
+        setTTips(tips);
+    }, [tips]);
 
     // 鼠标移入事件
     const mouseHover = () => {
@@ -84,7 +97,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
             }
         }
         setTTips(val);
-    }
+    };
 
     // 处理最大宽度
     /*const handMaxWidth = () => {
@@ -95,18 +108,18 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
     // 判断浏览器是否是safari
     const isSafari = () => {
         const userAgent = navigator.userAgent;
-        if (userAgent.indexOf("Safari") > -1) {
+        if (userAgent.indexOf('Safari') > -1) {
             return true;
         }
-    }
+    };
 
     // 处理class
     const handClass = (): string => {
-        let str: string = $prefixCls + '-auto-tips';
-        if (isSafari()) str += ' ' + $prefixCls + '-auto-tips-safari';
-        if (className) str += ' ' + className;
+        let str: string = `${$prefixCls}-auto-tips`;
+        if (isSafari()) str += ` ${$prefixCls}-auto-tips-safari`;
+        if (className) str += ` ${className}`;
         return str;
-    }
+    };
 
     return (
         <div
@@ -121,17 +134,20 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
                 placement={placement}
                 interactive={interactive}
                 boundariesElement={'viewport'}
-                overlayClassName={$prefixCls + '-auto-tips-tooltip'}
+                overlayClassName={`${$prefixCls}-auto-tips-tooltip`}
                 maxWidth={tipMaxWidth}
             >
-                <div className="auto-tips-content" ref={textElm}>
+                <div
+                    className="auto-tips-content"
+                    ref={textElm}
+                >
                     {children}
                 </div>
             </Tooltip>
         </div>
-    )
-}
+    );
+};
 
-export {AutoTipsMultiline};
+export { AutoTipsMultiline };
 
 export default AutoTips;

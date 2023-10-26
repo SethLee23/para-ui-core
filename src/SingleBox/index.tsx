@@ -3,15 +3,15 @@
  * @date 2021/8/23 14:20
  * @description 单值框
  */
-import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
-import TextField, {TextFieldProps} from '../TextField';
-import Label, {LabelTooltipProps} from "../Label";
-import HelperText, {HelperTextDetailProps} from "../HelperText";
-import PlusCircleF from "@para-ui/icons/PlusCircleF";
-import Delete from "@para-ui/icons/Delete";
-import {$prefixCls} from '../GlobalContext/constant';
-import useFormatMessage from "../GlobalContext/useFormatMessage";
-import localeJson from "./lang";
+import React, { FunctionComponent, useState, useEffect, ReactNode } from 'react';
+import TextField, { TextFieldProps } from '../TextField';
+import Label, { LabelTooltipProps } from '../Label';
+import HelperText, { HelperTextDetailProps } from '../HelperText';
+import PlusCircleF from '@para-ui/icons/PlusCircleF';
+import Delete from '@para-ui/icons/Delete';
+import { $prefixCls } from '../GlobalContext/constant';
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
 import './index.scss';
 
 export interface SingleBoxProps extends HelperTextDetailProps {
@@ -76,26 +76,26 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
 
     useEffect(() => {
         if (props.defaultValue !== undefined) setValueCom([...props.defaultValue]);
-    }, [])
+    }, []);
 
     useEffect(() => {
         if (value !== undefined) setValueCom([...value]);
-    }, [value])
+    }, [value]);
 
     /** 处理错误 */
     const handError = (index: number) => {
-        let obj: { error: boolean, helperText: ReactNode } = {error: false, helperText: ''};
+        let obj: { error: boolean; helperText: ReactNode } = { error: false, helperText: '' };
         if (isErrorArr) {
             const errorItem: ReactNode = (helperText as any)[index];
             if (errorItem) {
                 obj = {
                     error: true,
                     helperText: errorItem
-                }
+                };
             }
         }
         return obj;
-    }
+    };
 
     /** 增加 */
     const add = () => {
@@ -103,7 +103,7 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
         valueCom.push('');
         if (props.value === undefined) setValueCom([...valueCom]);
         onChange && onChange(valueCom);
-    }
+    };
 
     /** 删除 */
     const del = (index: number) => () => {
@@ -111,7 +111,7 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
         valueCom.splice(index, 1);
         if (props.value === undefined) setValueCom([...valueCom]);
         onChange && onChange(valueCom);
-    }
+    };
 
     /**
      * 改变输入框
@@ -121,7 +121,7 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
         valueCom[index] = event.target.value;
         if (props.value === undefined) setValueCom([...valueCom]);
         onChange && onChange(valueCom);
-    }
+    };
 
     /** 选择值*/
     const selectValue = (index: number) => (item: any) => {
@@ -131,7 +131,7 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
         }
         if (props.value === undefined) setValueCom([...valueCom]);
         onChange && onChange(valueCom);
-    }
+    };
 
     /**
      * 处理label
@@ -141,10 +141,10 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
         const handLabelClass = () => {
             let str = 'single-box-label';
             if (labelTooltip && labelTooltip.className) {
-                str += ' ' + labelTooltip.className
+                str += ` ${labelTooltip.className}`;
             }
             return str;
-        }
+        };
         return (
             <Label
                 label={label}
@@ -153,71 +153,80 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
                 {...labelTooltip}
                 className={handLabelClass()}
             />
-        )
-    }
+        );
+    };
 
     /** 处理class */
     const handClass = (): string => {
-        let str: string = $prefixCls + '-single-box';
-        if (className) str += ' ' + className;
+        let str: string = `${$prefixCls}-single-box`;
+        if (className) str += ` ${className}`;
         if (size) str += ` ${$prefixCls}-single-box-${size}`;
         if (disabled) str += ` ${$prefixCls}-single-box-disabled`;
         return str;
-    }
+    };
 
     return (
-        <div className={handClass()} style={style}>
+        <div
+            className={handClass()}
+            style={style}
+        >
             {/* label */}
             {handLabel()}
             {/* 内容 */}
             <div className="single-box-content">
-                {
-                    valueCom.map((item: string, index: number) => {
-                        return (
-                            <div className="single-box-content-item" key={index}>
-                                <div className="content-box">
-                                    <TextField
-                                        className={'single-box-text-field'}
-                                        disabled={disabled}
-                                        value={item || ''}
-                                        placeholder={placeholder}
-                                        size={size}
-                                        {...handError(index)}
-                                        onChange={changeInput(index)}
-                                        fetchSuggestions={fetchSuggestions}
-                                        onSelect={selectValue(index)}
-                                        {...(otherProps && otherProps(index, item))}
-                                    />
-                                </div>
-                                {/* 操作栏 */}
-                                {
-                                    !disabled && (
-                                        <div className="opera-box">
-                                            {/* 删除 */}
-                                            <span className="del-box" onClick={del(index)}>
-                                                <Delete />
-                                            </span>
-                                        </div>
-                                    )
-                                }
+                {valueCom.map((item: string, index: number) => {
+                    return (
+                        <div
+                            className="single-box-content-item"
+                            key={index}
+                        >
+                            <div className="content-box">
+                                <TextField
+                                    className={'single-box-text-field'}
+                                    disabled={disabled}
+                                    value={item || ''}
+                                    placeholder={placeholder}
+                                    size={size}
+                                    {...handError(index)}
+                                    onChange={changeInput(index)}
+                                    fetchSuggestions={fetchSuggestions}
+                                    onSelect={selectValue(index)}
+                                    {...(otherProps && otherProps(index, item))}
+                                />
                             </div>
-                        )
-                    })
-                }
+                            {/* 操作栏 */}
+                            {!disabled && (
+                                <div className="opera-box">
+                                    {/* 删除 */}
+                                    <span
+                                        className="del-box"
+                                        onClick={del(index)}
+                                    >
+                                        <Delete />
+                                    </span>
+                                </div>
+                            )}
+                        </div>
+                    );
+                })}
             </div>
             {/* 加 */}
-            <div className="single-box-add" onClick={add}>
+            <div
+                className="single-box-add"
+                onClick={add}
+            >
                 <PlusCircleF />
-                <span>{intl({id: 'add'})}</span>
+                <span>{intl({ id: 'add' })}</span>
             </div>
             {/* 错误提示 */}
             <HelperText
                 className="single-box-error"
                 error={isError}
                 helperText={isError ? helperText : undefined}
-                hideErrorDom={hideErrorDom} />
+                hideErrorDom={hideErrorDom}
+            />
         </div>
-    )
-}
+    );
+};
 
 export default SingleBox;

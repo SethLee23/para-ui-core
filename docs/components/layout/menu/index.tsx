@@ -1,6 +1,7 @@
 import React, {FunctionComponent} from "react";
 import Global from "../../../context/global";
 import ParaMenu from "src/Menu";
+import Tag from "src/Tag";
 import TextField from "src/TextField";
 import Logo from '../../../assets/P.svg';
 import Version from "../../version";
@@ -23,7 +24,8 @@ const Menu: FunctionComponent<Props> = (props: Props) => {
     const [searchValue, setSearchValue] = React.useState<string>('');
 
     React.useEffect(() => {
-        const menuList = menu.filter((item: any) => item.type !== 'redirect');
+        const menuListFilter = menu.filter((item: any) => item.type !== 'redirect');
+        let menuList = JSON.parse(JSON.stringify(menuListFilter));
         let arr = [];
         if (searchValue) {
             for (let i = 0, l = menuList.length; i < l; i++) {
@@ -36,6 +38,15 @@ const Menu: FunctionComponent<Props> = (props: Props) => {
                     const name = pathArr[pathArr.length - 1].toLowerCase();
                     pathBol = name.indexOf(searchValue.toLowerCase()) !== -1;
                 }*/
+                if (item.newCom) {
+                    item.label = (
+                        <>
+                            {item.label}
+                            <Tag color={"green"} style={{marginLeft: '8px', backgroundColor: '#B7EB8F'}}
+                                size="small">New</Tag>
+                        </>
+                    )
+                }
                 if (item.type !== 'level' && labelBol) {
                     arr.push(item)
                 }
@@ -123,6 +134,14 @@ const formatMapToTree = (data: any) => {
     for (let i = 0; i < data.length; i++) {
         let pathList = data[i].path.split("/");
         pathList.shift();
+        if (data[i].newCom) {
+            data[i].label = (
+                <>
+                    {data[i].label}
+                    <Tag color={"green"} style={{marginLeft: '8px', backgroundColor: '#B7EB8F'}} size="small">New</Tag>
+                </>
+            )
+        }
         if (pathList.length === 1) { // 父级根
             if (pathList[0] === "") pathList[0] = "/"; // 空字符设置成root路径
             data[i]["parent"] = null;

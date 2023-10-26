@@ -10,16 +10,14 @@ import React from 'react';
 export const get = (obj: any, path: string, defaultValue?: any) => {
     const pathArr = path.replace(/\[(\d+)\]/g, '.$1').split('.');
     let result = obj;
-    for (const p of pathArr)
-    {
+    for (const p of pathArr) {
         result = Object(result)[p];
-        if (result === undefined)
-        {
+        if (result === undefined) {
             return defaultValue;
         }
     }
     return result;
-}
+};
 /**
  * 替换字符串模版变量
  * @param str
@@ -33,15 +31,14 @@ export const replaceStrTemplateVars = (str: string, vars?: any) => {
     const strTemplateReg = /({[^{}]+})/g;
     const parts = str.split(strTemplateReg);
     return parts.map((part: string) => {
-        if (part.match(strTemplateReg))
-        {
+        if (part.match(strTemplateReg)) {
             const key = part.replace(/({|})/g, '');
-            const val = get(vars, key)
+            const val = get(vars, key);
             return val === undefined ? key : val;
         }
         return part;
-    })
-}
+    });
+};
 
 export interface I18nData {
     /**
@@ -51,8 +48,8 @@ export interface I18nData {
         /**
          * 字段键值
          */
-        [key: string]: string
-    }
+        [key: string]: string;
+    };
 }
 
 /**
@@ -64,19 +61,13 @@ export interface I18nData {
  * @param defI18nData   默认国际化数据对象
  */
 export const i18nIntl = (props: {
-    ops: string | { id: string },
-    i18nData: I18nData,
-    lang: string,
-    params?: object,
-    defI18nData?: I18nData
+    ops: string | { id: string };
+    i18nData: I18nData;
+    lang: string;
+    params?: object;
+    defI18nData?: I18nData;
 }) => {
-    const {
-        ops,
-        i18nData,
-        lang,
-        params,
-        defI18nData
-    } = props;
+    const { ops, i18nData, lang, params, defI18nData } = props;
     let text, key;
     if (typeof ops === 'string') {
         key = ops;
@@ -86,11 +77,11 @@ export const i18nIntl = (props: {
     }
     if (key !== undefined) {
         text = i18nData[lang]?.[key];
-        if (text === undefined && defI18nData) { // 尝试从默认国际化数据获取
+        if (text === undefined && defI18nData) {
+            // 尝试从默认国际化数据获取
             text = defI18nData[lang]?.[key];
         }
     }
-    if (typeof text !== 'string')
-        return `{${key}}`;
+    if (typeof text !== 'string') return `{${key}}`;
     return replaceStrTemplateVars(text, params);
-}
+};

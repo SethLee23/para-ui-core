@@ -3,12 +3,12 @@
  * @date 2021/8/4 上午10:21
  * @description 按钮组
  */
-import React, {FunctionComponent, ReactNode} from 'react';
-import Button, {ButtonProps} from '../Button';
-import Tooltip from "../Tooltip";
-import clsx from "clsx";
-import Forbid from "@para-ui/icons/Forbid";
-import {$prefixCls} from "../GlobalContext/constant";
+import React, { FunctionComponent, ReactNode } from 'react';
+import Button, { ButtonProps } from '../Button';
+import Tooltip from '../Tooltip';
+import clsx from 'clsx';
+import Forbid from '@para-ui/icons/Forbid';
+import { $prefixCls } from '../GlobalContext/constant';
 import './index.scss';
 
 //按钮属性
@@ -41,21 +41,18 @@ export interface ButtonGroupProps {
 
 //按钮组
 export const ButtonGroup: FunctionComponent<ButtonGroupProps> = (props: ButtonGroupProps) => {
-    const {
-        mode = 'icon',
-        data = [],
-        className,
-        showToolTip = false,
-        onClick,
-        disabled = false,
-        style
-    } = props;
+    const { mode = 'icon', data = [], className, showToolTip = false, onClick, disabled = false, style } = props;
 
     //tooltip title
     const generateTooltipTitle = (disabled: boolean, title: ReactNode) => {
         if (disabled && title) {
-            let svgObj = {marginRight: '4px', fontSize: '11px', color: 'inherit'};
-            return <span><Forbid style={svgObj}/>{title}</span>
+            const svgObj = { marginRight: '4px', fontSize: '11px', color: 'inherit' };
+            return (
+                <span>
+                    <Forbid style={svgObj} />
+                    {title}
+                </span>
+            );
         }
         return title;
     };
@@ -64,17 +61,18 @@ export const ButtonGroup: FunctionComponent<ButtonGroupProps> = (props: ButtonGr
     const renderButtonGroup = () => {
         if (!data || !data.length) return null;
         return data.map((item: ButtonItem, index: number) => {
-            let {text, disabled: _disabled} = item;
+            let { text, disabled: _disabled } = item;
             if (typeof _disabled === 'undefined') {
                 _disabled = disabled;
                 item.disabled = disabled;
             }
             if (showToolTip && ['icon', 'iconSplit'].includes(mode))
                 return (
-                    <Tooltip title={generateTooltipTitle(_disabled, text)!} key={index}>
-                        <span>
-                            {generateButton(item)}
-                        </span>
+                    <Tooltip
+                        title={generateTooltipTitle(_disabled, text)!}
+                        key={index}
+                    >
+                        <span>{generateButton(item)}</span>
                     </Tooltip>
                 );
             return <React.Fragment key={index}>{generateButton(item)}</React.Fragment>;
@@ -88,27 +86,52 @@ export const ButtonGroup: FunctionComponent<ButtonGroupProps> = (props: ButtonGr
 
     //生成按钮
     const generateButton = (data: ButtonItem) => {
-        let {text, icon, ...rest} = data ?? {};
+        const { text, icon, ...rest } = data ?? {};
         switch (mode) {
             case 'text':
-                return <Button onClick={handleClickBubble(data)}
-                               variant={'outlined'}
-                               size={'small'} {...rest}>{text}</Button>;
+                return (
+                    <Button
+                        onClick={handleClickBubble(data)}
+                        variant={'outlined'}
+                        size={'small'}
+                        {...rest}
+                    >
+                        {text}
+                    </Button>
+                );
             case 'icon':
-                return <Button.IconButton onClick={handleClickBubble(data)}
-                                          variant={'outlined'} {...rest}>{icon}</Button.IconButton>;
+                return (
+                    <Button.IconButton
+                        onClick={handleClickBubble(data)}
+                        variant={'outlined'}
+                        {...rest}
+                    >
+                        {icon}
+                    </Button.IconButton>
+                );
             case 'iconSplit':
-                return <Button.IconButton onClick={handleClickBubble(data)}
-                                          variant={'outlined'} {...rest}>{icon}</Button.IconButton>;
+                return (
+                    <Button.IconButton
+                        onClick={handleClickBubble(data)}
+                        variant={'outlined'}
+                        {...rest}
+                    >
+                        {icon}
+                    </Button.IconButton>
+                );
         }
     };
 
     return (
-        <div className={clsx(`${$prefixCls}-button-group`,
-            `${$prefixCls}-button-group-${mode}`,
-            className,
-            showToolTip && `${$prefixCls}-button-group-tooltip`
-        )} style={style}>
+        <div
+            className={clsx(
+                `${$prefixCls}-button-group`,
+                `${$prefixCls}-button-group-${mode}`,
+                className,
+                showToolTip && `${$prefixCls}-button-group-tooltip`
+            )}
+            style={style}
+        >
             {renderButtonGroup()}
         </div>
     );

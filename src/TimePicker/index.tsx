@@ -1,10 +1,10 @@
 import React from 'react';
-import {Dayjs} from 'dayjs';
+import { Dayjs } from 'dayjs';
 import DatePicker from '../DatePicker';
-import {PickerTimeProps, RangePickerTimeProps} from '../DatePicker/generatePicker';
-import Tooltip, { TooltipProps } from "../Tooltip";
+import { PickerTimeProps, RangePickerTimeProps } from '../DatePicker/generatePicker';
+import Tooltip, { TooltipProps } from '../Tooltip';
 
-const {TimePicker: InternalTimePicker, RangePicker: InternalRangePicker} = DatePicker;
+const { TimePicker: InternalTimePicker, RangePicker: InternalRangePicker } = DatePicker;
 //placeholder
 export interface TimePickerLocale {
     placeholder?: string;
@@ -34,56 +34,46 @@ export interface TimePickerProps extends Omit<PickerTimeProps<Dayjs>, 'picker'> 
     disabledTooltip?: TooltipProps;
 }
 
-const TimePicker = React.forwardRef<any, TimePickerProps>(
-    (props, ref) => {
-        const {
-            addon,
-            renderExtraFooter,
-            popupClassName,
-            disabled,
-            disabledTooltip,
-            ...restProps
-        } = props
-        const internalRenderExtraFooter = React.useMemo(() => {
-            if (renderExtraFooter) {
-                return renderExtraFooter;
-            }
-            if (addon) {
-                return addon;
-            }
-            return undefined;
-        }, [addon, renderExtraFooter]);
-
-        const renderPicker = () => {
-            const component = (
-                <InternalTimePicker
-                    {...restProps}
-                    disabled={disabled}
-                    picker='time'
-                    dropdownClassName={popupClassName}
-                    mode={undefined}
-                    ref={ref}
-                    renderExtraFooter={internalRenderExtraFooter}
-                />
-            );
-
-            if(disabled && disabledTooltip) {
-                return (
-                    <Tooltip
-                        disabled={true}
-                        {...disabledTooltip}
-                    >
-                        {component}
-                    </Tooltip>
-                )
-            }
-            return component;
-        
+const TimePicker = React.forwardRef<any, TimePickerProps>((props, ref) => {
+    const { addon, renderExtraFooter, popupClassName, disabled, disabledTooltip, ...restProps } = props;
+    const internalRenderExtraFooter = React.useMemo(() => {
+        if (renderExtraFooter) {
+            return renderExtraFooter;
         }
+        if (addon) {
+            return addon;
+        }
+        return undefined;
+    }, [addon, renderExtraFooter]);
 
-        return renderPicker();
-    },
-);
+    const renderPicker = () => {
+        const component = (
+            <InternalTimePicker
+                {...restProps}
+                disabled={disabled}
+                picker="time"
+                dropdownClassName={popupClassName}
+                mode={undefined}
+                ref={ref}
+                renderExtraFooter={internalRenderExtraFooter}
+            />
+        );
+
+        if (disabled && disabledTooltip) {
+            return (
+                <Tooltip
+                    disabled={true}
+                    {...disabledTooltip}
+                >
+                    {component}
+                </Tooltip>
+            );
+        }
+        return component;
+    };
+
+    return renderPicker();
+});
 
 TimePicker.displayName = 'TimePicker';
 //merge type

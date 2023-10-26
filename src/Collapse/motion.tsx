@@ -1,13 +1,13 @@
-import {CSSMotionProps, MotionEventHandler, MotionEndEventHandler} from 'rc-motion';
-import {MotionEvent} from 'rc-motion/lib/interface';
+import { CSSMotionProps, MotionEventHandler, MotionEndEventHandler } from 'rc-motion';
+import { MotionEvent } from 'rc-motion/lib/interface';
 
 // ================== Collapse Motion ==================
-const getCollapsedHeight: MotionEventHandler = () => ({height: 0, opacity: 0});
+const getCollapsedHeight: MotionEventHandler = () => ({ height: 0, opacity: 0 });
 const getRealHeight: MotionEventHandler = node => {
-    const {scrollHeight} = node;
-    return {height: scrollHeight, opacity: 1};
+    const { scrollHeight } = node;
+    return { height: scrollHeight, opacity: 1 };
 };
-const getCurrentHeight: MotionEventHandler = node => ({height: node ? node.offsetHeight : 0});
+const getCurrentHeight: MotionEventHandler = node => ({ height: node ? node.offsetHeight : 0 });
 const skipOpacityTransition: MotionEndEventHandler = (_, event: MotionEvent) =>
     event?.deadline === true || (event as TransitionEvent).propertyName === 'height';
 
@@ -22,7 +22,7 @@ const collapseMotion: CSSMotionProps = {
     onAppearEnd: skipOpacityTransition,
     onEnterEnd: skipOpacityTransition,
     onLeaveEnd: skipOpacityTransition,
-    motionDeadline: 500,
+    motionDeadline: 500
 };
 /*const getTransitionName = (rootPrefixCls: string, motion: string, transitionName?: string) => {
   if (transitionName !== undefined) {

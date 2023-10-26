@@ -3,7 +3,7 @@
  * @date 2021/11/5 下午4:05
  * @description
  */
-import React from "react";
+import React from 'react';
 //位置
 export type TooltipPlacement =
     | 'top'
@@ -24,10 +24,12 @@ interface SliderRange {
 }
 //slider marks
 export interface SliderMarks {
-    [key: number]: React.ReactNode | {
-        style: React.CSSProperties;
-        label: React.ReactNode;
-    };
+    [key: number]:
+        | React.ReactNode
+        | {
+              style: React.CSSProperties;
+              label: React.ReactNode;
+          };
 }
 //handle 信息
 export interface HandleGeneratorInfo {
@@ -36,7 +38,10 @@ export interface HandleGeneratorInfo {
     index: number;
 }
 
-export type HandleGeneratorFn = (config: { tooltipPrefixCls?: string; info: HandleGeneratorInfo; }) => React.ReactElement;
+export type HandleGeneratorFn = (config: {
+    tooltipPrefixCls?: string;
+    info: HandleGeneratorInfo;
+}) => React.ReactElement;
 
 export interface SliderBaseProps {
     /** 反向坐标 */
@@ -116,4 +121,3 @@ export interface SliderRangeProps extends SliderBaseProps {
     /** 允许推动 */
     pushable?: boolean | number;
 }
-
