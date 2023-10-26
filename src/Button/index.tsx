@@ -3,13 +3,13 @@
  * @date 2021/8/4 上午10:21
  * @description 按钮
  */
-import React, {FunctionComponent, useEffect, useState} from 'react';
-import clsx from "clsx";
+import React, { FunctionComponent, useEffect, useState } from 'react';
+import clsx from 'clsx';
 import LoadingOutlined from '@para-ui/icons/LoadingF';
-import Forbid from "@para-ui/icons/Forbid";
-import Tooltip, {TooltipProps} from '../Tooltip';
-import SplitButton from "./SplitButton";
-import {$prefixCls} from '../GlobalContext/constant';
+import Forbid from '@para-ui/icons/Forbid';
+import Tooltip, { TooltipProps } from '../Tooltip';
+import SplitButton from './SplitButton';
+import { $prefixCls } from '../GlobalContext/constant';
 import './index.scss';
 
 //button props
@@ -76,7 +76,6 @@ export interface IconButtonProps extends React.ButtonHTMLAttributes<any> {
     [name: string]: any;
 }
 
-
 //按钮
 const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
     const {
@@ -101,12 +100,13 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
 
     //cls
     const makeCls = () => {
-        return clsx(`${$prefixCls}-button`,
+        return clsx(
+            `${$prefixCls}-button`,
             className,
             `${$prefixCls}-button-${variant}`,
             `${$prefixCls}-button-${size}`,
             hasLoading && `${$prefixCls}-button-loading`,
-            (danger && !disabled) && `${$prefixCls}-button-dangerous`,
+            danger && !disabled && `${$prefixCls}-button-dangerous`,
             isLinkBtn && `${$prefixCls}-button-link`,
             isLinkBtn && disabled && `${$prefixCls}-button-link-disabled`
         );
@@ -115,20 +115,18 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
     //渲染按钮图标
     const renderBtnIcon = (pos: string) => {
         if (!hasLoading) {
-            if (pos === 'start' && startIcon)
-                return <span className={'button-icon'}>{startIcon}</span>;
-            if (pos === 'end' && endIcon)
-                return <span className={'button-icon button-icon-end'}>{endIcon}</span>;
+            if (pos === 'start' && startIcon) return <span className={'button-icon'}>{startIcon}</span>;
+            if (pos === 'end' && endIcon) return <span className={'button-icon button-icon-end'}>{endIcon}</span>;
             return null;
         }
         if (typeof loading === 'object') {
-            let delay: number = loading.delay || 0;
+            const delay: number = loading.delay || 0;
             setTimeout(() => setHasLoading(false), delay);
         }
         if (pos === 'start')
             return (
                 <span className={'button-icon button-icon-loading'}>
-                    <LoadingOutlined/>
+                    <LoadingOutlined />
                 </span>
             );
         return null;
@@ -137,8 +135,13 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
     //tooltip title
     const generateTooltipTitle = () => {
         if (disabled && toolTipTitle) {
-            let svgObj = {marginRight: '4px', fontSize: '11px', color: 'inherit'};
-            return <span><Forbid style={svgObj}/>{toolTipTitle}</span>
+            const svgObj = { marginRight: '4px', fontSize: '11px', color: 'inherit' };
+            return (
+                <span>
+                    <Forbid style={svgObj} />
+                    {toolTipTitle}
+                </span>
+            );
         }
         return toolTipTitle;
     };
@@ -147,7 +150,12 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
     const renderButton = () => {
         if (isLinkBtn) {
             return (
-                <a {...restProps} href={href} target={target} className={makeCls()}>
+                <a
+                    {...restProps}
+                    href={href}
+                    target={target}
+                    className={makeCls()}
+                >
                     {renderBtnIcon('start')}
                     {children && <span className={'button-label'}>{children}</span>}
                     {renderBtnIcon('end')}
@@ -155,7 +163,12 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
             );
         }
         return (
-            <button {...restProps} disabled={disabled} type="button" className={makeCls()}>
+            <button
+                {...restProps}
+                disabled={disabled}
+                type="button"
+                className={makeCls()}
+            >
                 {renderBtnIcon('start')}
                 {children && <span className={'button-label'}>{children}</span>}
                 {renderBtnIcon('end')}
@@ -165,15 +178,19 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
 
     useEffect(() => {
         setHasLoading(!!loading);
-
     }, [loading]);
 
-    return (
-        (disabled && toolTipTitle) ?
-            <Tooltip arrow={false} placement={'bottomLeft'} {...TooltipProps} title={generateTooltipTitle()}>
-                <span className={`${$prefixCls}-button--disabled`}>{renderButton()}</span>
-            </Tooltip>
-            : renderButton()
+    return disabled && toolTipTitle ? (
+        <Tooltip
+            arrow={false}
+            placement={'bottomLeft'}
+            {...TooltipProps}
+            title={generateTooltipTitle()}
+        >
+            <span className={`${$prefixCls}-button--disabled`}>{renderButton()}</span>
+        </Tooltip>
+    ) : (
+        renderButton()
     );
 };
 
@@ -205,7 +222,7 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
             `${$prefixCls}-icon-button-${variant}`,
             `${$prefixCls}-icon-button-${size}`,
             hasLoading && `${$prefixCls}-icon-button-loading`,
-            (danger && !disabled) && `${$prefixCls}-icon-button-dangerous`,
+            danger && !disabled && `${$prefixCls}-icon-button-dangerous`,
             isLinkBtn && `${$prefixCls}-button-link`,
             isLinkBtn && disabled && `${$prefixCls}-button-link-disabled`
         );
@@ -214,8 +231,13 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
     //tooltip title
     const generateTooltipTitle = () => {
         if (disabled && toolTipTitle) {
-            let svgObj = {marginRight: '4px', fontSize: '11px', color: 'inherit'};
-            return <span><Forbid style={svgObj}/>{toolTipTitle}</span>
+            const svgObj = { marginRight: '4px', fontSize: '11px', color: 'inherit' };
+            return (
+                <span>
+                    <Forbid style={svgObj} />
+                    {toolTipTitle}
+                </span>
+            );
         }
         return toolTipTitle;
     };
@@ -224,24 +246,37 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
     const renderIcon = () => {
         if (!hasLoading) return children;
         if (typeof loading === 'object') {
-            let delay: number = loading.delay || 0;
+            const delay: number = loading.delay || 0;
             setTimeout(() => setHasLoading(false), delay);
         }
-        return <span className={'button-loading-icon'}><LoadingOutlined/></span>;
+        return (
+            <span className={'button-loading-icon'}>
+                <LoadingOutlined />
+            </span>
+        );
     };
 
     //icon button
     const renderIconButton = () => {
         if (isLinkBtn) {
             return (
-                <a {...restProps} href={href} target={target} className={makeCls()}>
+                <a
+                    {...restProps}
+                    href={href}
+                    target={target}
+                    className={makeCls()}
+                >
                     {renderIcon()}
                 </a>
             );
         }
         return (
-            <button {...restProps} disabled={disabled} type="button"
-                    className={makeCls()}>
+            <button
+                {...restProps}
+                disabled={disabled}
+                type="button"
+                className={makeCls()}
+            >
                 {renderIcon()}
             </button>
         );
@@ -251,25 +286,29 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
         setHasLoading(!!loading);
     }, [loading]);
 
-    return (
-        !!toolTipTitle ?
-            <Tooltip
-                key={+hasLoading}
-                arrow={false}
-                placement={'bottomLeft'}
-                {...TooltipProps}
-                title={generateTooltipTitle()}>
-                {disabled ?
-                    <span className={`${$prefixCls}-button--disabled`}>{renderIconButton()}</span> : renderIconButton()}
-            </Tooltip>
-            : renderIconButton()
+    return !!toolTipTitle ? (
+        <Tooltip
+            key={+hasLoading}
+            arrow={false}
+            placement={'bottomLeft'}
+            {...TooltipProps}
+            title={generateTooltipTitle()}
+        >
+            {disabled ? (
+                <span className={`${$prefixCls}-button--disabled`}>{renderIconButton()}</span>
+            ) : (
+                renderIconButton()
+            )}
+        </Tooltip>
+    ) : (
+        renderIconButton()
     );
 };
 
 type mergedButtonType = typeof InternalButton & {
     IconButton: typeof IconButton;
     SplitButton: typeof SplitButton;
-}
+};
 export const Button = InternalButton as mergedButtonType;
 Button.IconButton = IconButton;
 Button.SplitButton = SplitButton;

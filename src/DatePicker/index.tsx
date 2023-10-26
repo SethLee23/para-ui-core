@@ -5,7 +5,7 @@ export type { Value, RangeValue, NullableDateType } from './generatePicker';
 import generatePicker, {
     PickerProps,
     PickerDateProps,
-    RangePickerProps as BaseRangePickerProps,
+    RangePickerProps as BaseRangePickerProps
 } from './generatePicker';
 
 export type DatePickerProps = PickerProps<Dayjs>;
@@ -15,7 +15,6 @@ export type RangePickerProps = BaseRangePickerProps<Dayjs>;
 import './style/index.scss';
 
 const DatePicker = generatePicker<Dayjs>(dayjsGenerateConfig);
-
 
 export type DatePickerType = typeof DatePicker & {
     generatePicker: typeof generatePicker;

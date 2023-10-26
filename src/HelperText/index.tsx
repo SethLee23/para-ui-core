@@ -3,8 +3,8 @@
  * @date 2022/3/22 3:23 PM
  * @description 表单报错提示
  */
-import React, {FunctionComponent, ReactNode} from 'react';
-import {$prefixCls} from '../GlobalContext/constant';
+import React, { FunctionComponent, ReactNode } from 'react';
+import { $prefixCls } from '../GlobalContext/constant';
 import './index.scss';
 
 export interface HelperTextDetailProps {
@@ -28,13 +28,7 @@ export interface HelperTextProps extends HelperTextDetailProps {
 }
 
 const HelperText: FunctionComponent<HelperTextProps> = (props: HelperTextProps) => {
-    const {
-        className,
-        style,
-        error = false,
-        hideErrorDom = false,
-        helperText,
-    } = props;
+    const { className, style, error = false, hideErrorDom = false, helperText } = props;
 
     if (hideErrorDom === null) return null;
 
@@ -44,14 +38,19 @@ const HelperText: FunctionComponent<HelperTextProps> = (props: HelperTextProps) 
     // 处理class
     const handClass = (): string => {
         let str: string = `${$prefixCls}-helper-text`;
-        if (className) str += ' ' + className;
+        if (className) str += ` ${className}`;
         if (error) str += ` ${$prefixCls}-helper-text-error`;
         return str;
-    }
+    };
 
     return (
-        <p className={handClass()} style={style}>{helperText}</p>
-    )
-}
+        <p
+            className={handClass()}
+            style={style}
+        >
+            {helperText}
+        </p>
+    );
+};
 
 export default HelperText;

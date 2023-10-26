@@ -3,7 +3,7 @@
  * @date 2022/4/26 11:00 AM
  * @description 表格容器
  */
-import React, {FunctionComponent} from "react";
+import React, { FunctionComponent } from 'react';
 import './index.scss';
 
 export interface TableContainerProps {
@@ -16,19 +16,13 @@ export interface TableContainerProps {
 }
 
 export const TableContainer: FunctionComponent<TableContainerProps> = (props: TableContainerProps) => {
-    const {
-        cRef,
-        className,
-        style,
-        children,
-        ...otherProps
-    } = props;
+    const { cRef, className, style, children, ...otherProps } = props;
 
     const handClass = () => {
         let str: string = 'table-container';
-        if (className) str += ' ' + className;
+        if (className) str += ` ${className}`;
         return str;
-    }
+    };
 
     return (
         <div
@@ -39,7 +33,7 @@ export const TableContainer: FunctionComponent<TableContainerProps> = (props: Ta
         >
             {children}
         </div>
-    )
-}
+    );
+};
 
 export default TableContainer;

@@ -1,23 +1,23 @@
-import React, { ReactNode } from "react";
-import { GenerateConfig } from "rc-picker/lib/generate/index";
+import React, { ReactNode } from 'react';
+import { GenerateConfig } from 'rc-picker/lib/generate/index';
 import {
     PickerBaseProps as RCPickerBaseProps,
     PickerDateProps as RCPickerDateProps,
-    PickerTimeProps as RCPickerTimeProps,
-} from "rc-picker/lib/Picker";
+    PickerTimeProps as RCPickerTimeProps
+} from 'rc-picker/lib/Picker';
 import {
     RangePickerBaseProps as RCRangePickerBaseProps,
     RangePickerDateProps as RCRangePickerDateProps,
-    RangePickerTimeProps as RCRangePickerTimeProps,
-} from "rc-picker/lib/RangePicker";
-import { Locale as RcPickerLocale } from "rc-picker/lib/interface";
-import PickerButton from "../PickerButton";
-import PickerTag from "../PickerTag";
-import generateSinglePicker from "./generateSinglePicker";
-import generateRangePicker from "./generateRangePicker";
-import { Dayjs } from "dayjs";
-import { LabelTooltipProps } from "../../Label";
-import { TooltipProps } from "../../Tooltip";
+    RangePickerTimeProps as RCRangePickerTimeProps
+} from 'rc-picker/lib/RangePicker';
+import { Locale as RcPickerLocale } from 'rc-picker/lib/interface';
+import PickerButton from '../PickerButton';
+import PickerTag from '../PickerTag';
+import generateSinglePicker from './generateSinglePicker';
+import generateRangePicker from './generateRangePicker';
+import { Dayjs } from 'dayjs';
+import { LabelTooltipProps } from '../../Label';
+import { TooltipProps } from '../../Tooltip';
 
 //shortcut 类型
 export type ShortcutType = {
@@ -26,7 +26,7 @@ export type ShortcutType = {
 };
 
 //大小
-type SizeType = "small" | "medium" | "large" | undefined;
+type SizeType = 'small' | 'medium' | 'large' | undefined;
 
 export interface TimePickerLocale {
     placeholder?: string;
@@ -36,27 +36,25 @@ export interface TimePickerLocale {
 //非空value
 export type NullableDateType<DateType> = DateType | null | undefined | string;
 export type Value<DateType> = NullableDateType<DateType>;
-export type RangeValue<DateType> =
-    | [NullableDateType<DateType>, NullableDateType<DateType>]
-    | null;
+export type RangeValue<DateType> = [NullableDateType<DateType>, NullableDateType<DateType>] | null;
 //内部自定义组件
 export const Components = { button: PickerButton, rangeItem: PickerTag };
 //默认属性
 type InjectDefaultProps<Props, Type> = Omit<
     Props,
-    | "locale"
-    | "generateConfig"
-    | "prevIcon"
-    | "nextIcon"
-    | "superPrevIcon"
-    | "superNextIcon"
-    | "hideHeader"
-    | "components"
-    | "value"
-    | "defaultValue"
+    | 'locale'
+    | 'generateConfig'
+    | 'prevIcon'
+    | 'nextIcon'
+    | 'superPrevIcon'
+    | 'superNextIcon'
+    | 'hideHeader'
+    | 'components'
+    | 'value'
+    | 'defaultValue'
 > & {
     /** 国际化 */
-    locale?: "zh" | "en";
+    locale?: 'zh' | 'en';
     /** 大小 */
     size?: SizeType;
     /** 显示边框 */
@@ -66,11 +64,9 @@ type InjectDefaultProps<Props, Type> = Omit<
     /** 帮助文本 */
     helperText?: ReactNode;
     /** value */
-    value?: Type extends "range" ? RangeValue<Dayjs> : NullableDateType<Dayjs>;
+    value?: Type extends 'range' ? RangeValue<Dayjs> : NullableDateType<Dayjs>;
     /** 默认值 */
-    defaultValue?: Type extends "range"
-        ? RangeValue<Dayjs>
-        : NullableDateType<Dayjs>;
+    defaultValue?: Type extends 'range' ? RangeValue<Dayjs> : NullableDateType<Dayjs>;
     /** 标题 */
     label?: ReactNode;
     /** 帮助提示信息 */
@@ -86,11 +82,11 @@ type InjectDefaultProps<Props, Type> = Omit<
 };
 //format map
 export const pickerFormatMap: { [index: string]: string } = {
-    year: "YYYY",
-    quarter: "YYYY-QQ",
-    month: "YYYY-MM",
-    week: "YYYY-WW",
-    time: "HH:mm:ss",
+    year: 'YYYY',
+    quarter: 'YYYY-QQ',
+    month: 'YYYY-MM',
+    week: 'YYYY-WW',
+    time: 'HH:mm:ss'
 };
 //国际化接口
 export type PickerLocale = {
@@ -118,37 +114,16 @@ export type AdditionalPickerLocaleLangProps = {
 };
 
 // Picker Props
-export type PickerBaseProps<DateType> = InjectDefaultProps<
-    RCPickerBaseProps<DateType>,
-    ""
->;
-export type PickerDateProps<DateType> = InjectDefaultProps<
-    RCPickerDateProps<DateType>,
-    ""
->;
-export type PickerTimeProps<DateType> = InjectDefaultProps<
-    RCPickerTimeProps<DateType>,
-    ""
->;
+export type PickerBaseProps<DateType> = InjectDefaultProps<RCPickerBaseProps<DateType>, ''>;
+export type PickerDateProps<DateType> = InjectDefaultProps<RCPickerDateProps<DateType>, ''>;
+export type PickerTimeProps<DateType> = InjectDefaultProps<RCPickerTimeProps<DateType>, ''>;
 // picker 联合属性
-export type PickerProps<DateType> =
-    | PickerBaseProps<DateType>
-    | PickerDateProps<DateType>
-    | PickerTimeProps<DateType>;
+export type PickerProps<DateType> = PickerBaseProps<DateType> | PickerDateProps<DateType> | PickerTimeProps<DateType>;
 
 // Range Picker Props
-export type RangePickerBaseProps<DateType> = InjectDefaultProps<
-    RCRangePickerBaseProps<DateType>,
-    "range"
->;
-export type RangePickerDateProps<DateType> = InjectDefaultProps<
-    RCRangePickerDateProps<DateType>,
-    "range"
->;
-export type RangePickerTimeProps<DateType> = InjectDefaultProps<
-    RCRangePickerTimeProps<DateType>,
-    "range"
->;
+export type RangePickerBaseProps<DateType> = InjectDefaultProps<RCRangePickerBaseProps<DateType>, 'range'>;
+export type RangePickerDateProps<DateType> = InjectDefaultProps<RCRangePickerDateProps<DateType>, 'range'>;
+export type RangePickerTimeProps<DateType> = InjectDefaultProps<RCRangePickerTimeProps<DateType>, 'range'>;
 // range picker 联合属性
 export type RangePickerProps<DateType> = (
     | RangePickerBaseProps<DateType>
@@ -159,19 +134,13 @@ export type RangePickerProps<DateType> = (
     /** @deprecated Please use `presets` instead */
     shortcuts?: ShortcutType[];
     /** 预设范围选择面板位置 */
-    shortcutsPlacement?: "left" | "right";
+    shortcutsPlacement?: 'left' | 'right';
 };
 
 //picker 生成器
 function generatePicker<DateType>(generateConfig: GenerateConfig<DateType>) {
-    const {
-        DatePicker,
-        WeekPicker,
-        MonthPicker,
-        YearPicker,
-        TimePicker,
-        QuarterPicker,
-    } = generateSinglePicker(generateConfig);
+    const { DatePicker, WeekPicker, MonthPicker, YearPicker, TimePicker, QuarterPicker } =
+        generateSinglePicker(generateConfig);
 
     //Range Picker
     const RangePicker = generateRangePicker(generateConfig);

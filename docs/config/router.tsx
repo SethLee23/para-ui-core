@@ -10,6 +10,7 @@ export interface RouterConfig {
     component?: FunctionComponent // router | redirect 模式 两种模式实现方式相同，为了渲染菜单过滤重定向
     snackType?: string // snack分类
     author?: string // 开发者
+    newCom?: boolean; //新组件
 }
 
 export const router = async (): Promise<Array<RouterConfig>> => {
@@ -387,6 +388,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             path: '/dataDisplay/querying',
             component: lazy(() => import('../view/querying')),
             author: '周瑞豪'
+        },
+        {
+            label: 'Badge 消息角标',
+            type: 'router',
+            path: '/dataDisplay/Badge',
+            component: lazy(() => import('../view/badge')),
+            author: '林海东',
+            newCom: true
         },
         // 反馈
         {label: '反馈', type: 'level', path: '/feedback',},

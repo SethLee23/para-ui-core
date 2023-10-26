@@ -1,3 +1,3 @@
 export default {
-    querying: 'Data querying',
-}
+    querying: 'Data querying'
+};

@@ -216,4 +216,3 @@ export * from './Upload';
 
 export { default as locale } from './locale';
 export * from './locale';
-

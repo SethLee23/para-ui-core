@@ -6,6 +6,7 @@ import {
     controltEditor,
     excludeControltEditor,
     unControltEditor,
+    i18Editor,
     uploadImgEditor
 } from './codeString';
 import APITable from '../../components/apiTable';
@@ -55,6 +56,16 @@ const ParaEditor: FunctionComponent = () => {
             <TextEditor
                 label="富文本编辑器"
                 value={value}
+                server={'/api/xxxx'}
+                max={1000}
+                onChange={handleChange}
+            />
+        </CodeBox>
+        <CodeBox components={{TextEditor,useState,useRef,useEffect}} code={i18Editor} title={'国际化'} description={'国际化控制请传入in18'}>
+            <TextEditor
+                label="富文本编辑器"
+                value={value}
+                in18='en'
                 server={'/api/xxxx'}
                 max={1000}
                 onChange={handleChange}

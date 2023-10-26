@@ -1,19 +1,19 @@
 import 'react-app-polyfill/ie11';
 import 'core-js';
-import React from "react";
-import ReactDOM from "react-dom";
-import {SnackSDK} from '@para-snack/core';
-import {Context} from '@paraview/lib';
-import App from "./App";
+import React from 'react';
+import ReactDOM from 'react-dom';
+import { SnackSDK } from '@para-snack/core';
+import { Context } from '@paraview/lib';
+import App from './App';
 
 import './styles/index.scss';
 
 /* @dynamic debug */
 
-import Debugger from '@paraview/lib/debugger';/* @dynamic end */
+import Debugger from '@paraview/lib/debugger'; /* @dynamic end */
 
 /* @dynamic version */
-window.ParaWeb = {name:'@para-ui/core',version: '4.0.0-alpha', env: 'dev', buildTime: '2023/10/18 上午10:13:55'}
+window.ParaWeb = {name:'@para-ui/core',version: '4.0.0-rc', env: 'dev', buildTime: '2023/10/26 下午4:39:40'}
 /* @dynamic end */
 
 const init = async (debug: Array<string> = []) => {
@@ -24,16 +24,13 @@ const init = async (debug: Array<string> = []) => {
     const sdk = new SnackSDK({
         service: Context.get('snackbar'),
         importMaps: {
-            'react': React,
+            react: React,
             'react-dom': ReactDOM
         },
         runtime: true
     });
 
-    ReactDOM.render(
-        <App sdk={sdk}/>,
-        document.getElementById('root')
-    );
+    ReactDOM.render(<App sdk={sdk} />, document.getElementById('root'));
 };
 
 /* @dynamic init */

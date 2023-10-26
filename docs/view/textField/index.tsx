@@ -112,14 +112,14 @@ const ParaTextField: FunctionComponent = () => {
             tooltip: "帮助提示",
           }}
         />
-        <TextField
+        {/*<TextField
           label="输入框"
           placeholder="请输入用户名"
           labelTooltip={{
             tooltip: "帮助提示",
             tooltipType: "line",
           }}
-        />
+        />*/}
       </CodeBox>
       <CodeBox
         code={sizeTextField}

@@ -1,4 +1,4 @@
-import React, {ReactNode} from "react";
+import React, { ReactNode } from 'react';
 import {
     RcFile as OriRcFile,
     Action,
@@ -10,7 +10,7 @@ import {
 
 type UploadType = 'drag' | 'select';
 
-export type {BeforeUploadFileType};
+export type { BeforeUploadFileType };
 
 export interface RcFile extends OriRcFile {
     readonly lastModifiedDate: Date;
@@ -45,10 +45,7 @@ export interface IShowUploadList {
     removeIcon?: React.ReactNode;
 }
 
-type ItemRender<T = any> = (
-    file: UploadFile,
-    fileList?: Array<UploadFile<T>>
-) => React.ReactNode;
+type ItemRender<T = any> = (file: UploadFile, fileList?: Array<UploadFile<T>>) => React.ReactNode;
 
 interface UploadChangeParam<T extends object = UploadFile> {
     file: T;
@@ -136,7 +133,7 @@ export interface UploadProps<T = any> {
         areaText?: ReactNode;
         /** 描述 */
         areaDesc?: ReactNode;
-    }
+    };
 }
 
 //文件列表

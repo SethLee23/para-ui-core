@@ -3,22 +3,22 @@ import type { SingleValueType, DefaultOptionType, InternalFieldNames } from '../
 import { toPathOptions } from '../utils/treeUtil';
 
 export default (options: DefaultOptionType[], fieldNames: InternalFieldNames) => {
-  return React.useCallback(
-    (rawValues: SingleValueType[]): [SingleValueType[], SingleValueType[]] => {
-      const missingValues: SingleValueType[] = [];
-      const existsValues: SingleValueType[] = [];
+    return React.useCallback(
+        (rawValues: SingleValueType[]): [SingleValueType[], SingleValueType[]] => {
+            const missingValues: SingleValueType[] = [];
+            const existsValues: SingleValueType[] = [];
 
-      rawValues.forEach(valueCell => {
-        const pathOptions = toPathOptions(valueCell, options, fieldNames);
-        if (pathOptions.every(opt => opt.option)) {
-          existsValues.push(valueCell);
-        } else {
-          missingValues.push(valueCell);
-        }
-      });
+            rawValues.forEach(valueCell => {
+                const pathOptions = toPathOptions(valueCell, options, fieldNames);
+                if (pathOptions.every(opt => opt.option)) {
+                    existsValues.push(valueCell);
+                } else {
+                    missingValues.push(valueCell);
+                }
+            });
 
-      return [existsValues, missingValues];
-    },
-    [options, fieldNames],
-  );
+            return [existsValues, missingValues];
+        },
+        [options, fieldNames]
+    );
 };

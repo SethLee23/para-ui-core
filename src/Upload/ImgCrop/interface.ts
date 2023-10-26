@@ -1,7 +1,7 @@
 import React from 'react';
-import type {CropperProps} from 'react-easy-crop';
+import type { CropperProps } from 'react-easy-crop';
 
-export type {RcFile} from 'rc-upload/lib/interface';
+export type { RcFile } from 'rc-upload/lib/interface';
 
 export interface ImgCropProps {
     /** 纵横比 默认 1 */

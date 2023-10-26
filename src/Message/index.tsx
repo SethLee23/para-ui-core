@@ -9,44 +9,44 @@ import InfoIcon from '@para-ui/icons/WarningCircleF';
 import CompleteIcon from '@para-ui/icons/CheckCircleF';
 import CloseIcon from '@para-ui/icons/Close';
 import CloseCircleFilled from '@para-ui/icons/CloseCircleF';
-import WarningCircleF from "@para-ui/icons/WarningCircleF";
-import {$prefixCls} from '../GlobalContext/constant';
+import WarningCircleF from '@para-ui/icons/WarningCircleF';
+import { $prefixCls } from '../GlobalContext/constant';
 import './index.scss';
 
 //消息类型
 type MsgType = 'info' | 'warn' | 'error' | 'success';
 //图标map
 const iconMapping = {
-    'info': <InfoIcon/>,
-    'warn': <WarningCircleF/>,
-    'error': <CloseCircleFilled/>,
-    'success': <CompleteIcon/>
+    info: <InfoIcon />,
+    warn: <WarningCircleF />,
+    error: <CloseCircleFilled />,
+    success: <CompleteIcon />
 };
 
 //内部消息配置
 interface InternalMsgConfig {
     /** 消息id */
-    id?: string
+    id?: string;
     /** 是否启用html渲染内容 */
-    html?: boolean
+    html?: boolean;
     /** 是否强制显示关闭按钮，默认自动当延迟关闭事件为0或null时自动显示 */
-    close?: boolean
+    close?: boolean;
     /** 消息文本 */
-    text: string
+    text: string;
     /** 图标 */
-    icon?: any
+    icon?: any;
     /** 内部消息类型 */
-    type: MsgType
+    type: MsgType;
     /** 最大显示数 */
-    maxCount?: number
+    maxCount?: number;
     /** 描述 */
-    desc?: string
+    desc?: string;
     /** 是否隐藏图标 */
-    hideIcon?: boolean
+    hideIcon?: boolean;
     /** 样式类名 */
-    className?: string
+    className?: string;
     /** 样式 */
-    style?: React.CSSProperties
+    style?: React.CSSProperties;
 }
 
 interface MsgGlobalConfig {
@@ -66,10 +66,10 @@ const getMsgWindow = () => {
 };
 
 //消息内容模板
-const template: Function = ({icon, text, id, type, html, close, desc, hideIcon}: InternalMsgConfig): HTMLElement => {
+const template: Function = ({ icon, text, id, type, html, close, desc, hideIcon }: InternalMsgConfig): HTMLElement => {
     let item: HTMLElement | null = document.createElement('div');
     item.className = `msg-item`;
-    item.id = id || "";
+    item.id = id || '';
     item.innerHTML = `<div class="msg-wrapper message-fadeInDown msg-${type}">
                 ${icon ? `<div class="msg-icon"></div>` : ''}
                 <div class="msg-text"></div>
@@ -79,99 +79,100 @@ const template: Function = ({icon, text, id, type, html, close, desc, hideIcon}:
     const msgWrapper: HTMLElement | null = item.querySelector('.msg-wrapper');
     const msgBox: HTMLElement | null = item.querySelector('.msg-text');
     if (!msgBox || !msgWrapper) return item;
-    if (html)
-        msgBox.innerHTML = text;
-    else
-        msgBox.textContent = text;
+    if (html) msgBox.innerHTML = text;
+    else msgBox.textContent = text;
 
     //描述
     if (desc) {
-        let span: HTMLElement = document.createElement('span');
+        const span: HTMLElement = document.createElement('span');
         span.className = 'msg-desc';
         span.textContent = desc || '';
-        msgBox.classList.add('msg-text--title')
-        msgWrapper.classList.add('msg-wrapper-title')
+        msgBox.classList.add('msg-text--title');
+        msgWrapper.classList.add('msg-wrapper-title');
         msgBox.appendChild(span);
     }
     if (hideIcon) {
-        msgBox.classList.add('msg-text--noicon')
+        msgBox.classList.add('msg-text--noicon');
     }
 
     const msgClose: HTMLElement | null = item.querySelector('.msg-close');
     if (msgClose)
         msgClose.addEventListener('click', () => {
-            let hasNode = document.querySelector(`#${id}`);
+            const hasNode = document.querySelector(`#${id}`);
             if (hasNode) {
                 item?.parentNode?.removeChild(item);
                 item = null;
             }
-        })
+        });
     return item;
 };
-export const MessageBar: React.FC<InternalMsgConfig> = (props) => {
-    const { className, style, type } = props
-    const pId = createParentId()
-    const mId: string = getMsgId()
-    let cls = getParentClassName(props.className || "")
-    if (className) cls += ` ${className}`
+export const MessageBar: React.FC<InternalMsgConfig> = props => {
+    const { className, style, type } = props;
+    const pId = createParentId();
+    const mId: string = getMsgId();
+    let cls = getParentClassName(props.className || '');
+    if (className) cls += ` ${className}`;
     useEffect(() => {
-        let parent: HTMLElement | null = document.getElementById(pId)
-        renderContent(parent, { ...props, id: mId, icon: iconMapping[type] }, 0, false,true)
+        const parent: HTMLElement | null = document.getElementById(pId);
+        renderContent(parent, { ...props, id: mId, icon: iconMapping[type] }, 0, false, true);
         return () => {
-            let hasNode = document.querySelector(`#${mId}`)
+            const hasNode = document.querySelector(`#${mId}`);
             if (hasNode) {
-                parent?.removeChild(hasNode)
+                parent?.removeChild(hasNode);
             }
-        }
-    }, [...Object.values(props)])
-    return <div id={pId} className={cls} style={style}></div>
-}
+        };
+    }, [...Object.values(props)]);
+    return (
+        <div
+            id={pId}
+            className={cls}
+            style={style}
+        ></div>
+    );
+};
 
-
-const createParentId = () =>
-    "msgbox_" + String((Math.random() * 100000) | (0 + new Date().getTime()));
+const createParentId = () => `msgbox_${String((Math.random() * 100000) | (0 + new Date().getTime()))}`;
 
 //消息box id
-let parentId: string = createParentId();
+const parentId: string = createParentId();
 
 //message mountNode
 export default () => {
-    return <div className={`${$prefixCls}-message-box`} id={parentId}></div>;
+    return (
+        <div
+            className={`${$prefixCls}-message-box`}
+            id={parentId}
+        ></div>
+    );
 };
 //内部消息配置
 type MsgConfig = Partial<Omit<InternalMsgConfig, 'id' | 'type'>>;
 
 //渲染msg 内容
-const renderContent = (box: any, {
-    icon,
-    text,
-    id,
-    type,
-    html,
-    close,
-    desc,
-    hideIcon
-}: InternalMsgConfig, removeTime: number, autoClose: boolean, fill?: boolean) => {
+const renderContent = (
+    box: any,
+    { icon, text, id, type, html, close, desc, hideIcon }: InternalMsgConfig,
+    removeTime: number,
+    autoClose: boolean,
+    fill?: boolean
+) => {
     const item: HTMLElement = template({ id, text, icon, type, html, close, desc, hideIcon });
-    if (fill && item) item.classList.add("msg-item-fill")
-    box?.appendChild(item)
-    let iconDom = document.querySelector(`#${id} .msg-icon`);
-    if (iconDom && icon && !hideIcon)
-        ReactDOM.render(icon, iconDom);
-    let closeDom = document.querySelector(`#${id} .msg-close`);
-    if (closeDom)
-        ReactDOM.render(<CloseIcon/>, closeDom);
+    if (fill && item) item.classList.add('msg-item-fill');
+    box?.appendChild(item);
+    const iconDom = document.querySelector(`#${id} .msg-icon`);
+    if (iconDom && icon && !hideIcon) ReactDOM.render(icon, iconDom);
+    const closeDom = document.querySelector(`#${id} .msg-close`);
+    if (closeDom) ReactDOM.render(<CloseIcon />, closeDom);
     if (!autoClose) return;
     setTimeout(() => {
-        let hasNode = document.querySelector(`#${item.id}`);
-        if (hasNode)
-            box?.removeChild(item);
+        const hasNode = document.querySelector(`#${item.id}`);
+        if (hasNode) box?.removeChild(item);
     }, removeTime);
 };
 //message 构造方法
 const Msg = (config: string | MsgConfig, removeTime: number, type: MsgType, parentId: string) => {
     const getMsgConf = (): MsgGlobalConfig => {
-        let _win: any = getMsgWindow();
+        const _win: any = getMsgWindow();
         return _win['__msg_conf__'] || {};
     };
     let icon: any = iconMapping[type],
@@ -185,9 +186,8 @@ const Msg = (config: string | MsgConfig, removeTime: number, type: MsgType, pare
         className: string = '',
         style: React.CSSProperties | undefined = undefined;
     const autoClose: boolean = !isNaN(duration) && duration > 0;
-    if (typeof config === "string")
-        text = config;
-    else if (typeof config === "object") {
+    if (typeof config === 'string') text = config;
+    else if (typeof config === 'object') {
         text = config.text || '';
         desc = config.desc!;
         icon = config.icon || iconMapping[type];
@@ -195,10 +195,8 @@ const Msg = (config: string | MsgConfig, removeTime: number, type: MsgType, pare
         hideIcon = config.hideIcon || false;
         if ((config.maxCount as number) > 0) maxCount = config.maxCount || Infinity;
     }
-    if (typeof config === "object" && typeof config.close === "boolean")
-        close = config.close;
-    else
-        close = !autoClose;
+    if (typeof config === 'object' && typeof config.close === 'boolean') close = config.close;
+    else close = !autoClose;
     let parent: HTMLElement | null = document.getElementById(parentId);
     if (!parent) {
         parent = document.createElement('div');
@@ -206,9 +204,9 @@ const Msg = (config: string | MsgConfig, removeTime: number, type: MsgType, pare
         document.body.appendChild(parent);
     }
     if (style) {
-        let arr: string[] = [];
+        const arr: string[] = [];
         Object.keys(style).forEach((k: string) => {
-            let v = (style as Record<string, any>)[k];
+            const v = (style as Record<string, any>)[k];
             arr.push(`${k}:${v}`);
         });
         if (arr.length) parent.setAttribute('style', arr.join(';'));
@@ -216,18 +214,18 @@ const Msg = (config: string | MsgConfig, removeTime: number, type: MsgType, pare
     parent.className = getParentClassName(className);
     parent.className += ' ' + `${$prefixCls}-message-box--message-float`;
     const id: string = getMsgId();
-    renderContent(parent, {id, text, icon, type, html, close, desc, hideIcon}, duration, autoClose);
+    renderContent(parent, { id, text, icon, type, html, close, desc, hideIcon }, duration, autoClose);
     dropEleWhenExceedLimit(parent, maxCount);
 };
-const getParentClassName = (className: string): string =>`${$prefixCls}-message-box${className ? ' ' + className : ''}`;
-const getMsgId = () => 'msgitem_' + String(Math.random() * 100000 | 0 + new Date().getTime());
-
+const getParentClassName = (className: string): string =>
+    `${$prefixCls}-message-box${className ? ` ${className}` : ''}`;
+const getMsgId = () => `msgitem_${String((Math.random() * 100000) | (0 + new Date().getTime()))}`;
 
 //超出maxCount 删除之前元素
 const dropEleWhenExceedLimit = (parent: any, maxCount: number) => {
     if (!parent || !parent.children?.length) return;
-    let child = parent.children;
-    let len = child.length;
+    const child = parent.children;
+    const len = child.length;
     if (len > maxCount) {
         for (let i = 0; i < len; i++) {
             if (i < maxCount && child[i]) {
@@ -238,14 +236,14 @@ const dropEleWhenExceedLimit = (parent: any, maxCount: number) => {
 };
 //清除所有msg
 const clearFunc = (parentId: string) => {
-    let parent: HTMLElement | null = document.getElementById(parentId);
+    const parent: HTMLElement | null = document.getElementById(parentId);
     if (!parent) return;
     parent.innerHTML = '';
 };
 
 //msg 全局配置
 const msgConfig = (conf: MsgGlobalConfig = {}) => {
-    let _win: any = getMsgWindow();
+    const _win: any = getMsgWindow();
     _win.__msg_conf__ = conf;
 };
 
@@ -287,7 +285,7 @@ export type MsgTypeProps = {
 
 //message 函数接口
 interface MsgPorps {
-    (config: string | MsgTypeProps, duration?: number): void
+    (config: string | MsgTypeProps, duration?: number): void;
 }
 
 //message 支持的方式

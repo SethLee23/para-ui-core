@@ -3,10 +3,10 @@
  * @date 2021/8/11 16:10
  * @description 搜索框
  */
-import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
+import React, { FunctionComponent, useState, useEffect, ReactNode } from 'react';
 import TextField from '../TextField';
 import SearchIcon from '@para-ui/icons/Search';
-import {$prefixCls} from '../GlobalContext/constant';
+import { $prefixCls } from '../GlobalContext/constant';
 
 import './index.scss';
 
@@ -74,14 +74,14 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
         if (props.defaultValue !== undefined) {
             setValueCom(props.defaultValue);
         }
-    }, [])
+    }, []);
 
     // 监听value
     useEffect(() => {
         if (value !== undefined) {
             setValueCom(value);
         }
-    }, [value])
+    }, [value]);
 
     /**
      * 输入框右侧按钮
@@ -89,10 +89,8 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
      */
     const clearIcon = () => {
         if (rightIcon) return rightIcon;
-        return (
-            <SearchIcon />
-        )
-    }
+        return <SearchIcon />;
+    };
 
     /**
      * 点击输入框右侧按钮
@@ -103,7 +101,7 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
             return;
         }
         onChange && onChange(valueCom, null);
-    }
+    };
 
     /**
      * 改变输入框
@@ -115,7 +113,7 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
             setValueCom(val);
         }
         onChange && onChange(val, event);
-    }
+    };
 
     /**
      * 处理class
@@ -123,21 +121,24 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
      */
     const handClass = (): string => {
         let str: string = `${$prefixCls}-search`;
-        if (className) str += ' ' + className;
+        if (className) str += ` ${className}`;
         if (size) str += ` ${$prefixCls}-search-${size}`;
         if (radius) str += ` ${$prefixCls}-search-radius`;
         return str;
-    }
+    };
 
     const handValue = () => {
         if (props.value === undefined) {
             return valueCom;
         }
         return value;
-    }
+    };
 
     return (
-        <div className={handClass()} style={style}>
+        <div
+            className={handClass()}
+            style={style}
+        >
             <TextField
                 className="search-text-field"
                 size={size}
@@ -159,6 +160,6 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
             />
         </div>
     );
-}
+};
 
 export default Search;

@@ -14,26 +14,19 @@ const getImgInfo = async () => {
         url: '/slider',
         ctx: 'demo'
     })
-    return result;
+    return result.data.data;
 }
 
 // 校验滑块位置是否正确，实际应该是请求接口判断
-const verifyData = () => {
+const verify = () => {
     count++;
-    if (count === 3) return {data: {token: '校验成功'}};
-    return {err: true}
+    if (count === 3) return true;
+    return false;
 }
 
-// 校验成功回调
-const finishVerify = (bol: boolean, result: any) => {
-    console.log(bol, result);
-}
-
-return(
-    <>
-        <div style={{width: '300px'}}>
-        <DragVerify getImgInfo={getImgInfo} verifyData={verifyData} finishVerify={finishVerify} />
-        </div>
-    </>
+return (
+    <div style={{width: '300px'}}>
+        <DragVerify getImgInfo={getImgInfo} verify={verify} />
+    </div>
 )
 `;
