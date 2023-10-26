@@ -11,12 +11,16 @@ import Collapse from "src/CollapseBox";
 import Global from "../../context/global";
 import { withSandbox } from "../codeEditor/utils/sandbox";
 import { compileWithSucrase, renderWithDependency } from "../codeEditor/utils";
-import Editor from "@monaco-editor/react";
+import Editor, { loader } from "@monaco-editor/react";
 import { debounce } from "src/ComboSelect/utils";
 import EditFile from "@para-ui/icons/EditFile";
+import * as monaco from "monaco-editor";
+
 import "./index.scss";
 
 const IconButton = Button.IconButton;
+
+loader.config({ monaco });
 
 //code box props
 interface CodeBoxProps {
