@@ -50,7 +50,8 @@ export const Drawer: FC<DrawerProps> = props => {
     const timerRef = useRef<NodeJS.Timeout | null>();
     const isHorizontal = ['left', 'right'].includes(props.placement ?? 'right');
     const startRef = useRef(0);
-    const drawerRootEle = useRef<HTMLElement>(document.body);
+    const rootEleSize = useRef<number>(0);
+    const contentEleSize = useRef<number>(0);
 
     useEffect(() => {
         return () => {
@@ -72,29 +73,21 @@ export const Drawer: FC<DrawerProps> = props => {
         if (!props.open) {
             return {};
         }
-        const sizeMap: Record<string, number> = {
-            large: 1000,
-            medium: 630,
-            small: 400
+        const sizeMap: Record<string, string> = {
+            large: '1000px',
+            medium: '630px',
+            small: '400px'
         };
         const offsetStyle: IOffsetStyle = {};
         if (props.placement === 'left' || props.placement === 'right') {
             const defaultWidth = sizeMap[size];
             if (size !== 'auto') {
-                if (props.width) {
-                    offsetStyle.width = typeof props.width === 'string' ? parseInt(props.width) : props.width;
-                } else {
-                    offsetStyle.width = defaultWidth;
-                }
+                offsetStyle.width = props.width === undefined ? defaultWidth : props.width;
             }
         } else {
             const defaultHeight = size === 'large' ? 736 : 378;
             if (size !== 'auto') {
-                if (props.height !== undefined) {
-                    offsetStyle.height = typeof props.height === 'string' ? parseInt(props.height) : props.height;
-                } else {
-                    offsetStyle.height = defaultHeight;
-                }
+                offsetStyle.height = props.height === undefined ? defaultHeight : props.height;
             }
         }
         return offsetStyle;
@@ -115,8 +108,12 @@ export const Drawer: FC<DrawerProps> = props => {
 
     const onHandlerMouseDown = (e: React.MouseEvent) => {
         setIsResizing(true);
-        drawerRootEle.current = closest(e.target, `.${$prefixCls}-drawer-open`) ?? document.body;
         startRef.current = isHorizontal ? e.clientX : e.clientY;
+        const rootEle: HTMLDivElement = closest(e.target, `.${$prefixCls}-drawer-open`) ?? document.body;
+        const contentCls = `.${$prefixCls}-drawer-content-wrapper`;
+        const contentEle: HTMLDivElement = closest(e.target, contentCls) ?? rootEle.querySelector(contentCls);
+        rootEleSize.current = isHorizontal ? rootEle.offsetWidth : rootEle.offsetHeight;
+        contentEleSize.current = isHorizontal ? contentEle.offsetWidth : contentEle.offsetHeight;
         document.addEventListener('mousemove', onHandlerMouseMove);
         document.addEventListener('mouseup', onHandlerMouseUp);
     };
@@ -127,30 +124,29 @@ export const Drawer: FC<DrawerProps> = props => {
         document.removeEventListener('mouseup', onHandlerMouseUp);
     };
 
-    const onHandlerMouseMove = (e: any) => {
-        const maximum = isHorizontal ? drawerRootEle.current.offsetWidth : drawerRootEle.current.offsetHeight;
+    const onHandlerMouseMove = (e: MouseEvent) => {
         switch (props.placement) {
             case 'left': {
-                const newWidth = Number(offsetStyle.width) + (e.clientX - startRef.current);
-                if (newWidth + 100 >= maximum || newWidth < resizeMinimum) return;
+                const newWidth = contentEleSize.current + (e.clientX - startRef.current);
+                if (newWidth + 100 >= rootEleSize.current || newWidth < resizeMinimum) return;
                 setOffsetStyle({ width: newWidth });
                 break;
             }
             case 'right': {
-                const newWidth = Number(offsetStyle.width) - (e.clientX - startRef.current);
-                if (newWidth + 100 >= maximum || newWidth < resizeMinimum) return;
+                const newWidth = contentEleSize.current - (e.clientX - startRef.current);
+                if (newWidth + 100 >= rootEleSize.current || newWidth < resizeMinimum) return;
                 setOffsetStyle({ width: newWidth });
                 break;
             }
             case 'top': {
-                const newHeight = Number(offsetStyle.height) + (e.clientY - startRef.current);
-                if (newHeight + 100 >= maximum || newHeight < resizeMinimum) return;
+                const newHeight = contentEleSize.current + (e.clientY - startRef.current);
+                if (newHeight + 100 >= rootEleSize.current || newHeight < resizeMinimum) return;
                 setOffsetStyle({ height: newHeight });
                 break;
             }
             case 'bottom': {
-                const newHeight = Number(offsetStyle.height) - (e.clientY - startRef.current);
-                if (newHeight + 100 >= maximum || newHeight < resizeMinimum) return;
+                const newHeight = contentEleSize.current - (e.clientY - startRef.current);
+                if (newHeight + 100 >= rootEleSize.current || newHeight < resizeMinimum) return;
                 setOffsetStyle({ height: newHeight });
                 break;
             }
