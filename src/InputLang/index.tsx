@@ -13,8 +13,8 @@ import Popover from '../Popover';
 import Internet from "@para-ui/icons/Internet";
 import {ArrayToObject, GetLanguage} from '@paraview/lib';
 import {$prefixCls} from '../GlobalContext/constant';
-import './index.scss';
 import {TooltipProps} from "../Tooltip";
+import './index.scss';
 
 interface valueProps {
     [name: string]: string;

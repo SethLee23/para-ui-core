@@ -59,19 +59,12 @@ const CollapseBox: FunctionComponent<CollapseBoxProps> = (props: CollapseBoxProp
         setInProp(open)
     }, [open])
 
-    // 处理节点
-    const normalizedTransitionCallback = (callback: any) => (nodeOrAppearing: any) => {
-        if (callback) {
-            callback(nodeOrAppearing);
-        }
+    // 下拉
+    const handleEnter = (node: any) => {
+        node.style.height = collapsedHeight;
     }
 
-    // 下拉
-    const handleEnter = normalizedTransitionCallback((node: any) => {
-        node.style.height = collapsedHeight;
-    });
-
-    const handleEntering = normalizedTransitionCallback((node: any) => {
+    const handleEntering = (node: any) => {
         const wrapperHeight = wrapperRef.current ? wrapperRef.current.clientHeight : 0;
 
         const {duration: transitionDuration} = getTransitionProps(
@@ -90,19 +83,19 @@ const CollapseBox: FunctionComponent<CollapseBoxProps> = (props: CollapseBoxProp
                 typeof transitionDuration === 'string' ? transitionDuration : `${transitionDuration}ms`;
         }
         node.style.height = `${wrapperHeight}px`;
-    });
+    };
 
-    const handleEntered = normalizedTransitionCallback((node: any) => {
+    const handleEntered = (node: any) => {
         node.style.height = 'auto';
-    });
+    };
 
     // 收起
-    const handleExit = normalizedTransitionCallback((node: any) => {
+    const handleExit = (node: any) => {
         const wrapperHeight = wrapperRef.current ? wrapperRef.current.clientHeight : 0;
         node.style.height = `${wrapperHeight}px`;
-    });
+    };
 
-    const handleExiting = normalizedTransitionCallback((node: any) => {
+    const handleExiting = (node: any) => {
         const wrapperHeight = wrapperRef.current ? wrapperRef.current.clientHeight : 0;
 
         const {duration: transitionDuration} = getTransitionProps(
@@ -121,7 +114,7 @@ const CollapseBox: FunctionComponent<CollapseBoxProps> = (props: CollapseBoxProp
                 typeof transitionDuration === 'string' ? transitionDuration : `${transitionDuration}ms`;
         }
         node.style.height = collapsedHeight;
-    });
+    };
 
     // 完成下拉/收起回调
     const addEndListener = (nodeOrNext: any, maybeNext: any) => {

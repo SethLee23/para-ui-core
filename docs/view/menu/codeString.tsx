@@ -5,7 +5,6 @@
  */
 export const basicMenu = `
 import Menu from '@para-ui/core/Menu';
-import {MenuChildrenProps} from '@para-ui/core/Menu/interface';
 
 const [expansion, setExpansion] = useState<boolean>(true);
 const [menuId, setMenuId] = useState<string>('');

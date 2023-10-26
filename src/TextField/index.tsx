@@ -210,7 +210,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
     useEffect(() => {
         // 失去焦点
         if (!isFocus && valueCom) {
-            const val = handValueLimit(valueCom);
+            const val = handValueLimit(valueCom as string);
             if (val !== valueCom) {
                 const e: any = {}
                 e.target = inputDom.current;
@@ -227,7 +227,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
      * 处理value值
      * 超出字符长度限制,截取符合长度内容,并且触发onchange事件
      * */
-    const handValueLimit = (val: any) => {
+    const handValueLimit = (val: string) => {
         let valHand = val;
         if (IsNaN(props.limitLength) && val.toString().length > Number(props.limitLength)) {
             valHand = valHand.toString().substr(0, props.limitLength)
@@ -350,7 +350,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
      * 下拉搜索
      * @param val 搜索值
      */
-    const fetchSuggestionsCom = (val: any) => {
+    const fetchSuggestionsCom = (val: string) => {
         if (fetchSuggestions) {
             setSelectLoading(true);
             fetchSuggestions(val, (data: any[]) => {

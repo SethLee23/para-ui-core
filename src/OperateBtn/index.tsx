@@ -3,13 +3,16 @@
  * @date 2022/4/13 10:49 AM
  * @description 表格操作按钮
  */
-import React, {FunctionComponent, useState, Fragment} from 'react';
+import React, {FunctionComponent, useState, Fragment, ReactNode} from 'react';
 import More from "@para-ui/icons/More";
 import Button from '../Button';
 import Tooltip from '../Tooltip';
 import Popover from '../Popover';
 import AutoTips from '../AutoTips';
 import {$prefixCls} from '../GlobalContext/constant';
+import useFormatMessage from "../GlobalContext/useFormatMessage";
+import localeJson from "./lang";
+import clsx from "clsx";
 import './index.scss';
 
 /** 按钮配置 */
@@ -79,6 +82,7 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
         loadingMapping,
         key = 'key'
     } = props;
+    const intl = useFormatMessage('OperateBtn', localeJson);
     const [openMoreCom, setOpenMoreCom] = useState<boolean>(false); // 显示更多
     const [loadingInside, setLoadingInside] = useState<{ [name: string | number]: boolean }>({}); // 内部loading
 
@@ -142,11 +146,25 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
         const arr: OperateBtnListProps[] = list?.slice(showNum, list?.length) || [];
 
         const handPopoverClass = (item: OperateBtnListProps) => {
-            let str: string = 'operate-btn-list-item';
-            if (item.disabled) str += ' operate-btn-list-item-disabled';
-            if (item.danger) str += ' operate-btn-list-item-danger';
-            if (item.className) str += ' ' + className;
-            return str;
+            return clsx('operate-btn-list-item', item.className,
+                {
+                    'operate-btn-list-item-disabled': item.disabled,
+                    'operate-btn-list-item-danger': item.danger,
+                }
+            )
+        }
+
+        const handleBox = (item: OperateBtnListProps, children: ReactNode, index: number) => {
+            return (
+                <div
+                    className={handPopoverClass(item)}
+                    key={index}
+                    onClick={clickItem(item, index + showNum)}
+                    style={style}
+                >
+                    {children}
+                </div>
+            )
         }
 
         return (
@@ -160,26 +178,15 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                                     disabled={true}
                                     title={item.label || item.toolTipTitle}
                                 >
-                                    <div
-                                        className={handPopoverClass(item)}
-                                        key={index}
-                                        onClick={clickItem(item, index + showNum)}
-                                        style={style}
-                                    >
-                                        {item.label || item.toolTipTitle}
-                                    </div>
+                                    {handleBox(item, item.label || item.toolTipTitle, index)}
                                 </Tooltip>
                             )
                         }
                         return (
-                            <div
-                                className={handPopoverClass(item)}
-                                key={index}
-                                onClick={clickItem(item, index + showNum)}
-                                style={style}
-                            >
-                                <AutoTips tipMaxWidth={'none'} placement={'top-start'}>{item.label || item.toolTipTitle}</AutoTips>
-                            </div>
+                            <>
+                                {handleBox(item, <AutoTips tipMaxWidth={'none'}
+                                    placement={'top-start'}>{item.label || item.toolTipTitle}</AutoTips>, index)}
+                            </>
                         )
                     })
                 }
@@ -201,7 +208,7 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                     >
                         <Button.IconButton
                             variant={'text'}
-                            toolTipTitle={!openMoreCom && '更多'}
+                            toolTipTitle={!openMoreCom && intl('more')}
                             TooltipProps={
                                 {
                                     placement,
@@ -219,15 +226,10 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
         </>
     }
 
-    const handClass = (): string => {
-        let str: string = $prefixCls + '-operate-btn';
-        if (className) str += ' ' + className;
-        if (size) str += ` ${$prefixCls}-operate-btn-${size}`;
-        return str;
-    }
-
     return (
-        <div className={handClass()} style={style}>
+        <div className={
+            clsx($prefixCls + '-operate-btn', className, `${$prefixCls}-operate-btn-${size}`)
+        } style={style}>
             {
                 list?.map((item: OperateBtnListProps, index: number) => {
                     let bol: boolean = true;

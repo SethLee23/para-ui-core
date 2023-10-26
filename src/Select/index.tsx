@@ -126,7 +126,7 @@ const textSize = (fontSize: string, fontFamily: string, text: string) => {
     span.style.fontSize = fontSize;
     span.style.fontFamily = fontFamily;
     span.style.display = "inline-block";
-    var isExists = document.getElementById("referenceSpan");
+    const isExists = document.getElementById("referenceSpan");
     if (isExists) {
         document.body.removeChild(isExists);
     }
@@ -302,7 +302,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         if (!open) return;
         setLoading(true)
         if (props.fetchSuggestions) {
-            props.fetchSuggestions && props.fetchSuggestions(searchValue, (data: any[]) => {
+            props.fetchSuggestions(searchValue, (data: any[]) => {
                 const listHand: any[] = handList(data);
                 handSelectList(listHand, true);
                 setLoading(false);

@@ -74,16 +74,12 @@ const ParaSingleBox: FunctionComponent = () => {
                     label={'单值框'}
                     labelTooltip={{tooltip: '帮助提示'}}
                 />
-                <SingleBox
-                    label={'单值框'}
-                    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
-                />
             </CodeBox>
             <CodeBox
                 code={sizeSingleBox}
                 components={{SingleBox,useState}}
                 title={'大小'}
-                description={'36px, 32px, 28px。'}
+                description={'32px, 28px。'}
             >
                 <SingleBox
                     label={'单值框'}
@@ -92,10 +88,6 @@ const ParaSingleBox: FunctionComponent = () => {
                 <SingleBox
                     label={'单值框'}
                     size={"medium"}
-                />
-                <SingleBox
-                    label={'单值框'}
-                    size={"small"}
                 />
             </CodeBox>
             <CodeBox
