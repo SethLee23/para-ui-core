@@ -1,13 +1,13 @@
-import React, {ReactNode} from "react";
-import {EmptyProps} from "../Empty";
-import {ReqFuncProps} from "./util";
+import React, { ReactNode } from 'react';
+import { EmptyProps } from '../Empty';
+import { ReqFuncProps } from './util';
 
 /** 搜索方法 */
 export interface SearchFuncProps {
     page?: number;
     size?: number;
 
-    [name: string]: any
+    [name: string]: any;
 }
 
 /** 搜索接口返回数据 */
@@ -41,7 +41,7 @@ export interface BreadcrumbsListItem {
     /** 是否可点击 */
     disabled?: boolean;
 
-    [name: string]: any
+    [name: string]: any;
 }
 
 /** 类型字段 */
@@ -139,7 +139,7 @@ export interface SelectorConstData {
         reqId: string;
         /** 当前页数据源 */
         currentSourceData: SelectorAnyJson[];
-    }
+    };
 
     [name: string]: any;
 }
@@ -403,7 +403,7 @@ export interface SelectorProps {
      * @param item 当前节点数据
      * @param bol true列表数据, false展示数据
      * */
-    detailRender?: (item: SelectorAnyJson, bol: boolean) => (Promise<ReactNode> | ReactNode);
+    detailRender?: (item: SelectorAnyJson, bol: boolean) => Promise<ReactNode> | ReactNode;
     /** 是否全选, 只存在复选框的时候 */
     isAllCheck?: boolean;
     /** 禁用 */
@@ -435,7 +435,7 @@ export interface SelectorProps {
      * @param val 搜索框的值
      * @return [] 返回平铺数组
      * */
-    onSearch?: (val: string, reqParams: SearchFuncProps) => (Promise<SearchReqDataProps> | SearchReqDataProps);
+    onSearch?: (val: string, reqParams: SearchFuncProps) => Promise<SearchReqDataProps> | SearchReqDataProps;
     /** 刷新事件 */
     onRefresh?: () => void;
     /** 选择事件 返回true不触发onChange事件
@@ -443,9 +443,17 @@ export interface SelectorProps {
      *  bol 选中/不选中
      *  isAllCheck 全选
      * */
-    onSelect?: (item: SelectorAnyJson | SelectorAnyJson[], bol: boolean, isAllCheck: boolean) => (Promise<boolean | void> | (boolean | void));
+    onSelect?: (
+        item: SelectorAnyJson | SelectorAnyJson[],
+        bol: boolean,
+        isAllCheck: boolean
+    ) => Promise<boolean | void> | (boolean | void);
     /** 改变事件 val绑定值, node处理过的数据 rowData原始数据 */
-    onChange?: (val: Record<string, any>[] | Record<string, any> | null, node: Record<string, any>, rowData: Record<string, any>) => void;
+    onChange?: (
+        val: Record<string, any>[] | Record<string, any> | null,
+        node: Record<string, any>,
+        rowData: Record<string, any>
+    ) => void;
 
     [name: string]: any;
 }

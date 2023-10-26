@@ -3,16 +3,16 @@
  * @date 2022/5/27 上午10:30
  * @description dropdown
  */
-import React, {FC} from 'react';
+import React, { FC } from 'react';
 import RcDropdown from 'rc-dropdown';
-import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
+import { $prefixCls, $rcPrefixCls } from '../GlobalContext/constant';
 import usePopupContainer from '../GlobalContext/usePopupContainer';
-import clsx from "clsx";
-import {isolationPopupPollution} from "../DatePicker/util";
-import {UUID} from '@paraview/lib';
+import clsx from 'clsx';
+import { isolationPopupPollution } from '../DatePicker/util';
+import { UUID } from '@paraview/lib';
 import './index.scss';
 
-export type Placement = "top" | "topLeft" | "topRight" | "bottom" | "bottomLeft" | "bottomRight";
+export type Placement = 'top' | 'topLeft' | 'topRight' | 'bottom' | 'bottomLeft' | 'bottomRight';
 
 export interface DropdownProps {
     /** 触发下拉的行为 */
@@ -71,7 +71,7 @@ const getDropdownOffset = (place: Placement) => {
 };
 
 //dropdown
-export const Dropdown: FC<DropdownProps> = (props) => {
+export const Dropdown: FC<DropdownProps> = props => {
     const wrapRef = React.useRef<any>();
     const getPopupContainer = usePopupContainer(wrapRef, props.getPopupContainer);
     const uuidRef = React.useRef(UUID());
@@ -79,20 +79,22 @@ export const Dropdown: FC<DropdownProps> = (props) => {
     //visible change
     const handleVisibleChange = (visible: boolean) => {
         props.onVisibleChange?.(visible);
-        if (props.isolationPopupOnHide) { //关闭时隔离dom污染
+        if (props.isolationPopupOnHide) {
+            //关闭时隔离dom污染
             isolationPopupPollution(visible, uuidRef.current);
         }
     };
 
     return (
-        <RcDropdown {...props}
-                    prefixCls={`${$rcPrefixCls}-dropdown`}
-                    overlayClassName={clsx(`${$prefixCls}-dropdown`, props.overlayClassName, uuidRef.current)}
-                    animation="slide-up"
-                    align={{offset: getDropdownOffset(props.placement!)}}
-                    getPopupContainer={getPopupContainer}
-                    ref={wrapRef}
-                    onVisibleChange={handleVisibleChange}
+        <RcDropdown
+            {...props}
+            prefixCls={`${$rcPrefixCls}-dropdown`}
+            overlayClassName={clsx(`${$prefixCls}-dropdown`, props.overlayClassName, uuidRef.current)}
+            animation="slide-up"
+            align={{ offset: getDropdownOffset(props.placement!) }}
+            getPopupContainer={getPopupContainer}
+            ref={wrapRef}
+            onVisibleChange={handleVisibleChange}
         >
             {props.children}
         </RcDropdown>

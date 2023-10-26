@@ -140,117 +140,153 @@ const clickUserMenu = (val: any, item: any) => {
 
 return(
     <>
-    <div className="page-header-box">
-    <PageHeader
-        leftRender={'当前菜单'}
-        menuListProps={{
-            list: menu
-        }}
-        selectMenu={menuId}
-        onClickMenu={clickMenu}
-        footerProps={
-            {
-                backSelfcareProps: {
-                    icon: <ArrowRightFull />,
-                    label: '回到自助服务',
-                    onClick: clickSelfcare
-                },
-                languageProps: {
-                    selectLang: selectLang,
-                    language: [
-                        {
-                            label: '中文',
-                            icon: <LanguageChinese />,
-                            value: 'zh'
+        <div className="page-header-box">
+            <PageHeader
+                leftRender={'当前菜单'}
+                menuListProps={{
+                    list: menu
+                }}
+                selectMenu={menuId}
+                onClickMenu={clickMenu}
+                footerProps={
+                    {
+                        backSelfcareProps: {
+                            //icon: <ArrowRightFull />,
+                            label: '前往后台',
+                            onClick: clickSelfcare
                         },
-                        {
-                            label: '英文',
-                            icon: <LanguageEnglish />,
-                            value: 'en'
-                        }
-                    ],
-                    onClick: onClickLang
-                },
-                btnListProps: {
-                    list: [
-                        {
-                            label: '消息',
-                            icon: <Voice />
+                        helpProps: {
+                            label: '帮助',
+                            icon: <InfoCircle />,
+                            onClick: clickHelp
                         },
-                        {
-                            label: '退出',
-                            icon: <Quit />
+                        languageProps: {
+                            selectLang: selectLang,
+                            language: [
+                                {
+                                    label: '中文',
+                                    icon: <LanguageChinese />,
+                                    value: 'zh'
+                                },
+                                {
+                                    label: '英文',
+                                    icon: <LanguageEnglish />,
+                                    value: 'en'
+                                }
+                            ],
+                            onClick: onClickLang
+                        },
+                        btnListProps: {
+                            list: [
+                                {
+                                    label: '消息',
+                                    icon: <Voice />,
+                                    sign: true
+                                },
+                                {
+                                    label: '退出',
+                                    icon: <Quit />
+                                }
+                            ],
+                            onClick: clickBtn
+                        },
+                        userProps: {
+                            img: img,
+                            label: '林海东',
+                            onClick: clickUser
                         }
-                    ],
-                    onClick: clickBtn
-                },
-                userProps: {
-                    img: './logo.png',
-                    label: '林海东',
-                    onClick: clickUser
+                    }
                 }
-            }
-        }
-    />
-</div>
-<div className="page-header-box">
-    <PageHeader
-        leftRender={'当前菜单'}
-        footerProps={
-            {
-                languageProps: {
-                    selectLang: selectLang,
-                    language: [
-                        {
-                            //label: '中文',
-                            icon: <LanguageChinese />,
-                            value: 'zh'
+            />
+        </div>
+        <div className="page-header-box">
+            <PageHeader
+                leftRender={'当前菜单'}
+                footerProps={
+                    {
+                        languageProps: {
+                            selectLang: selectLang,
+                            language: [
+                                {
+                                    //label: '中文',
+                                    icon: <LanguageChinese />,
+                                    value: 'zh'
+                                },
+                                {
+                                    //label: '英文',
+                                    icon: <LanguageEnglish />,
+                                    value: 'en'
+                                }
+                            ],
+                            onClick: onClickLang
                         },
-                        {
-                            //label: '英文',
-                            icon: <LanguageEnglish />,
-                            value: 'en'
-                        }
-                    ],
-                    onClick: onClickLang
-                },
-                btnListProps: {
-                    list: [
-                        {
-                            //label: '消息',
-                            icon: <Voice />,
-                            sign: true
+                        btnListProps: {
+                            list: [
+                                {
+                                    //label: '消息',
+                                    icon: <Voice />,
+                                    sign: true
+                                },
+                                {
+                                    //label: '退出',
+                                    icon: <Quit />
+                                }
+                            ],
+                            onClick: clickBtn
                         },
-                        {
-                            //label: '退出',
-                            icon: <Quit />
+                        userProps: {
+                            img: img,
+                            label: '林海东',
+                            list: [
+                                {
+                                    label: '个人信息',
+                                    icon: <LanguageChinese />,
+                                    value: 'user',
+                                    children: [
+                                        {
+                                            label: '个人信息1',
+                                            value: 'user1',
+                                            children: [
+                                                {
+                                                    label: '个人信息11',
+                                                    value: 'user11',
+                                                },
+                                                {
+                                                    label: '个人信息21',
+                                                    value: 'user21',
+                                                },
+                                            ]
+                                        },
+                                        {
+                                            label: '个人信息2',
+                                            value: 'user2',
+                                        },
+                                    ]
+                                },
+                                {
+                                    label: '安全管理',
+                                    //icon: <LanguageEnglish/>,
+                                    value: 'selasfd',
+                                    children: [
+                                        {
+                                            label: '安全管理1',
+                                            value: '安全管理1',
+                                        },
+                                        {
+                                            label: '安全管理2',
+                                            value: '安全管理2',
+                                        },
+                                    ]
+                                }
+                            ],
+                            selectValue: userSelect,
+                            onClick: clickUser,
+                            onClickMenu: clickUserMenu
                         }
-                    ],
-                    onClick: clickBtn
-                },
-                userProps: {
-                    img: './logo.png',
-                    label: '林海东sssssssssssssss',
-                    list: [
-                        {
-                            label: '个人信息',
-                            //icon: <LanguageChinese/>,
-                            value: 'user'
-                        },
-                        {
-                            label: '安全管理',
-                            //icon: <LanguageEnglish/>,
-                            value: 'selasfd'
-                        }
-                    ],
-                    selectValue: userSelect,
-                    onClick: clickUser,
-                    onClickMenu: clickUserMenu
+                    }
                 }
-            }
-        }
-    />
-</div>
+            />
+        </div>
 </>
 )
 

@@ -7,4 +7,4 @@ export default {
     refresh: 'Refresh',
     selectNum: 'Selected {num} items',
     selectAll: 'Select All'
-}
+};

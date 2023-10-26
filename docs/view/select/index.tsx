@@ -223,6 +223,7 @@ const ParaSelect: FunctionComponent = () => {
                         placeholder={'请选择'}
                         list={list}
                         disabled={true}
+                        disabledTooltip={{title: '禁用提示'}}
                         size={size}
                         allowClear={allowClear}
                     />
@@ -300,6 +301,7 @@ const ParaSelect: FunctionComponent = () => {
                         placeholder={'请选择'}
                         list={list}
                         disabled={true}
+                        disabledTooltip={{title: '禁用提示'}}
                         multiple={true}
                         size={size}
                         allowClear={allowClear}

@@ -3,33 +3,33 @@
  * @Author: luohq
  * @Date: 2022-11-07 15:36:43
  */
-import React,{ReactNode} from "react";
-import {IConfig, IErrors, IValueList} from './interface';
+import React, { ReactNode } from 'react';
+import { IConfig, IErrors, IValueList } from './interface';
 import FormItem from './formItem';
 
 export interface IRowForm {
     /** 行数据*/
-    valueList?: IValueList[],
+    valueList?: IValueList[];
     /**行错误数据 */
-    rowError?: IErrors,
+    rowError?: IErrors;
     /**行下标*/
-    rowIndex?: number,
+    rowIndex?: number;
     /**列间图标*/
-    icon?: ReactNode,
+    icon?: ReactNode;
     /**组件配置*/
-    config?: IConfig[],
+    config?: IConfig[];
     /**
      * @desc 回调
      * @param value 当前组件value值
      * @param name 当前组件name
      * */
-    onFormItemChange?: ( name: string, id: string, value: any) => void,
+    onFormItemChange?: (name: string, id: string, value: any) => void;
     /**其他*/
-    [name: string]: any,
+    [name: string]: any;
 }
 
 const RowForm = (props: IRowForm) => {
-    const { valueList = [], rowError , errors = [] ,onFormItemChange, config = [], rowIndex, icon} = props;
+    const { valueList = [], rowError, errors = [], onFormItemChange, config = [], rowIndex, icon } = props;
 
     /**
      * @desc 回调
@@ -39,55 +39,60 @@ const RowForm = (props: IRowForm) => {
      * */
     const onChange = (id: string, value: any, name: string): void => {
         onFormItemChange && onFormItemChange(name, id, value);
-    }
+    };
 
     const handStyle = (style: React.CSSProperties) => {
-        let obj: React.CSSProperties = {
+        const obj: React.CSSProperties = {
             ...style
         };
         if (!style?.width && !style?.flex) obj.flex = 1;
         return obj;
-    }
+    };
 
     const renderFormItem = () => {
-        let rowValue = valueList?.[rowIndex as number];
-        let len = config?.length;
-        return(<>
-            {
-                config?.length > 0 && config.map((data, index) => {
-                    const {
-                        style,
-                        ...othersData
-                    } = data;
-                    let formItemProps: IConfig = data?.inputType !== 'Switch' ? {
-                        rowIndex,
-                        id: rowValue.id,
-                        value: rowValue?.[data.name || ''],
-                        error: !!rowError?.[data.name || ''],
-                        helperText: rowError?.[data.name || ''],
-                        ...othersData,
-                    } : {
-                        rowIndex,
-                        id: rowValue.id,
-                        checked: rowValue?.[data.name || ''],
-                        ...othersData
-                    }
-                    return (
-                        <div
-                            key={data.name}
-                            className={`form-item ${data?.inputType === 'Switch' ? 'row-form-switch' : ''}`}
-                            style={handStyle(style as React.CSSProperties)}
-                        >
-                            <FormItem valueList={valueList} errors={errors} formItemProps={formItemProps}
-                                onChange={(id, value) => onChange(id, value, data?.name || '')} />
-                            {index !== len - 1 && icon && <div className={'form-item-icon'}>{icon}</div>}
-                        </div>
-                    )
-                })
-            }
-        </>)
-    }
-    return (<>{renderFormItem()}</>)
-}
+        const rowValue = valueList?.[rowIndex as number];
+        const len = config?.length;
+        return (
+            <>
+                {config?.length > 0 &&
+                    config.map((data, index) => {
+                        const { style, ...othersData } = data;
+                        const formItemProps: IConfig =
+                            data?.inputType !== 'Switch'
+                                ? {
+                                      rowIndex,
+                                      id: rowValue.id,
+                                      value: rowValue?.[data.name || ''],
+                                      error: !!rowError?.[data.name || ''],
+                                      helperText: rowError?.[data.name || ''],
+                                      ...othersData
+                                  }
+                                : {
+                                      rowIndex,
+                                      id: rowValue.id,
+                                      checked: rowValue?.[data.name || ''],
+                                      ...othersData
+                                  };
+                        return (
+                            <div
+                                key={data.name}
+                                className={`form-item ${data?.inputType === 'Switch' ? 'row-form-switch' : ''}`}
+                                style={handStyle(style as React.CSSProperties)}
+                            >
+                                <FormItem
+                                    valueList={valueList}
+                                    errors={errors}
+                                    formItemProps={formItemProps}
+                                    onChange={(id, value) => onChange(id, value, data?.name || '')}
+                                />
+                                {index !== len - 1 && icon && <div className={'form-item-icon'}>{icon}</div>}
+                            </div>
+                        );
+                    })}
+            </>
+        );
+    };
+    return <>{renderFormItem()}</>;
+};
 
-export default RowForm
+export default RowForm;

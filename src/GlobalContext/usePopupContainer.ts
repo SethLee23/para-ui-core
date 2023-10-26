@@ -3,14 +3,14 @@
  * @date 2022/10/9 10:12 AM
  * @description 查找最近的祖先滚动容器
  */
-import React from "react";
+import React from 'react';
 
 //容器函数类型
 type PopupContainer = (triggerNode: HTMLElement) => HTMLElement;
 
 //判断是否滚动元素
 function isOverflowElement(element: HTMLElement): boolean {
-    const {overflow, overflowX, overflowY} = window.getComputedStyle(element);
+    const { overflow, overflowX, overflowY } = window.getComputedStyle(element);
     return /auto|scroll|overlay/.test(overflow + overflowY + overflowX);
 }
 
@@ -36,11 +36,11 @@ export default function usePopupContainer(wrapRef: any, customizeContainer?: Pop
     const getPopupContainer = (triggerNode: HTMLElement) => {
         let container: HTMLElement;
         if (!customizeContainer) {
-            let rootNode = wrapRef.current?.getRootDomNode?.();
+            const rootNode = wrapRef.current?.getRootDomNode?.();
             if (rootNode) {
                 container = getNearestOverflowAncestor(rootNode);
-                let scrollHeight: number = container.scrollHeight;
-                let clientHeight: number = container.clientHeight;
+                const scrollHeight: number = container.scrollHeight;
+                const clientHeight: number = container.clientHeight;
                 if (scrollHeight <= clientHeight) {
                     container = document.body;
                 }
@@ -62,9 +62,8 @@ export default function usePopupContainer(wrapRef: any, customizeContainer?: Pop
 
     React.useEffect(() => {
         return () => {
-            if (popupRef.current)
-                popupRef.current.style.position = '';
-        }
+            if (popupRef.current) popupRef.current.style.position = '';
+        };
     }, []);
 
     return getPopupContainer;

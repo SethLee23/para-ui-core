@@ -15,50 +15,33 @@ const changeValue = (event: React.ChangeEvent<HTMLInputElement>) => {
 
 return(
     <>
+        <TextField label="输入框" placeholder="请输入用户名" />
         <TextField
-        label="输入框"
-        placeholder="请输入用户名"
+          label="输入框"
+          value="禁止修改的文案内容"
+          disabled={true}
+          disabledTooltip={{ title: "禁用提示" }}
+        />
+        <TextField label={"输入框"} value={val} onChange={changeValue} />
+        <TextField label={"输入框"} placeholder={"请输入"} required={true} />
+        <TextField
+          label={"输入框"}
+          placeholder={"请输入"}
+          rightIcon={<Users />}
+        />
+        <TextField label={"输入框"} placeholder={"请输入"} rightIcon={"RMB"} />
+        <TextField
+          label="输入框"
+          placeholder="请输入"
+          error={true}
+          helperText="请输入"
         />
         <TextField
-            label="输入框"
-            value="禁止修改的文案内容"
-            disabled={true}
-        />
-        <TextField
-            label={'输入框'}
-            value={val}
-            onChange={changeValue}
-        />
-        <TextField
-            label={'输入框'}
-            placeholder={'请输入'}
-            required={true}
-        />
-        <TextField
-            label={'输入框'}
-            placeholder={'请输入'}
-            rightIcon={<Users />}
-        />
-        <TextField
-            label="输入框"
-            placeholder="请输入"
-            error={true}
-            helperText="请输入"
-        />
-        <TextField
-            label="输入框"
-            placeholder="请输入用户名"
-            labelTooltip={{
-                tooltip: '帮助提示'
-            }}
-        />
-        <TextField
-            label="输入框"
-            placeholder="请输入用户名"
-            labelTooltip={{
-                tooltip: '帮助提示',
-                tooltipType: 'line'
-            }}
+          label="输入框"
+          placeholder="请输入用户名"
+          labelTooltip={{
+            tooltip: "帮助提示",
+          }}
         />
     </>
 )

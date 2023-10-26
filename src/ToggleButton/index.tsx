@@ -3,16 +3,16 @@
  * @date 2021/11/23 上午9:44
  * @description toggleButton
  */
-import React, { FunctionComponent, useLayoutEffect, useRef, useState } from "react";
-import Button from "../Button";
+import React, { FunctionComponent, useLayoutEffect, useRef, useState } from 'react';
+import Button from '../Button';
 import ToggleButtonGroup, { ToggleButtonGroupProps, ToggleButtonItemProps } from './ToggleButtonGroup';
 import Tooltip from '../Tooltip';
 import { UUID } from '@paraview/lib';
-import clsx from "clsx";
+import clsx from 'clsx';
 import { $prefixCls, $rcPrefixCls } from '../GlobalContext/constant';
-import AutoTips from "../AutoTips";
-import { TooltipProps } from "../Tooltip";
-import Check from "@para-ui/icons/Check";
+import AutoTips from '../AutoTips';
+import { TooltipProps } from '../Tooltip';
+import Check from '@para-ui/icons/Check';
 
 import './index.scss';
 
@@ -61,7 +61,7 @@ export interface ToggleButtonProps {
 }
 
 //切换按钮
-export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
+export const ToggleButton: FunctionComponent<ToggleButtonProps> = props => {
     const {
         className,
         style,
@@ -100,7 +100,8 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = (props) => {
             disabled={disabled}
             toolTipTitle={toolTipTitle}
             value={value}
-            onClick={handleClick}>
+            onClick={handleClick}
+        >
             <span className={'toggle-button-text'}>
                 <AutoTips>{children}</AutoTips>
             </span>

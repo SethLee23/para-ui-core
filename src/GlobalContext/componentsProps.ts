@@ -3,13 +3,13 @@
  * @date 2022/5/5 4:08 PM
  * @description 全局每个组件的props
  */
-import {SelectProps} from "../Select";
-import {TextFieldProps} from "../TextField";
-import {TableProps} from "../Table/interface";
-import {EmptyProps} from "../Empty";
-import {QueryingProps} from "../Querying";
-import {SelectorProps} from "../Selector/interface";
-import {ComboSelectProps} from "../ComboSelect/interface";
+import { SelectProps } from '../Select';
+import { TextFieldProps } from '../TextField';
+import { TableProps } from '../Table/interface';
+import { EmptyProps } from '../Empty';
+import { QueryingProps } from '../Querying';
+import { SelectorProps } from '../Selector/interface';
+import { ComboSelectProps } from '../ComboSelect/interface';
 
 interface ComponentsProps {
     Select?: Partial<SelectProps>;

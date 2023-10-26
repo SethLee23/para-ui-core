@@ -7,4 +7,4 @@ export default {
     searchResult: 'Search result',
     detail: 'Details',
     child: 'Level'
-}
+};

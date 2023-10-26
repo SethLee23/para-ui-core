@@ -9,46 +9,48 @@ const change = (val: any) => {
 
 return (
   <>
-    <InputNumber label={"数字输入框(上下加减)"} onChange={change} />
-    <InputNumber
-      label={"数字输入框(左右加减)"}
-      btnMode={"lr"}
-      onChange={change}
-    />
-    <InputNumber
-      label={"数字输入框(无按钮)"}
-      btnMode={"none"}
-      onChange={change}
-    />
-    <InputNumber label={"数字输入框(必填)"} required={true} onChange={change} />
-    <InputNumber label={"数字输入框(禁用)"} disabled={true} onChange={change} />
-    <InputNumber
-      label={"数字输入框(禁用加)"}
-      disabledAdd={true}
-      onChange={change}
-    />
-    <InputNumber
-      label={"数字输入框(禁用减)"}
-      disabledReduce={true}
-      onChange={change}
-    />
-    <InputNumber
-      label={"数字输入框(必填)"}
-      required={true}
-      onChange={change}
-      error={true}
-      helperText={"请输入"}
-    />
-    <InputNumber
-      label={"数字输入框"}
-      onChange={change}
-      labelTooltip={{ tooltip: "帮助提示" }}
-    />
-    <InputNumber
-      label={"数字输入框"}
-      onChange={change}
-      labelTooltip={{ tooltip: "帮助提示", tooltipType: "line" }}
-    />
+        <InputNumber
+            label={'数字输入框(上下加减)'}
+            onChange={change}
+        />
+        <InputNumber
+            label={'数字输入框(无按钮)'}
+            btnMode={"none"}
+            onChange={change}
+        />
+        <InputNumber
+            label={'数字输入框(必填)'}
+            required={true}
+            onChange={change}
+        />
+        <InputNumber
+            label={'数字输入框(禁用)'}
+            disabled={true}
+            disabledTooltip={{title: '禁用提示'}}
+            onChange={change}
+        />
+        <InputNumber
+            label={'数字输入框(禁用加)'}
+            disabledAdd={true}
+            onChange={change}
+        />
+        <InputNumber
+            label={'数字输入框(禁用减)'}
+            disabledReduce={true}
+            onChange={change}
+        />
+        <InputNumber
+            label={'数字输入框(必填)'}
+            required={true}
+            onChange={change}
+            error={true}
+            helperText={'请输入'}
+        />
+        <InputNumber
+            label={'数字输入框'}
+            onChange={change}
+            labelTooltip={{tooltip: '帮助提示'}}
+        />
   </>
 );
 `
@@ -63,7 +65,6 @@ return (
   <>
     <InputNumber label={"数字输入框(大)"} size={"large"} onChange={change} />
     <InputNumber label={"数字输入框(中)"} size={"medium"} onChange={change} />
-    <InputNumber label={"数字输入框(小)"} size={"small"} onChange={change} />
   </>
 );
 `

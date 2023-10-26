@@ -3,16 +3,16 @@
  * @date 2021/8/23 14:20
  * @description 多值框
  */
-import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
-import TextField, {TextFieldProps} from '../TextField';
-import Label, {LabelTooltipProps} from "../Label";
-import HelperText, {HelperTextDetailProps} from "../HelperText";
-import Delete from "@para-ui/icons/Delete";
-import PlusCircleF from "@para-ui/icons/PlusCircleF";
-import {$prefixCls} from '../GlobalContext/constant';
-import useFormatMessage from "../GlobalContext/useFormatMessage";
-import localeJson from "./lang";
-import './index.scss'
+import React, { FunctionComponent, useState, useEffect, ReactNode } from 'react';
+import TextField, { TextFieldProps } from '../TextField';
+import Label, { LabelTooltipProps } from '../Label';
+import HelperText, { HelperTextDetailProps } from '../HelperText';
+import Delete from '@para-ui/icons/Delete';
+import PlusCircleF from '@para-ui/icons/PlusCircleF';
+import { $prefixCls } from '../GlobalContext/constant';
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
+import './index.scss';
 
 interface ReplaceFieldsProps {
     /** key索引 */
@@ -96,37 +96,37 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
     const isErrorArr: boolean = helperText instanceof Array;
     const intl = useFormatMessage('MultiBox', localeJson);
     const [valueCom, setValueCom] = useState<any[]>([]);
-    const [replaceFieldsCom, setReplaceFieldsCom] = useState<ReplaceFieldsProps>({key: 'label', value: 'value'});
+    const [replaceFieldsCom, setReplaceFieldsCom] = useState<ReplaceFieldsProps>({ key: 'label', value: 'value' });
 
     useEffect(() => {
         if (props.defaultValue !== undefined) setValueCom([...props.defaultValue]);
-    }, [])
+    }, []);
 
     useEffect(() => {
         if (value !== undefined) setValueCom([...value]);
-    }, [value])
+    }, [value]);
 
     useEffect(() => {
         if (replaceFields) {
-            const json: ReplaceFieldsProps = {...replaceFieldsCom, ...replaceFields};
+            const json: ReplaceFieldsProps = { ...replaceFieldsCom, ...replaceFields };
             setReplaceFieldsCom(json);
         }
-    }, [replaceFields])
+    }, [replaceFields]);
 
     /** 处理错误 */
     const handError = (index: number, name: string) => {
-        let obj: { error: boolean, helperText: ReactNode } = {error: false, helperText: ''};
+        let obj: { error: boolean; helperText: ReactNode } = { error: false, helperText: '' };
         if (isErrorArr) {
             const errorItem: Record<string, ReactNode> = (helperText as any)[index];
             if (errorItem && errorItem[name]) {
                 obj = {
                     error: true,
                     helperText: errorItem[name]
-                }
+                };
             }
         }
         return obj;
-    }
+    };
 
     /** 增加 */
     const add = () => {
@@ -134,7 +134,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
         valueCom.push({});
         if (props.value === undefined) setValueCom([...valueCom]);
         onChange && onChange(valueCom);
-    }
+    };
 
     /** 删除 */
     const del = (index: number) => () => {
@@ -142,14 +142,14 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
         valueCom.splice(index, 1);
         if (props.value === undefined) setValueCom([...valueCom]);
         onChange && onChange(valueCom);
-    }
+    };
 
     /** 改变值 */
     const changeValue = (key: string, index: number) => (event: React.ChangeEvent<HTMLInputElement>) => {
         valueCom[index][key] = event.target.value;
         if (props.value === undefined) setValueCom([...valueCom]);
         onChange && onChange(valueCom);
-    }
+    };
 
     /**
      * 处理label
@@ -159,10 +159,10 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
         const handLabelClass = () => {
             let str = 'multi-box-label';
             if (labelTooltip && labelTooltip.className) {
-                str += ' ' + labelTooltip.className
+                str += ` ${labelTooltip.className}`;
             }
             return str;
-        }
+        };
         return (
             <Label
                 label={label}
@@ -171,8 +171,8 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
                 {...labelTooltip}
                 className={handLabelClass()}
             />
-        )
-    }
+        );
+    };
 
     /** 处理内容每一项 */
     const handContentItem = (item: any, index: number) => {
@@ -184,7 +184,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
         const errorValueObj = handError(index, replaceFieldsCom.value || '');
         let str: string = 'multi-box-content-item-input';
         if (errorKeyObj.error || errorValueObj.error) str += ' multi-box-content-item-input-error';
-        
+
         return (
             <div className={str}>
                 <TextField
@@ -199,9 +199,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
                     onSelect={selectValue(replaceFieldsCom.key || '', index)}
                     {...(keyOtherProps && keyOtherProps(index, keyValue))}
                 />
-                {
-                    separator && <span className={'multi-box-separator'}>{separator}</span>
-                }
+                {separator && <span className={'multi-box-separator'}>{separator}</span>}
                 <TextField
                     className={'multi-box-text-field'}
                     size={size}
@@ -215,43 +213,45 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
                     {...(valueOtherProps && valueOtherProps(index, valValue))}
                 />
             </div>
-        )
-    }
+        );
+    };
 
     /** 处理内容 */
     const handContent = () => {
         return (
             <div className="multi-box-content">
-                {
-                    valueCom.map((item: any, index: number) => {
-                        return (
-                            <div className="multi-box-content-item" key={index}>
-                                {/* 内容 */}
-                                {handContentItem(item, index)}
-                                {/* 操作栏 */}
-                                {
-                                    disabled !== true && (
-                                        <div className="opera-box">
-                                            {/* 删除 */}
-                                            <span className="del-box" onClick={del(index)}>
-                                                <Delete />
-                                            </span>
-                                        </div>
-                                    )
-                                }
-                            </div>
-                        )
-                    })
-                }
+                {valueCom.map((item: any, index: number) => {
+                    return (
+                        <div
+                            className="multi-box-content-item"
+                            key={index}
+                        >
+                            {/* 内容 */}
+                            {handContentItem(item, index)}
+                            {/* 操作栏 */}
+                            {disabled !== true && (
+                                <div className="opera-box">
+                                    {/* 删除 */}
+                                    <span
+                                        className="del-box"
+                                        onClick={del(index)}
+                                    >
+                                        <Delete />
+                                    </span>
+                                </div>
+                            )}
+                        </div>
+                    );
+                })}
             </div>
-        )
-    }
+        );
+    };
 
     /** 模糊匹配 */
     const fetchSuggestions = (key: 'key' | 'value') => (val: string, cb: (data: any[]) => void) => {
         if (key === 'key') fetchSuggestionsKey && fetchSuggestionsKey(val, cb);
         else fetchSuggestionsValue && fetchSuggestionsValue(val, cb);
-    }
+    };
 
     /** 选择值 */
     const selectValue = (key: string, index: number) => (item: any) => {
@@ -261,38 +261,45 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
         }
         if (props.value === undefined) setValueCom([...valueCom]);
         onChange && onChange(valueCom);
-    }
+    };
 
     /** 处理class */
     const handClass = (): string => {
-        let str: string = $prefixCls + '-multi-box multi-box';
-        if (className) str += ' ' + className;
+        let str: string = `${$prefixCls}-multi-box multi-box`;
+        if (className) str += ` ${className}`;
         if (size) str += ` ${$prefixCls}-multi-box-${size}`;
         if (error) str += ` ${$prefixCls}-multi-box-error`;
         if (disabled === true) str += ` ${$prefixCls}-multi-box-disabled`;
         if (separator) str += ` ${$prefixCls}-multi-box-separator`;
         return str;
-    }
+    };
 
     return (
-        <div className={handClass()} style={style}>
+        <div
+            className={handClass()}
+            style={style}
+        >
             {/* label */}
             {handLabel()}
             {/* 内容 */}
             {handContent()}
             {/* 加 */}
-            <div className="multi-box-add" onClick={add}>
+            <div
+                className="multi-box-add"
+                onClick={add}
+            >
                 <PlusCircleF />
-                <span>{intl({id: 'add'})}</span>
+                <span>{intl({ id: 'add' })}</span>
             </div>
             {/* 错误提示 */}
             <HelperText
                 className="multi-box-error-text"
                 error={isError}
                 helperText={isError ? helperText : undefined}
-                hideErrorDom={hideErrorDom} />
+                hideErrorDom={hideErrorDom}
+            />
         </div>
-    )
-}
+    );
+};
 
 export default MultiBox;

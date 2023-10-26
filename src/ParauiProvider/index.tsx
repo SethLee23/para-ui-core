@@ -1,7 +1,7 @@
-import React, {ReactNode} from 'react';
-import GlobalContext, {GlobalContextProps, changeConfirmLocale} from '@para-ui/core/GlobalContext';
-import {GetLanguage} from '@paraview/lib';
-import {I18nData, i18nIntl} from "../GlobalContext/intl";
+import React, { ReactNode } from 'react';
+import GlobalContext, { GlobalContextProps, changeConfirmLocale } from '@para-ui/core/GlobalContext';
+import { GetLanguage } from '@paraview/lib';
+import { I18nData, i18nIntl } from '../GlobalContext/intl';
 import '../Styles/index.scss';
 
 interface Props extends GlobalContextProps {
@@ -21,36 +21,34 @@ export const ParauiProvider = (props: Props) => {
         let i18nData = locale[lang] || {};
         i18nData = {
             [lang]: i18nData[comName] || {}
-        }
+        };
         return i18nIntl({
             ops,
             i18nData,
             lang,
             params,
             defI18nData
-        })
-    }
+        });
+    };
 
     React.useEffect(() => {
         // Confirm 国际化
         const lang = props.language || GetLanguage();
         const locale = props.locale || {};
-        let i18nData = locale[lang] || {};
+        const i18nData = locale[lang] || {};
         changeConfirmLocale?.(i18nData);
     }, [props.language, props.locale]);
 
     return (
         <GlobalContext.Provider
-            value={
-                {
-                    ...props,
-                    language: props.language || GetLanguage(),
-                    intlFormat
-                }
-            }
+            value={{
+                ...props,
+                language: props.language || GetLanguage(),
+                intlFormat
+            }}
         >
             {props.children}
         </GlobalContext.Provider>
-    )
-}
+    );
+};
 export default ParauiProvider;

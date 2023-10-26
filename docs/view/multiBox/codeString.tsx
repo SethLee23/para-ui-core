@@ -9,25 +9,37 @@ const change = (str: any) => {
 
 return (
   <>
-    <MultiBox label={"多值框"} value={val} onChange={change} />
-    <MultiBox label={"多值框"} disabled={true} />
-    <MultiBox
-      label={"多值框"}
-      disabled={true}
-      value={[{ label: "姓名", value: "lin" }]}
-    />
-    <MultiBox label={"多值框"} required={true} />
-    <MultiBox label={"多值框"} helperText={"请输入"} />
-    <MultiBox
-      label={"多值框(指定错误)"}
-      helperText={[{ label: "请输入", value: "请输入" }, { label: "请输入" }]}
-      defaultValue={[{ label: "123", value: "123" }]}
-    />
-    <MultiBox label={"多值框"} labelTooltip={{ tooltip: "帮助提示" }} />
-    <MultiBox
-      label={"多值框"}
-      labelTooltip={{ tooltip: "帮助提示", tooltipType: "line" }}
-    />
+        <MultiBox
+            label={'多值框'}
+            value={val}
+            onChange={change}
+        />
+        <MultiBox
+            label={'多值框'}
+            disabled={true}
+        />
+        <MultiBox
+            label={'多值框'}
+            disabled={true}
+            value={[{label: '姓名', value: 'lin'}]}
+        />
+        <MultiBox
+            label={'多值框'}
+            required={true}
+        />
+        <MultiBox
+            label={'多值框'}
+            helperText={'请输入'}
+        />
+        <MultiBox
+            label={'多值框(指定错误)'}
+            helperText={[{label: '请输入', value: '请输入'}, {label: '请输入'}]}
+            defaultValue={[{label: '123', value: '123'}]}
+        />
+        <MultiBox
+            label={'多值框'}
+            labelTooltip={{tooltip: '帮助提示'}}
+        />
   </>
 );
 `
@@ -37,7 +49,6 @@ return (
   <>
     <MultiBox label={"多值框"} size={"large"} />
     <MultiBox label={"多值框"} size={"medium"} />
-    <MultiBox label={"多值框"} size={"small"} />
   </>
 );
 `

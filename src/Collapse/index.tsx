@@ -5,12 +5,12 @@
  */
 import React from 'react';
 import RcCollapse from 'rc-collapse';
-import CollapsePanel, {CollapsibleType} from './collapsePanel';
-import {cloneElement, toArray, omit} from './util';
-import Right from "@para-ui/icons/Right";
+import CollapsePanel, { CollapsibleType } from './collapsePanel';
+import { cloneElement, toArray, omit } from './util';
+import Right from '@para-ui/icons/Right';
 import collapseMotion from './motion';
-import {CSSMotionProps} from 'rc-motion';
-import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
+import { CSSMotionProps } from 'rc-motion';
+import { $prefixCls, $rcPrefixCls } from '../GlobalContext/constant';
 import './index.scss';
 
 export type ExpandIconPosition = 'left' | 'right' | undefined;
@@ -65,22 +65,19 @@ interface CollapseInterface extends React.FC<CollapseProps> {
 }
 
 export const Collapse: CollapseInterface = props => {
-    const {
-        className = '',
-        expandIconPosition = 'left'
-    } = props;
+    const { className = '', expandIconPosition = 'left' } = props;
 
     /** 处理字内容 */
     const getItems = () => {
-        const {children} = props;
+        const { children } = props;
         return toArray(children).map((child: any, index: number) => {
             if (child.props?.disabled) {
                 const key = child.key || String(index);
-                const {disabled, collapsible} = child.props;
+                const { disabled, collapsible } = child.props;
                 const childProps: CollapseProps & { key: React.Key } = {
                     ...omit(child.props, ['disabled']),
                     key,
-                    collapsible: collapsible ?? (disabled ? 'disabled' : undefined),
+                    collapsible: collapsible ?? (disabled ? 'disabled' : undefined)
                 };
                 return cloneElement(child, childProps);
             }
@@ -90,35 +87,27 @@ export const Collapse: CollapseInterface = props => {
 
     /** 处理展开图标 */
     const renderExpandIcon = (panelProps: PanelProps = {}) => {
-        const {expandIcon} = props;
+        const { expandIcon } = props;
         const icon = (
-            expandIcon ? (
-                expandIcon(panelProps)
-            ) : (
-                <Right className="collapse-expand-svg" />
-            )
+            expandIcon ? expandIcon(panelProps) : <Right className="collapse-expand-svg" />
         ) as React.ReactNode;
 
-        return (
-            <div className="collapse-svg-box">
-                {icon}
-            </div>
-        );
+        return <div className="collapse-svg-box">{icon}</div>;
     };
 
     /** 处理className */
     const handClass = () => {
-        let str: string = $prefixCls + '-collapse';
-        if (className) str += ' ' + className;
+        let str: string = `${$prefixCls}-collapse`;
+        if (className) str += ` ${className}`;
         if (expandIconPosition) str += ` ${$prefixCls}-collapse-svg-${expandIconPosition}`;
         return str;
-    }
+    };
 
     /** 处理过度动画 */
     const openMotion: CSSMotionProps = {
         ...collapseMotion,
         motionAppear: false,
-        leavedClassName: `collapse-content-hidden`,
+        leavedClassName: `collapse-content-hidden`
     };
 
     return (
@@ -126,13 +115,13 @@ export const Collapse: CollapseInterface = props => {
             openMotion={openMotion}
             {...(props as any)}
             expandIcon={renderExpandIcon}
-            prefixCls={$rcPrefixCls + '-collapse'}
+            prefixCls={`${$rcPrefixCls}-collapse`}
             className={handClass()}
         >
             {getItems()}
         </RcCollapse>
-    )
-}
+    );
+};
 
 Collapse.Panel = CollapsePanel;
 

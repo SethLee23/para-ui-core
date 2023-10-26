@@ -1,18 +1,18 @@
-import React, {FunctionComponent, ReactNode, useEffect, useRef, useState} from 'react';
+import React, { FunctionComponent, ReactNode, useEffect, useRef, useState } from 'react';
 import RcUpload from 'rc-upload';
 import UploadIcon from '@para-ui/icons/UploadFile';
 import LoadingIcon from '@para-ui/icons/Loading';
-import {UploadProps, UploadFile, RcFile, IShowUploadList, BeforeUploadFileType} from './interface';
-import ImageUpload, {ImageUploadProps} from './ImageUpload';
-import UploadList from "./UploadList";
-import Button from "../Button";
-import Dragger, {DraggerProps} from "./Dragger";
-import ImgCrop, {ImgCropProps} from "./ImgCrop";
-import clsx from "clsx";
-import ErrorTip from "./ErroTip";
+import { UploadProps, UploadFile, RcFile, IShowUploadList, BeforeUploadFileType } from './interface';
+import ImageUpload, { ImageUploadProps } from './ImageUpload';
+import UploadList from './UploadList';
+import Button from '../Button';
+import Dragger, { DraggerProps } from './Dragger';
+import ImgCrop, { ImgCropProps } from './ImgCrop';
+import clsx from 'clsx';
+import ErrorTip from './ErroTip';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
-import {$prefixCls, $rcPrefixCls} from "../GlobalContext/constant";
+import { $prefixCls, $rcPrefixCls } from '../GlobalContext/constant';
 import './index.scss';
 
 //upload
@@ -48,11 +48,10 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
     const [uploadFileList, setUploadFileList] = useState<UploadFile[]>(defaultFileList); //文件列表
     const [showLoading, setShowLoading] = useState<boolean>(false); //upload loading
     const [errTip, setErrTip] = useState<boolean>(false); //upload error tip
-    const {showRemoveIcon, removeIcon} = typeof showUploadList === 'boolean' ? ({} as IShowUploadList) : showUploadList; //显示上传列表
-    const {
-        uploadErrorMsg = intl({id: 'uploadError'}),
-        leaveDelay = 3000
-    } = typeof showUploadError === 'boolean' ? {} : showUploadError; //错误信息提示
+    const { showRemoveIcon, removeIcon } =
+        typeof showUploadList === 'boolean' ? ({} as IShowUploadList) : showUploadList; //显示上传列表
+    const { uploadErrorMsg = intl({ id: 'uploadError' }), leaveDelay = 3000 } =
+        typeof showUploadError === 'boolean' ? {} : showUploadError; //错误信息提示
     const [dragState, setDragState] = useState<string>('drop'); //拖拽状态
     const curFileRef = useRef<RcFile | null>(); //正上传文件
     const recordNonAcceptFileRef = useRef<any>(); //记录非accept推荐文件
@@ -61,19 +60,17 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
     const overrideProps = {
         ...restProps,
         beforeUpload(file: RcFile, fileList?: RcFile[]) {
-            if (restProps.action && (loading && uploading)) {
+            if (restProps.action && loading && uploading) {
                 setShowLoading(true);
                 curFileRef.current = file;
             }
-            let val = beforeUpload?.(file, fileList);
+            const val = beforeUpload?.(file, fileList);
             if (val === false) {
                 setShowLoading(false);
                 curFileRef.current = null;
                 return false;
-            } else if (val instanceof Promise)
-                return val;
-            else
-                return true;
+            } else if (val instanceof Promise) return val;
+            else return true;
         },
         onStart(file: RcFile) {
             onStart?.(file);
@@ -150,7 +147,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
                 type: file.type,
                 uid: file.uid || `rc-upload-${Date.now()}`,
                 originFileObj: file
-            }
+            };
         });
         return cloneList.concat(newFileList);
     };
@@ -168,14 +165,14 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
 
     //拖拽区域
     const onFileDrop = (e: React.DragEvent<HTMLDivElement>) => {
-        e.preventDefault()
-        e.stopPropagation()
+        e.preventDefault();
+        e.stopPropagation();
         setDragState(e.type);
         if (e.type === 'drop') {
             onDrop?.(e);
             //拖拽且设置accept
             if (type === 'drag' && restProps.accept) {
-                let dropFile = e.dataTransfer?.files?.[0] as RcFile;
+                const dropFile = e.dataTransfer?.files?.[0] as RcFile;
                 if (dropFile) {
                     const reg = new RegExp(restProps.accept, 'ig');
                     if (!reg.test(dropFile.type)) {
@@ -202,28 +199,33 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
     }, [fileList]);
 
     //渲染上传列表
-    const renderUploadList = () => (
-        showUploadList && <UploadList
-            listType={'text'}
-            items={uploadFileList}
-            showRemoveIcon={showRemoveIcon}
-            removeIcon={removeIcon}
-            onRemove={handleRemove}
-            itemRender={itemRender}
-        />
-    );
+    const renderUploadList = () =>
+        showUploadList && (
+            <UploadList
+                listType={'text'}
+                items={uploadFileList}
+                showRemoveIcon={showRemoveIcon}
+                removeIcon={removeIcon}
+                onRemove={handleRemove}
+                itemRender={itemRender}
+            />
+        );
 
     //渲染上传按钮
     const renderButton = () => {
-        let icon: ReactNode = <UploadIcon/>;
+        let icon: ReactNode = <UploadIcon />;
         let text: ReactNode = children;
         if (showLoading) {
-            icon = <LoadingIcon/>;
-            text = intl({id: 'uploading'});
+            icon = <LoadingIcon />;
+            text = intl({ id: 'uploading' });
         }
         return (
-            <Button variant={'outlined'} size={size} startIcon={icon}
-                    className={clsx(showLoading && `${$prefixCls}-button-loading`)}>
+            <Button
+                variant={'outlined'}
+                size={size}
+                startIcon={icon}
+                className={clsx(showLoading && `${$prefixCls}-button-loading`)}
+            >
                 {text}
             </Button>
         );
@@ -231,74 +233,78 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
 
     //渲染拖拽区域
     const renderDragArea = () => {
-        let icon: ReactNode = <UploadIcon/>;
-        let text: ReactNode = intl({id: 'clickUploadFile'});
-        let hint: ReactNode = intl({id: 'dragFileUpload'});
-        let {areaIcon = icon, areaText = text, areaDesc = hint} = dragArea ?? {};
+        const icon: ReactNode = <UploadIcon />;
+        const text: ReactNode = intl({ id: 'clickUploadFile' });
+        const hint: ReactNode = intl({ id: 'dragFileUpload' });
+        let { areaIcon = icon, areaText = text, areaDesc = hint } = dragArea ?? {};
         if (showLoading) {
-            areaIcon = <LoadingIcon className={'upload-drag-loading'}/>;
+            areaIcon = <LoadingIcon className={'upload-drag-loading'} />;
             areaText = (
                 <span className={'upload-drag-text-loading'}>
-                    <span className='upload-drag-text-filename'>
-                        {curFileRef.current?.name}
-                    </span>
-                    {intl({id: 'uploading'})}...
+                    <span className="upload-drag-text-filename">{curFileRef.current?.name}</span>
+                    {intl({ id: 'uploading' })}...
                 </span>
             );
         }
 
         return (
             <div className={'upload-drag-container'}>
-                {
-                    children ? children : <>
-                        <p className='upload-drag-icon'>
-                            {areaIcon}
-                        </p>
-                        <p className={'upload-drag-text'}>
-                            {areaText}
-                        </p>
-                        {
-                            !showLoading && <p className='upload-drag-hint'>
-                                {areaDesc}
-                            </p>
-                        }
+                {children ? (
+                    children
+                ) : (
+                    <>
+                        <p className="upload-drag-icon">{areaIcon}</p>
+                        <p className={'upload-drag-text'}>{areaText}</p>
+                        {!showLoading && <p className="upload-drag-hint">{areaDesc}</p>}
                     </>
-                }
+                )}
             </div>
         );
     };
 
     //拖拽上传
     if (type === 'drag') {
-        const dragCls = clsx(`${$prefixCls}-upload-drag`,
-            className,
-            {
-                [`${$prefixCls}-upload-drag-loading`]: showLoading,
-                [`${$prefixCls}-upload-drag-hover`]: dragState === 'dragover'
-            }
-        );
+        const dragCls = clsx(`${$prefixCls}-upload-drag`, className, {
+            [`${$prefixCls}-upload-drag-loading`]: showLoading,
+            [`${$prefixCls}-upload-drag-hover`]: dragState === 'dragover'
+        });
         return (
             <div
                 className={dragCls}
                 onDrop={onFileDrop}
                 onDragOver={onFileDrop}
-                onDragLeave={onFileDrop}>
-                <RcUpload {...(overrideProps as any)} prefixCls={`${$rcPrefixCls}-upload`}>
+                onDragLeave={onFileDrop}
+            >
+                <RcUpload
+                    {...(overrideProps as any)}
+                    prefixCls={`${$rcPrefixCls}-upload`}
+                >
                     {renderDragArea()}
                 </RcUpload>
                 {renderUploadList()}
-                {errTip && <ErrorTip message={uploadErrorMsg} className={`${$prefixCls}-upload-error-drag`}/>}
+                {errTip && (
+                    <ErrorTip
+                        message={uploadErrorMsg}
+                        className={`${$prefixCls}-upload-error-drag`}
+                    />
+                )}
             </div>
         );
     }
 
-    const makeCls = clsx(`${$prefixCls}-upload`, className, showLoading && `${$prefixCls}-upload-loading`)
+    const makeCls = clsx(`${$prefixCls}-upload`, className, showLoading && `${$prefixCls}-upload-loading`);
 
     return (
-        <div className={makeCls} style={style}>
-            <RcUpload {...(overrideProps as any)} prefixCls={`${$rcPrefixCls}-upload`}>
+        <div
+            className={makeCls}
+            style={style}
+        >
+            <RcUpload
+                {...(overrideProps as any)}
+                prefixCls={`${$rcPrefixCls}-upload`}
+            >
                 {renderButton()}
-                {errTip && <ErrorTip message={uploadErrorMsg}/>}
+                {errTip && <ErrorTip message={uploadErrorMsg} />}
             </RcUpload>
             {renderUploadList()}
         </div>
@@ -309,11 +315,11 @@ type MergedUploadType = typeof InternalUpload & {
     ImageUpload: typeof ImageUpload;
     Dragger: typeof Dragger;
     ImgCrop: typeof ImgCrop;
-}
+};
 const Upload = InternalUpload as MergedUploadType;
 Upload.ImageUpload = ImageUpload;
 Upload.Dragger = Dragger;
 Upload.ImgCrop = ImgCrop;
 
-export type {UploadProps, ImageUploadProps, DraggerProps, ImgCropProps};
+export type { UploadProps, ImageUploadProps, DraggerProps, ImgCropProps };
 export default Upload;

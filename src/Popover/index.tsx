@@ -3,13 +3,13 @@
  * @date 2022/6/7 上午10:54
  * @description popover
  */
-import React, {FC} from 'react';
+import React, { FC } from 'react';
 import Tooltip from '../Tooltip';
-import {TooltipProps} from '../Tooltip/interface';
-import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
+import { TooltipProps } from '../Tooltip/interface';
+import { $prefixCls, $rcPrefixCls } from '../GlobalContext/constant';
 import usePopupContainer from '../GlobalContext/usePopupContainer';
 import clsx from 'clsx';
-import './index.scss'
+import './index.scss';
 
 export interface PopoverProps extends TooltipProps {
     /** 标题 */
@@ -20,36 +20,35 @@ export interface PopoverProps extends TooltipProps {
 
 //popover
 export const Popover: FC<PopoverProps> = React.forwardRef<unknown, PopoverProps>((props, ref) => {
-        const {title, content, ...restProps} = props;
-        const wrapRef = React.useRef<any>();
-        const getPopupContainer = usePopupContainer(wrapRef, props.getPopupContainer);
+    const { title, content, ...restProps } = props;
+    const wrapRef = React.useRef<any>();
+    const getPopupContainer = usePopupContainer(wrapRef, props.getPopupContainer);
 
-        //浮层
-        const getOverlay = (prefixCls: string) => {
-            if (!title && !content) return null;
-            return (
-                <>
-                    {title && <div className={`${prefixCls}-title`}>{title}</div>}
-                    <div className={`${prefixCls}-inner-content`}>{content}</div>
-                </>
-            );
-        };
-        const prefixCls = `${$rcPrefixCls}-popover`;
-
+    //浮层
+    const getOverlay = (prefixCls: string) => {
+        if (!title && !content) return null;
         return (
-            <Tooltip
-                {...restProps}
-                isPopover={true}
-                prefixCls={prefixCls}
-                overlayClassName={clsx(`${$prefixCls}-popover`, props.overlayClassName)}
-                ref={wrapRef}
-                title={getOverlay(prefixCls)}
-                transitionName={`${$rcPrefixCls}-popover-zoom-big`}
-                getPopupContainer={getPopupContainer}
-            />
+            <>
+                {title && <div className={`${prefixCls}-title`}>{title}</div>}
+                <div className={`${prefixCls}-inner-content`}>{content}</div>
+            </>
         );
-    }
-);
+    };
+    const prefixCls = `${$rcPrefixCls}-popover`;
+
+    return (
+        <Tooltip
+            {...restProps}
+            isPopover={true}
+            prefixCls={prefixCls}
+            overlayClassName={clsx(`${$prefixCls}-popover`, props.overlayClassName)}
+            ref={wrapRef}
+            title={getOverlay(prefixCls)}
+            transitionName={`${$rcPrefixCls}-popover-zoom-big`}
+            getPopupContainer={getPopupContainer}
+        />
+    );
+});
 
 Popover.displayName = 'Popover';
 

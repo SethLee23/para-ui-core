@@ -149,12 +149,12 @@ const [size, setSize] = useState<any>('large');
 const [allowClear, setAllowClear] = useState<boolean>(false);
 
 const clickBtnClean = (item: any) => {
-    setAllowClear(item.value === 'true' ? true : false)
-}
+    setAllowClear(item.value === 'true' ? true : false);
+};
 
 const clickBtnSize = (item: any) => {
-    setSize(item.value)
-}
+    setSize(item.value);
+};
 
 return(
     <>
@@ -163,10 +163,10 @@ return(
                 mode={'text'}
                 onClick={clickBtnSize}
                 data={[
-                    {
+                    /*{
                         text: '小(small)',
                         value: 'small'
-                    },
+                    },*/
                     {
                         text: '中(medium)',
                         value: 'medium'
@@ -174,7 +174,7 @@ return(
                     {
                         text: '大(large)',
                         value: 'large'
-                    },
+                    }
                 ]}
             />
         </div>
@@ -252,6 +252,7 @@ return(
             <SelectorPicker
                 label={'下拉选择器（禁用）'}
                 disabled={true}
+                disabledTooltip={{title: '禁用提示'}}
                 size={size}
                 allowClear={allowClear}
                 selectorProps={{
@@ -290,27 +291,6 @@ return(
                 label={'下拉选择器'}
                 labelTooltip={{
                     tooltip: '帮助提示'
-                }}
-                size={size}
-                allowClear={allowClear}
-                selectorProps={{
-                    data,
-                    fieldConfig: {
-                        img: 'img',
-                        subTitle: 'subTitle',
-                        tag: 'tag'
-                    },
-                    breadcrumbsHead: {
-                        label: '上海派拉',
-                        value: ''
-                    }
-                }}
-            />
-            <SelectorPicker
-                label={'下拉选择器'}
-                labelTooltip={{
-                    tooltip: '帮助提示',
-                    tooltipType: 'line'
                 }}
                 size={size}
                 allowClear={allowClear}
@@ -390,6 +370,7 @@ return(
                 label={'下拉选择器（禁用）'}
                 multiple={true}
                 disabled={true}
+                disabledTooltip={{title: '禁用提示'}}
                 size={size}
                 allowClear={allowClear}
                 selectorProps={{
@@ -430,28 +411,6 @@ return(
                 multiple={true}
                 labelTooltip={{
                     tooltip: '帮助提示'
-                }}
-                size={size}
-                allowClear={allowClear}
-                selectorProps={{
-                    data,
-                    fieldConfig: {
-                        img: 'img',
-                        subTitle: 'subTitle',
-                        tag: 'tag'
-                    },
-                    breadcrumbsHead: {
-                        label: '上海派拉',
-                        value: ''
-                    }
-                }}
-            />
-            <SelectorPicker
-                label={'下拉选择器'}
-                multiple={true}
-                labelTooltip={{
-                    tooltip: '帮助提示',
-                    tooltipType: 'line'
                 }}
                 size={size}
                 allowClear={allowClear}

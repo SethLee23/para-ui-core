@@ -3,13 +3,13 @@
  * @date 2022/4/2 上午10:45
  * @description
  */
-import React, {FC} from "react";
-import clsx from "clsx";
-import {LargeNull, SmallNull} from './images';
+import React, { FC } from 'react';
+import clsx from 'clsx';
+import { LargeNull, SmallNull } from './images';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
-import useGlobalProps from "../Hooks/useGlobalProps";
-import {$prefixCls} from '../GlobalContext/constant';
+import useGlobalProps from '../Hooks/useGlobalProps';
+import { $prefixCls } from '../GlobalContext/constant';
 import './index.scss';
 
 export interface EmptyProps {
@@ -36,8 +36,8 @@ export interface EmptyProps {
 }
 
 const imageMap: Record<string, any> = {
-    'large': <LargeNull />,
-    'small': <SmallNull />
+    large: <LargeNull />,
+    small: <SmallNull />
 };
 
 //empty空状态
@@ -60,34 +60,50 @@ const Empty: FC<EmptyProps> = (props: EmptyProps) => {
         onRefresh?.(e);
     };
 
-    const des = typeof description !== 'undefined' ? description : intl({id: 'noData'});
+    const des = typeof description !== 'undefined' ? description : intl({ id: 'noData' });
     const alt = typeof des === 'string' ? des : 'empty';
     let imageNode: React.ReactNode = null;
-    let refreshNode: React.ReactNode = showRefresh ?
+    const refreshNode: React.ReactNode = showRefresh ? (
         <span className={'empty-description-refresh'}>
-            {intl({id: 'click'})}
-            <span onClick={handleClick}>{intl({id: 'refresh'})}</span>
-        </span> : null;
+            {intl({ id: 'click' })}
+            <span onClick={handleClick}>{intl({ id: 'refresh' })}</span>
+        </span>
+    ) : null;
 
     if (typeof image === 'string') {
-        imageNode = <img src={image} alt={alt} />;
+        imageNode = (
+            <img
+                src={image}
+                alt={alt}
+            />
+        );
     } else {
         imageNode = image;
     }
 
     return (
-        <div className={clsx(`${$prefixCls}-empty`, className, `${$prefixCls}-empty-${size}`)} style={style}>
-            {
-                customEmpty ? customEmpty : <>
-                    <div className={`empty-image ${!props?.image ? `empty-image-${size}` : '' }`} style={imageStyle}>
+        <div
+            className={clsx(`${$prefixCls}-empty`, className, `${$prefixCls}-empty-${size}`)}
+            style={style}
+        >
+            {customEmpty ? (
+                customEmpty
+            ) : (
+                <>
+                    <div
+                        className={`empty-image ${!props?.image ? `empty-image-${size}` : ''}`}
+                        style={imageStyle}
+                    >
                         {imageNode}
                     </div>
-                    {des && <div className={'empty-description'}>
-                        <>{des}</>
-                        {refreshNode}
-                    </div>}
+                    {des && (
+                        <div className={'empty-description'}>
+                            <>{des}</>
+                            {refreshNode}
+                        </div>
+                    )}
                 </>
-            }
+            )}
         </div>
     );
 };
