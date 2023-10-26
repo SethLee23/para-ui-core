@@ -3,8 +3,7 @@
  * @date 2022/7/28 2:37 PM
  * @description 选择器工具方法
  */
-import {Get, Post} from "@paraview/lib";
-
+import { Get, Post } from '@paraview/lib';
 
 export interface ReqFuncProps {
     method?: 'Get' | 'Post';
@@ -23,21 +22,17 @@ export interface ReqFuncProps {
  * @param obj {ReqFuncProps} 请求信息
  */
 export const reqFunc = (obj: ReqFuncProps) => {
-    const {
-        method,
-        data,
-        ...otherProps
-    } = obj;
+    const { method, data, ...otherProps } = obj;
     if (method === 'Get') {
         return Get({
             params: data,
             ...otherProps
-        })
+        });
     }
     if (method === 'Post') {
         return Post({
             data,
             ...otherProps
-        })
+        });
     }
-}
+};

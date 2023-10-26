@@ -4,8 +4,8 @@
  * @description 表格头部参数
  */
 import React from 'react';
-import {TableHeadBodyPublicProps, SelectStatus, HeadDataProps} from './interface';
-import {DragResultProps} from "./thElement";
+import { TableHeadBodyPublicProps, SelectStatus, HeadDataProps } from './interface';
+import { DragResultProps } from './thElement';
 
 /** 表格头部参数 */
 export interface TableHeadProps extends TableHeadBodyPublicProps {

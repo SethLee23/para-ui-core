@@ -3,12 +3,12 @@
  * @date 2021/8/9 16:16
  * @description 超出自适应盒子
  */
-import React, {FunctionComponent, useEffect, useState, Fragment, ReactNode, useRef} from 'react';
+import React, { FunctionComponent, useEffect, useState, Fragment, ReactNode, useRef } from 'react';
 import Popover from '../Popover';
-import Protal from "./protal";
-import More from "@para-ui/icons/More";
-import {$prefixCls} from '../GlobalContext/constant';
-import {TooltipPlacement} from "../Tooltip/interface";
+import Protal from './protal';
+import More from '@para-ui/icons/More';
+import { $prefixCls } from '../GlobalContext/constant';
+import { TooltipPlacement } from '../Tooltip/interface';
 import './index.scss';
 
 export interface AutoBoxProps {
@@ -68,24 +68,24 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
         if (props.openMore !== undefined) {
             setOpenMoreCom(props.openMore);
         }
-    }, [props.openMore])
+    }, [props.openMore]);
 
     useEffect(() => {
         if (props.showNum !== undefined) return;
         changeSize();
-        window.addEventListener("resize", changeSize);
+        window.addEventListener('resize', changeSize);
         return () => {
-            window.removeEventListener("resize", changeSize);
+            window.removeEventListener('resize', changeSize);
             clearTimeout(timer.timer);
-        }
-    }, [list])
+        };
+    }, [list]);
 
     useEffect(() => {
         if (showNum !== undefined) {
             setMorePos(showNum);
-            window.removeEventListener("resize", changeSize);
+            window.removeEventListener('resize', changeSize);
         }
-    }, [showNum])
+    }, [showNum]);
 
     useEffect(() => {
         if (morePos !== null && list.length > morePos) {
@@ -93,23 +93,23 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
         } else {
             onShowMore && onShowMore(false);
         }
-    }, [list, morePos, onShowMore])
+    }, [list, morePos, onShowMore]);
 
     const onVisibleChange = (bol: boolean) => {
         if (bol) return setOpenMoreCom(true);
         closeMore();
-    }
+    };
 
     // 关闭显示更多
     const closeMore = () => {
         setOpenMoreCom(false);
         onCloseMore && onCloseMore();
-    }
+    };
 
     // 关闭显示更多
     const handleCloseMore = () => {
-        closeMore()
-    }
+        closeMore();
+    };
 
     // 不换行 计算
     const handMultiline = (index?: any) => {
@@ -126,7 +126,7 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
             // 一个
             if (list.length <= index) handleCloseMore();
         }
-    }
+    };
 
     // 多选 不换行
     const changeSize = () => {
@@ -135,38 +135,35 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
         timer.timer = setTimeout(() => {
             setMorePos(list.length);
             handMultiline();
-        }, 100)
-    }
+        }, 100);
+    };
 
     // 处理class
     const handClass = () => {
-        let str: string = $prefixCls + '-auto-box';
-        if (className) str += ' ' + className;
+        let str: string = `${$prefixCls}-auto-box`;
+        if (className) str += ` ${className}`;
         return str;
-    }
+    };
 
     // 处理handClassPopover
     const handClassPopover = () => {
-        let str: string = $prefixCls + '-auto-box-popover';
-        if (popoverClassName) str += ' ' + popoverClassName;
+        let str: string = `${$prefixCls}-auto-box-popover`;
+        if (popoverClassName) str += ` ${popoverClassName}`;
         return str;
-    }
+    };
 
     // 处理更多内容
     const handMoreDom = () => {
         return (
             <div className="auto-box-popover-content">
-                {
-                    list && list.map((item: any, index: number) => {
+                {list &&
+                    list.map((item: any, index: number) => {
                         if (morePos !== null && morePos > index) return null;
-                        return <Fragment key={index}>
-                            {item}
-                        </Fragment>
-                    })
-                }
+                        return <Fragment key={index}>{item}</Fragment>;
+                    })}
             </div>
-        )
-    }
+        );
+    };
 
     /** 处理更多按钮 */
     const handMoreBtn = () => {
@@ -174,12 +171,12 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
             const handContent = () => {
                 if (moreCustomize) {
                     if (typeof moreCustomize === 'function') {
-                        return moreCustomize(morePos)
+                        return moreCustomize(morePos);
                     }
                     return moreCustomize;
                 }
                 return <More />;
-            }
+            };
             return (
                 <Popover
                     open={openMoreCom}
@@ -189,14 +186,16 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
                     trigger={trigger}
                     onVisibleChange={onVisibleChange}
                 >
-                    <div className="auto-box-more"
-                        ref={posDom}>
+                    <div
+                        className="auto-box-more"
+                        ref={posDom}
+                    >
                         {handContent()}
                     </div>
                 </Popover>
-            )
+            );
         }
-    }
+    };
 
     /** 自定义更多按钮 */
     const handCustomDialog = () => {
@@ -209,26 +208,26 @@ export const AutoBox: FunctionComponent<AutoBoxProps> = (props: AutoBoxProps) =>
                 >
                     {handMoreDom()}
                 </Protal>
-            )
+            );
         }
-    }
+    };
 
     return (
-        <div className={handClass()} style={style} ref={comRef}>
-            {
-                list.map((item: any, index: number) => {
-                    if (morePos !== null && morePos <= index) return null;
-                    return <Fragment key={index}>
-                        {item}
-                    </Fragment>
-                })
-            }
+        <div
+            className={handClass()}
+            style={style}
+            ref={comRef}
+        >
+            {list.map((item: any, index: number) => {
+                if (morePos !== null && morePos <= index) return null;
+                return <Fragment key={index}>{item}</Fragment>;
+            })}
             {/* 更多按钮 */}
             {handMoreBtn()}
             {/* 自定义更多按钮弹窗 */}
             {handCustomDialog()}
         </div>
-    )
-}
+    );
+};
 
 export default AutoBox;

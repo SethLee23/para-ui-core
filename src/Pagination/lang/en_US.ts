@@ -5,4 +5,4 @@ export default {
     nextPage: 'Next',
     jumpTo: 'Go to',
     page: ' Page'
-}
+};

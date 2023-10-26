@@ -3,24 +3,24 @@
  * @date 2021/8/6 11:06
  * @description 表格头部
  */
-import React, {FunctionComponent, useEffect, useState, useMemo} from 'react';
+import React, { FunctionComponent, useEffect, useState, useMemo } from 'react';
 import TableHeadElement from './tableHeadElement';
 import TableRow from './trElement';
-import TableCell, {DragResultProps} from './thElement';
+import TableCell, { DragResultProps } from './thElement';
 import Popover from '../Popover';
 import Checkbox from '../Checkbox';
 import Button from '../Button';
 import AutoTips from '../AutoTips';
-import {TableHeadProps} from './tableHeadInterface';
-import {FilterEnumsProps, HeadDataProps} from './interface';
-import {DeepClone} from '@paraview/lib';
+import { TableHeadProps } from './tableHeadInterface';
+import { FilterEnumsProps, HeadDataProps } from './interface';
+import { DeepClone } from '@paraview/lib';
 import Screen from '@para-ui/icons/ScreenF';
 import SolidArrowUp from '@para-ui/icons/UpTriangleF';
 import SolidArrowDown from '@para-ui/icons/DownTriangleF';
 import Panel from '@para-ui/icons/Panel';
 import localeJson from './lang';
-import useFormatMessage from "../GlobalContext/useFormatMessage";
-import {$prefixCls} from '../GlobalContext/constant';
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import { $prefixCls } from '../GlobalContext/constant';
 import Empty from '../Empty';
 
 export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadProps) => {
@@ -79,7 +79,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             setChecked(false);
             setIndeterminate(false);
         }
-    }, [selectStatus])
+    }, [selectStatus]);
 
     useEffect(() => {
         if (headData) {
@@ -90,12 +90,11 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             }
             setHeadDataJson(json);
         }
-    }, [headData])
+    }, [headData]);
 
     useEffect(() => {
-        if (selectFilter)
-            setSelectFilterCom(DeepClone(selectFilter));
-    }, [selectFilter])
+        if (selectFilter) setSelectFilterCom(DeepClone(selectFilter));
+    }, [selectFilter]);
 
     /**
      * 表格排序
@@ -104,7 +103,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
      */
     const createSortHandler = (name: any, item: any) => (event: React.MouseEvent<unknown>) => {
         // 不存在排序,不触发事件
-        if (!(sortTable && item.name && (item.sort !== false))) return;
+        if (!(sortTable && item.name && item.sort !== false)) return;
         if (onRequestSort) onRequestSort(event, name);
     };
 
@@ -115,7 +114,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
      */
     const onSelectAll = (event: React.ChangeEvent<HTMLInputElement>, bol: boolean) => {
         if (selectAll) selectAll(event, bol);
-    }
+    };
 
     /**
      * 点击显示选择列
@@ -123,13 +122,13 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
      */
     const clickShowColums = (event: React.MouseEvent<HTMLTableCellElement>) => {
         setAnchorElColums(event.currentTarget);
-    }
+    };
 
     // 点击隐藏选择列
     const clickHideColums = (bol: boolean) => {
         if (bol) return;
         setAnchorElColums(null);
-    }
+    };
 
     /**
      * 点击显示列 列表
@@ -153,12 +152,12 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             headData.push(item);
             changeShowList && changeShowList(headData, false, item);
         }
-    }
+    };
 
     // 重置显示列
     const resetShowList = () => {
         changeShowList && changeShowList(headData, true);
-    }
+    };
 
     /**
      * 点击显示过滤
@@ -167,15 +166,15 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
      */
     const clickShowFilter = (headCell: HeadDataProps) => (event: React.MouseEvent<HTMLSpanElement>) => {
         setFilterHead(headCell);
-        setSelectFilterCom({...selectFilter});
-    }
+        setSelectFilterCom({ ...selectFilter });
+    };
 
     // 点击隐藏过滤
     const clickHideFilter = (bol: boolean) => {
         if (bol) return;
         setFilterHead({});
-        setSelectFilterCom({...selectFilter});
-    }
+        setSelectFilterCom({ ...selectFilter });
+    };
 
     // 点击过滤
     const clickFilter = (item: FilterEnumsProps) => () => {
@@ -194,12 +193,12 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             // 过滤单个
             const num: number = filterValue.indexOf(item.value);
             if (num !== -1) {
-                filterValue = [filterValue[num]]
+                filterValue = [filterValue[num]];
             }
         }
         selectFilterCom[name] = filterValue;
-        setSelectFilterCom({...selectFilterCom});
-    }
+        setSelectFilterCom({ ...selectFilterCom });
+    };
 
     /**
      * 重置 / 确定过滤
@@ -208,7 +207,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     const filterFunc = (type: 'reset' | 'confirm') => () => {
         if (type === 'confirm') {
             // 确定
-            changeFilter && changeFilter({...selectFilterCom});
+            changeFilter && changeFilter({ ...selectFilterCom });
             setFilterHead({});
         } else {
             // 重置
@@ -216,16 +215,16 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             delete json[filterHead.name];
             setSelectFilterCom(json);
         }
-    }
+    };
 
     /**
      * 自定义过滤确定
      * @param val {[name: string]: any[]}
      * */
     const filterCustomConfirm = (val: { [name: string]: any[] } = {}) => {
-        changeFilter && changeFilter({...val});
+        changeFilter && changeFilter({ ...val });
         setFilterHead({});
-    }
+    };
 
     /**
      * 处理TableCell
@@ -234,7 +233,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     const handCellClass = (item: any): string => {
         let str: string = 'table-header-box';
         // 排序
-        if (sortTable && item.name && (item.sort !== false)) {
+        if (sortTable && item.name && item.sort !== false) {
             str += ' table-header-box-sort';
             const index: number = orderFieldArr.indexOf(item.name);
             if (index !== -1) {
@@ -253,7 +252,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             str += ' table-header-box-filter';
         }
         return str;
-    }
+    };
 
     // 复选框memo
     const TableCheckMemo = useMemo(() => {
@@ -268,7 +267,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     }
                 }
                 return str;
-            }
+            };
 
             return (
                 <TableCell
@@ -280,12 +279,13 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         <Checkbox
                             indeterminate={indeterminate}
                             checked={checked}
-                            onChange={onSelectAll} />
+                            onChange={onSelectAll}
+                        />
                     </div>
                 </TableCell>
-            )
+            );
         }
-    }, [check, indeterminate, checked, selectAll, posFixed, radio, expandable, fixedColumn])
+    }, [check, indeterminate, checked, selectAll, posFixed, radio, expandable, fixedColumn]);
 
     // 单选框memo
     const TableRadioMemo = useMemo(() => {
@@ -300,15 +300,19 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     }
                 }
                 return str;
-            }
+            };
 
             return (
-                <TableCell align="center" className={handCls()} draggable={false}>
+                <TableCell
+                    align="center"
+                    className={handCls()}
+                    draggable={false}
+                >
                     <div className="table-header-box"></div>
                 </TableCell>
-            )
+            );
         }
-    }, [radio, posFixed, expandable, fixedColumn])
+    }, [radio, posFixed, expandable, fixedColumn]);
 
     // 嵌套表格memo
     const TableExpandableMemo = useMemo(() => {
@@ -323,21 +327,26 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     }
                 }
                 return str;
-            }
+            };
             return (
-                <TableCell align="center" className={handCls()} draggable={false}>
+                <TableCell
+                    align="center"
+                    className={handCls()}
+                    draggable={false}
+                >
                     <div className="table-header-box"></div>
                 </TableCell>
-            )
+            );
         }
-    }, [expandable, posFixed, fixedColumn])
+    }, [expandable, posFixed, fixedColumn]);
 
     // 过滤弹窗内容
     const filterPopoverContent = () => {
         const name: string = filterHead.name;
         if (!name) return;
         const filterValue: any[] = selectFilterCom[name] || [];
-        if (filterHead.filterRender) { // 自定义渲染过滤
+        if (filterHead.filterRender) {
+            // 自定义渲染过滤
             return filterHead.filterRender({
                 filterValue,
                 selectFilter: selectFilterCom,
@@ -350,60 +359,69 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         if (arr.length === 0) str += ' filter-select-none';
         return (
             <div className={str}>
-                {
-                    arr.length === 0 ? (
-                        <Empty size={'small'} imageStyle={{width: '80px', height: '80px'}} />
-                    ) : (
-                        <>
-                            <div className="filter-select-box">
-                                {
-                                    arr.map((item: any, index: number) => {
-                                        const checked: boolean = filterValue.indexOf(item.value) !== -1;
-                                        return (
-                                            <div
-                                                key={index}
-                                                onClick={clickFilter(item)}
-                                                className={checked ? 'filter-select-item filter-select-item-select' : 'filter-select-item'}
-                                            >
-                                                <Checkbox
-                                                    checked={checked}
-                                                />
-                                                <span>
+                {arr.length === 0 ? (
+                    <Empty
+                        size={'small'}
+                        imageStyle={{ width: '80px', height: '80px' }}
+                    />
+                ) : (
+                    <>
+                        <div className="filter-select-box">
+                            {arr.map((item: any, index: number) => {
+                                const checked: boolean = filterValue.indexOf(item.value) !== -1;
+                                return (
+                                    <div
+                                        key={index}
+                                        onClick={clickFilter(item)}
+                                        className={
+                                            checked
+                                                ? 'filter-select-item filter-select-item-select'
+                                                : 'filter-select-item'
+                                        }
+                                    >
+                                        <Checkbox checked={checked} />
+                                        <span>
                                             <AutoTips tipMaxWidth={tipMaxWidth}>{item.displayName}</AutoTips>
                                         </span>
-                                            </div>
-                                        )
-                                    })
-                                }
-                            </div>
-                            <div className="filter-select-footer">
-                                {/* 清空 */}
-                                <Button onClick={filterFunc('reset')}
-                                    variant="text">{intl({id: 'empty'})}</Button>
-                                {/* 确定 */}
-                                <Button onClick={filterFunc('confirm')}
-                                    variant="text">{intl({id: 'determine'})}</Button>
-                            </div>
-                        </>
-                    )
-                }
+                                    </div>
+                                );
+                            })}
+                        </div>
+                        <div className="filter-select-footer">
+                            {/* 清空 */}
+                            <Button
+                                onClick={filterFunc('reset')}
+                                variant="text"
+                            >
+                                {intl({ id: 'empty' })}
+                            </Button>
+                            {/* 确定 */}
+                            <Button
+                                onClick={filterFunc('confirm')}
+                                variant="text"
+                            >
+                                {intl({ id: 'determine' })}
+                            </Button>
+                        </div>
+                    </>
+                )}
             </div>
-        )
-    }
+        );
+    };
 
     // 表格列拖拽放下
     const onDragDown = (headCell: HeadDataProps) => (result: DragResultProps) => {
         changeColumnWidth && changeColumnWidth(headCell, result);
-    }
+    };
 
     // 获取宽度
     const getWidth = (item: HeadDataProps): string => {
         let w: string = (item.width as string) || '';
         const name = item.name || '';
         const wDrag = headDataConfig[name] && headDataConfig[name].width;
-        if (wDrag) w = wDrag + 'px';
+        if (wDrag) w = `${wDrag}px`;
         return w;
-    }
+    };
 
     // 内容列memo
     const TableContentMemo = useMemo(() => {
@@ -411,14 +429,15 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         const handFilterClass = (item: HeadDataProps) => {
             let str: string = 'table-header-filter';
             if (filterHead.name === item.name) str += ' table-header-filter-show';
-            if (item.name && selectFilterCom[item.name] && selectFilterCom[item.name].length > 0) str += ' table-header-filter-select';
+            if (item.name && selectFilterCom[item.name] && selectFilterCom[item.name].length > 0)
+                str += ' table-header-filter-select';
             return str;
-        }
+        };
         const handCls = (item: HeadDataProps): string => {
             let str: string = '';
             if (item.className) str += item.className;
             if (fixedColumn && item.fixed) {
-                str += ' table-fixed-dom-' + item.fixed;
+                str += ` table-fixed-dom-${item.fixed}`;
                 // 固定左边,判断是否是最后一个
                 if (item.fixed === 'left' && item.paraui_fixed_left_last) {
                     str += ' table-fixed-dom-left-last';
@@ -429,91 +448,108 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 }
             }
             return str;
-        }
+        };
         const handStyle = (item: HeadDataProps) => {
-            let json: React.CSSProperties = {
+            const json: React.CSSProperties = {
                 width: getWidth(item)
             };
             if (fixedColumn && item.fixed && item.width) {
                 if (item.fixed === 'left') {
-                    json.left = item.paraui_left_width + 'px';
+                    json.left = `${item.paraui_left_width}px`;
                 }
                 if (item.fixed === 'right') {
-                    json.right = item.paraui_right_width + 'px';
+                    json.right = `${item.paraui_right_width}px`;
                 }
             }
-            return {...json, ...item.style};
-        }
+            return { ...json, ...item.style };
+        };
         // 处理拖拽
         const handDrag = (item: HeadDataProps) => {
             if (item.name === 'table-serial-number') return false; // 序号不拖拽
             if (dragColumn && item.drag !== false) return true;
             return false;
-        }
-        return (
-            headData.map((headCell: HeadDataProps, index: number) => {
-                let str: string = `${$prefixCls}-filter-popover ${$prefixCls}-scrollbar-small`;
-                if (!headCell.filterRender) str += ` ${$prefixCls}-filter-popover-default`;
-                return (
-                    <TableCell
-                        className={handCls(headCell)}
-                        key={headCell.name || index}
-                        align={headCell.align || align}
-                        style={handStyle(headCell)}
-                        draggable={handDrag(headCell)}
-                        headCell={headCell}
-                        onDragDown={onDragDown(headCell)}
-                        lineWidth={lineWidth}
+        };
+        return headData.map((headCell: HeadDataProps, index: number) => {
+            let str: string = `${$prefixCls}-filter-popover ${$prefixCls}-scrollbar-small`;
+            if (!headCell.filterRender) str += ` ${$prefixCls}-filter-popover-default`;
+            return (
+                <TableCell
+                    className={handCls(headCell)}
+                    key={headCell.name || index}
+                    align={headCell.align || align}
+                    style={handStyle(headCell)}
+                    draggable={handDrag(headCell)}
+                    headCell={headCell}
+                    onDragDown={onDragDown(headCell)}
+                    lineWidth={lineWidth}
+                >
+                    <Popover
+                        placement="bottom-start"
+                        visible={filterHead.name === headCell.name}
+                        content={filterPopoverContent()}
+                        onVisibleChange={clickHideFilter}
+                        overlayClassName={str}
+                        getPopupContainer={getPopupContainer ? getPopupContainer : () => document.body}
                     >
-                        <Popover
-                            placement="bottom-start"
-                            visible={filterHead.name === headCell.name}
-                            content={filterPopoverContent()}
-                            onVisibleChange={clickHideFilter}
-                            overlayClassName={str}
-                            getPopupContainer={getPopupContainer ? getPopupContainer : () => document.body}
-                        >
-                            <div className={handCellClass(headCell)}>
-                                <div className="table-header-title">
+                        <div className={handCellClass(headCell)}>
+                            <div className="table-header-title">
                                 <span className="table-header-title-label">
                                     <AutoTips
-                                        beyondText={headCell.beyondText === undefined ? beyondText : headCell.beyondText}
-                                        tipMaxWidth={headCell.tipMaxWidth !== undefined ? headCell.tipMaxWidth : tipMaxWidth}
-                                    >{headCell.label}</AutoTips>
+                                        beyondText={
+                                            headCell.beyondText === undefined ? beyondText : headCell.beyondText
+                                        }
+                                        tipMaxWidth={
+                                            headCell.tipMaxWidth !== undefined ? headCell.tipMaxWidth : tipMaxWidth
+                                        }
+                                    >
+                                        {headCell.label}
+                                    </AutoTips>
                                 </span>
+                            </div>
+                            {/* 过滤 */}
+                            {filter && headCell.name && headCell.filter && (
+                                <div
+                                    className={handFilterClass(headCell)}
+                                    onClick={clickShowFilter(headCell)}
+                                >
+                                    <span>
+                                        <Screen />
+                                    </span>
                                 </div>
-                                {/* 过滤 */}
-                                {
-                                    filter && headCell.name && headCell.filter && (
-                                        <div
-                                            className={handFilterClass(headCell)}
-                                            onClick={clickShowFilter(headCell)}
-                                        >
-                                             <span>
-                                                 <Screen />
-                                             </span>
-                                        </div>
-                                    )
-                                }
-                                {/* 排序 */}
-                                {
-                                    sortTable && headCell.name && (headCell.sort !== false) && (
-                                        <div className="table-sort-svg">
+                            )}
+                            {/* 排序 */}
+                            {sortTable && headCell.name && headCell.sort !== false && (
+                                <div className="table-sort-svg">
                                     <span onClick={createSortHandler(headCell.name, headCell)}>
                                         <SolidArrowUp className="up-svg" />
                                         <SolidArrowDown className="down-svg" />
                                     </span>
-                                        </div>
-                                    )
-                                }
-                            </div>
-                        </Popover>
-                    </TableCell>
-                )
-            })
-        )
-    }, [headData, sortTable, filter, orderFieldArr, orderTypeArr, align, filterHead, selectFilterCom,
-        beyondText, selectFilter, fixedColumn, lineWidth, dragColumn, changeColumnWidth, headDataConfig, getPopupContainer, tipMaxWidth])
+                                </div>
+                            )}
+                        </div>
+                    </Popover>
+                </TableCell>
+            );
+        });
+    }, [
+        headData,
+        sortTable,
+        filter,
+        orderFieldArr,
+        orderTypeArr,
+        align,
+        filterHead,
+        selectFilterCom,
+        beyondText,
+        selectFilter,
+        fixedColumn,
+        lineWidth,
+        dragColumn,
+        changeColumnWidth,
+        headDataConfig,
+        getPopupContainer,
+        tipMaxWidth
+    ]);
 
     // 操作栏memo
     const TableOperateMemo = useMemo(() => {
@@ -529,16 +565,16 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     }
                 }
                 return str;
-            }
+            };
             const handStyle = () => {
-                let json: any = {
+                const json: any = {
                     width: operate.width
                 };
                 if (fixedColumn) {
-                    json.right = showColumns === "inside" ? '53px' : '0px';
+                    json.right = showColumns === 'inside' ? '53px' : '0px';
                 }
-                return {...json, ...operate.style};
-            }
+                return { ...json, ...operate.style };
+            };
 
             return (
                 <TableCell
@@ -553,65 +589,67 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                                 <AutoTips
                                     beyondText={operate.beyondText === undefined ? beyondText : operate.beyondText}
                                     tipMaxWidth={tipMaxWidth}
-                                >{operate.label}</AutoTips>
+                                >
+                                    {operate.label}
+                                </AutoTips>
                             </span>
                         </div>
                     </div>
                 </TableCell>
-            )
+            );
         }
-    }, [operate, align, posFixed, showColumns, posFixed, beyondText, fixedColumn, tipMaxWidth])
+    }, [operate, align, posFixed, showColumns, posFixed, beyondText, fixedColumn, tipMaxWidth]);
 
     // 显示列弹窗内容
     const showListContent = () => {
         return (
             <div className="show-colums-select">
                 <div className="show-colums-select-box">
-                    {
-                        showList.map((item: HeadDataProps, index: number) => {
-                            const checked: boolean = Boolean(headDataJson[item.name!]);
-                            let str: string = 'show-colums-select-item';
-                            if (checked) str += ' show-colums-select-item-select';
-                            if (item.disabledSelection) str += ' show-colums-select-item-disabled';
-                            return (
-                                <div
-                                    key={index}
-                                    onClick={clickColumsList(item)}
-                                    className={str}
-                                >
-                                    <Checkbox
-                                        checked={checked}
-                                        disabled={item.disabledSelection}
-                                    />
-                                    <span>
-                                        <AutoTips tipMaxWidth={tipMaxWidth}>{item.label}</AutoTips>
-                                    </span>
-                                </div>
-                            )
-                        })
-                    }
+                    {showList.map((item: HeadDataProps, index: number) => {
+                        const checked: boolean = Boolean(headDataJson[item.name!]);
+                        let str: string = 'show-colums-select-item';
+                        if (checked) str += ' show-colums-select-item-select';
+                        if (item.disabledSelection) str += ' show-colums-select-item-disabled';
+                        return (
+                            <div
+                                key={index}
+                                onClick={clickColumsList(item)}
+                                className={str}
+                            >
+                                <Checkbox
+                                    checked={checked}
+                                    disabled={item.disabledSelection}
+                                />
+                                <span>
+                                    <AutoTips tipMaxWidth={tipMaxWidth}>{item.label}</AutoTips>
+                                </span>
+                            </div>
+                        );
+                    })}
                 </div>
                 <div className="show-colums-select-footer">
                     {/* 恢复默认 */}
                     <Button
                         variant="text"
                         onClick={resetShowList}
-                    >{intl({id: 'restoreDefault'})}</Button>
+                    >
+                        {intl({ id: 'restoreDefault' })}
+                    </Button>
                 </div>
             </div>
-        )
-    }
+        );
+    };
 
     // 显示列memo
     const TableShowList = useMemo(() => {
         const handCls = (): string => {
             let str: string = 'show-colums table-fixed-dom-right';
             // 没有固定列参数 或者 没有操作栏且没有右侧固定列
-            if ((!fixedColumn) || !operate && !posFixed?.rightBol) {
+            if (!fixedColumn || (!operate && !posFixed?.rightBol)) {
                 str += ' table-fixed-dom-right-first';
             }
             return str;
-        }
+        };
         return (
             showColumns === 'inside' && (
                 <Popover
@@ -634,8 +672,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     </TableCell>
                 </Popover>
             )
-        )
-    }, [showColumns, posFixed, operate, anchorElColums, showList, headDataJson, getPopupContainer, tipMaxWidth])
+        );
+    }, [showColumns, posFixed, operate, anchorElColums, showList, headDataJson, getPopupContainer, tipMaxWidth]);
 
     // 处理class
     const handClass = (): string => {
@@ -645,12 +683,10 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         // 没有 复选框,单选框,展开 按钮
         if (!check && !radio && !expandable) str += ' table-head-no-btn';
         return str;
-    }
+    };
 
     return (
-        <TableHeadElement
-            className={handClass()}
-        >
+        <TableHeadElement className={handClass()}>
             <TableRow>
                 {/* 复选框 */}
                 {TableCheckMemo}
@@ -666,7 +702,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 {TableShowList}
             </TableRow>
         </TableHeadElement>
-    )
-}
+    );
+};
 
 export default TableHead;

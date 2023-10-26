@@ -3,8 +3,8 @@
  * @date 2022/3/7 下午3:52
  * @description
  */
-import React, {FunctionComponent} from 'react';
-import RcSlider, {Range as RcRange, Handle as RcHandle, SliderTooltip} from 'rc-slider';
+import React, { FunctionComponent } from 'react';
+import RcSlider, { Range as RcRange, Handle as RcHandle, SliderTooltip } from 'rc-slider';
 import {
     SliderSingleProps,
     SliderRangeProps,
@@ -13,15 +13,17 @@ import {
     TooltipPlacement
 } from './interface';
 import clsx from 'clsx';
-import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
+import { $prefixCls, $rcPrefixCls } from '../GlobalContext/constant';
 import './index.scss';
 
 //handle visible type
 export type Visibles = { [index: number]: boolean };
 
 //slider 滑块
-export const Slider: FunctionComponent<SliderSingleProps | SliderRangeProps> = (props: SliderSingleProps | SliderRangeProps) => {
-    const {range, step, className, ...restProps} = props;
+export const Slider: FunctionComponent<SliderSingleProps | SliderRangeProps> = (
+    props: SliderSingleProps | SliderRangeProps
+) => {
+    const { range, step, className, ...restProps } = props;
     const prefixCls = `${$rcPrefixCls}-slider`;
     const tooltipPrefixCls = `${$rcPrefixCls}-slider-tooltip`;
     let draggableTrack: boolean | undefined;
@@ -32,7 +34,7 @@ export const Slider: FunctionComponent<SliderSingleProps | SliderRangeProps> = (
 
     //切换tooltip 是否显示
     const toggleTooltipVisible = (index: number, visible: boolean) => {
-        setVisibles((prev: Visibles) => ({...prev, [index]: visible}));
+        setVisibles((prev: Visibles) => ({ ...prev, [index]: visible }));
     };
 
     //获得tooltip 显示位置
@@ -52,8 +54,11 @@ export const Slider: FunctionComponent<SliderSingleProps | SliderRangeProps> = (
     };
 
     //handle with tooltip
-    const handleWithTooltip: HandleGeneratorFn = (config) => {
-        const {tooltipPrefixCls, info: {value, index, dragging, ...restProps}} = config;
+    const handleWithTooltip: HandleGeneratorFn = config => {
+        const {
+            tooltipPrefixCls,
+            info: { value, index, dragging, ...restProps }
+        } = config;
         const {
             tipFormatter = tipFormatterFn,
             tooltipVisible,
@@ -84,7 +89,8 @@ export const Slider: FunctionComponent<SliderSingleProps | SliderRangeProps> = (
         );
     };
 
-    if (range) { //范围slider
+    if (range) {
+        //范围slider
         return (
             <RcRange
                 {...(restProps as SliderRangeProps)}
@@ -108,13 +114,11 @@ export const Slider: FunctionComponent<SliderSingleProps | SliderRangeProps> = (
             {...(restProps as SliderSingleProps)}
             className={clsx(`${$prefixCls}-slider`, className)}
             step={step}
-            handle={(info: HandleGeneratorInfo) =>
-                handleWithTooltip({tooltipPrefixCls, info})
-            }
+            handle={(info: HandleGeneratorInfo) => handleWithTooltip({ tooltipPrefixCls, info })}
             prefixCls={prefixCls}
         />
     );
 };
 
-export type {SliderSingleProps, SliderRangeProps};
+export type { SliderSingleProps, SliderRangeProps };
 export default Slider;

@@ -3,20 +3,20 @@
  * @date 2021/8/5 15:05
  * @description 输入框
  */
-import React, {FunctionComponent, ReactNode, useEffect, useMemo, useRef, useState} from 'react';
-import Label, {LabelTooltipProps} from '../Label';
-import {UUID} from "@paraview/lib";
-import VisibilityOff from "@para-ui/icons/PreviewClose";
-import Visibility from "@para-ui/icons/PreviewOpen";
-import CloseCircleF from "@para-ui/icons/CloseCircleF";
-import AutoTips from "../AutoTips";
-import Loading from "../Loading";
-import Tooltip, {TooltipProps} from '../Tooltip';
-import HelperText, {HelperTextDetailProps} from "../HelperText";
-import useGlobalProps from "../Hooks/useGlobalProps";
+import React, { FunctionComponent, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import Label, { LabelTooltipProps } from '../Label';
+import { UUID } from '@paraview/lib';
+import VisibilityOff from '@para-ui/icons/PreviewClose';
+import Visibility from '@para-ui/icons/PreviewOpen';
+import CloseCircleF from '@para-ui/icons/CloseCircleF';
+import AutoTips from '../AutoTips';
+import Loading from '../Loading';
+import Tooltip, { TooltipProps } from '../Tooltip';
+import HelperText, { HelperTextDetailProps } from '../HelperText';
+import useGlobalProps from '../Hooks/useGlobalProps';
 import Dropdown from '../Dropdown';
-import {$prefixCls} from '../GlobalContext/constant';
-import './index.scss'
+import { $prefixCls } from '../GlobalContext/constant';
+import './index.scss';
 
 export interface TextFieldProps extends HelperTextDetailProps {
     /** 样式class */
@@ -106,7 +106,7 @@ export interface TextFieldProps extends HelperTextDetailProps {
 // true:数值型的，false：非数值型
 const IsNaN = (value: any): boolean => {
     return typeof value === 'number' && !isNaN(value);
-}
+};
 
 export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldProps) => {
     const {
@@ -154,7 +154,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         onClear,
         ...otherProps
     } = useGlobalProps<TextFieldProps>(props, 'TextField');
-    const [classSearchOne] = useState<string>('text-field-select-content-' + UUID()); // 唯一class
+    const [classSearchOne] = useState<string>(`text-field-select-content-${UUID()}`); // 唯一class
     const [showText, setShowText] = useState<boolean>(true); // 是否显示输入框lable,placeholder true显示
     const [valueCom, setValueCom] = useState<string | number | undefined>(''); // 组件值
     const [isFocus, setIsFocus] = useState<boolean>(false); // 是否得到焦点
@@ -170,58 +170,58 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         if (props.defaultValue !== undefined) {
             setValueCom(props.defaultValue === null ? '' : props.defaultValue);
         }
-    }, [])
+    }, []);
 
     // 组件类型
     useEffect(() => {
         if (type !== typeCom) setTypeCom(type);
-    }, [type])
+    }, [type]);
 
     // 监听value
     useEffect(() => {
         if (value !== undefined) {
             setValueCom(value === null ? '' : value);
         }
-    }, [value])
+    }, [value]);
 
     // 监听组件值,判断是否显示placehold,label
     useEffect(() => {
         if (valueCom !== '' && valueCom !== undefined) setShowText(false);
         else setShowText(true);
-    }, [valueCom])
+    }, [valueCom]);
 
     // 判断是否显示下拉
     useEffect(() => {
         if (!fetchSuggestions) return;
         setOpen(isFocus);
-    }, [isFocus, fetchSuggestions])
+    }, [isFocus, fetchSuggestions]);
 
     useEffect(() => {
         if (open) {
-            window.addEventListener("keydown", keydownCom);
+            window.addEventListener('keydown', keydownCom);
         } else {
-            window.removeEventListener("keydown", keydownCom);
+            window.removeEventListener('keydown', keydownCom);
         }
         return () => {
-            window.removeEventListener("keydown", keydownCom);
-        }
-    }, [open])
+            window.removeEventListener('keydown', keydownCom);
+        };
+    }, [open]);
 
     useEffect(() => {
         // 失去焦点
         if (!isFocus && valueCom) {
             const val = handValueLimit(valueCom as string);
             if (val !== valueCom) {
-                const e: any = {}
+                const e: any = {};
                 e.target = inputDom.current;
                 e.target.value = val;
                 if (props.value === undefined) {
                     setValueCom(val);
                 }
-                props.onChange && props.onChange(e)
+                props.onChange && props.onChange(e);
             }
         }
-    }, [valueCom, isFocus])
+    }, [valueCom, isFocus]);
 
     /**
      * 处理value值
@@ -230,10 +230,10 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
     const handValueLimit = (val: string) => {
         let valHand = val;
         if (IsNaN(props.limitLength) && val.toString().length > Number(props.limitLength)) {
-            valHand = valHand.toString().substr(0, props.limitLength)
+            valHand = valHand.toString().substr(0, props.limitLength);
         }
         return valHand;
-    }
+    };
 
     // 点击内标题 / placeholder
     /*const clickPlaceholder = () => {
@@ -253,16 +253,13 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
      *     currentDom: 当前元素
      * }
      */
-    const handKeydown = (config: { selectDom: any, keyCode: any, currentDom: any }) => {
-        let {
-            selectDom,
-            keyCode,
-            currentDom
-        } = config;
+    const handKeydown = (config: { selectDom: any; keyCode: any; currentDom: any }) => {
+        const { selectDom, keyCode, currentDom } = config;
         let brotherDom: any = currentDom;
         let type: string = 'nextSibling';
         let classSelectStr: string = '.text-field-select-content-item';
-        if (keyCode === 38) { // 上
+        if (keyCode === 38) {
+            // 上
             type = 'previousSibling';
             classSelectStr = '.text-field-select-content-item:last-child';
         }
@@ -276,10 +273,10 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
             brotherDom = selectDom.querySelector('.text-field-select-content-item');
         }
         if (brotherDom) {
-            brotherDom.classList.add("text-field-select-content-item-keydown");
+            brotherDom.classList.add('text-field-select-content-item-keydown');
             domClientTop(brotherDom, selectDom);
         }
-    }
+    };
 
     /**
      * 设置当前上下选中的元素是否在当前可见页面里面
@@ -295,14 +292,14 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         } else {
             selectDom.scrollTop = 0;
         }
-    }
+    };
 
     /**
      * 键盘事件
      * @param e 键盘信息
      */
     const keydownCom = (e: any) => {
-        const selectDom: any = document.querySelector('.' + classSearchOne);
+        const selectDom: any = document.querySelector(`.${classSearchOne}`);
         let currentDom: any = null;
         const keydownDom: any = selectDom.querySelector('.text-field-select-content-item-keydown');
         // 回车
@@ -316,7 +313,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         }
         if (keydownDom) {
             currentDom = keydownDom;
-            keydownDom.classList.remove("text-field-select-content-item-keydown");
+            keydownDom.classList.remove('text-field-select-content-item-keydown');
         }
         // 下
         if (e.keyCode === 40) {
@@ -324,7 +321,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 selectDom,
                 keyCode: e.keyCode,
                 currentDom
-            })
+            });
         }
         // 上
         if (e.keyCode === 38) {
@@ -332,9 +329,9 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 selectDom,
                 keyCode: e.keyCode,
                 currentDom
-            })
+            });
         }
-    }
+    };
 
     /**
      * 失去焦点
@@ -344,7 +341,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         setIsFocus(false);
         if (event.target.value === '') setShowText(true);
         onBlur && onBlur(event as React.FocusEvent<HTMLInputElement>);
-    }
+    };
 
     /**
      * 下拉搜索
@@ -356,9 +353,9 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
             fetchSuggestions(val, (data: any[]) => {
                 setSelectData(data || []);
                 setSelectLoading(false);
-            })
+            });
         }
-    }
+    };
 
     /**
      * 得到焦点
@@ -367,8 +364,8 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
     const onFocusCom = (event: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         setIsFocus(true);
         onFocus && onFocus(event as React.FocusEvent<HTMLInputElement>);
-        fetchSuggestionsCom(event.target.value)
-    }
+        fetchSuggestionsCom(event.target.value);
+    };
 
     /**
      * 改变输入框
@@ -385,7 +382,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         }
         onChange && onChange(event as React.FocusEvent<HTMLInputElement>);
         fetchSuggestionsCom(event.target.value);
-    }
+    };
 
     /**
      * 键盘按下事件
@@ -394,7 +391,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
     const onKeyDownCom = (event: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         if (event.keyCode === 13) onEnter && onEnter(event as React.KeyboardEvent<HTMLInputElement>);
         onKeydown && onKeydown(event as React.KeyboardEvent<HTMLInputElement>);
-    }
+    };
 
     /**
      * 键盘抬起事件
@@ -402,7 +399,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
      */
     const onKeyUpCom = (event: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         onKeyUp && onKeyUp(event as React.KeyboardEvent<HTMLInputElement>);
-    }
+    };
 
     /**
      * 点击图标
@@ -418,69 +415,92 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
             }
         }
         onClickIcon && onClickIcon(event);
-    }
+    };
 
     const handValue = () => {
         if (props.value === undefined) return valueCom;
         return value;
-    }
+    };
 
     // 处理下拉框样式
     const handleClassPopover = () => {
         let str: string = `${$prefixCls}-text-field-select ${$prefixCls}-scrollbar-small`;
         if (size) str += ` ${$prefixCls}-text-field-select-${size}`;
-        if (selectPopoverClass) str += ' ' + selectPopoverClass;
+        if (selectPopoverClass) str += ` ${selectPopoverClass}`;
         if (selectData.length > 0) str += ` ${$prefixCls}-text-field-select-data`;
         return str;
-    }
+    };
 
     // 点击下拉
     const clickSelectItem = (item: any) => (e: any) => {
-        onSelect && onSelect(item)
-    }
+        onSelect && onSelect(item);
+    };
 
     // 限制长度
     const limitMemo = useMemo(() => {
-        return <>
-            {
-                IsNaN(limitLength) &&
-                <span
-                    className="length-limit">{(valueCom ? valueCom.toString().length : 0) + '/' + limitLength}</span>
-            }
-        </>
-    }, [limitLength, valueCom])
+        return (
+            <>
+                {IsNaN(limitLength) && (
+                    <span className="length-limit">
+                        {`${valueCom ? valueCom.toString().length : 0}/${limitLength}`}
+                    </span>
+                )}
+            </>
+        );
+    }, [limitLength, valueCom]);
 
     // 图标
     const rightIconMemo = useMemo(() => {
         const rightIconFunc = () => {
-            return (
-                rightIcon ? rightIcon : (
-                    // 只有密码模式有默认图标
-                    type === 'password' ? (typeCom === 'password'
-                        ? <VisibilityOff /> : <Visibility />) : null
+            return rightIcon ? (
+                rightIcon
+            ) : // 只有密码模式有默认图标
+            type === 'password' ? (
+                typeCom === 'password' ? (
+                    <VisibilityOff />
+                ) : (
+                    <Visibility />
                 )
-            )
-        }
+            ) : null;
+        };
         const rightIconContent: ReactNode = rightIconFunc();
-        return <>
-            {
-                showRightIcon && rightIconContent && (
-                    <span className={type === 'password' ? 'right-icon right-icon-password' : 'right-icon'}
-                        onClick={onClickRightIcon}>
-                       {rightIconContent}
+        return (
+            <>
+                {showRightIcon && rightIconContent && (
+                    <span
+                        className={type === 'password' ? 'right-icon right-icon-password' : 'right-icon'}
+                        onClick={onClickRightIcon}
+                    >
+                        {rightIconContent}
                     </span>
-                )
-            }
-        </>
-    }, [showRightIcon, rightIcon, type, typeCom, onClickIcon])
+                )}
+            </>
+        );
+    }, [showRightIcon, rightIcon, type, typeCom, onClickIcon]);
 
     // 输入框
     const renderInputDom = () => {
         if (multiline) {
-            return <textarea
+            return (
+                <textarea
+                    ref={inputDom}
+                    rows={rows}
+                    value={handValue()}
+                    onBlur={onBlurCom}
+                    onFocus={onFocusCom}
+                    onChange={onChangeCom}
+                    onKeyDown={onKeyDownCom}
+                    onKeyUp={onKeyUpCom}
+                    disabled={disabled}
+                    {...otherProps}
+                />
+            );
+        }
+        return (
+            <input
                 ref={inputDom}
-                rows={rows}
-                value={handValue()}
+                type={typeCom}
+                value={handValue()} //中文输入问题
                 onBlur={onBlurCom}
                 onFocus={onFocusCom}
                 onChange={onChangeCom}
@@ -489,20 +509,8 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 disabled={disabled}
                 {...otherProps}
             />
-        }
-        return <input
-            ref={inputDom}
-            type={typeCom}
-            value={handValue()} //中文输入问题
-            onBlur={onBlurCom}
-            onFocus={onFocusCom}
-            onChange={onChangeCom}
-            onKeyDown={onKeyDownCom}
-            onKeyUp={onKeyUpCom}
-            disabled={disabled}
-            {...otherProps}
-        />
-    }
+        );
+    };
 
     // 点击清楚按钮
     const clickClean = () => {
@@ -511,21 +519,24 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         if (props.value === undefined) {
             setValueCom('');
         }
-        onChange && onChange({target} as any);
+        onChange && onChange({ target } as any);
         fetchSuggestionsCom('');
         onClear && onClear();
-    }
+    };
 
     // 清空内容
     const clearRender = () => {
         if (handValue() && !disabled && allowClear) {
             return (
-                <span className="clean-up-icon" onClick={clickClean}>
-                <CloseCircleF />
-            </span>
-            )
+                <span
+                    className="clean-up-icon"
+                    onClick={clickClean}
+                >
+                    <CloseCircleF />
+                </span>
+            );
         }
-    }
+    };
 
     // 中间主体
     const contentMemo = useMemo(() => {
@@ -537,11 +548,14 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                     {required && <span className="text-field-required">*</span>}
                     {labelSign && <span>{labelSign}</span>}
                 </>
-            )
-        }
+            );
+        };
         const contentRender = () => {
             return (
-                <div className="text-field-content-within" ref={selectPosDom}>
+                <div
+                    className="text-field-content-within"
+                    ref={selectPosDom}
+                >
                     <div className="text-field-content-within-input">
                         {renderInputDom()}
                         {/*{
@@ -551,13 +565,11 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                             </span>
                             )
                         }*/}
-                        {
-                            !handValue() && (
-                                <span className="text-field-label-placeholder" /*onClick={clickPlaceholder}*/>
-                               {handPlaceholderCon()}
+                        {!handValue() && (
+                            <span className="text-field-label-placeholder" /*onClick={clickPlaceholder}*/>
+                                {handPlaceholderCon()}
                             </span>
-                            )
-                        }
+                        )}
                     </div>
                     {/* 清空内容 */}
                     {clearRender()}
@@ -566,32 +578,51 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                     {/* 图标 */}
                     {rightIconMemo}
                 </div>
-            )
-        }
+            );
+        };
         return contentRender();
-    }, [showText, isFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder,
-        label, disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onClickIcon, allowClear, onClear])
+    }, [
+        showText,
+        isFocus,
+        typeCom,
+        valueCom,
+        limitMemo,
+        rightIconMemo,
+        labelMode,
+        placeholder,
+        label,
+        disabled,
+        multiline,
+        rows,
+        otherProps,
+        onChange,
+        fetchSuggestions,
+        onClickIcon,
+        allowClear,
+        onClear
+    ]);
 
     // 搜索下拉内容
     const selectContentMemo = useMemo(() => {
         const handSelectContentClass = () => {
             let str: string = 'text-field-select-content';
             if (selectLoading) str += ' text-field-select-content-loading';
-            if (classSearchOne) str += ' ' + classSearchOne;
+            if (classSearchOne) str += ` ${classSearchOne}`;
             return str;
-        }
+        };
         const handText = (item: any) => {
             if (typeof item === 'object' && item !== null) {
-                return item[showSelectName]
+                return item[showSelectName];
             }
             return item;
-        }
+        };
         return (
-            <div className={handSelectContentClass()}
-                style={{width: (selectPosDom && selectPosDom.current ? selectPosDom.current.offsetWidth : 0) + 'px'}}
+            <div
+                className={handSelectContentClass()}
+                style={{ width: `${selectPosDom && selectPosDom.current ? selectPosDom.current.offsetWidth : 0}px` }}
             >
-                {
-                    selectData && selectData.map((item: any, index: number) => {
+                {selectData &&
+                    selectData.map((item: any, index: number) => {
                         return (
                             <div
                                 className="text-field-select-content-item"
@@ -599,20 +630,27 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                                 onMouseDown={clickSelectItem(item)}
                                 data-val={JSON.stringify(item)}
                             >
-                                {renderSelectItem ? renderSelectItem(item) :
-                                    <AutoTips>{handText(item)}</AutoTips>}
+                                {renderSelectItem ? renderSelectItem(item) : <AutoTips>{handText(item)}</AutoTips>}
                             </div>
-                        )
-                    })
-                }
+                        );
+                    })}
                 {/* 空状态 */}
                 {selectData.length === 0 && searchEmpty}
                 {/* loading */}
                 {selectLoading && <Loading />}
             </div>
-        )
-    }, [selectPosDom, open, selectData, renderSelectItem,
-        showSelectName, onSelect, selectLoading, classSearchOne, searchEmpty])
+        );
+    }, [
+        selectPosDom,
+        open,
+        selectData,
+        renderSelectItem,
+        showSelectName,
+        onSelect,
+        selectLoading,
+        classSearchOne,
+        searchEmpty
+    ]);
 
     // 带有搜索的中间主体
     const searchContentMemo = useMemo(() => {
@@ -626,10 +664,33 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
             >
                 {contentMemo}
             </Dropdown>
-        )
-    }, [showText, isFocus, typeCom, valueCom, limitMemo, rightIconMemo, labelMode, placeholder, label,
-        disabled, multiline, rows, otherProps, onChange, fetchSuggestions, onSelect, selectPosDom, open,
-        selectPopoverClass, size, onClickIcon, selectData, allowClear, onClear])
+        );
+    }, [
+        showText,
+        isFocus,
+        typeCom,
+        valueCom,
+        limitMemo,
+        rightIconMemo,
+        labelMode,
+        placeholder,
+        label,
+        disabled,
+        multiline,
+        rows,
+        otherProps,
+        onChange,
+        fetchSuggestions,
+        onSelect,
+        selectPosDom,
+        open,
+        selectPopoverClass,
+        size,
+        onClickIcon,
+        selectData,
+        allowClear,
+        onClear
+    ]);
 
     // 外标题
     const outSideMemo = useMemo(() => {
@@ -638,10 +699,10 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
             const handLabelClass = () => {
                 let str = 'text-field-label';
                 if (labelTooltip && labelTooltip.className) {
-                    str += ' ' + labelTooltip.className
+                    str += ` ${labelTooltip.className}`;
                 }
                 return str;
-            }
+            };
             return (
                 <Label
                     label={label}
@@ -650,56 +711,65 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                     {...labelTooltip}
                     className={handLabelClass()}
                 />
-            )
+            );
         }
         return null;
-    }, [labelMode, label, labelSign, required, labelTooltip])
+    }, [labelMode, label, labelSign, required, labelTooltip]);
 
     // 处理class
     const handClass = (): string => {
         let str: string = `${$prefixCls}-text-field`;
-        if (className) str += ' ' + className;
+        if (className) str += ` ${className}`;
         if (size && !multiline) str += ` ${$prefixCls}-text-field-${size}`;
         if (error) str += ` ${$prefixCls}-text-field-error`;
         if (isFocus) str += ` ${$prefixCls}-text-field-focus`;
         if (disabled) str += ` ${$prefixCls}-text-field-disabled`;
         if (multiline) str += ` ${$prefixCls}-text-field-multiline`;
         if (IsNaN(props.limitLength)) str += ` ${$prefixCls}-text-field-limit-length`;
-        if (IsNaN(props.limitLength) && valueCom && ((valueCom.toString()).length > Number(props.limitLength))) str += ` ${$prefixCls}-text-field-limit`;
+        if (IsNaN(props.limitLength) && valueCom && valueCom.toString().length > Number(props.limitLength))
+            str += ` ${$prefixCls}-text-field-limit`;
         if (resize) str += ` ${$prefixCls}-text-field-resize`;
         if (handValue()) str += ` ${$prefixCls}-text-field-value`;
         if (allowClear) str += ` ${$prefixCls}-text-field-allow-clear`;
         return str;
-    }
+    };
 
     // 点击前缀
     const clickBefore = (event: React.MouseEvent<HTMLDivElement>) => {
         onClickAddonBefore && onClickAddonBefore(event);
-    }
+    };
 
     // 点击后缀
     const clickAfter = (event: React.MouseEvent<HTMLDivElement>) => {
         onClickAddonAfter && onClickAddonAfter(event);
-    }
+    };
 
     const contentRender = () => {
         return (
             <div className="text-field-content">
                 {/* 头 */}
-                {
-                    addonBefore &&
-                    <div className="text-field-content-before" onClick={clickBefore}>{addonBefore}</div>
-                }
+                {addonBefore && (
+                    <div
+                        className="text-field-content-before"
+                        onClick={clickBefore}
+                    >
+                        {addonBefore}
+                    </div>
+                )}
                 {/* 中 */}
-                {(fetchSuggestions && !disabled) ? searchContentMemo : contentMemo}
+                {fetchSuggestions && !disabled ? searchContentMemo : contentMemo}
                 {/* 尾 */}
-                {
-                    addonAfter && <div className="text-field-content-after" onClick={clickAfter}>{addonAfter}</div>
-                }
+                {addonAfter && (
+                    <div
+                        className="text-field-content-after"
+                        onClick={clickAfter}
+                    >
+                        {addonAfter}
+                    </div>
+                )}
             </div>
-        )
-
-    }
+        );
+    };
 
     const handleContentRender = () => {
         if (disabledTooltip) {
@@ -710,20 +780,27 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 >
                     {contentRender()}
                 </Tooltip>
-            )
+            );
         }
         return contentRender();
-    }
+    };
 
     return (
-        <div className={handClass()} style={style}>
+        <div
+            className={handClass()}
+            style={style}
+        >
             {outSideMemo}
             {handleContentRender()}
             {/* 错误提示 */}
-            <HelperText className="text-field-error-text" error={error} helperText={helperText}
-                hideErrorDom={hideErrorDom} />
+            <HelperText
+                className="text-field-error-text"
+                error={error}
+                helperText={helperText}
+                hideErrorDom={hideErrorDom}
+            />
         </div>
     );
-}
+};
 
 export default TextField;

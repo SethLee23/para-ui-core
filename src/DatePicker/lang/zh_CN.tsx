@@ -1,6 +1,6 @@
 import CalendarLocale from 'rc-picker/lib/locale/zh_CN';
 import TimePickerLocale from '../../TimePicker/locale/zh_CN';
-import {PickerLocale} from '../generatePicker';
+import { PickerLocale } from '../generatePicker';
 
 // 统一合并为完整的 Locale
 const locale: PickerLocale = {
@@ -18,11 +18,10 @@ const locale: PickerLocale = {
         today: '选择今天',
         now: '此刻',
         ok: '确 定'
-
     },
     timePickerLocale: {
-        ...TimePickerLocale,
-    },
+        ...TimePickerLocale
+    }
 };
 
 export default locale;

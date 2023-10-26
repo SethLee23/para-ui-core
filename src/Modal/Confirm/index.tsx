@@ -1,20 +1,20 @@
-import React, {ReactNode} from "react";
+import React, { ReactNode } from 'react';
 import ReactDOM from 'react-dom';
-import Modal from "../index";
+import Modal from '../index';
 import CloseIcon from '@para-ui/icons/Close';
 import SuccessOutlined from '@para-ui/icons/CheckCircleF';
 import ErrorOutlined from '@para-ui/icons/CloseCircleF';
 import InfoOutlined from '@para-ui/icons/WarningCircle';
-import WarningCircleF from "@para-ui/icons/WarningCircleF";
-import clsx from "clsx";
-import Button, {ButtonProps} from "../../Button";
-import {UUID} from '@paraview/lib';
-import {getConfirmLocale} from '@para-ui/core/GlobalContext';
-import {$prefixCls} from '../../GlobalContext/constant';
+import WarningCircleF from '@para-ui/icons/WarningCircleF';
+import clsx from 'clsx';
+import Button, { ButtonProps } from '../../Button';
+import { UUID } from '@paraview/lib';
+import { getConfirmLocale } from '@para-ui/core/GlobalContext';
+import { $prefixCls } from '../../GlobalContext/constant';
 import './index.scss';
 
 //confirm type
-type ConfirmType = "success" | "info" | "error" | "warn" | "warning";
+type ConfirmType = 'success' | 'info' | 'error' | 'warn' | 'warning';
 
 interface ConfirmDialogProps {
     /**图标类型*/
@@ -26,7 +26,7 @@ interface ConfirmDialogProps {
     /**内容*/
     content?: ReactNode; //内容
     /**自定义图标*/
-    icon?: ReactNode;//图标
+    icon?: ReactNode; //图标
     /**ok文本*/
     okText?: string; //ok 文本
     /**cancel文本*/
@@ -38,9 +38,9 @@ interface ConfirmDialogProps {
     /**确定回调*/
     onOk?: Function; //确定回调
     /**取消回调*/
-    onCancel?: Function;//取消回调
+    onCancel?: Function; //取消回调
     /**cls*/
-    className?: string;//cls
+    className?: string; //cls
     /**confirm 宽度*/
     width?: string | number; // 宽度
     /**显示取消按钮*/
@@ -48,7 +48,7 @@ interface ConfirmDialogProps {
     /**显示关闭按钮*/
     closable?: boolean; //显示右上角的关闭按钮
     /**禁用backdrop点击*/
-    disableBackdropClick?: boolean;//禁用backdrop点击
+    disableBackdropClick?: boolean; //禁用backdrop点击
     /**禁用esc键*/
     disableEscapeKeyDown?: boolean; //禁用esc键
     /**确定按钮属性*/
@@ -65,15 +65,15 @@ interface ConfirmDialogProps {
 
 //图标
 const iconMap: Record<ConfirmType, ReactNode> = {
-    "success": <SuccessOutlined/>,
-    "warn": <WarningCircleF/>,
-    "warning": <WarningCircleF/>,
-    "error": <ErrorOutlined/>,
-    "info": <InfoOutlined/>
+    success: <SuccessOutlined />,
+    warn: <WarningCircleF />,
+    warning: <WarningCircleF />,
+    error: <ErrorOutlined />,
+    info: <InfoOutlined />
 };
 
 //confirm modal
-const ConfirmDialog: React.FC<ConfirmDialogProps> = (props) => {
+const ConfirmDialog: React.FC<ConfirmDialogProps> = props => {
     const {
         type = 'warning',
         title,
@@ -115,27 +115,26 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = (props) => {
     const renderActions = () => {
         if (!showActions) return null;
         if (actions) {
-            return (
-                <div className={'confirm-content-actions'}>
-                    {actions}
-                </div>
-            );
+            return <div className={'confirm-content-actions'}>{actions}</div>;
         }
         return (
             <div className={'confirm-content-actions'}>
-                {
-                    showCancel && <Button
+                {showCancel && (
+                    <Button
                         variant={'outlined'}
                         size={'small'}
                         onClick={handleCancel}
-                        {...cancelButtonProps}>
+                        {...cancelButtonProps}
+                    >
                         {cancelText}
                     </Button>
-                }
-                <Button variant={'contained'}
-                        size={'small'}
-                        onClick={handleOk}
-                        {...okButtonProps}>
+                )}
+                <Button
+                    variant={'contained'}
+                    size={'small'}
+                    onClick={handleOk}
+                    {...okButtonProps}
+                >
                     {okText}
                 </Button>
             </div>
@@ -156,18 +155,18 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = (props) => {
         >
             <div className={'confirm-wrapper'}>
                 <div className={'confirm-content'}>
-                    {
-                        closable && <Button.IconButton
+                    {closable && (
+                        <Button.IconButton
                             variant={'outlined'}
                             size={'small'}
                             className={'confirm-content-close'}
                             onClick={handleCancel}
                         >
-                            <CloseIcon/>
+                            <CloseIcon />
                         </Button.IconButton>
-                    }
+                    )}
                     <span className={clsx('confirm-content-icon', `confirm-content-icon--${type}`)}>
-                            {icon || iconMap[type]}
+                        {icon || iconMap[type]}
                     </span>
                     <div className={'confirm-content-body'}>
                         {title && <span className={'confirm-body-title'}>{title}</span>}
@@ -204,8 +203,7 @@ const $destroyFnsMap = new Map<string, () => void>();
 const confirm = (props: ConfirmProps, resolveFn?: Function, callback?: Function) => {
     const box: HTMLElement = document.createElement('div');
     const uuid = props.uuid || UUID();
-    if (props.uuid)
-        box.setAttribute('data-confirm-cid', props.uuid);
+    if (props.uuid) box.setAttribute('data-confirm-cid', props.uuid);
     document.body.appendChild(box);
     //销毁组件
     const destroy = () => {
@@ -238,12 +236,10 @@ const confirm = (props: ConfirmProps, resolveFn?: Function, callback?: Function)
 
 //promise factory
 const promiseFactory = (config: ConfirmProps | string, type: ConfirmType, callback?: Function): Promise<any> => {
-    let opts: ConfirmProps = {type};
-    if (typeof config === 'string')
-        opts.content = config;
-    else
-        opts = {...config, type};
-    return new Promise((resolve) => {
+    let opts: ConfirmProps = { type };
+    if (typeof config === 'string') opts.content = config;
+    else opts = { ...config, type };
+    return new Promise(resolve => {
         confirm(opts, resolve, callback);
     });
 };
@@ -251,7 +247,7 @@ const promiseFactory = (config: ConfirmProps | string, type: ConfirmType, callba
 //销毁弹框
 const destroyAllConfirm = (uuid?: string) => {
     if (uuid) {
-        let close = $destroyFnsMap.get(uuid);
+        const close = $destroyFnsMap.get(uuid);
         if (close) close();
         $destroyFnsMap.delete(uuid);
         return;

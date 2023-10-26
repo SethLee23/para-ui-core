@@ -3,15 +3,15 @@
  * @date 2021/8/11 13:53
  * @description 数字输入框
  */
-import React, {FunctionComponent, useState, useEffect, useRef, ReactNode, useMemo} from 'react';
+import React, { FunctionComponent, useState, useEffect, useRef, ReactNode, useMemo } from 'react';
 import RcInputNumber from 'rc-input-number';
-import ExpandLess from "@para-ui/icons/Up";
-import Down from "@para-ui/icons/Down";
-import Label, {LabelTooltipProps} from "../Label";
-import HelperText, {HelperTextDetailProps} from "../HelperText";
-import Tooltip, {TooltipProps} from '../Tooltip';
-import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
-import './index.scss'
+import ExpandLess from '@para-ui/icons/Up';
+import Down from '@para-ui/icons/Down';
+import Label, { LabelTooltipProps } from '../Label';
+import HelperText, { HelperTextDetailProps } from '../HelperText';
+import Tooltip, { TooltipProps } from '../Tooltip';
+import { $prefixCls, $rcPrefixCls } from '../GlobalContext/constant';
+import './index.scss';
 
 export interface InputNumberProps extends HelperTextDetailProps {
     /** 样式class */
@@ -57,10 +57,13 @@ export interface InputNumberProps extends HelperTextDetailProps {
     /** 只读 */
     readOnly?: boolean;
     /** 指定输入框展示值的格式 */
-    formatter?: (value: number | string, info: {
-        userTyping: boolean;
-        input: string;
-    }) => string;
+    formatter?: (
+        value: number | string,
+        info: {
+            userTyping: boolean;
+            input: string;
+        }
+    ) => string;
     /** 指定从 formatter 里转换回数字的方式，和 formatter 搭配使用 */
     parser?: (displayValue: string) => number;
     /** 默认值 不受控 */
@@ -119,49 +122,49 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
 
     useEffect(() => {
         if (props.defaultValue !== undefined) setValueCom(props.defaultValue);
-    }, [])
+    }, []);
 
     // 监听value
     useEffect(() => {
         if (value !== undefined) {
             setValueCom(value);
         }
-    }, [value])
+    }, [value]);
 
     const handValue = () => {
         if (props.value === undefined) return valueCom;
         return value;
-    }
+    };
 
     const add = (e: any) => {
         if (disabled || disabledAdd || readOnly) {
-            e.stopPropagation()
+            e.stopPropagation();
         }
-    }
+    };
 
     const reduce = (e: any) => {
         if (disabled || disabledReduce || readOnly) {
-            e.stopPropagation()
+            e.stopPropagation();
         }
-    }
+    };
 
     const clickPlaceholder = () => {
         if (disabled || readOnly) return;
         const dom: any = inputRef && inputRef.current;
         dom.focus();
-    }
+    };
 
     /** 得到焦点 */
     const onFocusCom = (event: React.FocusEvent<HTMLInputElement>) => {
         setFocus(true);
         onFocus && onFocus(event);
-    }
+    };
 
     /** 失去焦点 */
     const onBlurCom = (event: React.FocusEvent<HTMLInputElement>) => {
         setFocus(false);
         onBlur && onBlur(event);
-    }
+    };
 
     /** 改变事件 */
     const onChangeCom = (val: any) => {
@@ -169,7 +172,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
             setValueCom(val);
         }
         onChange && onChange(val);
-    }
+    };
 
     /** 外标题 */
     const outSideMemo = useMemo(() => {
@@ -178,10 +181,10 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
             const handLabelClass = () => {
                 let str = 'input-number-label';
                 if (labelTooltip && labelTooltip.className) {
-                    str += ' ' + labelTooltip.className
+                    str += ` ${labelTooltip.className}`;
                 }
                 return str;
-            }
+            };
             return (
                 <Label
                     label={label}
@@ -190,9 +193,9 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                     {...labelTooltip}
                     className={handLabelClass()}
                 />
-            )
+            );
         }
-    }, [labelMode, label, labelSign, required])
+    }, [labelMode, label, labelSign, required]);
 
     /** 处理placeholder, 内标题 */
     const handPlaceholderLabel = () => {
@@ -206,24 +209,31 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                     {required && <span className="input-number-required">*</span>}
                     {labelSign && <span>{labelSign}</span>}
                 </>
-            )
-        }
+            );
+        };
         return (
-            <span className="input-number-label-placeholder" onClick={clickPlaceholder}>
+            <span
+                className="input-number-label-placeholder"
+                onClick={clickPlaceholder}
+            >
                 {handPlaceholderCom()}
             </span>
-        )
-    }
+        );
+    };
 
     // 后
     const addonAfterDom = (bol?: boolean) => {
         if (btnMode === 'none') return undefined;
-        if (bol) return (
-            <span className="tb-btn-bottom" onMouseDown={reduce}><Down /></span>
-        )
-        return (
-            <div className="input-number-content-after"></div>
-        )
+        if (bol)
+            return (
+                <span
+                    className="tb-btn-bottom"
+                    onMouseDown={reduce}
+                >
+                    <Down />
+                </span>
+            );
+        return <div className="input-number-content-after"></div>;
         /*if (disabled || readOnly) return undefined;
         // 上下
         if (btnMode === 'tb') {
@@ -242,12 +252,20 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
             );
         }
         return undefined;*/
-    }
+    };
 
     // 前
     const addonBeforeDom = (bol?: boolean) => {
         if (btnMode === 'none') return undefined;
-        if (bol) return <span className="tb-btn-top" onMouseDown={add}><ExpandLess /></span>
+        if (bol)
+            return (
+                <span
+                    className="tb-btn-top"
+                    onMouseDown={add}
+                >
+                    <ExpandLess />
+                </span>
+            );
         return undefined;
         /*if (disabled || readOnly) return undefined;
         // 上下
@@ -263,7 +281,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
             );
         }
         return undefined;*/
-    }
+    };
 
     /** 内容渲染 */
     const contentRender = () => {
@@ -296,11 +314,11 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                 </div>
                 {addonAfterDom()}
             </div>
-        )
-    }
+        );
+    };
 
     /** 处理内容 */
-    const handleContent = ()=>{
+    const handleContent = () => {
         if (disabledTooltip) {
             return (
                 <Tooltip
@@ -309,15 +327,15 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                 >
                     {contentRender()}
                 </Tooltip>
-            )
+            );
         }
         return contentRender();
-    }
+    };
 
     /** 处理class */
     const handClass = () => {
-        let str: string = $prefixCls + '-input-number ';
-        if (className) str += ' ' + className;
+        let str: string = `${$prefixCls}-input-number `;
+        if (className) str += ` ${className}`;
         if (size) str += ` ${$prefixCls}-input-number-${size}`;
         if (btnMode) {
             str += ` ${$prefixCls}-input-number-${btnMode === 'none' ? 'none' : 'tb'}`;
@@ -328,18 +346,24 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         if (disabledReduce) str += ` ${$prefixCls}-input-number-disabled-reduce`;
         if (error) str += ` ${$prefixCls}-input-number-error`;
         return str;
-    }
+    };
 
     return (
-        <div className={handClass()} style={style}>
+        <div
+            className={handClass()}
+            style={style}
+        >
             {outSideMemo}
             {handleContent()}
             {/* 错误提示 */}
-            <HelperText className="input-number-error-text" error={error} helperText={helperText}
-                hideErrorDom={hideErrorDom} />
+            <HelperText
+                className="input-number-error-text"
+                error={error}
+                helperText={helperText}
+                hideErrorDom={hideErrorDom}
+            />
         </div>
-    )
-
-}
+    );
+};
 
 export default InputNumber;

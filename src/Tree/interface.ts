@@ -3,36 +3,38 @@
  * @date 2021/10/18 下午4:20
  * @description tree interface
  */
-import {ReactNode} from "react";
-import {TreeProps as RcTreeProps} from 'rc-tree';
-import {DataNode, EventDataNode, Key} from "rc-tree/lib/interface";
-import {EmptyProps} from "../Empty";
-import {ParaRequestConfig as RequestConfig} from "@paraview/lib/http/interface";
+import { ReactNode } from 'react';
+import { TreeProps as RcTreeProps } from 'rc-tree';
+import { DataNode, EventDataNode, Key } from 'rc-tree/lib/interface';
+import { EmptyProps } from '../Empty';
+import { ParaRequestConfig as RequestConfig } from '@paraview/lib/http/interface';
 
 type HasAction = (nodeData: DataNode) => boolean;
 type ActionItem = boolean | { text: string; icon?: ReactNode; show?: HasAction } | HasAction;
-export type CustomActionItem = { action: string; text: string; icon: ReactNode; show?: HasAction; };
+export type CustomActionItem = { action: string; text: string; icon: ReactNode; show?: HasAction };
 export type ActionType = 'add' | 'edit' | 'enable' | 'del' | string;
-export type {DataNode};
+export type { DataNode };
 //操作栏按钮
-export type IActions = boolean | {
-    /** 新增 */
-    add?: ActionItem;
-    /** 编辑 */
-    edit?: ActionItem;
-    /** 启用 */
-    enable?: ActionItem;
-    /** 删除 */
-    del?: ActionItem;
-    /** 自定义actions */
-    customizeActions?: CustomActionItem[];
-};
+export type IActions =
+    | boolean
+    | {
+          /** 新增 */
+          add?: ActionItem;
+          /** 编辑 */
+          edit?: ActionItem;
+          /** 启用 */
+          enable?: ActionItem;
+          /** 删除 */
+          del?: ActionItem;
+          /** 自定义actions */
+          customizeActions?: CustomActionItem[];
+      };
 
 export type ICheckedKeys = Key[] | { checked: Key[]; halfChecked: Key[] };
 
 //组件树属性
-export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 'direction'
-    | 'onCheck' | 'loadData' | 'onExpand'> {
+export interface TreeProps
+    extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 'direction' | 'onCheck' | 'loadData' | 'onExpand'> {
     /** 是否展示连接线 */
     showLine?: boolean | { showLeafIcon: boolean };
     /** className */
@@ -123,11 +125,14 @@ export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 
     /** 点击复选框触发 */
     onCheck?: (checkedKeys: Key[], info: any, halfCheckedKeys?: Key[]) => void;
     /** 展开/收起节点时触发 */
-    onExpand?: (expandedKeys: Key[], info: {
-        node: EventDataNode;
-        expanded: boolean;
-        nativeEvent: MouseEvent;
-    }) => void;
+    onExpand?: (
+        expandedKeys: Key[],
+        info: {
+            node: EventDataNode;
+            expanded: boolean;
+            nativeEvent: MouseEvent;
+        }
+    ) => void;
     /** 是否异步加载数据，开启后不要传递 loadData 属性，需把数据请求放在组件内部执行 */
     asyncLoad?: boolean;
     /** 是否开启数据分页，asyncLoad 为 true 时，pagination 属性控制是否分页，分页数据格式 {list,page,size,total} */
@@ -135,7 +140,7 @@ export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 
     /** 异步加载数据 */
     loadData?: (node: DataNode) => Promise<any>;
     /** 分页参数， pagination 为 true 时有效 */
-    pageSize?: { page?: number, size?: number };
+    pageSize?: { page?: number; size?: number };
     /** 是否开启本地数据过滤 */
     localFilter?: boolean;
     /** 本地数据过滤参数，localFilter 为 true 时有效 */
@@ -152,7 +157,7 @@ export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 
     /** 请求之前参数的回调 */
     paramsCallback?: (params: { [name: string]: any }) => any;
     /** 空状态容器样式 */
-    emptyClassName?:string;
+    emptyClassName?: string;
     /** 空状态属性 */
     emptyProps?: EmptyProps;
     /** 自定义空数据节点 */

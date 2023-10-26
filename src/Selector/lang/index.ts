@@ -3,5 +3,5 @@ import zh from './zh_CN';
 
 export default {
     zh,
-    en,
-}
+    en
+};

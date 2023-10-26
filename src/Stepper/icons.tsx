@@ -12,15 +12,15 @@ import Check from '@para-ui/icons/Check';
 
 //默认图标
 const Icons: { [index: string]: React.ReactElement } = {
-    1: <One size='medium'/>,
-    2: <Two size='medium'/>,
-    3: <Three size='medium'/>,
-    4: <Four size='medium'/>,
-    5: <Five size='medium'/>,
-    6: <Six size='medium'/>,
-    7: <Seven size='medium'/>,
-    8: <Eight size='medium'/>,
-    9: <Nine size='medium'/>,
-    'done': <Check size='medium'/>
-}
+    1: <One size="medium" />,
+    2: <Two size="medium" />,
+    3: <Three size="medium" />,
+    4: <Four size="medium" />,
+    5: <Five size="medium" />,
+    6: <Six size="medium" />,
+    7: <Seven size="medium" />,
+    8: <Eight size="medium" />,
+    9: <Nine size="medium" />,
+    done: <Check size="medium" />
+};
 export default Icons;

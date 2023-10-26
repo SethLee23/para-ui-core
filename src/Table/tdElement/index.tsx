@@ -3,8 +3,8 @@
  * @date 2022/4/26 11:00 AM
  * @description 表格td元素
  */
-import React, {FunctionComponent} from "react";
-import {$prefixCls} from '../../GlobalContext/constant';
+import React, { FunctionComponent } from 'react';
+import { $prefixCls } from '../../GlobalContext/constant';
 import './index.scss';
 
 export interface TdElementProps {
@@ -16,18 +16,13 @@ export interface TdElementProps {
 }
 
 export const TdElement: FunctionComponent<TdElementProps> = (props: TdElementProps) => {
-    const {
-        className,
-        style,
-        children,
-        ...otherProps
-    } = props;
+    const { className, style, children, ...otherProps } = props;
 
     const handClass = () => {
         let str: string = 'td-element';
-        if (className) str += ' ' + className;
+        if (className) str += ` ${className}`;
         return str;
-    }
+    };
 
     return (
         <td
@@ -37,7 +32,7 @@ export const TdElement: FunctionComponent<TdElementProps> = (props: TdElementPro
         >
             {children}
         </td>
-    )
-}
+    );
+};
 
 export default TdElement;

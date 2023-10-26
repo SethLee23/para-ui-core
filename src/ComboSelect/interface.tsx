@@ -3,17 +3,17 @@
  * @date 2021/8/19 下午1:47
  * @description 接口
  */
-import React, {ReactNode} from 'react';
-import {TableProps as ITableProps} from '../Table/interface';
-import {TreeProps, TreeNodeProps} from '../Tree/interface';
-import {Placement} from "../Dropdown";
-import {LabelTooltipProps} from "../Label";
-import {EmptyProps} from '../Empty';
-import {HelperTextDetailProps} from "../HelperText";
+import React, { ReactNode } from 'react';
+import { TableProps as ITableProps } from '../Table/interface';
+import { TreeProps, TreeNodeProps } from '../Tree/interface';
+import { Placement } from '../Dropdown';
+import { LabelTooltipProps } from '../Label';
+import { EmptyProps } from '../Empty';
+import { HelperTextDetailProps } from '../HelperText';
 
 type TableProps = ITableProps & {
     /** table 参数 */
-    params?: Object,
+    params?: Object;
     /** 替换显示字段 */
     replaceFields?: {
         key?: string;
@@ -21,15 +21,15 @@ type TableProps = ITableProps & {
     };
 };
 
-export type {TableProps, TreeProps};
+export type { TableProps, TreeProps };
 
 //默认格式 {key:string, label:string}
-export type SelectOpt = { disabled?: boolean; closable?: boolean; [key: string]: any; };
+export type SelectOpt = { disabled?: boolean; closable?: boolean; [key: string]: any };
 
 //选中数据
 export type SelectedOptions = Array<SelectOpt>;
 
-export type {TreeNodeProps};
+export type { TreeNodeProps };
 
 //组合选择器属性
 export interface ComboSelectProps extends HelperTextDetailProps {
@@ -101,9 +101,9 @@ export interface ComboSelectProps extends HelperTextDetailProps {
     /**请求url*/
     url?: string; //请求url
     /**请求上下文*/
-    ctx?: string;//请求上下文
+    ctx?: string; //请求上下文
     /**请求参数*/
-    params?: Object// 请求参数
+    params?: Object; // 请求参数
     /**请求方法*/
     method?: 'Get' | 'Post'; //请求方法
     /**单选或多选*/
@@ -125,7 +125,7 @@ export interface ComboSelectProps extends HelperTextDetailProps {
     /** 删除tag与取消选中的回调，若返回 false 则无法删除与取消 */
     onTagRemove?: (currentOpt?: SelectOpt) => void | boolean;
     /** 暴露给外部的行为，可扩展*/
-    action?: React.Ref<{ closePopup(): void }>
+    action?: React.Ref<{ closePopup(): void }>;
     /** 标题 */
     label?: ReactNode;
     /** 帮助提示信息 */

@@ -222,22 +222,21 @@ const ParaModal: FunctionComponent = () => {
                     <p>Some contents...</p>
                 </Modal>
             </CodeBox>
-            <CodeBox components={{Button,Modal,Confirm}} code={confirmCode} title={'确认对话框'} description={'提供 info、success、warn、error 四种类型确认对话框'}>
-                <section className={'confirm-code'}>
-                    <Button onClick={info}>Info</Button>
-                    <Button onClick={success}>Success</Button>
-                    <Button onClick={warn}>Warn</Button>
-                    <Button onClick={error}>Error</Button>
-                    <Button onClick={warnWithPromise}>Warn with Promise</Button>
-                </section>
-            </CodeBox>
-            <CodeBox components={{Button,Modal,Confirm}} code={confirmDestroyCode} title={'销毁确认对话框'}
-                     description={'使用 Confirm.destroyAll() 可以销毁弹出的确认框。config 传入uuid 唯一标识，可以使用 Confirm.destroyAll(uuid) 销毁对应的确认框。'}>
-                <section className={'confirm-code'}>
-                    <Button onClick={showConfirm}>Destroy All</Button>
-                    <Button onClick={showConfirmWithUUID}>Destroy Self</Button>
-                </section>
-            </CodeBox>
+            {/*<CodeBox components={{Button,Modal,Confirm}} code={confirmCode} title={'确认对话框'} description={'提供 info、success、warn、error 四种类型确认对话框'}>*/}
+            {/*    <section className={'confirm-code'}>*/}
+            {/*        <Button onClick={info}>Info</Button>*/}
+            {/*        <Button onClick={success}>Success</Button>*/}
+            {/*        <Button onClick={warn}>Warn</Button>*/}
+            {/*        <Button onClick={error}>Error</Button>*/}
+            {/*        <Button onClick={warnWithPromise}>Warn with Promise</Button>*/}
+            {/*    </section>*/}
+            {/*</CodeBox>*/}
+            {/*<CodeBox components={{Button,Modal,Confirm}} code={confirmDestroyCode} title={'销毁确认对话框'} description={'使用 Confirm.destroyAll() 可以销毁弹出的确认框。config 传入uuid 唯一标识，可以使用 Confirm.destroyAll(uuid) 销毁对应的确认框。'}>*/}
+            {/*    <section className={'confirm-code'}>*/}
+            {/*        <Button onClick={showConfirm}>Destroy All</Button>*/}
+            {/*        <Button onClick={showConfirmWithUUID}>Destroy Self</Button>*/}
+            {/*    </section>*/}
+            {/*</CodeBox>*/}
             <APITable data={apiData}/>
         </div>
     );

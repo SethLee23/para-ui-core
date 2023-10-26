@@ -3,8 +3,8 @@
  * @date 2022/3/10 18:25
  * @description 进度条的步骤条
  */
-import * as React from "react";
-import {ProgressProps} from "./index";
+import * as React from 'react';
+import { ProgressProps } from './index';
 
 interface StepsProps extends ProgressProps {
     /** 一共有多少步 **/
@@ -16,17 +16,10 @@ interface StepsProps extends ProgressProps {
 }
 
 const Steps: React.FC<StepsProps> = props => {
-    const {
-        steps,
-        percent = 0,
-        strokeWidth = 8,
-        strokeColor,
-        trailColor,
-        children
-    } = props;
+    const { steps, percent = 0, strokeWidth = 8, strokeColor, trailColor, children } = props;
 
     /** 计算出应该高亮多少步 **/
-    const current =  typeof percent === "number" ? Math.round(steps * (percent / 100)) : 1;
+    const current = typeof percent === 'number' ? Math.round(steps * (percent / 100)) : 1;
 
     const styledSteps = [];
 
@@ -34,7 +27,7 @@ const Steps: React.FC<StepsProps> = props => {
         styledSteps.push(
             <div
                 key={i}
-                className={i <= current - 1 ? "steps-item steps-item-active" : "steps-item"}
+                className={i <= current - 1 ? 'steps-item steps-item-active' : 'steps-item'}
                 style={{
                     backgroundColor: i <= current - 1 ? strokeColor : trailColor,
                     width: 14,

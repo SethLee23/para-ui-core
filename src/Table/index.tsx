@@ -3,36 +3,39 @@
  * @date 2022/5/5 3:13 PM
  * @description 表格
  */
-import React, {FunctionComponent, useEffect, useMemo, useRef, useState} from 'react';
+import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from 'react';
 import {
-    Anyjson, HeadDataConfigProps,
-    HeadDataProps, HeadDataReqProps,
+    Anyjson,
+    HeadDataConfigProps,
+    HeadDataProps,
+    HeadDataReqProps,
     HeadLocalStorageItem,
     OrderType,
     PosFixedProps,
     ReqProps,
-    SelectStatus, SetLocalStorageProps,
+    SelectStatus,
+    SetLocalStorageProps,
     TableProps
 } from './interface';
-import {ArrayToObject, Cancel, DeepClone, GetBrowserClass} from "@paraview/lib";
+import { ArrayToObject, Cancel, DeepClone, GetBrowserClass } from '@paraview/lib';
 import {
     getLocalStorageSelectHead,
     getStringInNumber,
     handGetReqParams,
     requestFunc,
     setLocalStorageSelectHead
-} from "./util";
-import TableHead from "./tableHead";
-import TableBody from "./tableBody";
-import TablePagination from "./tablePagination";
-import TableContainer from "./tableContainer";
-import TableElement from "./tableElement";
-import Loading from "../Loading";
-import useGlobalProps from "../Hooks/useGlobalProps";
-import {$prefixCls} from '../GlobalContext/constant';
-import useFormatMessage from "../GlobalContext/useFormatMessage";
-import localeJson from "./lang";
-import {DragResultProps} from "./thElement";
+} from './util';
+import TableHead from './tableHead';
+import TableBody from './tableBody';
+import TablePagination from './tablePagination';
+import TableContainer from './tableContainer';
+import TableElement from './tableElement';
+import Loading from '../Loading';
+import useGlobalProps from '../Hooks/useGlobalProps';
+import { $prefixCls } from '../GlobalContext/constant';
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
+import { DragResultProps } from './thElement';
 import './index.scss';
 
 // 常量配置
@@ -70,21 +73,22 @@ interface TableConstDataProps {
      *  search: 查询条件
      *  filter: 过滤条件
      */
-    filterSearchCallback?: (item: any, condition: { search?: any, filter?: any }) => boolean;
+    filterSearchCallback?: (item: any, condition: { search?: any; filter?: any }) => boolean;
     /** 判断组件是否销毁 */
     isDestroy?: boolean;
     /** 接口错误回调
      * 返回true,走组件内部错误处理
      * 不返回或者返回false，走外部逻辑
      * */
-    onError?: (err: any) => (Promise<boolean | void> | (boolean | void));
+    onError?: (err: any) => Promise<boolean | void> | (boolean | void);
 }
 
 const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const props: TableProps = useGlobalProps<TableProps>(propsInit, 'Table');
     // 判断浏览器
     const Browser = GetBrowserClass();
-    if (Browser === 'ie') { // IE浏览器没有固定列
+    if (Browser === 'ie') {
+        // IE浏览器没有固定列
         props.fixedColumn = false;
     }
     const {
@@ -153,8 +157,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         getPopupContainer,
         onSort,
         onError,
-        refreshInside = (props.url ? true : false),
-        checkCount = (props.check ? true : false),
+        refreshInside = props.url ? true : false,
+        checkCount = props.check ? true : false
     } = props;
     const intl = useFormatMessage('Table', localeJson);
     const dayNum: number = props.expirationTime ? (props.expirationTime === 0 ? 100000000 : props.expirationTime) : 7; // 过期天数
@@ -174,7 +178,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const [originalHead, setOriginalHead] = useState<any>({}); // 接口原数据表头json
     const [showHeadList, setShowHeadList] = useState<HeadDataProps[]>([]); // 显示列下拉值 所有头部的配置
     const [headDataCom, setHeadDataCom] = useState<HeadDataProps[]>([]); // 表格当前显示列 集合本地数据
-    const [selectFilterCom, setSelectFilterCom] = useState<any>({...defaultFilterValue}); // 过滤值
+    const [selectFilterCom, setSelectFilterCom] = useState<any>({ ...defaultFilterValue }); // 过滤值
     const [loadState, setLoadState] = useState<boolean>(true); // 加载进度条状态
     const [loadMoreUrl, setLoadMoreUrl] = useState<boolean>(false);
     const [reqId] = useState<string>(Math.random().toString());
@@ -208,28 +212,28 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             clearTimeout(constData.current.loadingTimer);
             Cancel(reqId);
             window.removeEventListener('resize', changeResize);
-        }
-    }, [])
+        };
+    }, []);
 
     useEffect(() => {
         if (loading !== undefined) {
             clearTimeout(constData.current.loadingTimer);
             constData.current.loadingTimer = setTimeout(() => {
                 setLoadState(loading);
-            }, 50)
+            }, 50);
         }
-    }, [loading])
+    }, [loading]);
 
     useEffect(() => {
         setLoadMoreUrl(Boolean(loadMore && url));
-    }, [loadMore, url])
+    }, [loadMore, url]);
 
     // 监听page
     useEffect(() => {
         if (props.page !== undefined) {
             handPage(props.page);
         }
-    }, [page])
+    }, [page]);
 
     // 自动计算表格一页展示条数
     useEffect(() => {
@@ -247,20 +251,20 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     // 数组排序
                     sizeArr.sort((a: number, b: number) => {
                         return a - b;
-                    })
+                    });
                     setSizeArrCom([...sizeArr]);
                 }
                 handSize(columnsNUmber);
             }
         }
-    }, [size, autoSize])
+    }, [size, autoSize]);
 
     // 处理表格头部
     useEffect(() => {
         if (props.headData !== undefined) {
             handInitHead(headData, false);
         }
-    }, [headData])
+    }, [headData]);
 
     // 设置总数对象
     useEffect(() => {
@@ -269,16 +273,16 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             const dataHand = handLocalData();
             const handTotalDataJson = ArrayToObject(rowKey, dataHand);
             setTotalDataJson(handTotalDataJson);
-            setRefreshCom(Math.random())
+            setRefreshCom(Math.random());
         }
-    }, [data])
+    }, [data]);
 
     useEffect(() => {
         // 第一次初始化不设置
         if (!constData.current.initReq) return;
         handPage(1);
         constData.current.historyData = [];
-    }, [search, url])
+    }, [search, url]);
 
     useEffect(() => {
         if (constData.current.loadMoreUrl) {
@@ -287,7 +291,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         } else {
             setRefreshCom(Math.random());
         }
-    }, [refresh])
+    }, [refresh]);
 
     // 表格数据获取赋值
     useEffect(() => {
@@ -308,8 +312,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     postBody.orderType = orderTypeArr;
                     // 单个排序
                     if (props.sortTableRadio) {
-                        postBody.orderField = orderFieldArr[0]
-                        postBody.orderType = orderTypeArr[0]
+                        postBody.orderField = orderFieldArr[0];
+                        postBody.orderType = orderTypeArr[0];
                     }
                 }
                 if (selectFilterCom && Object.keys(selectFilterCom).length > 0) {
@@ -318,20 +322,20 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 }
                 if (constData.current.search) {
                     if (typeof constData.current.search === 'object') {
-                        postBody = {...postBody, ...constData.current.search};
+                        postBody = { ...postBody, ...constData.current.search };
                     }
                 }
-                const obj: ReqProps = {url: constData.current.url!, ctx, method, data: postBody};
+                const obj: ReqProps = { url: constData.current.url!, ctx, method, data: postBody };
                 // get 请求
                 if (method === 'Get') {
                     if (paramsCallback) {
                         paramsCallback(obj, (handObj: ReqProps) => {
                             const handUrl: string = handGetReqParams(handObj);
-                            requestData({...handObj, url: handUrl, ctx, method});
-                        })
+                            requestData({ ...handObj, url: handUrl, ctx, method });
+                        });
                     } else {
                         const handUrl: string = handGetReqParams(obj);
-                        requestData({url: handUrl, ctx, method});
+                        requestData({ url: handUrl, ctx, method });
                     }
                 }
                 // post 请求
@@ -339,9 +343,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     if (paramsCallback)
                         paramsCallback(obj, (handObj: ReqProps) => {
                             requestData(handObj);
-                        })
-                    else
-                        requestData(obj);
+                        });
+                    else requestData(obj);
                 }
             }
             if (constData.current.data) {
@@ -350,7 +353,10 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 if (pagination) {
                     if (constData.current.page === null || constData.current.size === null) return;
                     // 分页
-                    const sliceData = dataT.slice((constData.current.page! - 1) * constData.current.size!, (constData.current.page! - 1) * constData.current.size! + constData.current.size!);
+                    const sliceData = dataT.slice(
+                        (constData.current.page! - 1) * constData.current.size!,
+                        (constData.current.page! - 1) * constData.current.size! + constData.current.size!
+                    );
                     setNowPageData(sliceData);
                     setTotal(dataT.length);
                 } else {
@@ -359,15 +365,15 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 }
                 if (props.loading === undefined) setLoadState(false);
             }
-        }, 50)
-    }, [refreshCom])
+        }, 50);
+    }, [refreshCom]);
 
     // 单选赋值默认值
     useEffect(() => {
         if (radioDefaultValue !== undefined && radioDefaultValue !== radioValue) {
             setRadioValue(radioDefaultValue);
         }
-    }, [radioDefaultValue])
+    }, [radioDefaultValue]);
 
     // 复选框赋默认值
     useEffect(() => {
@@ -379,7 +385,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             }
             setCheckJson(json);
         }
-    }, [checkDefaultValue])
+    }, [checkDefaultValue]);
 
     // 设置禁用对象
     useEffect(() => {
@@ -411,33 +417,36 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     numTotal--;
                 } else {
                     if (checkJson[key] !== undefined) {
-                        num++
+                        num++;
                     }
                 }
             }
-            if (num === 0) { // 全不选
+            if (num === 0) {
+                // 全不选
                 return setHeadSelectStatus('not');
             }
-            if (num === numTotal) { // 全选
+            if (num === numTotal) {
+                // 全选
                 return setHeadSelectStatus('all');
             }
-            if (num < numTotal) { // 半选
+            if (num < numTotal) {
+                // 半选
                 return setHeadSelectStatus('half');
             }
         }
-    }, [checkJson, rowData, disabledJson])
+    }, [checkJson, rowData, disabledJson]);
 
     // 表格更新计算是否有滚动条
     useEffect(() => {
-        tableBoxScroll({target: containerRef.current})
-    })
+        tableBoxScroll({ target: containerRef.current });
+    });
 
     /** 设置size */
     const handSize = (num: number) => {
         constData.current.size = num;
         setSizeCom(num);
         setRefreshCom(Math.random());
-    }
+    };
 
     /**
      * 处理page
@@ -446,7 +455,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         constData.current.page = num;
         setPageCom(num);
         setRefreshCom(Math.random());
-    }
+    };
 
     /** 处理本地data */
     const handLocalData = () => {
@@ -457,7 +466,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             dataT = constData.current.data?.list;
         }
         return dataT;
-    }
+    };
 
     /** 本地数据过滤搜索数据 */
     const filterSearchData = (arr: any[]) => {
@@ -466,11 +475,12 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         for (let i = 0, l = arr.length; i < l; i++) {
             const item = arr[i];
             let bol = true;
-            if (constData.current.filterSearchCallback) { // 自定义过滤方法
+            if (constData.current.filterSearchCallback) {
+                // 自定义过滤方法
                 bol = constData.current.filterSearchCallback(item, {
                     search: constData.current.search,
                     filter: constData.current.selectFilterCom
-                })
+                });
             } else {
                 // 过滤条件
                 for (let j = 0, k = filterKeys.length; j < k; j++) {
@@ -488,22 +498,27 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     bol = handLocalSearch(item);
                 }
             }
-            if (bol) handArr.push(item)
+            if (bol) handArr.push(item);
         }
         return handArr;
-    }
+    };
 
     /** 处理本地搜索, 返回true满足搜索条件 */
     const handLocalSearch = (item: any) => {
         let searchKey: any;
-        if (constData.current.search && typeof constData.current.search !== "string" && constData.current.search.searchKey) {
+        if (
+            constData.current.search &&
+            typeof constData.current.search !== 'string' &&
+            constData.current.search.searchKey
+        ) {
             searchKey = constData.current.search.searchKey;
         }
         if (searchKey !== undefined && constData.current.searchKeyName && constData.current.searchKeyName.length > 0) {
             for (let i = 0, l = constData.current.searchKeyName.length; i < l; i++) {
                 const name = constData.current.searchKeyName[i];
                 const nameVal = item[name];
-                if (nameVal.indexOf(searchKey) !== -1) { // 存在一项就满足
+                if (nameVal.indexOf(searchKey) !== -1) {
+                    // 存在一项就满足
                     return true;
                 }
             }
@@ -511,7 +526,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             return true;
         }
         return false;
-    }
+    };
 
     /** 本地显示列key */
     const getTableHeadKey = (): string => {
@@ -525,17 +540,17 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         }
         // url
         if (props.url) {
-            return props.url + '_' + (props.method || 'Get');
+            return `${props.url}_${props.method || 'Get'}`;
         }
         return '';
-    }
+    };
 
     /** 获取储存的表头列 */
     const getLocalStorageHeadCom = () => {
         if (props.rememberColumns === false) return {} as HeadLocalStorageItem;
         const json: HeadLocalStorageItem = getLocalStorageSelectHead(getTableHeadKey(), dayNum);
         return json;
-    }
+    };
 
     /**
      * 设置本地表格列
@@ -567,7 +582,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             json.headDataConfig = obj.headDataConfig || {};
         }
         setLocalStorageSelectHead(getTableHeadKey(), json);
-    }
+    };
 
     /**
      * 处理表格列是否显示
@@ -597,12 +612,12 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 if (item.selected) showHeadArr.push(item);
             }
         }
-    }
+    };
 
     /** 处理序号 */
     const handSerial = (arr: HeadDataProps[]) => {
         const defaultVal: HeadDataProps = {
-            label: intl({id: 'serial'}), // 序号
+            label: intl({ id: 'serial' }), // 序号
             selected: true,
             width: props.radio || props.check || props.expandable ? 45 : 55,
             fixed: 'left',
@@ -614,15 +629,15 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             render: (row: any, item?: any, val?: any, index?: number, rowIndex?: number) => {
                 return Number(rowIndex) + 1;
             }
-        }
+        };
         if (props.serialNumber) {
             if (typeof props.serialNumber === 'boolean') {
                 arr.unshift(defaultVal);
             } else {
-                arr.unshift({...defaultVal, ...props.serialNumber});
+                arr.unshift({ ...defaultVal, ...props.serialNumber });
             }
         }
-    }
+    };
 
     /**
      * 初始化设置表头
@@ -638,7 +653,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         for (let i = 0, l = arr.length; i < l; i++) {
             const item: HeadDataProps = arr[i];
             const name: string = item.name || '';
-            if (typeof item.width === 'number') item.width = item.width + 'px';
+            if (typeof item.width === 'number') item.width = `${item.width}px`;
             if (!bol) item.orderNum = i;
             handHeadShow(item, headShowArr, localHead);
             headArr.push(item);
@@ -647,18 +662,18 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         if (bol) {
             headShowArr.sort((a: HeadDataProps, b: HeadDataProps) => {
                 return Number(a.orderNum) - Number(b.orderNum);
-            })
+            });
             headArr.sort((a: HeadDataProps, b: HeadDataProps) => {
                 return Number(a.orderNum) - Number(b.orderNum);
-            })
+            });
         }
         handSerial(headShowArr); // 处理序号
         handHeadDataCom(headShowArr); // 处理显示列宽度
         setHeadDataCom(headShowArr); // 表格当前显示列 集合本地数据
         setShowHeadList(headArr); // 显示列下拉值 所有头部的配置
-        setHeadDataConfig({...constData.current.headDataConfig});
+        setHeadDataConfig({ ...constData.current.headDataConfig });
         constData.current.headDataJson = json;
-    }
+    };
 
     // 计算左边的差量
     const handLeftWidth = (): number => {
@@ -684,7 +699,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             }
         }
         return leftNum;
-    }
+    };
 
     // 计算右边的差量
     const handRightWidth = (): number => {
@@ -698,7 +713,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             if (props.operate.width) {
                 rightNum += getStringInNumber(props.operate.width);
             } else {
-                if (props.operate.operateBtnRender) { // 操作按钮组
+                if (props.operate.operateBtnRender) {
+                    // 操作按钮组
                     rightNum += 105;
                 } else {
                     rightNum += lineWidth; // 自定义操作
@@ -706,16 +722,16 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             }
         }
         return rightNum;
-    }
+    };
 
     // 获取宽度
-    const getWidth = (item: HeadDataProps): (string | number) => {
+    const getWidth = (item: HeadDataProps): string | number => {
         let w: string | number = item.width || '';
         const name = item.name || '';
         const wDrag = constData.current.headDataConfig[name] && constData.current.headDataConfig[name].width;
         if (wDrag) w = wDrag;
         return w;
-    }
+    };
 
     /**
      * 处理显示列宽度
@@ -728,10 +744,10 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         // 表格最小宽度
         let tableMinWidth: number = 0;
         // 左边差量
-        let leftWidth: number = handLeftWidth();
+        const leftWidth: number = handLeftWidth();
         tableMinWidth += leftWidth;
         // 右边差量
-        let rightWidth: number = handRightWidth();
+        const rightWidth: number = handRightWidth();
         tableMinWidth += rightWidth;
         const posJson: PosFixedProps = {
             leftBol: false,
@@ -748,10 +764,12 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             } else {
                 tableMinWidth += lineWidth;
             }
-            if (item.fixed === 'left' && item.width) { // 固定列必须具有宽度
+            if (item.fixed === 'left' && item.width) {
+                // 固定列必须具有宽度
                 leftArr.push(item);
             }
-            if (item.fixed === 'right' && item.width) { // 固定列必须具有宽度
+            if (item.fixed === 'right' && item.width) {
+                // 固定列必须具有宽度
                 rightArr.push(item);
             }
         }
@@ -797,7 +815,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         }
         setTableMinWidth(tableMinWidth); // 表格最小宽度
         setPosFixed(posJson); // 定位信息
-    }
+    };
 
     /**
      * 处理过滤请求数据
@@ -812,13 +830,13 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             if (itemValue.length === 0) continue; // 未选择的过滤项不参与请求
             const item = headDataJson[name];
             if (item && item.filterRadio) {
-                json[name] = itemValue[0]
+                json[name] = itemValue[0];
             } else {
                 json[name] = itemValue;
             }
         }
         return json;
-    }
+    };
 
     /**
      * 发送请求
@@ -827,7 +845,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const requestData = async (obj: ReqProps) => {
         obj.uuid = reqId;
         if (props.loading === undefined) setLoadState(true);
-        let {data, err}: any = await requestFunc(obj);
+        let { data, err }: any = await requestFunc(obj);
         if (constData.current.isDestroy) return;
         if (err) {
             if (props.loading === undefined) setLoadState(false);
@@ -851,13 +869,13 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     handReqData(handData);
                     if (props.loading === undefined) setLoadState(false);
                 }
-            })
+            });
         } else {
             if (data.data) data = data.data;
             handReqData(data);
             if (props.loading === undefined) setLoadState(false);
         }
-    }
+    };
 
     /**
      * 设置请求数据
@@ -902,7 +920,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             }
             setNowPageData(handData1);
         }
-    }
+    };
 
     /**
      * 设置当前页数据
@@ -922,9 +940,9 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         setRowData(nowPageData);
         // 设置总数对象
         if (url) {
-            setTotalDataJson({...totalDataJson, ...handDataJson});
+            setTotalDataJson({ ...totalDataJson, ...handDataJson });
         }
-    }
+    };
 
     /**
      * 改变页数
@@ -933,7 +951,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const changePage = (num: number | undefined) => {
         if (num !== undefined) handPage(num);
         clearCheckValue();
-    }
+    };
 
     /**
      * 改变每页条数
@@ -943,7 +961,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         if (num !== undefined) handSize(num);
         handPage(1);
         clearCheckValue();
-    }
+    };
 
     /**
      * 加载更多,点击改变分页
@@ -951,7 +969,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const changePageMore = () => {
         const pageHnad: number = Number(pageCom) + 1;
         handPage(pageHnad);
-    }
+    };
 
     /**
      * 排序
@@ -974,7 +992,6 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             if (orderType === undefined) {
                 orderTypeArr[index] = 'asc';
             }
-
         } else {
             // 没有排序过
             orderFieldArr.push(name);
@@ -995,7 +1012,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         constData.current.orderFieldArr = orderFieldArrHand;
         constData.current.orderTypeArr = orderTypeArrHand;
         // 只试用与本地数据
-        if (onSort) onSort({orderField: orderFieldArrHand, orderType: orderTypeArrHand});
+        if (onSort) onSort({ orderField: orderFieldArrHand, orderType: orderTypeArrHand });
         if (constData.current.loadMoreUrl) {
             constData.current.historyData = [];
             handPage(1);
@@ -1008,7 +1025,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
      * @param json 当前选中值
      */
     const handCheckValue = (json: any) => {
-        if (props.checkDefaultValue === undefined) setCheckJson({...json});
+        if (props.checkDefaultValue === undefined) setCheckJson({ ...json });
         const arr = Object.keys(json);
         if (setCheck) {
             const selectData = [];
@@ -1017,7 +1034,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             }
             setCheck(arr, selectData);
         }
-    }
+    };
 
     /**
      * 复选框 - 全选 / 全不选
@@ -1027,7 +1044,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const setAllCheck = (event: React.ChangeEvent<HTMLInputElement>, bol: boolean) => {
         // 存在checkDefaultValue, {...checkJson}解决直接使用checkJson, 复选框会一闪
         // 不存在checkDefaultValue,内部直接记录状态
-        const checkJsonDeep = props.checkDefaultValue !== undefined ? {...checkJson} : checkJson;
+        const checkJsonDeep = props.checkDefaultValue !== undefined ? { ...checkJson } : checkJson;
         for (let i = 0, l = rowData.length; i < l; i++) {
             const key = rowData[i][rowKey];
             if (!disabledJson[key]) {
@@ -1039,7 +1056,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             }
         }
         handCheckValue(checkJsonDeep);
-    }
+    };
 
     /**
      * 复选框 - 选择
@@ -1050,11 +1067,11 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const selectCheck = (event: React.ChangeEvent<HTMLInputElement>, bol: boolean, key: any) => {
         // 存在checkDefaultValue, {...checkJson}解决直接使用checkJson, 复选框会一闪
         // 不存在checkDefaultValue,内部直接记录状态
-        const checkJsonDeep = props.checkDefaultValue !== undefined ? {...checkJson} : checkJson;
+        const checkJsonDeep = props.checkDefaultValue !== undefined ? { ...checkJson } : checkJson;
         checkJsonDeep[key] = bol;
         if (checkJsonDeep[key] === false) delete checkJsonDeep[key]; // 确保json里面的数据都是选中的
         handCheckValue(checkJsonDeep);
-    }
+    };
 
     /**
      * 单选 - 选择
@@ -1073,7 +1090,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             setCheckJson({});
             handCheckValue({});
         }
-    }
+    };
 
     /**
      * 改变选择列
@@ -1087,7 +1104,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         const obj: SetLocalStorageProps = {
             setFixed: true,
             headArr: arr
-        }
+        };
         if (isRest) {
             obj.setDrag = true;
             obj.headDataConfig = {};
@@ -1095,7 +1112,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         // 本地记住选择列
         setLocalStorageHeadCom(obj);
         onClickColumns && onClickColumns(arr, item);
-    }
+    };
 
     /**
      * 改变显示列 bol true重置
@@ -1105,14 +1122,15 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
      */
     const changeShowList = (headShowArr: any, bol?: boolean, item?: any) => {
         if (bol) {
-            constData.current.headDataConfig = {}
+            constData.current.headDataConfig = {};
             setHeadDataConfig({}); // 重置拖拽列
             const arr: any[] = [];
             const arrShow = [...showHeadList];
             handSerial(arrShow);
             for (let i = 0, l = arrShow.length; i < l; i++) {
                 const item: any = arrShow[i];
-                if (item && item.selected) { // 当前显示字段
+                if (item && item.selected) {
+                    // 当前显示字段
                     arr.push(item);
                 }
             }
@@ -1121,10 +1139,10 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         }
         headShowArr.sort((a: HeadDataProps, b: HeadDataProps) => {
             return Number(a.orderNum) - Number(b.orderNum);
-        })
+        });
         const headShowArrHand: any[] = [...headShowArr];
         changeSelectHead(headShowArrHand, item);
-    }
+    };
 
     /**
      * 改变过滤
@@ -1133,22 +1151,22 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         constData.current.selectFilterCom = DeepClone(val);
         setSelectFilterCom(DeepClone(val));
         handPage(1);
-    }
+    };
 
     /** 改变拖拽列width */
     const changeColumnWidth = (headCell: HeadDataProps, result: DragResultProps) => {
         const name = headCell.name || '';
         constData.current.headDataConfig[name] = {
             width: result.width
-        }
-        setHeadDataConfig({...constData.current.headDataConfig}); // 设置表格列配置,被拖动的width
+        };
+        setHeadDataConfig({ ...constData.current.headDataConfig }); // 设置表格列配置,被拖动的width
         handHeadDataCom([...headData]); // 重新计算表格的最小宽度
         // 本地记住拖动列宽度
         setLocalStorageHeadCom({
             headDataConfig: constData.current.headDataConfig,
             setDrag: true
-        })
-    }
+        });
+    };
 
     // 表格头部memo
     const TableHeadMemo = useMemo(() => {
@@ -1184,11 +1202,40 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 changeColumnWidth={changeColumnWidth}
                 getPopupContainer={getPopupContainer}
             />
-        )
-    }, [totalDataJson, showColumns, rowKey, rowData, checkJson, disabledJson, orderTypeArr,
-        orderFieldArr, sortTable, filter, expandable, check, headSelectStatus, radio, align, showHeadList,
-        headDataCom, selectFilterCom, operate, onClickColumns, sortTableRadio, fixedTable, posFixed, beyondText, fixedColumn,
-        lineWidth, dragColumn, headDataConfig, getPopupContainer, onSort, tipMaxWidth])
+        );
+    }, [
+        totalDataJson,
+        showColumns,
+        rowKey,
+        rowData,
+        checkJson,
+        disabledJson,
+        orderTypeArr,
+        orderFieldArr,
+        sortTable,
+        filter,
+        expandable,
+        check,
+        headSelectStatus,
+        radio,
+        align,
+        showHeadList,
+        headDataCom,
+        selectFilterCom,
+        operate,
+        onClickColumns,
+        sortTableRadio,
+        fixedTable,
+        posFixed,
+        beyondText,
+        fixedColumn,
+        lineWidth,
+        dragColumn,
+        headDataConfig,
+        getPopupContainer,
+        onSort,
+        tipMaxWidth
+    ]);
 
     // 表格内容memo
     const TableBodyMemo = useMemo(() => {
@@ -1240,12 +1287,53 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 tipMaxWidth={tipMaxWidth}
                 lineHeight={lineHeight}
             />
-        )
-    }, [showColumns, formatter, rowKey, rowData, headDataCom, expandable, check, radio, checkJson, sortTable,
-        orderTypeArr, orderFieldArr, radioValue, disabledJson, align, tableCell, operate, setRadio, setCheck,
-        totalDataJson, loadMore, loadMoreRender, onClickMore, total, pageCom, sizeCom, loadMoreUrl, expandValue,
-        expandMultiple, disabledExpand, onExpand, defaultExpandAllRows, loadState, emptyProps, url, disabledArrStatus,
-        posFixed, beyondText, fixedTable, fixedColumn, onClickRow, rowClassMapping, tipMaxWidth, lineHeight])
+        );
+    }, [
+        showColumns,
+        formatter,
+        rowKey,
+        rowData,
+        headDataCom,
+        expandable,
+        check,
+        radio,
+        checkJson,
+        sortTable,
+        orderTypeArr,
+        orderFieldArr,
+        radioValue,
+        disabledJson,
+        align,
+        tableCell,
+        operate,
+        setRadio,
+        setCheck,
+        totalDataJson,
+        loadMore,
+        loadMoreRender,
+        onClickMore,
+        total,
+        pageCom,
+        sizeCom,
+        loadMoreUrl,
+        expandValue,
+        expandMultiple,
+        disabledExpand,
+        onExpand,
+        defaultExpandAllRows,
+        loadState,
+        emptyProps,
+        url,
+        disabledArrStatus,
+        posFixed,
+        beyondText,
+        fixedTable,
+        fixedColumn,
+        onClickRow,
+        rowClassMapping,
+        tipMaxWidth,
+        lineHeight
+    ]);
 
     // 表格分页memo
     const TablePaginationMemo = useMemo(() => {
@@ -1271,9 +1359,26 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     currentPageTotal={rowData.length}
                 />
             )
-        )
-    }, [total, pageCom, sizeCom, sizeArrCom, pagination, loadMore, autoPagination, paginationType, flippingArrow, refreshInside,
-        checkCount, headSelectStatus, rowData, checkJson, disabledJson, totalDataJson, rowData])
+        );
+    }, [
+        total,
+        pageCom,
+        sizeCom,
+        sizeArrCom,
+        pagination,
+        loadMore,
+        autoPagination,
+        paginationType,
+        flippingArrow,
+        refreshInside,
+        checkCount,
+        headSelectStatus,
+        rowData,
+        checkJson,
+        disabledJson,
+        totalDataJson,
+        rowData
+    ]);
 
     // 表格内容滚动
     const tableBoxScroll = (e: any) => {
@@ -1293,11 +1398,11 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             return;
         }
         dom.classList.add('table-scroll-middle');
-    }
+    };
 
     // 处理class
     const handClass = (): string => {
-        let str: string = $prefixCls + '-table';
+        let str: string = `${$prefixCls}-table`;
         if (showColumns === 'inside') str += ` ${$prefixCls}-table-columns-inside`;
         if (pagination) str += ` ${$prefixCls}-table-pagination`;
         if (loadMore) str += ` ${$prefixCls}-table-load-more`;
@@ -1309,14 +1414,14 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         if (expandable) str += ` ${$prefixCls}-table-expandable`;
         if (rowData.length === 0) str += ` ${$prefixCls}-table-no-data`;
         if (loadState) str += ` ${$prefixCls}-table-load`;
-        if (className) str += ' ' + className;
+        if (className) str += ` ${className}`;
         return str;
-    }
+    };
 
     // 改变屏幕大小
     const changeResize = () => {
-        tableBoxScroll({target: containerRef.current})
-    }
+        tableBoxScroll({ target: containerRef.current });
+    };
 
     return (
         <div
@@ -1332,7 +1437,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             >
                 <TableElement
                     fixedColumn={fixedColumn}
-                    style={{minWidth: tableMinWidth + 'px'}}>
+                    style={{ minWidth: `${tableMinWidth}px` }}
+                >
                     {/* 表格头部 */}
                     {TableHeadMemo}
                     {/* 表格内容 */}
@@ -1344,7 +1450,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             {/* 表格分页 */}
             {TablePaginationMemo}
         </div>
-    )
-}
+    );
+};
 
 export default Table;

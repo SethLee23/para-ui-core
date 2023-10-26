@@ -8,47 +8,47 @@ import { TooltipProps as RcTooltipProps } from 'rc-tooltip/lib/Tooltip';
 
 //tooltip 位置
 export type TooltipPlacement =
-  | 'top'
-  | 'left'
-  | 'right'
-  | 'bottom'
-  | 'topLeft'
-  | 'topRight'
-  | 'bottomLeft'
-  | 'bottomRight'
-  | 'leftTop'
-  | 'leftBottom'
-  | 'rightTop'
-  | 'rightBottom'
-  //遗留写法
-  | 'bottom-end'
-  | 'bottom-start'
-  | 'left-end'
-  | 'left-start'
-  | 'right-end'
-  | 'right-start'
-  | 'top-end'
-  | 'top-start';
+    | 'top'
+    | 'left'
+    | 'right'
+    | 'bottom'
+    | 'topLeft'
+    | 'topRight'
+    | 'bottomLeft'
+    | 'bottomRight'
+    | 'leftTop'
+    | 'leftBottom'
+    | 'rightTop'
+    | 'rightBottom'
+    //遗留写法
+    | 'bottom-end'
+    | 'bottom-start'
+    | 'left-end'
+    | 'left-start'
+    | 'right-end'
+    | 'right-start'
+    | 'top-end'
+    | 'top-start';
 
 export interface TooltipProps extends Partial<Omit<RcTooltipProps, 'children'>> {
-  /** 提示文字 */
-  title?: React.ReactNode;
-  /** 位置 */
-  placement?: TooltipPlacement;
-  /** 被遮挡时自动调整位置 */
-  autoAdjustOverflow?: boolean;
-  /** 渲染容器 */
-  getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
-  /** 子节点 */
-  children?: React.ReactNode;
-  /** 控制浮层是否显示 */
-  open?: boolean;
-  /** 跟随光标移动 */
-  followCursor?: boolean;
-  /** 容器最大宽度 */
-  maxWidth?: number | string;
-  /** 禁用标志 */
-  disabled?: boolean;
+    /** 提示文字 */
+    title?: React.ReactNode;
+    /** 位置 */
+    placement?: TooltipPlacement;
+    /** 被遮挡时自动调整位置 */
+    autoAdjustOverflow?: boolean;
+    /** 渲染容器 */
+    getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
+    /** 子节点 */
+    children?: React.ReactNode;
+    /** 控制浮层是否显示 */
+    open?: boolean;
+    /** 跟随光标移动 */
+    followCursor?: boolean;
+    /** 容器最大宽度 */
+    maxWidth?: number | string;
+    /** 禁用标志 */
+    disabled?: boolean;
 
-  [name: string]: any;
+    [name: string]: any;
 }

@@ -3,22 +3,22 @@
  * @date 2022/8/3 3:50 PM
  * @description 选择器选择
  */
-import React, {useState, useRef, ReactNode, useEffect} from 'react';
+import React, { useState, useRef, ReactNode, useEffect } from 'react';
 import clsx from 'clsx';
-import HelperText, {HelperTextDetailProps} from "../HelperText";
-import Label, {LabelTooltipProps} from "../Label";
-import Dropdown from "../Dropdown";
-import Selector, {handFieldConfig} from "../Selector";
+import HelperText, { HelperTextDetailProps } from '../HelperText';
+import Label, { LabelTooltipProps } from '../Label';
+import Dropdown from '../Dropdown';
+import Selector, { handFieldConfig } from '../Selector';
 import AutoTips from '../AutoTips';
-import Popover from "../Popover";
-import {SelectorFieldConfigProps, SelectorProps} from "../Selector/interface";
-import CloseCircleF from "@para-ui/icons/CloseCircleF";
-import Down from "@para-ui/icons/Down";
-import CloseIcon from "@para-ui/icons/Close";
-import {$prefixCls} from "../GlobalContext/constant";
-import useFormatMessage from "../GlobalContext/useFormatMessage";
-import localeJson from "./lang";
-import Tooltip, {TooltipProps} from "../Tooltip";
+import Popover from '../Popover';
+import { SelectorFieldConfigProps, SelectorProps } from '../Selector/interface';
+import CloseCircleF from '@para-ui/icons/CloseCircleF';
+import Down from '@para-ui/icons/Down';
+import CloseIcon from '@para-ui/icons/Close';
+import { $prefixCls } from '../GlobalContext/constant';
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
+import Tooltip, { TooltipProps } from '../Tooltip';
 import './index.scss';
 
 //下拉选择器属性
@@ -40,7 +40,7 @@ export interface SelectorPickerProps extends HelperTextDetailProps {
      */
     disabledTooltip?: TooltipProps;
     /** style */
-    style?: React.CSSProperties
+    style?: React.CSSProperties;
     /** placeholder */
     placeholder?: string;
     /** 是否多选 */
@@ -58,9 +58,16 @@ export interface SelectorPickerProps extends HelperTextDetailProps {
     /** 清除回调 */
     onClear?: () => void;
     /** 改变事件 val绑定值, node处理过的数据 rowData原始数据 */
-    onChange?: (val: Record<string, any>[] | Record<string, any> | null, node: Record<string, any>, rowData: Record<string, any>) => void;
+    onChange?: (
+        val: Record<string, any>[] | Record<string, any> | null,
+        node: Record<string, any>,
+        rowData: Record<string, any>
+    ) => void;
     /** 选择器属性 */
-    selectorProps?: Omit<SelectorProps, 'layout' | 'disabled' | 'value' | 'defaultValue' | 'disabled' | 'onChange' | 'selectMode'>;
+    selectorProps?: Omit<
+        SelectorProps,
+        'layout' | 'disabled' | 'value' | 'defaultValue' | 'disabled' | 'onChange' | 'selectMode'
+    >;
     /** 浮层渲染容器 */
     getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
     /** 更多className */
@@ -79,7 +86,7 @@ interface ConstDataProps {
 }
 
 //下拉选择器
-const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
+const SelectorPicker: React.FC<SelectorPickerProps> = props => {
     const intl = useFormatMessage('SelectorPicker', localeJson);
     const {
         className,
@@ -106,15 +113,23 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         morePopoverClassName,
         getPopupContainer
     } = props;
-    const fieldConfigHand: SelectorFieldConfigProps = handFieldConfig(props.selectorProps?.fieldConfig, props.selectorProps?.rowKey || 'key'); // 字段配置,对应数据字段
-    const selectorFieldConfigHand: SelectorFieldConfigProps = {...fieldConfigHand, ...props.selectorProps?.backDataFieldConfig}; // 选中值字段配置,对应数据字段
-    const [valueCom, setValueCom] = useState<Record<string, any>[] | Record<string, any>>(!defaultValue ? [] : defaultValue);
+    const fieldConfigHand: SelectorFieldConfigProps = handFieldConfig(
+        props.selectorProps?.fieldConfig,
+        props.selectorProps?.rowKey || 'key'
+    ); // 字段配置,对应数据字段
+    const selectorFieldConfigHand: SelectorFieldConfigProps = {
+        ...fieldConfigHand,
+        ...props.selectorProps?.backDataFieldConfig
+    }; // 选中值字段配置,对应数据字段
+    const [valueCom, setValueCom] = useState<Record<string, any>[] | Record<string, any>>(
+        !defaultValue ? [] : defaultValue
+    );
     const [open, setOpen] = useState<boolean>(false); // 显示下拉
     const [openMore, setOpenMore] = useState<boolean>(false); // 显示更多
     const [morePos, setMorePos] = useState<number | null>(null); // 超出在原始位置
     const refDom = useRef<HTMLDivElement>(null); // 容器
-    const constData = useRef<ConstDataProps>({list: []});
-    const prefixCls = $prefixCls + '-selector-picker';
+    const constData = useRef<ConstDataProps>({ list: [] });
+    const prefixCls = `${$prefixCls}-selector-picker`;
 
     constData.current.value = value;
     constData.current.valueCom = valueCom;
@@ -124,7 +139,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
     const handValue = () => {
         if (constData.current.value !== undefined) return constData.current.value;
         return constData.current.valueCom;
-    }
+    };
     /** 处理组件绑定的值 */
     const handComVal = () => {
         const val = handValue();
@@ -133,7 +148,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
             handVal = [...val];
         }
         return handVal;
-    }
+    };
 
     constData.current.list = handComVal();
 
@@ -141,18 +156,18 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         if (!overLine && multiple) {
             window.addEventListener('resize', changeSize);
         } else {
-            window.removeEventListener("resize", changeSize);
+            window.removeEventListener('resize', changeSize);
         }
         return () => {
-            window.removeEventListener("resize", changeSize);
-        }
-    }, [overLine, multiple])
+            window.removeEventListener('resize', changeSize);
+        };
+    }, [overLine, multiple]);
 
     useEffect(() => {
         changeSize();
         return () => {
             clearTimeout(constData.current.resizeTimer);
-        }
+        };
     }, [valueCom, value]);
 
     /**
@@ -175,7 +190,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
             // 一行
             if (constData.current.list.length <= index!) handleCloseMore();
         }
-    }
+    };
 
     /** 改变屏幕大小 */
     const changeSize = () => {
@@ -184,8 +199,8 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         constData.current.resizeTimer = setTimeout(() => {
             setMorePos(constData.current.list.length);
             handMultiline();
-        }, 50)
-    }
+        }, 50);
+    };
 
     //删除当前选中项
     const handleTagRemove = (opt: Record<string, any>, index: number, e: React.MouseEvent) => {
@@ -195,13 +210,17 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
     };
 
     /** 改变事件 val绑定值, node处理过的数据 rowData原始数据 */
-    const onChangeCom = (val: Record<string, any>[] | Record<string, any> | null, node: Record<string, any>, rowData: Record<string, any>) => {
+    const onChangeCom = (
+        val: Record<string, any>[] | Record<string, any> | null,
+        node: Record<string, any>,
+        rowData: Record<string, any>
+    ) => {
         onChange && onChange(val, node, rowData);
         if (!multiple) setOpen(false);
         if (value === undefined) {
             setValueCom(!val ? [] : val);
         }
-    }
+    };
 
     /** 处理标题 */
     const renderLabel = () => {
@@ -214,7 +233,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
                 />
             );
         }
-    }
+    };
 
     /** 下拉浮层 */
     const renderOverlay = () => {
@@ -227,21 +246,19 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
                 defaultValue,
                 onChange: onChangeCom,
                 ...selectorProps
-            }
+            };
             return obj;
-        }
+        };
 
         return (
             <div
                 className={'selector-picker-dropdown-content'}
-                style={{width: (refDom && refDom.current ? refDom.current.offsetWidth : 0) + 'px'}}
+                style={{ width: `${refDom && refDom.current ? refDom.current.offsetWidth : 0}px` }}
             >
-                <Selector
-                    {...handSelectorProps()}
-                />
+                <Selector {...handSelectorProps()} />
             </div>
-        )
-    }
+        );
+    };
 
     /**
      * 点击显示更多
@@ -251,12 +268,12 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         e.stopPropagation();
         setOpenMore(true);
         setOpen(false);
-    }
+    };
 
     // 关闭显示更多
     const handleCloseMore = () => {
         if (constData.current.openMore) setOpenMore(false);
-    }
+    };
 
     //全部清空
     const handleAllClear = (e: React.MouseEvent) => {
@@ -270,49 +287,56 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
     const onVisibleChange = (bol: boolean) => {
         if (disabled) return;
         setOpen(bol);
-    }
+    };
 
     /** 处理单/多选内容 */
     const handDetail = () => {
-        if (multiple) { // 多选
+        if (multiple) {
+            // 多选
             return (
                 <div className={'selector-picker-wrapper-content-check'}>
-                    {
-                        constData.current.list.map((item: Record<string, any>, index: number) => {
-                            if (morePos !== null && morePos <= index) return null;
-                            const labelStr: string = selectorFieldConfigHand.mainTitle || '';
-                            const valKey: string = selectorFieldConfigHand.key || '';
-                            const val = item[labelStr] || item[valKey];
-                            const renderVal = tagRender && tagRender(item);
-                            let isClose: boolean = true;
-                            if (disabled === true) {
-                                isClose = false; // 禁用不显示×
-                            }
+                    {constData.current.list.map((item: Record<string, any>, index: number) => {
+                        if (morePos !== null && morePos <= index) return null;
+                        const labelStr: string = selectorFieldConfigHand.mainTitle || '';
+                        const valKey: string = selectorFieldConfigHand.key || '';
+                        const val = item[labelStr] || item[valKey];
+                        const renderVal = tagRender && tagRender(item);
+                        let isClose: boolean = true;
+                        if (disabled === true) {
+                            isClose = false; // 禁用不显示×
+                        }
+                        return (
+                            <div
+                                className={
+                                    isClose
+                                        ? 'check-select-content-item'
+                                        : 'check-select-content-item check-select-content-item-noclose'
+                                }
+                                key={index}
+                            >
+                                <span>
+                                    <AutoTips placement={'top-start'}>{renderVal || val}</AutoTips>
+                                </span>
+                                {isClose && (
+                                    <CloseIcon onClick={(e: React.MouseEvent) => handleTagRemove?.(item, index, e)} />
+                                )}
+                            </div>
+                        );
+                    })}
+                    {(() => {
+                        if (morePos !== null && constData.current.list.length > morePos) {
                             return (
                                 <div
-                                    className={isClose ? 'check-select-content-item' : 'check-select-content-item check-select-content-item-noclose'}
-                                    key={index}>
-                                    <span><AutoTips placement={"top-start"}>{renderVal || val}</AutoTips></span>
-                                    {isClose && <CloseIcon
-                                        onClick={(e: React.MouseEvent) => handleTagRemove?.(item, index, e)} />}
+                                    className="check-select-content-item check-select-content-item-more"
+                                    onClick={clickMore}
+                                >
+                                    <span>+{constData.current.list.length - morePos}</span>
                                 </div>
-                            )
-                        })
-                    }
-                    {
-                        (() => {
-                            if (morePos !== null && constData.current.list.length > morePos) {
-                                return (
-                                    <div className="check-select-content-item check-select-content-item-more"
-                                        onClick={clickMore}>
-                                        <span>+{constData.current.list.length - morePos}</span>
-                                    </div>
-                                )
-                            }
-                        })()
-                    }
+                            );
+                        }
+                    })()}
                 </div>
-            )
+            );
         }
         // 单选
         const labelStr: string = selectorFieldConfigHand.mainTitle || '';
@@ -322,20 +346,16 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
         const resultVal = renderVal || val;
         return (
             <div className={'selector-picker-wrapper-content-radio'}>
-                {overLine ? (resultVal) : <AutoTips placement={"top-start"}>{resultVal}</AutoTips>}
+                {overLine ? resultVal : <AutoTips placement={'top-start'}>{resultVal}</AutoTips>}
             </div>
-        )
-    }
+        );
+    };
 
     /** 处理内容 */
     const renderTagContent = () => {
         if (!constData.current.list.length) return null;
-        return (
-            <div className={'selector-picker-wrapper-content'}>
-                {handDetail()}
-            </div>
-        )
-    }
+        return <div className={'selector-picker-wrapper-content'}>{handDetail()}</div>;
+    };
 
     /** dropdown 主体 */
     const renderAnchor = () => {
@@ -346,16 +366,21 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
                 {/* placeholder */}
                 {!constData.current.list.length && <span className={'selector-picker-placeholder'}>{placeholder}</span>}
                 {/* 下拉图标 */}
-                <span className={'selector-picker-arrow'}><Down /></span>
+                <span className={'selector-picker-arrow'}>
+                    <Down />
+                </span>
                 {/* 清除图标 */}
                 {allowClear && constData.current.list.length && !disabled ? (
-                    <span className={`selector-picker-clear`} onClick={handleAllClear}>
+                    <span
+                        className={`selector-picker-clear`}
+                        onClick={handleAllClear}
+                    >
                         <CloseCircleF />
                     </span>
                 ) : null}
             </div>
-        )
-    }
+        );
+    };
 
     /** 多选更多弹窗内容 */
     const morePopoverContent = () => {
@@ -363,42 +388,46 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
             <div className="select-more">
                 <div className="select-more-title">
                     {/* 已选中 */}
-                    <span>{intl({id: 'more'})}</span>
+                    <span>{intl({ id: 'more' })}</span>
                     {/*<span>({constData.current.list.length - Number(morePos)})</span>*/}
                 </div>
                 <div className="select-more-content">
-                    {
-                        constData.current.list.map((item: Record<string, any>, index: number) => {
-                            if (morePos !== null && morePos > index) return null;
-                            const labelStr: string = selectorFieldConfigHand.mainTitle || '';
-                            const valKey: string = selectorFieldConfigHand.key || '';
-                            const val = item[labelStr] || item[valKey];
-                            const renderVal = tagRender && tagRender(item);
-                            let isClose: boolean = true;
-                            if (disabled === true) {
-                                isClose = false; // 禁用不显示×
-                            }
-                            return (
-                                <div className="select-more-content-item" key={index}>
-                                    <span><AutoTips placement={"top-start"}>{renderVal || val}</AutoTips></span>
-                                    {isClose && <CloseIcon
-                                        onClick={(e: React.MouseEvent) => handleTagRemove?.(item, index, e)} />}
-                                </div>
-                            )
-                        })
-                    }
+                    {constData.current.list.map((item: Record<string, any>, index: number) => {
+                        if (morePos !== null && morePos > index) return null;
+                        const labelStr: string = selectorFieldConfigHand.mainTitle || '';
+                        const valKey: string = selectorFieldConfigHand.key || '';
+                        const val = item[labelStr] || item[valKey];
+                        const renderVal = tagRender && tagRender(item);
+                        let isClose: boolean = true;
+                        if (disabled === true) {
+                            isClose = false; // 禁用不显示×
+                        }
+                        return (
+                            <div
+                                className="select-more-content-item"
+                                key={index}
+                            >
+                                <span>
+                                    <AutoTips placement={'top-start'}>{renderVal || val}</AutoTips>
+                                </span>
+                                {isClose && (
+                                    <CloseIcon onClick={(e: React.MouseEvent) => handleTagRemove?.(item, index, e)} />
+                                )}
+                            </div>
+                        );
+                    })}
                 </div>
             </div>
-        )
-    }
+        );
+    };
 
     // 处理下拉框更多class
     const handleClassMorePopover = (): string => {
         let str: string = `${$prefixCls}-selector-more-popover ${$prefixCls}-scrollbar-small`;
         if (size) str += ` ${$prefixCls}-selector-more-popover-${size}`;
-        if (morePopoverClassName) str += ' ' + morePopoverClassName;
+        if (morePopoverClassName) str += ` ${morePopoverClassName}`;
         return str;
-    }
+    };
 
     /** 多选超出popover */
     const morePopover = () => {
@@ -412,8 +441,8 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
             >
                 {renderAnchor()}
             </Popover>
-        )
-    }
+        );
+    };
 
     /** 处理内容 */
     const renderContent = () => {
@@ -425,44 +454,49 @@ const SelectorPicker: React.FC<SelectorPickerProps> = (props) => {
                 placement={'bottomLeft'}
                 trigger={['click']}
                 onVisibleChange={onVisibleChange}
-                overlayClassName={$prefixCls + '-selector-picker-dropdown'}
+                overlayClassName={`${$prefixCls}-selector-picker-dropdown`}
                 getPopupContainer={getPopupContainer}
             >
-                {
-                    disabledTooltip ? (
-                        <Tooltip
-                            disabled={true}
-                            {...disabledTooltip}
-                        >
-                            {morePopover()}
-                        </Tooltip>
-                    ) : morePopover()
-                }
+                {disabledTooltip ? (
+                    <Tooltip
+                        disabled={true}
+                        {...disabledTooltip}
+                    >
+                        {morePopover()}
+                    </Tooltip>
+                ) : (
+                    morePopover()
+                )}
             </Dropdown>
-        )
-    }
-
-    /** 生成cls */
-    const makeCls = () => {
-        return clsx(prefixCls,
-            className,
-            {
-                [`${prefixCls}-focused`]: open,
-                [`${prefixCls}-disabled`]: disabled,
-                [`${prefixCls}-error`]: error,
-                [`${prefixCls}-clear`]: allowClear && constData.current.list.length,
-                [`${prefixCls}-${size}`]: size,
-                [`${prefixCls}-wrap`]: overLine,
-                [`${prefixCls}-nowrap`]: !overLine,
-            }
         );
     };
 
+    /** 生成cls */
+    const makeCls = () => {
+        return clsx(prefixCls, className, {
+            [`${prefixCls}-focused`]: open,
+            [`${prefixCls}-disabled`]: disabled,
+            [`${prefixCls}-error`]: error,
+            [`${prefixCls}-clear`]: allowClear && constData.current.list.length,
+            [`${prefixCls}-${size}`]: size,
+            [`${prefixCls}-wrap`]: overLine,
+            [`${prefixCls}-nowrap`]: !overLine
+        });
+    };
+
     return (
-        <div className={makeCls()} style={style} ref={refDom}>
+        <div
+            className={makeCls()}
+            style={style}
+            ref={refDom}
+        >
             {renderLabel()}
             {renderContent()}
-            <HelperText error={error} helperText={helperText} hideErrorDom={hideErrorDom} />
+            <HelperText
+                error={error}
+                helperText={helperText}
+                hideErrorDom={hideErrorDom}
+            />
         </div>
     );
 };

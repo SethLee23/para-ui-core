@@ -1,13 +1,13 @@
-import {PickerMode} from 'rc-picker/lib/interface';
-import {PickerLocale} from './generatePicker';
-import {SharedTimeProps} from "rc-picker/lib/panels/TimePanel";
+import { PickerMode } from 'rc-picker/lib/interface';
+import { PickerLocale } from './generatePicker';
+import { SharedTimeProps } from 'rc-picker/lib/panels/TimePanel';
 import dayjs from 'dayjs';
-import {getNearestOverflowAncestor} from "../GlobalContext/usePopupContainer";
+import { getNearestOverflowAncestor } from '../GlobalContext/usePopupContainer';
 
 export function getPlaceholder(
     picker: PickerMode | undefined,
     locale: PickerLocale,
-    customizePlaceholder?: string,
+    customizePlaceholder?: string
 ): string {
     if (customizePlaceholder !== undefined) {
         return customizePlaceholder;
@@ -34,7 +34,7 @@ export function getPlaceholder(
 export function getRangePlaceholder(
     picker: PickerMode | undefined,
     locale: PickerLocale,
-    customizePlaceholder?: [string, string],
+    customizePlaceholder?: [string, string]
 ) {
     if (customizePlaceholder !== undefined) {
         return customizePlaceholder;
@@ -63,50 +63,47 @@ function toArray<T>(list: T | T[]): T[] {
 }
 
 export function getTimeProps<DateType, DisabledTime>(
-    props: { format?: string; picker?: PickerMode } & Omit<
-      SharedTimeProps<DateType>,
-      'disabledTime'
-    > & {
-        disabledTime?: DisabledTime;
-      },
-  ) {
+    props: { format?: string; picker?: PickerMode } & Omit<SharedTimeProps<DateType>, 'disabledTime'> & {
+            disabledTime?: DisabledTime;
+        }
+) {
     const { format, picker, showHour, showMinute, showSecond, use12Hours } = props;
-  
+
     const firstFormat = toArray(format)[0];
     const showTimeObj = { ...props };
-  
+
     if (firstFormat && typeof firstFormat === 'string') {
-      if (!firstFormat.includes('s') && showSecond === undefined) {
-        showTimeObj.showSecond = false;
-      }
-      if (!firstFormat.includes('m') && showMinute === undefined) {
-        showTimeObj.showMinute = false;
-      }
-      if (
-        !firstFormat.includes('H') &&
-        !firstFormat.includes('h') &&
-        !firstFormat.includes('K') &&
-        !firstFormat.includes('k') &&
-        showHour === undefined
-      ) {
-        showTimeObj.showHour = false;
-      }
-      if ((firstFormat.includes('a') || firstFormat.includes('A')) && use12Hours === undefined) {
-        showTimeObj.use12Hours = true;
-      }
+        if (!firstFormat.includes('s') && showSecond === undefined) {
+            showTimeObj.showSecond = false;
+        }
+        if (!firstFormat.includes('m') && showMinute === undefined) {
+            showTimeObj.showMinute = false;
+        }
+        if (
+            !firstFormat.includes('H') &&
+            !firstFormat.includes('h') &&
+            !firstFormat.includes('K') &&
+            !firstFormat.includes('k') &&
+            showHour === undefined
+        ) {
+            showTimeObj.showHour = false;
+        }
+        if ((firstFormat.includes('a') || firstFormat.includes('A')) && use12Hours === undefined) {
+            showTimeObj.use12Hours = true;
+        }
     }
-  
+
     if (picker === 'time') {
-      return showTimeObj;
+        return showTimeObj;
     }
-  
+
     if (typeof firstFormat === 'function') {
-      // format of showTime should use default when format is custom format function
-      delete showTimeObj.format;
+        // format of showTime should use default when format is custom format function
+        delete showTimeObj.format;
     }
-  
+
     return {
-      showTime: showTimeObj,
+        showTime: showTimeObj
     };
 }
 
@@ -114,11 +111,9 @@ export function formatPickerValue(value: unknown, format?: string) {
     if (typeof value === 'string') {
         if (value === '') return null;
         if (format) {
-            if (dayjs(value, format).isValid())
-                return dayjs(value, format);
+            if (dayjs(value, format).isValid()) return dayjs(value, format);
         } else {
-            if (dayjs(value).isValid())
-                return dayjs(value);
+            if (dayjs(value).isValid()) return dayjs(value);
         }
         return null;
     }
@@ -126,9 +121,9 @@ export function formatPickerValue(value: unknown, format?: string) {
 }
 
 export function mergedLocale(locale: { lang: any; timeLang: any }, defaultLocale: PickerLocale) {
-    let lang = {...defaultLocale?.lang, ...(locale?.lang || {})};
-    let timePickerLocale = {...defaultLocale?.timePickerLocale, ...(locale?.timeLang || {})};
-    return {lang, timePickerLocale}
+    const lang = { ...defaultLocale?.lang, ...(locale?.lang || {}) };
+    const timePickerLocale = { ...defaultLocale?.timePickerLocale, ...(locale?.timeLang || {}) };
+    return { lang, timePickerLocale };
 }
 
 //最近的绝对定位滚动元素
@@ -139,25 +134,26 @@ export function getNearestAbsoluteAncestor(node: Node, pos: string): HTMLElement
         return null;
     }
     if (parentNode instanceof window.HTMLElement) {
-        const {position} = window.getComputedStyle(parentNode);
-        if (new RegExp(pos).test(position))
-            return parentNode;
+        const { position } = window.getComputedStyle(parentNode);
+        if (new RegExp(pos).test(position)) return parentNode;
     }
     return getNearestAbsoluteAncestor(parentNode as HTMLElement, pos);
 }
 
 //下拉弹出框关闭时，隔离dom污染
 export function isolationPopupPollution(open: boolean, uniqueCls: string) {
-    let popupDom = document.getElementsByClassName(`${uniqueCls}`)[0];
+    const popupDom = document.getElementsByClassName(`${uniqueCls}`)[0];
     if (!popupDom) return;
-    let position = open ? 'fixed' : 'absolute';
-    let nearestDom = getNearestAbsoluteAncestor(popupDom, position);
+    const position = open ? 'fixed' : 'absolute';
+    const nearestDom = getNearestAbsoluteAncestor(popupDom, position);
     if (!nearestDom) return;
-    if (!open) { //关闭弹框
+    if (!open) {
+        //关闭弹框
         nearestDom.style.position = 'fixed';
         nearestDom.style.left = '-9999px';
         nearestDom.style.top = '-9999px';
-    } else { //打开弹框
+    } else {
+        //打开弹框
         nearestDom.style.position = 'absolute';
         nearestDom.style.left = '0';
         nearestDom.style.top = '0';
@@ -168,11 +164,11 @@ export function isolationPopupPollution(open: boolean, uniqueCls: string) {
 export function getPopupContainer(triggerNode: HTMLElement, customizeContainer: any, wrapRef: any) {
     let container: HTMLElement;
     if (!customizeContainer) {
-        let rootNode = wrapRef.current;
+        const rootNode = wrapRef.current;
         if (rootNode) {
             container = getNearestOverflowAncestor(rootNode);
-            let scrollHeight: number = container.scrollHeight;
-            let clientHeight: number = container.clientHeight;
+            const scrollHeight: number = container.scrollHeight;
+            const clientHeight: number = container.clientHeight;
             if (scrollHeight <= clientHeight) {
                 container = document.body;
             }
@@ -185,7 +181,6 @@ export function getPopupContainer(triggerNode: HTMLElement, customizeContainer: 
                 container.style.position = 'relative';
             }
         }
-        
     } else {
         container = customizeContainer(triggerNode) || document.body;
     }

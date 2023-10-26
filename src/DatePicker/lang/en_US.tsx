@@ -1,6 +1,6 @@
 import CalendarLocale from 'rc-picker/lib/locale/en_US';
 import TimePickerLocale from '../../TimePicker/locale/en_US';
-import {PickerLocale} from '../generatePicker';
+import { PickerLocale } from '../generatePicker';
 
 // Merge into a locale object
 const locale: PickerLocale = {
@@ -20,8 +20,8 @@ const locale: PickerLocale = {
         ok: 'Ok'
     },
     timePickerLocale: {
-        ...TimePickerLocale,
-    },
+        ...TimePickerLocale
+    }
 };
 
 export default locale;

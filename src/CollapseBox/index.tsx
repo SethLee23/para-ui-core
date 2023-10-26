@@ -3,10 +3,10 @@
  * @date 2022/5/23 2:19 PM
  * @description 折叠容器
  */
-import React, {FunctionComponent, useRef, useEffect, useState} from 'react';
-import {Transition} from 'react-transition-group';
-import {getTransitionProps, getAutoHeightDuration} from './util';
-import {$prefixCls} from '../GlobalContext/constant';
+import React, { FunctionComponent, useRef, useEffect, useState } from 'react';
+import { Transition } from 'react-transition-group';
+import { getTransitionProps, getAutoHeightDuration } from './util';
+import { $prefixCls } from '../GlobalContext/constant';
 import './index.scss';
 
 export interface CollapseBoxProps {
@@ -24,7 +24,6 @@ export interface CollapseBoxProps {
 
     [name: string]: any;
 }
-
 
 const CollapseBox: FunctionComponent<CollapseBoxProps> = (props: CollapseBoxProps) => {
     const {
@@ -45,33 +44,32 @@ const CollapseBox: FunctionComponent<CollapseBoxProps> = (props: CollapseBoxProp
     // 存储动画时间变量
     const autoTransitionDuration: any = useRef(null);
     // 下拉收起的高度
-    const collapsedHeight =
-        typeof collapsedHeightProp === 'number' ? `${collapsedHeightProp}px` : collapsedHeightProp;
+    const collapsedHeight = typeof collapsedHeightProp === 'number' ? `${collapsedHeightProp}px` : collapsedHeightProp;
     const [inProp, setInProp] = useState<boolean>(false);
 
     useEffect(() => {
         return () => {
             clearTimeout(timer.current);
-        }
-    }, [])
+        };
+    }, []);
 
     useEffect(() => {
-        setInProp(open)
-    }, [open])
+        setInProp(open);
+    }, [open]);
 
     // 下拉
     const handleEnter = (node: any) => {
         node.style.height = collapsedHeight;
-    }
+    };
 
     const handleEntering = (node: any) => {
         const wrapperHeight = wrapperRef.current ? wrapperRef.current.clientHeight : 0;
 
-        const {duration: transitionDuration} = getTransitionProps(
-            {style, timeout},
+        const { duration: transitionDuration } = getTransitionProps(
+            { style, timeout },
             {
-                mode: 'enter',
-            },
+                mode: 'enter'
+            }
         );
 
         if (timeout === 'auto') {
@@ -98,11 +96,11 @@ const CollapseBox: FunctionComponent<CollapseBoxProps> = (props: CollapseBoxProp
     const handleExiting = (node: any) => {
         const wrapperHeight = wrapperRef.current ? wrapperRef.current.clientHeight : 0;
 
-        const {duration: transitionDuration} = getTransitionProps(
-            {style, timeout},
+        const { duration: transitionDuration } = getTransitionProps(
+            { style, timeout },
             {
-                mode: 'exit',
-            },
+                mode: 'exit'
+            }
         );
 
         if (timeout === 'auto') {
@@ -119,16 +117,16 @@ const CollapseBox: FunctionComponent<CollapseBoxProps> = (props: CollapseBoxProp
     // 完成下拉/收起回调
     const addEndListener = (nodeOrNext: any, maybeNext: any) => {
         timer.current = setTimeout(maybeNext, autoTransitionDuration.current || 0);
-    }
+    };
 
     // 处理className
     const handClass = (state: any) => {
-        let str: string = $prefixCls + '-collapse-box';
-        if (className) str += ' ' + className;
+        let str: string = `${$prefixCls}-collapse-box`;
+        if (className) str += ` ${className}`;
         if (state === 'entered') str += ` ${$prefixCls}-collapse-box-entered`;
         if (state === 'exited' && !inProp && collapsedHeight === '0px') str += ` ${$prefixCls}-collapse-box-hidden`;
         return str;
-    }
+    };
 
     return (
         <Transition
@@ -148,18 +146,21 @@ const CollapseBox: FunctionComponent<CollapseBoxProps> = (props: CollapseBoxProp
                     className={handClass(state)}
                     style={{
                         minHeight: collapsedHeight,
-                        ...style,
+                        ...style
                     }}
                     ref={nodeRef}
                     {...childProps}
                 >
-                    <div className={'collapse-box-wrapper'} ref={wrapperRef}>
+                    <div
+                        className={'collapse-box-wrapper'}
+                        ref={wrapperRef}
+                    >
                         <div className={'collapse-box-wrapper-inner'}>{children}</div>
                     </div>
                 </div>
             )}
         </Transition>
-    )
-}
+    );
+};
 
 export default CollapseBox;

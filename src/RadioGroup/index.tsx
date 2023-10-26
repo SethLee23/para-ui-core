@@ -3,11 +3,11 @@
  * @date 2021/8/4 14:18
  * @description 单选框组
  */
-import React, {FunctionComponent, ReactNode, useEffect, useState} from 'react';
-import Radio, {RadioProps} from '../Radio';
-import Label, {LabelTooltipProps} from "../Label";
-import HelperText, {HelperTextDetailProps} from "../HelperText";
-import {$prefixCls} from '../GlobalContext/constant';
+import React, { FunctionComponent, ReactNode, useEffect, useState } from 'react';
+import Radio, { RadioProps } from '../Radio';
+import Label, { LabelTooltipProps } from '../Label';
+import HelperText, { HelperTextDetailProps } from '../HelperText';
+import { $prefixCls } from '../GlobalContext/constant';
 import './index.scss';
 
 export interface RadioListProps extends RadioProps {
@@ -73,11 +73,11 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
 
     useEffect(() => {
         if (props.defaultValue !== undefined) setValueCom(props.defaultValue);
-    }, [])
+    }, []);
 
     useEffect(() => {
         if (value !== undefined) setValueCom(value);
-    }, [value])
+    }, [value]);
 
     /**
      * 改变值
@@ -88,17 +88,17 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
         if (value === name) return;
         if (props.value === undefined) setValueCom(name);
         onChange && onChange(name, item);
-    }
+    };
 
     const handLabel = () => {
         if (label || required) {
             const handLabelClass = () => {
                 let str = 'radio-group-label';
                 if (labelTooltip && labelTooltip.className) {
-                    str += ' ' + labelTooltip.className
+                    str += ` ${labelTooltip.className}`;
                 }
                 return str;
-            }
+            };
             return (
                 <Label
                     label={label}
@@ -106,9 +106,9 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
                     {...labelTooltip}
                     className={handLabelClass()}
                 />
-            )
+            );
         }
-    }
+    };
 
     /**
      * @description 处理单选框每一项样式
@@ -125,75 +125,81 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
             obj.width = itemWidth;
         }
         return obj;
-    }
+    };
 
     // 处理class
     const handClass = (): string => {
-        let str: string = $prefixCls + '-radio-group';
-        if (className) str += ' ' + className;
+        let str: string = `${$prefixCls}-radio-group`;
+        if (className) str += ` ${className}`;
         if (size) str += ` ${$prefixCls}-radio-group-size`;
         if (error) str += ` ${$prefixCls}-radio-group-error`;
         if (disabled) str += ` ${$prefixCls}-radio-group-disabled`;
         if (row) str += ` ${$prefixCls}-radio-group-row`;
         else str += ` ${$prefixCls}-radio-group-column`;
         return str;
-    }
+    };
 
     return (
-        <div className={handClass()} style={style}>
+        <div
+            className={handClass()}
+            style={style}
+        >
             {handLabel()}
             <div className="radio-group-content">
-                {
-                    list.map((item: RadioListProps | RadioListProps[], index: number) => {
-                        if (Array.isArray(item)) {
-                            return (
-                                <div className="radio-group-content-item" key={index}>
-                                    {
-                                        item.map((itemChild: RadioListProps, inx: number) => {
-                                            return (
-                                                <span
-                                                    style={handStyleItem(itemChild, inx, item)}
-                                                    key={inx}
-                                                >
-                                                      <Radio
-                                                          {...itemChild}
-                                                          style={{}}
-                                                          checked={valueCom === itemChild[id]}
-                                                          size={size}
-                                                          disabled={Boolean(disabled || itemChild.disabled)}
-                                                          onChange={onchangeCom(itemChild)}
-                                                      />
-                                                </span>
-                                            )
-                                        })
-                                    }
-                                </div>
-                            )
-                        }
-
+                {list.map((item: RadioListProps | RadioListProps[], index: number) => {
+                    if (Array.isArray(item)) {
                         return (
-                            <span
-                                style={handStyleItem(item, index, list)}
+                            <div
+                                className="radio-group-content-item"
                                 key={index}
                             >
-                                  <Radio
-                                      {...item}
-                                      style={{}}
-                                      checked={valueCom === item[id]}
-                                      size={size}
-                                      disabled={Boolean(disabled || item.disabled)}
-                                      onChange={onchangeCom(item)}
-                                  />
-                            </span>
-                        )
-                    })
-                }
+                                {item.map((itemChild: RadioListProps, inx: number) => {
+                                    return (
+                                        <span
+                                            style={handStyleItem(itemChild, inx, item)}
+                                            key={inx}
+                                        >
+                                            <Radio
+                                                {...itemChild}
+                                                style={{}}
+                                                checked={valueCom === itemChild[id]}
+                                                size={size}
+                                                disabled={Boolean(disabled || itemChild.disabled)}
+                                                onChange={onchangeCom(itemChild)}
+                                            />
+                                        </span>
+                                    );
+                                })}
+                            </div>
+                        );
+                    }
+
+                    return (
+                        <span
+                            style={handStyleItem(item, index, list)}
+                            key={index}
+                        >
+                            <Radio
+                                {...item}
+                                style={{}}
+                                checked={valueCom === item[id]}
+                                size={size}
+                                disabled={Boolean(disabled || item.disabled)}
+                                onChange={onchangeCom(item)}
+                            />
+                        </span>
+                    );
+                })}
             </div>
             {/* 错误提示 */}
-            <HelperText className="radio-group-error-text" error={error} helperText={helperText}
-                hideErrorDom={hideErrorDom} />
+            <HelperText
+                className="radio-group-error-text"
+                error={error}
+                helperText={helperText}
+                hideErrorDom={hideErrorDom}
+            />
         </div>
     );
-}
+};
 
 export default RadioGroup;

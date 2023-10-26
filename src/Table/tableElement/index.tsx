@@ -3,7 +3,7 @@
  * @date 2022/4/26 11:00 AM
  * @description 表格元素
  */
-import React, {FunctionComponent} from "react";
+import React, { FunctionComponent } from 'react';
 import './index.scss';
 
 export interface TableElementProps {
@@ -17,20 +17,14 @@ export interface TableElementProps {
 }
 
 export const TableElement: FunctionComponent<TableElementProps> = (props: TableElementProps) => {
-    const {
-        className,
-        style,
-        fixedColumn,
-        children,
-        ...otherProps
-    } = props;
+    const { className, style, fixedColumn, children, ...otherProps } = props;
 
     const handClass = () => {
         let str: string = 'table-element';
         if (fixedColumn) str += ' table-element-fixed-column';
-        if (className) str += ' ' + className;
+        if (className) str += ` ${className}`;
         return str;
-    }
+    };
 
     return (
         <table
@@ -40,7 +34,7 @@ export const TableElement: FunctionComponent<TableElementProps> = (props: TableE
         >
             {children}
         </table>
-    )
-}
+    );
+};
 
 export default TableElement;
