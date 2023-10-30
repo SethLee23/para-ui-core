@@ -12,6 +12,12 @@ const apiData: RowsData = [
         type: 'string'
     },
     {
+        name: 'rowKey',
+        desc: '指定每行key',
+        type: 'string',
+        default: 'id'
+    },
+    {
         name: 'config[]',
         desc: '组件配置项',
         type: 'IConfig'
@@ -122,35 +128,39 @@ export const apiDataProps: RowsData = [
         name: 'name',
         desc: '字段名',
         type: 'string'
-    },{
+    }, {
         name: 'inputType',
         desc: '组件类型,对应组件库组件类型，custom: 自定义组件',
         type: 'TextField | Select | Switch | InputNumber | InputLang | ComboSelect | DatePicker | custom'
-    },{
+    }, {
         name: 'customRender',
         desc: '渲染自定义组件',
         type: '(name:string, rowIndex: number, valueList: IValueList[], errors?: IErrors[]) => ReactNode'
-    },{
+    }, {
         name: 'isDisabled',
         desc: '禁用置灰组件',
         type: 'boolean | ((rowIndex: number, name: string, valueList?: IValueList) => boolean)'
-    },{
+    }, {
         name: 'isFixed',
         desc: '固定字段， true不显示在筛选器中, false: 显示在筛选器中',
         type: 'boolean'
-    },{
+    }, {
         name: 'text',
         desc: '用于switch组件中的label参数',
         type: 'ReactNode | ((rowIndex: number, name: string, valueList: IValueList[]) => ReactNode),'
-    },{
+    }, {
         name: 'required',
         desc: '该列对应的字段是否必填',
         type: 'string'
-    },{
+    }, {
         name: 'list',
         desc: 'select组件下拉列表数据，若某一列的每一行的下拉列表数据一致， 则只需传入数组，若需要自定义任意下拉列表数据，则传入函数',
         type: '((rowIndex: number, id: string, name: string, valueList: IValueList[]) => any[]) | any[]'
-    },{
+    }, {
+        name: 'labelProps',
+        desc: '标题参数',
+        type: 'LabelProps'
+    }, {
         name: '说明',
         desc: '根据组件类型可以传入组件库对应组件的参数',
         type: 'TextFieldProps | SelectProps | SwitchProps | InputNumberProps | InputLangProps | ComboSelectProps | DatePickerProps'

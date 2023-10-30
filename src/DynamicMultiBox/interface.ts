@@ -13,6 +13,7 @@ import {
     ComboSelectProps,
     DatePickerProps
 } from '@para-ui/core';
+import {LabelProps} from "../Label";
 
 /**组件类型：输入框，下拉框，开关，数字输入框，国际化输入框，日期框，时间选择框，组合选择器,自定义组件*/
 export type IInputType =
@@ -44,6 +45,8 @@ export type IConfig = {
     list?: ((rowIndex: number, id: string, name: string, valueList: IValueList[]) => any[]) | any[];
     /** 样式 */
     style?: React.CSSProperties;
+    /** 标题样式 */
+    labelProps?: LabelProps;
     /** 其他*/
     [name: string]: any;
 } & (
@@ -58,17 +61,11 @@ export type IConfig = {
 
 /** value集合*/
 export interface IValueList {
-    /** id*/
-    id: string;
-
     /** 每行value值集合， name映射configItem中的name*/
     [name: string]: any;
 }
 
 export interface IErrors {
-    /** id*/
-    id: string;
-
     /** 每行错误集合，name映射configItem中的name*/
     [name: string]: any;
 }
@@ -76,12 +73,12 @@ export interface IErrors {
 export interface ICurrentItem {
     /** 表单名*/
     name?: string;
-    /** 表单所处行id*/
-    id: string;
     /** 表单值*/
     value?: any;
     /** 表单所处下标*/
     rowIndex?: number;
+
+    [name: string]: any;
 }
 
 /** 过滤回调出参*/
@@ -98,6 +95,8 @@ export interface IFilterParams {
 
 /** 主体接口定义*/
 export interface IMultiValueProps {
+    /** 指定每行key */
+    rowKey?: string;
     /**
      * 组件配置项
      */

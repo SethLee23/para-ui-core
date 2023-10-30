@@ -3,19 +3,19 @@
  * @date 2022/11/7 10:32 AM
  * @description 多值框组件
  */
-import React, { ReactNode, FunctionComponent, useEffect, useMemo, useRef, useState } from 'react';
-import { IConfig, IErrors, IMultiValueProps, IValueList } from './interface';
+import React, {ReactNode, FunctionComponent, useEffect, useMemo, useRef, useState} from 'react';
+import {IConfig, IErrors, IMultiValueProps, IValueList} from './interface';
 import Popover from '../Popover';
 import Label from '../Label';
-import CheckboxGroup, { CheckboxGroupProps } from '../CheckboxGroup';
+import CheckboxGroup, {CheckboxGroupProps} from '../CheckboxGroup';
 import Panel from '@para-ui/icons/Panel';
 import PlusCircleF from '@para-ui/icons/PlusCircleF';
 import Delete from '@para-ui/icons/Delete';
 import Drag from '@para-ui/icons/Drag';
 import RowForm from './rowForm';
-import { UUID } from '@paraview/lib';
-import { ReactSortable } from 'react-sortablejs';
-import { $prefixCls } from '../GlobalContext/constant';
+import {UUID} from '@paraview/lib';
+import {ReactSortable} from 'react-sortablejs';
+import {$prefixCls} from '../GlobalContext/constant';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import './index.scss';
@@ -26,6 +26,7 @@ interface ConstDataProps {
 
 const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValueProps) => {
     const {
+        rowKey = 'id',
         valueList,
         config = [],
         errors = [],
@@ -104,12 +105,12 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
         }
         setChecked(val);
         onFilter &&
-            onFilter({
-                name: currentVal,
-                checkedVal: val,
-                valueList: valueArr,
-                errors: errorArr
-            });
+        onFilter({
+            name: currentVal,
+            checkedVal: val,
+            valueList: valueArr,
+            errors: errorArr
+        });
         monitorScroll();
     };
 
@@ -143,10 +144,10 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
         setChecked([]);
         setSelectedConfig([]);
         onFilter &&
-            onFilter({
-                valueList: valueArr,
-                errors: errorArr
-            });
+        onFilter({
+            valueList: valueArr,
+            errors: errorArr
+        });
         monitorScroll();
     };
 
@@ -194,7 +195,7 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
                 {filterConfig && filterConfig?.length > 0 ? (
                     <div className="filter-config">
                         <div className="check-list">
-                            <div className="title">{intl({ id: 'titleForm' })}</div>
+                            <div className="title">{intl({id: 'titleForm'})}</div>
                             <CheckboxGroup
                                 list={filterConfig as CheckboxGroupProps[]}
                                 row={false}
@@ -206,11 +207,11 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
                             className="restore-default"
                             onClick={onRestoreDefault}
                         >
-                            {intl({ id: 'default' })}
+                            {intl({id: 'default'})}
                         </div>
                     </div>
                 ) : (
-                    <div className="no-other-property">{intl({ id: 'noData' })}</div>
+                    <div className="no-other-property">{intl({id: 'noData'})}</div>
                 )}
             </>
         );
@@ -233,11 +234,11 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
                 {titleMode === 'all' ? (
                     <div className={'title-config-row'}>
                         {config?.map((item, index) => {
-                            const { label, required, className, inputType, style } = item;
+                            const {label, required, className, inputType, style, labelProps} = item;
                             let str = 'title-config-row-item';
                             if (inputType === 'Switch') str += ' row-form-switch';
                             if (className) str += ` ${className}`;
-                            const styleCom = { ...style };
+                            const styleCom = {...style};
                             if (!style?.width && !style?.flex) styleCom.flex = 1;
                             return (
                                 <div
@@ -248,6 +249,7 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
                                     <Label
                                         required={required}
                                         label={label}
+                                        {...labelProps}
                                     />
                                 </div>
                             );
@@ -281,7 +283,7 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
                 </div>
             </div>
         );
-    }, [titleMode, fixedConfig, selectedConfig, isSort, isFilter, checked, onCheckChange, onRestoreDefault]);
+    }, [titleMode, fixedConfig, selectedConfig, isSort, isFilter, checked, onCheckChange, onRestoreDefault, rowKey]);
 
     /**
      * 判断是否全部隐藏删除
@@ -293,7 +295,7 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
             return false;
         }
         for (let i = 0, l = valueList?.length; i < l; i++) {
-            const id = valueList[i]?.id;
+            const id = valueList[i]?.[rowKey];
             if (id && deleteDisable.indexOf(id) === -1) {
                 bol = false;
                 break;
@@ -313,8 +315,8 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
             return (
                 <>
                     {valueList.map((item, rowIndex) => {
-                        const { id } = item;
-                        const rowError = errors?.filter(item => item.id === id)?.[0];
+                        const id = item[rowKey];
+                        const rowError = errors?.filter(item => item[rowKey] === id)?.[0];
                         return (
                             <div
                                 key={id}
@@ -369,7 +371,7 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
                 </>
             );
         }
-    }, [valueList, isSort, isFilter, errors, fixedConfig, selectedConfig, keepLastItem, deleteRender]);
+    }, [valueList, isSort, isFilter, errors, fixedConfig, selectedConfig, keepLastItem, deleteRender, rowKey]);
 
     /**
      * @desc 删除事件
@@ -394,7 +396,7 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
         Object.keys(valueArr[rowIndex]).forEach(key => {
             if (name === key) valueArr[rowIndex][key] = value;
         });
-        onChange && onChange(valueArr, { name, id, value, rowIndex });
+        onChange && onChange(valueArr, {name, id, value, rowIndex});
     };
 
     /**
@@ -408,8 +410,8 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
         const id = UUID();
         // 取出已经筛选的配置数据
         const configArr: IConfig[] = [...fixedConfig, ...selectedConfig];
-        valueArr.push({ ...getNewItem(configArr, 'value'), id });
-        errorArr.push({ ...getNewItem(configArr, 'error'), id });
+        valueArr.push({...getNewItem(configArr, 'value'), [rowKey]: id});
+        errorArr.push({...getNewItem(configArr, 'error'), [rowKey]: id});
         onAdd && onAdd(valueArr, errorArr);
     };
 
@@ -437,14 +439,14 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
         const idMapIndex: Record<string, number> = newValueList.reduce(
             (acc, cur, index) => ({
                 ...acc,
-                [cur.id]: index
+                [cur[rowKey]]: index
             }),
             {}
         );
         // 需要交换的下标集合
         const swapIds: number[] = [];
         valueList.forEach((item, idx) => {
-            if (idx !== idMapIndex[item.id]) swapIds.push(idx);
+            if (idx !== idMapIndex[item[rowKey]]) swapIds.push(idx);
         });
         onSort && onSort(newValueList, swapIds);
     };
@@ -476,21 +478,26 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
                 {/* 表头 */}
                 {renderTitle}
                 {/* 内容 */}
-                <ReactSortable
-                    list={valueList}
-                    handle={'.sort-handler'}
-                    animation={150}
-                    setList={onDragSort}
-                >
-                    {renderContent}
-                </ReactSortable>
+                {
+                    isSort ? (
+                        <ReactSortable
+                            id={rowKey}
+                            list={valueList as any}
+                            handle={'.sort-handler'}
+                            animation={150}
+                            setList={onDragSort}
+                        >
+                            {renderContent}
+                        </ReactSortable>
+                    ) : renderContent
+                }
             </div>
             <div
                 className={`add-button ${disabledAdd ? 'disabled-add' : 'normal-button'}`}
                 onClick={onAddEvent}
             >
                 <PlusCircleF />
-                <span className="text">{intl({ id: 'add' })}</span>
+                <span className="text">{intl({id: 'add'})}</span>
             </div>
         </div>
     );
