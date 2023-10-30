@@ -42,7 +42,7 @@ const Menu: FunctionComponent<Props> = (props: Props) => {
                     item.label = (
                         <>
                             {item.label}
-                            <Tag color={"green"} style={{marginLeft: '8px', backgroundColor: '#B7EB8F'}}
+                            <Tag color={"green"} style={{marginLeft: '8px', backgroundColor: 'rgb(96 196 19)', color: 'white'}}
                                 size="small">New</Tag>
                         </>
                     )
@@ -138,7 +138,8 @@ const formatMapToTree = (data: any) => {
             data[i].label = (
                 <>
                     {data[i].label}
-                    <Tag color={"green"} style={{marginLeft: '8px', backgroundColor: '#B7EB8F'}} size="small">New</Tag>
+                    <Tag color={"green"} style={{marginLeft: '8px', backgroundColor: 'rgb(96 196 19)', color: 'white'}}
+                        size="small">New</Tag>
                 </>
             )
         }
