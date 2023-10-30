@@ -60,6 +60,9 @@ const ParaDynamicMultiBox: FunctionComponent = () => {
                 let values: string[] = ['code', 'remark', 'chinese', 'english']
 
                 return name === 'iamProperty' && values.includes(rowValue);
+            },
+            labelProps: {
+                tooltip: '123'
             }
         },
         {name: 'tableProperty', inputType: 'Select', isFixed: true, label: '上传表格属性', list: selectList},
