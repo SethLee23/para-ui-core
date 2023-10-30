@@ -55,7 +55,7 @@ import Button from '@para-ui/core/Button';
 
 const openNotificationWithoutClose = (type: 'success' | 'warning' | 'error' | 'info') => {
     Notification[type]({
-       message:  <div style={{fontWeight: 'normal'}}>系统正在删除您选择的内容，您可到【我的批量】中查看结果。<Button style={{ height: '28px', marginLeft: '24px' }} variant="outlined">前往查看</Button></div>,
+       message:  <div style={{fontWeight: 'normal'}}>系统正在删除您选择的内容，您可到【我的批量】中查看结果。<Button style={{ height: '28px', marginLeft: '24px', position: 'absolute', top: '50%', transform: 'translate(0, -50%)' }} variant="outlined">前往查看</Button></div>,
        style: { width: '620px', padding: '12px 20px' },
        closeIcon: null,
        // duration: 0

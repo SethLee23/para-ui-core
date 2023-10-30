@@ -244,6 +244,7 @@ const ParaComboSelect: FunctionComponent = () => {
                     TableProps={tableProps}
                     value={value}
                     onChange={onChange}
+                    showSearch={true}
                 />
             </CodeBox>
             <CodeBox components={{useRef,ComboSelect}} code={radioTreeCombo} title={'单选树用法'}
@@ -332,7 +333,6 @@ const ParaComboSelect: FunctionComponent = () => {
                     TableProps={tableProps}
                     allowClear={true}
                     disablePopup={true}
-                    showSearch={true}
                 />
             </CodeBox>
             <CodeBox components={{useRef,ComboSelect}} code={emptyCombo} title={'数据为空'} description={'数据为空时状态。'}>
@@ -349,19 +349,7 @@ const ParaComboSelect: FunctionComponent = () => {
                     showSearch={true}
                     replaceFields={{key: 'key', title: 'name'}}
                     TreeProps={{
-                        pagination: true,
-                        requestCallback: (data: any) => {
-                            if (loadParams.current) return [];
-                            return data;
-                        }
-                    }}
-                    paramsCallback={(params: any) => {
-                        if (params?.searchKey !== undefined && params?.searchKey !== '') {
-                            loadParams.current = params;
-                        } else {
-                            loadParams.current = null;
-                        }
-                        return params;
+                        pagination: true
                     }}
                 />
             </CodeBox>
@@ -380,19 +368,7 @@ const ParaComboSelect: FunctionComponent = () => {
                         return `${nodeData.key}: ${nodeData.title}`;
                     }}
                     TreeProps={{
-                        pagination: true,
-                        requestCallback: (data: any) => {
-                            if (loadParams.current) return [];
-                            return data;
-                        }
-                    }}
-                    paramsCallback={(params: any) => {
-                        if (params?.searchKey !== undefined && params?.searchKey !== '') {
-                            loadParams.current = params;
-                        } else {
-                            loadParams.current = null;
-                        }
-                        return params;
+                        pagination: true
                     }}
                 />
             </CodeBox>
