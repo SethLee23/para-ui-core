@@ -478,15 +478,19 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
                 {/* 表头 */}
                 {renderTitle}
                 {/* 内容 */}
-                <ReactSortable
-                    id={rowKey}
-                    list={valueList as any}
-                    handle={'.sort-handler'}
-                    animation={150}
-                    setList={onDragSort}
-                >
-                    {renderContent}
-                </ReactSortable>
+                {
+                    isSort ? (
+                        <ReactSortable
+                            id={rowKey}
+                            list={valueList as any}
+                            handle={'.sort-handler'}
+                            animation={150}
+                            setList={onDragSort}
+                        >
+                            {renderContent}
+                        </ReactSortable>
+                    ) : renderContent
+                }
             </div>
             <div
                 className={`add-button ${disabledAdd ? 'disabled-add' : 'normal-button'}`}

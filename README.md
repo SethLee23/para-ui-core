@@ -26,6 +26,7 @@
         【通知提示框-Notification】支持移除closeIcon
 
         【linhd】
+        【动态多值框-DynamicMultiBox】没有拖拽，valueList不生成chosen，selected字段
         【动态多值框-DynamicMultiBox】增加labelProps参数，用来修改标题
         【动态多值框-DynamicMultiBox】增加rowKey,用来自定义每行的唯一id
         【输入框-TextField】修复输入框存在焦点，点击输入框，触发onBlur事件
