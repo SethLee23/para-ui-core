@@ -3,29 +3,29 @@
  * @Author: luohq
  * @Date: 2022-11-07 11:19:01
  */
-import React, { ReactNode } from "react";
-import TextField, {TextFieldProps} from '../TextField';
-import Select, {SelectProps} from '../Select';
-import Switch, {SwitchProps} from '../Switch';
-import InputNumber, {InputNumberProps} from '../InputNumber';
-import InputLang, {InputLangProps} from '../InputLang';
-import ComboSelect, {ComboSelectProps} from '../ComboSelect';
-import DatePicker, { DatePickerProps } from "../DatePicker";
-import {Dayjs} from "dayjs";
-import {IConfig, IErrors, IValueList} from "./interface";
-import AutoTips from "../AutoTips";
+import React, { ReactNode } from 'react';
+import TextField, { TextFieldProps } from '../TextField';
+import Select, { SelectProps } from '../Select';
+import Switch, { SwitchProps } from '../Switch';
+import InputNumber, { InputNumberProps } from '../InputNumber';
+import InputLang, { InputLangProps } from '../InputLang';
+import ComboSelect, { ComboSelectProps } from '../ComboSelect';
+import DatePicker, { DatePickerProps } from '../DatePicker';
+import { Dayjs } from 'dayjs';
+import { IConfig, IErrors, IValueList } from './interface';
+import AutoTips from '../AutoTips';
 export type IFormItem = {
     /** 表单值集合*/
-    valueList?: IValueList[],
+    valueList?: IValueList[];
     /** 错误集合*/
-    errors?: IErrors[],
+    errors?: IErrors[];
     /**回调 */
     onChange?: (id: string, value: any) => void;
     /** 渲染数据*/
-    formItemProps?: IConfig
-}
+    formItemProps?: IConfig;
+};
 const FormItem = (props: IFormItem) => {
-    const {onChange, formItemProps, valueList = [], errors = [] } = props;
+    const { onChange, formItemProps, valueList = [], errors = [] } = props;
     const {
         name = '',
         inputType,
@@ -37,10 +37,11 @@ const FormItem = (props: IFormItem) => {
         isFixed,
         selected,
         text,
-        ...rest} = formItemProps || {};
-    let disabled = typeof isDisabled === 'function' ? isDisabled(rowIndex, name, valueList as any) : isDisabled
+        ...rest
+    } = formItemProps || {};
+    const disabled = typeof isDisabled === 'function' ? isDisabled(rowIndex, name, valueList as any) : isDisabled;
     const getComponent = () => {
-        switch(inputType) {
+        switch (inputType) {
             case 'TextField':
                 return getTextField();
             case 'Select':
@@ -52,22 +53,23 @@ const FormItem = (props: IFormItem) => {
             case 'InputLang':
                 return getInputLang();
             case 'ComboSelect':
-                return getComboSelect()
+                return getComboSelect();
             case 'DatePicker':
-                return getDatePicker()
+                return getDatePicker();
             case 'custom':
                 return getCustomCompo();
 
-            default: return null;
+            default:
+                return null;
         }
-    }
+    };
     /**
      * @description: 输入框回调
      * @param {any} value value值
      */
     const inputChange = (value: any) => {
         onChange && onChange(id, value);
-    }
+    };
 
     /**
      * @description: 日期选择回调
@@ -77,30 +79,41 @@ const FormItem = (props: IFormItem) => {
      */
     const onDatePickerChange = (date: Dayjs | null, dateString: string) => {
         onChange && onChange(id, date ? date : dateString);
-    }
+    };
 
     /**
      * @description: 返回输入框组件
      * @param {*} ReactNode
      */
     const getTextField = (): ReactNode => {
-        return(
+        return (
             <TextField
-                {...rest as TextFieldProps} required={false} label='' disabled={disabled}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => inputChange(e.target.value)}/>
-        )
-    }
+                {...(rest as TextFieldProps)}
+                required={false}
+                label=""
+                disabled={disabled}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => inputChange(e.target.value)}
+            />
+        );
+    };
     /**
      * @description: 返回下拉框组件
      * @return {*} ReactNode
      */
     const getSelection = (): ReactNode => {
-        let selectList = typeof list === 'function' ? list && list(rowIndex, id, name, valueList) : list || []
-        return(
-            <Select {...rest as SelectProps} list={selectList} required={false} label='' disabled={disabled}
-                    onChange={(value: string) => inputChange(value)} getPopupContainer={() => document.body}/>
-        )
-    }
+        const selectList = typeof list === 'function' ? list && list(rowIndex, id, name, valueList) : list || [];
+        return (
+            <Select
+                {...(rest as SelectProps)}
+                list={selectList}
+                required={false}
+                label=""
+                disabled={disabled}
+                onChange={(value: string) => inputChange(value)}
+                getPopupContainer={() => document.body}
+            />
+        );
+    };
     /**
      * @description: 返回开关组件
      * @return {*}
@@ -110,59 +123,90 @@ const FormItem = (props: IFormItem) => {
         const switchText = typeof text === 'function' ? text(rowIndex, name, valueList) : text;
         return (
             <div className={'multi-value-switch'}>
-                {switchText && <div className={'switch-text'}><AutoTips>{switchText}</AutoTips></div>}
-                <div className={'switch'}><Switch {...rest as SwitchProps} label={''} labelPlacement={'start'} onChange={(checked:boolean) => inputChange(checked)}/></div>
+                {switchText && (
+                    <div className={'switch-text'}>
+                        <AutoTips>{switchText}</AutoTips>
+                    </div>
+                )}
+                <div className={'switch'}>
+                    <Switch
+                        {...(rest as SwitchProps)}
+                        label={''}
+                        labelPlacement={'start'}
+                        onChange={(checked: boolean) => inputChange(checked)}
+                    />
+                </div>
             </div>
-        )
-    }
+        );
+    };
     /**
      * @description: 返回数字输入框组件
      * @return {*}
      */
     const getInputNumber = (): ReactNode => {
-        return(
-            <InputNumber {...rest as InputNumberProps} required={false} label='' disabled={disabled} onChange={(value: string) => inputChange(value)}/>
-        )
-    }
+        return (
+            <InputNumber
+                {...(rest as InputNumberProps)}
+                required={false}
+                label=""
+                disabled={disabled}
+                onChange={(value: string) => inputChange(value)}
+            />
+        );
+    };
     /**
      * @description: 返回国际化输入框
      * @return {*}
      */
     const getInputLang = (): ReactNode => {
         return (
-            <InputLang {...rest as InputLangProps} required={false} label='' onChange={(value: {[name: string]: string}) => inputChange(value)}/>
-        )
-    }
+            <InputLang
+                {...(rest as InputLangProps)}
+                required={false}
+                label=""
+                onChange={(value: { [name: string]: string }) => inputChange(value)}
+            />
+        );
+    };
     /**
      * @description: 返回日期选择框组件
      * @return {*}
      */
     const getDatePicker = (): ReactNode => {
-        return(
-            <DatePicker {...rest as DatePickerProps} required={false} label='' disabled={disabled} onChange={onDatePickerChange} getPopupContainer={() => document.body}/>
-        )
-    }
+        return (
+            <DatePicker
+                {...(rest as DatePickerProps)}
+                required={false}
+                label=""
+                disabled={disabled}
+                onChange={onDatePickerChange}
+                getPopupContainer={() => document.body}
+            />
+        );
+    };
     /**
      * @description: 返回组合选择器下拉框
      * @return {*}
      */
     const getComboSelect = (): ReactNode => {
         return (
-            <ComboSelect {...rest as ComboSelectProps} required={false} label='' disabled={disabled} onChange={(options: any) => inputChange(options)}/>
-        )
-    }
+            <ComboSelect
+                {...(rest as ComboSelectProps)}
+                required={false}
+                label=""
+                disabled={disabled}
+                onChange={(options: any) => inputChange(options)}
+            />
+        );
+    };
 
     /**
      * @description: 返回自定义组件
      * @return {*}
      */
     const getCustomCompo = (): ReactNode => {
-        return (
-            <>{customRender && customRender(name, rowIndex, valueList, errors)}</>
-        )
-    }
-    return(
-        <>{getComponent()}</>
-    )
-}
-export default FormItem
+        return <>{customRender && customRender(name, rowIndex, valueList, errors)}</>;
+    };
+    return <>{getComponent()}</>;
+};
+export default FormItem;

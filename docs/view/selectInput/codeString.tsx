@@ -137,14 +137,14 @@ const changeCheck1 = (val: any, e: any) => {
 return(
     <>
         <div className="paraui-select-input-demo-item">
-        <h3>单选</h3>
-        <SelectInput
-            label="下拉输入"
-            placeholder="请选择"
-            value={valueRadio1}
-            onChange={changeRadio1}
-            showSelect={false}
-        />
+            <h3>单选</h3>
+            <SelectInput
+                label="下拉输入"
+                placeholder="请选择"
+                value={valueRadio1}
+                onChange={changeRadio1}
+                showSelect={false}
+            />
         </div>
         <div className="paraui-select-input-demo-item">
             <h3>多选</h3>

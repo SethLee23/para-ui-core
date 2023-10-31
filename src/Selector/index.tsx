@@ -3,25 +3,28 @@
  * @date 2022/7/20 11:22 AM
  * @description 选择器
  */
-import React, {FunctionComponent, useEffect, useState, useRef} from 'react';
+import React, { FunctionComponent, useEffect, useState, useRef } from 'react';
 import {
     SelectorFieldConfigProps,
     SelectorProps,
     SelectorAnyJson,
-    SelectorConstData, BreadcrumbsListItem, SearchFuncProps, SearchReqDataProps
+    SelectorConstData,
+    BreadcrumbsListItem,
+    SearchFuncProps,
+    SearchReqDataProps
 } from './interface';
 import SelectorMain from './selectorMain';
 import SelectorData from './selectorData';
-import {reqFunc, ReqFuncProps} from "./util";
-import {ArrayToObject, Cancel} from "@paraview/lib";
-import useGlobalProps from "../Hooks/useGlobalProps";
-import useFormatMessage from "../GlobalContext/useFormatMessage";
-import {$prefixCls} from "../GlobalContext/constant";
-import localeJson from "../Selector/lang";
+import { reqFunc, ReqFuncProps } from './util';
+import { ArrayToObject, Cancel } from '@paraview/lib';
+import useGlobalProps from '../Hooks/useGlobalProps';
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import { $prefixCls } from '../GlobalContext/constant';
+import localeJson from '../Selector/lang';
 import './index.scss';
 
 export const handFieldConfig = (fieldConfig?: SelectorFieldConfigProps, rowKey?: string) => {
-    let json: SelectorFieldConfigProps = {
+    const json: SelectorFieldConfigProps = {
         mainTitle: 'label',
         children: 'children',
         parentId: 'parentId',
@@ -30,7 +33,7 @@ export const handFieldConfig = (fieldConfig?: SelectorFieldConfigProps, rowKey?:
         ...fieldConfig
     };
     return json;
-}
+};
 
 const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
     const {
@@ -75,14 +78,14 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
     } = useGlobalProps<SelectorProps>(props, 'Selector');
     const intl = useFormatMessage('Selector', localeJson);
     const fieldConfigHand: SelectorFieldConfigProps = handFieldConfig(props.fieldConfig, rowKey); // 字段配置,对应数据字段
-    const selectorFieldConfigHand: SelectorFieldConfigProps = {...fieldConfigHand, ...backDataFieldConfig}; // 选中值字段配置,对应数据字段
+    const selectorFieldConfigHand: SelectorFieldConfigProps = { ...fieldConfigHand, ...backDataFieldConfig }; // 选中值字段配置,对应数据字段
     const [currentData, setCurrentData] = useState<SelectorAnyJson[]>([]); // 当前展示的数据
     const [loadMore, setLoadMore] = useState<boolean>(false); // 加载更多
     const [valueCom, setValueCom] = useState<SelectorAnyJson[]>([]); // 绑定的值
     const [valueJsonCom, setValueJsonCom] = useState<Record<string, SelectorAnyJson>>({}); // 绑定的值,json
     const [breadcrumbsList, setBreadcrumbsList] = useState<BreadcrumbsListItem[]>([]); // 面包屑
     const [searchLoading, setSearchLoading] = useState<boolean>(false); // 搜索loading
-    const [searchVal, setSearchVal] = useState<{ val: string }>({val: ''}); // 搜索值
+    const [searchVal, setSearchVal] = useState<{ val: string }>({ val: '' }); // 搜索值
     const [searchList, setSearchList] = useState<SelectorAnyJson[]>([]); // 搜索数据
     const [searchLoadMore, setSearchLoadMore] = useState<boolean>(false); // 是否显示搜索的加载更多按钮
     const [loadingCom, setLoadingCom] = useState<boolean>(true);
@@ -126,7 +129,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             /** 当前页数据源 本地数据为当前页所有的数据,请求数据为当前展示的数据 */
             currentSourceData: []
         }
-    }) // 常量
+    }); // 常量
 
     constData.current.reqParams.size = size;
     constData.current.reqParams.pagination = pagination;
@@ -139,12 +142,12 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         if (defaultValue !== undefined) handValue(defaultValue);
         return () => {
             clearTimeout(constData.current.reqTimer);
-        }
-    }, [])
+        };
+    }, []);
 
     useEffect(() => {
         if (value !== undefined) handValue(value);
-    }, [value])
+    }, [value]);
 
     // 处理源数据
     useEffect(() => {
@@ -155,14 +158,14 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             setBreadcrumbsList([]);
             handInitCurrent();
         }
-    }, [data])
+    }, [data]);
 
     useEffect(() => {
         if (url) {
             setBreadcrumbsList([]);
             handInitCurrent();
         }
-    }, [url])
+    }, [url]);
 
     // 请求数据
     useEffect(() => {
@@ -174,7 +177,10 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 const currentSourceData = constData.current.currentSourceData;
                 if (constData.current.reqParams.pagination) {
                     // 分页
-                    const sliceData = currentSourceData.slice(0, constData.current.page * constData.current.reqParams.size);
+                    const sliceData = currentSourceData.slice(
+                        0,
+                        constData.current.page * constData.current.reqParams.size
+                    );
                     setCurrentData(sliceData);
                     // 没有加载更多
                     if (constData.current.page * constData.current.reqParams.size >= currentSourceData.length) {
@@ -199,7 +205,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                         parentId: handParentId(),
                         ...props.params
                     }
-                }
+                };
                 // 懒加载
                 if (constData.current.reqParams.isLazy) {
                     // 分页
@@ -213,12 +219,12 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                     if (!constData.current.noLazyReq) handReq(props.paramsCallback ? props.paramsCallback(obj) : obj);
                 }
             }
-        }, 50)
-    }, [refreshCom])
+        }, 50);
+    }, [refreshCom]);
 
     useEffect(() => {
-        if (refresh) refreshFunc()
-    }, [refresh])
+        if (refresh) refreshFunc();
+    }, [refresh]);
 
     /** 刷新 */
     const refreshFunc = () => {
@@ -226,7 +232,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             constData.current.currentSourceData = [];
         }
         handInitCurrent();
-    }
+    };
 
     /**
      * 处理节点数据
@@ -250,11 +256,11 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             leaf: nodeMode === 'leaf',
             //child: false,
             data: item
-        }
+        };
         // 如果外部存在节点回调
         if (props.handNodeInfo) itemData = props.handNodeInfo(itemData, bol);
         return itemData;
-    }
+    };
 
     /**
      * 转换树结构 记录原始数据,跟处理过的数据
@@ -279,7 +285,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                     recurrence(item[childrenName]);
                 }
             }
-        }
+        };
         recurrence(arr);
         // 生成tree数据
         const arrKey: string[] = Object.keys(json);
@@ -299,13 +305,14 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             }
         }
         return handArr;
-    }
+    };
 
     /** 处理parentId */
     const handParentId = () => {
         let parentId: string | undefined;
         // 面包屑最后一项做parent
-        if (constData.current.breadcrumbsList.length > 0) { // 包含了根,所以要多加1
+        if (constData.current.breadcrumbsList.length > 0) {
+            // 包含了根,所以要多加1
             const item = constData.current.breadcrumbsList[constData.current.breadcrumbsList.length - 1];
             parentId = item.value;
         } else {
@@ -317,12 +324,12 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             if (props.breadcrumbsHead) parentId = props.breadcrumbsHead.value; // 根
         }
         return parentId;
-    }
+    };
 
     /** 请求 */
     const handReq = async (obj: ReqFuncProps) => {
         setLoadingCom(true);
-        const {data, err}: any = await reqFunc(obj);
+        const { data, err }: any = await reqFunc(obj);
         if (err) {
             setLoadingCom(false);
             if (constData.current.reqParams.isLazy) {
@@ -332,7 +339,6 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                     if (constData.current.page !== 1) constData.current.page = constData.current.page - 1;
                 } else {
                     // 不分页 必须返回平铺的数组
-
                 }
             } else {
                 // 不是懒加载 只请求一次
@@ -343,12 +349,12 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             props.requestCallback(data, (handData: any) => {
                 setLoadingCom(false);
                 handReqData(handData);
-            })
+            });
             return;
         }
         setLoadingCom(false);
         handReqData(data);
-    }
+    };
 
     /** 接口回来处理数据 */
     const handReqData = (resultData: any) => {
@@ -384,13 +390,13 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             constData.current.currentSourceData = treeData;
             handInitCurrent();
         }
-    }
+    };
 
     /** 当前页初始更新 */
     const handInitCurrent = () => {
         constData.current.page = 1;
         setRefreshCom(Math.random());
-    }
+    };
 
     /** 处理value */
     const handValue = (val: Record<string, any> | Record<string, any>[]) => {
@@ -402,23 +408,24 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         constData.current.selectValueJson = json;
         setValueJsonCom(json);
         setValueCom([...handVal]);
-    }
+    };
 
     /** 点击下级,添加面包屑 */
     const onLevelAddBreadcrumbs = (item: SelectorAnyJson, isSearch?: boolean) => {
         let arr: BreadcrumbsListItem[] = [...breadcrumbsList];
         if (isSearch) {
             arr = [];
-            if (constData.current.beforeSearchBreadcrumbs === null) { // 记录搜索之前的面包屑
+            if (constData.current.beforeSearchBreadcrumbs === null) {
+                // 记录搜索之前的面包屑
                 constData.current.beforeSearchBreadcrumbs = [...breadcrumbsList];
             }
         }
         arr.push({
             label: item.mainTitle,
             value: item.key || ''
-        })
+        });
         setBreadcrumbsList(arr);
-    }
+    };
 
     /** 点击下级 */
     const onLevelCom = (item: SelectorAnyJson, isSearch?: boolean) => {
@@ -438,7 +445,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 handInitCurrent();
             }
         }
-    }
+    };
 
     /** 处理抛出去的数据 */
     const handEmitValue = (item: SelectorAnyJson) => {
@@ -450,10 +457,10 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         for (let i = 0, l = arr.length; i < l; i++) {
             const arrItem: keyof SelectorFieldConfigProps = arr[i];
             const name: string | undefined = selectorFieldConfigHand[arrItem];
-            if (name) json[name] = item[arrItem]
+            if (name) json[name] = item[arrItem];
         }
         return json;
-    }
+    };
 
     /**
      * 向外触发onchane事件
@@ -462,12 +469,17 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
      * @param node 处理过的节点数据
      * @param rowData 原始数据节点
      * */
-    const onChangeEmit = (val: Record<string, any> | Record<string, any>[] | null, valCom: Record<string, any>[], node: Record<string, any>, rowData: Record<string, any>) => {
+    const onChangeEmit = (
+        val: Record<string, any> | Record<string, any>[] | null,
+        valCom: Record<string, any>[],
+        node: Record<string, any>,
+        rowData: Record<string, any>
+    ) => {
         onChange && onChange(val, node, rowData);
         if (value == undefined) {
             handValue(!val ? [] : val);
         }
-    }
+    };
 
     /** 选择数据 */
     const onSelectCom = async (item: SelectorAnyJson) => {
@@ -483,7 +495,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         // 单选
         if (selectMode === 'radio') {
             const json = handEmitValue(item);
-            onChangeEmit(json, [json], constData.current.jsonData[keyStr], constData.current.jsonDataCopy[keyStr])
+            onChangeEmit(json, [json], constData.current.jsonData[keyStr], constData.current.jsonDataCopy[keyStr]);
         }
         // 多选
         if (selectMode === 'check') {
@@ -495,7 +507,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 const valueComItem = valueCom[i];
                 // 选中valueCom都保留
                 // 不选中 保留valueCom里面的key不等于当前的key
-                if (!selectVal || (item.key !== valueComItem[selectorFieldConfigHand.key!])) {
+                if (!selectVal || item.key !== valueComItem[selectorFieldConfigHand.key!]) {
                     const valueComItemId: string = valueComItem[selectorFieldConfigHand.key!];
                     node[valueComItemId] = constData.current.jsonData[valueComItemId];
                     rowData[valueComItemId] = constData.current.jsonDataCopy[valueComItemId];
@@ -511,7 +523,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             }
             onChangeEmit(arr, arr, node, rowData);
         }
-    }
+    };
 
     /** 处理禁用状态 */
     const handDisabled = (item: SelectorAnyJson) => {
@@ -525,7 +537,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         }
         if (item.disabled) return true;
         return false;
-    }
+    };
 
     /**
      * 点击全选
@@ -568,8 +580,10 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 // 全选
                 node[keyStr] = constData.current.jsonData[keyStr];
                 rowData[keyStr] = constData.current.jsonDataCopy[keyStr];
-            } else {  // 全不选
-                if (selectArr.indexOf(keyStr) === -1) { // 不存在 全不选 - 当前列选中值
+            } else {
+                // 全不选
+                if (selectArr.indexOf(keyStr) === -1) {
+                    // 不存在 全不选 - 当前列选中值
                     node[keyStr] = constData.current.jsonData[keyStr];
                     rowData[keyStr] = constData.current.jsonDataCopy[keyStr];
                     arrval1.push(item);
@@ -583,38 +597,39 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             if (flag) return;
         }
         onChangeEmit(emitArr, emitArr, node, rowData);
-    }
+    };
 
     /** 点击查看更多 */
     const onLoadCom = (isSearch?: boolean) => {
-        if (isSearch) { // 搜索
+        if (isSearch) {
+            // 搜索
             constData.current.searchConfig.page = constData.current.searchConfig.page + 1;
             reqSearch();
             return;
         }
         constData.current.page = constData.current.page + 1;
         setRefreshCom(Math.random());
-    }
+    };
 
     /** 处理面包屑数组 */
     const handBreadcrumbsList = () => {
         const arr: BreadcrumbsListItem[] = [...breadcrumbsList];
         // 根路径
         const oneItem = breadcrumbsHead || {
-            label: intl({id: 'root'}), // 根
+            label: intl({ id: 'root' }), // 根
             value: '_paraui_first_floor'
-        }
+        };
         // 具有搜索结果的上下级
         if (constData.current.searchVal) {
             arr.unshift({
-                label: props.searchBreadcrumbs ? props.searchBreadcrumbs : intl({id: 'searchResult'}), // 搜索结果
+                label: props.searchBreadcrumbs ? props.searchBreadcrumbs : intl({ id: 'searchResult' }), // 搜索结果
                 value: '_paraui_search'
             });
         }
         if (showbreadcrumbsHead) arr.unshift(oneItem);
         constData.current.breadcrumbsList = arr;
         return arr;
-    }
+    };
 
     /** 截取面包屑数据 */
     const spliceBreadcrumbs = (item: BreadcrumbsListItem) => {
@@ -627,7 +642,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             }
         }
         return arr;
-    }
+    };
 
     /** 点击面包屑 */
     const onClickBreadcrumbsCom = (item: BreadcrumbsListItem) => {
@@ -640,27 +655,29 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         const oneValue = breadcrumbsHead ? breadcrumbsHead.value : '_paraui_first_floor';
         // 点击搜索结果,显示上一次的搜索
         if (item.value === '_paraui_search') {
-            setSearchVal({val: constData.current.searchVal});
+            setSearchVal({ val: constData.current.searchVal });
             setBreadcrumbsList([...(constData.current.beforeSearchBreadcrumbs || [])]);
             return;
         }
         // 点击根路径且具有搜索面包屑
-        if (constData.current.beforeSearchBreadcrumbs && (item.value === oneValue)) {
+        if (constData.current.beforeSearchBreadcrumbs && item.value === oneValue) {
             // 清空搜索态
             constData.current.searchVal = '';
             constData.current.beforeSearchBreadcrumbs = null;
-            setSearchVal({val: ''});
+            setSearchVal({ val: '' });
             handBreadcrumbsList();
         }
         // 设置面包屑
-        if (keyStr === oneValue) { // 第一层
+        if (keyStr === oneValue) {
+            // 第一层
             setBreadcrumbsList([]);
         } else {
             // 除了第一级,最后一级
             setBreadcrumbsList(spliceBreadcrumbs(item));
         }
         if (isReqLocalData) {
-            if (keyStr === oneValue) { // 第一层
+            if (keyStr === oneValue) {
+                // 第一层
                 constData.current.currentSourceData = [...constData.current.oneDataList];
             } else {
                 // 除了第一级,最后一级
@@ -678,7 +695,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             }
         }
         handInitCurrent();
-    }
+    };
 
     /** 处理搜索的请求 */
     const handSearchData = (resultData: any) => {
@@ -704,11 +721,11 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             constData.current.searchConfig.currentSourceData = treeData;
             setSearchList(treeData);
         }
-    }
+    };
 
     /** 处理搜索接口 */
     const handReqSearchResult = (result: SearchReqDataProps) => {
-        const {data, err} = result;
+        const { data, err } = result;
         if (err) {
             setSearchLoading(false);
             if (constData.current.reqParams.pagination) {
@@ -719,20 +736,24 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             return;
         }
         if (props.requestCallback) {
-            props.requestCallback(data, (handData: any) => {
-                setSearchLoading(false);
-                handSearchData(handData);
-            }, true)
+            props.requestCallback(
+                data,
+                (handData: any) => {
+                    setSearchLoading(false);
+                    handSearchData(handData);
+                },
+                true
+            );
             return;
         }
         setSearchLoading(false);
         handSearchData(data);
-    }
+    };
 
     /** 搜索请求 */
     const reqSearch = async () => {
         if (onSearch) {
-            const reqParams: SearchFuncProps = {}
+            const reqParams: SearchFuncProps = {};
             if (constData.current.reqParams.pagination) {
                 reqParams.size = constData.current.searchConfig.size;
                 reqParams.page = constData.current.searchConfig.page;
@@ -750,15 +771,15 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 searchKey: constData.current.searchVal?.trim(),
                 ...props.params
             }
-        }
+        };
         if (constData.current.reqParams.pagination) {
             obj.data.size = constData.current.searchConfig.size;
             obj.data.page = constData.current.searchConfig.page;
         }
         obj = props.paramsCallback ? props.paramsCallback(obj, true) : obj;
         const result = await reqFunc(obj);
-        handReqSearchResult(result as SearchReqDataProps)
-    }
+        handReqSearchResult(result as SearchReqDataProps);
+    };
 
     /**
      * 递归寻找子级
@@ -776,10 +797,10 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 }
                 recurrence(arrChild);
             }
-        }
+        };
         recurrence(arr);
         return arrHnad;
-    }
+    };
 
     /** 搜索回调
      * @param bol 搜索框为空的情况下,触发搜索
@@ -790,7 +811,8 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         if (val === '') {
             setSearchList([]);
             setSearchLoading(false);
-            if (constData.current.beforeSearchBreadcrumbs) { // 从搜索恢复到正常列表
+            if (constData.current.beforeSearchBreadcrumbs) {
+                // 从搜索恢复到正常列表
                 constData.current.breadcrumbsList = [...constData.current.beforeSearchBreadcrumbs];
                 setBreadcrumbsList([...constData.current.beforeSearchBreadcrumbs]);
                 constData.current.beforeSearchBreadcrumbs = null;
@@ -804,7 +826,8 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 }
                 refreshFunc();
             }
-            if (bol) { // 当前页刷新
+            if (bol) {
+                // 当前页刷新
                 refreshFunc();
                 onRefresh && onRefresh();
             }
@@ -813,7 +836,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         constData.current.searchConfig.page = 1;
         constData.current.searchConfig.currentSourceData = [];
         reqSearch();
-    }
+    };
 
     /** 删除数据 */
     const onCloseCom = (item: SelectorAnyJson, index: number) => {
@@ -833,7 +856,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             }
             onChangeEmit(arr, arr, node, rowData);
         }
-    }
+    };
 
     /** 处理返回数据dom配置 */
     const handSelectorData = () => {
@@ -854,24 +877,25 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 selectRender={selectRender}
                 disabled={disabled}
             />
-        )
-    }
+        );
+    };
 
     // 处理className
     const handClass = () => {
         let str: string = `${$prefixCls}-selector`;
-        if (className) str += ' ' + className;
+        if (className) str += ` ${className}`;
         if (layout) str += ` ${$prefixCls}-selector-${layout}`;
         if (selectMode) str += ` ${$prefixCls}-selector-${selectMode}`;
         if (disabled === true) str += ` ${$prefixCls}-selector-disabled`;
         return str;
-    }
+    };
 
     return (
-        <div className={handClass()} style={style}>
-            {
-                layout === 'tb' && handSelectorData()
-            }
+        <div
+            className={handClass()}
+            style={style}
+        >
+            {layout === 'tb' && handSelectorData()}
             <SelectorMain
                 url={url}
                 rowKey={rowKey}
@@ -909,11 +933,9 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                 onSearch={onSearchCom}
                 onRefresh={onRefresh}
             />
-            {
-                layout === 'lr' && handSelectorData()
-            }
+            {layout === 'lr' && handSelectorData()}
         </div>
-    )
-}
+    );
+};
 
 export default Selector;

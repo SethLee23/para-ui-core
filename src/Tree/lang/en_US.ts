@@ -3,5 +3,5 @@ export default {
     add: 'Add',
     edit: 'Edit',
     disabled: 'Disabled',
-    delete: 'Delete',
-}
+    delete: 'Delete'
+};

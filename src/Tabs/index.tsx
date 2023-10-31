@@ -16,252 +16,271 @@ import clsx from 'clsx';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import { $prefixCls, $rcPrefixCls } from '../GlobalContext/constant';
-import {Tooltip, TooltipProps} from "../Tooltip";
+import { Tooltip, TooltipProps } from '../Tooltip';
 import './index.scss';
 export type TabsType = 'line' | 'card' | 'editable-card' | 'track' | 'card-container';
 // export type TabsPosition = 'top' | 'right' | 'bottom' | 'left';
 export type { TabPaneProps };
 
 export interface TabProps {
-  /** tab text */
-  label?: ReactNode;
-  /** tab panel */
-  content?: ReactNode;
-  /** tab key */
-  value?: any;
-  /** 禁用 */
-  disabled?: boolean;
-  /** 禁用文案提示 */
-  disabledTooltip?: TooltipProps
-  /** 可关闭标签 */
-  closable?: boolean;
-  /** 显示帮助提示 Help */
-  showHelp?: boolean;
-  /** help props */
-  helpProps?: HelpProps;
+    /** tab text */
+    label?: ReactNode;
+    /** tab panel */
+    content?: ReactNode;
+    /** tab key */
+    value?: any;
+    /** 禁用 */
+    disabled?: boolean;
+    /** 禁用文案提示 */
+    disabledTooltip?: TooltipProps;
+    /** 可关闭标签 */
+    closable?: boolean;
+    /** 显示帮助提示 Help */
+    showHelp?: boolean;
+    /** help props */
+    helpProps?: HelpProps;
 
-  [name: string]: any;
+    [name: string]: any;
 }
 
 export interface TabsProps extends Omit<RcTabsProps, 'editable'> {
-  /** tabs 类型 */
-  type?: TabsType;
-  /** 模式:线性、卡片*/
-  mode?: TabsType;
-  /** 大小 */
-  size?: 'small' | 'medium' | 'large';
-  /** 隐藏添加图标 */
-  hideAdd?: boolean;
-  /** 标签居中展示 */
-  centered?: boolean;
-  /** 添加图标 */
-  addIcon?: ReactNode;
-  /** 编辑标签 */
-  editable?: boolean;
-  /** 显示添加图标 */
-  showAdd?: boolean;
-  /**显示 popconfirm，editable 为true 有效*/
-  showPopConfirm?: boolean;
-  /** popConfirm props*/
-  popConfirmProps?: PopConfirmProps;
-  /** 数据列表*/
-  data?: TabProps[];
-  /** 选中的 value*/
-  value?: any;
-  /** 是否开启单选 */
-  radio?: boolean;
-  /** 单选值 */
-  radioValue?: any;
-  /** 默认单选值 */
-  defaultRadioValue?: any;
-  /** 单选值切换的回调 */
-  onRadioChange?: (radioValue: any) => void;
-  /** 新增按钮回调 showAdd 为 true 时有效*/
-  onAdd?: (e?: React.MouseEvent) => void;
-  /** 切换标签页的回调 */
-  onChange?: (activeKey: any, item?: TabProps) => void;
-  /** 新增和删除页签的回调 */
-  onEdit?: (
-    item: TabProps,
-    e?: React.MouseEvent | React.KeyboardEvent | string,
-    action?: 'add' | 'remove'
-  ) => void;
+    /** tabs 类型 */
+    type?: TabsType;
+    /** 模式:线性、卡片*/
+    mode?: TabsType;
+    /** 大小 */
+    size?: 'small' | 'medium' | 'large';
+    /** 隐藏添加图标 */
+    hideAdd?: boolean;
+    /** 标签居中展示 */
+    centered?: boolean;
+    /** 添加图标 */
+    addIcon?: ReactNode;
+    /** 编辑标签 */
+    editable?: boolean;
+    /** 显示添加图标 */
+    showAdd?: boolean;
+    /**显示 popconfirm，editable 为true 有效*/
+    showPopConfirm?: boolean;
+    /** popConfirm props*/
+    popConfirmProps?: PopConfirmProps;
+    /** 数据列表*/
+    data?: TabProps[];
+    /** 选中的 value*/
+    value?: any;
+    /** 是否开启单选 */
+    radio?: boolean;
+    /** 单选值 */
+    radioValue?: any;
+    /** 默认单选值 */
+    defaultRadioValue?: any;
+    /** 单选值切换的回调 */
+    onRadioChange?: (radioValue: any) => void;
+    /** 新增按钮回调 showAdd 为 true 时有效*/
+    onAdd?: (e?: React.MouseEvent) => void;
+    /** 切换标签页的回调 */
+    onChange?: (activeKey: any, item?: TabProps) => void;
+    /** 新增和删除页签的回调 */
+    onEdit?: (item: TabProps, e?: React.MouseEvent | React.KeyboardEvent | string, action?: 'add' | 'remove') => void;
 
-  [name: string]: any;
+    [name: string]: any;
 }
 
 //tabs
-export const Tabs: FC<TabsProps> = (props) => {
-  const {
-    type,
-    className,
-    size,
-    onEdit,
-    hideAdd,
-    centered,
-    addIcon,
-    moreIcon = <More />,
-    editable,
-    mode,
-    showAdd,
-    showPopConfirm,
-    popConfirmProps,
-    data,
-    onChange,
-    onAdd,
-    children,
-    value,
-    activeKey,
-    radio,
-    radioValue,
-    defaultRadioValue,
-    onRadioChange,
-    ...restProps
-  } = props;
-  const intl = useFormatMessage('Tabs', localeJson);
-  const prefixCls = `${$prefixCls}-tabs`;
-  const inType = type ?? mode;
+export const Tabs: FC<TabsProps> = props => {
+    const {
+        type,
+        className,
+        size,
+        onEdit,
+        hideAdd,
+        centered,
+        addIcon,
+        moreIcon = <More />,
+        editable,
+        mode,
+        showAdd,
+        showPopConfirm,
+        popConfirmProps,
+        data,
+        onChange,
+        onAdd,
+        children,
+        value,
+        activeKey,
+        radio,
+        radioValue,
+        defaultRadioValue,
+        onRadioChange,
+        ...restProps
+    } = props;
+    const intl = useFormatMessage('Tabs', localeJson);
+    const prefixCls = `${$prefixCls}-tabs`;
+    const inType = type ?? mode;
 
-  const [radioValueCom, setRadioValueCom] = useState<any>(defaultRadioValue);
-  useEffect(() => {
-    radioValue !== undefined && setRadioValueCom(radioValue);
-  }, [radioValue]);
-  const onRadioChangeCom = (val: any) => {
-    radioValue === undefined && setRadioValueCom(val);
-    onRadioChange?.(val);
-  };
-
-  let inEditable: EditableConfig | undefined;
-  //可编辑标签
-  if (inType === 'editable-card' || editable) {
-    inEditable = {
-      onEdit: (editType, { key, event }) => {
-        let currItem: TabProps = {};
-        if (editType === 'add') {
-          if (onAdd) onAdd(event as React.MouseEvent);
-          else onEdit?.(currItem, event, editType);
-        } else {
-          let tKey = key;
-          if (data) {
-            currItem = data.find((_: TabProps) => String(_.value) === key) || {};
-            if (currItem?.value !== undefined) tKey = currItem.value;
-          }
-          onEdit?.(currItem, tKey, editType);
-        }
-      },
-      removeIcon: <Close />,
-      addIcon: addIcon || <Plus />,
-      showAdd: hideAdd !== true && showAdd !== false,
+    const [radioValueCom, setRadioValueCom] = useState<any>(defaultRadioValue);
+    useEffect(() => {
+        radioValue !== undefined && setRadioValueCom(radioValue);
+    }, [radioValue]);
+    const onRadioChangeCom = (val: any) => {
+        radioValue === undefined && setRadioValueCom(val);
+        onRadioChange?.(val);
     };
-  }
 
-  //onchange
-  const handleChange = (newActiveKey: string) => {
-    let tKey = newActiveKey;
-    let currItem: TabProps = {};
-    if (data) {
-      currItem = data.find((_: TabProps) => String(_.value) === newActiveKey) || {};
-      if (currItem?.value !== undefined) tKey = currItem.value;
+    let inEditable: EditableConfig | undefined;
+    //可编辑标签
+    if (inType === 'editable-card' || editable) {
+        inEditable = {
+            onEdit: (editType, { key, event }) => {
+                let currItem: TabProps = {};
+                if (editType === 'add') {
+                    if (onAdd) onAdd(event as React.MouseEvent);
+                    else onEdit?.(currItem, event, editType);
+                } else {
+                    let tKey = key;
+                    if (data) {
+                        currItem = data.find((_: TabProps) => String(_.value) === key) || {};
+                        if (currItem?.value !== undefined) tKey = currItem.value;
+                    }
+                    onEdit?.(currItem, tKey, editType);
+                }
+            },
+            removeIcon: <Close />,
+            addIcon: addIcon || <Plus />,
+            showAdd: hideAdd !== true && showAdd !== false
+        };
     }
-    onChange?.(tKey, currItem);
-  };
-  //渲染closeIcon
-  const renderCloseIcon = (item: TabProps) => {
-    const { closable, closeIcon } = item;
-    if (closable === false) return null;
-    if (!showPopConfirm) {
-      return closeIcon || <Close />;
-    }
-    return (
-      <span onClick={(ev: React.MouseEvent) => ev.stopPropagation()}>
-        <PopConfirm
-          content={intl({ id: 'confirmDelete' })}
-          placement={'top'}
-          {...popConfirmProps}
-          onOk={() => onEdit?.(item, item.value, 'remove')}
-        >
-          {closeIcon || <Close />}
-        </PopConfirm>
-      </span>
-    );
-  };
-  //渲染tab
-  const renderTab = () => {
-    if (!data?.length) return children;
-    const showRadio = mode === 'card-container' && radio;
-    return data.map((item: TabProps) => {
-      let { label, content, value, showHelp, helpProps, disabledTooltip, ...restTabProps } = item;
-      let labelNode =
-        showHelp || showRadio ? (
-          <span className={`${$rcPrefixCls}-tabs-tab-help`}>
-            {showRadio && (
-              <Radio checked={radioValueCom === value} onChange={() => onRadioChangeCom(value)} />
-            )}
-            {label}
-            {showHelp && <Help placement={'bottom-start'} {...helpProps} title={helpProps?.title ?? ''} />}
-          </span>
-        ) : (
-          label
+
+    //onchange
+    const handleChange = (newActiveKey: string) => {
+        let tKey = newActiveKey;
+        let currItem: TabProps = {};
+        if (data) {
+            currItem = data.find((_: TabProps) => String(_.value) === newActiveKey) || {};
+            if (currItem?.value !== undefined) tKey = currItem.value;
+        }
+        onChange?.(tKey, currItem);
+    };
+    //渲染closeIcon
+    const renderCloseIcon = (item: TabProps) => {
+        const { closable, closeIcon } = item;
+        if (closable === false) return null;
+        if (!showPopConfirm) {
+            return closeIcon || <Close />;
+        }
+        return (
+            <span onClick={(ev: React.MouseEvent) => ev.stopPropagation()}>
+                <PopConfirm
+                    content={intl({ id: 'confirmDelete' })}
+                    placement={'top'}
+                    {...popConfirmProps}
+                    onOk={() => onEdit?.(item, item.value, 'remove')}
+                >
+                    {closeIcon || <Close />}
+                </PopConfirm>
+            </span>
         );
-      if(disabledTooltip) labelNode = <Tooltip disabled placement={'bottom-start'} {...disabledTooltip}>{labelNode}</Tooltip>
+    };
+    //渲染tab
+    const renderTab = () => {
+        if (!data?.length) return children;
+        const showRadio = mode === 'card-container' && radio;
+        return data.map((item: TabProps) => {
+            const { label, content, value, showHelp, helpProps, disabledTooltip, ...restTabProps } = item;
+            let labelNode =
+                showHelp || showRadio ? (
+                    <span className={`${$rcPrefixCls}-tabs-tab-help`}>
+                        {showRadio && (
+                            <Radio
+                                checked={radioValueCom === value}
+                                onChange={() => onRadioChangeCom(value)}
+                            />
+                        )}
+                        {label}
+                        {showHelp && (
+                            <Help
+                                placement={'bottom-start'}
+                                {...helpProps}
+                                title={helpProps?.title ?? ''}
+                            />
+                        )}
+                    </span>
+                ) : (
+                    label
+                );
+            if (disabledTooltip)
+                labelNode = (
+                    <Tooltip
+                        disabled
+                        placement={'bottom-start'}
+                        {...disabledTooltip}
+                    >
+                        {labelNode}
+                    </Tooltip>
+                );
 
-      return (
-        <TabPane {...restTabProps} tab={labelNode} key={value} closeIcon={renderCloseIcon(item)}>
-          {content}
-        </TabPane>
-      );
-    });
-  };
-  //active key
-  const getActiveKey = () => {
-    const inActiveKey = activeKey ?? value;
-    if (inActiveKey !== undefined) return String(inActiveKey);
-    return undefined;
-  };
+            return (
+                <TabPane
+                    {...restTabProps}
+                    tab={labelNode}
+                    key={value}
+                    closeIcon={renderCloseIcon(item)}
+                >
+                    {content}
+                </TabPane>
+            );
+        });
+    };
+    //active key
+    const getActiveKey = () => {
+        const inActiveKey = activeKey ?? value;
+        if (inActiveKey !== undefined) return String(inActiveKey);
+        return undefined;
+    };
 
-  //是否有子节点
-  const hasChildNode = () => {
-    let hasChild: boolean;
-    if (data?.length) {
-      hasChild = data.some((_: any) => _.content);
-    } else {
-      hasChild = React.Children.toArray(children).some((_: any) => _.props.children);
-    }
-    return !hasChild;
-  };
+    //是否有子节点
+    const hasChildNode = () => {
+        let hasChild: boolean;
+        if (data?.length) {
+            hasChild = data.some((_: any) => _.content);
+        } else {
+            hasChild = React.Children.toArray(children).some((_: any) => _.props.children);
+        }
+        return !hasChild;
+    };
 
-  return (
-    <RcTabs
-      activeKey={getActiveKey()}
-      moreTransitionName={`${$rcPrefixCls}-tabs-slide-up`}
-      {...restProps}
-      className={clsx(
-        prefixCls,
-        {
-          [`${prefixCls}-${size}`]: size,
-          [`${prefixCls}-card`]: ['card', 'editable-card'].includes(inType as string),
-          [`${prefixCls}-editable-line`]: (!inType || inType === 'line') && editable,
-          [`${prefixCls}-editable-card`]: inType === 'editable-card',
-          [`${prefixCls}-track`]: inType === 'track',
-          [`${prefixCls}-card-container ${prefixCls}-card`]: inType === 'card-container',
-          [`${prefixCls}-centered`]: centered,
-          [`${prefixCls}-no-child`]: hasChildNode(),
-          [`${prefixCls}-editable-track`]: ( inType === 'track') && editable,
-        },
-        className
-      )}
-      editable={inEditable}
-      moreIcon={moreIcon}
-      prefixCls={`${$rcPrefixCls}-tabs`}
-      onChange={handleChange}
-    >
-      {renderTab()}
-    </RcTabs>
-  );
+    return (
+        <RcTabs
+            activeKey={getActiveKey()}
+            moreTransitionName={`${$rcPrefixCls}-tabs-slide-up`}
+            {...restProps}
+            className={clsx(
+                prefixCls,
+                {
+                    [`${prefixCls}-${size}`]: size,
+                    [`${prefixCls}-card`]: ['card', 'editable-card'].includes(inType as string),
+                    [`${prefixCls}-editable-line`]: (!inType || inType === 'line') && editable,
+                    [`${prefixCls}-editable-card`]: inType === 'editable-card',
+                    [`${prefixCls}-track`]: inType === 'track',
+                    [`${prefixCls}-card-container ${prefixCls}-card`]: inType === 'card-container',
+                    [`${prefixCls}-centered`]: centered,
+                    [`${prefixCls}-no-child`]: hasChildNode(),
+                    [`${prefixCls}-editable-track`]: inType === 'track' && editable
+                },
+                className
+            )}
+            editable={inEditable}
+            moreIcon={moreIcon}
+            prefixCls={`${$rcPrefixCls}-tabs`}
+            onChange={handleChange}
+        >
+            {renderTab()}
+        </RcTabs>
+    );
 };
 
 type mergedTabs = typeof Tabs & {
-  TabPane: typeof TabPane;
+    TabPane: typeof TabPane;
 };
 
 (Tabs as mergedTabs).TabPane = TabPane;

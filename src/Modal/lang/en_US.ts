@@ -1,4 +1,4 @@
 export default {
     cancel: 'Cancel',
-    ok: 'Ok',
-}
+    ok: 'Ok'
+};

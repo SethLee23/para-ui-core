@@ -35,7 +35,7 @@ const ParaInputNumber: FunctionComponent = () => {
                 code={basicInputNumber}
                 title={'基本'}
                 description={'基本。'}
-                components={{useState,InputNumber}}
+                components={{useState, InputNumber}}
             >
                 <InputNumber
                     label={'数字输入框(上下加减)'}
@@ -79,15 +79,10 @@ const ParaInputNumber: FunctionComponent = () => {
                     onChange={change}
                     labelTooltip={{tooltip: '帮助提示'}}
                 />
-                <InputNumber
-                    label={'数字输入框'}
-                    onChange={change}
-                    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
-                />
             </CodeBox>
             <CodeBox
                 code={sizeInputNumber}
-                components={{useState,InputNumber}}
+                components={{useState, InputNumber}}
                 title={'尺寸'}
                 description={'尺寸。'}
             >
@@ -101,17 +96,12 @@ const ParaInputNumber: FunctionComponent = () => {
                     size={"medium"}
                     onChange={change}
                 />
-                <InputNumber
-                    label={'数字输入框(小)'}
-                    size={"small"}
-                    onChange={change}
-                />
             </CodeBox>
             <CodeBox
                 code={limitInputNumber}
                 title={'最大最小限制'}
                 description={'最大最小限制。'}
-                components={{useState,InputNumber}}
+                components={{useState, InputNumber}}
             >
                 <InputNumber
                     label={'数字输入框(最大)'}

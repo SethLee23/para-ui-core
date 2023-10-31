@@ -3,5 +3,5 @@ export default {
     add: '新增',
     edit: '编辑',
     disabled: '禁用',
-    delete: '删除',
+    delete: '删除'
 };

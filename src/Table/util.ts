@@ -1,24 +1,18 @@
-import {HeadLocalStorage, HeadLocalStorageItem, ReqProps} from "./interface";
-import {Get, Post} from "@paraview/lib";
+import { HeadLocalStorage, HeadLocalStorageItem, ReqProps } from './interface';
+import { Get, Post } from '@paraview/lib';
 
 /**
  * 发送请求
  * @param obj {ReqProps} 请求信息
  */
 export const requestFunc = (obj: ReqProps) => {
-    const {
-        method,
-        url,
-        ctx,
-        data,
-        ...otherProps
-    } = obj;
+    const { method, url, ctx, data, ...otherProps } = obj;
     if (method === 'Get') {
         return Get({
             url: url,
             ctx,
             ...otherProps
-        })
+        });
     }
     if (method === 'Post') {
         return Post({
@@ -26,9 +20,9 @@ export const requestFunc = (obj: ReqProps) => {
             ctx,
             data,
             ...otherProps
-        })
+        });
     }
-}
+};
 
 /**
  * 处理get请求地址
@@ -48,26 +42,26 @@ export const handGetReqParams = (obj: ReqProps): string => {
         } else {
             val = encodeURIComponent(val);
         }
-        paramsArr.push(key + '=' + val);
+        paramsArr.push(`${key}=${val}`);
     }
     const paramsStr: string = paramsArr.join('&');
     const pos: number = str.indexOf('?');
     if (pos !== -1) {
         str += (pos === str.length - 1 ? '' : '&') + paramsStr;
     } else {
-        str += '?' + paramsStr;
+        str += `?${paramsStr}`;
     }
     return str;
-}
+};
 
 /**
  * 提取字符串里面的数字
  * */
 export const getStringInNumber = (str: string | number) => {
     if (typeof str === 'number') return str;
-    const strHand: string = str.replace(/[^0-9$]/ig, '');
+    const strHand: string = str.replace(/[^0-9$]/gi, '');
     return Number(strHand);
-}
+};
 
 /**
  * 获取选择列localStorage
@@ -97,7 +91,7 @@ export const getLocalStorageSelectHead = (key: string, num: number): HeadLocalSt
         headJsonItem.validity = num * (60 * 60 * 24);
     }
     return headJsonItem || {};
-}
+};
 
 /**
  * 设置选择列localStorage
@@ -109,7 +103,7 @@ export const setLocalStorageSelectHead = (key: string, val: HeadLocalStorageItem
     const headJson: HeadLocalStorage = JSON.parse(headJsonStr);
     headJson[key] = val;
     window.localStorage.setItem('_paraui_table_head', JSON.stringify(headJson));
-}
+};
 
 /**
  * 查找元素
@@ -125,4 +119,4 @@ export const closest = (el: any, selector: any) => {
         el = el.parentElement;
     }
     return el;
-}
+};

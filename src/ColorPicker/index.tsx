@@ -4,9 +4,8 @@ import CompactPicker from './compactPicker';
 import ChromePicker from './chromePicker';
 import SketchPicker from './sketchPicker';
 
-
 import './index.scss';
 
 //ColorPicker
 export default SketchPicker;
-export {ChromePicker, CompactPicker, SwatchesPicker};
+export { ChromePicker, CompactPicker, SwatchesPicker };

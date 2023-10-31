@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const {isValidElement} = React;
+export const { isValidElement } = React;
 
 type AnyObject = Record<any, any>;
 
@@ -9,14 +9,11 @@ type RenderProps = undefined | AnyObject | ((originProps: AnyObject) => AnyObjec
 export function replaceElement(
     element: React.ReactNode,
     replacement: React.ReactNode,
-    props: RenderProps,
+    props: RenderProps
 ): React.ReactNode {
     if (!isValidElement(element)) return replacement;
 
-    return React.cloneElement(
-        element,
-        typeof props === 'function' ? props(element.props || {}) : props,
-    );
+    return React.cloneElement(element, typeof props === 'function' ? props(element.props || {}) : props);
 }
 
 export function cloneElement(element: React.ReactNode, props?: RenderProps): React.ReactElement {
@@ -32,10 +29,7 @@ export function toArray<T>(list: T | T[]): T[] {
 }
 
 /** omit */
-export function omit<T extends object, K extends keyof T>(
-    obj: T,
-    fields: K[],
-): Omit<T, K> {
+export function omit<T extends object, K extends keyof T>(obj: T, fields: K[]): Omit<T, K> {
     const clone = { ...obj };
 
     if (Array.isArray(fields)) {

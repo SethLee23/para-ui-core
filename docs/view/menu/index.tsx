@@ -254,7 +254,7 @@ const ParaMenu: FunctionComponent = () => {
                 code={basicMenu}
                 title={'基本'}
                 description={'基本。'}
-                components={{Menu,ButtonGroup,Application,useState}}
+                components={{Menu, ButtonGroup, Application, useState, img}}
             >
                 <div style={{marginBottom: '20px'}}>
                     <ButtonGroup

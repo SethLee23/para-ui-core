@@ -9,20 +9,36 @@ const change = (str: any) => {
 
 return (
   <>
-    <SingleBox label={"单值框"} value={val} onChange={change} />
-    <SingleBox label={"单值框"} disabled={true} />
-    <SingleBox label={"单值框"} disabled={true} value={["para"]} />
-    <SingleBox label={"单值框"} required={true} />
-    <SingleBox label={"单值框"} helperText={"请输入"} />
     <SingleBox
-      label={"单值框(指定错误)"}
-      helperText={["请输入"]}
-      defaultValue={[""]}
+        label={'单值框'}
+        value={val}
+        onChange={change}
     />
-    <SingleBox label={"单值框"} labelTooltip={{ tooltip: "帮助提示" }} />
     <SingleBox
-      label={"单值框"}
-      labelTooltip={{ tooltip: "帮助提示", tooltipType: "line" }}
+        label={'单值框'}
+        disabled={true}
+    />
+    <SingleBox
+        label={'单值框'}
+        disabled={true}
+        value={['para']}
+    />
+    <SingleBox
+        label={'单值框'}
+        required={true}
+    />
+    <SingleBox
+        label={'单值框'}
+        helperText={'请输入'}
+    />
+    <SingleBox
+        label={'单值框(指定错误)'}
+        helperText={['请输入']}
+        defaultValue={['']}
+    />
+    <SingleBox
+        label={'单值框'}
+        labelTooltip={{tooltip: '帮助提示'}}
     />
   </>
 );
@@ -33,7 +49,6 @@ return (
   <>
     <SingleBox label={"单值框"} size={"large"} />
     <SingleBox label={"单值框"} size={"medium"} />
-    <SingleBox label={"单值框"} size={"small"} />
   </>
 );
 `

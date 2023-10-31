@@ -1,0 +1,42 @@
+@import "../Styles/theme";
+
+.#{$prefixCls}-badge {
+  display: inline-block;
+  line-height: 1;
+  position: relative;
+
+  & > .pos-box {
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translate(50%, -50%);
+    transform-origin: 100% 0%;
+    height: 16px;
+    display: inline-block;
+    background-color: $NG1;
+    color: $NA4;
+
+    &.dot {
+      border-radius: 50%;
+      width: 8px;
+      height: 8px;
+    }
+
+    &.number, &.text {
+      border-radius: 8px;
+      font-size: 12px;
+      min-width: 16px;
+      text-align: center;
+      line-height: 16px;
+      padding: 0 4px;
+      max-width: 60px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+      & > span {
+        transform: scale(0.83);
+        display: inline-block;
+      }
+    }
+  }
+}

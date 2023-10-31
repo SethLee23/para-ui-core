@@ -3,9 +3,9 @@
  * @date 2021/12/7 13:27
  * @description loading
  */
-import React, {FunctionComponent, useEffect, useRef} from 'react';
-import LoadingF from "@para-ui/icons/LoadingF";
-import {$prefixCls} from '../GlobalContext/constant';
+import React, { FunctionComponent, useEffect, useRef } from 'react';
+import LoadingF from '@para-ui/icons/LoadingF';
+import { $prefixCls } from '../GlobalContext/constant';
 import './index.scss';
 
 export interface LoadingProps {
@@ -18,11 +18,7 @@ export interface LoadingProps {
 }
 
 export const Loading: FunctionComponent<LoadingProps> = (props: LoadingProps) => {
-    const {
-        className,
-        style,
-        opacity = 0.7
-    } = props;
+    const { className, style, opacity = 0.7 } = props;
     const dom: any = useRef<any>(null);
 
     useEffect(() => {
@@ -31,23 +27,30 @@ export const Loading: FunctionComponent<LoadingProps> = (props: LoadingProps) =>
                 dom.current.parentNode.style.position = 'relative';
             }
         }
-    }, [])
+    }, []);
 
     // 处理class
     const handClass = () => {
         let str: string = `${$prefixCls}-loading`;
-        if (className) str += ' ' + className;
+        if (className) str += ` ${className}`;
         return str;
-    }
+    };
 
     return (
-        <div className={handClass()} style={style} ref={dom}>
+        <div
+            className={handClass()}
+            style={style}
+            ref={dom}
+        >
             <div className="loading-box">
                 <LoadingF />
             </div>
-            <div className="loading-mask" style={{opacity: opacity}}></div>
+            <div
+                className="loading-mask"
+                style={{ opacity: opacity }}
+            ></div>
         </div>
-    )
-}
+    );
+};
 
 export default Loading;

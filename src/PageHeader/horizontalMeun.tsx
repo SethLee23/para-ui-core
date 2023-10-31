@@ -3,14 +3,14 @@
  * @date 2021/8/10 15:34
  * @description 横向菜单详情list
  */
-import React, {FunctionComponent, useState, useEffect, useMemo, useCallback, ReactNode, useRef} from 'react';
-import {Popover} from '../Popover';
+import React, { FunctionComponent, useState, useEffect, useMemo, useCallback, ReactNode, useRef } from 'react';
+import { Popover } from '../Popover';
 import Down from '@para-ui/icons/Down';
-import * as iconList from "@para-ui/icons";
-import More from "@para-ui/icons/More";
-import {DeepClone, UUID} from '@paraview/lib';
-import {MenuListProps, MenuChildrenProps} from './interface';
-import {$prefixCls} from '../GlobalContext/constant';
+import * as iconList from '@para-ui/icons';
+import More from '@para-ui/icons/More';
+import { DeepClone, UUID } from '@paraview/lib';
+import { MenuListProps, MenuChildrenProps } from './interface';
+import { $prefixCls } from '../GlobalContext/constant';
 
 /**
  * @description 处理菜单标签
@@ -23,7 +23,7 @@ const handMenuEle = (children?: MenuChildrenProps[]) => {
         Ele = 'a';
     }
     return Ele;
-}
+};
 
 /**
  * 处理菜单href地址
@@ -32,11 +32,11 @@ const handHref = (children: MenuChildrenProps[] = [], path?: string, href?: stri
     const lastOne = !children || children.length === 0;
     if (lastOne) {
         return {
-            href: href ? href : '#' + path
-        }
+            href: href ? href : `#${path}`
+        };
     }
-    return {}
-}
+    return {};
+};
 
 // 弹出菜单
 const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildrenProps) => {
@@ -58,8 +58,8 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
     useEffect(() => {
         return () => {
             clearTimeout(timerJson.leaveTimer);
-        }
-    }, [])
+        };
+    }, []);
 
     /**
      * 移入
@@ -83,8 +83,8 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
             setChildPos(target);
             setChildList(childListHand);
             setOpenChild(index);
-        }, 50)
-    }
+        }, 50);
+    };
 
     /**
      * 移出
@@ -98,8 +98,8 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
             setOpenChild(null);
             setChildPos(null);
             setChildList([]);
-        })
-    }
+        });
+    };
 
     /**
      * 点击菜单
@@ -111,7 +111,7 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
         if (item.children && item.children.length > 0) return;
         onClickMenu && onClickMenu(item);
         onMouseLeave && onMouseLeave();
-    }
+    };
 
     /**
      * 处理icon
@@ -125,7 +125,7 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
             if (iconCom) return iconCom();
             return icon;
         }
-    }
+    };
 
     /**
      * 处理箭头
@@ -135,7 +135,7 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
     const handArrow = (item: MenuChildrenProps) => {
         const children: any = item.children;
         if (children && children.length > 0) return <Down />;
-    }
+    };
 
     /**
      * 处理子菜单项class
@@ -149,7 +149,7 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
             str += ' menu-item-popper-content-item-select';
         }
         return str;
-    }
+    };
 
     /**
      * 处理MenuPopover样式类名
@@ -158,9 +158,9 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
     const handPopoverClass = () => {
         let str: string = 'menu-item-popper';
         if (level !== 1) str += ' menu-item-popper-child';
-        if (className) str += ' ' + className;
+        if (className) str += ` ${className}`;
         return str;
-    }
+    };
 
     /**
      * 子菜单
@@ -168,30 +168,34 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
      * @param index {number} 下标
      * @return {ReactNode} 节点内容
      */
-    const ChildMenu = useCallback((item: MenuChildrenProps, index: number) => {
-        return <>
-            {item.children && item.children.length > 0 && openChild === index && (
-                <MenuItemPopper
-                    open={openChild === index}
-                    anchorEl={childPos}
-                    list={childList}
-                    idMenuLast={idMenuLast}
-                    selectMenu={selectMenu}
-                    onClickMenu={onClickMenu}
-                    onMouseEnter={onMouseEnter}
-                    onMouseLeave={onMouseLeave}
-                    level={level + 1}
-                />
-            )}
-        </>
-    }, [openChild, childPos, childList, idMenuLast, selectMenu, onClickMenu, onMouseEnter, onMouseLeave, level])
+    const ChildMenu = useCallback(
+        (item: MenuChildrenProps, index: number) => {
+            return (
+                <>
+                    {item.children && item.children.length > 0 && openChild === index && (
+                        <MenuItemPopper
+                            open={openChild === index}
+                            anchorEl={childPos}
+                            list={childList}
+                            idMenuLast={idMenuLast}
+                            selectMenu={selectMenu}
+                            onClickMenu={onClickMenu}
+                            onMouseEnter={onMouseEnter}
+                            onMouseLeave={onMouseLeave}
+                            level={level + 1}
+                        />
+                    )}
+                </>
+            );
+        },
+        [openChild, childPos, childList, idMenuLast, selectMenu, onClickMenu, onMouseEnter, onMouseLeave, level]
+    );
 
     /** 内容 */
     const ContentMemo = useMemo(() => {
-        return <div
-            className="menu-item-popper-content">
-            {
-                list.map((item: MenuChildrenProps, index: number) => {
+        return (
+            <div className="menu-item-popper-content">
+                {list.map((item: MenuChildrenProps, index: number) => {
                     const icon: any = handIcon(item);
                     const arrow: any = handArrow(item);
                     const Ele: any = handMenuEle(item.children);
@@ -217,53 +221,53 @@ const MenuItemPopper: FunctionComponent<MenuChildrenProps> = (props: MenuChildre
                                 {ChildMenu(item, index)}
                             </Ele>
                         </div>
-                    )
-                })
-            }
-        </div>
-    }, [list, onClickMenu, openChild, childPos, childList, idMenuLast, selectMenu, onClickMenu, onMouseEnter, onMouseLeave, level])
+                    );
+                })}
+            </div>
+        );
+    }, [
+        list,
+        onClickMenu,
+        openChild,
+        childPos,
+        childList,
+        idMenuLast,
+        selectMenu,
+        onClickMenu,
+        onMouseEnter,
+        onMouseLeave,
+        level
+    ]);
 
-    return (
-        <div
-            className={handPopoverClass()}
-        >
-            {ContentMemo}
-        </div>
-    )
-}
+    return <div className={handPopoverClass()}>{ContentMemo}</div>;
+};
 
 export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuListProps) => {
-    const {
-        list,
-        selectMenu = '',
-        onClickMenu,
-        className,
-        moreCustomize
-    } = props;
+    const { list, selectMenu = '', onClickMenu, className, moreCustomize } = props;
     const [openChild, setOpenChild] = useState<boolean>(false); // 侧边展开子菜单
     const [openChildIndex, setOpenChildIndex] = useState<number | null>(null); // 侧边菜单第几项
     const [childPos, setChildPos] = useState<any>(null); // 侧边子菜单定位
     const [childList, setChildList] = useState<MenuListProps[]>([]); // 侧边子菜单数据
-    const [selectMenuCom, setSelectMenuCom] = useState<string>(""); // 当前选中菜单id
+    const [selectMenuCom, setSelectMenuCom] = useState<string>(''); // 当前选中菜单id
     const [idMenuLast, setIdMenuLast] = useState<any>({}); // 最后一级菜单所有层级id
-    const [menuLevelMapping, setMenuLevelMapping] = useState<any>({}) // 菜单层级mapping
+    const [menuLevelMapping, setMenuLevelMapping] = useState<any>({}); // 菜单层级mapping
     const [morePos, setMorePos] = useState<number | null>(null); // 超出在原始位置
     const [timerJson] = useState<any>({});
     const menuRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         if (selectMenu !== selectMenuCom) setSelectMenuCom(selectMenu);
-    }, [selectMenu])
+    }, [selectMenu]);
 
     useEffect(() => {
         handList(list || []);
         changeSize();
-        window.addEventListener("resize", changeSize);
+        window.addEventListener('resize', changeSize);
         return () => {
-            window.removeEventListener("resize", changeSize);
+            window.removeEventListener('resize', changeSize);
             clearTimeout(timerJson.timerResize);
-        }
-    }, [list])
+        };
+    }, [list]);
 
     /** 改变屏幕大小 */
     const changeSize = () => {
@@ -272,8 +276,8 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
         timerJson.timerResize = setTimeout(() => {
             setMorePos((list || []).length);
             handMultiline();
-        }, 100)
-    }
+        }, 100);
+    };
 
     /**
      * 不换行 计算
@@ -293,12 +297,12 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
             // 一行
             if ((list || []).length <= index) handleCloseMore();
         }
-    }
+    };
 
     // 关闭显示更多
     const handleCloseMore = () => {
         //setOpenMoreCom(false);
-    }
+    };
 
     /**
      * 处理菜单数据
@@ -337,7 +341,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
         setMenuLevelMapping(selectMenuLevelMapping);
         setIdMenuLast(idMapLast);
         //console.log(idMapLast, selectMenuLevelMapping)
-    }
+    };
 
     /**
      * 鼠标移入
@@ -355,7 +359,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
         setChildPos(e.target);
         setChildList(childListHand);
         setOpenChild(true);
-    }
+    };
 
     /** 移出事件 */
     const leaveFunc = () => {
@@ -363,12 +367,12 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
         setChildPos(null);
         setChildList([]);
         setOpenChildIndex(null);
-    }
+    };
 
     /** 移出子菜单 */
     const onMouseLeaveChild = () => {
         leaveFunc();
-    }
+    };
 
     /**
      * 点击菜单
@@ -376,7 +380,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
      */
     const clickMenu = (item: MenuChildrenProps | false) => {
         onClickMenu && onClickMenu(item);
-    }
+    };
 
     /**
      * 处理classItem
@@ -389,7 +393,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
         if (selectMenuLast && selectMenuLast.indexOf(item.path) !== -1) str += ' horizontal-menu-list-item-select';
         if (openChildIndex === index) str += ' horizontal-menu-list-item-hover';
         return str;
-    }
+    };
 
     /**
      * 处理icon
@@ -402,7 +406,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
             if (iconCom) return iconCom();
             return icon;
         }
-    }
+    };
 
     /**
      * 处理箭头
@@ -411,25 +415,27 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
     const handArrow = (item: MenuChildrenProps) => {
         const children: any = item.children;
         if (children && children.length > 0) return <Down />;
-    }
+    };
 
     /** 收缩弹出框菜单 */
     const MenuItemPopperMemo = useMemo(() => {
-        return <>
-            {
-                openChild && <MenuItemPopper
-                    open={openChild}
-                    anchorEl={childPos}
-                    list={childList}
-                    idMenuLast={idMenuLast}
-                    selectMenu={selectMenuCom}
-                    onClickMenu={clickMenu}
-                    onMouseLeave={onMouseLeaveChild}
-                    level={1}
-                />
-            }
-        </>
-    }, [openChild, childPos, childList, idMenuLast, selectMenuCom, onClickMenu, timerJson])
+        return (
+            <>
+                {openChild && (
+                    <MenuItemPopper
+                        open={openChild}
+                        anchorEl={childPos}
+                        list={childList}
+                        idMenuLast={idMenuLast}
+                        selectMenu={selectMenuCom}
+                        onClickMenu={clickMenu}
+                        onMouseLeave={onMouseLeaveChild}
+                        level={1}
+                    />
+                )}
+            </>
+        );
+    }, [openChild, childPos, childList, idMenuLast, selectMenuCom, onClickMenu, timerJson]);
 
     /**
      * 处理class
@@ -437,9 +443,9 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
      */
     const handClass = () => {
         let str: string = 'horizontal-menu-list';
-        if (className) str += ' ' + className;
+        if (className) str += ` ${className}`;
         return str;
-    }
+    };
 
     /**
      * 移入更多
@@ -447,7 +453,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
      */
     const mouseOverFuncMore = (e: any) => {
         clearTimeout(timerJson.leaveTimer);
-        let childListHand: MenuListProps[] = [];
+        const childListHand: MenuListProps[] = [];
         for (let i = Number(morePos), l = (list || []).length; i < l; i++) {
             childListHand.push((list || [])[i]);
         }
@@ -455,7 +461,7 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
         setChildPos(e.target);
         setChildList(childListHand);
         setOpenChild(true);
-    }
+    };
 
     /**
      * 处理class
@@ -467,80 +473,85 @@ export const HorizontalMenu: FunctionComponent<MenuListProps> = (props: MenuList
         if (morePos !== null && morePos <= selectMenuLevel) str += ' horizontal-menu-list-item-select';
         if (openChildIndex === morePos) str += ' horizontal-menu-list-item-hover';
         return str;
-    }
+    };
 
     const onVisibleChange = (bol: boolean) => {
-        if (bol) return
+        if (bol) return;
         leaveFunc();
-    }
+    };
 
     return (
-        <div className={handClass()} ref={menuRef}>
-            {
-                (list || []).map((item: MenuChildrenProps, index: number) => {
-                    if (morePos !== null && morePos <= index) return null;
-                    const icon: any = handIcon(item);
-                    const arrow: any = handArrow(item);
-                    const Ele: any = handMenuEle(item.children);
+        <div
+            className={handClass()}
+            ref={menuRef}
+        >
+            {(list || []).map((item: MenuChildrenProps, index: number) => {
+                if (morePos !== null && morePos <= index) return null;
+                const icon: any = handIcon(item);
+                const arrow: any = handArrow(item);
+                const Ele: any = handMenuEle(item.children);
+                return (
+                    <Popover
+                        visible={openChildIndex === index}
+                        trigger={'hover'}
+                        placement={'bottom-start'}
+                        content={MenuItemPopperMemo}
+                        overlayClassName={`${$prefixCls}-horizontal-menu-popper`}
+                        onVisibleChange={onVisibleChange}
+                        key={index}
+                    >
+                        <Ele
+                            onClick={(e: any) => {
+                                e.preventDefault();
+                                if (!item.children || item.children.length === 0) {
+                                    clickMenu(item);
+                                }
+                            }}
+                            onMouseEnter={mouseOverFunc(item, index)}
+                            className={handClassItem(item, index)}
+                            {...handHref(item.children, item.path, item.href)}
+                        >
+                            {/* icon */}
+                            {icon && <span className="menu-item-icon">{icon}</span>}
+
+                            {/* label */}
+                            <span className="menu-item-label">{item.label}</span>
+                            {/* 箭头 */}
+                            {arrow && <span className="menu-item-arrow">{arrow}</span>}
+                        </Ele>
+                    </Popover>
+                );
+            })}
+            {/* 更多 */}
+            {(() => {
+                if (morePos !== null && (list || []).length > morePos) {
                     return (
                         <Popover
-                            visible={openChildIndex === index}
+                            visible={openChildIndex === morePos}
                             trigger={'hover'}
-                            placement={"bottom-start"}
+                            placement={'bottom-start'}
                             content={MenuItemPopperMemo}
-                            overlayClassName={$prefixCls + '-horizontal-menu-popper'}
+                            overlayClassName={`${$prefixCls}-horizontal-menu-popper`}
                             onVisibleChange={onVisibleChange}
-                            key={index}
                         >
-                            <Ele
-                                onClick={(e: any) => {
-                                    e.preventDefault();
-                                    if (!item.children || item.children.length === 0) {
-                                        clickMenu(item);
-                                    }
-                                }}
-                                onMouseEnter={mouseOverFunc(item, index)}
-                                className={handClassItem(item, index)}
-                                {...handHref(item.children, item.path, item.href)}
+                            <div
+                                onMouseEnter={mouseOverFuncMore}
+                                className={handClassItemMore()}
                             >
-                                {/* icon */}
-                                {icon && <span className="menu-item-icon">{icon}</span>}
-
-                                {/* label */}
-                                <span className="menu-item-label">{item.label}</span>
-                                {/* 箭头 */}
-                                {arrow && <span className="menu-item-arrow">{arrow}</span>}
-                            </Ele>
+                                {moreCustomize ? (
+                                    moreCustomize
+                                ) : (
+                                    <span className="menu-item-icon">
+                                        <More />
+                                    </span>
+                                )}
+                            </div>
                         </Popover>
-                    )
-                })
-            }
-            {/* 更多 */}
-            {
-                (() => {
-                    if (morePos !== null && (list || []).length > morePos) {
-                        return (
-                            <Popover
-                                visible={openChildIndex === morePos}
-                                trigger={'hover'}
-                                placement={"bottom-start"}
-                                content={MenuItemPopperMemo}
-                                overlayClassName={$prefixCls + '-horizontal-menu-popper'}
-                                onVisibleChange={onVisibleChange}
-                            >
-                                <div
-                                    onMouseEnter={mouseOverFuncMore}
-                                    className={handClassItemMore()}
-                                >
-                                    {moreCustomize ? moreCustomize : <span className="menu-item-icon"><More /></span>}
-                                </div>
-                            </Popover>
-                        )
-                    }
-                })()
-            }
+                    );
+                }
+            })()}
         </div>
-    )
-}
+    );
+};
 
 export default HorizontalMenu;

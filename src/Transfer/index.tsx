@@ -6,19 +6,19 @@
  * @Description: 穿梭框
  * @FilePath: \para-ui-core\src\Transfer\index.tsx
  */
-import React, {useState, useEffect, useCallback, CSSProperties, ReactNode} from 'react';
-import clsx from "clsx";
+import React, { useState, useEffect, useCallback, CSSProperties, ReactNode } from 'react';
+import clsx from 'clsx';
 import Button from '../Button';
-import Left from "@para-ui/icons/Left";
-import Right from "@para-ui/icons/Right";
-import Up from "@para-ui/icons/Up";
-import Down from "@para-ui/icons/Down";
+import Left from '@para-ui/icons/Left';
+import Right from '@para-ui/icons/Right';
+import Up from '@para-ui/icons/Up';
+import Down from '@para-ui/icons/Down';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
-import {$prefixCls} from '../GlobalContext/constant';
-import Box, {ItemDataProps,Sortablejs} from './box'
+import { $prefixCls } from '../GlobalContext/constant';
+import Box, { ItemDataProps, Sortablejs } from './box';
 import { debounce } from '../ComboSelect/utils';
-import './style/index.scss'
+import './style/index.scss';
 
 /**
  * @description: 穿梭框
@@ -40,7 +40,7 @@ interface TransferProps {
     titles?: Array<string>;
     trim?: boolean;
     multiple?: boolean;
-    rightIcon? : (item: ItemDataProps) => ReactNode;
+    rightIcon?: (item: ItemDataProps) => ReactNode;
     render?: (data: ItemDataProps) => void;
     customKey?: string;
 }
@@ -50,19 +50,19 @@ export const Transfer = (props: TransferProps) => {
     const {
         data = [],
         value,
-        customKey='key',
+        customKey = 'key',
         onChange,
-        titles = [intl({id: 'left'}), intl({id: 'right'})], // ['左侧', '右侧']
+        titles = [intl({ id: 'left' }), intl({ id: 'right' })], // ['左侧', '右侧']
         className,
-        style={width: '298px'},
+        style = { width: '298px' },
         onSort,
         trim = false,
         multiple = true,
         rightIcon,
-        render=(item)=>{},
+        render = item => {}
     } = props;
 
-    const [transData, setTransData] = useState<{[name:string]: ItemDataProps}>({});
+    const [transData, setTransData] = useState<{ [name: string]: ItemDataProps }>({});
     const [leftData, setLeftData] = useState<ItemDataProps[]>([]);
     const [rightData, setRightData] = useState<ItemDataProps[]>([]);
     const [leftCount, setLeftCount] = useState<number[]>([]);
@@ -70,77 +70,86 @@ export const Transfer = (props: TransferProps) => {
 
     const [fluctuationPosition, setFluctuationPosition] = useState<number | undefined>();
     const [fluctuationOrther, setFluctuationOrther] = useState<number | undefined>();
-    const [animationsLock, setAnimationLock] = useState(false)
+    const [animationsLock, setAnimationLock] = useState(false);
 
-    const onchange = useCallback((e: any, bol: boolean, index: number, direction: 'left' | 'right', multiple: boolean) => {
-        if (direction === 'left') {
-            !multiple && leftData.forEach((item) => item.checked = false)
-            leftData[index].checked = bol;
-            setLeftData([...leftData]);
-        } else {
-            !multiple && rightData.forEach((item) => item.checked = false)
-            rightData[index].checked = bol;
-            setRightData([...rightData]);
-        }
-    }, [leftData, rightData])
+    const onchange = useCallback(
+        (e: any, bol: boolean, index: number, direction: 'left' | 'right', multiple: boolean) => {
+            if (direction === 'left') {
+                !multiple && leftData.forEach(item => (item.checked = false));
+                leftData[index].checked = bol;
+                setLeftData([...leftData]);
+            } else {
+                !multiple && rightData.forEach(item => (item.checked = false));
+                rightData[index].checked = bol;
+                setRightData([...rightData]);
+            }
+        },
+        [leftData, rightData]
+    );
 
-    const queryAll = useCallback((checked, direction) => {
-        if (direction === 'left') {
-            leftData.forEach(item => {
-                if (!item.disabled && !item.hide) item.checked = checked;
-            })
-            setLeftData([...leftData]);
-        } else {
-            rightData.forEach(item => {
-                if (!item.disabled && !item.hide) item.checked = checked;
-            })
-            setRightData([...rightData]);
-        }
-    }, [leftData, rightData]);
+    const queryAll = useCallback(
+        (checked, direction) => {
+            if (direction === 'left') {
+                leftData.forEach(item => {
+                    if (!item.disabled && !item.hide) item.checked = checked;
+                });
+                setLeftData([...leftData]);
+            } else {
+                rightData.forEach(item => {
+                    if (!item.disabled && !item.hide) item.checked = checked;
+                });
+                setRightData([...rightData]);
+            }
+        },
+        [leftData, rightData]
+    );
 
-    const inverse = useCallback((direction) => {
-        if (direction === 'left') {
-            leftData.forEach(item => {
-                if (!item.disabled && !item.hide) item.checked = !item.checked;
-            })
-            setLeftData([...leftData]);
-        } else {
-            rightData.forEach(item => {
-                if (!item.disabled && !item.hide) item.checked = !item.checked;
-            })
-            setRightData([...rightData]);
-        }
-    }, [leftData, rightData]);
+    const inverse = useCallback(
+        direction => {
+            if (direction === 'left') {
+                leftData.forEach(item => {
+                    if (!item.disabled && !item.hide) item.checked = !item.checked;
+                });
+                setLeftData([...leftData]);
+            } else {
+                rightData.forEach(item => {
+                    if (!item.disabled && !item.hide) item.checked = !item.checked;
+                });
+                setRightData([...rightData]);
+            }
+        },
+        [leftData, rightData]
+    );
 
     const onMove = (direction: 'left' | 'right') => {
         let newData = [];
         if (direction === 'left') {
             newData = [...rightData];
-            newData.forEach((item) => {
+            newData.forEach(item => {
                 if (item?.checked && !item?.hide) {
                     item.checked = false;
                     leftData.push(item);
                     rightData.splice(rightData.indexOf(item), 1);
                 }
-            })
+            });
         } else {
             newData = [...leftData];
-            newData.forEach((item) => {
+            newData.forEach(item => {
                 if (item?.checked && !item?.hide) {
                     item.checked = false;
                     rightData.push(item);
                     leftData.splice(leftData.indexOf(item), 1);
                 }
-            })
+            });
         }
         setLeftData([...leftData]);
         setRightData([...rightData]);
-        const rArr: string[] = []
-        rightData.forEach((item) => {
-          rArr.push(item[customKey]);
-        })
+        const rArr: string[] = [];
+        rightData.forEach(item => {
+            rArr.push(item[customKey]);
+        });
         onChange?.(rArr);
-    }
+    };
     // 上下移动
     const fluctuation = (direction: 'up' | 'down') => {
         setAnimationLock(true);
@@ -148,215 +157,231 @@ export const Transfer = (props: TransferProps) => {
             // setFluctuationPosition(rightCount[0] - 1)
             // setFluctuationOrther(rightCount[0])
             // setTimeout(() => {
-                setRightData((pre) => {
-                    // setFluctuationPosition(undefined)
-                    // setFluctuationOrther(undefined)
-                    rightCount.forEach((item)=>{
-                      pre.splice(item - 1, 0, ...pre.splice(item, 1))
-                    })
-                    setAnimationLock(false)
-                    const rArr: string[] = []
-                    pre.forEach((item) => {
-                      rArr.push(item[customKey]);
-                    })
-                    onSort?.([...rArr]);
-                    onChange?.([...rArr])
-                    return [...pre]
-                })
+            setRightData(pre => {
+                // setFluctuationPosition(undefined)
+                // setFluctuationOrther(undefined)
+                rightCount.forEach(item => {
+                    pre.splice(item - 1, 0, ...pre.splice(item, 1));
+                });
+                setAnimationLock(false);
+                const rArr: string[] = [];
+                pre.forEach(item => {
+                    rArr.push(item[customKey]);
+                });
+                onSort?.([...rArr]);
+                onChange?.([...rArr]);
+                return [...pre];
+            });
             // }, 400)
         } else {
             // setFluctuationPosition(rightCount[0])
             // setFluctuationOrther(rightCount[0] + 1)
             // setTimeout(() => {
-                setRightData((pre) => {
-                    // setFluctuationPosition(undefined)
-                    // setFluctuationOrther(undefined)
-                    rightCount.reverse().forEach((item)=>{
-                      pre.splice(item + 1, 0, ...pre.splice(item, 1))
-                    })
-                    setAnimationLock(false)
-                    const rArr: string[] = []
-                    pre.forEach((item) => {
-                      rArr.push(item[customKey]);
-                    })
-                    onSort?.([...rArr]);
-                    onChange?.([...rArr])
-                    return [...pre]
-                })
+            setRightData(pre => {
+                // setFluctuationPosition(undefined)
+                // setFluctuationOrther(undefined)
+                rightCount.reverse().forEach(item => {
+                    pre.splice(item + 1, 0, ...pre.splice(item, 1));
+                });
+                setAnimationLock(false);
+                const rArr: string[] = [];
+                pre.forEach(item => {
+                    rArr.push(item[customKey]);
+                });
+                onSort?.([...rArr]);
+                onChange?.([...rArr]);
+                return [...pre];
+            });
             // }, 400)
         }
-    }
+    };
 
-    const onSearch = debounce((e: string, direction: "left" | "right") => {
+    const onSearch = debounce((e: string, direction: 'left' | 'right') => {
         const str = trim ? e.toUpperCase().trim() : e.toUpperCase();
-        if (direction === "left") {
-          leftData.forEach((item: ItemDataProps) => {
-            item.hide = false;
-            const name: string = (item.name || "").toUpperCase();
-            const description: string = (item.description || "").toUpperCase();
-            if (!(name.indexOf(str) !== -1 || description.indexOf(str) !== -1)) {
-              item.hide = true;
-            }
-          });
-          setLeftData([...leftData]);
+        if (direction === 'left') {
+            leftData.forEach((item: ItemDataProps) => {
+                item.hide = false;
+                const name: string = (item.name || '').toUpperCase();
+                const description: string = (item.description || '').toUpperCase();
+                if (!(name.indexOf(str) !== -1 || description.indexOf(str) !== -1)) {
+                    item.hide = true;
+                }
+            });
+            setLeftData([...leftData]);
         } else {
-          rightData.filter((item: ItemDataProps) => {
-            item.hide = false;
-            const name: string = (item.name || "").toUpperCase();
-            const description: string = (item.description || "").toUpperCase();
-            if (!(name.indexOf(str) !== -1 || description.indexOf(str) !== -1)) {
-              item.hide = true;
-            }
-          });
-          setRightData([...rightData]);
+            rightData.filter((item: ItemDataProps) => {
+                item.hide = false;
+                const name: string = (item.name || '').toUpperCase();
+                const description: string = (item.description || '').toUpperCase();
+                if (!(name.indexOf(str) !== -1 || description.indexOf(str) !== -1)) {
+                    item.hide = true;
+                }
+            });
+            setRightData([...rightData]);
         }
-      }, 500);
+    }, 500);
 
     const onEndSort = useCallback((oldIndex, newIndex) => {
-        setRightData((pre) => {
+        setRightData(pre => {
             pre.splice(newIndex, 0, ...pre.splice(oldIndex, 1));
-            const rArr: string[] = []
-            pre.forEach((item) => {
-              rArr.push(item[customKey]);
-            })
+            const rArr: string[] = [];
+            pre.forEach(item => {
+                rArr.push(item[customKey]);
+            });
             onSort?.([...rArr]);
-            onChange?.([...rArr])
-    return [...pre]
-        })
-    }, [])
-
-    useEffect(()=>{
-      if(data.length){
-        let leftData:any = {}
-        data.forEach((item)=>{
-          let key = item[customKey];
-          render(item)
-          leftData[key] = item;
-         })
-         setTransData({...leftData})
-      }
-    },[data])
+            onChange?.([...rArr]);
+            return [...pre];
+        });
+    }, []);
 
     useEffect(() => {
-      const rData:any = [];
-      const lData = [];
-      value?.forEach((item) => {
-        if(transData[item]){
-          rData.push(transData[item])
-          delete transData[item]
+        if (data.length) {
+            const leftData: any = {};
+            data.forEach(item => {
+                const key = item[customKey];
+                render(item);
+                leftData[key] = item;
+            });
+            setTransData({ ...leftData });
         }
-      });
-       for(let key in transData){
-        lData.push(transData[key])
-      }
-      setRightData([...rData]);
-      setLeftData([...lData]);
-  }, [value,transData])
+    }, [data]);
 
     useEffect(() => {
-        const arr: number[] = []
+        const rData: any = [];
+        const lData = [];
+        value?.forEach(item => {
+            if (transData[item]) {
+                rData.push(transData[item]);
+                delete transData[item];
+            }
+        });
+        for (const key in transData) {
+            lData.push(transData[key]);
+        }
+        setRightData([...rData]);
+        setLeftData([...lData]);
+    }, [value, transData]);
+
+    useEffect(() => {
+        const arr: number[] = [];
         leftData.forEach((item, index) => {
             if (item.checked && !item.hide) {
                 arr.push(index);
             }
-        })
+        });
         setLeftCount(arr);
-        const rArr: number[] = []
+        const rArr: number[] = [];
         rightData.forEach((item, index) => {
             if (item.checked && !item.hide) {
                 rArr.push(index);
             }
-        })
+        });
         setRightCount(rArr);
-    }, [leftData, rightData])
+    }, [leftData, rightData]);
 
-    return <div className={clsx(`${$prefixCls}-transfer`, className)}>
-        <Box title={titles[0]} queryAll={queryAll} data={leftData} style={style}
-            direction="left"
-            customKey={customKey}
-            rightIcon={rightIcon}
-            onchange={onchange}
-            multiple={multiple}
-            onMove={onMove}
-            inverse={inverse}
-            onSearch={onSearch} />
-        <div className="moveBtn">
-            <Button.IconButton
-                className={'btn btn-right'}
-                variant={'outlined'}
-                disabled={leftCount.length <= 0}
-                toolTipTitle={leftCount.length <= 0 ? intl({id: 'rightBtnTips'}) : ''}
-                TooltipProps={{
-                    arrow: false,
-                    placement: 'bottomLeft'
-                }}
-                onClick={() => {
-                    onMove("right")
-                }}
-            >
-                <Right />
-            </Button.IconButton>
-            <Button.IconButton
-                className={'btn btn-left'}
-                variant={'outlined'}
-                disabled={rightCount.length <= 0 || rightData[0]?.checked || animationsLock}
-                toolTipTitle={rightCount.length <= 0 || rightData[0]?.checked ? intl({id: 'leftBtnTips'}) : ''}
-                TooltipProps={{
-                    arrow: false,
-                    placement: 'bottomLeft'
-                }}
-                onClick={() => {
-                    fluctuation('up')
-                }}
-            >
-                <Up />
-            </Button.IconButton>
-            <Button.IconButton
-                className={'btn btn-left'}
-                variant={'outlined'}
-                disabled={rightCount.length <= 0 || rightData[rightData.length - 1]?.checked || animationsLock}
-                toolTipTitle={rightCount.length <= 0 || rightData[rightData.length - 1]?.checked ? intl({id: 'leftBtnTips'}) : ''}
-                TooltipProps={{
-                    arrow: false,
-                    placement: 'bottomLeft'
-                }}
-                onClick={() => {
-                    fluctuation('down')
-                }}
-            >
-                <Down />
-            </Button.IconButton>
-            <Button.IconButton
-                className={'btn btn-left'}
-                variant={'outlined'}
-                disabled={rightCount.length <= 0}
-                toolTipTitle={rightCount.length <= 0 ? intl({id: 'leftBtnTips'}) : ''}
-                TooltipProps={{
-                    arrow: false,
-                    placement: 'bottomLeft'
-                }}
-                onClick={() => {
-                    onMove('left')
-                }}
-            >
-                <Left />
-            </Button.IconButton>
+    return (
+        <div className={clsx(`${$prefixCls}-transfer`, className)}>
+            <Box
+                title={titles[0]}
+                queryAll={queryAll}
+                data={leftData}
+                style={style}
+                direction="left"
+                customKey={customKey}
+                rightIcon={rightIcon}
+                onchange={onchange}
+                multiple={multiple}
+                onMove={onMove}
+                inverse={inverse}
+                onSearch={onSearch}
+            />
+            <div className="moveBtn">
+                <Button.IconButton
+                    className={'btn btn-right'}
+                    variant={'outlined'}
+                    disabled={leftCount.length <= 0}
+                    toolTipTitle={leftCount.length <= 0 ? intl({ id: 'rightBtnTips' }) : ''}
+                    TooltipProps={{
+                        arrow: false,
+                        placement: 'bottomLeft'
+                    }}
+                    onClick={() => {
+                        onMove('right');
+                    }}
+                >
+                    <Right />
+                </Button.IconButton>
+                <Button.IconButton
+                    className={'btn btn-left'}
+                    variant={'outlined'}
+                    disabled={rightCount.length <= 0 || rightData[0]?.checked || animationsLock}
+                    toolTipTitle={rightCount.length <= 0 || rightData[0]?.checked ? intl({ id: 'leftBtnTips' }) : ''}
+                    TooltipProps={{
+                        arrow: false,
+                        placement: 'bottomLeft'
+                    }}
+                    onClick={() => {
+                        fluctuation('up');
+                    }}
+                >
+                    <Up />
+                </Button.IconButton>
+                <Button.IconButton
+                    className={'btn btn-left'}
+                    variant={'outlined'}
+                    disabled={rightCount.length <= 0 || rightData[rightData.length - 1]?.checked || animationsLock}
+                    toolTipTitle={
+                        rightCount.length <= 0 || rightData[rightData.length - 1]?.checked
+                            ? intl({ id: 'leftBtnTips' })
+                            : ''
+                    }
+                    TooltipProps={{
+                        arrow: false,
+                        placement: 'bottomLeft'
+                    }}
+                    onClick={() => {
+                        fluctuation('down');
+                    }}
+                >
+                    <Down />
+                </Button.IconButton>
+                <Button.IconButton
+                    className={'btn btn-left'}
+                    variant={'outlined'}
+                    disabled={rightCount.length <= 0}
+                    toolTipTitle={rightCount.length <= 0 ? intl({ id: 'leftBtnTips' }) : ''}
+                    TooltipProps={{
+                        arrow: false,
+                        placement: 'bottomLeft'
+                    }}
+                    onClick={() => {
+                        onMove('left');
+                    }}
+                >
+                    <Left />
+                </Button.IconButton>
+            </div>
+            <Box
+                title={titles[1]}
+                queryAll={queryAll}
+                data={rightData}
+                style={style}
+                direction="right"
+                customKey={customKey}
+                rightIcon={rightIcon}
+                onchange={onchange}
+                multiple={multiple}
+                onMove={onMove}
+                inverse={inverse}
+                fluctuationPosition={fluctuationPosition}
+                fluctuationOrther={fluctuationOrther}
+                onEndSort={onEndSort}
+                onSearch={onSearch}
+            />
         </div>
-        <Box title={titles[1]} queryAll={queryAll} data={rightData} style={style}
-            direction="right"
-            customKey={customKey}
-            rightIcon={rightIcon}
-            onchange={onchange}
-            multiple={multiple}
-            onMove={onMove}
-            inverse={inverse}
-            fluctuationPosition={fluctuationPosition}
-            fluctuationOrther={fluctuationOrther}
-            onEndSort={onEndSort}
-            onSearch={onSearch} />
-    </div>
-}
+    );
+};
 
 export default Transfer;
-export type IItemDataProps =  ItemDataProps;
-export const SSortablejs = Sortablejs
+export type IItemDataProps = ItemDataProps;
+export const SSortablejs = Sortablejs;

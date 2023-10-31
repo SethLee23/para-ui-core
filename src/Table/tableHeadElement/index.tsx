@@ -3,7 +3,7 @@
  * @date 2022/4/26 11:00 AM
  * @description 表格表头元素
  */
-import React, {FunctionComponent} from "react";
+import React, { FunctionComponent } from 'react';
 import './index.scss';
 
 export interface TableHeadElementProps {
@@ -15,18 +15,13 @@ export interface TableHeadElementProps {
 }
 
 export const TableHeadElement: FunctionComponent<TableHeadElementProps> = (props: TableHeadElementProps) => {
-    const {
-        className,
-        style,
-        children,
-        ...otherProps
-    } = props;
+    const { className, style, children, ...otherProps } = props;
 
     const handClass = () => {
         let str: string = 'table-head-element';
-        if (className) str += ' ' + className;
+        if (className) str += ` ${className}`;
         return str;
-    }
+    };
 
     return (
         <thead
@@ -34,9 +29,9 @@ export const TableHeadElement: FunctionComponent<TableHeadElementProps> = (props
             style={style}
             {...otherProps}
         >
-        {children}
+            {children}
         </thead>
-    )
-}
+    );
+};
 
 export default TableHeadElement;

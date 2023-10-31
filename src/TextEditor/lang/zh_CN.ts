@@ -1,3 +1,3 @@
 export default {
-  pleaseEnter:'请输入内容'
+    pleaseEnter: '请输入内容'
 };

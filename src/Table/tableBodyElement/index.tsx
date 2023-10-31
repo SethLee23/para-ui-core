@@ -3,7 +3,7 @@
  * @date 2022/4/26 11:00 AM
  * @description 表格body元素
  */
-import React, {FunctionComponent} from "react";
+import React, { FunctionComponent } from 'react';
 import './index.scss';
 
 export interface TableBodyElementProps {
@@ -15,18 +15,13 @@ export interface TableBodyElementProps {
 }
 
 export const TableBodyElement: FunctionComponent<TableBodyElementProps> = (props: TableBodyElementProps) => {
-    const {
-        className,
-        style,
-        children,
-        ...otherProps
-    } = props;
+    const { className, style, children, ...otherProps } = props;
 
     const handClass = () => {
         let str: string = 'table-body-element';
-        if (className) str += ' ' + className;
+        if (className) str += ` ${className}`;
         return str;
-    }
+    };
 
     return (
         <tbody
@@ -34,9 +29,9 @@ export const TableBodyElement: FunctionComponent<TableBodyElementProps> = (props
             style={style}
             {...otherProps}
         >
-        {children}
+            {children}
         </tbody>
-    )
-}
+    );
+};
 
 export default TableBodyElement;

@@ -1,25 +1,19 @@
-import React from 'react'
+import React from 'react';
 import { SwatchesPicker as RCPicker, SwatchesPickerProps } from 'react-color';
 import clsx from 'clsx';
-import { $prefixCls } from "../../GlobalContext/constant";
+import { $prefixCls } from '../../GlobalContext/constant';
 
-import './index.scss'
+import './index.scss';
 
 interface IProps extends SwatchesPickerProps {
     /** 类名 */
-    className?: string
-
+    className?: string;
 }
 const SwatchesPicker = (props: IProps) => {
-    const { className = '' } = props
+    const { className = '' } = props;
 
     return (
-        <div
-            className={clsx(
-                `${$prefixCls}-swatches-picker`,
-                className
-            )}
-        >
+        <div className={clsx(`${$prefixCls}-swatches-picker`, className)}>
             <RCPicker
                 width={256}
                 styles={{
@@ -30,7 +24,7 @@ const SwatchesPicker = (props: IProps) => {
                 {...props}
             />
         </div>
-    )
-}
+    );
+};
 
-export default SwatchesPicker
+export default SwatchesPicker;
