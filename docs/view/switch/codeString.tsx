@@ -115,7 +115,6 @@ import Switch from '@para-ui/core/Switch';
 return(
     <>
         <Switch label={'启用'} labelTooltip={{tooltip: '帮助提示'}}/>
-        <Switch label={'禁用'}  disabled labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
     </>
 )
 `;
@@ -125,7 +124,7 @@ import Switch from '@para-ui/core/Switch';
 
 return(
     <>
-        <Switch disabled={true} disabledTitle={"disabled"}/>
+        <Switch disabled={true} disabledTooltip={{title:'disabled'}}/>
     </>
 )
 `;
