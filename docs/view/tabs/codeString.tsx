@@ -182,7 +182,7 @@ const handleChange = (value: any, selectItem: any): void => {
 };
 
 const handleEdit = (tab: any) => {
-    let idx = data.findIndex((_: any) => _.key === tab.key);
+    let idx = data.findIndex((_: any) => _.value === tab.value);
     data.splice(idx, 1);
     setData([...data]);
     setValue(0);
@@ -381,7 +381,7 @@ const handleChange = (value: any, selectItem: any): void => {
 };
 
 const handleEdit = (tab: any) => {
-    let idx = data.findIndex((_: any) => _.key === tab.key);
+    let idx = data.findIndex((_: any) => _.value === tab.value);
     data.splice(idx, 1);
     setData([...data]);
     setValue(0);
@@ -529,7 +529,7 @@ const [data, setData] = React.useState<any>([
   ]);
 
 const handleEdit = (tab: any) => {
-    let idx = data.findIndex((_: any) => _.key === tab.key);
+    let idx = data.findIndex((_: any) => _.value === tab.value);
     data.splice(idx, 1);
     setData([...data]);
 };
