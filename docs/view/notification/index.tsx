@@ -119,11 +119,11 @@ const ParaNotification: FunctionComponent = () => {
                     <Button onClick={openPlacement('bottomRight')}>bottomRight</Button>
                 </section>
             </CodeBox>
-            <CodeBox components={{Notification,Button}} code={updatableNotifi} title={'更新消息内容'} description={'可以通过唯一的 key 来更新内容。'}>
+            {/* <CodeBox components={{Notification,Button}} code={updatableNotifi} title={'更新消息内容'} description={'可以通过唯一的 key 来更新内容。'}>
                 <Button onClick={openNotificationByKey}>
                     Open the notification
                 </Button>
-            </CodeBox>
+            </CodeBox> */}
             <APITable data={apiData}/>
             <APITable data={configApiData} showApi={false} subTitle={'全局配置参数'}/>
         </div>

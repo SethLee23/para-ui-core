@@ -14,7 +14,7 @@ import {
     isolationPopupPollution,
     getPopupContainer
 } from '../util';
-import { PickerProps, PickerLocale, PickerDateProps, PickerTimeProps, Components, pickerFormatMap } from '.';
+import { PickerProps, PickerTimeProps, Components, pickerFormatMap } from '.';
 import ELocale from '../lang';
 import GlobalContext from '@para-ui/core/GlobalContext';
 import Label from '../../Label';
@@ -31,7 +31,7 @@ export default function generatePicker<DateType>(generateConfig: GenerateConfig<
 
     //
     function getPicker<InnerPickerProps extends DatePickerProps>(picker?: PickerMode, displayName?: string) {
-        const consumerName = displayName === 'TimePicker' ? 'timePicker' : 'datePicker';
+        // const consumerName = displayName === 'TimePicker' ? 'timePicker' : 'datePicker';
         const Picker = forwardRef<DatePickRef<DateType> | CommonPickerMethods, InnerPickerProps>((props, ref) => {
             const {
                 className,

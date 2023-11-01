@@ -28,7 +28,8 @@ const ParaToggleButton: FunctionComponent = () => {
         {
             value: '2',
             label: 'toggle2',
-            disabled: true
+            disabled: true,
+            toolTipTitle: 'disabled'
         },
         {
             value: '3',
@@ -71,18 +72,18 @@ const ParaToggleButton: FunctionComponent = () => {
                 </ToggleButton>
             </CodeBox>
             <CodeBox components={{ToggleButton}} code={disabledToggleBtn} title={'不可用'} description={'添加 disabled 属性即可处于不可用状态。'}>
-                <ToggleButton disabled>
+                <ToggleButton disabled toolTipTitle='禁用'>
                     disabled
                 </ToggleButton>
             </CodeBox>
-            <CodeBox components={{ToggleButton,ToggleButtonGroup}} code={toggleBtnGroup} title={'切换按钮组'} description={'提供方便使用的切换按钮组'}>
+            <CodeBox components={{ToggleButton,ToggleButtonGroup}} code={toggleBtnGroup} title={'切换按钮组（复选）'} description={'提供方便使用的切换按钮组'}>
                 <ToggleButtonGroup
                     data={data}
                     value={value}
                     onChange={handleChange}
                 />
             </CodeBox>
-            <CodeBox components={{ToggleButtonGroup}} code={exclusiveToggleBtnGroup} title={'切换按钮组（互斥）'} description={'互斥的切换按钮组'}>
+            <CodeBox components={{ToggleButtonGroup}} code={exclusiveToggleBtnGroup} title={'切换按钮组（单选）'} description={'互斥的切换按钮组'}>
                 <ToggleButtonGroup
                     data={data}
                     value={valueE}

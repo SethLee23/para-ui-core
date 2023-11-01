@@ -625,7 +625,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
                 />
             </div>
         );
-    }, [checkKeys, refresh, params, inRefresh, open]);
+    }, [checkKeys, refresh, params, inRefresh, disablePopup, open, getParams, fieldKey, checkable]);
 
     //树组件
     const treeMemo = useMemo(() => {
@@ -714,7 +714,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
                 />
             </div>
         );
-    }, [checkKeys, refresh, params, inRefresh, open, loadedKeys]);
+    }, [checkKeys, refresh, params, inRefresh, disablePopup, open, loadedKeys, mode, getParams, checkable]);
 
     //组合选择器输入框
     const comboSelectorInput = (
