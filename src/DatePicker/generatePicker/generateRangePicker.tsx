@@ -14,7 +14,7 @@ import {
     isolationPopupPollution,
     getPopupContainer
 } from '../util';
-import { RangePickerProps, PickerLocale, Components, pickerFormatMap } from '.';
+import { RangePickerProps, Components, pickerFormatMap } from '.';
 import ELocale from '../lang';
 import GlobalContext from '@para-ui/core/GlobalContext';
 import Label from '../../Label';

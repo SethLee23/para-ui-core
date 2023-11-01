@@ -69,7 +69,7 @@ export const toggleButtonGroupApi: RowsData = [
     },
     {
         name: 'exclusive',
-        desc: '是否互斥',
+        desc: '是否单选',
         type: 'boolean',
         default: 'false'
     },
