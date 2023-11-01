@@ -28,6 +28,7 @@ export interface TabProps {
     /** tab panel */
     content?: ReactNode;
     /** tab key */
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     value?: any;
     /** 禁用 */
     disabled?: boolean;
@@ -40,6 +41,7 @@ export interface TabProps {
     /** help props */
     helpProps?: HelpProps;
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     [name: string]: any;
 }
 
@@ -67,22 +69,28 @@ export interface TabsProps extends Omit<RcTabsProps, 'editable'> {
     /** 数据列表*/
     data?: TabProps[];
     /** 选中的 value*/
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     value?: any;
     /** 是否开启单选 */
     radio?: boolean;
     /** 单选值 */
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     radioValue?: any;
     /** 默认单选值 */
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     defaultRadioValue?: any;
     /** 单选值切换的回调 */
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     onRadioChange?: (radioValue: any) => void;
     /** 新增按钮回调 showAdd 为 true 时有效*/
     onAdd?: (e?: React.MouseEvent) => void;
     /** 切换标签页的回调 */
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     onChange?: (activeKey: any, item?: TabProps) => void;
     /** 新增和删除页签的回调 */
     onEdit?: (item: TabProps, e?: React.MouseEvent | React.KeyboardEvent | string, action?: 'add' | 'remove') => void;
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     [name: string]: any;
 }
 
@@ -118,13 +126,25 @@ export const Tabs: FC<TabsProps> = props => {
     const prefixCls = `${$prefixCls}-tabs`;
     const inType = type ?? mode;
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const [radioValueCom, setRadioValueCom] = useState<any>(defaultRadioValue);
     useEffect(() => {
         radioValue !== undefined && setRadioValueCom(radioValue);
     }, [radioValue]);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const onRadioChangeCom = (val: any) => {
         radioValue === undefined && setRadioValueCom(val);
         onRadioChange?.(val);
+    };
+
+    const getCurrItem = (key?: string) => {
+        let currItem: TabProps = {};
+        let tKey = key;
+        if (data) {
+            currItem = data.find((_: TabProps) => String(_.value) === key) || {};
+            if (currItem?.value !== undefined) tKey = currItem.value;
+        }
+        return { currItem, tKey };
     };
 
     let inEditable: EditableConfig | undefined;
@@ -132,16 +152,11 @@ export const Tabs: FC<TabsProps> = props => {
     if (inType === 'editable-card' || editable) {
         inEditable = {
             onEdit: (editType, { key, event }) => {
-                let currItem: TabProps = {};
                 if (editType === 'add') {
                     if (onAdd) onAdd(event as React.MouseEvent);
-                    else onEdit?.(currItem, event, editType);
+                    else onEdit?.({}, event, editType);
                 } else {
-                    let tKey = key;
-                    if (data) {
-                        currItem = data.find((_: TabProps) => String(_.value) === key) || {};
-                        if (currItem?.value !== undefined) tKey = currItem.value;
-                    }
+                    const { currItem, tKey } = getCurrItem(key);
                     onEdit?.(currItem, tKey, editType);
                 }
             },
@@ -153,12 +168,7 @@ export const Tabs: FC<TabsProps> = props => {
 
     //onchange
     const handleChange = (newActiveKey: string) => {
-        let tKey = newActiveKey;
-        let currItem: TabProps = {};
-        if (data) {
-            currItem = data.find((_: TabProps) => String(_.value) === newActiveKey) || {};
-            if (currItem?.value !== undefined) tKey = currItem.value;
-        }
+        const { currItem, tKey } = getCurrItem(newActiveKey);
         onChange?.(tKey, currItem);
     };
     //渲染closeIcon
@@ -242,8 +252,10 @@ export const Tabs: FC<TabsProps> = props => {
     const hasChildNode = () => {
         let hasChild: boolean;
         if (data?.length) {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             hasChild = data.some((_: any) => _.content);
         } else {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             hasChild = React.Children.toArray(children).some((_: any) => _.props.children);
         }
         return !hasChild;
