@@ -1,5 +1,5 @@
-import React from "react";
-import {ButtonProps} from "../Button";
+import React from 'react';
+import { ButtonProps } from '../Button';
 
 /**
  * @author Hanz
@@ -39,10 +39,7 @@ export interface DrawerProps {
     /** 层级元素 */
     level?: null | string | string[];
     /** 层级移动值 */
-    levelMove?: ILevelMove | ((e: {
-        target: HTMLElement;
-        open: boolean;
-    }) => ILevelMove);
+    levelMove?: ILevelMove | ((e: { target: HTMLElement; open: boolean }) => ILevelMove);
     /** 层级动画时间 */
     duration?: string;
     /** 层级动画曲线 */
@@ -93,7 +90,7 @@ export interface DrawerProps {
     /** 确定按钮属性*/
     okButtonProps?: ButtonProps;
     /** 取消按钮属性*/
-    cancelButtonProps?: ButtonProps
+    cancelButtonProps?: ButtonProps;
     /** 设置多层抽屉的推动行为  默认值 { distance: 100 }*/
     push?: boolean | { distance: string | number };
 

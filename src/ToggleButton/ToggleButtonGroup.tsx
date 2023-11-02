@@ -3,17 +3,24 @@
  * @date 2021/11/23 上午11:17
  * @description toggle button group
  */
-import React, {FunctionComponent} from "react";
-import ToggleButton from "./index";
-import clsx from "clsx";
-import {$prefixCls} from "../GlobalContext/constant";
+import React, { FunctionComponent } from 'react';
+import ToggleButton from './index';
+import clsx from 'clsx';
+import { $prefixCls } from '../GlobalContext/constant';
 import './index.scss';
 
-export type ToggleButtonItemProps = { label: string, value: any, selected?: boolean; disabled?: boolean; toolTipTitle?: NonNullable<React.ReactNode>; className?: string };
+export type ToggleButtonItemProps = {
+    label: string;
+    value: any;
+    selected?: boolean;
+    disabled?: boolean;
+    toolTipTitle?: NonNullable<React.ReactNode>;
+    className?: string;
+};
 
 //切换按钮组属性
 export interface ToggleButtonGroupProps {
-    type?: 'text' | 'outlined',
+    type?: 'text' | 'outlined';
     /**
      * 类名
      */
@@ -47,8 +54,8 @@ export interface ToggleButtonGroupProps {
 }
 
 //切换按钮组
-const ToggleButtonGroup: FunctionComponent<ToggleButtonGroupProps> = (props) => {
-    let {type = 'outlined', className, style, exclusive = false, toggleable = true, data, value, onChange} = props;
+const ToggleButtonGroup: FunctionComponent<ToggleButtonGroupProps> = props => {
+    let { type = 'outlined', className, style, exclusive = false, toggleable = true, data, value, onChange } = props;
 
     if (type === 'text' && !('exclusive' in props)) {
         exclusive = true;
@@ -60,7 +67,7 @@ const ToggleButtonGroup: FunctionComponent<ToggleButtonGroupProps> = (props) => 
     //多选
     const handleChange = (evt: React.MouseEvent, buttonValue: any) => {
         if (!onChange) return;
-        if (!Array.isArray(value)){
+        if (!Array.isArray(value)) {
             return;
         }
         const index = value && value?.indexOf(buttonValue);
@@ -98,27 +105,27 @@ const ToggleButtonGroup: FunctionComponent<ToggleButtonGroupProps> = (props) => 
     const renderGroup = () => {
         if (!data || !data?.length) return null;
         return data.map((item: ToggleButtonItemProps, idx: number) => {
-            let {label, selected, ...rest} = item;
-            let hasSelected: boolean = selected === undefined ? hasValueSelected(rest.value, value) : selected;
+            const { label, selected, ...rest } = item;
+            const hasSelected: boolean = selected === undefined ? hasValueSelected(rest.value, value) : selected;
             return (
-                <ToggleButton key={idx}
-                              {...rest}
-                              style={style}
-                              selected={hasSelected}
-                              autoToolTipOverflow={type !== 'text'}
-                              variant={type === 'text' ? 'text' : 'outlined'}
-                              onClick={exclusive ? handleExclusiveChange : handleChange}>
-                    {label}
-                </ToggleButton>
+                <div className='toggle-button-item' key={idx}>
+                    <ToggleButton
+                        {...rest}
+                        style={style}
+                        selected={hasSelected}
+                        autoToolTipOverflow={type !== 'text'}
+                        variant={type === 'text' ? 'text' : 'outlined'}
+                        onClick={exclusive ? handleExclusiveChange : handleChange}
+                        exclusive={exclusive}
+                    >
+                        {label}
+                    </ToggleButton>
+                </div>
             );
         });
     };
 
-    return (
-        <div className={makeCls}>
-            {renderGroup()}
-        </div>
-    );
+    return <div className={makeCls}>{renderGroup()}</div>;
 };
 
 export default ToggleButtonGroup;

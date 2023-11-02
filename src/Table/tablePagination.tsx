@@ -3,14 +3,14 @@
  * @date 2021/8/6 11:07
  * @description 表格分页
  */
-import React, {FunctionComponent, useEffect, useState} from 'react';
-import Refresh from "@para-ui/icons/Refresh";
-import Checkbox from "../Checkbox";
-import Button from "../Button";
+import React, { FunctionComponent, useEffect, useState } from 'react';
+import Refresh from '@para-ui/icons/Refresh';
+import Checkbox from '../Checkbox';
+import Button from '../Button';
 import Pagination from '../Pagination';
-import {TablePaginationProps} from './tablePaginationInterface';
-import useFormatMessage from "../GlobalContext/useFormatMessage";
-import localeJson from "./lang";
+import { TablePaginationProps } from './tablePaginationInterface';
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
 
 export const TableHead: FunctionComponent<TablePaginationProps> = (props: TablePaginationProps) => {
     const {
@@ -51,7 +51,7 @@ export const TableHead: FunctionComponent<TablePaginationProps> = (props: TableP
             setChecked(false);
             setIndeterminate(false);
         }
-    }, [selectStatus])
+    }, [selectStatus]);
 
     /**
      * 全选 / 全不选
@@ -60,22 +60,22 @@ export const TableHead: FunctionComponent<TablePaginationProps> = (props: TableP
      */
     const onSelectAll = (event: React.ChangeEvent<HTMLInputElement>, bol: boolean) => {
         if (selectAll) selectAll(event, bol);
-    }
+    };
 
     // 改变页面
     const changePageCom = (num: number | undefined) => {
         changePage && changePage(num);
-    }
+    };
 
     // 改变每页显示条数
     const changeRowsPerPageCom = (num: number) => {
         changeRowsPerPage && changeRowsPerPage(num);
-    }
+    };
 
     // 刷新
     const clickRefresh = () => {
         onRefresh && onRefresh();
-    }
+    };
 
     // 处理分页右侧
     const handlePaginationRight = () => {
@@ -89,21 +89,21 @@ export const TableHead: FunctionComponent<TablePaginationProps> = (props: TableP
                 />
                 <span className={'all-select'}>{intl('selectAll')}</span>
                 <span className={'line'}></span>
-                <span className={'check-number'}>{checkNumber} / {currentPageTotal}</span>
+                <span className={'check-number'}>
+                    {checkNumber} / {currentPageTotal}
+                </span>
             </div>
-        )
-    }
+        );
+    };
 
     // 处理样式
     const handleClass = () => {
-        let str = 'table-pagination';
+        const str = 'table-pagination';
         return str;
-    }
+    };
 
     return (
-        <div
-            className={handleClass()}
-        >
+        <div className={handleClass()}>
             {handlePaginationRight()}
             <Pagination
                 className={'table-pagination-com'}
@@ -118,15 +118,17 @@ export const TableHead: FunctionComponent<TablePaginationProps> = (props: TableP
                 changeRowsPerPage={changeRowsPerPageCom}
                 getPopupContainer={() => document.body}
             />
-            {
-                refreshInside && (
-                    <Button.IconButton className={'refresh-btn'} variant="outlined" onClick={clickRefresh}>
-                        <Refresh />
-                    </Button.IconButton>
-                )
-            }
+            {refreshInside && (
+                <Button.IconButton
+                    className={'refresh-btn'}
+                    variant="outlined"
+                    onClick={clickRefresh}
+                >
+                    <Refresh />
+                </Button.IconButton>
+            )}
         </div>
-    )
-}
+    );
+};
 
 export default TableHead;

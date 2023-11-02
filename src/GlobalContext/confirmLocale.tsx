@@ -1,5 +1,5 @@
-import React from "react";
-import defaultModalLocale from "../Modal/lang";
+import React from 'react';
+import defaultModalLocale from '../Modal/lang';
 
 //confirm 默认中文
 let confirmRuntimeLocale = {
@@ -7,11 +7,11 @@ let confirmRuntimeLocale = {
 };
 
 export const changeConfirmLocale = (newLocale: { [name: string]: any }) => {
-    let confirmLocale = newLocale['Confirm'];
+    const confirmLocale = newLocale['Confirm'];
     if (confirmLocale) {
         confirmRuntimeLocale = {
             ...confirmRuntimeLocale,
-            ...confirmLocale,
+            ...confirmLocale
         };
     } else {
         confirmRuntimeLocale = {
@@ -23,4 +23,3 @@ export const changeConfirmLocale = (newLocale: { [name: string]: any }) => {
 export const getConfirmLocale = () => {
     return confirmRuntimeLocale;
 };
-

@@ -1,13 +1,13 @@
-import React, {ReactNode} from 'react';
+import React, { ReactNode } from 'react';
 import Dialog from 'rc-dialog';
-import Button, {ButtonProps} from '../Button';
-import CloseIcon from "@para-ui/icons/Close";
-import useFormatMessage from "../GlobalContext/useFormatMessage";
-import localeJson from "../Modal/lang";
-import {Confirm, ConfirmObject} from "./Confirm";
+import Button, { ButtonProps } from '../Button';
+import CloseIcon from '@para-ui/icons/Close';
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from '../Modal/lang';
+import { Confirm, ConfirmObject } from './Confirm';
 import clsx from 'clsx';
-import {$prefixCls} from "../GlobalContext/constant";
-import AutoTips from "../AutoTips";
+import { $prefixCls } from '../GlobalContext/constant';
+import AutoTips from '../AutoTips';
 import './index.scss';
 
 //鼠标位置内部使用
@@ -15,7 +15,7 @@ let mousePosition: { x: number; y: number } | null;
 const getClickPosition = (e: MouseEvent) => {
     mousePosition = {
         x: e.pageX,
-        y: e.pageY,
+        y: e.pageY
     };
     setTimeout(() => {
         mousePosition = null;
@@ -121,7 +121,7 @@ export interface ModalProps {
 }
 
 //Modal
-export const Modal: React.FC<ModalProps> = (props) => {
+export const Modal: React.FC<ModalProps> = props => {
     const {
         open,
         visible = false,
@@ -180,17 +180,24 @@ export const Modal: React.FC<ModalProps> = (props) => {
     };
 
     const getModalCls = () => {
-        if(mask) return `${prefixCls}-with-mask`;
+        if (mask) return `${prefixCls}-with-mask`;
         return `${prefixCls}-without-mask`;
-    }
+    };
 
     //自定义样式
     const getCStyle = () => {
-        return {...customizeSize, ...style};
+        return { ...customizeSize, ...style };
     };
     //自定义内容样式
     const getContentStyle = () => {
-        return {...bodyStyle, width: contentWidth, height: contentHeight, maxHeight: 478, minHeight: 118 , ...contentStyle};
+        return {
+            ...bodyStyle,
+            width: contentWidth,
+            height: contentHeight,
+            maxHeight: 478,
+            minHeight: 118,
+            ...contentStyle
+        };
     };
     //header
     const renderHeader = () => {
@@ -198,11 +205,13 @@ export const Modal: React.FC<ModalProps> = (props) => {
         if (header) return header;
         //
         const closeNode = closable && (
-            <Button.IconButton onClick={handleCancel}
-                               className={`${prefixCls}-close`}
-                               variant={'outlined'}
-                               size={'small'}>
-                {closeIcon || <CloseIcon className={`${prefixCls}-close-icon`}/>}
+            <Button.IconButton
+                onClick={handleCancel}
+                className={`${prefixCls}-close`}
+                variant={'outlined'}
+                size={'small'}
+            >
+                {closeIcon || <CloseIcon className={`${prefixCls}-close-icon`} />}
             </Button.IconButton>
         );
         return (
@@ -215,38 +224,38 @@ export const Modal: React.FC<ModalProps> = (props) => {
     //footer
     const renderFooter = () => {
         if (!showActions) return null;
-        const {okText, cancelText, okButtonProps, cancelButtonProps, confirmLoading = false} = props;
+        const { okText, cancelText, okButtonProps, cancelButtonProps, confirmLoading = false } = props;
         const okBtn = (
-            <Button variant="contained"
-                    size="large"
-                    loading={confirmLoading}
-                    onClick={handleOk}
-                    {...okButtonProps}
+            <Button
+                variant="contained"
+                size="large"
+                loading={confirmLoading}
+                onClick={handleOk}
+                {...okButtonProps}
             >
-                {okText ?? intl({id: 'ok'})}
+                {okText ?? intl({ id: 'ok' })}
             </Button>
         );
-        const cancelBtn = (
-            showCancel && <Button variant="outlined"
-                                  size="large"
-                                  onClick={handleCancel}
-                                  {...cancelButtonProps}>
-                {cancelText ?? intl({id: 'cancel'})}
+        const cancelBtn = showCancel && (
+            <Button
+                variant="outlined"
+                size="large"
+                onClick={handleCancel}
+                {...cancelButtonProps}
+            >
+                {cancelText ?? intl({ id: 'cancel' })}
             </Button>
         );
 
         const buttons: ReactNode[] = [cancelBtn, okBtn];
-        let tActions = actions ?? footer;
+        const tActions = actions ?? footer;
         if (typeof tActions === 'function') {
-            let btns = tActions(buttons);
+            const btns = tActions(buttons);
             return (
                 <>
-                    {
-                        Array.isArray(btns) ?
-                            btns.map((btn: ReactNode, idx: number) =>
-                                <React.Fragment key={idx}>{btn}</React.Fragment>)
-                            : btns
-                    }
+                    {Array.isArray(btns)
+                        ? btns.map((btn: ReactNode, idx: number) => <React.Fragment key={idx}>{btn}</React.Fragment>)
+                        : btns}
                 </>
             );
         } else if (tActions) {
@@ -254,7 +263,9 @@ export const Modal: React.FC<ModalProps> = (props) => {
         }
         return (
             <>
-                {buttons.map((btn: ReactNode, idx: number) => <React.Fragment key={idx}>{btn}</React.Fragment>)}
+                {buttons.map((btn: ReactNode, idx: number) => (
+                    <React.Fragment key={idx}>{btn}</React.Fragment>
+                ))}
             </>
         );
     };
@@ -293,6 +304,6 @@ export const Modal: React.FC<ModalProps> = (props) => {
     );
 };
 
-export {Confirm};
-export type {ConfirmObject};
+export { Confirm };
+export type { ConfirmObject };
 export default Modal;

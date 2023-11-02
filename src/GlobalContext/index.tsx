@@ -1,8 +1,8 @@
-import React from "react";
-import {I18nData, i18nIntl} from "./intl";
-import {GetLanguage} from '@paraview/lib';
-import {changeConfirmLocale, getConfirmLocale} from './confirmLocale';
-import ComponentsProps from "./componentsProps";
+import React from 'react';
+import { I18nData, i18nIntl } from './intl';
+import { GetLanguage } from '@paraview/lib';
+import { changeConfirmLocale, getConfirmLocale } from './confirmLocale';
+import ComponentsProps from './componentsProps';
 
 /** 国际化props */
 export interface localeProps {
@@ -12,8 +12,8 @@ export interface localeProps {
         [name: string]: {
             /** 键值 */
             [name: string]: any;
-        }
-    }
+        };
+    };
 }
 
 export interface GlobalContextProps {
@@ -40,13 +40,13 @@ const GlobalContext = React.createContext<GlobalContextProps>({
             lang,
             params,
             defI18nData
-        })
+        });
     },
     // 每个组件的默认props
     componentsProps: {}
-})
+});
 
 // confirm国际化,应为打包只打包index东西,所以放在这里面
-export {changeConfirmLocale, getConfirmLocale};
+export { changeConfirmLocale, getConfirmLocale };
 
 export default GlobalContext;

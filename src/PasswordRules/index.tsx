@@ -3,10 +3,10 @@
  * @date 2022/11/29 10:33 AM
  * @description 密码规则
  */
-import React, {FunctionComponent, ReactNode, useState, useEffect} from 'react';
-import {$prefixCls} from "../GlobalContext/constant";
-import CloseCircleF from "@para-ui/icons/CloseCircleF";
-import CheckCircleF from "@para-ui/icons/CheckCircleF";
+import React, { FunctionComponent, ReactNode, useState, useEffect } from 'react';
+import { $prefixCls } from '../GlobalContext/constant';
+import CloseCircleF from '@para-ui/icons/CloseCircleF';
+import CheckCircleF from '@para-ui/icons/CheckCircleF';
 import './index.scss';
 
 export interface PasswordRulesConfigItemProps {
@@ -62,19 +62,12 @@ export interface PasswordRulesProps {
 }
 
 const PasswordRules: FunctionComponent<PasswordRulesProps> = (props: PasswordRulesProps) => {
-    const {
-        className,
-        style,
-        boxShadow = false,
-        value,
-        config,
-        onCheckAll
-    } = props;
-    const [configCom, setConfigCom] = useState<PasswordRulesConfigProps[]>([])
+    const { className, style, boxShadow = false, value, config, onCheckAll } = props;
+    const [configCom, setConfigCom] = useState<PasswordRulesConfigProps[]>([]);
 
     useEffect(() => {
         let bol: boolean | undefined = undefined;
-        const obj: { error?: true, success?: true } = {};
+        const obj: { error?: true; success?: true } = {};
         const configHand: PasswordRulesConfigProps[] = handConfig();
         configHand.forEach((item: PasswordRulesConfigProps) => {
             const list: PasswordRulesConfigItemProps[] = item.list || [];
@@ -85,7 +78,7 @@ const PasswordRules: FunctionComponent<PasswordRulesProps> = (props: PasswordRul
                     // 正则
                     if (listItem.reg) {
                         try {
-                            result = listItem.reg.test(value)
+                            result = listItem.reg.test(value);
                         } catch (e) {
                             console.log(e);
                         }
@@ -98,8 +91,8 @@ const PasswordRules: FunctionComponent<PasswordRulesProps> = (props: PasswordRul
                 if (result !== undefined) {
                     obj[listItem.result === true ? 'success' : 'error'] = true;
                 }
-            })
-        })
+            });
+        });
         setConfigCom(configHand);
         if (obj.error && !obj.success) {
             bol = false;
@@ -112,7 +105,7 @@ const PasswordRules: FunctionComponent<PasswordRulesProps> = (props: PasswordRul
     const handConfig = () => {
         if (!config) return [];
         return config instanceof Array ? config : [config];
-    }
+    };
 
     /** 处理每一项 */
     const handContentItem = (item: PasswordRulesConfigProps) => {
@@ -121,79 +114,81 @@ const PasswordRules: FunctionComponent<PasswordRulesProps> = (props: PasswordRul
 
         const handRuleItem = (listItem: PasswordRulesConfigItemProps, inx: number) => {
             // 判断校验
-            let result: boolean | ReactNode = listItem.result;
+            const result: boolean | ReactNode = listItem.result;
 
             // 处理标志
             const handFlag = () => {
                 if (type === 'order') {
-                    return inx + 1 + '、';
+                    return `${inx + 1}、`;
                 }
                 if (result === true) return <CheckCircleF />; // 成功
                 return <CloseCircleF />;
-            }
+            };
 
             // 处理内容
             const handLabel = () => {
-                if (typeof result !== "boolean" && result) return result;
+                if (typeof result !== 'boolean' && result) return result;
                 return listItem.label;
-            }
+            };
 
             // 处理样式
             const handClassRulesItem = () => {
                 let str: string = 'rules-item-detail';
-                str += ' rules-item-detail-' + type;
-                if (typeof result === "boolean" && result) {
+                str += ` rules-item-detail-${type}`;
+                if (typeof result === 'boolean' && result) {
                     str += ' rules-item-detail-success';
                 } else {
                     if (result !== undefined) str += ' rules-item-detail-error';
                 }
                 return str;
-            }
+            };
 
             return (
-                <div className={handClassRulesItem()} key={inx}>
+                <div
+                    className={handClassRulesItem()}
+                    key={inx}
+                >
                     <span className="item-flag">{handFlag()}</span>
                     <span className="item-label">{handLabel()}</span>
                 </div>
-            )
-        }
+            );
+        };
 
         return (
             <div className="password-rules-item-content">
-                {
-                    list.map((listItem: PasswordRulesConfigItemProps, index: number) => {
-                        return handRuleItem(listItem, index);
-                    })
-                }
+                {list.map((listItem: PasswordRulesConfigItemProps, index: number) => {
+                    return handRuleItem(listItem, index);
+                })}
             </div>
-        )
-    }
+        );
+    };
 
     /** 处理className */
     const handClass = () => {
-        let str: string = $prefixCls + '-password-rules';
-        if (className) str += ' ' + className;
-        if (boxShadow) str += ' ' + $prefixCls + '-password-rules-box-shadow';
+        let str: string = `${$prefixCls}-password-rules`;
+        if (className) str += ` ${className}`;
+        if (boxShadow) str += ` ${$prefixCls}-password-rules-box-shadow`;
         return str;
-    }
+    };
 
     return (
         <div
             className={handClass()}
             style={style}
         >
-            {
-                configCom.map((item: PasswordRulesConfigProps, index: number) => {
-                    return (
-                        <div className={'password-rules-item'} key={index}>
-                            <div className="password-rules-item-title">{item.title}</div>
-                            {handContentItem(item)}
-                        </div>
-                    )
-                })
-            }
+            {configCom.map((item: PasswordRulesConfigProps, index: number) => {
+                return (
+                    <div
+                        className={'password-rules-item'}
+                        key={index}
+                    >
+                        <div className="password-rules-item-title">{item.title}</div>
+                        {handContentItem(item)}
+                    </div>
+                );
+            })}
         </div>
-    )
-}
+    );
+};
 
 export default PasswordRules;

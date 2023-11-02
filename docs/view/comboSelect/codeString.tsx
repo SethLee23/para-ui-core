@@ -25,19 +25,33 @@ const getTableData = () => {
 const tableProps: TableProps = {
     headData: [
         {
-            name: 'title',
+            name: 'name',
             label: '名称',
             selected: true,
             width: '200px'
         },
         {
+            name: 'sex',
+            label: '性别',
+            selected: true,
+            filter: true,
+            enums: [
+                {
+                    displayName: '男',
+                    value: 1
+                },
+                {
+                    displayName: '女',
+                    value: 0
+                }
+            ]
+        },
+        {
             name: 'address',
             label: '地址',
             selected: true,
-            width: '200px'
         }
-    ],
-    data: getTableData()
+    ]
 };
 
 return(
@@ -45,9 +59,18 @@ return(
         <ComboSelect
             mode={'table'}
             allowClear={true}
+            ctx={'demo'}
+            url={'/list/all'}
             TableProps={tableProps}
             value={value}
             onChange={onChange}
+            showSearch={true}
+            replaceFields={{key: 'key', title: 'name'}}
+            paramsCallback={(params: any) => {
+                params.keyword = params.searchKey || '';
+                delete params.searchKey;
+                return params;
+            }}
         />
     </>
 )
@@ -128,7 +151,7 @@ const onChange = (opts: any) => {
 
 const listData = [
     {
-        title: '0-0',
+        title: '弹出一个下拉菜单给用户选择操作，用于代替原生的选择给用户选择操作，用于代替原生的选择给用户选择操作',
         key: '0-0',
     },
     {
@@ -162,9 +185,10 @@ return(
         <ComboSelect
             mode={'list'}
             allowClear={true}
-            TreeProps={{
-                treeData: listData
-            }}
+            
+            ctx={'demo'}
+            url={'/test'}
+            replaceFields={{key: 'id', title: 'name'}}
             value={value}
             onChange={onChange}
         />
@@ -220,6 +244,7 @@ return(
             TableProps={tableProps}
             value={value}
             onChange={onChange}
+            showSearch={true}
         />
     </>
     )
@@ -628,12 +653,12 @@ return(
     <>
         <ComboSelect
             //mode: table、tree、list
-            mode={"list"}
-            url={'请求url'}
-            ctx={'请求上下文'}
+            mode={'list'}
+            ctx={'demo'}
+            url={'/list/all'}
             method={"Get"}
-            params={'请求参数'}
             showSearch={true}
+            replaceFields={{key: 'key', title: 'name'}}
             paramsCallback={(params: { [name: string]: any }) => {
                 //接口请求之前，处理参数
                 return params;
@@ -641,9 +666,9 @@ return(
             // TableProps={{
             //     //表格可用属性
             // }}
-            // TreeProps={{
-            //     //树可用属性
-            // }}
+            TreeProps={{
+                pagination: true,
+            }}
         />
     </>
 )
@@ -657,11 +682,11 @@ return(
         <ComboSelect
             //mode: table、tree、list
             mode={"list"}
-            url={'请求url'}
-            ctx={'请求上下文'}
+            ctx={'demo'}
+            url={'/list/all'}
             method={"Get"}
-            params={'请求参数'}
             showSearch={true}
+            replaceFields={{key: 'key', title: 'name'}}
             paramsCallback={(params: { [name: string]: any }) => {
                 //接口请求之前，处理参数
                 return params;
@@ -675,9 +700,9 @@ return(
             // TableProps={{
             //     //表格可用属性
             // }}
-            // TreeProps={{
-            //     //树可用属性
-            // }}
+            TreeProps={{
+                pagination: true,
+            }}
         />
     </>
 )

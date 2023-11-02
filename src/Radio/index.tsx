@@ -3,10 +3,10 @@
  * @date 2021/8/4 10:20
  * @description 单选框
  */
-import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
-import Label, {LabelTooltipProps} from '../Label';
-import {$prefixCls} from '../GlobalContext/constant';
-import Tooltip, {TooltipProps} from "../Tooltip";
+import React, { FunctionComponent, useState, useEffect, ReactNode } from 'react';
+import Label, { LabelTooltipProps } from '../Label';
+import { $prefixCls } from '../GlobalContext/constant';
+import Tooltip, { TooltipProps } from '../Tooltip';
 import './index.scss';
 
 export interface RadioProps {
@@ -61,11 +61,11 @@ export const Radio: FunctionComponent<RadioProps> = (props: RadioProps) => {
 
     useEffect(() => {
         if (props.defaultChecked !== undefined) setCheckedCom(props.defaultChecked);
-    }, [])
+    }, []);
 
     useEffect(() => {
         if (props.checked !== undefined) setCheckedCom(props.checked);
-    }, [props.checked])
+    }, [props.checked]);
 
     // 点击选择
     const clickCheck = (e: any) => {
@@ -75,66 +75,68 @@ export const Radio: FunctionComponent<RadioProps> = (props: RadioProps) => {
         if (props.checked === undefined) setCheckedCom(!checkedCom);
         e.target.checked = !checkedCom;
         onChange && onChange(e, !checkedCom);
-    }
+    };
 
     // 处理className
     const handClass = (): string => {
-        let str: string = $prefixCls + '-radio';
-        if (className) str += ' ' + className;
+        let str: string = `${$prefixCls}-radio`;
+        if (className) str += ` ${className}`;
         if (size) str += ` ${$prefixCls}-radio-${size}`;
         if (disabled) str += ` ${$prefixCls}-radio-disabled`;
         if (checkedCom) str += ` ${$prefixCls}-radio-checked`;
         return str;
-    }
+    };
 
     const handLabelClass = () => {
         let str = 'radio-label';
         if (labelTooltip && labelTooltip.className) {
-            str += ' ' + labelTooltip.className
+            str += ` ${labelTooltip.className}`;
         }
         return str;
-    }
+    };
 
     /** 处理帮组classNaem */
     const handHelpClassName = () => {
         let str: string = ' radio-help';
         if (labelTooltip && labelTooltip.helpClassName) {
-            str += ' ' + labelTooltip.helpClassName
+            str += ` ${labelTooltip.helpClassName}`;
         }
         return str;
-    }
+    };
 
     /** 处理样式 */
     const handStyle = () => {
-        let obj: React.CSSProperties = {...style};
+        const obj: React.CSSProperties = { ...style };
         if (width) obj.width = width;
         return obj;
-    }
+    };
 
-    const contentRender = ()=>{
+    const contentRender = () => {
         return (
             <label
                 className={handClass()}
                 style={handStyle()}
                 onClick={clickCheck}
             >
-            <span className="radio-box">
-                <input type="radio" value={checkedCom} {...props.inputProps} />
-                <span className="radio-box-inner"></span>
-            </span>
-                {
-                    label !== undefined && label !== '' && label !== null ? (
-                        <Label
-                            label={label}
-                            {...labelTooltip}
-                            helpClassName={handHelpClassName()}
-                            className={handLabelClass()}
-                        />
-                    ) : null
-                }
+                <span className="radio-box">
+                    <input
+                        type="radio"
+                        value={checkedCom}
+                        {...props.inputProps}
+                    />
+                    <span className="radio-box-inner"></span>
+                </span>
+                {label !== undefined && label !== '' && label !== null ? (
+                    <Label
+                        label={label}
+                        {...labelTooltip}
+                        helpClassName={handHelpClassName()}
+                        className={handLabelClass()}
+                    />
+                ) : null}
             </label>
-        )
-    }
+        );
+    };
 
     const handleContentRender = () => {
         if (disabledTooltip) {
@@ -145,13 +147,12 @@ export const Radio: FunctionComponent<RadioProps> = (props: RadioProps) => {
                 >
                     {contentRender()}
                 </Tooltip>
-            )
+            );
         }
         return contentRender();
-    }
-
+    };
 
     return handleContentRender();
-}
+};
 
 export default Radio;

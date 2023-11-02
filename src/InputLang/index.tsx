@@ -3,18 +3,18 @@
  * @date 2021/8/30 16:00
  * @description 国际化输入框
  */
-import React, {FunctionComponent, useState, useEffect, ReactNode, useMemo, useRef} from 'react';
+import React, { FunctionComponent, useState, useEffect, ReactNode, useMemo, useRef } from 'react';
 import TextField from '../TextField';
-import HelperText, {HelperTextDetailProps} from '../HelperText';
+import HelperText, { HelperTextDetailProps } from '../HelperText';
 import MultiBox from '../MultiBox';
 import AutoTips from '../AutoTips';
-import {LabelTooltipProps} from "../Label";
+import { LabelTooltipProps } from '../Label';
 import Popover from '../Popover';
-import Internet from "@para-ui/icons/Internet";
-import {ArrayToObject, GetLanguage} from '@paraview/lib';
-import {$prefixCls} from '../GlobalContext/constant';
+import Internet from '@para-ui/icons/Internet';
+import { ArrayToObject, GetLanguage } from '@paraview/lib';
+import { $prefixCls } from '../GlobalContext/constant';
+import { TooltipProps } from '../Tooltip';
 import './index.scss';
-import {TooltipProps} from "../Tooltip";
 
 interface valueProps {
     [name: string]: string;
@@ -50,11 +50,11 @@ export interface InputLangProps extends HelperTextDetailProps {
     /** 默认值 不受控 */
     defaultValue?: valueProps;
     /** 值 */
-    value?: valueProps,
+    value?: valueProps;
     /** 改变值 */
     onChange?: (val: valueProps) => void;
     /** 语言列表 */
-    langList?: (string | { label: string, value: string })[];
+    langList?: (string | { label: string; value: string })[];
     /** 默认语种 */
     defaultLang?: string;
     /** 禁用增加 */
@@ -74,12 +74,12 @@ interface ConstDataProps {
     disabledDelete?: boolean;
     /** 语言列表 key mapping */
     langMapping: {
-        [name: string]: { label: string; value: string }
-    }
+        [name: string]: { label: string; value: string };
+    };
     /** 语言列表 label mapping */
     langLabelMapping: {
-        [name: string]: { label: string; value: string }
-    }
+        [name: string]: { label: string; value: string };
+    };
 }
 
 export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangProps) => {
@@ -126,13 +126,13 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
         if (props.defaultValue !== undefined) {
             handValue(props.defaultValue);
         }
-    }, [])
+    }, []);
 
     useEffect(() => {
         if (value !== undefined) {
             handValue(value);
         }
-    }, [value])
+    }, [value]);
 
     useEffect(() => {
         if (defaultLang !== undefined) {
@@ -140,7 +140,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
             constData.current.lang = defaultLang;
             handValue();
         }
-    }, [defaultLang])
+    }, [defaultLang]);
 
     useEffect(() => {
         if (langList) {
@@ -148,15 +148,15 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
             const objLabel: { [name: string]: { label: string; value: string } } = {};
             for (let i = 0, l = langList.length; i < l; i++) {
                 const item = langList[i];
-                if (typeof item === "string") {
+                if (typeof item === 'string') {
                     obj[item] = {
                         label: item,
                         value: item
-                    }
+                    };
                     objLabel[item] = {
                         label: item,
                         value: item
-                    }
+                    };
                 } else {
                     obj[item.value] = item;
                     objLabel[item.label] = item;
@@ -167,15 +167,15 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
             setLangMapping(obj);
             handValue();
         }
-    }, [props.langList])
+    }, [props.langList]);
 
     /**
      * 处理值
      */
     const handValue = (val?: valueProps) => {
-        const valueCopy: valueProps = {...(val || constData.current.valueCom)};
+        const valueCopy: valueProps = { ...(val || constData.current.valueCom) };
         const arr: valueProps[] = [];
-        const json: { [name: string]: boolean } = {}
+        const json: { [name: string]: boolean } = {};
         if (constData.current.disabledDelete) {
             const keyArr: string[] = Object.keys(constData.current.langMapping) || [];
             for (let i = 0, l = keyArr.length; i < l; i++) {
@@ -188,7 +188,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                     arr.push({
                         label: label,
                         value: val || ''
-                    })
+                    });
                 }
             }
         }
@@ -202,24 +202,24 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                 arr.push({
                     label: itemDetail.label || key,
                     value: item || ''
-                })
+                });
             }
         }
-        constData.current.valueCom = {...valueCopy}
+        constData.current.valueCom = { ...valueCopy };
         setValueListLang(arr);
         setValueCom(valueCopy);
-    }
+    };
 
     /**
      * 向外抛值
      * */
     const outValue = (val: valueProps) => {
         if (props.value === undefined) {
-            constData.current.valueCom = {...val}
+            constData.current.valueCom = { ...val };
             setValueCom(val);
         }
         onChange && onChange(val);
-    }
+    };
 
     /**
      * 改变当前语言
@@ -227,9 +227,9 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
      */
     const changeValue = (event: React.ChangeEvent<HTMLInputElement>) => {
         valueCom[lang] = event.target.value;
-        const val: valueProps = {...valueCom};
+        const val: valueProps = { ...valueCom };
         outValue(val);
-    }
+    };
 
     /**
      * 改变弹窗语言值
@@ -237,7 +237,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
      */
     const changeListLang = (val: valueProps[]) => {
         setValueListLang([...val]);
-    }
+    };
 
     /** 模糊搜索 */
     const fetchSuggestionsKey = (val: string, cb: (data: any[]) => void) => {
@@ -245,22 +245,23 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
         const jsonMapping = ArrayToObject('label', valueListLang);
         for (let i = 0, l = langList.length; i < l; i++) {
             let item = langList[i];
-            if (typeof item === "object") {
+            if (typeof item === 'object') {
                 item = item.label;
             }
-            if (!jsonMapping[item] && item !== (langMapping[lang]?.label || lang)) arr.push({label: item, value: item});
+            if (!jsonMapping[item] && item !== (langMapping[lang]?.label || lang))
+                arr.push({ label: item, value: item });
         }
         cb(arr);
-    }
+    };
 
     /** 点击国际化图标 */
     const clickRight = () => {
         setOpen(true);
-    }
+    };
 
     /** 关闭弹窗 */
     const handleClose = (bol?: boolean) => {
-        if (bol) return
+        if (bol) return;
         setOpen(false);
         // 向外抛值
         const json: valueProps = {};
@@ -271,7 +272,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
             if (label.trim() !== '') json[label] = item.value || '';
         }
         outValue(json);
-    }
+    };
 
     /** 当前语言 */
     const AddonBeforeMemo = () => {
@@ -279,8 +280,8 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
             <div className={'lang-key'}>
                 <AutoTips tipMaxWidth={'none'}>{langMapping[lang]?.label || lang}</AutoTips>
             </div>
-        )
-    }
+        );
+    };
 
     /** 加载更多语言 */
     const RightIcon = useMemo(() => {
@@ -288,17 +289,17 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
             <div className="lang-list-icon">
                 <Internet />
             </div>
-        )
-    }, [])
+        );
+    }, []);
 
     /** 处理弹出框className */
     const popoverHandClass = (): string => {
-        let str: string = $prefixCls + '-input-lang-popover';
-        if (popoverClassName) str += ' ' + popoverClassName;
+        let str: string = `${$prefixCls}-input-lang-popover`;
+        if (popoverClassName) str += ` ${popoverClassName}`;
         if (disabledAdd) str += ` ${$prefixCls}-input-lang-popover-disabled-add`;
         if (disabledDelete) str += ` ${$prefixCls}-input-lang-popover-disabled-delete`;
         return str;
-    }
+    };
 
     const handleDisabled = () => {
         if (disabled === true) return true;
@@ -311,18 +312,18 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                 if (bol) {
                     arr.push({
                         [label]: disabledKey.indexOf(labelDetail.value || label) !== -1
-                    })
+                    });
                 } else {
                     if (label.trim() !== '') {
                         arr.push({
                             [label]: true
-                        })
+                        });
                     }
                 }
             }
         }
         return arr;
-    }
+    };
 
     /** 弹窗列表内容 */
     const langListPopoverContent = () => {
@@ -339,25 +340,29 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                     placeholderValue={placeholderValue || placeholder}
                 />
             </div>
-        )
-    }
+        );
+    };
 
     /**
      * 处理class
      * @return {string}
      */
     const handClass = (): string => {
-        let str: string = $prefixCls + '-input-lang';
+        let str: string = `${$prefixCls}-input-lang`;
         if (size) str += ` ${$prefixCls}-input-lang-${size}`;
         if (error) str += ` ${$prefixCls}-input-lang-error`;
-        if (className) str += ' ' + className;
+        if (className) str += ` ${className}`;
         return str;
-    }
+    };
 
     return (
-        <div className={handClass()} style={style} ref={refDom}>
+        <div
+            className={handClass()}
+            style={style}
+            ref={refDom}
+        >
             <Popover
-                placement={"bottom-end"}
+                placement={'bottom-end'}
                 visible={open}
                 content={langListPopoverContent()}
                 onVisibleChange={handleClose}
@@ -365,7 +370,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                 maxWidth={'none'}
                 overlayInnerStyle={{
                     minWidth: '440px',
-                    width: refDom.current?.offsetWidth+ 'px'
+                    width: `${refDom.current?.offsetWidth}px`
                 }}
             >
                 <TextField
@@ -386,10 +391,14 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                     onChange={changeValue}
                 />
             </Popover>
-            <HelperText className="input-lang-error-text" error={error} helperText={helperText}
-                hideErrorDom={hideErrorDom} />
+            <HelperText
+                className="input-lang-error-text"
+                error={error}
+                helperText={helperText}
+                hideErrorDom={hideErrorDom}
+            />
         </div>
     );
-}
+};
 
 export default InputLang;

@@ -3,9 +3,9 @@
  * @date 2021/8/6 11:06
  * @description 表格内容参数
  */
-import React, {ReactNode} from "react";
-import {TableHeadBodyPublicProps, Anyjson, ExpandableStatus} from './interface';
-import {EmptyProps} from "../Empty";
+import React, { ReactNode } from 'react';
+import { TableHeadBodyPublicProps, Anyjson, ExpandableStatus } from './interface';
+import { EmptyProps } from '../Empty';
 
 /** 表格头部参数 */
 export interface TableBodyProps extends TableHeadBodyPublicProps {
@@ -25,7 +25,7 @@ export interface TableBodyProps extends TableHeadBodyPublicProps {
     disabledJson?: Anyjson;
     /** 选择框禁用时的状态 true 选中, false不选中, null 不显示 */
     disabledArrStatus?: {
-        [name: string]: true | false | null
+        [name: string]: true | false | null;
     };
     /** 数据总数对象--用来分页记录数据的 */
     totalDataJson?: Anyjson;
@@ -70,7 +70,7 @@ export interface TableBodyProps extends TableHeadBodyPublicProps {
     /** 刷新表格 */
     onRefresh?: () => void;
     /** 点击行 */
-    onClickRow?: (row: any, e:any) => void;
+    onClickRow?: (row: any, e: any) => void;
     /** 用来计算表格行数 */
     lineHeight?: number;
 }

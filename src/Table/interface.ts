@@ -3,14 +3,14 @@
  * @date 2021/8/6 11:05
  * @description 表格
  */
-import React, {ReactNode} from 'react';
-import {EmptyProps} from "../Empty";
-import {OperateBtnProps} from "../OperateBtn";
-import {PaginationFlippingArrow, PaginationLayout} from "../Pagination";
+import React, { ReactNode } from 'react';
+import { EmptyProps } from '../Empty';
+import { OperateBtnProps } from '../OperateBtn';
+import { PaginationFlippingArrow, PaginationLayout } from '../Pagination';
 
 /** 任意类型 */
 export interface Anyjson {
-    [name: string]: any
+    [name: string]: any;
 }
 
 /** 请求方式枚举 */
@@ -163,7 +163,7 @@ export interface TableHeadBodyPublicProps {
     /** 定位位置 */
     posFixed?: PosFixedProps;
     /** 超出内容显示文字还是dom */
-    beyondText?: boolean,
+    beyondText?: boolean;
     /** 提示最大宽度 */
     tipMaxWidth?: number | string;
 }
@@ -232,7 +232,7 @@ export interface TableProps extends TableHeadBodyPublicProps {
     disabledArr?: Array<string | number>;
     /** 选择框禁用时的状态 true 选中, false不选中, null 不显示 */
     disabledArrStatus?: {
-        [name: string]: true | false | null
+        [name: string]: true | false | null;
     };
     /** 超出内容显示文字还是dom */
     beyondText?: boolean;
@@ -246,11 +246,11 @@ export interface TableProps extends TableHeadBodyPublicProps {
     sortTableRadio?: boolean;
     /** 默认排序值 */
     defaultSortValue?: {
-        [name: string]: OrderType
+        [name: string]: OrderType;
     };
     /** 默认过滤值 */
     defaultFilterValue?: {
-        [name: string]: any[]
+        [name: string]: any[];
     };
     /** 用来计算表格行数 */
     lineHeight?: number;
@@ -295,19 +295,19 @@ export interface TableProps extends TableHeadBodyPublicProps {
      *  search: 查询条件
      *  filter: 过滤条件
      */
-    filterSearchCallback?: (item: any, condition: { search?: any, filter?: any }) => boolean;
+    filterSearchCallback?: (item: any, condition: { search?: any; filter?: any }) => boolean;
     /** 下拉框弹窗内容 */
     getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
     /** 排序（注：只试用与本地数据）
      * orderField: 排序字段
      * orderType: 排序类型
      * */
-    onSort?: (data: { orderField?: string[], orderType: OrderType[] }) => void;
+    onSort?: (data: { orderField?: string[]; orderType: OrderType[] }) => void;
     /** 接口错误回调
      * 返回true,走组件内部错误处理
      * 不返回或者返回false，走外部逻辑
      * */
-    onError?: (err: any) => (Promise<boolean | void> | (boolean | void));
+    onError?: (err: any) => Promise<boolean | void> | (boolean | void);
 
     [key: string]: any;
 }
@@ -321,7 +321,7 @@ export interface ExpandableRowItem {
 
 /** 存放展开嵌套表格数据 */
 export interface ExpandableRow {
-    [name: string]: ExpandableRowItem
+    [name: string]: ExpandableRowItem;
 }
 
 /** 请求接口 */
@@ -346,7 +346,7 @@ export interface HeadLocalStorageItem {
         [name: string]: boolean;
     };
     /** 拖拽记住的列信息 */
-    headDataConfig: HeadDataConfigProps,
+    headDataConfig: HeadDataConfigProps;
     /** 存储时间 */
     storageTime: number;
     /** 过期时间 */
@@ -355,14 +355,14 @@ export interface HeadLocalStorageItem {
 
 /** 显示列LocalStorage */
 export interface HeadLocalStorage {
-    [name: string]: HeadLocalStorageItem
+    [name: string]: HeadLocalStorageItem;
 }
 
 /** 表格头部配置 */
 export interface HeadDataConfigProps {
     [name: string]: {
         width?: number;
-    }
+    };
 }
 
 /** 设置本地数据 */

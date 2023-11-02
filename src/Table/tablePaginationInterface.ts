@@ -1,10 +1,10 @@
 /**
-* @author linhd
-* @date 2021/8/6 11:07
-* @description 表格分页参数
-*/
-import {PaginationFlippingArrow, PaginationLayout} from "../Pagination";
-import {SelectStatus} from "./interface";
+ * @author linhd
+ * @date 2021/8/6 11:07
+ * @description 表格分页参数
+ */
+import { PaginationFlippingArrow, PaginationLayout } from '../Pagination';
+import { SelectStatus } from './interface';
 
 /** 表格分页参数 */
 export interface TablePaginationProps {

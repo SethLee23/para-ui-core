@@ -3,10 +3,10 @@
  * @date 2021/8/10 14:24
  * @description 菜单参数
  */
-import React, {ReactNode} from 'react';
+import React, { ReactNode } from 'react';
 
 /** 菜单类型 */
-export type MenuListTypeType = 'redirect' | 'router' | "iframe" | "snack" | "snackPage";
+export type MenuListTypeType = 'redirect' | 'router' | 'iframe' | 'snack' | 'snackPage';
 
 /** 菜单列表项参数 */
 export interface MenuChildrenProps {
@@ -25,7 +25,7 @@ export interface MenuChildrenProps {
     /** 菜单组件 */
     component?: any;
     /** 子菜单 */
-    children?: MenuChildrenProps[],
+    children?: MenuChildrenProps[];
     /** 菜单最后一层所有上下级 一条线 */
     idMenuLast?: any;
     /** 当前选中菜单 */
@@ -61,7 +61,7 @@ export interface LanguageItemProps {
     /** 值 */
     value?: string;
 
-    [name: string]: any
+    [name: string]: any;
 }
 
 /** 语言 */
@@ -71,7 +71,7 @@ export interface LanguageProps {
     /** 当前选中的语言 */
     selectLang?: string;
     /** 语言列表 */
-    language?: LanguageItemProps[],
+    language?: LanguageItemProps[];
     /** 点击下拉语言 */
     onClick?: (val: any, item: LanguageItemProps) => void;
     /** 自定义 */
@@ -117,13 +117,13 @@ export interface BtnListItemProps {
     /** 标记 */
     sign?: boolean;
 
-    [name: string]: any
+    [name: string]: any;
 }
 
 /** 按钮列表 */
 export interface BtnListProps {
     /** 按钮list */
-    list?: BtnListItemProps[],
+    list?: BtnListItemProps[];
     /** 自定义 */
     render?: ReactNode;
     /** 样式class */

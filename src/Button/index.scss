@@ -161,6 +161,8 @@
     color: $NP1;
     background-color: transparent;
     border: none;
+    padding: unset;
+    margin: 0 10px;
 
     &:hover {
       color: $NPT8;

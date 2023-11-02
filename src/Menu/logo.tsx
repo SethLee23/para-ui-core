@@ -3,15 +3,11 @@
  * @date 2021/8/10 16:35
  * @description 菜单图标
  */
-import React, {FunctionComponent} from 'react';
-import {LogoProps} from './interface';
+import React, { FunctionComponent } from 'react';
+import { LogoProps } from './interface';
 
 export const Logo: FunctionComponent<LogoProps> = (props: LogoProps) => {
-    const {
-        expansion = true,
-        render,
-        className
-    } = props;
+    const { expansion = true, render, className } = props;
 
     /**
      * 处理内容
@@ -19,7 +15,7 @@ export const Logo: FunctionComponent<LogoProps> = (props: LogoProps) => {
      */
     const handContent = () => {
         if (render) return render;
-    }
+    };
 
     /**
      * 处理className
@@ -27,18 +23,12 @@ export const Logo: FunctionComponent<LogoProps> = (props: LogoProps) => {
      */
     const handClass = (): string => {
         let str: string = 'menu-logo';
-        if (className) str += ' ' + className;
+        if (className) str += ` ${className}`;
         if (!expansion) str += ' menu-logo-shrink';
         return str;
-    }
+    };
 
-    return (
-        <div
-            className={handClass()}
-        >
-            {handContent()}
-        </div>
-    );
-}
+    return <div className={handClass()}>{handContent()}</div>;
+};
 
 export default Logo;

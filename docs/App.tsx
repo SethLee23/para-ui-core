@@ -146,6 +146,15 @@ function App(props: IProps) {
                 titleForm: '表单配置 (非必填项)',
                 default: '恢复默认',
                 noData: '暂无其他属性'
+            },
+            FormItem:{
+                choseFile:'选择文件',
+                unEmpty:'{label}不能为空',
+                maxLength:'最大长度不能超过{len}',
+                minLength:'最小长度为{len}',
+                unRule:'参数不符合校验规则{rule}',
+                minValue:'最小值为{val}',
+                maxValue:'最大值为{val}',
             }
         },
         en: {
@@ -258,6 +267,15 @@ function App(props: IProps) {
                 titleForm: 'Form configuration (non mandatory)',
                 default: 'Restore default',
                 noData: 'There are currently no other attributes available'
+            },
+            FormItem:{
+                choseFile:'Chose File',
+                unEmpty:'{label} Cannot be empty',
+                maxLength:'The maximum length cannot be exceeded{len}',
+                minLength:'The minimum length cannot be exceeded{len}',
+                unRule:'The parameter does not comply with the validation rule {rule}',
+                minValue:'The minimum value is {val}',
+                maxValue:'The maximum value is {val}',
             }
         }*/
     })

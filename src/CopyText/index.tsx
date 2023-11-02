@@ -3,12 +3,12 @@
  * @date 2023/5/9 13:56
  * @description 复制文本
  */
-import React, {FunctionComponent, ReactNode, useEffect, useRef, useState} from 'react';
-import Copy from "@para-ui/icons/Copy";
-import Check from "@para-ui/icons/Check";
-import TextField, {TextFieldProps} from "../TextField";
-import Label from "../Label";
-import {$prefixCls} from "../GlobalContext/constant";
+import React, { FunctionComponent, ReactNode, useEffect, useRef, useState } from 'react';
+import Copy from '@para-ui/icons/Copy';
+import Check from '@para-ui/icons/Check';
+import TextField, { TextFieldProps } from '../TextField';
+import Label from '../Label';
+import { $prefixCls } from '../GlobalContext/constant';
 import './index.scss';
 
 export interface CopyTextProps {
@@ -32,7 +32,7 @@ export interface CopyTextProps {
     /** 延时 */
     timeout?: number;
     /** 复制事件 */
-    onCopy?: () => (Promise<string | void> | string | void);
+    onCopy?: () => Promise<string | void> | string | void;
 }
 
 interface ConstDataProps {
@@ -41,16 +41,7 @@ interface ConstDataProps {
 }
 
 const CopyText: FunctionComponent<CopyTextProps> = (props: CopyTextProps) => {
-    const {
-        type = 'text',
-        label,
-        textFieldProps,
-        value,
-        copyValue,
-        copyIcon,
-        timeout = 300,
-        onCopy
-    } = props;
+    const { type = 'text', label, textFieldProps, value, copyValue, copyIcon, timeout = 300, onCopy } = props;
     const [copySuccess, setCopySuccess] = useState<boolean>(false); // 复制状态
     const [valueCom, setValueCom] = useState<string>(''); // 显示值 input使用
     const constData = useRef<ConstDataProps>({});
@@ -58,12 +49,12 @@ const CopyText: FunctionComponent<CopyTextProps> = (props: CopyTextProps) => {
     useEffect(() => {
         return () => {
             clearTimeout(constData.current.timer);
-        }
-    }, [])
+        };
+    }, []);
 
     useEffect(() => {
         if (props.type === 'input') setValueCom(value?.toString() || '');
-    }, [value])
+    }, [value]);
 
     // 复制事件
     const clickCopy = async () => {
@@ -85,13 +76,13 @@ const CopyText: FunctionComponent<CopyTextProps> = (props: CopyTextProps) => {
             setCopySuccess(false);
             constData.current.copySuccess = false;
         }, timeout);
-    }
+    };
 
     // 改变输入框
     const changeInput = (event: React.ChangeEvent<HTMLInputElement>) => {
         setValueCom(event.target.value);
         textFieldProps?.onChange?.(event);
-    }
+    };
 
     // 复制图标
     const renderCopy = () => {
@@ -102,11 +93,14 @@ const CopyText: FunctionComponent<CopyTextProps> = (props: CopyTextProps) => {
             str += ' copy-text-icon-check';
         }
         return (
-            <span className={str} onClick={clickCopy}>
+            <span
+                className={str}
+                onClick={clickCopy}
+            >
                 {copyIconDom}
             </span>
-        )
-    }
+        );
+    };
 
     // 输入框
     const handleInput = () => {
@@ -119,23 +113,19 @@ const CopyText: FunctionComponent<CopyTextProps> = (props: CopyTextProps) => {
                 {...textFieldProps}
                 onChange={changeInput}
             />
-        )
-    }
+        );
+    };
 
     // 文本
     const handleText = () => {
         return (
             <div className={'copy-text-text'}>
                 {label && <Label label={label} />}
-                {
-                    value && (
-                        <span className={'content'}>{value}</span>
-                    )
-                }
+                {value && <span className={'content'}>{value}</span>}
                 {renderCopy()}
             </div>
-        )
-    }
+        );
+    };
 
     // 处理渲染内容
     const handleContent = () => {
@@ -147,19 +137,15 @@ const CopyText: FunctionComponent<CopyTextProps> = (props: CopyTextProps) => {
             default:
                 return null;
         }
-    }
+    };
 
     // 处理class名
     const handleClassName = () => {
-        let str: string = `${$prefixCls}-copy-text`;
+        const str: string = `${$prefixCls}-copy-text`;
         return str;
-    }
+    };
 
-    return (
-        <div className={handleClassName()}>
-            {handleContent()}
-        </div>
-    )
-}
+    return <div className={handleClassName()}>{handleContent()}</div>;
+};
 
 export default CopyText;

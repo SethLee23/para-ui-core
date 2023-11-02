@@ -5,14 +5,14 @@
  */
 import React from 'react';
 import Notification from 'rc-notification';
-import {NotificationInstance as RCNotificationInstance} from 'rc-notification/lib/Notification';
+import { NotificationInstance as RCNotificationInstance } from 'rc-notification/lib/Notification';
 import InfoIcon from '@para-ui/icons/WarningCircleF';
 import CompleteIcon from '@para-ui/icons/CheckCircleF';
 import CloseIcon from '@para-ui/icons/Close';
 import CloseCircleFilled from '@para-ui/icons/CloseCircleF';
-import WarningCircleF from "@para-ui/icons/WarningCircleF";
-import clsx from "clsx";
-import {$prefixCls} from '../GlobalContext/constant';
+import WarningCircleF from '@para-ui/icons/WarningCircleF';
+import clsx from 'clsx';
+import { $prefixCls } from '../GlobalContext/constant';
 import './index.scss';
 
 //通知框位置
@@ -21,7 +21,7 @@ export type NotificationPlacement = 'topLeft' | 'topRight' | 'bottomLeft' | 'bot
 export type IconType = 'success' | 'info' | 'error' | 'warning';
 
 //通知框实例存储
-const notificationInstance: { [key: string]: Promise<RCNotificationInstance>; } = {};
+const notificationInstance: { [key: string]: Promise<RCNotificationInstance> } = {};
 // 默认值
 let defaultDuration: number = 5; //默认 5 秒后自动关闭，配置为 null 则不自动关闭
 let defaultTop: number = 20;
@@ -31,8 +31,8 @@ let defaultRight: number = 20;
 let defaultPlacement: NotificationPlacement = 'topRight';
 let defaultGetContainer: () => HTMLElement;
 const prefixCls = `${$prefixCls}-notification`;
-let defaultCloseIcon: React.ReactNode = <CloseIcon className={`${prefixCls}-close-icon`}/>;
-let rtl: boolean = false;
+let defaultCloseIcon: React.ReactNode = <CloseIcon className={`${prefixCls}-close-icon`} />;
+const rtl: boolean = false;
 let maxCount: number;
 
 //全局配置选项
@@ -59,7 +59,7 @@ export interface ConfigProps {
 
 //设置全局配置
 function setNotificationConfig(options: ConfigProps) {
-    const {duration, placement, bottom, top, left, right, getContainer, closeIcon} = options;
+    const { duration, placement, bottom, top, left, right, getContainer, closeIcon } = options;
     if (duration !== undefined) {
         defaultDuration = duration;
     }
@@ -90,35 +90,41 @@ function setNotificationConfig(options: ConfigProps) {
 }
 
 //获得位置样式
-function getPlacementStyle(placement: NotificationPlacement, top: number = defaultTop, bottom: number = defaultBottom, left: number = defaultLeft, right: number = defaultRight) {
+function getPlacementStyle(
+    placement: NotificationPlacement,
+    top: number = defaultTop,
+    bottom: number = defaultBottom,
+    left: number = defaultLeft,
+    right: number = defaultRight
+) {
     let style: React.CSSProperties;
     switch (placement) {
         case 'topLeft':
             style = {
                 left,
                 top,
-                bottom: 'auto',
+                bottom: 'auto'
             };
             break;
         case 'topRight':
             style = {
                 right,
                 top,
-                bottom: 'auto',
+                bottom: 'auto'
             };
             break;
         case 'bottomLeft':
             style = {
                 left,
                 top: 'auto',
-                bottom,
+                bottom
             };
             break;
         default:
             style = {
                 right,
                 top: 'auto',
-                bottom,
+                bottom
             };
             break;
     }
@@ -126,7 +132,10 @@ function getPlacementStyle(placement: NotificationPlacement, top: number = defau
 }
 
 //创建通知框实例
-function getNotificationInstance(args: ArgsProps, callback: (info: { prefixCls: string; instance: RCNotificationInstance }) => void) {
+function getNotificationInstance(
+    args: ArgsProps,
+    callback: (info: { prefixCls: string; instance: RCNotificationInstance }) => void
+) {
     const {
         placement = defaultPlacement,
         top,
@@ -134,7 +143,7 @@ function getNotificationInstance(args: ArgsProps, callback: (info: { prefixCls: 
         left,
         right,
         getContainer = defaultGetContainer,
-        closeIcon = defaultCloseIcon,
+        closeIcon = defaultCloseIcon
     } = args;
 
     const prefixCls = `${$prefixCls}-notification`;
@@ -142,19 +151,19 @@ function getNotificationInstance(args: ArgsProps, callback: (info: { prefixCls: 
     const cacheInstance = notificationInstance[cacheKey];
     if (cacheInstance) {
         Promise.resolve(cacheInstance).then(instance => {
-            callback({prefixCls: `${prefixCls}-notice`, instance});
+            callback({ prefixCls: `${prefixCls}-notice`, instance });
         });
         return;
     }
     //close icon
     const closeIconToRender = (
         <span className={`${prefixCls}-close-x`}>
-            {closeIcon || <CloseIcon className={`${prefixCls}-close-icon`}/>}
+            {closeIcon || <CloseIcon className={`${prefixCls}-close-icon`} />}
         </span>
     );
     //通知框cls
     const notificationCls = clsx(`${prefixCls}-${placement}`, {
-        [`${prefixCls}-rtl`]: rtl === true,
+        [`${prefixCls}-rtl`]: rtl === true
     });
 
     notificationInstance[cacheKey] = new Promise(resolve => {
@@ -171,7 +180,7 @@ function getNotificationInstance(args: ArgsProps, callback: (info: { prefixCls: 
                 resolve(notification);
                 callback({
                     prefixCls: `${prefixCls}-notice`,
-                    instance: notification,
+                    instance: notification
                 });
             }
         );
@@ -240,7 +249,7 @@ function getNoticeProps(args: ArgsProps, prefixCls: string) {
         key,
         style,
         className,
-        closeIcon = defaultCloseIcon,
+        closeIcon = defaultCloseIcon
     } = args;
 
     const duration = durationArg === undefined ? defaultDuration : durationArg;
@@ -254,13 +263,16 @@ function getNoticeProps(args: ArgsProps, prefixCls: string) {
         });
     }
 
-    const autoMarginTag = !description && iconNode ? (
-        <span className={`${prefixCls}-message-single-line-auto-margin`}/>
-    ) : null;
+    const autoMarginTag =
+        !description && iconNode ? <span className={`${prefixCls}-message-single-line-auto-margin`} /> : null;
 
     return {
         content: (
-            <div className={`${iconNode ? `${prefixCls}-with-icon` : ''} ${description?'':prefixCls+'-without-description'}`}>
+            <div
+                className={`${iconNode ? `${prefixCls}-with-icon` : ''} ${
+                    description ? '' : `${prefixCls}-without-description`
+                }`}
+            >
                 {iconNode}
                 <div className={`${prefixCls}-message`}>
                     {autoMarginTag}
@@ -285,7 +297,7 @@ function getNoticeProps(args: ArgsProps, prefixCls: string) {
 
 //通知框调用方法
 function notice(args: ArgsProps) {
-    getNotificationInstance(args, ({prefixCls, instance}) => {
+    getNotificationInstance(args, ({ prefixCls, instance }) => {
         instance.notice(getNoticeProps(args, prefixCls));
     });
 }
@@ -313,7 +325,7 @@ const api: any = {
 
 //通知框预设类型 'success', 'info', 'warning', 'error'
 ['success', 'info', 'warning', 'error'].forEach((type: string) => {
-    api[type] = (args: ArgsProps) => api.open({...args, type});
+    api[type] = (args: ArgsProps) => api.open({ ...args, type });
 });
 //兼容warn、warning
 api.warn = api.warning;
@@ -343,5 +355,3 @@ export interface NotificationApi extends NotificationInstance {
 }
 
 export default api as NotificationApi;
-
-

@@ -3,13 +3,16 @@
  * @date 2022/4/13 10:49 AM
  * @description 表格操作按钮
  */
-import React, {FunctionComponent, useState, Fragment} from 'react';
-import More from "@para-ui/icons/More";
+import React, { FunctionComponent, useState, Fragment, ReactNode } from 'react';
+import More from '@para-ui/icons/More';
 import Button from '../Button';
 import Tooltip from '../Tooltip';
 import Popover from '../Popover';
 import AutoTips from '../AutoTips';
-import {$prefixCls} from '../GlobalContext/constant';
+import { $prefixCls } from '../GlobalContext/constant';
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from './lang';
+import clsx from 'clsx';
 import './index.scss';
 
 /** 按钮配置 */
@@ -27,7 +30,19 @@ export interface OperateBtnListProps {
     /** 图标 */
     icon?: React.ReactNode;
     /** 定位方向 */
-    placement?: "top-start" | "bottom-end" | "bottom-start" | "bottom" | "left-end" | "left-start" | "left" | "right-end" | "right-start" | "right" | "top-end" | "top";
+    placement?:
+        | 'top-start'
+        | 'bottom-end'
+        | 'bottom-start'
+        | 'bottom'
+        | 'left-end'
+        | 'left-start'
+        | 'left'
+        | 'right-end'
+        | 'right-start'
+        | 'right'
+        | 'top-end'
+        | 'top';
     /** 是否禁用 */
     disabled?: boolean;
     /** 设置危险按钮 */
@@ -35,7 +50,7 @@ export interface OperateBtnListProps {
     /** 点击事件 */
     onClick?: (item: OperateBtnListProps, e: any) => void | Promise<boolean | any>;
 
-    [name: string]: any
+    [name: string]: any;
 }
 
 export interface OperateBtnProps {
@@ -51,14 +66,26 @@ export interface OperateBtnProps {
     list?: OperateBtnListProps[];
     /** 加载对象映射 */
     loadingMapping?: {
-        [name: string]: true | false
+        [name: string]: true | false;
     };
     /** 显示几个, 多余的放到更多里面 */
     showNum?: number;
     /** 下拉框样式 */
     popoverClassName?: string;
     /** 定位方向 */
-    placement?: "top-start" | "bottom-end" | "bottom-start" | "bottom" | "left-end" | "left-start" | "left" | "right-end" | "right-start" | "right" | "top-end" | "top";
+    placement?:
+        | 'top-start'
+        | 'bottom-end'
+        | 'bottom-start'
+        | 'bottom'
+        | 'left-end'
+        | 'left-start'
+        | 'left'
+        | 'right-end'
+        | 'right-start'
+        | 'right'
+        | 'top-end'
+        | 'top';
     /** 点击是否关闭更多 */
     clickCloseMore?: boolean;
     /** 点击事件, 如果listItem里面存在onClick事件,则不触发改事件 */
@@ -79,6 +106,7 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
         loadingMapping,
         key = 'key'
     } = props;
+    const intl = useFormatMessage('OperateBtn', localeJson);
     const [openMoreCom, setOpenMoreCom] = useState<boolean>(false); // 显示更多
     const [loadingInside, setLoadingInside] = useState<{ [name: string | number]: boolean }>({}); // 内部loading
 
@@ -91,7 +119,7 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
         // 不存在外部loading
         if (loading === undefined) {
             loadingInside[index] = true;
-            setLoadingInside({...loadingInside});
+            setLoadingInside({ ...loadingInside });
         }
         let result;
         if (item.onClick) {
@@ -104,20 +132,20 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
         // 不存在外部loading
         if (loading === undefined) {
             loadingInside[index] = result as any;
-            setLoadingInside({...loadingInside});
+            setLoadingInside({ ...loadingInside });
         }
-    }
+    };
 
     // 点击更多
     const clickMore = () => {
         setOpenMoreCom(true);
-    }
+    };
 
     // 关闭显示更多
     const closeMore = (bol?: boolean) => {
         if (bol) return;
         setOpenMoreCom(false);
-    }
+    };
 
     // 处理loading
     const handLoadStatus = (item: OperateBtnListProps, index: number) => {
@@ -129,69 +157,72 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
             loading = loadingInside[index];
         }
         return loading;
-    }
+    };
 
     // 处理handClassPopover
     const handClassPopover = () => {
-        let str: string = $prefixCls + '-operate-btn-popover';
-        if (popoverClassName) str += ' ' + popoverClassName;
+        let str: string = `${$prefixCls}-operate-btn-popover`;
+        if (popoverClassName) str += ` ${popoverClassName}`;
         return str;
-    }
+    };
 
     const morePopoverContent = () => {
         const arr: OperateBtnListProps[] = list?.slice(showNum, list?.length) || [];
 
         const handPopoverClass = (item: OperateBtnListProps) => {
-            let str: string = 'operate-btn-list-item';
-            if (item.disabled) str += ' operate-btn-list-item-disabled';
-            if (item.danger) str += ' operate-btn-list-item-danger';
-            if (item.className) str += ' ' + className;
-            return str;
-        }
+            return clsx('operate-btn-list-item', item.className, {
+                'operate-btn-list-item-disabled': item.disabled,
+                'operate-btn-list-item-danger': item.danger
+            });
+        };
+
+        const handleBox = (item: OperateBtnListProps, children: ReactNode, index: number) => {
+            return (
+                <div
+                    className={handPopoverClass(item)}
+                    key={index}
+                    onClick={clickItem(item, index + showNum)}
+                    style={style}
+                >
+                    {children}
+                </div>
+            );
+        };
 
         return (
             <div className="operate-btn-list">
-                {
-                    arr.map((item: OperateBtnListProps, index: number) => {
-                        if (item.disabled) {
-                            return (
-                                <Tooltip
-                                    key={index}
-                                    disabled={true}
-                                    title={item.label || item.toolTipTitle}
-                                >
-                                    <div
-                                        className={handPopoverClass(item)}
-                                        key={index}
-                                        onClick={clickItem(item, index + showNum)}
-                                        style={style}
-                                    >
-                                        {item.label || item.toolTipTitle}
-                                    </div>
-                                </Tooltip>
-                            )
-                        }
+                {arr.map((item: OperateBtnListProps, index: number) => {
+                    if (item.disabled) {
                         return (
-                            <div
-                                className={handPopoverClass(item)}
+                            <Tooltip
                                 key={index}
-                                onClick={clickItem(item, index + showNum)}
-                                style={style}
+                                disabled={true}
+                                title={item.label || item.toolTipTitle}
                             >
-                                <AutoTips tipMaxWidth={'none'} placement={'top-start'}>{item.label || item.toolTipTitle}</AutoTips>
-                            </div>
-                        )
-                    })
-                }
+                                {handleBox(item, item.label || item.toolTipTitle, index)}
+                            </Tooltip>
+                        );
+                    }
+                    return handleBox(
+                        item,
+                        <AutoTips
+                            tipMaxWidth={'none'}
+                            placement={'top-start'}
+                        >
+                            {item.label || item.toolTipTitle}
+                        </AutoTips>,
+                        index
+                    );
+                })}
             </div>
-        )
-    }
+        );
+    };
 
     // 更多按钮
     const moreRender = () => {
-        return <>
-            {
-                list && list.length > (showNum + 1) && (
+        return (
+            <>
+                {list && list.length > showNum + 1 && (
                     <Popover
                         placement="bottom-end"
                         visible={openMoreCom}
@@ -201,80 +232,68 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                     >
                         <Button.IconButton
                             variant={'text'}
-                            toolTipTitle={!openMoreCom && '更多'}
-                            TooltipProps={
-                                {
-                                    placement,
-                                    arrow: false
-                                }
-                            }
+                            toolTipTitle={!openMoreCom && intl('more')}
+                            TooltipProps={{
+                                placement,
+                                arrow: false
+                            }}
                             onClick={clickMore}
                             className={'operate-btn-more'}
                         >
                             <More />
-                        </ Button.IconButton>
+                        </Button.IconButton>
                     </Popover>
-                )
-            }
-        </>
-    }
-
-    const handClass = (): string => {
-        let str: string = $prefixCls + '-operate-btn';
-        if (className) str += ' ' + className;
-        if (size) str += ` ${$prefixCls}-operate-btn-${size}`;
-        return str;
-    }
+                )}
+            </>
+        );
+    };
 
     return (
-        <div className={handClass()} style={style}>
-            {
-                list?.map((item: OperateBtnListProps, index: number) => {
-                    let bol: boolean = true;
-                    // 满足这个条件,有更多按钮
-                    if (list.length > showNum + 1) {
-                        // 超出显示个数不显示
-                        if (showNum < index + 1) {
-                            return null;
-                        }
-                    } else {
-                        // 显示在外面
-                        // 最后一个
-                        if (list.length === index + 1) {
-                            bol = false;
-                        }
+        <div
+            className={clsx(`${$prefixCls}-operate-btn`, className, `${$prefixCls}-operate-btn-${size}`)}
+            style={style}
+        >
+            {list?.map((item: OperateBtnListProps, index: number) => {
+                let bol: boolean = true;
+                // 满足这个条件,有更多按钮
+                if (list.length > showNum + 1) {
+                    // 超出显示个数不显示
+                    if (showNum < index + 1) {
+                        return null;
                     }
-                    return (
-                        <Fragment key={index}>
-                            <Button.IconButton
-                                className={item.className}
-                                style={item.style}
-                                variant={'text'}
-                                toolTipTitle={item.toolTipTitle || item.label || ''}
-                                TooltipProps={
-                                    {
-                                        placement: item.placement || placement,
-                                        arrow: false
-                                    }
-                                }
-                                loading={handLoadStatus(item, index)}
-                                disabled={item.disabled}
-                                danger={item.danger}
-                                onClick={clickItem(item, index)}
-                            >
-                                {item.icon}
-                            </ Button.IconButton>
-                            {
-                                bol && <span className={'operate-btn-line'}></span>
-                            }
-                        </Fragment>
-                    )
-                })
-            }
+                } else {
+                    // 显示在外面
+                    // 最后一个
+                    if (list.length === index + 1) {
+                        bol = false;
+                    }
+                }
+                return (
+                    <Fragment key={index}>
+                        <Button.IconButton
+                            className={item.className}
+                            style={item.style}
+                            variant={'text'}
+                            toolTipTitle={item.toolTipTitle || item.label || ''}
+                            TooltipProps={{
+                                placement: item.placement || placement,
+                                arrow: false
+                            }}
+                            loading={handLoadStatus(item, index)}
+                            disabled={item.disabled}
+                            danger={item.danger}
+                            onClick={clickItem(item, index)}
+                        >
+                            {item.icon}
+                        </Button.IconButton>
+                        {bol && <span className={'operate-btn-line'}></span>}
+                    </Fragment>
+                );
+            })}
             {/* 更多 */}
             {moreRender()}
         </div>
-    )
-}
+    );
+};
 
 export default OperateBtn;

@@ -60,6 +60,9 @@ const ParaDynamicMultiBox: FunctionComponent = () => {
                 let values: string[] = ['code', 'remark', 'chinese', 'english']
 
                 return name === 'iamProperty' && values.includes(rowValue);
+            },
+            labelProps: {
+                tooltip: '123'
             }
         },
         {name: 'tableProperty', inputType: 'Select', isFixed: true, label: '上传表格属性', list: selectList},
@@ -103,7 +106,7 @@ const ParaDynamicMultiBox: FunctionComponent = () => {
         <div className={'dynamic-multi-box'}>
             <Title name={'动态多值框'}>代码演示</Title>
             <CodeBox
-                components={{DynamicMultiBox,useState,ArrowRight,React}}
+                components={{DynamicMultiBox, useState, ArrowRight}}
                 code={basicDynamicMultiBox}
                 title={'基本用法'}
                 description={'新增，删除，自定义禁用表单，隐藏/显示删除按钮，自定义列之间icon'}
@@ -121,14 +124,13 @@ const ParaDynamicMultiBox: FunctionComponent = () => {
                         checkedValue={[]}
                     />
                 </div>
-
             </CodeBox>
             <CodeBox
                 code={basicDynamicMultiBox2}
                 title={'其他功能用法'}
                 description={'拖拽排序，筛选组件'}
                 components={{
-                    DynamicMultiBox,useState,ArrowRight
+                    DynamicMultiBox, useState, ArrowRight
                 }}
             >
                 <div style={{width: '100%'}}>

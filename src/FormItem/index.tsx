@@ -1,16 +1,16 @@
-import React, {FC, ReactElement, ReactNode} from 'react';
-import ItemType, {ItemTypeProps} from './itemType';
+import React, { FC, ReactElement, ReactNode } from 'react';
+import ItemType, { ItemTypeProps } from './itemType';
 import ErrorTips from './errorTips';
 import clsx from 'clsx';
-import {validateFunctionType} from './validateFunction'
-import Label, {LabelProps} from '../Label';
-import {HelperTextProps} from '../HelperText';
-import {$prefixCls} from '../GlobalContext/constant';
+import { validateFunctionType } from './validateFunction';
+import Label, { LabelProps } from '../Label';
+import { HelperTextProps } from '../HelperText';
+import { $prefixCls } from '../GlobalContext/constant';
 
 import './index.scss';
 
 export type formInputType =
-    'checkGroup'
+    | 'checkGroup'
     | 'select'
     | 'radioGroup'
     | 'textarea'
@@ -21,7 +21,7 @@ export type formInputType =
     | 'comboSelect'
     | ReactNode
     | string
-    | FC<ItemTypeProps>
+    | FC<ItemTypeProps>;
 
 const formInputTypeJson: Record<string, true> = {
     checkGroup: true,
@@ -33,13 +33,13 @@ const formInputTypeJson: Record<string, true> = {
     number: true,
     file: true,
     comboSelect: true
-}
+};
 
 /**
  * 表单操作项的其他配置
  */
 interface inputProps {
-    [name: string]: any
+    [name: string]: any;
 }
 
 /**
@@ -52,14 +52,14 @@ export interface ruleType {
      * @return {boolean | string}, 子定义校验方法时 返回 false 或 字符串 均为校验失败 true为校验通过
      */
     validate?: {
-        'required'?: boolean | validateFunctionType
-        'maxlength'?: number | validateFunctionType
-        'minLength'?: number | validateFunctionType
-        'pattern'?: RegExp | validateFunctionType
-        'disOnlySpace'?: boolean | validateFunctionType
-        [name: string]: validateFunctionType | boolean | number | RegExp | undefined
-    }
-    message?: { [name: string]: string }
+        required?: boolean | validateFunctionType;
+        maxlength?: number | validateFunctionType;
+        minLength?: number | validateFunctionType;
+        pattern?: RegExp | validateFunctionType;
+        disOnlySpace?: boolean | validateFunctionType;
+        [name: string]: validateFunctionType | boolean | number | RegExp | undefined;
+    };
+    message?: { [name: string]: string };
 }
 
 /**
@@ -70,93 +70,93 @@ export interface FormItemProps {
     /**
      * 表单项形态，默认 horizontal
      */
-    type?: 'vertical' | 'horizontal' // 默认 horizontal
+    type?: 'vertical' | 'horizontal'; // 默认 horizontal
     /**
      * 输入框类型
      * 仅支持para-ui/code/里面有的数据组件
      */
-    itemType?: formInputType
+    itemType?: formInputType;
     /**
      * 输入框类型
      * 仅支持para-ui/code/里面有的数据组件
      */
-    InputType?: formInputType
+    InputType?: formInputType;
     /**
      * 输入框其他属性配置
      */
-    inputProps?: inputProps
+    inputProps?: inputProps;
     /**
      * label props
      */
-    labelProps?: LabelProps
+    labelProps?: LabelProps;
     /**
      * 报错提示其他配置
      */
-    helperTextProps?: HelperTextProps
+    helperTextProps?: HelperTextProps;
     /**
      * 文字宽度， 只对 type === vertical，状态下生效
      */
-    labelWidth?: number // label宽度，只在  type === vertical 情况下生效，就是横
+    labelWidth?: number; // label宽度，只在  type === vertical 情况下生效，就是横
     /**
      * 是否禁用
      */
-    disabled?: boolean
+    disabled?: boolean;
     /**
      * 值改变传出
      */
-    change?: (value: any) => void
+    change?: (value: any) => void;
     /**
      * 不显示 该选项
      */
-    hide?: boolean
+    hide?: boolean;
     /**
      * 提示。会有label上出现个图标提示
      */
-    tips?: string
+    tips?: string;
     /**
      * 文字描述
      */
-    label?: string | ((props: FormItemProps) => ReactNode)
+    label?: string | ((props: FormItemProps) => ReactNode);
     /**
      * 隐藏 label
      */
-    hideLabel?: boolean
+    hideLabel?: boolean;
     /**
      * 隐藏 error
      */
-    hideError?: boolean
+    hideError?: boolean;
     /**
      * name，一般对应后台属性，需要唯一性
      */
-    name: string
+    name: string;
     /**
      * 校验规则
      */
-    rules?: ruleType
+    rules?: ruleType;
     /**
      * 设置值的方法
      */
-    setValue?: Function
+    setValue?: Function;
     /**
      * 报错信息
      */
-    errorMessage?: string
+    errorMessage?: string;
     /**
      * 回填数据
      */
-    backData?: { [name: string]: any }
+    backData?: { [name: string]: any };
     /**
      * 是否启用必填框，不允许输入纯空格
      */
-    disOnlySpace?: boolean
+    disOnlySpace?: boolean;
     /**
      * 必填显示渲染方式
      */
-    requiredElement?: ReactElement | string
+    requiredElement?: ReactElement | string;
     /**
      * 隐藏默认必填标记
      */
-    disRequiredElement?: boolean
+    disRequiredElement?: boolean;
 
     /**
      * 其他配置
@@ -166,12 +166,12 @@ export interface FormItemProps {
     /**
      * 自定义class
      */
-    className?: string
+    className?: string;
     /**
      * 默认值
      * 会被backData，回填数据替换
      */
-    defaultValue?: any
+    defaultValue?: any;
 }
 
 /**
@@ -179,7 +179,7 @@ export interface FormItemProps {
  * @author zhanzl
  * @description 用于根据配置自动生成表单
  */
-const FormItem: FC<FormItemProps> = (props) => {
+const FormItem: FC<FormItemProps> = props => {
     const {
         type = 'horizontal',
         labelWidth,
@@ -213,20 +213,20 @@ const FormItem: FC<FormItemProps> = (props) => {
      */
     const setError = (error: string) => {
         setErrorTips.current && setErrorTips.current(error);
-    }
+    };
     /**
      * 用于判断是否是 vertical 模式如果是则添加相应的外层
      */
-    const TypeLayout: FC<any> = (props) => {
-        return (type === 'vertical' ?
-                <div
-                    className={`form-content-vertical form-content-vertical-${name}`}
-                    style={{width: `calc(100% - ${labelWidth}px)`}}
-                >
-                    {props.children}
-                </div>
-                :
-                props.children
+    const TypeLayout: FC<any> = props => {
+        return type === 'vertical' ? (
+            <div
+                className={`form-content-vertical form-content-vertical-${name}`}
+                style={{ width: `calc(100% - ${labelWidth}px)` }}
+            >
+                {props.children}
+            </div>
+        ) : (
+            props.children
         );
     };
     /**
@@ -235,24 +235,24 @@ const FormItem: FC<FormItemProps> = (props) => {
     const showLabel = React.useCallback(() => {
         if (!label) return '';
         return typeof label === 'string' ? label : label(props);
-    }, [label])
+    }, [label]);
 
     /** 处理className */
     const handClass = () => {
         let str: string = `${$prefixCls}-form-item ${$prefixCls}-form-item-${name}`;
-        if (className) str += ' ' + className;
+        if (className) str += ` ${className}`;
         if (typeof InputType === 'string' && formInputTypeJson[InputType]) {
-            str += ` ${$prefixCls}-form-item-${InputType}`
+            str += ` ${$prefixCls}-form-item-${InputType}`;
         }
         return str;
-    }
+    };
 
     return (
         <div className={handClass()}>
-            {!hideLabel &&
+            {!hideLabel && (
                 <div
                     className={clsx(`form-label form-label-${name}`, type === 'vertical' && 'form-label-vertical')}
-                    style={{width: type === 'vertical' ? `${labelWidth}px` : ''}}
+                    style={{ width: type === 'vertical' ? `${labelWidth}px` : '' }}
                 >
                     <Label
                         className={clsx('form-labe-text', tips && 'form-labe-text-hastips')}
@@ -263,28 +263,34 @@ const FormItem: FC<FormItemProps> = (props) => {
                         {...labelProps}
                     />
                 </div>
-            }
+            )}
             <TypeLayout>
                 <div className={`form-edit form-edit-${name}`}>
-                    {!props.children ?
-                        <ItemType setError={setError} error={!!errorMessage} itemType={InputType}
-                            backData={backData}  {...props} setValue={setValue} />
-                        :
+                    {!props.children ? (
+                        <ItemType
+                            setError={setError}
+                            error={!!errorMessage}
+                            itemType={InputType}
+                            backData={backData}
+                            {...props}
+                            setValue={setValue}
+                        />
+                    ) : (
                         props.children
-                    }
+                    )}
                 </div>
-                {!hideError &&
+                {!hideError && (
                     <div className={`form-error form-error-${name}`}>
                         <ErrorTips
-                            getSetError={(fuc: Function) => setErrorTips.current = fuc}
+                            getSetError={(fuc: Function) => (setErrorTips.current = fuc)}
                             helperTextProps={helperTextProps}
                             errorMessage={errorMessage}
                         />
                     </div>
-                }
+                )}
             </TypeLayout>
         </div>
-    )
-}
+    );
+};
 
-export default FormItem
+export default FormItem;

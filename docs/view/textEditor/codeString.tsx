@@ -25,6 +25,29 @@ return (
 );
 `;
 
+export const i18Editor = `
+import TextEditor from '@para-ui/core/TextEditor';
+
+const [value,setValue] = useState<string>('<p>hellow</p>')
+
+const handleChange = (value:string,text:string) => {
+    setValue(value)
+    console.log('value....',value)
+    console.log('text.....',text)
+}
+
+return (
+        <TextEditor
+            label="富文本编辑器"
+            value={value}
+            server={'/api/xxxx'}
+            in18='en'
+            max={1000}
+            onChange={handleChange}
+        />
+);
+`;
+
 export const excludeControltEditor = `
 import TextEditor,{TextEditorRef} from '@para-ui/core/TextEditor';
 

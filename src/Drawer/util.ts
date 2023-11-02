@@ -12,4 +12,4 @@ export const closest = (el: any, selector: any) => {
         el = el.parentElement;
     }
     return el;
-}
+};

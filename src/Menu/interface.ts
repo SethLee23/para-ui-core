@@ -3,10 +3,10 @@
  * @date 2021/8/10 14:24
  * @description 菜单参数
  */
-import React, {ReactNode} from 'react';
+import React, { ReactNode } from 'react';
 
 /** 菜单类型 */
-export type MenuListTypeType = 'redirect' | 'router' | "iframe" | "snack" | "snackPage";
+export type MenuListTypeType = 'redirect' | 'router' | 'iframe' | 'snack' | 'snackPage';
 
 /** color类型 */
 export type ColorType = 'deep' | 'light';
@@ -40,7 +40,7 @@ export interface MenuChildrenProps {
     /** 菜单组件 */
     component?: any;
     /** 子菜单 */
-    children?: MenuChildrenProps[],
+    children?: MenuChildrenProps[];
     /** 菜单最后一层所有上下级 一条线 */
     idMenuLast?: any;
     /** 当前选中菜单 */
