@@ -5,7 +5,7 @@
  */
 import React, {FunctionComponent, useEffect, useState} from 'react';
 import Table from 'src/Table';
-import TextField from "src/TextField";
+import Search from "src/Search";
 import {HeadDataProps} from "src/Table/interface";
 import CodeBox from '../../../components/codeBox';
 import {localFilterSearchTable} from '../codeString';
@@ -91,7 +91,7 @@ const LocalFilterSearchTable: FunctionComponent = () => {
     return (
         <CodeBox
             code={localFilterSearchTable}
-            components={{Table,useEffect,useState,TextField}}
+            components={{Table,useEffect,useState,Search}}
             title={'本地过滤搜索'}
             description={<div>
                 <p>1. searchKeyName 指定搜索条件匹配字段。</p>
@@ -99,7 +99,7 @@ const LocalFilterSearchTable: FunctionComponent = () => {
             </div>}
         >
             <div style={{width: '100%', height: '600px'}}>
-                <TextField value={searchKey} onChange={(e:any)=>setSearchKey(e.target.value)} style={{marginBottom: '20px'}}/>
+                <Search value={searchKey} onChange={(e:any)=>setSearchKey(e.target.value)} style={{marginBottom: '20px'}}/>
                 <Table
                     data={dataSource}
                     headData={headData}

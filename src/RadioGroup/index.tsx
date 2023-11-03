@@ -55,7 +55,7 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
         style,
         label,
         labelTooltip,
-        spacing = '40px',
+        spacing = '32px',
         itemWidth,
         size = 'large',
         row = true,

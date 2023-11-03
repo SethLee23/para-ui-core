@@ -394,7 +394,7 @@
           tr {
             th:first-child {
               & .table-header-box {
-                padding-left: 16px;
+                padding-left: 20px;
               }
             }
           }
@@ -432,10 +432,13 @@
 
         tr {
           //height: 48px;
-
           td {
             background-color: white;
             color: $NT1;
+
+            &.table-operate {
+              padding-right: 16px;
+            }
           }
 
           &:nth-of-type(2n) {
@@ -456,6 +459,7 @@
               cursor: pointer;
               font-size: 18px;
               color: $NT2;
+              transform: rotate(270deg);
 
               &:hover {
                 color: $NPT8;
@@ -463,8 +467,7 @@
             }
 
             & > .expand {
-              transform: rotate(180deg);
-              color: $NPT8;
+              transform: rotate(360deg);
             }
           }
         }
@@ -491,7 +494,7 @@
         &.table-body-no-btn {
           tr {
             td:first-child {
-              padding-left: 16px;
+              padding-left: 20px;
             }
 
             &.more-table-row {
@@ -565,7 +568,7 @@
       display: flex;
       height: 32px;
       align-items: center;
-      color: $NT2;
+      color: $NT1;
       line-height: 32px;
       padding-left: 16px;
 
@@ -577,7 +580,7 @@
         width: 1px;
         height: 12px;
         background-color: $NA1;
-        margin: 0 12px;
+        margin: 0 10px;
       }
 
       .check-number {
@@ -592,7 +595,7 @@
     }
 
     .refresh-btn {
-      margin-left: 16px;
+      margin-left: 20px;
     }
   }
 }
@@ -717,6 +720,7 @@
         & > button {
           width: 50%;
           height: 100%;
+          margin: 0;
         }
       }
 

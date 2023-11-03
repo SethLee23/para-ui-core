@@ -356,7 +356,7 @@
 
       & > .label {
         font-size: 14px;
-        color: $NT2;
+        color: $NT1;
         font-weight: 700;
         white-space: nowrap;
         max-width: 160px;
@@ -369,11 +369,11 @@
         justify-content: center;
         align-items: center;
         margin-left: 4px;
-        color: $NT2;
+        color: $NT1;
         font-size: 18px;
 
         & > svg {
-          color: $NT2;
+          color: $NT1;
           font-size: 18px;
         }
       }

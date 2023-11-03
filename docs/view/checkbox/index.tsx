@@ -1,6 +1,7 @@
 import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import Checkbox from 'src/Checkbox';
+import AutoTips from 'src/AutoTips';
 import CheckboxGroup, {CheckboxListProps} from 'src/CheckboxGroup';
 import {$prefixCls} from "../../../src/GlobalContext/constant";
 import ButtonGroup from 'src/ButtonGroup';
@@ -71,7 +72,7 @@ const ParaCheckbox: FunctionComponent = () => {
         <div className={`paraui-checkbox-demo ${$prefixCls}-form`}>
             <Title name={'复选框'}>代码演示</Title>
             <CodeBox
-                components={{Checkbox,CheckboxGroup,ButtonGroup,useState}}
+                components={{Checkbox,CheckboxGroup,ButtonGroup,useState,AutoTips}}
                 code={basicCheckbox}
                 title={'基本'}
                 description={'最简单的用法。'}
