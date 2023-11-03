@@ -71,8 +71,7 @@ return(
     <br />
     <br/>
     <Checkbox
-        label="默认默认默认默认默认"
-        style={{width: '100px'}}
+       label={<AutoTips tipMaxWidth={'none'}>超出点点点设置宽度</AutoTips>} width={'100px'}
     />
     <Checkbox
         label="默认"

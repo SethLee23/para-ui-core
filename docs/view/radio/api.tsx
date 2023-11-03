@@ -90,7 +90,7 @@ export const apiDataGroup: RowsData = [
         name: 'spacing',
         desc: '间距 只有在横向布局的时候生效',
         type: 'string',
-        default: '28px'
+        default: '32px'
     },
     {
         name: 'size',

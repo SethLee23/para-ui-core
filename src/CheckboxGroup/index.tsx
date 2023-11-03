@@ -54,7 +54,7 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
     const {
         label = '',
         labelTooltip,
-        spacing = '40px',
+        spacing = '32px',
         itemWidth,
         size = 'large',
         row = true,

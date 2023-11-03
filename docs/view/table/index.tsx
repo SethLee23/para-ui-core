@@ -329,6 +329,7 @@ const ParaTable: FunctionComponent = () => {
             >
                 <div style={{width: '100%', height: '600px'}}>
                     <Table
+                        serialNumber={true}
                         data={dataSource}
                         headData={headData}
                         operate={operate}

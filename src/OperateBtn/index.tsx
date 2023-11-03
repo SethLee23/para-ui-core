@@ -3,13 +3,13 @@
  * @date 2022/4/13 10:49 AM
  * @description 表格操作按钮
  */
-import React, { FunctionComponent, useState, Fragment, ReactNode } from 'react';
+import React, {FunctionComponent, useState, Fragment, ReactNode} from 'react';
 import More from '@para-ui/icons/More';
 import Button from '../Button';
 import Tooltip from '../Tooltip';
 import Popover from '../Popover';
 import AutoTips from '../AutoTips';
-import { $prefixCls } from '../GlobalContext/constant';
+import {$prefixCls} from '../GlobalContext/constant';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import clsx from 'clsx';
@@ -119,7 +119,7 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
         // 不存在外部loading
         if (loading === undefined) {
             loadingInside[index] = true;
-            setLoadingInside({ ...loadingInside });
+            setLoadingInside({...loadingInside});
         }
         let result;
         if (item.onClick) {
@@ -132,7 +132,7 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
         // 不存在外部loading
         if (loading === undefined) {
             loadingInside[index] = result as any;
-            setLoadingInside({ ...loadingInside });
+            setLoadingInside({...loadingInside});
         }
     };
 
@@ -143,8 +143,8 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
 
     // 关闭显示更多
     const closeMore = (bol?: boolean) => {
-        if (bol) return;
-        setOpenMoreCom(false);
+        //if (bol) return;
+        setOpenMoreCom(Boolean(bol));
     };
 
     // 处理loading
@@ -207,7 +207,6 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                         item,
                         <AutoTips
                             tipMaxWidth={'none'}
-                            placement={'top-start'}
                         >
                             {item.label || item.toolTipTitle}
                         </AutoTips>,
@@ -229,15 +228,16 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                         content={morePopoverContent()}
                         onVisibleChange={closeMore}
                         overlayClassName={handClassPopover()}
+                        trigger={'hover'}
                     >
                         <Button.IconButton
                             variant={'text'}
-                            toolTipTitle={!openMoreCom && intl('more')}
+                            /*toolTipTitle={!openMoreCom && intl('more')}
                             TooltipProps={{
                                 placement,
                                 arrow: false
-                            }}
-                            onClick={clickMore}
+                            }}*/
+                            //onClick={clickMore}
                             className={'operate-btn-more'}
                         >
                             <More />

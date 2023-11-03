@@ -65,7 +65,7 @@ return(
         <Table
             data={dataSource}
             headData={headData}
-            operate={operate}
+            //operate={operate}
         />
         </div>
     </>
@@ -137,7 +137,7 @@ return(
         <Table
             data={dataSource}
             headData={headData}
-            operate={operate}
+            //operate={operate}
         />
         </div>
     </>
@@ -178,7 +178,7 @@ const headData: HeadDataProps[] = [
         selected: true,
         render: (item: any) => {
             return (
-                <Tag>{item.name}</Tag>
+                <Tag style={{margin: 0}}>{item.name}</Tag>
             )
         }
     },
@@ -279,6 +279,7 @@ return(
     <>
         <div style={{width: '100%', height: '600px'}}>
         <Table
+            serialNumber={true}
             data={dataSource}
             headData={headData}
             check={true}
@@ -943,7 +944,7 @@ const headData: HeadDataProps[] = [
 return(
     <>
         <div style={{width: '100%', height: '600px'}}>
-        <TextField value={searchKey} onChange={(e:any)=>setSearchKey(e.target.value)} style={{marginBottom: '20px'}}/>
+       <Search value={searchKey} onChange={(value: string) => setSearchKey(value)} style={{marginBottom: '20px'}} />
         <Table
             data={dataSource}
             headData={headData}
