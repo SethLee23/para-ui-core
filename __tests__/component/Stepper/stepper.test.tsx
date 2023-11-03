@@ -17,7 +17,6 @@ describe('Stepper', () => {
   test('renders error icon on error step', () => {
     const { container } = render(<Stepper errorStep={1} steps={['Step 1','Step 2']}/>);
     const icon = container.querySelector('svg[data-name="Close"]');
-    expect(icon).not.toBeNull();
     expect(icon).toBeInTheDocument();
   });
 

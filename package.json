@@ -16,7 +16,7 @@
     "build:umd": "webpack --config=./config/webpack.umd.config.js",
     "npm:publish": "./publish.sh",
     "test": "jest",
-    "test:hnj": "jest __tests__/component/Tree/OperateBar.test.tsx",
+    "test:hnj": "jest __tests__/component/Switch/switch.test.tsx",
     "coverage": "jest --coverage",
     "lint:script": "git diff  --name-only --diff-filter=d | grep -E '(.ts$|.tsx$|.jsx$)' | xargs eslint --fix",
     "lint:style": "git diff  --name-only --diff-filter=d | grep -E '(.css$|.scss$)' | xargs stylelint --fix",
