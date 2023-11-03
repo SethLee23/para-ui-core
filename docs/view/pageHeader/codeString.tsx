@@ -143,9 +143,9 @@ return(
         <div className="page-header-box">
             <PageHeader
                 leftRender={'当前菜单'}
-                menuListProps={{
+                /*menuListProps={{
                     list: menu
-                }}
+                }}*/
                 selectMenu={menuId}
                 onClickMenu={clickMenu}
                 footerProps={
@@ -183,10 +183,10 @@ return(
                                     icon: <Voice />,
                                     sign: true
                                 },
-                                {
+                                /*{
                                     label: '退出',
                                     icon: <Quit />
-                                }
+                                }*/
                             ],
                             onClick: clickBtn
                         },
@@ -204,7 +204,7 @@ return(
                 leftRender={'当前菜单'}
                 footerProps={
                     {
-                        languageProps: {
+                        /*languageProps: {
                             selectLang: selectLang,
                             language: [
                                 {
@@ -219,7 +219,7 @@ return(
                                 }
                             ],
                             onClick: onClickLang
-                        },
+                        },*/
                         btnListProps: {
                             list: [
                                 {
@@ -227,10 +227,10 @@ return(
                                     icon: <Voice />,
                                     sign: true
                                 },
-                                {
+                                /*{
                                     //label: '退出',
                                     icon: <Quit />
-                                }
+                                }*/
                             ],
                             onClick: clickBtn
                         },
@@ -240,7 +240,7 @@ return(
                             list: [
                                 {
                                     label: '个人信息',
-                                    icon: <LanguageChinese />,
+                                    //icon: <LanguageChinese />,
                                     value: 'user',
                                     children: [
                                         {

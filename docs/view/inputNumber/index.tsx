@@ -39,6 +39,7 @@ const ParaInputNumber: FunctionComponent = () => {
             >
                 <InputNumber
                     label={'数字输入框(上下加减)'}
+                    placeholder={'请输入'}
                     onChange={change}
                 />
                 <InputNumber

@@ -754,7 +754,6 @@ const handBtnList = (row: any): OperateBtnListProps[] => {
         {
             label: '删除',
             icon: <Delete />,
-            danger: true
         },
         {
             label: '清理'

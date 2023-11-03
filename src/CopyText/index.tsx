@@ -5,7 +5,7 @@
  */
 import React, { FunctionComponent, ReactNode, useEffect, useRef, useState } from 'react';
 import Copy from '@para-ui/icons/Copy';
-import Check from '@para-ui/icons/Check';
+import CheckS from '@para-ui/icons/CheckS';
 import TextField, { TextFieldProps } from '../TextField';
 import Label from '../Label';
 import { $prefixCls } from '../GlobalContext/constant';
@@ -89,7 +89,7 @@ const CopyText: FunctionComponent<CopyTextProps> = (props: CopyTextProps) => {
         let copyIconDom = copyIcon ? copyIcon : <Copy />;
         let str = 'copy-text-icon';
         if (copySuccess) {
-            copyIconDom = <Check />;
+            copyIconDom = <CheckS />;
             str += ' copy-text-icon-check';
         }
         return (

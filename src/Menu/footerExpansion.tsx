@@ -37,14 +37,14 @@ export const FooterExpansion: FunctionComponent<FooterExpansionProps> = (props: 
                 if (expandIcon) return expandIcon;
                 return (
                     <span className={'icon'}>
-                        <MenuMoreLine onClick={clickExpansionCom} />
+                        <MenuLessLine onClick={clickExpansionCom} />
                     </span>
                 );
             } else {
                 if (shrinkIcon) return shrinkIcon;
                 return (
                     <span className={'icon'}>
-                        <MenuLessLine onClick={clickExpansionCom} />
+                        <MenuMoreLine onClick={clickExpansionCom} />
                     </span>
                 );
             }

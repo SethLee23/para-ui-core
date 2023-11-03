@@ -7,7 +7,7 @@ import React, {FunctionComponent, useState} from 'react';
 import PasswordRules, {PasswordRulesConfigProps} from 'src/PasswordRules';
 import TextField from 'src/TextField';
 import CodeBox from '../../../components/codeBox';
-import {iconPasswordRules} from '../codeString';
+import {orderPasswordRules} from '../codeString';
 
 const OrderPasswordRules: FunctionComponent = () => {
     const [value, setValue] = useState<string>();
@@ -74,7 +74,7 @@ const OrderPasswordRules: FunctionComponent = () => {
 
     return (
         <CodeBox
-            code={iconPasswordRules}
+            code={orderPasswordRules}
             components={{TextField,PasswordRules,useState}}
             title={'序号'}
             description={

@@ -185,9 +185,9 @@
     display: flex;
     align-items: center;
     width: 100%;
-    padding-bottom: 20px;
+    padding-bottom: 16px;
     white-space: nowrap;
-    height: 40px;
+    height: 48px;
     padding-left: 16px;
 
     & > .icon {
@@ -613,7 +613,7 @@
 
       &:hover {
         svg {
-          color: $NPT8;
+          color: $NP1;
         }
       }
     }
@@ -704,7 +704,7 @@
 
             & > .menu-item-icon {
               & > svg {
-                color: $NP1;
+                color: $NT1;
               }
             }
 
@@ -714,7 +714,7 @@
 
             & > .menu-item-arrow {
               & > svg {
-                color: $NT1;
+                color: $NT2;
               }
             }
           }
@@ -741,7 +741,7 @@
 
       &:hover {
         svg {
-          color: $NPT8;
+          color: $NP1;
         }
       }
     }
@@ -903,7 +903,7 @@
 
         & > .menu-item-icon {
           & > svg {
-            color: $NP1;
+            color: $NT1;
           }
         }
 
@@ -913,7 +913,7 @@
 
         & > .menu-item-arrow {
           & > svg {
-            color: $NT1;
+            color: $NT2;
           }
         }
 

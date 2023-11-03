@@ -3,14 +3,14 @@
  * @date 2021/8/11 13:53
  * @description 数字输入框
  */
-import React, { FunctionComponent, useState, useEffect, useRef, ReactNode, useMemo } from 'react';
+import React, {FunctionComponent, useState, useEffect, useRef, ReactNode, useMemo} from 'react';
 import RcInputNumber from 'rc-input-number';
 import ExpandLess from '@para-ui/icons/Up';
 import Down from '@para-ui/icons/Down';
-import Label, { LabelTooltipProps } from '../Label';
-import HelperText, { HelperTextDetailProps } from '../HelperText';
-import Tooltip, { TooltipProps } from '../Tooltip';
-import { $prefixCls, $rcPrefixCls } from '../GlobalContext/constant';
+import Label, {LabelTooltipProps} from '../Label';
+import HelperText, {HelperTextDetailProps} from '../HelperText';
+import Tooltip, {TooltipProps} from '../Tooltip';
+import {$prefixCls, $rcPrefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface InputNumberProps extends HelperTextDetailProps {
@@ -44,6 +44,8 @@ export interface InputNumberProps extends HelperTextDetailProps {
      * 禁用提示
      */
     disabledTooltip?: TooltipProps;
+    disabledTooltipAdd?: TooltipProps;
+    disabledTooltipReduce?: TooltipProps;
     /** 禁用加 */
     disabledAdd?: boolean;
     /** 禁用减 */
@@ -98,6 +100,8 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         btnMode = 'tb',
         disabled = false,
         disabledTooltip,
+        disabledTooltipAdd,
+        disabledTooltipReduce,
         readOnly = false,
         disabledAdd = false,
         disabledReduce = false,
@@ -226,12 +230,14 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         if (btnMode === 'none') return undefined;
         if (bol)
             return (
-                <span
-                    className="tb-btn-bottom"
-                    onMouseDown={reduce}
+                <Tooltip
+                    disabled={true}
+                    placement={'bottom-end'}
+                    {...disabledTooltipReduce}
                 >
-                    <Down />
-                </span>
+                    <span className="tb-btn-bottom" onMouseDown={reduce}><Down /></span>
+                </Tooltip>
+
             );
         return <div className="input-number-content-after"></div>;
         /*if (disabled || readOnly) return undefined;
@@ -259,12 +265,13 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         if (btnMode === 'none') return undefined;
         if (bol)
             return (
-                <span
-                    className="tb-btn-top"
-                    onMouseDown={add}
+                <Tooltip
+                    disabled={true}
+                    placement={'top-end'}
+                    {...disabledTooltipAdd}
                 >
-                    <ExpandLess />
-                </span>
+                    <span className="tb-btn-top" onMouseDown={add}><ExpandLess /></span>
+                </Tooltip>
             );
         return undefined;
         /*if (disabled || readOnly) return undefined;
