@@ -58,7 +58,6 @@
       box-shadow: none;
       // cursor: not-allowed;
     }
-
     & .#{$rcPrefixCls}-switch-inner {
       // opacity: .4;
       &::before {
@@ -238,4 +237,14 @@
   .#{$rcPrefixCls}-desc-text {
     margin-right: 0;
   }
+}
+
+.#{$rcPrefixCls}-switch-disabled {
+  width: 4px;
+  & > div:nth-child(1){
+    &::before {
+      transition: all 2s ease-in-out;
+    }
+  }
+
 }

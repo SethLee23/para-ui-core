@@ -93,8 +93,8 @@ const OperateBar: FunctionComponent<OperateBarProps> = (props: OperateBarProps) 
     const [nodeData, setNodeData] = useState<DataNode | {}>({}); //节点数据
     const [isRender, setIsRender] = useState<boolean>(false); //重新渲染
     const [hasPortal, setHasPortal] = useState<boolean>(false); //创建插槽portal
-    const opRefCurrent = opRef.current;
     const intl = useFormatMessage('Tree', localeJson);
+    const opRefCurrent = opRef.current;
 
     //扇形位置
     const getPosition = (length: number, deg: number) => {
