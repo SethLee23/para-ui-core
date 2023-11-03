@@ -426,7 +426,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
 
     /* 跳转页数 */
     const SkipPageMemo = useMemo(() => {
-        if (typeCom === 'simple' || notLayout('jumper')) {
+        if (notLayout('jumper')) {
             return null;
         }
         return (

@@ -530,9 +530,9 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
 
         const handStyleWidth = () => {
             const styleJson: any = {};
-            if (posDom && posDom.current) {
+            /*if (posDom && posDom.current) {
                 styleJson.width = `${posDom.current.getBoundingClientRect().width}px`;
-            }
+            }*/
             return styleJson;
         };
 
@@ -577,7 +577,7 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
                               alt=""
                           />
                       )}
-                {label && <span className="label">{label}</span>}
+                {label && <span className="label" style={{marginLeft: '12px'}}>{label}</span>}
                 {list && list.length > 0 && (
                     <span className="arrow">
                         <Down />
