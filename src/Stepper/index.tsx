@@ -13,7 +13,7 @@ import Close from '@para-ui/icons/Close';
 import './index.scss';
 
 type StepItem =
-    | string
+     string
     | {
           label?: React.ReactNode;
           icon?: React.ReactNode;
