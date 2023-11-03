@@ -5,7 +5,9 @@ import React, { FC, FormHTMLAttributes, ReactElement } from 'react';
 import FormItem, { FormItemProps } from '../FormItem';
 import { ItemTypeProps } from '../FormItem/itemType';
 import validate from '../FormItem/validateFunction';
-import { $prefixCls } from '../GlobalContext/constant';
+import {$prefixCls} from '../GlobalContext/constant';
+import useFormatMessage from '../GlobalContext/useFormatMessage';
+import localeJson from '../FormItem/lang';
 
 /**
  * form 表单原始属性
@@ -166,7 +168,8 @@ interface RefDataProps {
  * @param {string} type 表单形态 竖布局 或 横布局，默认横
  * @description 用于根据配置自动生成表单
  */
-const Form: FC<FormProps> = props => {
+const Form: FC<FormProps> = (props) => {
+    const intl = useFormatMessage('FormItem', localeJson);
     const {
         className = '',
         FormProps,
@@ -263,7 +266,7 @@ const Form: FC<FormProps> = props => {
                 errorCount++;
                 continue;
             }
-            const msg = validate(tItem, refData.current.allValues[key]);
+            const msg = validate(tItem, refData.current.allValues[key],intl);
             if (msg) {
                 errorCount++;
                 if (typeof msg === 'string') refData.current.itemsCheckMessage[key] = msg;

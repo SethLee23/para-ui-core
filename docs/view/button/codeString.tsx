@@ -64,25 +64,16 @@ return (
     <Button variant="contained" size={"medium"}>
       medium
     </Button>
-    <Button variant="contained" size={"small"}>
-      small
-    </Button>
     <Button.IconButton toolTipTitle={"search"} size={"large"}>
       <Search />
     </Button.IconButton>
     <Button.IconButton toolTipTitle={"search"} size={"medium"}>
       <Search />
     </Button.IconButton>
-    <Button.IconButton toolTipTitle={"search"} size={"small"}>
-      <Search />
-    </Button.IconButton>
     <Button.IconButton variant={"text"} toolTipTitle={"search"} size={"large"}>
       <Search />
     </Button.IconButton>
     <Button.IconButton variant={"text"} toolTipTitle={"search"} size={"medium"}>
-      <Search />
-    </Button.IconButton>
-    <Button.IconButton variant={"text"} toolTipTitle={"search"} size={"small"}>
       <Search />
     </Button.IconButton>
   </>

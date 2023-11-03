@@ -21,6 +21,9 @@ import localeJson from './lang';
 import Label from '../Label';
 import HelperText from '../HelperText';
 import { $prefixCls } from '../GlobalContext/constant';
+import Search from '../Search';
+import LoadingF from '@para-ui/icons/LoadingF';
+
 import './index.scss';
 
 //组合选择器
@@ -183,17 +186,9 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
     );
 
     //输入框
-    const handleInputChange = (evt: React.ChangeEvent<HTMLInputElement>) => {
-        setInputValue(evt.target.value);
-        realTimeSearch && onRealTimeSearch(evt.target.value);
-    };
-
-    //清空搜索值，重置搜索
-    const handleClearSearchValue = () => {
-        setInputValue('');
-        if (onSearch) return onSearch('');
-        searchKeyRef.current = '';
-        setInRefresh(Math.random());
+    const handleInputChange = (value: string) => {
+        setInputValue(value);
+        realTimeSearch && onRealTimeSearch(value);
     };
 
     const searchFn = (value?: string) => {
@@ -205,16 +200,6 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
             onSearch(input);
         }
         if (isRemoteLoadRef.current) setLoadKeys([]);
-    };
-
-    //输入框回车搜索
-    const handleEnterSearch = (evt: React.KeyboardEvent<HTMLInputElement> | null, type?: 'enter' | 'click') => {
-        if (type === 'click') {
-            searchFn();
-        } else if (evt) {
-            const keyCode = evt.which || evt.keyCode;
-            if (keyCode === 13) searchFn();
-        }
     };
 
     //popover 完成
@@ -248,7 +233,6 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
 
     //select className
     const makeSelectCls = () => {
-        const isMedium: boolean = size !== 'medium';
         return clsx(
             `${$prefixCls}-comboselect`,
             className,
@@ -260,7 +244,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
                 [`${$prefixCls}-comboselect-clear`]: hasAllClear,
                 [`${$prefixCls}-comboselect-non-popup`]: disablePopup
             },
-            isMedium && `${$prefixCls}-comboselect-${size}`
+            `${$prefixCls}-comboselect-${size}`
         );
     };
 
@@ -323,28 +307,26 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
                 className={'comboselect-search'}
                 style={styObj}
             >
-                <span
-                    className={'comboselect-search-icon'}
-                    onClick={() => handleEnterSearch(null, 'click')}
-                >
-                    <SearchIcon />
-                </span>
-                <input
-                    placeholder={searchPlaceholder ?? intl({ id: 'searchPlaceholder' })}
+                <Search
                     className={'comboselect-search-input'}
+                    rightIconExist={true}
+                    showBtn={false}
+                    rightIcon={<SearchIcon />}
+                    btnType="inside"
+                    value={inputValue}
                     ref={searchInputRef}
                     onChange={handleInputChange}
-                    value={inputValue}
-                    onKeyUp={(evt: React.KeyboardEvent<HTMLInputElement>) => handleEnterSearch(evt, 'enter')}
+                    placeholder={searchPlaceholder ?? intl({ id: 'searchPlaceholder' })}
+                    onClickBtn={() => {
+                        searchFn();
+                    }}
+                    onEnter={() => {
+                        searchFn();
+                    }}
+                    onClear={() => {
+                        searchFn('');
+                    }}
                 />
-                {inputValue && (
-                    <span
-                        className={'comboselect-clear-icon'}
-                        onClick={handleClearSearchValue}
-                    >
-                        <CloseCircle />
-                    </span>
-                )}
             </div>
         );
     };
@@ -642,7 +624,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
                 />
             </div>
         );
-    }, [checkKeys, refresh, params, inRefresh, open]);
+    }, [checkKeys, refresh, params, inRefresh, disablePopup, open, getParams, fieldKey, checkable]);
 
     //树组件
     const treeMemo = useMemo(() => {
@@ -727,10 +709,11 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
                     onSelect={handleSelect}
                     titleRender={_titleRender}
                     refresh={refresh ?? inRefresh}
+                    loadingNode={<div className='loading-node-content'><div className='loading-icon'><LoadingF /></div>搜索中</div>}
                 />
             </div>
         );
-    }, [checkKeys, refresh, params, inRefresh, open, loadedKeys]);
+    }, [checkKeys, refresh, params, inRefresh, disablePopup, open, loadedKeys, mode, getParams, checkable]);
 
     //组合选择器输入框
     const comboSelectorInput = (

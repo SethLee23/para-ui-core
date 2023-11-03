@@ -31,7 +31,7 @@ export const disabledToggleBtn = `import ToggleButton from "@para-ui/core/Toggle
 
 return (
   <>
-    <ToggleButton disabled>disabled</ToggleButton>
+    <ToggleButton disabled toolTipTitle='disabled'>disabled</ToggleButton>
   </>
 );
 `
@@ -48,6 +48,7 @@ const data = [
     value: "2",
     label: "toggle2",
     disabled: true,
+    toolTipTitle: 'disabled'
   },
   {
     value: "3",
@@ -83,6 +84,7 @@ const data = [
     value: "2",
     label: "toggle2",
     disabled: true,
+    toolTipTitle: 'disabled'
   },
   {
     value: "3",

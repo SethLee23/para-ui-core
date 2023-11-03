@@ -21,61 +21,103 @@
         display: inline-block;
     }
 
-    .toggle-button-text {
-        display: inline-block;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+    &.#{$prefixCls}-toggle-button-radio {
+        &.#{$prefixCls}-toggle-button-selected {
+            border-color: $NP1;
+            color: $NA4;
+            background-color: $NP1;
+            &:hover {
+                border-color: $NP1;
+            }
+        }
+        &:hover {
+            border-color: $NPT8;
+        }
+        &[disabled] {
+            color: $NT3;
+            background-color: $NA4;
+            border: 1px solid $NA1;
+            &:hover{
+
+                color: $NT3;
+            }
+            &.#{$prefixCls}-toggle-button-selected  {
+                color: $NT1;
+                background-color: $NA3;
+                border: 1px solid $NA1;
+            }
+        }
     }
 
-    &.#{$prefixCls}-toggle-button-selected {
-        border-color: $NP1;
-        color: $NP1;
-
-        &:hover {
-            border-color: $NP1;
-            color: $NP1;
-        }
-
-        &[disabled] {
-            color: $NT1;
-            background-color: $NA3;
-            border: 1px solid $NA1;
-
-            &:hover {
-                background-color: $NA3;
-            }
-
-            &::before {
-                border-color: $NT1;
-                border-top-color: transparent;
-                border-left-color: transparent;
-            }
-        }
-
+    &.#{$prefixCls}-toggle-button-check {
         &::before {
             content: " ";
             position: absolute;
             bottom: 0;
             right: 0;
-            border: 8px solid $NP1;
+            border: 8px solid $NA1;
             border-top-color: transparent;
             border-left-color: transparent;
         }
-
         &::after {
             content: " ";
+            width: 8px;
+            height: 8px;
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAM5JREFUOE/NkQENwjAURFcFIAEHgIM5YCgAHCABFBAUAA5wABI2CTgABeUd+V06BqFkCeEnl6X9d7d/vy7rWK6jPvu9gfe+z9QnsHDOlV9NgHhk4gpxrvjJBogL+DtwATkG12QDxEvIG3AzcRmW/5gAgsaR+1S54peht+c8s7vxc7+OAFHCIVhBWkfLUm6VliazRsUGAzoy6YEz0LaDeItYMVrVWCJ/nVuUmHhArPuX1XoFTI4wJ8au+NYb/ziBCJZdJqoiPFfyBO+I/2twBz0qQBFvrubpAAAAAElFTkSuQmCC');
+            background-size: 8px 8px;
+            background-repeat: no-repeat;
             position: absolute;
-            bottom: 2px;
-            right: 2px;
-            width: 3px;
-            height: 6px;
-            border: 2px solid $NA4;
-            border-top: 0;
-            border-left: 0;
-            border-radius: 2px;
-            transform: rotate(45deg);
+            bottom: 1px;
+            right: 1px;
         }
+        &:hover {
+            border-color: $NPT8;
+            &::before {
+                border-color: $NPT8;
+                border-top-color: transparent;
+                border-left-color: transparent;
+            }
+        }
+        &.#{$prefixCls}-toggle-button-selected {
+            border-color: $NP1;
+            color: $NP1;
+            &::before {
+                border-color: $NP1;
+                border-top-color: transparent;
+                border-left-color: transparent;
+            }
+        }
+        &[disabled] {
+            color: $NT3;
+            background-color: $NA4;
+            border: 1px solid $NA1;
+            &::before {
+                border-color: $NA1;
+                border-top-color: transparent;
+                border-left-color: transparent;
+            }
+            &:hover {
+                color: $NT3;
+                background-color: $NA4;
+                border: 1px solid $NA1;
+                &::before {
+                    border-color: $NA1;
+                    border-top-color: transparent;
+                    border-left-color: transparent;
+                }
+            }
+            &.#{$prefixCls}-toggle-button-selected {
+                color: $NT1;
+                background-color: $NA3;
+            }
+        }
+    }
+
+    .toggle-button-text {
+        display: inline-block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
     &-disabled#{&} {
@@ -117,7 +159,7 @@
     display: flex;
     flex-flow: row wrap;
 
-    .#{$prefixCls}-toggle-button {
+    .toggle-button-item {
         margin: 0 10px;
     }
 
@@ -127,9 +169,12 @@
             padding: 0 16px;
 
             &[disabled] {
-                color: $NT1;
+                color: $NT3;
                 background-color: transparent;
                 border: 0;
+                &:hover {
+                    color: $NT3;
+                }
             }
 
             & ~ .#{$prefixCls}-toggle-button::before {

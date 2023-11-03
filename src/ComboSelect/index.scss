@@ -51,7 +51,7 @@
 
     .comboselect-clear {
       position: absolute;
-      top: 9px;
+      top: 7px;
       right: 12px;
       opacity: 0;
       line-height: 0;
@@ -59,7 +59,7 @@
       transition: 0.3s;
 
       svg {
-        color: $NT2;
+        color: $NT3;
         font-size: $medium;
         &:hover {
           color: $NP1;
@@ -126,6 +126,9 @@
             svg {
               font-size: $medium;
               color: inherit;
+              &:hover{
+                color: $NP1;
+              }
             }
           }
 
@@ -170,34 +173,34 @@
     }
   }
 
-  &-large {
-    .comboselect-wrapper {
-      min-height: 36px;
+  // &-large {
+  //   .comboselect-wrapper {
+  //     min-height: 32px;
 
-      .comboselect-overflow {
-        padding-top: 5px;
+  //     .comboselect-overflow {
+  //       padding-top: 3px;
 
-        &-item {
-          .comboselect-item {
-            height: 24px;
-            margin-bottom: 5px;
-            line-height: 24px;
-          }
-        }
+  //       &-item {
+  //         .comboselect-item {
+  //           height: 24px;
+  //           margin-bottom: 3px;
+  //           line-height: 24px;
+  //         }
+  //       }
 
-        //单选
-        &-single.comboselect-overflow {
-          height: 34px;
-        }
-      }
+  //       //单选
+  //       &-single.comboselect-overflow {
+  //         height: 34px;
+  //       }
+  //     }
 
-      .comboselect-arrow {
-        top: 8px;
-      }
-    }
-  }
+  //     .comboselect-arrow {
+  //       top: 6px;
+  //     }
+  //   }
+  // }
 
-  &-small {
+  &-small, &-medium {
     .comboselect-wrapper {
       min-height: 28px;
 
@@ -220,6 +223,9 @@
 
       .comboselect-arrow {
         top: 3px;
+      }
+      .comboselect-clear{
+        top: 5px;
       }
     }
   }
@@ -281,19 +287,18 @@
           cursor: pointer;
 
           svg {
-            color: $NT2;
+            color: $NT3;
           }
         }
 
         &-input {
           width: 100%;
-          height: 100%;
           flex: auto;
-          margin: 0 10px 0 10px;
           border: none;
-          color: $NT1;
-          font-size: $small;
 
+          .text-field-content{
+            border: unset;
+          }
           &::placeholder {
             color: $NT3;
             font-size: $small;
@@ -306,7 +311,7 @@
 
           svg {
             font-size: $medium;
-            color: $NT2;
+            color: $NT3;
             transition: all 0.3s;
 
             &:hover {
@@ -318,6 +323,11 @@
 
       .comboselect-table {
         padding-bottom: 10px;
+        
+        .table-pagination{
+          height: 52px;
+          padding-right: 20px;
+        }
 
         .#{$prefixCls}-table {
           box-shadow: none;
@@ -350,6 +360,7 @@
       display: flex;
       align-items: center;
       height: 40px;
+      min-height: 40px;
       padding: 0 10px;
       border-bottom: 1px solid $NA2;
 
@@ -358,18 +369,18 @@
         cursor: pointer;
 
         svg {
-          color: $NT2;
+          color: $NT3;
         }
       }
 
       &-input {
         width: 100%;
         flex: auto;
-        margin: 0 10px 0 10px;
         border: none;
-        color: $NT1;
-        font-size: $small;
 
+        .text-field-content{
+          border: unset;
+        }
         &::placeholder {
           color: $NT3;
           font-size: $small;
@@ -382,7 +393,7 @@
 
         svg {
           font-size: $medium;
-          color: $NT2;
+          color: $NT3;
           transition: all 0.3s;
             &:hover {
               color: $NP1;
@@ -400,10 +411,8 @@
       .#{$prefixCls}-table {
         box-shadow: none;
         .table-pagination{
-          padding-right: 20px;
-        }
-        .table-pagination{
           height: 52px;
+          padding-right: 20px;
         }
         .table-contain {
           height: calc(100% - 52px);
@@ -412,12 +421,35 @@
     }
 
     .comboselect-tree {
+      flex: 1 1;
+      overflow-y: auto;
       height: 100%;
       padding: 6px 7px;
 
       .#{$prefixCls}-tree-empty {
         height: 100%;
         padding: 52px 0 73px 0;
+      }
+      .loading-node-content{
+        display: flex;
+        justify-content: center;
+
+      @keyframes rotateLoading {
+        0% {
+          transformOrigin: 50% 50%
+        }
+        100% {
+          transform: rotate(360deg)
+        }
+      }
+      .loading-icon {
+        margin-right: 4px;
+        & > svg {
+          transition: all .3s ease-in-out;
+          animation: rotateLoading 1s infinite linear;
+          font-size: 20px;
+        }
+      }
       }
     }
 
@@ -487,15 +519,20 @@
             &::after {
               position: absolute;
               content: " ";
-              width: 5px;
+              width: 15px;
               height: 10px;
               right: 12px;
               top: 50%;
-              transform: translateY(-50%) rotate(45deg);
-              border: 2px solid $NPT8;
-              border-top: 0;
-              border-left: 0;
-              border-bottom-right-radius: 2px;
+              background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAVCAYAAABR915hAAAABHNCSVQICAgIfAhkiAAAAPhJREFUSEu91TsKwkAQANBZ0drOIjaWIkTiCcSbaLHgbTxAFPUGHkFvEAh4hASs7BXH3WBC/tmv24TAJG8/M7ME/jRcGq8JfnYIJAj3zor8w01QwGNqvaG/sA6XUUQ4sxWziVgcTSgnrcFtqDW4C7UCi6DGYVE0g2f04d39UaCTZzJoArs0urIMWyLgKfTHGxVcFk3gOY2e7DnkLyq4CvpbcbGryOCqaHbGlR8IbLsOWshqGVwXrZSTCG4Cra3jNtwU2thA6nCA3i1/taW3jEr5tXauMp4HdNHOllmHm0A7YR6Qx02hQjAPmm7jyeCFXnhwLqpnWv7uCxqa4b8ke3ZZAAAAAElFTkSuQmCC');
+              transform: translateY(-50%);
+              background-size: 15px 11px;
+              // width: 5px;
+              // height: 10px;
+              // transform: translateY(-50%) rotate(45deg);
+              // border: 2px solid $NPT8;
+              // border-top: 0;
+              // border-left: 0;
+              // border-bottom-right-radius: 2px;
             }
           }
         }
