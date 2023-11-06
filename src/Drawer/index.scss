@@ -3,350 +3,355 @@
 * @date 2021/11/8 下午2:51
 * @description drawer样式
 */
-@import "../Styles/theme";
+@import '../Styles/theme';
 
 .#{$prefixCls}-drawer {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 1000;
-  pointer-events: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+    pointer-events: none;
 }
 
 .#{$prefixCls}-drawer-inline {
-  position: absolute;
+    position: absolute;
 }
 
 .#{$prefixCls}-drawer-mask {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 1000;
-  background: $ND1;
-  pointer-events: auto;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+    pointer-events: auto;
+    background: $ND2;
 }
 
 .#{$prefixCls}-drawer-content-wrapper {
-  position: absolute;
-  z-index: 1000;
-  transition: all 0.3s;
+    position: absolute;
+    z-index: 1000;
+    transition: all 0.3s;
 }
 
-.#{$prefixCls}-drawer-resizing .#{$prefixCls}-drawer-content-wrapper{
-  transition: none;
+.#{$prefixCls}-drawer-resizing .#{$prefixCls}-drawer-content-wrapper {
+    transition: none;
 }
 
 .#{$prefixCls}-drawer-content-wrapper-hidden {
-  display: none;
+    display: none;
 }
 
 .#{$prefixCls}-drawer-left > .#{$prefixCls}-drawer-content-wrapper {
-  top: 0;
-  bottom: 0;
-  left: 0;
-  box-shadow: 6px 0 16px -8px rgba(0, 0, 0, 0.08), 9px 0 28px 0 rgba(0, 0, 0, 0.05), 12px 0 48px 16px rgba(0, 0, 0, 0.03);
+    top: 0;
+    bottom: 0;
+    left: 0;
+    box-shadow: 6px 0 16px -8px rgba(0, 0, 0, 0.08), 9px 0 28px 0 rgba(0, 0, 0, 0.05),
+        12px 0 48px 16px rgba(0, 0, 0, 0.03);
 }
 
 .#{$prefixCls}-drawer-right > .#{$prefixCls}-drawer-content-wrapper {
-  top: 0;
-  right: 0;
-  bottom: 0;
-  box-shadow: -6px 0 16px -8px rgba(0, 0, 0, 0.08), -9px 0 28px 0 rgba(0, 0, 0, 0.05), -12px 0 48px 16px rgba(0, 0, 0, 0.03);
+    top: 0;
+    right: 0;
+    bottom: 0;
+    box-shadow: -6px 0 16px -8px rgba(0, 0, 0, 0.08), -9px 0 28px 0 rgba(0, 0, 0, 0.05),
+        -12px 0 48px 16px rgba(0, 0, 0, 0.03);
 }
 
 .#{$prefixCls}-drawer-top > .#{$prefixCls}-drawer-content-wrapper {
-  top: 0;
-  right: 0;
-  left: 0;
-  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.08), 0 9px 28px 0 rgba(0, 0, 0, 0.05), 0 12px 48px 16px rgba(0, 0, 0, 0.03);
+    top: 0;
+    right: 0;
+    left: 0;
+    box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.08), 0 9px 28px 0 rgba(0, 0, 0, 0.05),
+        0 12px 48px 16px rgba(0, 0, 0, 0.03);
 }
 
 .#{$prefixCls}-drawer-bottom > .#{$prefixCls}-drawer-content-wrapper {
-  right: 0;
-  bottom: 0;
-  left: 0;
-  box-shadow: 0 -6px 16px -8px rgba(0, 0, 0, 0.08), 0 -9px 28px 0 rgba(0, 0, 0, 0.05), 0 -12px 48px 16px rgba(0, 0, 0, 0.03);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    box-shadow: 0 -6px 16px -8px rgba(0, 0, 0, 0.08), 0 -9px 28px 0 rgba(0, 0, 0, 0.05),
+        0 -12px 48px 16px rgba(0, 0, 0, 0.03);
 }
 
 .#{$prefixCls}-drawer-content {
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  background: $NA4;
-  pointer-events: auto;
-  position: relative;
-
-  .drawer-handle {
-    position: absolute;
-    z-index: 999;
-    user-select: none;
-
-    .drawer-handle-icon {
-      background: #2e65e6;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    &:hover .drawer-handle-icon{
-      opacity: 1;
-    }
-  }
-
-  .drawer-content-body {
-    display: flex;
-    flex-flow: column nowrap;
+    position: relative;
     width: 100%;
     height: 100%;
+    overflow: auto;
+    pointer-events: auto;
+    background: $NA4;
 
-    .drawer-body-header {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex: none;
-      height: 50px;
-      padding: 0 20px;
-      font-size: $medium;
-      font-weight: $bold;
-      color: $NT1;
-      border-bottom: 1px solid $NA2;
+    .drawer-handle {
+        position: absolute;
+        z-index: 999;
+        user-select: none;
 
-      .drawer-header-title {
-        display: flex;
-        flex: 1;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .drawer-header-title-ellipsis {
-       overflow: hidden;
-      }
-
-      .drawer-header-extra {
-        margin-left: 30px;
-        flex-shrink: 0;
-        white-space: nowrap;
-        text-align: right;
-        button + button {
-          margin-left: 16px;
+        .drawer-handle-icon {
+            width: 100%;
+            height: 100%;
+            background: #2e65e6;
+            opacity: 0;
+            transition: opacity 0.3s;
         }
-      }
+
+        &:hover .drawer-handle-icon {
+            opacity: 1;
+        }
     }
 
-    .drawer-body-content {
-      flex: 1;
-      padding: 20px;
-      overflow: auto;
-      word-wrap: break-word;
-      position: relative;
-    }
+    .drawer-content-body {
+        display: flex;
+        flex-flow: column nowrap;
+        width: 100%;
+        height: 100%;
 
-    .drawer-body-footer {
-      display: flex;
-      align-items: center;
-      flex: none;
-      padding: 20px;
-      font-size: $medium;
-      color: $NT1;
-      border-top: 1px solid $NA2;
+        .drawer-body-header {
+            position: relative;
+            display: flex;
+            flex: none;
+            align-items: center;
+            justify-content: space-between;
+            height: 50px;
+            padding: 0 20px;
+            font-size: $medium;
+            font-weight: $bold;
+            color: $NT1;
+            border-bottom: 1px solid $NA2;
+
+            .drawer-header-title {
+                display: flex;
+                flex: 1;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .drawer-header-title-ellipsis {
+                overflow: hidden;
+            }
+
+            .drawer-header-extra {
+                flex-shrink: 0;
+                margin-left: 30px;
+                text-align: right;
+                white-space: nowrap;
+
+                button + button {
+                    margin-left: 16px;
+                }
+            }
+        }
+
+        .drawer-body-content {
+            position: relative;
+            flex: 1;
+            padding: 20px;
+            overflow: auto;
+            word-wrap: break-word;
+        }
+
+        .drawer-body-footer {
+            display: flex;
+            flex: none;
+            align-items: center;
+            padding: 20px;
+            font-size: $medium;
+            color: $NT1;
+            border-top: 1px solid $NA2;
+        }
     }
-  }
 }
 
 .#{$prefixCls}-drawer-left .drawer-handle,
 .#{$prefixCls}-drawer-right .drawer-handle {
-  top: 0;
-  width: 6px;
-  height: 100%;
-  cursor: e-resize;
+    top: 0;
+    width: 6px;
+    height: 100%;
+    cursor: e-resize;
 }
 
 .#{$prefixCls}-drawer-left .drawer-handle {
-  right: 0;
-  padding: 0 0 0 4px;
+    right: 0;
+    padding: 0 0 0 4px;
 }
 
 .#{$prefixCls}-drawer-right .drawer-handle {
-  left: 0;
-  padding: 0 4px 0 0;
+    left: 0;
+    padding: 0 4px 0 0;
 }
 
 .#{$prefixCls}-drawer-top .drawer-handle,
 .#{$prefixCls}-drawer-bottom .drawer-handle {
-  left: 0;
-  height: 6px;
-  width: 100%;
-  cursor: n-resize;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    cursor: n-resize;
 }
 
 .#{$prefixCls}-drawer-top .drawer-handle {
-  bottom: 0;
-  padding: 4px 0 0 0;
+    bottom: 0;
+    padding: 4px 0 0;
 }
 
 .#{$prefixCls}-drawer-bottom .drawer-handle {
-  top: 0;
-  padding: 0 0 4px 0;
+    top: 0;
+    padding: 0 0 4px;
 }
 
 .panel-motion-enter-start,
 .panel-motion-appear-start,
 .panel-motion-leave-start {
-  transition: none;
+    transition: none;
 }
 
 .panel-motion-enter-active,
 .panel-motion-appear-active,
 .panel-motion-leave-active {
-  transition: all 0.3s;
+    transition: all 0.3s;
 }
 
 .#{$prefixCls}-drawer-mask-motion-enter-active,
 .#{$prefixCls}-drawer-mask-motion-appear-active,
 .#{$prefixCls}-drawer-mask-motion-leave-active {
-  transition: all 0.3s;
+    transition: all 0.3s;
 }
 
 .#{$prefixCls}-drawer-mask-motion-enter,
 .#{$prefixCls}-drawer-mask-motion-appear {
-  opacity: 0;
+    opacity: 0;
 }
 
 .#{$prefixCls}-drawer-mask-motion-enter-active,
 .#{$prefixCls}-drawer-mask-motion-appear-active {
-  opacity: 1;
+    opacity: 1;
 }
 
 .#{$prefixCls}-drawer-mask-motion-leave {
-  opacity: 1;
+    opacity: 1;
 }
 
 .#{$prefixCls}-drawer-mask-motion-leave-active {
-  opacity: 0;
+    opacity: 0;
 }
 
 .#{$prefixCls}-drawer-panel-motion-left-enter-start,
 .#{$prefixCls}-drawer-panel-motion-left-appear-start,
 .#{$prefixCls}-drawer-panel-motion-left-leave-start {
-  transition: none;
+    transition: none;
 }
 
 .#{$prefixCls}-drawer-panel-motion-left-enter-active,
 .#{$prefixCls}-drawer-panel-motion-left-appear-active,
 .#{$prefixCls}-drawer-panel-motion-left-leave-active {
-  transition: all 0.3s;
+    transition: all 0.3s;
 }
 
 .#{$prefixCls}-drawer-panel-motion-left-enter-start,
 .#{$prefixCls}-drawer-panel-motion-left-appear-start {
-  transform: translateX(-100%) !important;
+    transform: translateX(-100%) !important;
 }
 
 .#{$prefixCls}-drawer-panel-motion-left-enter-active,
 .#{$prefixCls}-drawer-panel-motion-left-appear-active {
-  transform: translateX(0);
+    transform: translateX(0);
 }
 
 .#{$prefixCls}-drawer-panel-motion-left-leave {
-  transform: translateX(0);
+    transform: translateX(0);
 }
 
 .#{$prefixCls}-drawer-panel-motion-left-leave-active {
-  transform: translateX(-100%);
+    transform: translateX(-100%);
 }
 
 .#{$prefixCls}-drawer-panel-motion-right-enter-start,
 .#{$prefixCls}-drawer-panel-motion-right-appear-start,
 .#{$prefixCls}-drawer-panel-motion-right-leave-start {
-  transition: none;
+    transition: none;
 }
 
 .#{$prefixCls}-drawer-panel-motion-right-enter-active,
 .#{$prefixCls}-drawer-panel-motion-right-appear-active,
 .#{$prefixCls}-drawer-panel-motion-right-leave-active {
-  transition: all 0.3s;
+    transition: all 0.3s;
 }
 
 .#{$prefixCls}-drawer-panel-motion-right-enter-start,
 .#{$prefixCls}-drawer-panel-motion-right-appear-start {
-  transform: translateX(100%) !important;
+    transform: translateX(100%) !important;
 }
 
 .#{$prefixCls}-drawer-panel-motion-right-enter-active,
 .#{$prefixCls}-drawer-panel-motion-right-appear-active {
-  transform: translateX(0);
+    transform: translateX(0);
 }
 
 .#{$prefixCls}-drawer-panel-motion-right-leave {
-  transform: translateX(0);
+    transform: translateX(0);
 }
 
 .#{$prefixCls}-drawer-panel-motion-right-leave-active {
-  transform: translateX(100%);
+    transform: translateX(100%);
 }
 
 .#{$prefixCls}-drawer-panel-motion-top-enter-start,
 .#{$prefixCls}-drawer-panel-motion-top-appear-start,
 .#{$prefixCls}-drawer-panel-motion-top-leave-start {
-  transition: none;
+    transition: none;
 }
 
 .#{$prefixCls}-drawer-panel-motion-top-enter-active,
 .#{$prefixCls}-drawer-panel-motion-top-appear-active,
 .#{$prefixCls}-drawer-panel-motion-top-leave-active {
-  transition: all 0.3s;
+    transition: all 0.3s;
 }
 
 .#{$prefixCls}-drawer-panel-motion-top-enter-start,
 .#{$prefixCls}-drawer-panel-motion-top-appear-start {
-  transform: translateY(-100%) !important;
+    transform: translateY(-100%) !important;
 }
 
 .#{$prefixCls}-drawer-panel-motion-top-enter-active,
 .#{$prefixCls}-drawer-panel-motion-top-appear-active {
-  transform: translateY(0);
+    transform: translateY(0);
 }
 
 .#{$prefixCls}-drawer-panel-motion-top-leave {
-  transform: translateY(0);
+    transform: translateY(0);
 }
 
 .#{$prefixCls}-drawer-panel-motion-top-leave-active {
-  transform: translateY(-100%);
+    transform: translateY(-100%);
 }
 
 .#{$prefixCls}-drawer-panel-motion-bottom-enter-start,
 .#{$prefixCls}-drawer-panel-motion-bottom-appear-start,
 .#{$prefixCls}-drawer-panel-motion-bottom-leave-start {
-  transition: none;
+    transition: none;
 }
 
 .#{$prefixCls}-drawer-panel-motion-bottom-enter-active,
 .#{$prefixCls}-drawer-panel-motion-bottom-appear-active,
 .#{$prefixCls}-drawer-panel-motion-bottom-leave-active {
-  transition: all 0.3s;
+    transition: all 0.3s;
 }
 
 .#{$prefixCls}-drawer-panel-motion-bottom-enter-start,
 .#{$prefixCls}-drawer-panel-motion-bottom-appear-start {
-  transform: translateY(100%) !important;
+    transform: translateY(100%) !important;
 }
 
 .#{$prefixCls}-drawer-panel-motion-bottom-enter-active,
 .#{$prefixCls}-drawer-panel-motion-bottom-appear-active {
-  transform: translateY(0);
+    transform: translateY(0);
 }
 
 .#{$prefixCls}-drawer-panel-motion-bottom-leave {
-  transform: translateY(0);
+    transform: translateY(0);
 }
 
 .#{$prefixCls}-drawer-panel-motion-bottom-leave-active {
-  transform: translateY(100%);
+    transform: translateY(100%);
 }

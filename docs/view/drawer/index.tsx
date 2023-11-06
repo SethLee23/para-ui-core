@@ -1,4 +1,4 @@
-import React, {FunctionComponent} from 'react';
+import React, { FunctionComponent } from 'react';
 import CodeBox from '../../components/codeBox';
 import Drawer from 'src/Drawer';
 import Button from 'src/Button';
@@ -6,8 +6,17 @@ import RadioGroup from 'src/RadioGroup';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import Badge from '../../components/badge';
-import {basicDrawer, drawerPlace, drawerWithTitle, drawerWithResize, drawerMultiLevel, drawerRenderDom} from './codeString';
+import {
+    basicDrawer,
+    drawerSize,
+    drawerPlace,
+    drawerWithTitle,
+    drawerWithResize,
+    drawerMultiLevel,
+    drawerRenderDom
+} from './codeString';
 import apiData from './api';
+import type { IPlacement } from 'src/Drawer/interface';
 import './index.scss';
 
 //drawer
@@ -16,7 +25,7 @@ const ParaDrawer: FunctionComponent = () => {
     const [visible, setVisible] = React.useState<boolean>(false);
     const [vTitle, setVtitle] = React.useState<boolean>(false);
     const [resizeShow, setResizeShow] = React.useState<boolean>(false);
-    const [place, setPlace] = React.useState<any>('right');
+    const [place, setPlace] = React.useState<IPlacement>('right');
     const [vDom, setVdom] = React.useState<boolean>(false);
     const [firstLevel, setFirstLevel] = React.useState(false);
     const [secondLevel, setSecondLevel] = React.useState(false);
@@ -44,7 +53,7 @@ const ParaDrawer: FunctionComponent = () => {
         setVisible(false);
     };
 
-    const onRadioChange = (val: string) => {
+    const onRadioChange = (val: IPlacement) => {
         setPlace(val);
     };
     const showFirstDrawer = () => {
@@ -65,78 +74,111 @@ const ParaDrawer: FunctionComponent = () => {
 
     return (
         <div className={'paraui-drawer-demo'}>
-            <Title name={'抽屉'} badge={<Badge content={'rc-drawer'} link={'https://www.npmjs.com/package/rc-drawer'} />}>代码演示</Title>
-            <CodeBox  components={{Button,Drawer,RadioGroup,Badge}} code={basicDrawer} title={'基础抽屉'} description={'基础抽屉，点击触发按钮抽屉从右滑出，点击遮罩区关闭。'}>
-                <Button onClick={showDrawer}>
-                    Open
-                </Button>
-                <Drawer onClose={onClose}
+            <Title
+                name={'抽屉'}
+                badge={
+                    <Badge
+                        content={'rc-drawer'}
+                        link={'https://www.npmjs.com/package/rc-drawer'}
+                    />
+                }
+            >
+                代码演示
+            </Title>
+            <CodeBox
+                components={{ Button, Drawer, RadioGroup, Badge }}
+                code={basicDrawer}
+                title={'基础抽屉'}
+                description={'基础抽屉，点击触发按钮抽屉从右滑出，点击遮罩区关闭。'}
+            >
+                <Button onClick={showDrawer}>Open</Button>
+                <Drawer
+                    onClose={onClose}
                     open={open}
                 >
-                    <section style={{padding: 24}}>
+                    <section style={{ padding: 24 }}>
                         <p>Some contents...</p>
                         <p>Some contents...</p>
                         <p>Some contents...</p>
                     </section>
                 </Drawer>
             </CodeBox>
-            <CodeBox components={{Button,Drawer,RadioGroup,Badge}}  code={drawerWithTitle} title={'标题和额外操作'}
-                description={'带有标题和额外操作的抽屉。title 属性自定义标题，extra 属性可自定义右侧操作栏。'}>
-                <Button onClick={showDrawerWithTitle}>
-                    Open
-                </Button>
-                <Drawer onClose={onCloseWithTitle}
+            <CodeBox
+                components={{ Button, Drawer, RadioGroup, Badge }}
+                code={drawerSize}
+                title={'不同尺寸'}
+                description={'预设抽屉宽度, large：1000px、 medium：630px、 small：400px。'}
+            >
+                <></>
+            </CodeBox>
+            <CodeBox
+                components={{ Button, Drawer, RadioGroup, Badge }}
+                code={drawerWithTitle}
+                title={'标题和额外操作'}
+                description={'带有标题和额外操作的抽屉。title 属性自定义标题，extra 属性可自定义右侧操作栏。'}
+            >
+                <Button onClick={showDrawerWithTitle}>Open</Button>
+                <Drawer
+                    onClose={onCloseWithTitle}
                     open={vTitle}
-                    title={'标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏'}
+                    title={
+                        '标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏'
+                    }
                     onOk={onCloseWithTitle}
                     onCancel={onCloseWithTitle}
                     destroyOnClose={true}
                     // extra={<>操作栏</>}
                 >
-                    <section style={{padding: 24}}>
+                    <section style={{ padding: 24 }}>
                         <p>Some contents...</p>
                         <p>Some contents...</p>
                         <p>Some contents...</p>
                     </section>
                 </Drawer>
             </CodeBox>
-            <CodeBox components={{Button,Drawer,RadioGroup,Badge}} code={drawerWithResize} title={'拖拽边线调整抽屉尺寸'}
-                description={'鼠标悬浮在抽屉边线时可通过拖拽调整抽屉尺寸，不保存拖拽效果。'}>
-                <Button onClick={() => setResizeShow(true)}>
-                    Open
-                </Button>
+            <CodeBox
+                components={{ Button, Drawer, RadioGroup, Badge }}
+                code={drawerWithResize}
+                title={'拖拽边线调整抽屉尺寸'}
+                description={'鼠标悬浮在抽屉边线时可通过拖拽调整抽屉尺寸，不保存拖拽效果。'}
+            >
+                <Button onClick={() => setResizeShow(true)}>Open</Button>
                 <Drawer
                     onClose={() => setResizeShow(false)}
                     open={resizeShow}
-                    title={'标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏'}
+                    title={
+                        '标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏标题超出隐藏'
+                    }
                     onOk={() => setResizeShow(false)}
                     onCancel={() => setResizeShow(false)}
                     resizable
                 >
-                    <section style={{padding: 24}}>
+                    <section style={{ padding: 24 }}>
                         <p>Some contents...</p>
                         <p>Some contents...</p>
                         <p>Some contents...</p>
                     </section>
                 </Drawer>
             </CodeBox>
-            <CodeBox components={{Button,Drawer,RadioGroup,Badge}} code={drawerRenderDom} title={'渲染在当前 DOM'}
-                description={'渲染在当前 dom 里。自定义容器，查看 getContainer。'}>
+            <CodeBox
+                components={{ Button, Drawer, RadioGroup, Badge }}
+                code={drawerRenderDom}
+                title={'渲染在当前 DOM'}
+                description={'渲染在当前 dom 里。自定义容器，查看 getContainer。'}
+            >
                 <section className="drawer-render-current-wrapper">
-                    <Button onClick={() => setVdom(true)}>
-                        Open
-                    </Button>
+                    <Button onClick={() => setVdom(true)}>Open</Button>
                     <Drawer
                         open={vDom}
                         onClose={() => setVdom(false)}
                         getContainer={false}
-                        style={{position: 'absolute'}}
+                        style={{ position: 'absolute' }}
                         destroyOnClose={true}
                         width={300}
                         onOk={onCloseWithTitle}
                         onCancel={onCloseWithTitle}
                     >
-                        <section style={{padding: 24}}>
+                        <section style={{ padding: 24 }}>
                             <p>Some contents...</p>
                             <p>Some contents...</p>
                             <p>Some contents...</p>
@@ -144,20 +186,22 @@ const ParaDrawer: FunctionComponent = () => {
                     </Drawer>
                 </section>
             </CodeBox>
-            <CodeBox components={{Button,Drawer,RadioGroup,Badge}} code={drawerMultiLevel} title={'多层抽屉'} description={'在抽屉内打开新的抽屉'}>
+            <CodeBox
+                components={{ Button, Drawer, RadioGroup, Badge }}
+                code={drawerMultiLevel}
+                title={'多层抽屉'}
+                description={'在抽屉内打开新的抽屉'}
+            >
                 <>
-                    <Button onClick={showFirstDrawer}>
-                        Open first drawer
-                    </Button>
-                    <Drawer title="First-level drawer"
+                    <Button onClick={showFirstDrawer}>Open first drawer</Button>
+                    <Drawer
+                        title="First-level drawer"
                         showExtra={false}
                         width={620}
                         onClose={onFirstClose}
                         open={firstLevel}
                     >
-                        <Button onClick={showSecondDrawer}>
-                            Open second drawer
-                        </Button>
+                        <Button onClick={showSecondDrawer}>Open second drawer</Button>
                         <Drawer
                             title="Second-level drawer"
                             width={420}
@@ -170,7 +214,12 @@ const ParaDrawer: FunctionComponent = () => {
                     </Drawer>
                 </>
             </CodeBox>
-            <CodeBox components={{Button,Drawer,RadioGroup,Badge}} code={drawerPlace} title={'自定义位置'} description={'自定义位置，点击触发按钮抽屉从相应的位置滑出，点击遮罩区关闭。'}>
+            <CodeBox
+                components={{ Button, Drawer, RadioGroup, Badge }}
+                code={drawerPlace}
+                title={'自定义位置'}
+                description={'自定义位置，点击触发按钮抽屉从相应的位置滑出，点击遮罩区关闭。'}
+            >
                 <RadioGroup
                     list={[
                         {
@@ -194,15 +243,14 @@ const ParaDrawer: FunctionComponent = () => {
                     value={place}
                 />
                 <br />
-                <Button onClick={showDrawerWithPlace}>
-                    Open
-                </Button>
-                <Drawer placement={place}
+                <Button onClick={showDrawerWithPlace}>Open</Button>
+                <Drawer
+                    placement={place}
                     onClose={onCloseWithPlace}
                     open={visible}
                     resizable
                 >
-                    <section style={{padding: 24}}>
+                    <section style={{ padding: 24 }}>
                         <p>Some contents...</p>
                         <p>Some contents...</p>
                         <p>Some contents...</p>

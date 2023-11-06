@@ -8,7 +8,7 @@ import { ButtonProps } from '../Button';
  */
 type GetContainer = string | HTMLElement | (() => HTMLElement) | false;
 type ILevelMove = number | [number, number];
-type IPlacement = 'left' | 'top' | 'right' | 'bottom';
+export type IPlacement = 'left' | 'top' | 'right' | 'bottom';
 
 export interface IOffsetStyle {
     width?: string | number;
@@ -94,5 +94,6 @@ export interface DrawerProps {
     /** 设置多层抽屉的推动行为  默认值 { distance: 100 }*/
     push?: boolean | { distance: string | number };
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     [name: string]: any;
 }
