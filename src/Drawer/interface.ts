@@ -22,10 +22,8 @@ export interface DrawerProps {
     width?: string | number;
     /** 高度 */
     height?: string | number;
-    /** 可拖拽边线调整大小 */
+    /** 可拖拽边线调整大小。请注意拖拽只可以增大抽屉尺寸，不可以减小！因为减小尺寸会失去设计时给出尺寸的意义 */
     resizable?: boolean;
-    /** 拖拽最小尺寸，抽屉方向为纵向时表示最小高度，横向时表示最小宽度，默认400 */
-    resizeMinimum?: number;
     /** 打开 */
     open?: boolean;
     /** 默认打开 */
