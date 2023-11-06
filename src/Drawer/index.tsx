@@ -23,7 +23,6 @@ export const Drawer: FC<DrawerProps> = props => {
     const {
         className,
         resizable,
-        resizeMinimum = 400,
         onClose,
         destroyOnClose = false,
         style,
@@ -51,6 +50,7 @@ export const Drawer: FC<DrawerProps> = props => {
     const isHorizontal = ['left', 'right'].includes(props.placement ?? 'right');
     const startRef = useRef(0);
     const rootEleSize = useRef<number>(0);
+    const initialContentEleSize = useRef<number>();
     const contentEleSize = useRef<number>(0);
 
     useEffect(() => {
@@ -61,11 +61,15 @@ export const Drawer: FC<DrawerProps> = props => {
             timerRef.current = null;
             window.removeEventListener('mouseup', onHandlerMouseUp);
             window.removeEventListener('mousemove', onHandlerMouseMove);
+            initialContentEleSize.current = undefined;
         };
     }, []);
 
     useEffect(() => {
         setOffsetStyle(getOffsetStyle);
+        if (!props.open) {
+            initialContentEleSize.current = undefined;
+        }
     }, [props.open, props.placement, props.width, props.height, size]);
 
     //设置drawer width、height
@@ -114,6 +118,7 @@ export const Drawer: FC<DrawerProps> = props => {
         const contentEle: HTMLDivElement = closest(e.target, contentCls) ?? rootEle.querySelector(contentCls);
         rootEleSize.current = isHorizontal ? rootEle.offsetWidth : rootEle.offsetHeight;
         contentEleSize.current = isHorizontal ? contentEle.offsetWidth : contentEle.offsetHeight;
+        initialContentEleSize.current = initialContentEleSize.current ?? contentEleSize.current;
         document.addEventListener('mousemove', onHandlerMouseMove);
         document.addEventListener('mouseup', onHandlerMouseUp);
     };
@@ -125,6 +130,7 @@ export const Drawer: FC<DrawerProps> = props => {
     };
 
     const onHandlerMouseMove = (e: MouseEvent) => {
+        const resizeMinimum = initialContentEleSize.current ?? 400;
         switch (props.placement) {
             case 'left': {
                 const newWidth = contentEleSize.current + (e.clientX - startRef.current);

@@ -140,7 +140,9 @@ const ParaDrawer: FunctionComponent = () => {
                 components={{ Button, Drawer, RadioGroup, Badge }}
                 code={drawerWithResize}
                 title={'拖拽边线调整抽屉尺寸'}
-                description={'鼠标悬浮在抽屉边线时可通过拖拽调整抽屉尺寸，不保存拖拽效果。'}
+                description={
+                    '鼠标悬浮在抽屉边线时可通过拖拽调整抽屉尺寸，不保存拖拽效果。请注意拖拽只可以增大抽屉尺寸，不可以减小！因为减小尺寸会失去设计时给出尺寸的意义。'
+                }
             >
                 <Button onClick={() => setResizeShow(true)}>Open</Button>
                 <Drawer
