@@ -3,81 +3,82 @@
 * @date 2021/11/2 下午7:00
 * @description
 */
-@import "../../Styles/theme";
+@import '../../Styles/theme';
 
 .#{$prefixCls}-confirm {
-
-  &.#{$prefixCls}-modal .#{$prefixCls}-modal-body {
-    padding: 0;
-  }
-
-  & .confirm-wrapper {
-    width: 416px;
-    outline: none;
-  }
-
-  & .confirm-content {
-    position: relative;
-    padding: 32px 32px 24px;
-
-    &-close {
-      position: absolute;
-      right: 16px;
-      top: 16px;
-      border: none;
-
-      svg {
-        font-size: $large;
-      }
+    &.#{$prefixCls}-modal .#{$prefixCls}-modal-body {
+        padding: 0;
     }
 
-    &-icon {
-      float: left;
-      margin-top: 3px;
-      color: $NF1;
-
-      svg {
-        color: inherit;
-        font-size: $small;
-      }
-
-      &--warn, &-warning {
-        color: $NF1;
-      }
-
-      &--error {
-        color: $NG1;
-      }
-
-      &--success {
-        color: $NE1;
-      }
-
-      &--info {
-        color: $NP1;
-      }
+    & .confirm-wrapper {
+        width: 416px;
+        outline: none;
     }
 
-    &-body {
-      margin: 0 16px 0 30px;
-      color: $ND1;
-      font-size: $small;
+    & .confirm-content {
+        position: relative;
+        padding: 16px;
+        border-radius: $radius-lg;
 
-      .confirm-body-title {
-        display: block;
-        margin-bottom: 8px;
-        font-weight: $bold;
-        font-size: $medium;
-      }
+        &-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            border: none;
+
+            svg {
+                font-size: $large;
+            }
+        }
+
+        &-icon {
+            float: left;
+            margin-top: 2px;
+            color: $NF1;
+
+            svg {
+                font-size: $large;
+                color: inherit;
+            }
+
+            &--warn,
+            &-warning {
+                color: $NF1;
+            }
+
+            &--error {
+                color: $NG1;
+            }
+
+            &--success {
+                color: $NE1;
+            }
+
+            &--info {
+                color: $NP1;
+            }
+        }
+
+        &-body {
+            margin: 0 16px 0 26px;
+            font-size: $small;
+            color: $NT1;
+
+            .confirm-body-title {
+                display: block;
+                margin-bottom: 10px;
+                font-size: $small;
+                font-weight: $bold;
+            }
+        }
+
+        &-actions {
+            margin-top: 12px;
+            text-align: right;
+
+            > button + button {
+                margin-left: 16px;
+            }
+        }
     }
-
-    &-actions {
-      margin-top: 24px;
-      text-align: right;
-
-      > button + button {
-        margin-left: 16px;
-      }
-    }
-  }
 }
