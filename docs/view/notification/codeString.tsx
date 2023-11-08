@@ -9,8 +9,8 @@ import Button from '@para-ui/core/Button';
 
 const openNotification = () => {
     Notification.info({
-        message: 'Notification Title',
-        description: 'This is the content of the notification.',
+        message: '这是标题',
+        description: '这是内容文案，这是内容文案这是内容文案这是内容文案',
         onClick: () => {
             console.log('Notification Clicked!');
         }
@@ -20,7 +20,7 @@ const openNotification = () => {
 return(
     <>
         <Button onClick={openNotification}>
-        Open the notification
+        通知提醒框
         </Button>
     </>
 )
@@ -32,18 +32,18 @@ import Button from '@para-ui/core/Button';
 
 const openNotificationWithIcon = (type: 'success' | 'warning' | 'error' | 'info') => {
     Notification[type]({
-        message: 'Notification Title',
-        description: 'This is the content of the notification.'
+        message: '这是标题',
+        description: '这是内容文案，这是内容文案这是内容文案这是内容文案'
     });
 };
 
 return(
     <>
         <section className={'notification-code'}>
-            <Button onClick={() => openNotificationWithIcon('success')}>Success</Button>
-            <Button onClick={() => openNotificationWithIcon('info')}>Info</Button>
-            <Button onClick={() => openNotificationWithIcon('warning')}>Warning</Button>
-            <Button onClick={() => openNotificationWithIcon('error')}>Error</Button>
+            <Button onClick={() => openNotificationWithIcon('success')}>成功</Button>
+            <Button onClick={() => openNotificationWithIcon('info')}>信息</Button>
+            <Button onClick={() => openNotificationWithIcon('warning')}>警告</Button>
+            <Button onClick={() => openNotificationWithIcon('error')}>错误</Button>
         </section>
     </>
 )
@@ -55,8 +55,8 @@ import Button from '@para-ui/core/Button';
 
 const openNotificationWithoutClose = (type: 'success' | 'warning' | 'error' | 'info') => {
     Notification[type]({
-       message:  <div style={{fontWeight: 'normal'}}>系统正在删除您选择的内容，您可到【我的批量】中查看结果。<Button style={{ height: '28px', marginLeft: '24px', position: 'absolute', top: '50%', transform: 'translate(0, -50%)' }} variant="outlined">前往查看</Button></div>,
-       style: { width: '620px', padding: '12px 20px' },
+       message:  <div style={{fontWeight: 'normal'}}>系统正在删除您选择的内容，您可到【我的批量】中查看结果。<Button style={{ height: '20px' }} variant="outlined">前往查看</Button></div>,
+       style: { width: '440px', padding: '12px 20px' },
        closeIcon: null,
        // duration: 0
    });
@@ -82,8 +82,8 @@ const openCustomNotification = () => {
         </Button>
     );
     Notification.info({
-        message: 'Notification Title',
-        description: 'This is the content of the notification.',
+        message: '这是标题',
+        description: '这是内容文案，这是内容文案这是内容文案这是内容文案',
         btn,
         key
     });
@@ -92,7 +92,7 @@ const openCustomNotification = () => {
 return(
     <>
         <Button onClick={openCustomNotification}>
-        Open the notification
+        通知提醒框
         </Button>
     </>
 )
@@ -104,8 +104,8 @@ import Button from '@para-ui/core/Button';
 
 const openCustomNotification = (placement) => {
     Notification.info({
-        message: 'Notification Title',
-        description: 'This is the content of the notification.',
+        message: '这是标题',
+        description: '这是内容文案，这是内容文案这是内容文案这是内容文案',
         placement
     });
 };
@@ -113,10 +113,10 @@ const openCustomNotification = (placement) => {
 return(
     <>
         <section className={'notification-code'}>
-            <Button onClick={() => openCustomNotification('topLeft')}>topLeft</Button>
-            <Button onClick={() => openCustomNotification('topRight')}>topRight</Button>
-            <Button onClick={() => openCustomNotification('bottomLeft')}>bottomLeft</Button>
-            <Button onClick={() => openCustomNotification('bottomRight')}>bottomRight</Button>
+            <Button onClick={() => openCustomNotification('topLeft')}>左上</Button>
+            <Button onClick={() => openCustomNotification('topRight')}>右上</Button>
+            <Button onClick={() => openCustomNotification('bottomLeft')}>左下</Button>
+            <Button onClick={() => openCustomNotification('bottomRight')}>右下</Button>
         </section>
     </>
 )
@@ -130,7 +130,7 @@ const openNotificationByKey = () => {
     const key = 'updatable';
     Notification.info({
         key,
-        message: 'Notification Title',
+        message: '这是标题',
         description: 'description.',
     });
     setTimeout(() => {
@@ -145,7 +145,7 @@ const openNotificationByKey = () => {
 return(
     <>
         <Button onClick={openNotificationByKey}>
-        Open the notification
+        通知提醒框
         </Button>
     </>
 )

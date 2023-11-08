@@ -315,10 +315,15 @@ $picker-prefix-cls: "#{$prefixCls}-picker";
       }
     }
     .#{$prefixCls}-tag {
+      background: #f7f8fa;
       width: 100%;
       padding: 0 10px;
       margin-right: 0;
       margin-bottom: 0;
+      color: $NT1;
+      &:hover{
+        color: $NP1;
+      }
     }
   }
   &-presets-left {
