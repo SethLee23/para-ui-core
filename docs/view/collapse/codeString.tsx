@@ -153,13 +153,13 @@ return(
             onChange={callback}
             expandIconPosition={expandIconPosition}
         >
-            <Panel header="This is panel header 1" key="1" extra={genExtra()}>
+            <Panel header="This is panel header 1" key="1">
                 <div>{text}</div>
             </Panel>
-            <Panel header="This is panel header 2" key="2" extra={genExtra()}>
+            <Panel header="This is panel header 2" key="2">
                 <div>{text}</div>
             </Panel>
-            <Panel header="This is panel header 3" key="3" extra={genExtra()}>
+            <Panel header="This is panel header 3" key="3">
                 <div>{text}</div>
             </Panel>
         </Collapse>

@@ -6,6 +6,7 @@
 import React, {FunctionComponent, useState, useEffect, useMemo, useRef} from 'react';
 import Button from '../Button';
 import Popover from '../Popover';
+import AutoTips from '../AutoTips';
 import Down from '@para-ui/icons/Down';
 import Right from '@para-ui/icons/Right';
 import {
@@ -327,6 +328,9 @@ const UserMenuChildren: FunctionComponent<UserMenuChildrenProps> = (props: UserM
 
     useEffect(() => {
         if (showDialog === false) setShowDialogCom(false);
+        return () => {
+            setHoverIdCom('')
+        }
     }, [showDialog]);
 
     const onMouseEnterChildCom = (item: UserListProps) => {
@@ -413,7 +417,7 @@ const UserMenuChildren: FunctionComponent<UserMenuChildrenProps> = (props: UserM
                     </span>
                 )}
                 {/* label */}
-                {item.label && <span className="label">{item.label}</span>}
+                {item.label && <span className="label"><AutoTips>{item.label}</AutoTips></span>}
                 {item.children && item.children.length > 0 && (
                     <span className="icon icon-right">
                         <Right />
@@ -508,6 +512,7 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
         if (item.children && item.children.length > 0) return;
         onClickMenu && onClickMenu(item.value, item);
         setShowDialog(false);
+        setHoverId('');
     };
 
     const onMouseEnterChild = (item: UserListProps) => {
@@ -534,9 +539,9 @@ const User: FunctionComponent<UserProps> = (props: UserProps) => {
 
         const handStyleWidth = () => {
             const styleJson: any = {};
-            /*if (posDom && posDom.current) {
-                styleJson.width = `${posDom.current.getBoundingClientRect().width}px`;
-            }*/
+            if (posDom && posDom.current) {
+                styleJson.minWidth = `${posDom.current.getBoundingClientRect().width}px`;
+            }
             return styleJson;
         };
 

@@ -146,7 +146,7 @@ return(
                 /*menuListProps={{
                     list: menu
                 }}*/
-                selectMenu={menuId}
+                //selectMenu={menuId}
                 onClickMenu={clickMenu}
                 footerProps={
                     {
@@ -279,9 +279,9 @@ return(
                                     ]
                                 }
                             ],
-                            selectValue: userSelect,
+                            //selectValue: userSelect,
                             onClick: clickUser,
-                            onClickMenu: clickUserMenu
+                            //onClickMenu: clickUserMenu
                         }
                     }
                 }

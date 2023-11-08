@@ -286,7 +286,6 @@ return(
             checkDefaultValue={checkValue}
             setCheck={changeCheck}
             disabledArr={['1key']}
-            checkRememberPage={true}
         />
         </div>
     </>
