@@ -146,10 +146,6 @@ return(
         onClick={clickBtnSize}
         data={[
             {
-                text: '小(small)',
-                value: 'small'
-            },
-            {
                 text: '中(medium)',
                 value: 'medium'
             },

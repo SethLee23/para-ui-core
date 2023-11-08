@@ -51,9 +51,10 @@
             line-height: 1;
 
             svg {
-              font-size: 16px;
+              font-size: 18px;
               color: $NT3;
-              margin-top: 2px;
+              position: relative;
+              top: 1px;
             }
           }
         }

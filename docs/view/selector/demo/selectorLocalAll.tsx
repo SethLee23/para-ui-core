@@ -366,11 +366,11 @@ const SelectorLocal: FunctionComponent = () => {
                         {
                             value: 'radio',
                             label: '单选'
-                        },
+                        }/*,
                         {
                             value: undefined,
                             label: '无'
-                        }
+                        }*/
                     ]}
                     value={selectMode}
                     exclusive

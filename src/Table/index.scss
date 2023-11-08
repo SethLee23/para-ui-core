@@ -234,7 +234,7 @@
                 background-color: $NP2;
 
                 & > svg {
-                  color: $NPT8;
+                  color: $NP1;
                 }
               }
 
@@ -245,12 +245,14 @@
 
               & > .up-svg {
                 position: relative;
-                top: 2px;
+                top: 3px;
+                transform: scale(0.8);
               }
 
               & > .down-svg {
                 position: relative;
                 top: -3px;
+                transform: scale(0.8);
               }
             }
           }
@@ -275,7 +277,7 @@
                 background-color: $NP2;
 
                 & > svg {
-                  color: $NPT8;
+                  color: $NP1;
                 }
               }
 
@@ -288,7 +290,7 @@
             &.table-header-filter-show {
               & > span {
                 & > svg {
-                  color: $NPT8;
+                  color: $NP1;
                 }
               }
             }
@@ -297,7 +299,7 @@
 
               & > span {
                 & > svg {
-                  color: $NPT8;
+                  color: $NP1;
                 }
 
                 &:after {
@@ -342,7 +344,7 @@
             & > .table-sort-svg {
               & > span {
                 & > .up-svg {
-                  color: $NPT8;
+                  color: $NP1;
                 }
               }
             }
@@ -353,7 +355,7 @@
             & > .table-sort-svg {
               & > span {
                 & > .down-svg {
-                  color: $NPT8;
+                  color: $NP1;
                 }
               }
             }
@@ -380,7 +382,7 @@
 
             &:hover {
               & > svg {
-                color: $NPT8;
+                color: $NP1;
               }
             }
           }
@@ -462,7 +464,7 @@
               transform: rotate(270deg);
 
               &:hover {
-                color: $NPT8;
+                color: $NP1;
               }
             }
 
@@ -552,7 +554,7 @@
       top: 0;
       width: 1px;
       //height: 100%;
-      background-color: $NPT8;
+      background-color: $NP1;
       z-index: 1000;
     }
   }
@@ -638,7 +640,7 @@
 
           &.show-colums-select-item-select {
             & > span {
-              color: $NPT8;
+              color: $NP1;
             }
           }
 
@@ -706,7 +708,7 @@
 
           &.filter-select-item-select {
             & > span {
-              color: $NPT8;
+              //color: $NP1;
             }
           }
         }
