@@ -132,20 +132,6 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
         return null;
     };
 
-    //tooltip title
-    const generateTooltipTitle = () => {
-        if (disabled && toolTipTitle) {
-            const svgObj = { marginRight: '4px', fontSize: '11px', color: 'inherit' };
-            return (
-                <span>
-                    <Forbid style={svgObj} />
-                    {toolTipTitle}
-                </span>
-            );
-        }
-        return toolTipTitle;
-    };
-
     //按钮
     const renderButton = () => {
         if (isLinkBtn) {
@@ -185,7 +171,8 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
             arrow={false}
             placement={'bottomLeft'}
             {...TooltipProps}
-            title={generateTooltipTitle()}
+            disabled={disabled}
+            title={toolTipTitle}
         >
             <span className={`${$prefixCls}-button--disabled`}>{renderButton()}</span>
         </Tooltip>
@@ -226,20 +213,6 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
             isLinkBtn && `${$prefixCls}-button-link`,
             isLinkBtn && disabled && `${$prefixCls}-button-link-disabled`
         );
-    };
-
-    //tooltip title
-    const generateTooltipTitle = () => {
-        if (disabled && toolTipTitle) {
-            const svgObj = { marginRight: '4px', fontSize: '11px', color: 'inherit' };
-            return (
-                <span>
-                    <Forbid style={svgObj} />
-                    {toolTipTitle}
-                </span>
-            );
-        }
-        return toolTipTitle;
     };
 
     //渲染图标
@@ -292,7 +265,8 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
             arrow={false}
             placement={'bottomLeft'}
             {...TooltipProps}
-            title={generateTooltipTitle()}
+            disabled={disabled}
+            title={toolTipTitle}
         >
             {disabled ? (
                 <span className={`${$prefixCls}-button--disabled`}>{renderIconButton()}</span>

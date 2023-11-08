@@ -18,7 +18,7 @@ return (
         />
         <TimePicker
         label={"必填"}
-        labelTooltip={{ tooltip: "帮助提示", tooltipType: "line" }}
+        labelTooltip={{ tooltip: "帮助提示" }}
         />
     </section>
   </>
@@ -45,7 +45,6 @@ return (
   <>
    <section className={'timePicker-code'}>
         <TimePicker use12Hours onChange={onChange} />
-        <TimePicker use12Hours format="h:mm:ss A" onChange={onChange} />
         <TimePicker use12Hours format="h:mm a" onChange={onChange} />
     </section>
   </>
