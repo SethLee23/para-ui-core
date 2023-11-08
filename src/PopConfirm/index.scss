@@ -31,10 +31,10 @@
 
       &-icon {
         position: absolute;
-        top: 2px;
+        top: 1px;
         color: $NF1;
         line-height: 0;
-        font-size: $medium;
+        font-size: $large;
 
         svg {
           color: inherit;
@@ -55,12 +55,20 @@
 
       &-content {
         font-weight: $normal;
-        margin-top: 10px;
+        margin-top: 8px;
+
+        &.without-title {
+          margin-top: 0;
+        }
       }
 
       &-description {
         margin-top: 4px;
         color: $NT2;
+
+        &.without-title-or-content {
+          margin-top: 0;
+        }
       }
     }
 

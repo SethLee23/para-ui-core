@@ -79,6 +79,7 @@ export interface PopConfirmProps {
     /** 浮层渲染容器，默认body */
     getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     [name: string]: any;
 }
 
@@ -105,7 +106,7 @@ export const PopConfirm: FC<PopConfirmProps> = (props: PopConfirmProps) => {
         onCancel,
         okButtonProps,
         cancelButtonProps,
-        placement = 'bottom',
+        placement = 'top-start',
         className,
         overlayClassName,
         style,
@@ -125,6 +126,7 @@ export const PopConfirm: FC<PopConfirmProps> = (props: PopConfirmProps) => {
     } = props;
 
     const intl = useFormatMessage('PopConfirm', localeJson);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const wrapRef = useRef<any>();
     const getPopupContainer = usePopupContainer(wrapRef, customizeContainer);
 
@@ -229,8 +231,21 @@ export const PopConfirm: FC<PopConfirmProps> = (props: PopConfirmProps) => {
                     <span className={'popconfirm-message-icon'}>{icon || iconMapping[type]}</span>
                     <div className={'popconfirm-message-body'}>
                         {title && <div className="popconfirm-message-title">{title}</div>}
-                        {content && <div className="popconfirm-message-content">{content}</div>}
-                        {description && <div className="popconfirm-message-description">{description}</div>}
+                        {content && (
+                            <div className={clsx('popconfirm-message-content', title ? '' : 'without-title')}>
+                                {content}
+                            </div>
+                        )}
+                        {description && (
+                            <div
+                                className={clsx(
+                                    'popconfirm-message-description',
+                                    title || content ? '' : 'without-title-or-content'
+                                )}
+                            >
+                                {description}
+                            </div>
+                        )}
                     </div>
                 </div>
                 <div className={'popconfirm-btns'}>{actions ?? btns}</div>
