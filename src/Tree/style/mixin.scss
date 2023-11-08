@@ -2,7 +2,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  color: $ND1;
+  color: $NT1;
   font-size: $small;
   font-variant: tabular-nums;
   line-height: 1.5715;
@@ -124,12 +124,11 @@
     cursor: not-allowed;
     border-color: $NA1;
 
-    .#{$checkbox-inner-prefix-cls}  {
-
-      border-color: $NA1 !important;
-    }
-
     &.#{$checkbox-prefix-cls}-checked {
+      .#{$checkbox-inner-prefix-cls}  {
+        background-color: $NA2;
+        border: none !important;
+      }
       &:hover {
         .#{$checkbox-inner-prefix-cls} {
           border-color: $NA1;

@@ -275,7 +275,7 @@ const treeData = [
 ];
 
 const [showLine, setShowLine] = React.useState<boolean | { showLeafIcon: boolean }>(true);
-const [showIcon, setShowIcon] = React.useState<boolean>(false);
+const [showIcon, setShowIcon] = React.useState<boolean>(true);
 const [showLeafIcon, setShowLeafIcon] = React.useState<boolean>(true);
 
 

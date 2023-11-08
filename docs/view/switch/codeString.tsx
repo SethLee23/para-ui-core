@@ -124,7 +124,9 @@ import Switch from '@para-ui/core/Switch';
 
 return(
     <>
-        <Switch disabled={true} disabledTooltip={{title:'disabled'}}/>
+        <Switch disabled={true} disabledTooltip={{title:'禁用原因'}}/>
+        <br/>
+        <Switch disabled={true} defaultChecked disabledTooltip={{title:'禁用原因'}}/>
     </>
 )
 `;
