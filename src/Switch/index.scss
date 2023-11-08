@@ -183,6 +183,21 @@
   }
 }
 
+
+.#{$prefixCls}-switch-disabled {
+  &::before {
+    background-color: rgba(225,229,236,1);
+  }
+
+  &.#{$rcPrefixCls}-switch-checked  {
+    &::before {
+      background-color: rgba(151,178,242,1);
+    }
+
+  }
+}
+
+
 .#{$rcPrefixCls}-label-box {
   display: flex;
   align-items: center;
@@ -240,7 +255,6 @@
 }
 
 .#{$rcPrefixCls}-switch-disabled {
-  width: 4px;
   & > div:nth-child(1){
     &::before {
       transition: all 2s ease-in-out;
