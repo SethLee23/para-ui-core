@@ -11,7 +11,7 @@ const FormRadioGroup: FC<FormRadioGroupProps> = props => {
     /**
      * 选中的值
      */
-    const [selectValue, setSelectValue] = React.useState<string>(defaultValue || '');
+    const [selectValue, setSelectValue] = React.useState<string>(defaultValue === undefined ? "" : defaultValue);
     /**
      * 选中值改变
      */
