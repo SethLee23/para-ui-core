@@ -3,9 +3,8 @@ import ReactDOM from 'react-dom';
 import Modal from '../index';
 import CloseIcon from '@para-ui/icons/Close';
 import SuccessOutlined from '@para-ui/icons/CheckCircleF';
-import ErrorOutlined from '@para-ui/icons/CloseCircleF';
-import InfoOutlined from '@para-ui/icons/WarningCircle';
 import WarningCircleF from '@para-ui/icons/WarningCircleF';
+import CloseCircleF from '@para-ui/icons/CloseCircleF';
 import clsx from 'clsx';
 import Button, { ButtonProps } from '../../Button';
 import { UUID } from '@paraview/lib';
@@ -68,8 +67,8 @@ const iconMap: Record<ConfirmType, ReactNode> = {
     success: <SuccessOutlined />,
     warn: <WarningCircleF />,
     warning: <WarningCircleF />,
-    error: <ErrorOutlined />,
-    info: <InfoOutlined />
+    error: <CloseCircleF />,
+    info: <WarningCircleF />
 };
 
 //confirm modal
@@ -143,6 +142,7 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = props => {
 
     return (
         <Modal
+            bodyStyle={{ minHeight: 'auto' }}
             {...restProps}
             onOk={handleOk}
             onCancel={handleCancel}

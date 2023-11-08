@@ -3,292 +3,285 @@
 * @date 2022/6/13 下午6:54
 * @description
 */
-@import "../Styles/theme";
+@import '../Styles/theme';
 
 .#{$prefixCls}-modal-close {
-  color: $NT2;
+    color: $NT2;
 }
 .#{$prefixCls}-modal {
-  color: $ND1;
-  font-size: $small;
-  line-height: 1.5715;
-  pointer-events: none;
-  position: relative;
-  top: 100px;
-  width: auto;
-  max-width: calc(100vw - 32px);
-  margin: 0 auto;
-  padding-bottom: 24px;
-
-  &.#{$prefixCls}-modal-sm {
-    .#{$prefixCls}-modal-content {
-      width: 430px;
-      max-height: 250px;
-    }
-  }
-
-  &.#{$prefixCls}-modal-md {
-    .#{$prefixCls}-modal-content {
-      width: 486px;
-      max-height: 610px;
-    }
-  }
-
-  &.#{$prefixCls}-modal-lg {
-    .#{$prefixCls}-modal-content {
-      width: 948px;
-      max-height: 610px;
-    }
-  }
-
-  &.#{$prefixCls}-modal-fullscreen {
-    max-width: 100%;
-    width: 100%;
-    height: 100%;
-  }
-
-  &.#{$prefixCls}-modal-zoom-enter,
-  &.#{$prefixCls}-modal-zoom-appear {
-    transform: none;
-    opacity: 0;
-    animation-duration: 0.3s;
-    user-select: none;
-  }
-
-  &-mask {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 1500;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.45);
-  }
-
-  &-mask-hidden {
-    display: none;
-  }
-
-  &-wrap {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    overflow: auto;
-    outline: 0;
-    z-index: 1500;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  & .#{$prefixCls}-modal-content {
-    display: flex;
-    height: 100%;
-    flex-direction: column;
     position: relative;
-    border-radius: $radius;
-    background-color: white;
-    pointer-events: auto;
-    overflow-y: auto;
-  }
-
-  // 无遮罩
-  &.#{$prefixCls}-modal-without-mask {
-    .#{$prefixCls}-modal-content{
-      box-shadow: 0 2px 8px 0 $NA2;
-    }
-  }
-
-  & .#{$prefixCls}-modal-title {
-    position: relative;
-    height: 50px;
-    padding: 15px 20px;
+    top: 100px;
+    width: auto;
+    max-width: calc(100vw - 32px);
+    padding-bottom: 24px;
+    margin: 0 auto;
     font-size: $small;
+    line-height: 1.5715;
     color: $NT1;
-    font-weight: $bold;
-    line-height: 20px;
-    overflow-wrap: break-word;
+    pointer-events: none;
 
-    .#{$prefixCls}-modal-close {
-      position: absolute;
-      top: 11px;
-      right: 15px;
-      z-index: 10;
-      border: 0;
-
-      .#{$prefixCls}-modal-close-icon {
-        font-size: 18px;
-      }
+    &.#{$prefixCls}-modal-sm {
+        .#{$prefixCls}-modal-content {
+            width: 430px;
+            max-height: 250px;
+        }
     }
 
-    .#{$prefixCls}-modal-title-text {
-      width: calc(100% - 28px);
+    &.#{$prefixCls}-modal-md {
+        .#{$prefixCls}-modal-content {
+            width: 486px;
+            max-height: 610px;
+        }
     }
-  }
 
-  & .#{$prefixCls}-modal-body {
-    flex: auto;
-    padding: 0 20px;
-    overflow-y: auto;
-    overflow-wrap: break-word;
-  }
-
-  & .#{$prefixCls}-modal-footer {
-    height: 72px;
-    padding: 0 20px;
-    text-align: right;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-
-    > button + button {
-      margin-left: 16px;
+    &.#{$prefixCls}-modal-lg {
+        .#{$prefixCls}-modal-content {
+            width: 948px;
+            max-height: 610px;
+        }
     }
-  }
 
-  &-open {
-    overflow: hidden;
-  }
-
-  &-centered {
-    text-align: center;
-  }
-
-  &-centered::before {
-    display: inline-block;
-    width: 0;
-    height: 100%;
-    vertical-align: middle;
-    content: '';
-  }
-
-  &-centered & {
-    top: 0;
-    display: inline-block;
-    padding-bottom: 0;
-    text-align: left;
-    vertical-align: middle;
-  }
-
-  @media (max-width: 767px) {
-    .#{$prefixCls}-modal {
-      max-width: calc(100vw - 16px);
-      margin: 8px auto;
+    &.#{$prefixCls}-modal-fullscreen {
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
     }
-    .#{$prefixCls}-modal-centered .#{$prefixCls}-modal {
-      flex: 1;
+
+    &.#{$prefixCls}-modal-zoom-enter,
+    &.#{$prefixCls}-modal-zoom-appear {
+        user-select: none;
+        opacity: 0;
+        transform: none;
+        animation-duration: 0.3s;
     }
-  }
+
+    &-mask {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1500;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.45);
+    }
+
+    &-mask-hidden {
+        display: none;
+    }
+
+    &-wrap {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1500;
+        overflow: auto;
+        outline: 0;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    & .#{$prefixCls}-modal-content {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        overflow-y: auto;
+        pointer-events: auto;
+        background-color: white;
+        border-radius: $radius;
+    }
+
+    // 无遮罩
+    &.#{$prefixCls}-modal-without-mask {
+        .#{$prefixCls}-modal-content {
+            box-shadow: 0 2px 8px 0 $NA2;
+        }
+    }
+
+    & .#{$prefixCls}-modal-title {
+        position: relative;
+        height: 50px;
+        padding: 15px 20px;
+        font-size: $small;
+        font-weight: $bold;
+        line-height: 20px;
+        color: $NT1;
+        overflow-wrap: break-word;
+
+        .#{$prefixCls}-modal-close {
+            position: absolute;
+            top: 11px;
+            right: 15px;
+            z-index: 10;
+            border: 0;
+
+            .#{$prefixCls}-modal-close-icon {
+                font-size: 18px;
+            }
+        }
+
+        .#{$prefixCls}-modal-title-text {
+            width: calc(100% - 28px);
+        }
+    }
+
+    & .#{$prefixCls}-modal-body {
+        flex: auto;
+        padding: 0 20px;
+        overflow-y: auto;
+        overflow-wrap: break-word;
+    }
+
+    & .#{$prefixCls}-modal-footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        height: 72px;
+        padding: 0 20px;
+        text-align: right;
+
+        > button + button {
+            margin-left: 16px;
+        }
+    }
+
+    &-open {
+        overflow: hidden;
+    }
+
+    &-centered {
+        text-align: center;
+    }
+
+    &-centered::before {
+        display: inline-block;
+        width: 0;
+        height: 100%;
+        vertical-align: middle;
+        content: '';
+    }
+
+    &-centered & {
+        top: 0;
+        display: inline-block;
+        padding-bottom: 0;
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    @media (max-width: 767px) {
+        .#{$prefixCls}-modal {
+            max-width: calc(100vw - 16px);
+            margin: 8px auto;
+        }
+        .#{$prefixCls}-modal-centered .#{$prefixCls}-modal {
+            flex: 1;
+        }
+    }
 }
 
 .#{$prefixCls}-modal-zoom-enter,
 .#{$prefixCls}-modal-zoom-appear {
-  animation-duration: 0.2s;
-  animation-fill-mode: both;
-  animation-play-state: paused;
-  transform: scale(0);
-  opacity: 0;
-  animation-timing-function: cubic-bezier(0.08, 0.82, 0.17, 1);
+    opacity: 0;
+    transform: scale(0);
+    animation-duration: 0.2s;
+    animation-play-state: paused;
+    animation-timing-function: cubic-bezier(0.08, 0.82, 0.17, 1);
+    animation-fill-mode: both;
 }
 
 .#{$prefixCls}-modal-zoom-leave {
-  animation-duration: 0.2s;
-  animation-fill-mode: both;
-  animation-play-state: paused;
+    animation-duration: 0.2s;
+    animation-fill-mode: both;
+    animation-play-state: paused;
+    animation-timing-function: cubic-bezier(0.78, 0.14, 0.15, 0.86);
 }
 
 .#{$prefixCls}-modal-zoom-enter.#{$prefixCls}-modal-zoom-enter-active,
 .#{$prefixCls}-modal-zoom-appear.#{$prefixCls}-modal-zoom-appear-active {
-  animation-name: #{$prefixCls}ModalZoomIn;
-  animation-play-state: running;
+    animation-name: #{$prefixCls}ModalZoomIn;
+    animation-play-state: running;
 }
 
 .#{$prefixCls}-modal-zoom-leave.#{$prefixCls}-modal-zoom-leave-active {
-  animation-name: #{$prefixCls}ModalZoomOut;
-  animation-play-state: running;
-  pointer-events: none;
+    pointer-events: none;
+    animation-name: #{$prefixCls}ModalZoomOut;
+    animation-play-state: running;
 }
 
 .#{$prefixCls}-modal-zoom-enter-prepare,
 .#{$prefixCls}-modal-zoom-appear-prepare {
-  transform: none;
+    transform: none;
 }
-
-.#{$prefixCls}-modal-zoom-leave {
-  animation-timing-function: cubic-bezier(0.78, 0.14, 0.15, 0.86);
-}
-
 .#{$prefixCls}-modal-fade-enter,
 .#{$prefixCls}-modal-fade-appear {
-  animation-duration: 0.2s;
-  animation-fill-mode: both;
-  animation-play-state: paused;
+    opacity: 0;
+    animation-duration: 0.2s;
+    animation-play-state: paused;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
 }
 
 .#{$prefixCls}-modal-fade-leave {
-  animation-duration: 0.2s;
-  animation-fill-mode: both;
-  animation-play-state: paused;
+    animation-duration: 0.2s;
+    animation-fill-mode: both;
+    animation-play-state: paused;
+    animation-timing-function: linear;
 }
 
 .#{$prefixCls}-modal-fade-enter.#{$prefixCls}-modal-fade-enter-active,
 .#{$prefixCls}-modal-fade-appear.#{$prefixCls}-modal-fade-appear-active {
-  animation-name: #{$prefixCls}ModalFadeIn;
-  animation-play-state: running;
+    animation-name: #{$prefixCls}ModalFadeIn;
+    animation-play-state: running;
 }
 
 .#{$prefixCls}-modal-fade-leave.#{$prefixCls}-modal-fade-leave-active {
-  animation-name: #{$prefixCls}ModalFadeOut;
-  animation-play-state: running;
-  pointer-events: none;
-}
-
-.#{$prefixCls}-modal-fade-enter,
-.#{$prefixCls}-modal-fade-appear {
-  opacity: 0;
-  animation-timing-function: linear;
-}
-
-.#{$prefixCls}-modal-fade-leave {
-  animation-timing-function: linear;
+    pointer-events: none;
+    animation-name: #{$prefixCls}ModalFadeOut;
+    animation-play-state: running;
 }
 
 @keyframes #{$prefixCls}ModalZoomIn {
-  0% {
-    transform: scale(0.2);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
+    0% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 @keyframes #{$prefixCls}ModalZoomOut {
-  0% {
-    transform: scale(1);
-  }
-  100% {
-    transform: scale(0.2);
-    opacity: 0;
-  }
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
 }
 
 @keyframes #{$prefixCls}ModalFadeIn {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
 }
 
 @keyframes #{$prefixCls}ModalFadeOut {
-  0% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
 }
