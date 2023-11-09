@@ -397,6 +397,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '林海东',
             newCom: true
         },
+        /*{
+            label: 'Descriptions 描述文本+描述列表',
+            type: 'router',
+            path: '/dataDisplay/Descriptions',
+            component: lazy(() => import('../view/descriptions')),
+            author: '林海东',
+            newCom: true
+        },*/
         // 反馈
         {label: '反馈', type: 'level', path: '/feedback',},
         {

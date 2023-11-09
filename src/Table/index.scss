@@ -605,7 +605,7 @@
 // 表头显示列
 .#{$prefixCls}-table-show-colums-popover {
   & > .#{$rcPrefixCls}-popover-content {
-    width: 290px;
+    min-width: 200px;
 
     & .show-colums-select {
       & > .show-colums-select-box {
@@ -618,20 +618,21 @@
           line-height: $dropdownItemHeight;
           cursor: pointer;
           display: flex;
-          padding: 0 4px;
+          padding: 0 10px;
 
           & > label {
-            width: 32px;
+            //width: 32px;
             display: flex;
             justify-content: center;
             align-items: center;
           }
 
           & > span {
+            padding-left: 8px;
             color: $NT1;
             font-size: $small;
             display: inline-block;
-            width: calc(100% - 32px);
+            width: calc(100% - 14px);
           }
 
           &:hover {
@@ -666,6 +667,7 @@
         & > button {
           width: 100%;
           height: 100%;
+          margin: 0;
         }
       }
     }
@@ -686,20 +688,21 @@
           line-height: $dropdownItemHeight;
           cursor: pointer;
           display: flex;
-          padding: 0 4px;
+          padding: 0 10px;
 
           & > label {
-            width: 32px;
+            //width: 32px;
             display: flex;
             justify-content: center;
             align-items: center;
           }
 
           & > span {
+            padding-left: 8px;
             color: $NT1;
             font-size: $small;
             display: inline-block;
-            width: calc(100% - 32px);
+            width: calc(100% - 14px);
           }
 
           &:hover {
@@ -735,7 +738,7 @@
 
   &.#{$prefixCls}-filter-popover-default {
     & > .#{$rcPrefixCls}-popover-content {
-      width: 290px;
+      min-width: 200px;
     }
   }
 }
