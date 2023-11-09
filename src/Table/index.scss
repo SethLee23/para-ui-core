@@ -234,7 +234,7 @@
                 background-color: $NP2;
 
                 & > svg {
-                  color: $NPT8;
+                  color: $NP1;
                 }
               }
 
@@ -245,12 +245,14 @@
 
               & > .up-svg {
                 position: relative;
-                top: 2px;
+                top: 3px;
+                transform: scale(0.8);
               }
 
               & > .down-svg {
                 position: relative;
                 top: -3px;
+                transform: scale(0.8);
               }
             }
           }
@@ -275,7 +277,7 @@
                 background-color: $NP2;
 
                 & > svg {
-                  color: $NPT8;
+                  color: $NP1;
                 }
               }
 
@@ -288,7 +290,7 @@
             &.table-header-filter-show {
               & > span {
                 & > svg {
-                  color: $NPT8;
+                  color: $NP1;
                 }
               }
             }
@@ -297,7 +299,7 @@
 
               & > span {
                 & > svg {
-                  color: $NPT8;
+                  color: $NP1;
                 }
 
                 &:after {
@@ -342,7 +344,7 @@
             & > .table-sort-svg {
               & > span {
                 & > .up-svg {
-                  color: $NPT8;
+                  color: $NP1;
                 }
               }
             }
@@ -353,7 +355,7 @@
             & > .table-sort-svg {
               & > span {
                 & > .down-svg {
-                  color: $NPT8;
+                  color: $NP1;
                 }
               }
             }
@@ -380,7 +382,7 @@
 
             &:hover {
               & > svg {
-                color: $NPT8;
+                color: $NP1;
               }
             }
           }
@@ -394,7 +396,7 @@
           tr {
             th:first-child {
               & .table-header-box {
-                padding-left: 16px;
+                padding-left: 20px;
               }
             }
           }
@@ -432,10 +434,13 @@
 
         tr {
           //height: 48px;
-
           td {
             background-color: white;
             color: $NT1;
+
+            &.table-operate {
+              padding-right: 16px;
+            }
           }
 
           &:nth-of-type(2n) {
@@ -456,15 +461,15 @@
               cursor: pointer;
               font-size: 18px;
               color: $NT2;
+              transform: rotate(270deg);
 
               &:hover {
-                color: $NPT8;
+                color: $NP1;
               }
             }
 
             & > .expand {
-              transform: rotate(180deg);
-              color: $NPT8;
+              transform: rotate(360deg);
             }
           }
         }
@@ -491,7 +496,7 @@
         &.table-body-no-btn {
           tr {
             td:first-child {
-              padding-left: 16px;
+              padding-left: 20px;
             }
 
             &.more-table-row {
@@ -549,7 +554,7 @@
       top: 0;
       width: 1px;
       //height: 100%;
-      background-color: $NPT8;
+      background-color: $NP1;
       z-index: 1000;
     }
   }
@@ -565,7 +570,7 @@
       display: flex;
       height: 32px;
       align-items: center;
-      color: $NT2;
+      color: $NT1;
       line-height: 32px;
       padding-left: 16px;
 
@@ -577,7 +582,7 @@
         width: 1px;
         height: 12px;
         background-color: $NA1;
-        margin: 0 12px;
+        margin: 0 10px;
       }
 
       .check-number {
@@ -592,7 +597,7 @@
     }
 
     .refresh-btn {
-      margin-left: 16px;
+      margin-left: 20px;
     }
   }
 }
@@ -600,7 +605,7 @@
 // 表头显示列
 .#{$prefixCls}-table-show-colums-popover {
   & > .#{$rcPrefixCls}-popover-content {
-    width: 290px;
+    min-width: 200px;
 
     & .show-colums-select {
       & > .show-colums-select-box {
@@ -613,20 +618,21 @@
           line-height: $dropdownItemHeight;
           cursor: pointer;
           display: flex;
-          padding: 0 4px;
+          padding: 0 10px;
 
           & > label {
-            width: 32px;
+            //width: 32px;
             display: flex;
             justify-content: center;
             align-items: center;
           }
 
           & > span {
+            padding-left: 8px;
             color: $NT1;
             font-size: $small;
             display: inline-block;
-            width: calc(100% - 32px);
+            width: calc(100% - 14px);
           }
 
           &:hover {
@@ -635,7 +641,7 @@
 
           &.show-colums-select-item-select {
             & > span {
-              color: $NPT8;
+              color: $NP1;
             }
           }
 
@@ -661,6 +667,7 @@
         & > button {
           width: 100%;
           height: 100%;
+          margin: 0;
         }
       }
     }
@@ -681,20 +688,21 @@
           line-height: $dropdownItemHeight;
           cursor: pointer;
           display: flex;
-          padding: 0 4px;
+          padding: 0 10px;
 
           & > label {
-            width: 32px;
+            //width: 32px;
             display: flex;
             justify-content: center;
             align-items: center;
           }
 
           & > span {
+            padding-left: 8px;
             color: $NT1;
             font-size: $small;
             display: inline-block;
-            width: calc(100% - 32px);
+            width: calc(100% - 14px);
           }
 
           &:hover {
@@ -703,7 +711,7 @@
 
           &.filter-select-item-select {
             & > span {
-              color: $NPT8;
+              //color: $NP1;
             }
           }
         }
@@ -717,6 +725,7 @@
         & > button {
           width: 50%;
           height: 100%;
+          margin: 0;
         }
       }
 
@@ -729,7 +738,7 @@
 
   &.#{$prefixCls}-filter-popover-default {
     & > .#{$rcPrefixCls}-popover-content {
-      width: 290px;
+      min-width: 200px;
     }
   }
 }

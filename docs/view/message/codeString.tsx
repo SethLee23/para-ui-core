@@ -4,11 +4,11 @@ import Button from "@para-ui/core/Button";
 /**
  * 消息提示
  * @param type 消息类型
- * @param duration 自动关闭的延时，默认2s
+ * @param duration 自动关闭的延时，默认5s
  */
 const showMsg =
   (type: "success" | "warn" | "error" | "info", duration?: number) => () => {
-    Message[type]("this is a message", duration);
+    Message[type]("这是内容文案", duration);
   };
 
 return (
@@ -38,7 +38,7 @@ import Button from "@para-ui/core/Button";
  */
 const showMsg =
   (type: "success" | "warn" | "error" | "info", duration: number) => () => {
-    Message[type]("this is a message", duration);
+    Message[type]("这是内容文案", duration);
   };
 
 return (
@@ -65,8 +65,8 @@ import Button from "@para-ui/core/Button";
 const showMsgByConfig = (type: "success" | "warn" | "error" | "info") => () => {
   //config更多属性详见api
   Message[type]({
-    text: "this is a message",
-    desc: "this is a description",
+    text: "这是标题",
+    desc: "这是内容文案，这是内容文案这是内容文案这是内容文案",
     close: true,
   });
 };

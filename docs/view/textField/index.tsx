@@ -140,7 +140,7 @@ const ParaTextField: FunctionComponent = () => {
       <CodeBox
         components={{ TextField, Users, useState }}
         code={addonTextField}
-        title={"前置/后置标签"}
+        title={"前/后图标"}
         description={"用于配置一些固定组合。"}
       >
         <TextField

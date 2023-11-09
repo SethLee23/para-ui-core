@@ -298,7 +298,6 @@ export const Transfer = (props: TransferProps) => {
             <div className="moveBtn">
                 <Button.IconButton
                     className={'btn btn-right'}
-                    variant={'outlined'}
                     disabled={leftCount.length <= 0}
                     toolTipTitle={leftCount.length <= 0 ? intl({ id: 'rightBtnTips' }) : ''}
                     TooltipProps={{
@@ -328,7 +327,6 @@ export const Transfer = (props: TransferProps) => {
                 </Button.IconButton>
                 <Button.IconButton
                     className={'btn btn-left'}
-                    variant={'outlined'}
                     disabled={rightCount.length <= 0 || rightData[rightData.length - 1]?.checked || animationsLock}
                     toolTipTitle={
                         rightCount.length <= 0 || rightData[rightData.length - 1]?.checked
@@ -347,7 +345,6 @@ export const Transfer = (props: TransferProps) => {
                 </Button.IconButton>
                 <Button.IconButton
                     className={'btn btn-left'}
-                    variant={'outlined'}
                     disabled={rightCount.length <= 0}
                     toolTipTitle={rightCount.length <= 0 ? intl({ id: 'leftBtnTips' }) : ''}
                     TooltipProps={{

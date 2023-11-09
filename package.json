@@ -1,7 +1,7 @@
 {
   "name": "@para-ui/core",
   "private": false,
-  "version": "4.0.0-rc.1",
+  "version": "4.0.0-rc.2",
   "main": "./index.js",
   "typings": "./index.d.ts",
   "description": "Powered by Para FED",
@@ -16,7 +16,7 @@
     "build:umd": "webpack --config=./config/webpack.umd.config.js",
     "npm:publish": "./publish.sh",
     "test": "jest",
-    "test:hnj": "jest __tests__/component/Tree/OperateBar.test.tsx",
+    "test:hnj": "jest __tests__/component/Switch/switch.test.tsx",
     "coverage": "jest --coverage",
     "lint:script": "git diff  --name-only --diff-filter=d | grep -E '(.ts$|.tsx$|.jsx$)' | xargs eslint --fix",
     "lint:style": "git diff  --name-only --diff-filter=d | grep -E '(.css$|.scss$)' | xargs stylelint --fix",

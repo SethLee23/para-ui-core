@@ -121,7 +121,7 @@
 
   &.#{$rcPrefixCls}-tabs > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add:hover,
   &.#{$rcPrefixCls}-tabs > div > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add:hover {
-    color: $NPT8;
+    color: $NP1;
     border: 1px solid $NPT8;
   }
 
@@ -154,7 +154,7 @@
     cursor: pointer;
 
     &:hover {
-      color: $NPT8;
+      color: $NP1;
     }
   }
 
@@ -198,7 +198,7 @@
     transition: all 0.3s;
 
     &:hover {
-      color: $NPT8;
+      color: $NP1;
     }
 
     svg {
@@ -261,7 +261,8 @@
 
   //editable line
   &.#{$prefixCls}-tabs-editable-line,
-  &.#{$prefixCls}-tabs-track {
+  &.#{$prefixCls}-tabs-track,
+  &.#{$prefixCls}-tabs-card-container {
     .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-nav-add {
       min-width: initial;
       display: inline-flex;
@@ -346,7 +347,7 @@
       border-radius: $radius;
     }
   }
-  &.component-tabs.#{$prefixCls}-tabs-track > .component-tabs-nav .component-tabs-nav-more, {
+  &.component-tabs.#{$prefixCls}-tabs-track > .component-tabs-nav .component-tabs-nav-more {
     background-color: $NA3;
     border-radius: 0 $radius $radius 0;
   }

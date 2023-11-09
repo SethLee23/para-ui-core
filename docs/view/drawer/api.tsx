@@ -3,7 +3,7 @@
  * @date 2022/2/10 下午4:38
  * @description drawer api
  */
-import {RowsData} from '../../components/apiTable';
+import { RowsData } from '../../components/apiTable';
 
 const apiData: RowsData = [
     {
@@ -35,7 +35,7 @@ const apiData: RowsData = [
     {
         name: 'footer',
         desc: '抽屉底部区域',
-        type: 'React.ReactNode',
+        type: 'React.ReactNode'
     },
     {
         name: 'style',
@@ -103,14 +103,8 @@ const apiData: RowsData = [
     },
     {
         name: 'resizable',
-        desc: '可拖拽边线调整大小',
-        type: 'boolean',
-    },
-    {
-        name: 'resizeMinimum',
-        desc: '拖拽最小尺寸，抽屉方向为纵向时表示最小高度，横向时表示最小宽度',
-        type: 'number',
-        default: '400'
+        desc: '可拖拽边线调整大小。请注意拖拽只可以增大抽屉尺寸，不可以减小！因为减小尺寸会失去设计时给出尺寸的意义',
+        type: 'boolean'
     },
     {
         name: 'keyboard',

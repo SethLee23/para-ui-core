@@ -3,7 +3,7 @@
  * @date 2022/5/5 3:13 PM
  * @description 表格
  */
-import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from 'react';
+import React, {FunctionComponent, useEffect, useMemo, useRef, useState} from 'react';
 import {
     Anyjson,
     HeadDataConfigProps,
@@ -17,7 +17,7 @@ import {
     SetLocalStorageProps,
     TableProps
 } from './interface';
-import { ArrayToObject, Cancel, DeepClone, GetBrowserClass } from '@paraview/lib';
+import {ArrayToObject, Cancel, DeepClone, GetBrowserClass} from '@paraview/lib';
 import {
     getLocalStorageSelectHead,
     getStringInNumber,
@@ -32,10 +32,10 @@ import TableContainer from './tableContainer';
 import TableElement from './tableElement';
 import Loading from '../Loading';
 import useGlobalProps from '../Hooks/useGlobalProps';
-import { $prefixCls } from '../GlobalContext/constant';
+import {$prefixCls} from '../GlobalContext/constant';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
-import { DragResultProps } from './thElement';
+import {DragResultProps} from './thElement';
 import './index.scss';
 
 // 常量配置
@@ -178,7 +178,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const [originalHead, setOriginalHead] = useState<any>({}); // 接口原数据表头json
     const [showHeadList, setShowHeadList] = useState<HeadDataProps[]>([]); // 显示列下拉值 所有头部的配置
     const [headDataCom, setHeadDataCom] = useState<HeadDataProps[]>([]); // 表格当前显示列 集合本地数据
-    const [selectFilterCom, setSelectFilterCom] = useState<any>({ ...defaultFilterValue }); // 过滤值
+    const [selectFilterCom, setSelectFilterCom] = useState<any>({...defaultFilterValue}); // 过滤值
     const [loadState, setLoadState] = useState<boolean>(true); // 加载进度条状态
     const [loadMoreUrl, setLoadMoreUrl] = useState<boolean>(false);
     const [reqId] = useState<string>(Math.random().toString());
@@ -322,20 +322,20 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 }
                 if (constData.current.search) {
                     if (typeof constData.current.search === 'object') {
-                        postBody = { ...postBody, ...constData.current.search };
+                        postBody = {...postBody, ...constData.current.search};
                     }
                 }
-                const obj: ReqProps = { url: constData.current.url!, ctx, method, data: postBody };
+                const obj: ReqProps = {url: constData.current.url!, ctx, method, data: postBody};
                 // get 请求
                 if (method === 'Get') {
                     if (paramsCallback) {
                         paramsCallback(obj, (handObj: ReqProps) => {
                             const handUrl: string = handGetReqParams(handObj);
-                            requestData({ ...handObj, url: handUrl, ctx, method });
+                            requestData({...handObj, url: handUrl, ctx, method});
                         });
                     } else {
                         const handUrl: string = handGetReqParams(obj);
-                        requestData({ url: handUrl, ctx, method });
+                        requestData({url: handUrl, ctx, method});
                     }
                 }
                 // post 请求
@@ -438,7 +438,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
 
     // 表格更新计算是否有滚动条
     useEffect(() => {
-        tableBoxScroll({ target: containerRef.current });
+        tableBoxScroll({target: containerRef.current});
     });
 
     /** 设置size */
@@ -617,7 +617,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     /** 处理序号 */
     const handSerial = (arr: HeadDataProps[]) => {
         const defaultVal: HeadDataProps = {
-            label: intl({ id: 'serial' }), // 序号
+            label: intl({id: 'serial'}), // 序号
             selected: true,
             width: props.radio || props.check || props.expandable ? 45 : 55,
             fixed: 'left',
@@ -634,7 +634,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             if (typeof props.serialNumber === 'boolean') {
                 arr.unshift(defaultVal);
             } else {
-                arr.unshift({ ...defaultVal, ...props.serialNumber });
+                arr.unshift({...defaultVal, ...props.serialNumber});
             }
         }
     };
@@ -671,7 +671,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         handHeadDataCom(headShowArr); // 处理显示列宽度
         setHeadDataCom(headShowArr); // 表格当前显示列 集合本地数据
         setShowHeadList(headArr); // 显示列下拉值 所有头部的配置
-        setHeadDataConfig({ ...constData.current.headDataConfig });
+        setHeadDataConfig({...constData.current.headDataConfig});
         constData.current.headDataJson = json;
     };
 
@@ -845,7 +845,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const requestData = async (obj: ReqProps) => {
         obj.uuid = reqId;
         if (props.loading === undefined) setLoadState(true);
-        let { data, err }: any = await requestFunc(obj);
+        let {data, err}: any = await requestFunc(obj);
         if (constData.current.isDestroy) return;
         if (err) {
             if (props.loading === undefined) setLoadState(false);
@@ -940,7 +940,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         setRowData(nowPageData);
         // 设置总数对象
         if (url) {
-            setTotalDataJson({ ...totalDataJson, ...handDataJson });
+            setTotalDataJson({...totalDataJson, ...handDataJson});
         }
     };
 
@@ -1012,7 +1012,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         constData.current.orderFieldArr = orderFieldArrHand;
         constData.current.orderTypeArr = orderTypeArrHand;
         // 只试用与本地数据
-        if (onSort) onSort({ orderField: orderFieldArrHand, orderType: orderTypeArrHand });
+        if (onSort) onSort({orderField: orderFieldArrHand, orderType: orderTypeArrHand});
         if (constData.current.loadMoreUrl) {
             constData.current.historyData = [];
             handPage(1);
@@ -1025,7 +1025,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
      * @param json 当前选中值
      */
     const handCheckValue = (json: any) => {
-        if (props.checkDefaultValue === undefined) setCheckJson({ ...json });
+        if (props.checkDefaultValue === undefined) setCheckJson({...json});
         const arr = Object.keys(json);
         if (setCheck) {
             const selectData = [];
@@ -1044,7 +1044,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const setAllCheck = (event: React.ChangeEvent<HTMLInputElement>, bol: boolean) => {
         // 存在checkDefaultValue, {...checkJson}解决直接使用checkJson, 复选框会一闪
         // 不存在checkDefaultValue,内部直接记录状态
-        const checkJsonDeep = props.checkDefaultValue !== undefined ? { ...checkJson } : checkJson;
+        const checkJsonDeep = props.checkDefaultValue !== undefined ? {...checkJson} : checkJson;
         for (let i = 0, l = rowData.length; i < l; i++) {
             const key = rowData[i][rowKey];
             if (!disabledJson[key]) {
@@ -1067,7 +1067,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const selectCheck = (event: React.ChangeEvent<HTMLInputElement>, bol: boolean, key: any) => {
         // 存在checkDefaultValue, {...checkJson}解决直接使用checkJson, 复选框会一闪
         // 不存在checkDefaultValue,内部直接记录状态
-        const checkJsonDeep = props.checkDefaultValue !== undefined ? { ...checkJson } : checkJson;
+        const checkJsonDeep = props.checkDefaultValue !== undefined ? {...checkJson} : checkJson;
         checkJsonDeep[key] = bol;
         if (checkJsonDeep[key] === false) delete checkJsonDeep[key]; // 确保json里面的数据都是选中的
         handCheckValue(checkJsonDeep);
@@ -1159,7 +1159,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         constData.current.headDataConfig[name] = {
             width: result.width
         };
-        setHeadDataConfig({ ...constData.current.headDataConfig }); // 设置表格列配置,被拖动的width
+        setHeadDataConfig({...constData.current.headDataConfig}); // 设置表格列配置,被拖动的width
         handHeadDataCom([...headData]); // 重新计算表格的最小宽度
         // 本地记住拖动列宽度
         setLocalStorageHeadCom({
@@ -1420,7 +1420,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
 
     // 改变屏幕大小
     const changeResize = () => {
-        tableBoxScroll({ target: containerRef.current });
+        tableBoxScroll({target: containerRef.current});
     };
 
     return (
@@ -1437,7 +1437,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             >
                 <TableElement
                     fixedColumn={fixedColumn}
-                    style={{ minWidth: `${tableMinWidth}px` }}
+                    style={{minWidth: `${tableMinWidth}px`}}
                 >
                     {/* 表格头部 */}
                     {TableHeadMemo}

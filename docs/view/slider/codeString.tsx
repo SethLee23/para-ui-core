@@ -70,8 +70,6 @@ return(
     <>
         <h4>included=true</h4>
         <Slider marks={marks} defaultValue={37} />
-        <h4>included=false</h4>
-        <Slider marks={marks} included={false} defaultValue={37} />
         <h4>marks & step</h4>
         <Slider marks={marks} step={10} defaultValue={37} />
         <h4>step=null</h4>

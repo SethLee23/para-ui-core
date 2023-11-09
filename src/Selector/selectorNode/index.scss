@@ -92,6 +92,7 @@
         height: 20px;
         overflow: hidden;
         text-overflow: ellipsis;
+        min-width: 30px;
       }
 
       & > .tag {

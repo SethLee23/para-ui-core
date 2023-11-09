@@ -26,7 +26,57 @@ return(
         <p>Some contents...</p>
     </section>
 </Drawer>
-</>)`
+</>)`;
+export const drawerSize = `
+import Drawer from '@para-ui/core/Drawer';
+import Button from '@para-ui/core/Button';
+
+const [open, setOpen] = React.useState<boolean>(false);
+const [size, setSize] = React.useState<'small' | 'medium' | 'large'>('large');
+
+const showDrawer = () => {
+    setOpen(true);
+};
+
+const onClose = () => {
+    setOpen(false);
+};
+
+return(
+    <>
+        <RadioGroup
+            list={[
+                {
+                    label: 'large',
+                    name: 'large'
+                },
+                {
+                    label: 'medium',
+                    name: 'medium'
+                },
+                {
+                    label: 'small',
+                    name: 'small'
+                }
+            ]}
+            value={size}
+            onChange={setSize}
+        />
+        <br />
+        <Button onClick={showDrawer}>Open</Button>
+        <Drawer
+            size={size}
+            open={open}
+            onClose={onClose}
+        >
+            <section style={{padding: 24}}>
+                <p>Some contents...</p>
+                <p>Some contents...</p>
+                <p>Some contents...</p>
+            </section>
+        </Drawer>
+    </>
+)`;
 export const drawerWithTitle = `
 import Drawer from '@para-ui/core/Drawer';
 import Button from '@para-ui/core/Button';
@@ -59,7 +109,7 @@ return(
         <p>Some contents...</p>
     </section>
 </Drawer>
-</>)`
+</>)`;
 export const drawerWithResize = `
 import Drawer from '@para-ui/core/Drawer';
 import Button from '@para-ui/core/Button';
@@ -93,7 +143,7 @@ return(
         <p>Some contents...</p>
     </section>
 </Drawer>
-</>)`
+</>)`;
 export const drawerRenderDom = `
 import Drawer from '@para-ui/core/Drawer';
 import Button from '@para-ui/core/Button';
@@ -129,7 +179,7 @@ return(
         </section>
     </Drawer>
 </section>
-</>)`
+</>)`;
 export const drawerMultiLevel = `
 import Drawer from '@para-ui/core/Drawer';
 import Button from '@para-ui/core/Button';
@@ -176,7 +226,7 @@ return(
             This is two-level drawer
         </Drawer>
     </Drawer>
-</>)`
+</>)`;
 export const drawerPlace = `
 import Drawer from '@para-ui/core/Drawer';
 import RadioGroup from '@para-ui/core/RadioGroup';
@@ -238,4 +288,4 @@ return(
         <p>Some contents...</p>
     </section>
 </Drawer>
-</>)`
+</>)`;

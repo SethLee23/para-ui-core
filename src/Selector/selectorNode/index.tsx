@@ -156,12 +156,12 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
                 <>
                     {mainTitle && (
                         <span className="main-title">
-                            <AutoTips tipMaxWidth={'none'}>{mainTitle}</AutoTips>
+                            <AutoTips>{mainTitle}</AutoTips>
                         </span>
                     )}
                     {subTitle && (
                         <span className="sub-title">
-                            <AutoTips tipMaxWidth={'none'}>{subTitle}</AutoTips>
+                            <AutoTips>{subTitle}</AutoTips>
                         </span>
                     )}
                     {tag && (
@@ -181,7 +181,7 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
                     <div className="main-title-box">
                         {mainTitle && (
                             <span className="main-title">
-                                <AutoTips tipMaxWidth={'none'}>{mainTitle}</AutoTips>
+                                <AutoTips>{mainTitle}</AutoTips>
                             </span>
                         )}
                         {tag && (
@@ -195,7 +195,7 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
                     </div>
                     {subTitle && (
                         <div className="sub-title">
-                            <AutoTips tipMaxWidth={'none'}>{subTitle}</AutoTips>
+                            <AutoTips>{subTitle}</AutoTips>
                         </div>
                     )}
                 </div>

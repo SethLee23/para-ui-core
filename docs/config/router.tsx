@@ -170,13 +170,13 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             component: lazy(() => import('../view/inputLang')),
             author: '林海东'
         },
-        {
+        /*{
             label: 'MultiBox 多值框',
             type: 'router',
             path: '/dataEntry/multiBox',
             component: lazy(() => import('../view/multiBox')),
             author: '林海东'
-        },
+        },*/
         {
             label: 'DynamicMultiBox 动态多值框',
             type: 'router',
@@ -184,13 +184,13 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             component: lazy(() => import('../view/dynamicMultiBox')),
             author: '林海东'
         },
-        {
+        /*{
             label: 'SingleBox 单值框',
             type: 'router',
             path: '/dataEntry/singleBox',
             component: lazy(() => import('../view/singleBox')),
             author: '林海东'
-        },
+        },*/
         {
             label: 'DatePicker 日期选择框',
             type: 'router',
@@ -397,6 +397,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '林海东',
             newCom: true
         },
+        /*{
+            label: 'Descriptions 描述文本+描述列表',
+            type: 'router',
+            path: '/dataDisplay/Descriptions',
+            component: lazy(() => import('../view/descriptions')),
+            author: '林海东',
+            newCom: true
+        },*/
         // 反馈
         {label: '反馈', type: 'level', path: '/feedback',},
         {

@@ -58,7 +58,6 @@
       box-shadow: none;
       // cursor: not-allowed;
     }
-
     & .#{$rcPrefixCls}-switch-inner {
       // opacity: .4;
       &::before {
@@ -184,6 +183,21 @@
   }
 }
 
+
+.#{$prefixCls}-switch-disabled {
+  &::before {
+    background-color: rgba(225,229,236,1);
+  }
+
+  &.#{$rcPrefixCls}-switch-checked  {
+    &::before {
+      background-color: rgba(151,178,242,1);
+    }
+
+  }
+}
+
+
 .#{$rcPrefixCls}-label-box {
   display: flex;
   align-items: center;
@@ -238,4 +252,13 @@
   .#{$rcPrefixCls}-desc-text {
     margin-right: 0;
   }
+}
+
+.#{$rcPrefixCls}-switch-disabled {
+  & > div:nth-child(1){
+    &::before {
+      transition: all 2s ease-in-out;
+    }
+  }
+
 }

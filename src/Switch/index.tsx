@@ -135,7 +135,8 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
         `${$prefixCls}-switch`,
         {
             // [`${$prefixCls}-switch-small`]: size === 'small',
-            [`${$prefixCls}-switch-loading`]: loading
+            [`${$prefixCls}-switch-loading`]: loading,
+            [`${$prefixCls}-switch-disabled`]: disabled
         },
         className
     );
@@ -160,19 +161,18 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
                 disabled
                 {...disabledTooltip}
             >
-                <span className={classes}>
-                    <div className={`${$rcPrefixCls}-label-box`}>
-                        {
-                            <RcSwitch
-                                {...restProps}
-                                prefixCls={`${$rcPrefixCls}-switch`}
-                                disabled={disabled || loading}
-                                loadingIcon={loadingIcon}
-                            />
-                        }
-                        <span className="sup-text">{supText && supText}</span>
-                    </div>
-                </span>
+                <div className={`${$rcPrefixCls}-label-box`}>
+                    {
+                        <RcSwitch
+                            className={classes}
+                            {...restProps}
+                            prefixCls={`${$rcPrefixCls}-switch`}
+                            disabled={disabled || loading}
+                            loadingIcon={loadingIcon}
+                        />
+                    }
+                    <span className="sup-text">{supText && supText}</span>
+                </div>
             </Tooltip>
         ) : (
             <>

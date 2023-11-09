@@ -39,6 +39,7 @@ export const Status: FC<StatusProps> = props => {
     // render Icon
     const renderIcon = () => {
         if (icon) {
+            if(typeof icon !=="string") return icon
             if (typeof icon === 'string') {
                 switch (icon) {
                     case 'success':
@@ -48,8 +49,6 @@ export const Status: FC<StatusProps> = props => {
                     default:
                         return null;
                 }
-            } else {
-                return icon;
             }
         }
     };

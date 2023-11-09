@@ -216,6 +216,7 @@ export const Progress: FunctionComponent<ProgressProps> = (props: ProgressProps)
             gapDegree={gapDegree}
             strokeColor={strokeColorVal()}
             percent={renderPercent()}
+            trailColor={'rgba(234,236,241,1)'}
             {...otherProps}
         />
     );

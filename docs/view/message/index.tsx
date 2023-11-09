@@ -17,15 +17,15 @@ const ParaMessage: FunctionComponent = () => {
      * @param duration 自动关闭的延时，默认2s
      */
     const showMsg = (type: 'success' | 'warn' | 'error' | 'info', duration?: number) => () => {
-        Message[type]('this is a message', duration);
+        Message[type]('这是内容文案', duration);
     };
 
     //消息提示，通过config配置
     const showMsgByConfig = (type: 'success' | 'warn' | 'error' | 'info') => () => {
         //config更多属性详见api
         Message[type]({
-            text: 'this is a message',
-            desc: 'this is a description',
+            text: '这是标题',
+            desc: '这是内容文案这是内容文案',
             close: true
         });
     };

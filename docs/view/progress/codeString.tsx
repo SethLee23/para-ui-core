@@ -47,9 +47,9 @@ export const progressLinecap = `import { Progress } from "@para-ui/core/Progress
 
 return (
   <>
-    <Progress strokeLinecap="square" percent={75} />
-    <Progress strokeLinecap="square" type="circle" percent={75} />
-    <Progress strokeLinecap="square" type="dashboard" percent={75} />
+    <Progress percent={75} />
+    <Progress type="circle" percent={75} />
+    <Progress type="dashboard" percent={75} />
   </>
 );
 `
@@ -57,9 +57,9 @@ export const progressDivided = `import { Progress } from "@para-ui/core/Progress
 
 return (
   <>
-    <Progress strokeLinecap="square" percent={75} />
-    <Progress strokeLinecap="square" type="circle" percent={75} />
-    <Progress strokeLinecap="square" type="dashboard" percent={75} />
+    <Progress percent={75} />
+    <Progress type="circle" percent={75} />
+    <Progress type="dashboard" percent={75} />
   </>
 );
 `
@@ -112,7 +112,7 @@ return (
     <br />
     <Progress percent={30} steps={5} />
     <br />
-    <Progress percent={100} steps={5} strokeColor="#52c41a" />
+    <Progress percent={100} steps={5} strokeColor="rgba(19, 191, 76, 1)" />
   </>
 );
 `

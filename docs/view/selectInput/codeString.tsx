@@ -37,7 +37,7 @@ return(
         <div className="paraui-select-input-demo-item">
             <h3>单选</h3>
             <SelectInput
-                label="下拉输入(超出不换行)(输入框在里)"
+                label="下拉输入(超出不换行)(输入框在文本框)"
                 placeholder="请选择"
                 list={list1}
                 value={valueRadio1}
@@ -46,7 +46,7 @@ return(
                 searchModel={"outside"}
             />
             <SelectInput
-                label="下拉输入(超出换行)(输入框在里)"
+                label="下拉输入(超出换行)(输入框在文本框)"
                 placeholder="请选择"
                 list={list1}
                 value={valueRadio1}
@@ -55,7 +55,7 @@ return(
                 searchModel={"outside"}
             />
             <SelectInput
-                label="下拉输入(超出不换行)(输入框在外)"
+                label="下拉输入(超出不换行)(输入框在浮层)"
                 placeholder="请选择"
                 list={list1}
                 value={valueRadio1}
@@ -64,7 +64,7 @@ return(
                 searchModel={"inside"}
             />
             <SelectInput
-                label="下拉输入(超出换行)(输入框在外)"
+                label="下拉输入(超出换行)(输入框在浮层)"
                 placeholder="请选择"
                 list={list1}
                 value={valueRadio1}
@@ -76,7 +76,7 @@ return(
         <div className="paraui-select-input-demo-item">
             <h3>多选</h3>
             <SelectInput
-                label="下拉输入(超出不换行)(输入框在里)(无效的overLine参数)"
+                label="下拉输入(输入框在文本框)"
                 placeholder="请选择"
                 list={list1}
                 value={valueCheck1}
@@ -86,7 +86,7 @@ return(
                 searchModel={"outside"}
             />
             <SelectInput
-                label="下拉输入(超出换行)(输入框在里)"
+                label="下拉输入(超出换行)(输入框在文本框)"
                 placeholder="请选择"
                 list={list1}
                 value={valueCheck1}
@@ -96,7 +96,7 @@ return(
                 searchModel={"outside"}
             />
             <SelectInput
-                label="下拉输入(超出不换行)(输入框在外)"
+                label="下拉输入(超出不换行)(输入框在浮层)"
                 placeholder="请选择"
                 list={list1}
                 value={valueCheck1}
@@ -106,7 +106,7 @@ return(
                 searchModel={"inside"}
             />
             <SelectInput
-                label="下拉输入(超出换行)(输入框在外)"
+                label="下拉输入(超出换行)(输入框在浮层)"
                 placeholder="请选择"
                 list={list1}
                 value={valueCheck1}

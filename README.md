@@ -1,6 +1,8 @@
 ## 版本: 4.0.0-alpha
     para-ui/core@4.0.0-alpha 发布
         【lisq】
+        【确认框-Confirm】修复确认框国际化问题
+        【Upload】ImageUpload 文案添加居中
         【表单-FormItem】移除console.log
         【穿梭框-Transfer】移除console.log
         【文档】tooltip 添加FAQ、tooltip 和 popConfirm 添加依赖 badge
@@ -96,4 +98,6 @@
         【级联选择器-Cascader】级联选择器增加dropdownClassName,className字段,修改组件样式,组件暴露clearValue函数清空组件值 (这一条无用，v4级联重构value受控)
         【穿梭框-Transfer】搜索添加防抖处理，搜索渲染不再反复渲染节点，避免数据过多引起的bug
         【组织树-Tree】修改组织树icon和title不在同一行的问题
+        【表单-Form】表单校验国际化
+        【表单-Form】修复当单选框组的的值是boolean的时候，设置默认值为fasle选中不了的问题
 

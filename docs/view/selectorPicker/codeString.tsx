@@ -6,144 +6,145 @@
 export const basicPicker = `
 import SelectorPicker from '@para-ui/core/SelectorPicker';
 
-const data: any = [
-    {label: '1-11-11-11-11-11-11-11-11-11-11-11-11-11-11-11-11-11-11-1',
+const [data ] = useState<any>([
+    {
+        label: '选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一',
         key: '1-1',
         info: '11',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1-1',
+        label: '选项内容一下下级一',
         parentId: '1-1-1',
         key: '1-1-1-1',
         info: '1111',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1-2',
+        label: '选项内容一下下级二',
         parentId: '1-1-1',
         key: '1-1-1-2',
         info: '1112',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1',
+        label: '选项内容一下级一',
         key: '1-1-1',
         parentId: '1-1',
         info: '111',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-2',
+        label: '选项内容一下级二',
         parentId: '1-1',
         key: '1-1-2',
         info: '112',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-3',
+        label: '选项内容一下级三',
         parentId: '1-1',
         key: '1-1-3',
         info: '113',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2',
+        label: '选项内容二',
         key: '1-2',
         info: '12',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-1',
+        label: '选项内容二下级一',
         key: '1-2-1',
         parentId: '1-2',
         info: '121',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-2',
+        label: '选项内容二下级二',
         key: '1-2-2',
         parentId: '1-2',
         info: '122',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-3',
+        label: '选项内容二下级三',
         parentId: '1-2',
         key: '1-2-3',
         info: '123',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3',
+        label: '选项内容三',
         key: '1-3',
         info: '13',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3-1',
+        label: '选项内容三下级一',
         key: '1-3-1',
         parentId: '1-3',
         info: '131',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3-2',
+        label: '选项内容三下级二',
         key: '1-3-2',
         parentId: '1-3',
         info: '132',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3-3',
+        label: '选项内容三下级三',
         parentId: '1-3',
         key: '1-3-3',
         info: '133',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     }
-];
+]);
 
 const [size, setSize] = useState<any>('large');
 const [allowClear, setAllowClear] = useState<boolean>(false);
@@ -435,145 +436,145 @@ return(
 export const controlPicker = `
 import SelectorPicker from '@para-ui/core/SelectorPicker';
 
-const data: any = [
+const [data ] = useState<any>([
     {
-        label: '1-11-11-11-11-11-11-11-11-11-11-11-11-11-11-11-11-11-11-1',
+        label: '选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一选项内容一',
         key: '1-1',
         info: '11',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1-1',
+        label: '选项内容一下下级一',
         parentId: '1-1-1',
         key: '1-1-1-1',
         info: '1111',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1-2',
+        label: '选项内容一下下级二',
         parentId: '1-1-1',
         key: '1-1-1-2',
         info: '1112',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1',
+        label: '选项内容一下级一',
         key: '1-1-1',
         parentId: '1-1',
         info: '111',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-2',
+        label: '选项内容一下级二',
         parentId: '1-1',
         key: '1-1-2',
         info: '112',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-3',
+        label: '选项内容一下级三',
         parentId: '1-1',
         key: '1-1-3',
         info: '113',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2',
+        label: '选项内容二',
         key: '1-2',
         info: '12',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-1',
+        label: '选项内容二下级一',
         key: '1-2-1',
         parentId: '1-2',
         info: '121',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-2',
+        label: '选项内容二下级二',
         key: '1-2-2',
         parentId: '1-2',
         info: '122',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-3',
+        label: '选项内容二下级三',
         parentId: '1-2',
         key: '1-2-3',
         info: '123',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3',
+        label: '选项内容三',
         key: '1-3',
         info: '13',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3-1',
+        label: '选项内容三下级一',
         key: '1-3-1',
         parentId: '1-3',
         info: '131',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3-2',
+        label: '选项内容三下级二',
         key: '1-3-2',
         parentId: '1-3',
         info: '132',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3-3',
+        label: '选项内容三下级三',
         parentId: '1-3',
         key: '1-3-3',
         info: '133',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     }
-];
+]);
 
 const [valueCheck, setValueCheck] = React.useState<any>([]);
 const [valueRadio, setValueRadio] = React.useState<any>([]);

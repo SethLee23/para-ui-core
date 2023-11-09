@@ -49,6 +49,25 @@ interface CodeBoxProps {
 const systemJsDefine = window.define;
 window.define = null;
 
+const BOX_COMMON_DEPENDENCY = {
+  ...window,
+  console,
+  Array,
+  Date,
+  String,
+  Boolean,
+  Number,
+  Object,
+  Map,
+  Set,
+  WeakMap,
+  WeakSet,
+  Promise,
+  Symbol,
+  Math,
+}
+
+
 //code box
 const CodeBox: FC<CodeBoxProps> = (props) => {
   const { code, children, title, description, components = {} } = props;
@@ -65,16 +84,10 @@ const CodeBox: FC<CodeBoxProps> = (props) => {
       if (ref.current && code) {
         const el = ref.current;
         const sandbox = withSandbox({
+          ...components,
+          ...BOX_COMMON_DEPENDENCY,
           React,
           ReactDOM,
-          console,
-          alert,
-          ...components,
-          setTimeout,
-          document,
-          Array,
-          Date,
-          localStorage,
         });
         const Template = () => {
           return `

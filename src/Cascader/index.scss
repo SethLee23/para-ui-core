@@ -200,7 +200,7 @@
       }
 
       &.#{$prefixCls}-cascader-menu-item-active {
-        color: $NP1;
+
         .#{$prefixCls}-cascader-menu-item-expand-icon {
           position: absolute;
           right: 4px;
@@ -210,11 +210,17 @@
             color: $NP1;
           }
         }
+       .auto-tips-content {
+        color: $NP1;
+       }
       }
 
       &.#{$prefixCls}-cascader-menu-item-disabled {
         color: $NT3;
         cursor: default;
+        .auto-tips-content {
+          color: $NT3;
+        }
         &:hover {
           background: none;
         }

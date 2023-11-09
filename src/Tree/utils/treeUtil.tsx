@@ -35,18 +35,23 @@ export default function renderSwitcherIcon(
     showLine: boolean | { showLeafIcon: boolean } | undefined,
     { isLeaf, expanded, loading, eventKey }: TreeNodeProps
 ) {
+    // 如果有loading 返回loading
     if (loading) {
         return <LoadingOutlined className={`${prefixCls}-switcher-loading-icon`} />;
     }
     let showLeafIcon;
+    // 如果有showLine切showLine是对象的情况下，就用showLine对象下的icon
     if (showLine && typeof showLine === 'object') {
         showLeafIcon = showLine.showLeafIcon;
     }
+
+    // 如果是叶子节点
     if (isLeaf) {
         if (showLine) {
             if (typeof showLine === 'object' && !showLeafIcon) {
                 return <span className={`${prefixCls}-switcher-leaf-line`} />;
             }
+            // 当存在showLine时，用户没有传icon时，则展示默认icon
             return <FileOutlined className={`${prefixCls}-switcher-line-icon`} />;
         }
         return null;
@@ -58,10 +63,12 @@ export default function renderSwitcherIcon(
         });
     }
 
+    // 如果是开关节点
     if (switcherIcon) {
         return switcherIcon;
     }
 
+    // 普通节点
     if (showLine) {
         return expanded ? (
             <MinusSquareOutlined className={`${prefixCls}-switcher-line-icon`} />
@@ -69,6 +76,7 @@ export default function renderSwitcherIcon(
             <PlusSquareOutlined className={`${prefixCls}-switcher-line-icon`} />
         );
     }
+    // 默认返回
     return <CaretDownFilled className={switcherCls} />;
 }
 

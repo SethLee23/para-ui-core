@@ -2,9 +2,9 @@ export const btnType = `import Button from "@para-ui/core/Button";
 
 return (
   <>
-    <Button>contained</Button>
-    <Button variant="outlined">outlined</Button>
-    <Button variant="text">text</Button>
+    <Button>按钮名称</Button>
+    <Button variant="outlined">按钮名称</Button>
+    <Button variant="text">更多</Button>
   </>
 );
 `
@@ -36,10 +36,10 @@ import Search from "@para-ui/icons/Search";
 return (
   <>
     <Button variant="contained" startIcon={<Search />}>
-      contained
+      搜索
     </Button>
     <Button variant="outlined" startIcon={<Search />}>
-      outlined
+      搜索
     </Button>
     <Button.IconButton toolTipTitle={"search"}>
       <Search />
@@ -59,10 +59,10 @@ import Search from "@para-ui/icons/Search";
 return (
   <>
     <Button variant="contained" size={"large"}>
-      large
+      按钮名称
     </Button>
     <Button variant="contained" size={"medium"}>
-      medium
+      按钮名称
     </Button>
     <Button.IconButton toolTipTitle={"search"} size={"large"}>
       <Search />
@@ -84,9 +84,9 @@ import Off from "@para-ui/icons/Off";
 
 return (
   <>
-    <Button loading>loading</Button>
+    <Button loading>加载中</Button>
     <Button variant={"outlined"} loading>
-      loading
+      加载中
     </Button>
     <Button.IconButton loading>
       <Off />
@@ -102,9 +102,8 @@ import Off from "@para-ui/icons/Off";
 
 return (
   <>
-    <Button disabled>disabled</Button>
     <Button disabled toolTipTitle={"disabled"}>
-      disabled tip
+      禁用
     </Button>
     <Button.IconButton disabled toolTipTitle={"disabled"}>
       <Off />
@@ -132,9 +131,9 @@ import Off from "@para-ui/icons/Off";
 
 return (
   <>
-    <Button danger>contained danger</Button>
+    <Button danger>按钮名称</Button>
     <Button variant={"outlined"} danger>
-      outlined danger
+      按钮名称
     </Button>
     <Button.IconButton danger>
       <Off />
@@ -152,18 +151,18 @@ return (
       options={[
         {
           value: "1",
-          label: "btn1",
+          label: "按钮一",
           type: "1",
         },
         {
           value: "2",
-          label: "btn2",
+          label: "按钮二",
           type: "2",
           disabled: true,
         },
         {
           value: "3",
-          label: "btn3",
+          label: "按钮三",
           type: "3",
         },
       ]}
@@ -176,7 +175,7 @@ return (
       options={[
         {
           value: "1",
-          label: "btn1",
+          label: "按钮",
           type: "1",
         },
       ]}
@@ -191,7 +190,7 @@ return (
       options={[
         {
           value: "1",
-          label: "btn1",
+          label: "按钮",
           type: "1",
         },
       ]}
@@ -205,7 +204,7 @@ return (
       options={[
         {
           value: "1",
-          label: "btn1",
+          label: "按钮",
           type: "1",
         },
       ]}
@@ -220,7 +219,7 @@ return (
       options={[
         {
           value: "1",
-          label: "btn1",
+          label: "按钮",
           type: "1",
         },
       ]}
@@ -234,7 +233,7 @@ return (
       options={[
         {
           value: "1",
-          label: "btn1",
+          label: "按钮",
           type: "1",
         },
       ]}
