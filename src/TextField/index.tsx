@@ -3,19 +3,19 @@
  * @date 2021/8/5 15:05
  * @description 输入框
  */
-import React, { FunctionComponent, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
-import Label, { LabelTooltipProps } from '../Label';
-import { UUID } from '@paraview/lib';
+import React, {FunctionComponent, ReactNode, useEffect, useMemo, useRef, useState} from 'react';
+import Label, {LabelTooltipProps} from '../Label';
+import {UUID} from '@paraview/lib';
 import VisibilityOff from '@para-ui/icons/PreviewClose';
 import Visibility from '@para-ui/icons/PreviewOpen';
 import CloseCircleF from '@para-ui/icons/CloseCircleF';
 import AutoTips from '../AutoTips';
 import Loading from '../Loading';
-import Tooltip, { TooltipProps } from '../Tooltip';
-import HelperText, { HelperTextDetailProps } from '../HelperText';
+import Tooltip, {TooltipProps} from '../Tooltip';
+import HelperText, {HelperTextDetailProps} from '../HelperText';
 import useGlobalProps from '../Hooks/useGlobalProps';
 import Dropdown from '../Dropdown';
-import { $prefixCls } from '../GlobalContext/constant';
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface TextFieldProps extends HelperTextDetailProps {
@@ -254,7 +254,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
      * }
      */
     const handKeydown = (config: { selectDom: any; keyCode: any; currentDom: any }) => {
-        const { selectDom, keyCode, currentDom } = config;
+        const {selectDom, keyCode, currentDom} = config;
         let brotherDom: any = currentDom;
         let type: string = 'nextSibling';
         let classSelectStr: string = '.text-field-select-content-item';
@@ -453,15 +453,15 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
     const rightIconMemo = useMemo(() => {
         const rightIconFunc = () => {
             return rightIcon ? (
-                rightIcon
-            ) : // 只有密码模式有默认图标
-            type === 'password' ? (
-                typeCom === 'password' ? (
-                    <VisibilityOff />
-                ) : (
-                    <Visibility />
-                )
-            ) : null;
+                    rightIcon
+                ) : // 只有密码模式有默认图标
+                type === 'password' ? (
+                    typeCom === 'password' ? (
+                        <VisibilityOff />
+                    ) : (
+                        <Visibility />
+                    )
+                ) : null;
         };
         const rightIconContent: ReactNode = rightIconFunc();
         return (
@@ -519,14 +519,15 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         if (props.value === undefined) {
             setValueCom('');
         }
-        onChange && onChange({ target } as any);
+        onChange && onChange({target} as any);
         fetchSuggestionsCom('');
         onClear && onClear();
     };
 
     // 清空内容
     const clearRender = () => {
-        if (handValue() && !disabled && allowClear) {
+        const valCom = handValue();
+        if ((valCom || valCom === 0) && !disabled && allowClear) {
             return (
                 <span
                     className="clean-up-icon"
@@ -550,6 +551,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                 </>
             );
         };
+        const valCom = handValue();
         const contentRender = () => {
             return (
                 <div
@@ -565,7 +567,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
                             </span>
                             )
                         }*/}
-                        {!handValue() && (
+                        {!valCom && valCom !== 0 && (
                             <span className="text-field-label-placeholder" /*onClick={clickPlaceholder}*/>
                                 {handPlaceholderCon()}
                             </span>
@@ -619,7 +621,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         return (
             <div
                 className={handSelectContentClass()}
-                style={{ width: `${selectPosDom && selectPosDom.current ? selectPosDom.current.offsetWidth : 0}px` }}
+                style={{width: `${selectPosDom && selectPosDom.current ? selectPosDom.current.offsetWidth : 0}px`}}
             >
                 {selectData &&
                     selectData.map((item: any, index: number) => {
@@ -729,7 +731,8 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         if (IsNaN(props.limitLength) && valueCom && valueCom.toString().length > Number(props.limitLength))
             str += ` ${$prefixCls}-text-field-limit`;
         if (resize) str += ` ${$prefixCls}-text-field-resize`;
-        if (handValue()) str += ` ${$prefixCls}-text-field-value`;
+        const valCom = handValue();
+        if (valCom || valCom === 0) str += ` ${$prefixCls}-text-field-value`;
         if (allowClear) str += ` ${$prefixCls}-text-field-allow-clear`;
         return str;
     };
