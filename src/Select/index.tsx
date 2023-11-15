@@ -3,11 +3,11 @@
  * @date 2021/8/5 15:07
  * @description 下拉框
  */
-import React, { FunctionComponent, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
-import Empty, { EmptyProps } from '../Empty';
-import Label, { LabelTooltipProps } from '../Label';
+import React, {FunctionComponent, ReactNode, useEffect, useMemo, useRef, useState} from 'react';
+import Empty, {EmptyProps} from '../Empty';
+import Label, {LabelTooltipProps} from '../Label';
 import Dropdown from '../Dropdown';
-import { DeepClone, UUID } from '@paraview/lib';
+import {DeepClone, UUID} from '@paraview/lib';
 import GlobalContext from '@para-ui/core/GlobalContext';
 import CloseIcon from '@para-ui/icons/Close';
 import CloseCircleF from '@para-ui/icons/CloseCircleF';
@@ -19,10 +19,10 @@ import localeJson from './lang';
 import AutoTips from '../AutoTips';
 import Loading from '../Loading';
 import Popover from '../Popover';
-import Tooltip, { TooltipProps } from '../Tooltip';
-import HelperText, { HelperTextDetailProps } from '../HelperText';
+import Tooltip, {TooltipProps} from '../Tooltip';
+import HelperText, {HelperTextDetailProps} from '../HelperText';
 import useGlobalProps from '../Hooks/useGlobalProps';
-import { $prefixCls } from '../GlobalContext/constant';
+import {$prefixCls} from '../GlobalContext/constant';
 import './index.scss';
 
 export interface SelectProps extends HelperTextDetailProps {
@@ -200,7 +200,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const [emptyBol, setEmptyBol] = useState<boolean>(false); // 延迟显示空状态
     const textDom: any = useRef(null);
     const [constData] = useState<any>({}); // 不变的常量 多行 不换行定时器  搜索定时器
-    const { language, locale } = React.useContext(GlobalContext);
+    const {language, locale} = React.useContext(GlobalContext);
     const intl = useFormatMessage('Select', localeJson);
 
     constData.valueCom = [...valueCom];
@@ -320,17 +320,17 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             clearTimeout(constData.openTimer);
             constData.openTimer = setTimeout(() => {
                 inputFocus();
-                window.addEventListener('click', clickCom);
+                //window.addEventListener('click', clickCom);
                 window.addEventListener('keydown', keydownCom);
             });
         } else {
             setSearchValue('');
-            window.removeEventListener('click', clickCom);
+            //window.removeEventListener('click', clickCom);
             window.removeEventListener('keydown', keydownCom);
         }
         return () => {
             clearTimeout(constData.openTimer);
-            window.removeEventListener('click', clickCom);
+            //window.removeEventListener('click', clickCom);
             window.removeEventListener('keydown', keydownCom);
         };
     }, [open]);
@@ -436,7 +436,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const inputFocus = () => {
         const inputDom: any = textDom && textDom.current;
         if (constData.searchModel === 'inside') return;
-        inputDom && inputDom.focus({ preventScroll: true });
+        inputDom && inputDom.focus({preventScroll: true});
     };
 
     /**
@@ -661,7 +661,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
      * }
      */
     const handKeydown = (config: { selectDom: any; keyCode: number; currentKeydownDom: any }) => {
-        const { selectDom, keyCode, currentKeydownDom } = config;
+        const {selectDom, keyCode, currentKeydownDom} = config;
         let brotherDom: any = null;
         let type: string = 'nextSibling';
         let classSelectStr: string = '.select-popover-list > div';
@@ -754,7 +754,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             const operateDom: any = keydownDom || hoverDom;
             if (operateDom) {
                 const val: any = operateDom.dataset.val;
-                clickItem(listJson[val], true)({ target: keydownDom });
+                clickItem(listJson[val], true)({target: keydownDom});
             } else {
                 onEnter && onEnter(value);
             }
@@ -1026,7 +1026,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             <div className="select-more">
                 <div className="select-more-title">
                     {/* 已选中 */}
-                    <span>{intl({ id: 'more' })}</span>
+                    <span>{intl({id: 'more'})}</span>
                     {/*<span>({valueCom.length - Number(morePos)})</span>*/}
                 </div>
                 <div className="select-more-content">
@@ -1143,7 +1143,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         return (
             <div
                 className={handClass()}
-                style={{ outline: '1px  solid transparent' }}
+                style={{outline: '1px  solid transparent'}}
             >
                 {listCom && listCom.length > 0 ? (
                     <>
@@ -1246,7 +1246,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
 
         return (
             <div
-                style={{ width: `${posDom && posDom.current ? posDom.current.offsetWidth : 0}px` }}
+                style={{width: `${posDom && posDom.current ? posDom.current.offsetWidth : 0}px`}}
                 className={handSelectPopoverMemoClass()}
             >
                 {/* 搜索 */}
@@ -1254,7 +1254,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                     <div className="select-popover-search">
                         <input
                             {...searchInputProps}
-                            placeholder={searchPlaceholder || intl({ id: 'searchPlaceholder' })}
+                            placeholder={searchPlaceholder || intl({id: 'searchPlaceholder'})}
                             value={searchValue}
                             onChange={changeSearch}
                             onKeyDown={onKeyDownSearch}
@@ -1302,6 +1302,9 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 overlay={<>{SelectPopoverMemo}</>}
                 overlayClassName={handleClassPopover()}
                 getPopupContainer={getPopupContainer}
+                onVisibleChange={(bol: boolean) => {
+                    if (!bol) setOpen(false);
+                }}
             >
                 {disabledTooltip ? (
                     <Tooltip

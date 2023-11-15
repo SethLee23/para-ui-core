@@ -9,8 +9,8 @@ import './index.scss';
 
 const ParaDescriptions: FunctionComponent = () => {
     return (
-        <div className={'paraui-auto-box-demo'}>
-            <Title name={'超出自适应盒子'}>代码演示</Title>
+        <div className={'paraui-descriptions-box-demo'}>
+            <Title name={'描述文本+描述列表'}>代码演示</Title>
             <CodeBox
                 components={{Descriptions, useState}}
                 code={basicAutoBox}

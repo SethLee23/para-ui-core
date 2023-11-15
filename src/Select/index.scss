@@ -189,6 +189,10 @@
   &.#{$prefixCls}-select-allow-clear {
     & > .select-content {
       padding-right: 38px;
+
+      .select-label-placeholder {
+        padding-right: 38px;
+      }
     }
 
     // 有值
@@ -263,6 +267,10 @@
   &.#{$prefixCls}-select-show-select {
     & > .select-content {
       padding-right: 38px;
+
+      .select-label-placeholder {
+        padding-right: 38px;
+      }
 
       & > .select-svg {
         & > svg {
