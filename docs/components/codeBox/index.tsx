@@ -14,6 +14,7 @@ import { compileWithSucrase, renderWithDependency } from "../codeEditor/utils";
 import Editor, { loader } from "@monaco-editor/react";
 import { debounce } from "src/ComboSelect/utils";
 import EditFile from "@para-ui/icons/EditFile";
+import * as ParUI from '@para-ui/core'
 import * as monaco from "monaco-editor";
 
 import "./index.scss";
@@ -51,6 +52,7 @@ window.define = null;
 
 const BOX_COMMON_DEPENDENCY = {
   ...window,
+  ...ParUI,
   console,
   Array,
   Date,
@@ -70,7 +72,7 @@ const BOX_COMMON_DEPENDENCY = {
 
 //code box
 const CodeBox: FC<CodeBoxProps> = (props) => {
-  const { code, children, title, description, components = {} } = props;
+  const { code, title, description, components = {} } = props;
   const { Message } = useContext(Global);
   const [expandCode, setExpandCode] = useState<boolean>(false);
   const [editCode, setEditCode] = useState<boolean>(false);
@@ -94,7 +96,7 @@ const CodeBox: FC<CodeBoxProps> = (props) => {
                 <>{
                   (() => {
                        const Test = () => {
-                        ${renderCode.replace(/import[^;]*;/g, "").trim()}
+                        ${renderCode.replace(/import[^;]*;/g, "").trim() || code.replace(/import[^;]*;/g, "").trim()}
                        }
                        return <Test />
                    })()
