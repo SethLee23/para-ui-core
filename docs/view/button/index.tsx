@@ -16,7 +16,7 @@ import {
     btnActivate
 } from './codeString';
 import apiData, {splitApiData} from './api';
-import Search from "@para-ui/icons/Search";
+import SearchIcon from "@para-ui/icons/Search";
 import Off from "@para-ui/icons/Off";
 import More from "@para-ui/icons/More";
 import Plus from '@para-ui/icons/Plus';
@@ -42,7 +42,7 @@ const ParaButton: FunctionComponent = () => {
         code={linkBtnType}
         title={"link 按钮"}
         description={"点击跳转，行为和 <a> 链接一致"}
-        components={{ Button ,Search}}
+        components={{ Button ,SearchIcon}}
       >
         <Button
           variant="outlined"
@@ -64,43 +64,43 @@ const ParaButton: FunctionComponent = () => {
           toolTipTitle={"search"}
           href={"http://fed.paraview.cn/fed"}
         >
-          <Search />
+          <SearchIcon />
         </Button.IconButton>
       </CodeBox>
       <CodeBox
         code={btnWithIcon}
         title={"图标按钮"}
         description={"Button可嵌入图标组件，Button.IconButton为纯图标按钮"}
-        components={{Button,Search}}
+        components={{Button,SearchIcon}}
       >
-        <Button variant="contained" startIcon={<Search />}>
+        <Button variant="contained" startIcon={<SearchIcon />}>
           contained
         </Button>
-        <Button variant="contained" endIcon={<Search />}>
+        <Button variant="contained" endIcon={<SearchIcon />}>
           contained
         </Button>
-        <Button variant="outlined" startIcon={<Search />}>
+        <Button variant="outlined" startIcon={<SearchIcon />}>
           outlined
         </Button>
         <Button.IconButton toolTipTitle={"search"}>
-          <Search />
+          <SearchIcon />
         </Button.IconButton>
         <Button.IconButton variant={"outlined"} toolTipTitle={"search"}>
-          <Search />
+          <SearchIcon />
         </Button.IconButton>
         <Button.IconButton
           variant={"text"}
           size={"medium"}
           toolTipTitle={"search"}
         >
-          <Search />
+          <SearchIcon />
         </Button.IconButton>
       </CodeBox>
       <CodeBox
         code={btnSize}
         title={"按钮尺寸"}
         description={"按钮有大、中两种尺寸"}
-        components={{Button,Search}}
+        components={{Button,SearchIcon}}
       >
         <Button variant="contained" size={"large"}>
           large
@@ -109,24 +109,24 @@ const ParaButton: FunctionComponent = () => {
           medium
         </Button>
         <Button.IconButton toolTipTitle={"search"} size={"large"}>
-          <Search />
+          <SearchIcon />
         </Button.IconButton>
         <Button.IconButton toolTipTitle={"search"} size={"medium"}>
-          <Search />
+          <SearchIcon />
         </Button.IconButton>
         <Button.IconButton
           variant={"text"}
           toolTipTitle={"search"}
           size={"large"}
         >
-          <Search />
+          <SearchIcon />
         </Button.IconButton>
         <Button.IconButton
           variant={"text"}
           toolTipTitle={"search"}
           size={"medium"}
         >
-          <Search />
+          <SearchIcon />
         </Button.IconButton>
       </CodeBox>
       <CodeBox

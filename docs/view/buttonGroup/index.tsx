@@ -11,7 +11,7 @@ import {
   btnGroupSize,
 } from "./codeString";
 import apiData from "./api";
-import Search from "@para-ui/icons/Search";
+import SearchIcon from "@para-ui/icons/Search";
 import Off from "@para-ui/icons/Off";
 import Delete from "@para-ui/icons/Delete";
 import "./index.scss";
@@ -28,12 +28,12 @@ const ParaButtonGroup: FunctionComponent = () => {
         code={iconBtnGroup}
         title={"基本"}
         description={"最基本用法的按钮组"}
-        components={{ ButtonGroup, Search, Off, Delete }}
+        components={{ ButtonGroup, SearchIcon, Off, Delete }}
       >
         <ButtonGroup
           showToolTip={true}
           data={[
-            { icon: <Search />, text: "搜索" },
+            { icon: <SearchIcon />, text: "搜索" },
             { icon: <Off />, text: "退出" },
             { icon: <Delete />, text: "删除" },
           ]}
@@ -41,7 +41,7 @@ const ParaButtonGroup: FunctionComponent = () => {
         />
       </CodeBox>
       <CodeBox
-        components={{ ButtonGroup, Search, Off, Delete }}
+        components={{ ButtonGroup, SearchIcon, Off, Delete }}
         code={btnGroupSize}
         title={"按钮尺寸"}
         description={"按钮有大、中两种尺寸"}
@@ -50,7 +50,7 @@ const ParaButtonGroup: FunctionComponent = () => {
           <ButtonGroup
             showToolTip={true}
             data={[
-              { icon: <Search />, text: "搜索" },
+              { icon: <SearchIcon />, text: "搜索" },
               { icon: <Off />, text: "退出" },
               { icon: <Delete />, text: "删除" },
             ]}
@@ -59,7 +59,7 @@ const ParaButtonGroup: FunctionComponent = () => {
           <ButtonGroup
             showToolTip={true}
             data={[
-              { icon: <Search />, text: "搜索", size: "medium" },
+              { icon: <SearchIcon />, text: "搜索", size: "medium" },
               { icon: <Off />, text: "退出", size: "medium" },
               { icon: <Delete />, text: "删除", size: "medium" },
             ]}
@@ -68,7 +68,7 @@ const ParaButtonGroup: FunctionComponent = () => {
         </section>
       </CodeBox>
       <CodeBox
-        components={{ ButtonGroup, Search, Off, Delete }}
+        components={{ ButtonGroup, SearchIcon, Off, Delete }}
         code={splitBtnGroup}
         title={"按钮分离"}
         description={"按钮分离式的按钮组"}
@@ -77,14 +77,14 @@ const ParaButtonGroup: FunctionComponent = () => {
           mode={"iconSplit"}
           showToolTip={true}
           data={[
-            { icon: <Search />, text: "搜索" },
+            { icon: <SearchIcon />, text: "搜索" },
             { icon: <Off />, text: "退出" },
             { icon: <Delete />, text: "删除" },
           ]}
         />
       </CodeBox>
       <CodeBox
-        components={{ ButtonGroup, Search, Off, Delete }}
+        components={{ ButtonGroup, SearchIcon, Off, Delete }}
         code={textBtnGroup}
         title={"文本"}
         description={"文字按钮组"}
@@ -92,14 +92,14 @@ const ParaButtonGroup: FunctionComponent = () => {
         <ButtonGroup
           mode={"text"}
           data={[
-            { icon: <Search />, text: "搜索" },
+            { icon: <SearchIcon />, text: "搜索" },
             { icon: <Off />, text: "退出" },
             { icon: <Delete />, text: "删除" },
           ]}
         />
       </CodeBox>
       <CodeBox
-        components={{ ButtonGroup, Search, Off, Delete }}
+        components={{ ButtonGroup, SearchIcon, Off, Delete }}
         code={disabledGroup}
         title={"不可用"}
         description={"添加 disabled 属性即可让按钮组处于不可用状态"}
@@ -107,7 +107,7 @@ const ParaButtonGroup: FunctionComponent = () => {
         <ButtonGroup
           disabled
           data={[
-            { icon: <Search />, text: "搜索" },
+            { icon: <SearchIcon />, text: "搜索" },
             { icon: <Off />, text: "退出" },
             { icon: <Delete />, text: "删除" },
           ]}
