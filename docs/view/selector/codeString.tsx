@@ -6,152 +6,151 @@
 export const SelectorLocalDemo = `
 import Selector from '@para-ui/core/Selector';
 const [val, setVal] = useState<any>([]);
-
-const data: any = [
+const [data ] = useState<any>([
     {
-        label: '1-1',
+        label: '选项内容一',
         key: '1-1',
         info: '11',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1-1',
+        label: '选项内容一下下级一',
         parentId: '1-1-1',
         key: '1-1-1-1',
         info: '1111',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1-2',
+        label: '选项内容一下下级二',
         parentId: '1-1-1',
         key: '1-1-1-2',
         info: '1112',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1',
+        label: '选项内容一下级一',
         key: '1-1-1',
         parentId: '1-1',
         info: '111',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-2',
+        label: '选项内容一下级二',
         parentId: '1-1',
         key: '1-1-2',
         info: '112',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-3',
+        label: '选项内容一下级三',
         parentId: '1-1',
         key: '1-1-3',
         info: '113',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2',
+        label: '选项内容二',
         key: '1-2',
         info: '12',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-1',
+        label: '选项内容二下级一',
         key: '1-2-1',
         parentId: '1-2',
         info: '121',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-2',
+        label: '选项内容二下级二',
         key: '1-2-2',
         parentId: '1-2',
         info: '122',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-3',
+        label: '选项内容二下级三',
         parentId: '1-2',
         key: '1-2-3',
         info: '123',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3',
+        label: '选项内容三',
         key: '1-3',
         info: '13',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3-1',
+        label: '选项内容三下级一',
         key: '1-3-1',
         parentId: '1-3',
         info: '131',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3-2',
+        label: '选项内容三下级二',
         key: '1-3-2',
         parentId: '1-3',
         info: '132',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3-3',
+        label: '选项内容三下级三',
         parentId: '1-3',
         key: '1-3-3',
         info: '133',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     }
-];
+]);
 
 /** 改变 */
 const onchange = (val: any, node: any, rawData: any) => {
     setVal(val);
     console.log(val, node, rawData, 'onchange');
-}
+};
 
 return(
     <>
@@ -173,206 +172,205 @@ return(
             />
          </div>
     </>
-)
+);
 `;
 
 export const SelectorLocalPaginationDemo = `
 import Selector from '@para-ui/core/Selector';
 const [val, setVal] = useState<any>([]);
-
-const data: any = [
-    {
-        label: '1-1',
+const [data] = useState<any>([
+   {
+        label: '选项内容一',
         key: '1-1',
         info: '11',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1-1',
+        label: '选项内容一下下级一',
         parentId: '1-1-1',
         key: '1-1-1-1',
         info: '1111',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1-2',
+        label: '选项内容一下下级二',
         parentId: '1-1-1',
         key: '1-1-1-2',
         info: '1112',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1',
+        label: '选项内容一下级一',
         key: '1-1-1',
         parentId: '1-1',
         info: '111',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-2',
+        label: '选项内容一下级二',
         parentId: '1-1',
         key: '1-1-2',
         info: '112',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-3',
+        label: '选项内容一下级三',
         parentId: '1-1',
         key: '1-1-3',
         info: '113',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2',
+        label: '选项内容二',
         key: '1-2',
         info: '12',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-1',
+        label: '选项内容二下级一',
         key: '1-2-1',
         parentId: '1-2',
         info: '121',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-2',
+        label: '选项内容二下级二',
         key: '1-2-2',
         parentId: '1-2',
         info: '122',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-3',
+        label: '选项内容二下级三',
         parentId: '1-2',
         key: '1-2-3',
         info: '123',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3',
+        label: '选项内容三',
         key: '1-3',
         info: '13',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3-1',
+        label: '选项内容三下级一',
         key: '1-3-1',
         parentId: '1-3',
         info: '131',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3-2',
+        label: '选项内容三下级二',
         key: '1-3-2',
         parentId: '1-3',
         info: '132',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3-3',
+        label: '选项内容三下级三',
         parentId: '1-3',
         key: '1-3-3',
         info: '133',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-4',
+        label: '选项内容四',
         key: '1-4',
         info: '14',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-5',
+        label: '选项内容五',
         key: '1-5',
         info: '15',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-6',
+        label: '选项内容六',
         key: '1-6',
         info: '16',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-7',
+        label: '选项内容七',
         key: '1-7',
         info: '17',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-8',
+        label: '选项内容八',
         key: '1-8',
         info: '18',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-9',
+        label: '选项内容九',
         key: '1-9',
         info: '13',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     }
-];
+]);
 
 /** 改变 */
 const onchange = (val: any, node: any, rawData: any) => {
@@ -411,127 +409,127 @@ const [val, setVal] = useState<any>([]);
 
 const data: any = [
     {
-        label: '1-1',
+        label: '选项内容一',
         key: '1-1',
         info: '11',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1-1',
+        label: '选项内容一下下级一',
         key: '1-1-1-1',
         info: '1111',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1-2',
+        label: '选项内容一下下级二',
         key: '1-1-1-2',
         info: '1112',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1',
+        label: '选项内容一下级一',
         key: '1-1-1',
         info: '111',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-2',
+        label: '选项内容一下级二',
         key: '1-1-2',
         info: '112',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-3',
+        label: '选项内容一下级三',
         key: '1-1-3',
         info: '113',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2',
+        label: '选项内容二',
         key: '1-2',
         info: '12',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-1',
+        label: '选项内容二下级一',
         key: '1-2-1',
         info: '121',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-2',
+        label: '选项内容二下级二',
         key: '1-2-2',
         info: '122',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-3',
+        label: '选项内容二下级三',
         key: '1-2-3',
         info: '123',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3',
+        label: '选项内容三',
         key: '1-3',
         info: '13',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3-1',
+        label: '选项内容三下级一',
         key: '1-3-1',
         info: '131',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3-2',
+        label: '选项内容三下级二',
         key: '1-3-2',
         info: '132',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3-3',
+        label: '选项内容三下级三',
         key: '1-3-3',
         info: '133',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
@@ -542,7 +540,7 @@ const data: any = [
 const onchange = (val: any, node: any, rawData: any) => {
     setVal(val);
     console.log(val, node, rawData, 'onchange');
-}
+};
 
 return(
     <>
@@ -561,7 +559,7 @@ return(
             />
         </div>
     </>
-)
+);
 `;
 
 export const SelectorLocalListPaginationDemo = `
@@ -570,127 +568,127 @@ const [val, setVal] = useState<any>([]);
 
 const data: any = [
     {
-        label: '1-1',
+        label: '选项内容一',
         key: '1-1',
         info: '11',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1-1',
+        label: '选项内容一下下级一',
         key: '1-1-1-1',
         info: '1111',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1-2',
+        label: '选项内容一下下级二',
         key: '1-1-1-2',
         info: '1112',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1',
+        label: '选项内容一下级一',
         key: '1-1-1',
         info: '111',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-2',
+        label: '选项内容一下级二',
         key: '1-1-2',
         info: '112',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-3',
+        label: '选项内容一下级三',
         key: '1-1-3',
         info: '113',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2',
+        label: '选项内容二',
         key: '1-2',
         info: '12',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-1',
+        label: '选项内容二下级一',
         key: '1-2-1',
         info: '121',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-2',
+        label: '选项内容二下级二',
         key: '1-2-2',
         info: '122',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-3',
+        label: '选项内容二下级三',
         key: '1-2-3',
         info: '123',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3',
+        label: '选项内容三',
         key: '1-3',
         info: '13',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3-1',
+        label: '选项内容三下级一',
         key: '1-3-1',
         info: '131',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3-2',
+        label: '选项内容三下级二',
         key: '1-3-2',
         info: '132',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-3-3',
+        label: '选项内容三下级三',
         key: '1-3-3',
         info: '133',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
@@ -730,207 +728,6 @@ import {Confirm} from '@para-ui/core/Modal';
 import {SelectorAnyJson} from '@para-ui/core/Selector/interface';
 import {ToggleButtonGroup} from '@para-ui/core/ToggleButton';
 
-const data: any = [
-    {
-        label: '1-1',
-        key: '1-1',
-        info: '11',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'org'
-    },
-    {
-        label: '1-1-1-1',
-        parentId: '1-1-1',
-        key: '1-1-1-1',
-        info: '1111',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'org'
-    },
-    {
-        label: '1-1-1-2',
-        parentId: '1-1-1',
-        key: '1-1-1-2',
-        info: '1112',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'org'
-    },
-    {
-        label: '1-1-1',
-        key: '1-1-1',
-        parentId: '1-1',
-        info: '111',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'org'
-    },
-    {
-        label: '1-1-2',
-        parentId: '1-1',
-        key: '1-1-2',
-        info: '112',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'org'
-    },
-    {
-        label: '1-1-3',
-        parentId: '1-1',
-        key: '1-1-3',
-        info: '113',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'user'
-    },
-    {
-        label: '1-2',
-        key: '1-2',
-        info: '12',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'user'
-    },
-    {
-        label: '1-2-1',
-        key: '1-2-1',
-        parentId: '1-2',
-        info: '121',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'user'
-    },
-    {
-        label: '1-2-2',
-        key: '1-2-2',
-        parentId: '1-2',
-        info: '122',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'user'
-    },
-    {
-        label: '1-2-3',
-        parentId: '1-2',
-        key: '1-2-3',
-        info: '123',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'user'
-    },
-    {
-        label: '1-3',
-        key: '1-3',
-        info: '13',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'user'
-    },
-    {
-        label: '1-3-1',
-        key: '1-3-1',
-        parentId: '1-3',
-        info: '131',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'user'
-    },
-    {
-        label: '1-3-2',
-        key: '1-3-2',
-        parentId: '1-3',
-        info: '132',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'user'
-    },
-    {
-        label: '1-3-3',
-        parentId: '1-3',
-        key: '1-3-3',
-        info: '133',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'user'
-    }
-];
-
-const data1: any = [
-    {
-        label: '1-1',
-        key: '1-1',
-        info: '11',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'org'
-    },
-    {
-        label: '1-1-1-1',
-        parentId: '1-1-1',
-        key: '1-1-1-1',
-        info: '1111',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'org'
-    },
-    {
-        label: '1-1-1-2',
-        parentId: '1-1-1',
-        key: '1-1-1-2',
-        info: '1112',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'org'
-    },
-    {
-        label: '1-2',
-        key: '1-2',
-        info: '12',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'user'
-    },
-    {
-        label: '1-2-1',
-        key: '1-2-1',
-        parentId: '1-2',
-        info: '121',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'user'
-    },
-    {
-        label: '1-2-2',
-        key: '1-2-2',
-        parentId: '1-2',
-        info: '122',
-        img: '/asset/62fd7.png',
-        subTitle: '副标题',
-        tag: '标签',
-        type: 'user'
-    }
-]
-
 const disabledMapping: any = {
     '1': false,
     '2': true,
@@ -947,6 +744,205 @@ const [detail, setDetail] = useState<boolean>(true);
 const [selectTip, setSelectTip] = useState<any>(false);
 const [search, setSearch] = useState<boolean>(true);
 const [key, setKey] = useState<any>('');
+const [data] = useState<any>([
+    {
+        label: '选项内容一',
+        key: '1-1',
+        info: '11',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'org'
+    },
+    {
+        label: '选项内容一下下级一',
+        parentId: '1-1-1',
+        key: '1-1-1-1',
+        info: '1111',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'org'
+    },
+    {
+        label: '选项内容一下下级二',
+        parentId: '1-1-1',
+        key: '1-1-1-2',
+        info: '1112',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'org'
+    },
+    {
+        label: '选项内容一下级一',
+        key: '1-1-1',
+        parentId: '1-1',
+        info: '111',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'org'
+    },
+    {
+        label: '选项内容一下级二',
+        parentId: '1-1',
+        key: '1-1-2',
+        info: '112',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'org'
+    },
+    {
+        label: '选项内容一下级三',
+        parentId: '1-1',
+        key: '1-1-3',
+        info: '113',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'user'
+    },
+    {
+        label: '选项内容二',
+        key: '1-2',
+        info: '12',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'user'
+    },
+    {
+        label: '选项内容二下级一',
+        key: '1-2-1',
+        parentId: '1-2',
+        info: '121',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'user'
+    },
+    {
+        label: '选项内容二下级二',
+        key: '1-2-2',
+        parentId: '1-2',
+        info: '122',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'user'
+    },
+    {
+        label: '选项内容二下级三',
+        parentId: '1-2',
+        key: '1-2-3',
+        info: '123',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'user'
+    },
+    {
+        label: '选项内容三',
+        key: '1-3',
+        info: '13',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'user'
+    },
+    {
+        label: '选项内容三下级一',
+        key: '1-3-1',
+        parentId: '1-3',
+        info: '131',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'user'
+    },
+    {
+        label: '选项内容三下级二',
+        key: '1-3-2',
+        parentId: '1-3',
+        info: '132',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'user'
+    },
+    {
+        label: '选项内容三下级三',
+        parentId: '1-3',
+        key: '1-3-3',
+        info: '133',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'user'
+    }
+]);
+const [data1] = useState<any>([
+    {
+        label: '选项内容一',
+        key: '1-1',
+        info: '11',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'org'
+    },
+    {
+        label: '选项内容一下下级一',
+        parentId: '1-1-1',
+        key: '1-1-1-1',
+        info: '1111',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'org'
+    },
+    {
+        label: '选项内容一下下级二',
+        parentId: '1-1-1',
+        key: '1-1-1-2',
+        info: '1112',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'org'
+    },
+    {
+        label: '选项内容二',
+        key: '1-2',
+        info: '12',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'user'
+    },
+    {
+        label: '选项内容二下级一',
+        key: '1-2-1',
+        parentId: '1-2',
+        info: '121',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'user'
+    },
+    {
+        label: '选项内容二下级二',
+        key: '1-2-2',
+        parentId: '1-2',
+        info: '122',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'user'
+    }
+]);
 
 /** 点击布局 */
 const clickLayout = (evt: React.MouseEvent, type: 'lr' | 'tb' | 'list') => {
@@ -1066,10 +1062,6 @@ return (
                     {
                         value: 'radio',
                         label: '单选'
-                    },
-                    {
-                        value: undefined,
-                        label: '无'
                     }
                 ]}
                 value={selectMode}
@@ -1307,59 +1299,59 @@ import {ToggleButtonGroup} from '@para-ui/core/ToggleButton';
 
 const data: any = [
     {
-        label: '1-1',
+        label: '选项内容一',
         key: '1-1',
         info: '11',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1-1',
+        label: '选项内容一下下级一',
         parentId: '1-1-1',
         key: '1-1-1-1',
         info: '1111',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1-2',
+        label: '选项内容一下下级二',
         parentId: '1-1-1',
         key: '1-1-1-2',
         info: '1112',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-2',
+        label: '选项内容二',
         key: '1-2',
         info: '12',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-1',
+        label: '选项内容二下级一',
         key: '1-2-1',
         parentId: '1-2',
         info: '121',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-2',
+        label: '选项内容二下级二',
         key: '1-2-2',
         parentId: '1-2',
         info: '122',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
@@ -1473,10 +1465,6 @@ return(
                     {
                         value: 'radio',
                         label: '单选'
-                    },
-                    {
-                        value: undefined,
-                        label: '无'
                     }
                 ]}
                 value={selectMode}
@@ -1651,60 +1639,60 @@ import {SelectorAnyJson} from '@para-ui/core/Selector/interface';
 import {ToggleButtonGroup} from '@para-ui/core/ToggleButton';
 
 const data: any = [
-    {
-        label: '1-1',
+     {
+        label: '选项内容一',
         key: '1-1',
         info: '11',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1-1',
+        label: '选项内容一下下级一',
         parentId: '1-1-1',
         key: '1-1-1-1',
         info: '1111',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-1-1-2',
+        label: '选项内容一下下级二',
         parentId: '1-1-1',
         key: '1-1-1-2',
         info: '1112',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'org'
     },
     {
-        label: '1-2',
+        label: '选项内容二',
         key: '1-2',
         info: '12',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-1',
+        label: '选项内容二下级一',
         key: '1-2-1',
         parentId: '1-2',
         info: '121',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
     },
     {
-        label: '1-2-2',
+        label: '选项内容二下级二',
         key: '1-2-2',
         parentId: '1-2',
         info: '122',
-        img: '/asset/62fd7.png',
+        img: './selector.png',
         subTitle: '副标题',
         tag: '标签',
         type: 'user'
@@ -1818,10 +1806,6 @@ return(
                     {
                         value: 'radio',
                         label: '单选'
-                    },
-                    {
-                        value: undefined,
-                        label: '无'
                     }
                 ]}
                 value={selectMode}

@@ -88,7 +88,7 @@
           background-color: $NA3;
 
           & > svg {
-            color: $NPT8;
+            color: $NP1;
           }
         }
 
@@ -141,7 +141,7 @@
             svg {
               display: inline-block;
               vertical-align: middle;
-              color: $NPT8;
+              color: $NP1;
             }
 
             span {
@@ -152,7 +152,7 @@
 
         &:hover {
           background-color: $NA3;
-          color: $NPT8;
+          color: $NP1;
         }
 
         &.#{$rcPrefixCls}-pagination-item-active {
@@ -163,7 +163,7 @@
 
           &:hover {
             background: $NA4;
-            border-color: $NPT8;
+            border-color: $NP1;
           }
         }
       }

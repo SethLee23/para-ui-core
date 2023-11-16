@@ -14,7 +14,7 @@ return (
       value={"toggle button"}
       onClick={handleClick}
     >
-      切换按钮
+      按钮名称
     </ToggleButton>
   </>
 );
@@ -23,7 +23,7 @@ export const selectedToggleBtn = `import ToggleButton from "@para-ui/core/Toggle
 
 return (
   <>
-    <ToggleButton selected>selected</ToggleButton>
+    <ToggleButton selected>选中</ToggleButton>
   </>
 );
 `
@@ -31,7 +31,7 @@ export const disabledToggleBtn = `import ToggleButton from "@para-ui/core/Toggle
 
 return (
   <>
-    <ToggleButton disabled>disabled</ToggleButton>
+    <ToggleButton disabled toolTipTitle='disabled'>禁用</ToggleButton>
   </>
 );
 `
@@ -42,20 +42,21 @@ const [value, setValue] = React.useState([]);
 const data = [
   {
     value: "1",
-    label: "toggle1",
+    label: "按钮名称",
   },
   {
     value: "2",
-    label: "toggle2",
+    label: "按钮名称",
     disabled: true,
+    toolTipTitle: 'disabled'
   },
   {
     value: "3",
-    label: "toggle3",
+    label: "按钮名称",
   },
   {
     value: "4",
-    label: "toggle4",
+    label: "按钮名称",
   },
 ];
 
@@ -77,20 +78,21 @@ const [valueE, setValueE] = React.useState([]);
 const data = [
   {
     value: "1",
-    label: "toggle1",
+    label: "按钮名称",
   },
   {
     value: "2",
-    label: "toggle2",
+    label: "按钮名称",
     disabled: true,
+    toolTipTitle: '禁用'
   },
   {
     value: "3",
-    label: "toggle3",
+    label: "按钮名称",
   },
   {
     value: "4",
-    label: "toggle4",
+    label: "按钮名称",
   },
 ];
 
@@ -117,20 +119,20 @@ const [valueE, setValueE] = React.useState([]);
 const data = [
   {
     value: "1",
-    label: "toggle1",
+    label: "按钮名称",
   },
   {
     value: "2",
-    label: "toggle2",
+    label: "按钮名称",
     disabled: true,
   },
   {
     value: "3",
-    label: "toggle3",
+    label: "按钮名称",
   },
   {
     value: "4",
-    label: "toggle4",
+    label: "按钮名称",
   },
 ];
 

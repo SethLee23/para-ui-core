@@ -13,17 +13,16 @@ const handleCancel = () => {
 return(
     <>
         <PopConfirm
-            title={'Delete the task'}
-            content={'Are you sure to delete this task？'}
-            description={'Are you really sure？'}
-            placement={'top'}
+            title={'这是标题'}
+            content={'这是内容文案，这是内容文案这是内容文案这是内容文案？'}
+            description={'这是描述文案这是描述文案'}
             onOk={handleOk}
             onCancel={handleCancel}
         >
             <Button variant="outlined">删除</Button>
         </PopConfirm>
     </>
-)`
+)`;
 export const popConfirmDanger = `
 import PopConfirm from '@para-ui/core/PopConfirm';
 import Button from '@para-ui/core/Button';
@@ -39,17 +38,16 @@ const handleCancel = () => {
 return(
     <>
         <PopConfirm
-            title={'Delete the task'}
-            content={'Are you sure to delete this task？'}
+            title={'这是标题'}
+            content={'这是内容文案，这是内容文案这是内容文案这是内容文案？'}
             okButtonDanger
-            placement={'top'}
             onOk={handleOk}
             onCancel={handleCancel}
         >
             <Button variant="outlined">删除</Button>
         </PopConfirm>
     </>
-)`
+)`;
 export const popConfirmCountdown = `
 import PopConfirm from '@para-ui/core/PopConfirm';
 import Button from '@para-ui/core/Button';
@@ -69,12 +67,11 @@ const handleCountdownFinish = () => {
 return(
     <>
         <PopConfirm
-            title={'Delete the task'}
-            content={'Are you sure to delete this task？'}
+            title={'这是标题'}
+            content={'这是内容文案，这是内容文案这是内容文案这是内容文案？'}
             okButtonDanger
             countdown
             countdownTime={3}
-            placement={'top'}
             onOk={handleOk}
             onCancel={handleCancel}
             onCountdownFinish={handleCountdownFinish}
@@ -82,7 +79,7 @@ return(
             <Button variant="outlined">删除</Button>
         </PopConfirm>
     </>
-)`
+)`;
 export const popConfirmCode = `
 import PopConfirm from '@para-ui/core/PopConfirm';
 import Button from '@para-ui/core/Button';
@@ -99,7 +96,7 @@ return(
     <>
     <section className={'popConfirm-code'}>
     <div>
-    <PopConfirm title={'are you sure to delete this task？'}
+    <PopConfirm content={'这是内容文案，这是内容文案这是内容文案这是内容文案？'}
                         onOk={handleOk}
                         onCancel={handleCancel}
                         placement={'top-start'}
@@ -107,7 +104,7 @@ return(
             >
                 <Button variant="outlined">top-start</Button>
             </PopConfirm>
-            <PopConfirm title={'are you sure to delete this task？'}
+            <PopConfirm content={'这是内容文案，这是内容文案这是内容文案这是内容文案？'}
                         onOk={handleOk}
                         onCancel={handleCancel}
                         placement={'top'}
@@ -115,7 +112,7 @@ return(
             >
                 <Button variant="outlined">top</Button>
             </PopConfirm>
-            <PopConfirm content={'Are you sure to delete this task?'}
+            <PopConfirm content={'这是内容文案，这是内容文案这是内容文案这是内容文案？'}
                         onOk={handleOk}
                         onCancel={handleCancel}
                         placement={'top-end'}
@@ -125,25 +122,21 @@ return(
             </PopConfirm>
         </div>
         <div>
-            <PopConfirm title={'are you sure to delete this task？'}
-                        content={'Are you sure to delete this task?'}
+            <PopConfirm content={'这是内容文案，这是内容文案这是内容文案这是内容文案？'}
                         onOk={handleOk}
                         onCancel={handleCancel}
                         placement={'left-start'}
-                        type={'error'}
             >
                 <Button variant="outlined">left-start</Button>
             </PopConfirm>
-            <PopConfirm title={'are you sure to delete this task？'}
-                        content={'Are you sure to delete this task?'}
+            <PopConfirm content={'这是内容文案，这是内容文案这是内容文案这是内容文案？'}
                         onOk={handleOk}
                         onCancel={handleCancel}
                         placement={'left'}
             >
                 <Button variant="outlined">left</Button>
             </PopConfirm>
-            <PopConfirm title={'are you sure to delete this task？'}
-                        content={'Are you sure to delete this task?'}
+            <PopConfirm content={'这是内容文案，这是内容文案这是内容文案这是内容文案？'}
                         onOk={handleOk}
                         onCancel={handleCancel}
                         placement={'left-end'}
@@ -152,24 +145,24 @@ return(
             </PopConfirm>
         </div>
         <div>
-            <PopConfirm title={'are you sure to delete this task？'}
-                        content={'Are you sure to delete this task?'}
+            <PopConfirm title={'这是标题'}
+                        content={'这是内容文案，这是内容文案这是内容文案这是内容文案？'}
                         onOk={handleOk}
                         onCancel={handleCancel}
                         placement={'right-start'}
             >
                 <Button variant="outlined">right-start</Button>
             </PopConfirm>
-            <PopConfirm title={'are you sure to delete this task？'}
-                        content={'Are you sure to delete this task?'}
+            <PopConfirm title={'这是标题'}
+                        content={'这是内容文案，这是内容文案这是内容文案这是内容文案？'}
                         onOk={handleOk}
                         onCancel={handleCancel}
                         placement={'right'}
             >
                 <Button variant="outlined">right</Button>
             </PopConfirm>
-            <PopConfirm title={'are you sure to delete this task？'}
-                        content={'Are you sure to delete this task?'}
+            <PopConfirm title={'这是标题'}
+                        content={'这是内容文案，这是内容文案这是内容文案这是内容文案？'}
                         onOk={handleOk}
                         onCancel={handleCancel}
                         placement={'right-end'}
@@ -178,24 +171,24 @@ return(
             </PopConfirm>
         </div>
         <div>
-            <PopConfirm title={'are you sure to delete this task？'}
-                        content={'Are you sure to delete this task?'}
+            <PopConfirm title={'这是标题'}
+                        content={'这是内容文案，这是内容文案这是内容文案这是内容文案？'}
                         onOk={handleOk}
                         onCancel={handleCancel}
                         placement={'bottom-start'}
             >
                 <Button variant="outlined">bottom-start</Button>
             </PopConfirm>
-            <PopConfirm title={'are you sure to delete this task？'}
-                        content={'Are you sure to delete this task?'}
+            <PopConfirm title={'这是标题'}
+                        content={'这是内容文案，这是内容文案这是内容文案这是内容文案？'}
                         onOk={handleOk}
                         onCancel={handleCancel}
                         placement={'bottom'}
             >
                 <Button variant="outlined">bottom</Button>
             </PopConfirm>
-            <PopConfirm title={'are you sure to delete this task？'}
-                        content={'Are you sure to delete this task?'}
+            <PopConfirm title={'这是标题'}
+                        content={'这是内容文案，这是内容文案这是内容文案这是内容文案？'}
                         onOk={handleOk}
                         onCancel={handleCancel}
                         placement={'bottom-end'}
@@ -205,32 +198,7 @@ return(
         </div>
     </section>
 </>
-)`
-export const i18nPopConfirm = `
-import PopConfirm from '@para-ui/core/PopConfirm';
-import Button from '@para-ui/core/Button';
-
-const handleOk = () => {
-    console.log(':::ok');
-};
-
-const handleCancel = () => {
-    console.log(':::cancel');
-};
-
-return(
-<>
-<PopConfirm
-    title={'are you sure？'}
-    placement={'top'}
-    onOk={handleOk}
-    onCancel={handleCancel}
-    okText={'yes'}
-    cancelText={'no'}
->
-    <Button variant="outlined">删除</Button>
-</PopConfirm>
-</>)`
+)`;
 export const controlPopConfirm = `
 import PopConfirm from '@para-ui/core/PopConfirm';
 import Button from '@para-ui/core/Button';
@@ -240,8 +208,8 @@ const [open, setOpen] = React.useState(false);
 return(
     <>
         <PopConfirm
-            title={'are you sure？'}
-            placement={'top'}
+            title={'这是标题'}
+            content={'这是内容文案，这是内容文案这是内容文案这是内容文案？'}
             controllable={true}
             open={open}
             onOk={() => setOpen(false)}
@@ -250,4 +218,4 @@ return(
             <Button variant="outlined" onClick={() => setOpen(!open)}>可控</Button>
         </PopConfirm>
     </>
-)`
+)`;

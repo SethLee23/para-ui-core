@@ -51,7 +51,7 @@
 
     .comboselect-clear {
       position: absolute;
-      top: 9px;
+      top: 7px;
       right: 12px;
       opacity: 0;
       line-height: 0;
@@ -173,34 +173,34 @@
     }
   }
 
-  &-large {
-    .comboselect-wrapper {
-      min-height: 36px;
+  // &-large {
+  //   .comboselect-wrapper {
+  //     min-height: 32px;
 
-      .comboselect-overflow {
-        padding-top: 5px;
+  //     .comboselect-overflow {
+  //       padding-top: 3px;
 
-        &-item {
-          .comboselect-item {
-            height: 24px;
-            margin-bottom: 5px;
-            line-height: 24px;
-          }
-        }
+  //       &-item {
+  //         .comboselect-item {
+  //           height: 24px;
+  //           margin-bottom: 3px;
+  //           line-height: 24px;
+  //         }
+  //       }
 
-        //单选
-        &-single.comboselect-overflow {
-          height: 34px;
-        }
-      }
+  //       //单选
+  //       &-single.comboselect-overflow {
+  //         height: 34px;
+  //       }
+  //     }
 
-      .comboselect-arrow {
-        top: 8px;
-      }
-    }
-  }
+  //     .comboselect-arrow {
+  //       top: 6px;
+  //     }
+  //   }
+  // }
 
-  &-small {
+  &-small, &-medium {
     .comboselect-wrapper {
       min-height: 28px;
 
@@ -223,6 +223,9 @@
 
       .comboselect-arrow {
         top: 3px;
+      }
+      .comboselect-clear{
+        top: 5px;
       }
     }
   }

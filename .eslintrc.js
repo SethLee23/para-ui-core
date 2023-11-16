@@ -32,7 +32,7 @@ module.exports = {
   rules: {
       'prettier/prettier': 'warn', //如果有 prettier 冲突报出警告,用于fix的时候修复prettier格式化代码
       'react/react-in-jsx-scope': 0,
-      '@typescript-eslint/no-explicit-any': 1, // 禁用any
+      '@typescript-eslint/no-explicit-any': 0, // 禁用any
       'file-progress/activate':1, //进度条
       '@typescript-eslint/no-inferrable-types': 0, // 关闭强制不写类型
       'no-extra-boolean-cast':0, // 关闭禁止不必要的布尔转换

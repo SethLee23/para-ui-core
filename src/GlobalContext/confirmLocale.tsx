@@ -1,5 +1,7 @@
 import React from 'react';
 import defaultModalLocale from '../Modal/lang';
+import { GetLanguage } from '@paraview/lib';
+import { I18nData } from './intl';
 
 //confirm 默认中文
 let confirmRuntimeLocale = {
@@ -21,5 +23,6 @@ export const changeConfirmLocale = (newLocale: { [name: string]: any }) => {
 };
 
 export const getConfirmLocale = () => {
-    return confirmRuntimeLocale;
+    const lang = GetLanguage();
+    return (defaultModalLocale as I18nData)?.[lang] || defaultModalLocale['zh'];
 };

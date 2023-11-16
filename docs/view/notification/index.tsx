@@ -20,8 +20,8 @@ const ParaNotification: FunctionComponent = () => {
 
     const openNotification = () => {
         Notification.info({
-            message: 'Notification Title',
-            description: 'This is the content of the notification.',
+            message: '这是标题',
+            description: '这是内容文案，这是内容文案这是内容文案这是内容文案',
             onClick: () => {
                 console.log('Notification Clicked!');
             }
@@ -31,8 +31,8 @@ const ParaNotification: FunctionComponent = () => {
     const openNotificationWithIcon = (type: 'success' | 'warning' | 'error' | 'info') => {
         console.log()
         Notification[type]({
-            message: 'Notification Title',
-            description: 'This is the content of the notification.'
+            message: '这是标题',
+            description: '这是内容文案，这是内容文案这是内容文案这是内容文案'
         });
     };
 
@@ -53,8 +53,8 @@ const ParaNotification: FunctionComponent = () => {
             </Button>
         );
         Notification.info({
-            message: 'Notification Title',
-            description: 'This is the content of the notification.',
+            message: '这是标题',
+            description: '这是内容文案，这是内容文案这是内容文案这是内容文案',
             btn,
             key
         });
@@ -64,7 +64,7 @@ const ParaNotification: FunctionComponent = () => {
         Notification.info?.({
             message: `Notification ${placement}`,
             description:
-                'This is the content of the notification. This is the content of the notification. This is the content of the notification.',
+                '这是内容文案，这是内容文案这是内容文案这是内容文案 这是内容文案，这是内容文案这是内容文案这是内容文案 这是内容文案，这是内容文案这是内容文案这是内容文案',
             placement
         });
     };
@@ -73,7 +73,7 @@ const ParaNotification: FunctionComponent = () => {
         const key = 'updatable';
         Notification.info({
             key,
-            message: 'Notification Title',
+            message: '这是标题',
             description: 'description.',
         });
         setTimeout(() => {
@@ -90,7 +90,7 @@ const ParaNotification: FunctionComponent = () => {
             <Title name={'通知提醒框'}>代码演示</Title>
             <CodeBox components={{Notification,Button}} code={basicNotifi} title={'基本'} description={'最简单的用法，5 秒后自动关闭。'}>
                 <Button onClick={openNotification}>
-                    Open the notification
+                    通知提醒框
                 </Button>
             </CodeBox>
             <CodeBox components={{Notification,Button}} code={notificationWithoutClose} title={'不带关闭图标/自定义样式'} description={'不带关闭图标/自定义样式。'}>
@@ -108,7 +108,7 @@ const ParaNotification: FunctionComponent = () => {
             </CodeBox>
             <CodeBox components={{Notification,Button}} code={customBtnNotifi} title={'自定义按钮'} description={'自定义关闭按钮的样式和文字。'}>
                 <Button onClick={openCustomNotification}>
-                    Open the notification
+                    通知提醒框
                 </Button>
             </CodeBox>
             <CodeBox components={{Notification,Button,React}} code={placementNotifi} title={'位置'} description={'通知从右上角、右下角、左下角、左上角弹出。'}>
@@ -119,11 +119,11 @@ const ParaNotification: FunctionComponent = () => {
                     <Button onClick={openPlacement('bottomRight')}>bottomRight</Button>
                 </section>
             </CodeBox>
-            <CodeBox components={{Notification,Button}} code={updatableNotifi} title={'更新消息内容'} description={'可以通过唯一的 key 来更新内容。'}>
+            {/* <CodeBox components={{Notification,Button}} code={updatableNotifi} title={'更新消息内容'} description={'可以通过唯一的 key 来更新内容。'}>
                 <Button onClick={openNotificationByKey}>
-                    Open the notification
+                    通知提醒框
                 </Button>
-            </CodeBox>
+            </CodeBox> */}
             <APITable data={apiData}/>
             <APITable data={configApiData} showApi={false} subTitle={'全局配置参数'}/>
         </div>

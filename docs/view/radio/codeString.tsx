@@ -20,7 +20,7 @@ return(
         <Radio label={'选中禁用'} disabled={true} checked={true}  disabledTooltip={{title: '禁用提示'}}/>
         <br />
         <br />
-        <Radio label={'超出换行设置宽度'} style={{width: '100px'}} />
+        <Radio label={<AutoTips tipMaxWidth={'none'}>超出点点点设置宽度</AutoTips>} width={'100px'} />
         <Radio label={'超出换行设置宽度'} />
     </>
 )
@@ -94,10 +94,6 @@ return(
             mode={'text'}
             onClick={clickBtnSize}
             data={[
-                {
-                    text: '小(small)',
-                    value: 'small'
-                },
                 {
                     text: '中(medium)',
                     value: 'medium'

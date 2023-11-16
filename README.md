@@ -1,6 +1,8 @@
 ## 版本: 4.0.0-alpha
     para-ui/core@4.0.0-alpha 发布
         【lisq】
+        【确认框-Confirm】修复确认框国际化问题
+        【Upload】ImageUpload 文案添加居中
         【表单-FormItem】移除console.log
         【穿梭框-Transfer】移除console.log
         【文档】tooltip 添加FAQ、tooltip 和 popConfirm 添加依赖 badge

@@ -166,7 +166,7 @@ const ParaPageHeader: FunctionComponent = () => {
             <Title name={'页头'}>代码演示</Title>
             <CodeBox
                 code={basicPageHeader}
-                components={{PageHeader,InfoCircle,LanguageChinese,LanguageEnglish,Application,Quit,Voice,useState,ArrowRightFull}}
+                components={{PageHeader,InfoCircle,LanguageChinese,LanguageEnglish,Application,Quit,Voice,useState,ArrowRightFull, img}}
                 title={'基本'}
                 description={'基本。'}
             >
@@ -213,10 +213,10 @@ const ParaPageHeader: FunctionComponent = () => {
                                             icon: <Voice />,
                                             sign: true
                                         },
-                                        {
+                                        /*{
                                             label: '退出',
                                             icon: <Quit />
-                                        }
+                                        }*/
                                     ],
                                     onClick: clickBtn
                                 },

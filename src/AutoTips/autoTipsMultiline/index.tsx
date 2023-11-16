@@ -152,7 +152,7 @@ const AutoTipsMultiline: FunctionComponent<AutoTipsMultilineProps> = (props: Aut
                 interactive={interactive}
                 boundariesElement={'viewport'}
                 overlayClassName={`${$prefixCls}-auto-tips-multiline-tooltip`}
-                maxWidth={handMaxWidth()}
+                //maxWidth={handMaxWidth()}
             >
                 <div className="auto-tips-multiline-content-box">
                     <div className={'auto-tips-multiline-content'}>

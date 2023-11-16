@@ -28,7 +28,12 @@
         margin-right: 8px;
 
         & svg {
-          color: $NT1;
+          color: $NT2;
+          font-size: 18px;
+
+          &:hover {
+            color: $NP1;
+          }
         }
 
         & .collapse-expand-svg {
@@ -100,6 +105,10 @@
       & > .collapse-svg-box {
         & svg {
           color: $NT1;
+
+          &:hover {
+            color: $NT1;
+          }
         }
 
         & .collapse-expand-svg {

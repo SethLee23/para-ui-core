@@ -6,7 +6,7 @@
 @import "../Styles/theme";
 
 .#{$prefixCls}-password-rules {
-  padding: 14px 16px;
+  padding: 16px;
   line-height: 1.43;
 
   & > .password-rules-item {
@@ -51,9 +51,10 @@
             line-height: 1;
 
             svg {
-              font-size: 16px;
+              font-size: 18px;
               color: $NT3;
-              margin-top: 2px;
+              position: relative;
+              top: 1px;
             }
           }
         }

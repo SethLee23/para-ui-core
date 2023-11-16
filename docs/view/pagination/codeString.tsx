@@ -58,12 +58,13 @@ const changeRowsPerPage = (num: number | undefined) => {
 return (
   <>
     <Pagination
-        type={['sizes', 'pageRow', 'pager', 'jumper']}
+        type={['pageRow', 'pager']}
         flippingArrow={['prev', 'next']}
         total={100000}
         page={3}
         changePage={changePage}
         skipFunc={skipFunc}
+        pagerType='btn'
         changeRowsPerPage={changeRowsPerPage}
     />
   </>

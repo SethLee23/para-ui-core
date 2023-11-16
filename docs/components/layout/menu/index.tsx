@@ -40,11 +40,21 @@ const Menu: FunctionComponent<Props> = (props: Props) => {
                 }*/
                 if (item.newCom) {
                     item.label = (
-                        <>
-                            {item.label}
-                            <Tag color={"green"} style={{marginLeft: '8px', backgroundColor: 'rgb(96 196 19)', color: 'white'}}
+                        <div style={{display: 'flex', alignItems: 'center'}}>
+                            <span style={{
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis',
+                                whiteSpace: 'nowrap'
+                            }}>{item.label}</span>
+                            <Tag color={"green"}
+                                style={{
+                                    marginLeft: '8px',
+                                    backgroundColor: 'rgb(96 196 19)',
+                                    color: 'white',
+                                    margin: '0 0 0 8px'
+                                }}
                                 size="small">New</Tag>
-                        </>
+                        </div>
                     )
                 }
                 if (item.type !== 'level' && labelBol) {
@@ -136,11 +146,20 @@ const formatMapToTree = (data: any) => {
         pathList.shift();
         if (data[i].newCom) {
             data[i].label = (
-                <>
-                    {data[i].label}
-                    <Tag color={"green"} style={{marginLeft: '8px', backgroundColor: 'rgb(96 196 19)', color: 'white'}}
+                <div style={{display: 'flex', alignItems: 'center'}}>
+                    <span style={{
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        whiteSpace: 'nowrap'
+                    }}>{data[i].label}</span>
+                    <Tag color={"green"} style={{
+                        marginLeft: '8px',
+                        backgroundColor: 'rgb(96 196 19)',
+                        color: 'white',
+                        margin: '0 0 0 8px'
+                    }}
                         size="small">New</Tag>
-                </>
+                </div>
             )
         }
         if (pathList.length === 1) { // 父级根

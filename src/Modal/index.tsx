@@ -191,11 +191,11 @@ export const Modal: React.FC<ModalProps> = props => {
     //自定义内容样式
     const getContentStyle = () => {
         return {
-            ...bodyStyle,
-            width: contentWidth,
-            height: contentHeight,
             maxHeight: 478,
             minHeight: 118,
+            width: contentWidth,
+            height: contentHeight,
+            ...bodyStyle,
             ...contentStyle
         };
     };

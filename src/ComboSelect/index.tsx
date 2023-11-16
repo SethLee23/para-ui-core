@@ -233,7 +233,6 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
 
     //select className
     const makeSelectCls = () => {
-        const isMedium: boolean = size !== 'medium';
         return clsx(
             `${$prefixCls}-comboselect`,
             className,
@@ -245,7 +244,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
                 [`${$prefixCls}-comboselect-clear`]: hasAllClear,
                 [`${$prefixCls}-comboselect-non-popup`]: disablePopup
             },
-            isMedium && `${$prefixCls}-comboselect-${size}`
+            `${$prefixCls}-comboselect-${size}`
         );
     };
 
@@ -625,7 +624,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
                 />
             </div>
         );
-    }, [checkKeys, refresh, params, inRefresh, open]);
+    }, [checkKeys, refresh, params, inRefresh, disablePopup, open, getParams, fieldKey, checkable]);
 
     //树组件
     const treeMemo = useMemo(() => {
@@ -714,7 +713,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
                 />
             </div>
         );
-    }, [checkKeys, refresh, params, inRefresh, open, loadedKeys]);
+    }, [checkKeys, refresh, params, inRefresh, disablePopup, open, loadedKeys, mode, getParams, checkable]);
 
     //组合选择器输入框
     const comboSelectorInput = (

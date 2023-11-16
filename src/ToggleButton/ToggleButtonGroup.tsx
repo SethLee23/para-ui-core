@@ -108,17 +108,19 @@ const ToggleButtonGroup: FunctionComponent<ToggleButtonGroupProps> = props => {
             const { label, selected, ...rest } = item;
             const hasSelected: boolean = selected === undefined ? hasValueSelected(rest.value, value) : selected;
             return (
-                <ToggleButton
-                    key={idx}
-                    {...rest}
-                    style={style}
-                    selected={hasSelected}
-                    autoToolTipOverflow={type !== 'text'}
-                    variant={type === 'text' ? 'text' : 'outlined'}
-                    onClick={exclusive ? handleExclusiveChange : handleChange}
-                >
-                    {label}
-                </ToggleButton>
+                <div className='toggle-button-item' key={idx}>
+                    <ToggleButton
+                        {...rest}
+                        style={style}
+                        selected={hasSelected}
+                        autoToolTipOverflow={type !== 'text'}
+                        variant={type === 'text' ? 'text' : 'outlined'}
+                        onClick={exclusive ? handleExclusiveChange : handleChange}
+                        exclusive={exclusive}
+                    >
+                        {label}
+                    </ToggleButton>
+                </div>
             );
         });
     };

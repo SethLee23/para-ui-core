@@ -86,11 +86,11 @@
       vertical-align: middle;
       text-align: center;
       cursor: pointer;
-      color: $NT2;
+      color: $NT1;
     }
 
     &-mark-text-active {
-      color: $NT2;
+      color: $NT1;
     }
 
     &-step {
@@ -111,6 +111,12 @@
       cursor: pointer;
       border-radius: 50%;
       vertical-align: middle;
+
+      &:hover {
+        border-color: $NP1;
+        box-shadow: 0 0 4px $NPT2;
+        outline: 2px solid $NPT2;
+      }
     }
 
     &-dot-active {

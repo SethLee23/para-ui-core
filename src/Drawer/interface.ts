@@ -8,7 +8,7 @@ import { ButtonProps } from '../Button';
  */
 type GetContainer = string | HTMLElement | (() => HTMLElement) | false;
 type ILevelMove = number | [number, number];
-type IPlacement = 'left' | 'top' | 'right' | 'bottom';
+export type IPlacement = 'left' | 'top' | 'right' | 'bottom';
 
 export interface IOffsetStyle {
     width?: string | number;
@@ -22,10 +22,8 @@ export interface DrawerProps {
     width?: string | number;
     /** 高度 */
     height?: string | number;
-    /** 可拖拽边线调整大小 */
+    /** 可拖拽边线调整大小。请注意拖拽只可以增大抽屉尺寸，不可以减小！因为减小尺寸会失去设计时给出尺寸的意义 */
     resizable?: boolean;
-    /** 拖拽最小尺寸，抽屉方向为纵向时表示最小高度，横向时表示最小宽度，默认400 */
-    resizeMinimum?: number;
     /** 打开 */
     open?: boolean;
     /** 默认打开 */
@@ -94,5 +92,6 @@ export interface DrawerProps {
     /** 设置多层抽屉的推动行为  默认值 { distance: 100 }*/
     push?: boolean | { distance: string | number };
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     [name: string]: any;
 }

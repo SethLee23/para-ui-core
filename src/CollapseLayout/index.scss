@@ -61,6 +61,10 @@
 
       .switch-btn {
         z-index: 11;
+
+        svg {
+          font-size: 14px;
+        }
       }
 
       .drag-line {
@@ -90,7 +94,7 @@
 
         .drag-line {
           &:after {
-            background: $NP1;
+            background: $NPT8;
           }
         }
       }
@@ -115,16 +119,36 @@
           display: inline-block;
         }
       }
+
+      &.#{$prefixCls}-collapse-layout-right {
+        .collapse-layout-click {
+          .switch-btn {
+            right: -1px;
+          }
+        }
+      }
+
+      &.#{$prefixCls}-collapse-layout-bottom {
+        .collapse-layout-click {
+          .switch-btn {
+            bottom: -1px;
+          }
+        }
+      }
     }
   }
 
   &.#{$prefixCls}-collapse-layout-right {
     .collapse-layout-click {
       .switch-btn {
-        right: -1px;
+        right: 0px;
         @include click-box(50%, '', 20px, 70px, 0px, right);
         border-radius: 4px 0 0 4px;
         border-right: 1px solid $NP1;
+
+        &:hover {
+          border-color: $NPT8;
+        }
       }
     }
 
@@ -139,6 +163,10 @@
         @include click-box(50%, 0, 20px, 70px, 0px, left);
         border-left: 1px solid $NP1;
         border-radius: 0 4px 4px 0;
+
+        &:hover {
+          border-color: $NPT8;
+        }
       }
     }
 
@@ -168,7 +196,7 @@
     .collapse-layout-click {
       flex-direction: column;
 
-      .switch-btn{
+      .switch-btn {
         transform: translateY(-50%);
       }
 
@@ -195,6 +223,10 @@
         @include click-box(0, 50%, 70px, 20px, 0, top);
         border-top: 1px solid $NP1;
         border-radius: 0 0 4px 4px;
+
+        &:hover {
+          border-color: $NPT8;
+        }
       }
     }
 
@@ -205,11 +237,15 @@
 
   &.#{$prefixCls}-collapse-layout-bottom {
     .collapse-layout-click {
-      .switch-btn{
+      .switch-btn {
         @include click-box('', 50%, 70px, 20px, 0, bottom);
-        bottom: -1px;
+        bottom: 0px;
         border-bottom: 1px solid $NP1;
         border-radius: 4px 4px 0 0;
+
+        &:hover {
+          border-color: $NPT8;
+        }
       }
     }
 
@@ -236,7 +272,7 @@
     }
 
     .collapse-layout-click {
-      .switch-btn{
+      .switch-btn {
         transform: translateX(-50%);
       }
 

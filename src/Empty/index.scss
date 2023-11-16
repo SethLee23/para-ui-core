@@ -41,6 +41,9 @@
       span {
         color: $NP1;
         cursor: pointer;
+        &:hover {
+          color: $NPT8;
+        }
       }
     }
   }
@@ -54,7 +57,7 @@
   &.#{$prefixCls}-empty-small {
     & > .empty-description {
       margin-top: 10px;
-      font-size: $smallest;
+      font-size: $small;
     }
   }
 }

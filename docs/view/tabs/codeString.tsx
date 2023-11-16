@@ -182,7 +182,7 @@ const handleChange = (value: any, selectItem: any): void => {
 };
 
 const handleEdit = (tab: any) => {
-    let idx = data.findIndex((_: any) => _.key === tab.key);
+    let idx = data.findIndex((_: any) => _.value === tab.value);
     data.splice(idx, 1);
     setData([...data]);
     setValue(0);
@@ -191,7 +191,7 @@ const handleEdit = (tab: any) => {
 const handleAdd = () => {
     data.push({
         label: 'New Tab',
-        value: Math.ceil(Math.random() * 100)
+        value: new Date().valueOf()
     });
     setData([...data]);
 };
@@ -202,7 +202,6 @@ return(
         value={value}
         editable
         showAdd
-        showPopConfirm
         onChange={handleChange}
         onEdit={handleEdit}
         onAdd={handleAdd}
@@ -381,7 +380,7 @@ const handleChange = (value: any, selectItem: any): void => {
 };
 
 const handleEdit = (tab: any) => {
-    let idx = data.findIndex((_: any) => _.key === tab.key);
+    let idx = data.findIndex((_: any) => _.value === tab.value);
     data.splice(idx, 1);
     setData([...data]);
     setValue(0);
@@ -390,7 +389,7 @@ const handleEdit = (tab: any) => {
 const handleAdd = () => {
     data.push({
         label: 'New Tab',
-        value: Math.ceil(Math.random() * 100)
+        value: new Date().valueOf()
     });
     setData([...data]);
 };
@@ -412,7 +411,7 @@ return(
 export const tabsContainer = `
 import Tabs from '@para-ui/core/Tabs';
 
-const tabsData = [
+const [data, setData] = React.useState<any>([
     {
         label: 'Tab1',
         value: 1,
@@ -428,13 +427,27 @@ const tabsData = [
         value: 3,
         content: 'Content of Tab Pane 3'
     }
-];
+]);
+
+const handleEdit = (tab: any) => {
+    let idx = data.findIndex((_: any) => _.value === tab.value);
+    data.splice(idx, 1);
+    setData([...data]);
+};
+
+const handleAdd = () => {
+    data.push({
+        label: 'New Tab',
+        value: new Date().valueOf(),
+        content: 'Content of New Tab'
+    });
+    setData([...data]);
+};
 
 return(
     <>
         <p>usage1</p>
-        <Tabs mode={'card-container'} data={tabsData}/>
-        <br/>
+        <Tabs mode={'card-container'} data={data} />
         <br/>
         <p>usage2</p>
         <Tabs type={'card-container'}>
@@ -448,6 +461,9 @@ return(
                 Content of Tab Pane 3
             </Tabs.TabPane>
         </Tabs>
+        <br/>
+        <p>新增和删除</p>
+        <Tabs mode={'card-container'} data={data} editable onEdit={handleEdit} onAdd={handleAdd} />
     </>
 )
 `;
@@ -529,7 +545,7 @@ const [data, setData] = React.useState<any>([
   ]);
 
 const handleEdit = (tab: any) => {
-    let idx = data.findIndex((_: any) => _.key === tab.key);
+    let idx = data.findIndex((_: any) => _.value === tab.value);
     data.splice(idx, 1);
     setData([...data]);
 };
@@ -537,7 +553,7 @@ const handleEdit = (tab: any) => {
 const handleAdd = () => {
     data.push({
         label: 'New Tab',
-        value: Math.ceil(Math.random() * 100)
+        value: new Date().valueOf()
     });
     setData([...data]);
 };
