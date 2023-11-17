@@ -102,7 +102,8 @@ export const Box = (props: IBox) => {
             new Sortable(ref.current as unknown as HTMLElement, {
                 animation: 180,
                 ghostClass: 'blue-background-class',
-                handle: '.handle',
+                dragClass:'drag-item',
+                easing:'step-start',
                 onEnd: evt => {
                     onEndSort?.(evt.oldIndex, evt.newIndex);
                 }
@@ -184,6 +185,7 @@ export const Box = (props: IBox) => {
                             {rightIcon ? <div className="right-icon">{rightIcon(item)}</div> : null}
                             {direction === 'right' ? (
                                 <div className="handle">
+                                    {rightIcon ? <span className='handle-line'></span> : null}
                                     <Drag size="medium" />
                                 </div>
                             ) : null}
@@ -191,41 +193,43 @@ export const Box = (props: IBox) => {
                     );
                 })}
             </div>
-            <div className="footer">
-                <div>
-                    <Button
-                        variant="text"
-                        className={`${
-                            checkCount.length === data.length - disabledCount && data.length > 0 ? 'btn-on' : ''
-                        }`}
-                        onClick={() => {
-                            queryAll(checkCount.length !== data.length - disabledCount, direction);
-                        }}
-                    >
-                        {/*全选*/}
-                        {intl({ id: 'allCheck' })}
-                    </Button>
-                    <Button
-                        variant="text"
-                        className={`${
-                            checkCount.length === 0 || checkCount.length === data.length - disabledCount
-                                ? 'btn-off'
-                                : ''
-                        }`}
-                        disabled={checkCount.length === 0 || checkCount.length === data.length - disabledCount}
-                        onClick={() => {
-                            inverse(direction);
-                        }}
-                    >
-                        {/*反选*/}
-                        {intl({ id: 'inVertCheck' })}
-                    </Button>
-                </div>
+            {multiple && (
+                <div className="footer">
+                    <div>
+                        <Button
+                            variant="text"
+                            className={`${
+                                checkCount.length === data.length - disabledCount && data.length > 0 ? 'btn-on' : ''
+                            }`}
+                            onClick={() => {
+                                queryAll(checkCount.length !== data.length - disabledCount, direction);
+                            }}
+                        >
+                            {/*全选*/}
+                            {intl({ id: 'allCheck' })}
+                        </Button>
+                        <Button
+                            variant="text"
+                            className={`${
+                                checkCount.length === 0 || checkCount.length === data.length - disabledCount
+                                    ? 'btn-off'
+                                    : ''
+                            }`}
+                            disabled={checkCount.length === 0 || checkCount.length === data.length - disabledCount}
+                            onClick={() => {
+                                inverse(direction);
+                            }}
+                        >
+                            {/*反选*/}
+                            {intl({ id: 'inVertCheck' })}
+                        </Button>
+                    </div>
 
-                <div className="count">
-                    {checkCount.length}/{data.length}
+                    <div className="count">
+                        {checkCount.length}/{data.length}
+                    </div>
                 </div>
-            </div>
+            )}
         </div>
     );
 };

@@ -14,7 +14,7 @@ import { compileWithSucrase, renderWithDependency } from '../codeEditor/utils';
 import Editor, { loader } from '@monaco-editor/react';
 import { debounce } from 'src/ComboSelect/utils';
 import EditFile from '@para-ui/icons/EditFile';
-import * as ParUI from '@para-ui/core';
+import * as ParUI from 'src/index';
 import * as monaco from 'monaco-editor';
 
 import './index.scss';
@@ -85,8 +85,8 @@ const CodeBox: FC<CodeBoxProps> = props => {
             if (ref.current && code) {
                 const el = ref.current;
                 const sandbox = withSandbox({
-                    ...components,
-                    ...BOX_COMMON_DEPENDENCY,
+                  ...BOX_COMMON_DEPENDENCY,
+                  ...components,
                     React,
                     ReactDOM
                 });
