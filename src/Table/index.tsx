@@ -804,8 +804,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     const itemWidth = getStringInNumber(handW);
                     item.paraui_right_width = rightOps;
                     rightOps += itemWidth;
-                    // 最后一个
-                    if (i === rightArr.length - 1) {
+                    // 第一个
+                    if (i === 0) {
                         item.paraui_fixed_right_first = true;
                     } else {
                         item.paraui_fixed_right_first = false;

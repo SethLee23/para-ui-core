@@ -197,7 +197,7 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                             <Tooltip
                                 key={index}
                                 disabled={true}
-                                title={item.label || item.toolTipTitle}
+                                title={item.toolTipTitle}
                             >
                                 {handleBox(item, item.label || item.toolTipTitle, index)}
                             </Tooltip>
