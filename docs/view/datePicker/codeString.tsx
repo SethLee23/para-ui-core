@@ -25,7 +25,6 @@ return (
                         labelTooltip={{tooltip: '帮助提示'}}
                         error={true}
                         helperText={'请选择'}/>
-            <DatePicker label={'必填'} labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
         </section>
     </>
 )
@@ -43,7 +42,6 @@ return (
             <RangePicker picker="week"/>
             <RangePicker picker="month"/>
             <RangePicker picker="year"/>
-            <RangePicker label={'必填'} labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}/>
         </section>
     </>
 )

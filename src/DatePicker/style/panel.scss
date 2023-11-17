@@ -59,7 +59,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
       color: $NT1;
 
       &:hover {
-        color: $NT1;
+        color: $NP1;
       }
     }
 
@@ -224,7 +224,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     &-in-view#{$pre}-range-end .#{$cellClassName} {
       color: $NA4;
       background: $NP1;
-      border-radius: 4px;
+      border-radius: 2px;
     }
 
     &-in-view#{$pre}-range-start:not(&-range-start-single),
@@ -254,7 +254,8 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
         position: absolute;
         top: 50%;
         z-index: 0;
-        height: 24px;
+        height: 22px;
+        border-radius: 2px;
         border-top: 1px dashed $NP1;
         border-bottom: 1px dashed $NP1;
         transform: translateY(-50%);
@@ -445,6 +446,9 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
       color: $NP1;
       font-size: $small;
       cursor: pointer;
+      &:hover{
+        color: $NPT8;
+      }
     }
   }
 
@@ -454,11 +458,11 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     font-size: $small;
 
     &:hover {
-      color: $NP1;
+      color: $NPT8;
     }
 
     &:active {
-      color: $NP1;
+      color: $NPT8;
     }
 
     &-disabled {
@@ -642,7 +646,7 @@ $picker-cell-inner-cls: '#{$picker-prefix-cls}-cell-inner';
     .#{$picker-prefix-cls}-content {
       display: flex;
       flex: auto;
-      height: 224px;
+      height: 210px;
     }
 
     &-column {

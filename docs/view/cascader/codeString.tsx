@@ -68,6 +68,80 @@ return(
     ></Cascader>
   </>
 )`
+
+export const disableCascader = `
+import Cascader from '@para-ui/core/Cascader';
+const addressOptions = [
+    {
+      label: "福建",
+      value: "fj",
+      disabled:true,
+      disableTitle:'禁用原因',
+      children: [
+        {
+          label: "福州",
+          value: "fuzhou",
+          children: [
+            {
+              label: "马尾",
+              value: "mawei",
+            },
+          ],
+        },
+        {
+          label: "泉州",
+          value: "quanzhou",
+        },
+      ],
+    },
+    {
+      label: "浙江",
+      value: "zj",
+      children: [
+        {
+          label: "杭州",
+          value: "hangzhou",
+          children: [
+            {
+              label: "余杭",
+              value: "yuhang",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      label: "北京",
+      value: "bj",
+      children: [
+        {
+          label: "朝阳区",
+          value: "chaoyang",
+        },
+        {
+          label: "海淀区",
+          value: "haidian",
+          disabled: true,
+        },
+      ],
+    },
+  ];
+
+  const [value, setValue] = useState<(string | number)[]>([]);
+  const onChange = (value: (string | number)[]) => {
+    setValue(value);
+  };
+
+return(
+  <>
+    <Cascader
+      value={value}
+      options={addressOptions}
+      onChange={onChange}
+    ></Cascader>
+  </>
+)`
+
 export const titleCascader = `
 import Cascader from '@para-ui/core/Cascader';
 

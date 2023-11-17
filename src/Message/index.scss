@@ -24,21 +24,21 @@
   }
   .msg-icon {
     position: absolute;
-    top: 13px;
+    top: 11px;
     left: 16px;
     line-height: 0;
 
     svg {
-      font-size: $small;
+      font-size: $large;
       color: currentColor;
     }
   }
   .msg-text {
     display: inline-block;
-    max-width: 354px;
+    width: 352px;
     word-wrap: break-word;
     margin-right: 32px;
-    margin-left: 22px;
+    margin-left: 24px;
     line-height: 20px;
     word-break: break-all;
 
@@ -52,14 +52,14 @@
 
     .msg-desc {
       display: block;
-      margin-top: 5px;
+      margin-top: 8px;
       font-weight: $normal;
       word-wrap: break-word;
     }
   }
   .msg-close {
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
     border-radius: 2px;
     display: flex;
     align-items: center;
@@ -67,13 +67,13 @@
 
     position: absolute;
     right: 16px;
-    top: 13px;
+    top: 11px;
     cursor: pointer;
     line-height: 0;
     pointer-events: auto;
 
     svg {
-      font-size: $small;
+      font-size: $large;
       color: currentColor;
     }
   }
@@ -95,12 +95,12 @@
     //box-shadow: $boxShadow;
     text-align: left;
     &.msg-wrapper-title {
-      padding: 13px 16px;
+      padding: 16px 16px;
       .msg-icon {
-        top: 16px;
+        top: 17px;
       }
       .msg-close {
-        top: 16px;
+        top: 17px;
       }
     }
   }

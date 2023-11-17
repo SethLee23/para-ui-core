@@ -14,6 +14,7 @@ import {
   childrenCascader,
   titleCascader,
   loadingCascader,
+  disableCascader,
 } from "./codeString";
 import apiData, { apiOptionData } from "./api";
 import Alipay from "@para-ui/icons/Alipay";
@@ -187,6 +188,13 @@ const ParaCascader: FunctionComponent = () => {
     <div className={"paraui-cascader-demo"}>
       <Title name={"级联选择器"}>代码演示</Title>
       <CodeBox components={{Cascader,useState,Alipay,LoadingOutlined}} code={basicCascader} title={"基本"} description={"基本。"}>
+        <Cascader
+          value={value}
+          options={addressOptions}
+          onChange={onChange}
+        ></Cascader>
+      </CodeBox>
+      <CodeBox components={{Cascader,useState,Alipay,LoadingOutlined}} code={disableCascader} title={"禁用"} description={"禁用某项的级联选择器。"}>
         <Cascader
           value={value}
           options={addressOptions}
