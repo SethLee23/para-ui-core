@@ -21,7 +21,7 @@
       }
 
       & .collapse-svg-box {
-        color: $NT1;
+        color: $NT2;
         margin-right: 0;
       }
       &:hover {
@@ -54,10 +54,10 @@
     }
 
     & > .#{$rcPrefixCls}-collapse-content {
-      margin-top: 20px;
       & > .#{$rcPrefixCls}-collapse-content-box {
         padding-left: 0px;
         padding-right: 0px;
+        padding-bottom: 0;
       }
     }
   }

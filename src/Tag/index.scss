@@ -49,8 +49,15 @@
   color: $NT1;
   white-space: nowrap;
   background: $NA2;
-  border-radius: 4px;
+  border-radius: 2px;
   line-height: 18px;
+
+  .tag-custom-icon {
+    &:hover {
+      background: none !important;
+      cursor: default;
+    }
+  }
 
   .tag-close-icon {
     &:hover {
@@ -151,6 +158,13 @@
     display: none;
   }
 }
+
+.#{$prefixCls}-tag-small {
+  svg {
+    font-size: 12px;
+  }
+}
+
 
 //tag group
 .#{$prefixCls}-tag-group {
