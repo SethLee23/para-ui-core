@@ -214,6 +214,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             const json: any = DeepClone(selectFilterCom);
             delete json[filterHead.name];
             setSelectFilterCom(json);
+            changeFilter && changeFilter({ ...json });
+            setFilterHead({});
         }
     };
 

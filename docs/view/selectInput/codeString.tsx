@@ -38,7 +38,7 @@ return(
             <h3>单选</h3>
             <SelectInput
                 label="下拉输入(超出不换行)(输入框在文本框)"
-                placeholder="请选择"
+                placeholder="请输入, 回车生成"
                 list={list1}
                 value={valueRadio1}
                 onChange={changeRadio1}
@@ -47,7 +47,7 @@ return(
             />
             <SelectInput
                 label="下拉输入(超出换行)(输入框在文本框)"
-                placeholder="请选择"
+                placeholder="请输入, 回车生成"
                 list={list1}
                 value={valueRadio1}
                 onChange={changeRadio1}
@@ -56,7 +56,7 @@ return(
             />
             <SelectInput
                 label="下拉输入(超出不换行)(输入框在浮层)"
-                placeholder="请选择"
+                placeholder="请输入, 回车生成"
                 list={list1}
                 value={valueRadio1}
                 onChange={changeRadio1}
@@ -65,7 +65,7 @@ return(
             />
             <SelectInput
                 label="下拉输入(超出换行)(输入框在浮层)"
-                placeholder="请选择"
+                placeholder="请输入, 回车生成"
                 list={list1}
                 value={valueRadio1}
                 onChange={changeRadio1}
@@ -77,7 +77,7 @@ return(
             <h3>多选</h3>
             <SelectInput
                 label="下拉输入(输入框在文本框)"
-                placeholder="请选择"
+                placeholder="请输入, 回车生成"
                 list={list1}
                 value={valueCheck1}
                 onChange={changeCheck1}
@@ -87,7 +87,7 @@ return(
             />
             <SelectInput
                 label="下拉输入(超出换行)(输入框在文本框)"
-                placeholder="请选择"
+                placeholder="请输入, 回车生成"
                 list={list1}
                 value={valueCheck1}
                 onChange={changeCheck1}
@@ -97,7 +97,7 @@ return(
             />
             <SelectInput
                 label="下拉输入(超出不换行)(输入框在浮层)"
-                placeholder="请选择"
+                placeholder="请输入, 回车生成"
                 list={list1}
                 value={valueCheck1}
                 onChange={changeCheck1}
@@ -107,7 +107,7 @@ return(
             />
             <SelectInput
                 label="下拉输入(超出换行)(输入框在浮层)"
-                placeholder="请选择"
+                placeholder="请输入, 回车生成"
                 list={list1}
                 value={valueCheck1}
                 onChange={changeCheck1}
@@ -140,7 +140,7 @@ return(
             <h3>单选</h3>
             <SelectInput
                 label="下拉输入"
-                placeholder="请选择"
+                placeholder="请输入, 回车生成"
                 value={valueRadio1}
                 onChange={changeRadio1}
                 showSelect={false}
@@ -150,7 +150,7 @@ return(
             <h3>多选</h3>
             <SelectInput
                 label="下拉输入"
-                placeholder="请选择"
+                placeholder="请输入, 回车生成"
                 value={valueCheck1}
                 onChange={changeCheck1}
                 multiple={true}

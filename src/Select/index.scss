@@ -296,6 +296,10 @@
         }
       }
 
+      & > .radio-select-content{
+        color: $NT2;
+      }
+
       & > .check-select-content {
         & > .check-select-content-item {
           & > span {

@@ -110,7 +110,7 @@ const headData: HeadDataProps[] = [
     {
         name: 'name',
         label: '姓名',
-        selected: true,
+        selected: true
     },
     {
         name: 'age',
@@ -120,7 +120,7 @@ const headData: HeadDataProps[] = [
     {
         name: 'sex',
         label: '性别',
-        selected: true
+        selected: true,
     },
     {
         name: 'address',
@@ -861,6 +861,7 @@ return(
 
 export const localFilterSearchTable = `
 import Table from '@para-ui/core/Table';
+import Search from '@para-ui/core/Search';
 import {HeadDataProps} from '@para-ui/core/Table/interface';
 
 const [dataSource, setDataSource] = useState<any[]>([]);
@@ -943,7 +944,7 @@ const headData: HeadDataProps[] = [
 return(
     <>
         <div style={{width: '100%', height: '600px'}}>
-       <Search value={searchKey} onChange={(value: string) => setSearchKey(value)} style={{marginBottom: '20px'}} />
+       <Search placeholder={'请输入搜索内容'} value={searchKey} onChange={(value: string) => setSearchKey(value)} style={{marginBottom: '20px'}} />
         <Table
             data={dataSource}
             headData={headData}

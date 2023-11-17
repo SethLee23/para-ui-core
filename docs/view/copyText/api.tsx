@@ -47,7 +47,7 @@ const apiData: RowsData = [
         name: 'timeout',
         desc: '延时',
         type: 'number',
-        default: '300'
+        default: '800'
     },
     {
         name: 'onCopy',
