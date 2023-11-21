@@ -70,7 +70,7 @@ const template: Function = ({ icon, text, id, type, html, close, desc, hideIcon 
     let item: HTMLElement | null = document.createElement('div');
     item.className = `msg-item`;
     item.id = id || '';
-    item.innerHTML = `<div class="msg-wrapper message-fadeInDown msg-${type}">
+    item.innerHTML = `<div class="msg-wrapper message-fadeInDown ${close ? 'message-close' : 'message-no-close'} msg-${type}">
                 ${icon ? `<div class="msg-icon"></div>` : ''}
                 <div class="msg-text"></div>
                 ${close ? `<div class="msg-close"></div>` : ''}

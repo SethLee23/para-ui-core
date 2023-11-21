@@ -19,6 +19,13 @@
     pointer-events: none;
   }
 
+  .message-no-close{
+    .msg-text{
+      width: 384px;
+      margin-right: 0;
+    }
+  }
+
 
   .msg-item {
   }
