@@ -85,7 +85,7 @@ const apiData: RowsData = [
     },
     {
         name: 'navWithPadding',
-        desc: '选项卡导航栏主轴是否具有间距，开启为20px间距，关闭为0间距',
+        desc: '线性选项卡导航栏主轴是否具有间距，开启为20px间距，关闭为0间距',
         type: 'boolean',
         default: 'true'
     },

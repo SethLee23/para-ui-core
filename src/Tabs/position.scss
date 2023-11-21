@@ -11,7 +11,7 @@
     flex-direction: column;
   }
 
-  &.#{$rcPrefixCls}-nav-padding {
+  &.#{$prefixCls}-tabs-line.#{$rcPrefixCls}-nav-padding {
     &.#{$rcPrefixCls}-tabs-top > .#{$rcPrefixCls}-tabs-nav,
     &.#{$rcPrefixCls}-tabs-bottom > .#{$rcPrefixCls}-tabs-nav,
     &.#{$rcPrefixCls}-tabs-top > div > .#{$rcPrefixCls}-tabs-nav,
