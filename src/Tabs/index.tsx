@@ -79,6 +79,8 @@ export interface TabsProps extends Omit<RcTabsProps, 'editable'> {
     /** 默认单选值 */
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     defaultRadioValue?: any;
+    /** 选项卡导航栏主轴是否具有间距，开启为20px间距，关闭为0间距，默认开启 */
+    navWithPadding?: boolean;
     /** 单选值切换的回调 */
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     onRadioChange?: (radioValue: any) => void;
@@ -119,6 +121,7 @@ export const Tabs: FC<TabsProps> = props => {
         radio,
         radioValue,
         defaultRadioValue,
+        navWithPadding = true,
         onRadioChange,
         ...restProps
     } = props;
@@ -277,7 +280,8 @@ export const Tabs: FC<TabsProps> = props => {
                     [`${prefixCls}-card-container ${prefixCls}-card`]: inType === 'card-container',
                     [`${prefixCls}-centered`]: centered,
                     [`${prefixCls}-no-child`]: hasChildNode(),
-                    [`${prefixCls}-editable-track`]: inType === 'track' && editable
+                    [`${prefixCls}-editable-track`]: inType === 'track' && editable,
+                    [`${$rcPrefixCls}-nav-padding`]: navWithPadding
                 },
                 className
             )}
