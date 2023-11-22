@@ -28,20 +28,6 @@
       border-color: $NP1;
     }
 
-    &-checked::after {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 1px solid $NP1;
-      border-radius: 2px;
-      visibility: hidden;
-      animation: treeCheckboxEffect 0.36s ease-in-out;
-      animation-fill-mode: backwards;
-      content: '';
-      box-sizing: border-box;
-    }
 
     &:hover::after,
     .#{$checkbox-prefix-cls}-wrapper:hover &::after {
