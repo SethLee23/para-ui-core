@@ -60,8 +60,6 @@ $select-tree-prefix-cls: $prefixCls + "-select-tree";
   & &-title-wrapper {
     display: inline-flex;
     align-items: center;
-    margin: 0 -6px;
-    padding: 0 8px;
     overflow: hidden;
 
     .sector-anchor {

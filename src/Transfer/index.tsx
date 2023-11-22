@@ -312,7 +312,6 @@ export const Transfer = (props: TransferProps) => {
                 </Button.IconButton>
                 <Button.IconButton
                     className={'btn btn-left'}
-                    variant={'outlined'}
                     disabled={rightCount.length <= 0 || rightData[0]?.checked || animationsLock}
                     toolTipTitle={rightCount.length <= 0 || rightData[0]?.checked ? intl({ id: 'leftBtnTips' }) : ''}
                     TooltipProps={{
