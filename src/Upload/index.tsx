@@ -41,6 +41,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         uploading = true,
         showLoading: loading = true,
         dragArea,
+        disabledTooltip,
         ...restProps
     } = props;
 
@@ -216,14 +217,16 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         let icon: ReactNode = <UploadIcon />;
         let text: ReactNode = children;
         if (showLoading) {
-            icon = <LoadingIcon />;
             text = intl({ id: 'uploading' });
         }
         return (
             <Button
+                disabled={props.disabled}
+                toolTipTitle={disabledTooltip}
                 variant={'outlined'}
                 size={size}
                 startIcon={icon}
+                loading={showLoading}
                 className={clsx(showLoading && `${$prefixCls}-button-loading`)}
             >
                 {text}

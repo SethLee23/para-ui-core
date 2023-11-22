@@ -1,4 +1,5 @@
 import React, { ReactNode } from 'react';
+import { TooltipProps } from '../Tooltip';
 import {
     RcFile as OriRcFile,
     Action,
@@ -65,6 +66,8 @@ export interface UploadProps<T = any> {
     className?: string;
     /**禁用*/
     disabled?: boolean;
+    /** 禁用提示 */
+    disabledTooltip?: TooltipProps;
     /**控件默认span*/
     component?: React.JSXElementConstructor<any>;
     /**上传地址*/
