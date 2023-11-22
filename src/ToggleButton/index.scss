@@ -12,7 +12,7 @@
             color: $NP1;
 
             &[disabled] {
-                color: $NT1;
+                color: $NT2;
             }
         }
     }
@@ -42,7 +42,7 @@
                 color: $NT3;
             }
             &.#{$prefixCls}-toggle-button-selected  {
-                color: $NT1;
+                color: $NT2;
                 background-color: $NA3;
                 border: 1px solid $NA1;
             }
@@ -107,7 +107,7 @@
                 }
             }
             &.#{$prefixCls}-toggle-button-selected {
-                color: $NT1;
+                color: $NT2;
                 background-color: $NA3;
             }
         }
@@ -121,12 +121,12 @@
     }
 
     &-disabled#{&} {
-        color: $NT1;
+        color: $NT2;
         // pointer-events: auto;
         // cursor: not-allowed;
 
         &:hover {
-            color: $NT1;
+            color: $NT2;
         }
     }
 
@@ -198,7 +198,7 @@
                 }
 
                 &[disabled] {
-                    color: $NT1;
+                    color: $NT2;
                     background-color: transparent;
                     border: 0;
 
