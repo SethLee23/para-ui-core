@@ -41,6 +41,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         uploading = true,
         showLoading: loading = true,
         dragArea,
+        disabledTooltip,
         ...restProps
     } = props;
 
@@ -221,6 +222,8 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         }
         return (
             <Button
+                disabled={props.disabled}
+                toolTipTitle={disabledTooltip}
                 variant={'outlined'}
                 size={size}
                 startIcon={icon}
