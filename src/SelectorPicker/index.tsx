@@ -252,7 +252,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = props => {
 
         return (
             <div
-                className={'selector-picker-dropdown-content'}
+                className={`selector-picker-dropdown-content ${$prefixCls}-scrollbar-small`}
                 style={{ width: `${refDom && refDom.current ? refDom.current.offsetWidth : 0}px` }}
             >
                 <Selector {...handSelectorProps()} />

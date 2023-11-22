@@ -466,6 +466,7 @@
 .#{$prefixCls}-select-popover {
   &.#{$rcPrefixCls}-dropdown {
     & .select-popover-content {
+      padding: 4px 0;
       &.select-popover-content-search {
         & > .select-popover-list {
           padding-top: 0px;
@@ -532,7 +533,6 @@
       }
 
       & > .select-popover-list {
-        padding: 4px 0;
         max-height: $dropdownMaxHeight;
         overflow: auto;
 

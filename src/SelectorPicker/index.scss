@@ -459,6 +459,8 @@
 }
 
 .#{$prefixCls}-selector-picker-dropdown {
+  padding: 4px 0;
+
   .#{$prefixCls}-selector {
     border: 0;
   }
