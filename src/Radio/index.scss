@@ -6,7 +6,7 @@
   font-weight: $normal;
   cursor: pointer;
   display: inline-flex;
-  align-items: flex-start;
+  align-items: center;
   line-height: 16px;
 
   &:hover {
@@ -207,7 +207,7 @@
   // 小
   &.#{$prefixCls}-radio-small {
     & > .radio-box {
-      top: 1px;
+      //top: 1px;
 
       & > .radio-box-inner {
         width: 14px;
@@ -224,7 +224,7 @@
   // 中
   &.#{$prefixCls}-radio-medium {
     & > .radio-box {
-      top: 1px;
+      //top: 1px;
 
       & > .radio-box-inner {
         width: 14px;
@@ -241,7 +241,7 @@
   // 大
   &.#{$prefixCls}-radio-large {
     & > .radio-box {
-      top: 1px;
+      //top: 1px;
 
       & > .radio-box-inner {
         width: 14px;
