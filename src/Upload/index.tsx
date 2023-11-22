@@ -217,7 +217,6 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         let icon: ReactNode = <UploadIcon />;
         let text: ReactNode = children;
         if (showLoading) {
-            icon = <LoadingIcon />;
             text = intl({ id: 'uploading' });
         }
         return (
@@ -227,6 +226,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
                 variant={'outlined'}
                 size={size}
                 startIcon={icon}
+                loading={showLoading}
                 className={clsx(showLoading && `${$prefixCls}-button-loading`)}
             >
                 {text}
