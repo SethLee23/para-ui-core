@@ -189,6 +189,10 @@
   &.#{$prefixCls}-select-allow-clear {
     & > .select-content {
       padding-right: 38px;
+
+      .select-label-placeholder {
+        padding-right: 38px;
+      }
     }
 
     // 有值
@@ -264,6 +268,10 @@
     & > .select-content {
       padding-right: 38px;
 
+      .select-label-placeholder {
+        padding-right: 38px;
+      }
+
       & > .select-svg {
         & > svg {
           opacity: 1;
@@ -286,6 +294,10 @@
             color: $NT2;
           }
         }
+      }
+
+      & > .radio-select-content{
+        color: $NT2;
       }
 
       & > .check-select-content {
@@ -454,6 +466,7 @@
 .#{$prefixCls}-select-popover {
   &.#{$rcPrefixCls}-dropdown {
     & .select-popover-content {
+      padding: 4px 0;
       &.select-popover-content-search {
         & > .select-popover-list {
           padding-top: 0px;
@@ -520,7 +533,6 @@
       }
 
       & > .select-popover-list {
-        padding: 4px 0;
         max-height: $dropdownMaxHeight;
         overflow: auto;
 

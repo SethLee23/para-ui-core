@@ -94,7 +94,7 @@ const configList: configListProps = [
         label: '文件类型',
         name: 'projectFile',
         InputType: 'file',
-        buttonLabel: '选择文件1',
+        buttonLabel: '上传文件',
         rules: {
             validate: {
                 required: true

@@ -27,8 +27,7 @@ const tableProps: TableProps = {
         {
             name: 'name',
             label: '名称',
-            selected: true,
-            width: '200px'
+            selected: true
         },
         {
             name: 'sex',
@@ -222,14 +221,12 @@ const tableProps: TableProps = {
         {
             name: 'title',
             label: '名称',
-            selected: true,
-            width: '200px'
+            selected: true
         },
         {
             name: 'address',
             label: '地址',
-            selected: true,
-            width: '200px'
+            selected: true
         }
     ],
     data: getTableData()
@@ -500,14 +497,12 @@ const tableProps: TableProps = {
         {
             name: 'title',
             label: '名称',
-            selected: true,
-            width: '200px'
+            selected: true
         },
         {
             name: 'address',
             label: '地址',
-            selected: true,
-            width: '200px'
+            selected: true
         }
     ],
     data: getTableData()
@@ -605,14 +600,12 @@ const tableProps: TableProps = {
         {
             name: 'title',
             label: '名称',
-            selected: true,
-            width: '200px'
+            selected: true
         },
         {
             name: 'address',
             label: '地址',
-            selected: true,
-            width: '200px'
+            selected: true
         }
     ],
     data: getTableData()

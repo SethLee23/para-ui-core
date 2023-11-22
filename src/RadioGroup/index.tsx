@@ -156,6 +156,7 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
                                 {item.map((itemChild: RadioListProps, inx: number) => {
                                     return (
                                         <span
+                                            className={'radio-item-box'}
                                             style={handStyleItem(itemChild, inx, item)}
                                             key={inx}
                                         >
@@ -176,6 +177,7 @@ export const RadioGroup: FunctionComponent<RadioGroupProps> = (props: RadioGroup
 
                     return (
                         <span
+                            className={'radio-item-box'}
                             style={handStyleItem(item, index, list)}
                             key={index}
                         >

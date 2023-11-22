@@ -9,7 +9,7 @@ return (
 );
 `
 export const linkBtnType = `import Button from "@para-ui/core/Button";
-import Search from "@para-ui/icons/Search";
+import SearchIcon from "@para-ui/icons/Search";
 
 return (
   <>
@@ -25,36 +25,36 @@ return (
       toolTipTitle={"search"}
       href={"http://fed.paraview.cn/fed"}
     >
-      <Search />
+      <SearchIcon />
     </Button.IconButton>
   </>
 );
 `
 export const btnWithIcon = `import Button from "@para-ui/core/Button";
-import Search from "@para-ui/icons/Search";
+import SearchIcon from "@para-ui/icons/Search";
 
 return (
   <>
-    <Button variant="contained" startIcon={<Search />}>
+    <Button variant="contained" startIcon={<SearchIcon />}>
       搜索
     </Button>
-    <Button variant="outlined" startIcon={<Search />}>
+    <Button variant="outlined" startIcon={<SearchIcon />}>
       搜索
     </Button>
     <Button.IconButton toolTipTitle={"search"}>
-      <Search />
+      <SearchIcon />
     </Button.IconButton>
     <Button.IconButton variant={"outlined"} toolTipTitle={"search"}>
-      <Search />
+      <SearchIcon />
     </Button.IconButton>
     <Button.IconButton variant={"text"} size={"small"} toolTipTitle={"search"}>
-      <Search />
+      <SearchIcon />
     </Button.IconButton>
   </>
 );
 `
 export const btnSize = `import Button from "@para-ui/core/Button";
-import Search from "@para-ui/icons/Search";
+import SearchIcon from "@para-ui/icons/Search";
 
 return (
   <>
@@ -65,16 +65,16 @@ return (
       按钮名称
     </Button>
     <Button.IconButton toolTipTitle={"search"} size={"large"}>
-      <Search />
+      <SearchIcon />
     </Button.IconButton>
     <Button.IconButton toolTipTitle={"search"} size={"medium"}>
-      <Search />
+      <SearchIcon />
     </Button.IconButton>
     <Button.IconButton variant={"text"} toolTipTitle={"search"} size={"large"}>
-      <Search />
+      <SearchIcon />
     </Button.IconButton>
     <Button.IconButton variant={"text"} toolTipTitle={"search"} size={"medium"}>
-      <Search />
+      <SearchIcon />
     </Button.IconButton>
   </>
 );

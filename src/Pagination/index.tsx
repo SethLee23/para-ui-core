@@ -206,9 +206,10 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
         current.classList.add(`${$prefixCls}-pagination-over`);
         constData.current.timer = setTimeout(() => {
             if (!current) return;
+            const moduleDom = current.querySelector('.pagination-content');
             const skipDom = current.querySelector('.skip-page-memo');
             // 简单模式,不存在跳转
-            if (skipDom) {
+            if (moduleDom) {
                 // 复杂模式,换行了 -> 变成简单模式
                 if (current.offsetTop !== skipDom.offsetTop) {
                     setTypeCom('simple');

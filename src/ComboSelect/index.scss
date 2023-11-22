@@ -167,7 +167,7 @@
     cursor: not-allowed;
 
     .comboselect-wrapper {
-      background-color: $NA2;
+      background-color: $NA3;
       border-color: $NA1;
       pointer-events: none;
     }
@@ -279,7 +279,6 @@
         display: flex;
         align-items: center;
         height: 40px;
-        padding: 0 10px;
         border-bottom: 1px solid $NA2;
 
         &-icon {
@@ -361,7 +360,6 @@
       align-items: center;
       height: 40px;
       min-height: 40px;
-      padding: 0 10px;
       border-bottom: 1px solid $NA2;
 
       &-icon {

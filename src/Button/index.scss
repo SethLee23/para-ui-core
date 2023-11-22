@@ -27,7 +27,7 @@
 
 @mixin disableBtn {
   &[disabled] {
-    color: $NT1;
+    color: $NT2;
     background-color: $NA3;
     border: 1px solid $NA1;
     // cursor: default;
@@ -174,7 +174,7 @@
     }
 
     &[disabled] {
-      color: $NT1;
+      color: $NT2;
       background-color: transparent;
       border: none;
       // pointer-events: none;
@@ -298,7 +298,7 @@
 
     &.#{$prefixCls}-button-link-disabled {
       pointer-events: none;
-      color: $NT1;
+      color: $NT2;
 
       &:hover {
         background-color: transparent;

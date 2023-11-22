@@ -3,7 +3,7 @@
  * @date 2021/8/6 11:06
  * @description 表格内容
  */
-import React, { FunctionComponent, useEffect, useState, Fragment, useMemo, useCallback } from 'react';
+import React, {FunctionComponent, useEffect, useState, Fragment, useMemo, useCallback} from 'react';
 import TableBodyElement from './tableBodyElement';
 import TableRow from './trElement';
 import TableCell from './tdElement';
@@ -11,10 +11,10 @@ import Checkbox from '../Checkbox';
 import Radio from '../Radio';
 import AutoTips from '../AutoTips';
 import Empty from '../Empty';
-import OperateBtn, { OperateBtnProps } from '../OperateBtn';
+import OperateBtn, {OperateBtnProps} from '../OperateBtn';
 import Down from '@para-ui/icons/Down';
-import { Anyjson, ExpandableRow, ExpandableStatus, ExpandableRowItem, HeadDataProps } from './interface';
-import { TableBodyProps } from './tableBodyInterface';
+import {Anyjson, ExpandableRow, ExpandableStatus, ExpandableRowItem, HeadDataProps} from './interface';
+import {TableBodyProps} from './tableBodyInterface';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 
@@ -151,7 +151,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         if (expandMultiple) {
             // 展开多个
             expandableRow[id] = expandItem;
-            setExpandableRow({ ...expandableRow });
+            setExpandableRow({...expandableRow});
         } else {
             // 展开一个
             setExpandableRow({
@@ -444,35 +444,39 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
             return tableCell
                 ? tableCell(row, params)
                 : headData.map((item: any, index: number) => {
-                      let text: any = row[item.name];
-                      let colSpan = 1;
-                      if (item.render) text = item.render(row, item, row[item.name], index, rowIndex);
-                      if (formatter) text = formatter(row, item, row[item.name], index, rowIndex);
-                      // 存在显示列,最后一列占两格
-                      if (showColumns === 'inside' && !operate && index === headData.length - 1) {
-                          colSpan = 2;
-                      }
-                      return (
-                          <TableCell
-                              align={item.align || align}
-                              key={item.name || index}
-                              className={handContentClass(item)}
-                              colSpan={colSpan}
-                              style={handStyle(item)}
-                          >
-                              {item.autoTips === undefined || item.autoTips === true ? (
-                                  <AutoTips
-                                      beyondText={item.beyondText === undefined ? beyondText : item.beyondText}
-                                      tipMaxWidth={item.tipMaxWidth !== undefined ? item.tipMaxWidth : tipMaxWidth}
-                                  >
-                                      {text}
-                                  </AutoTips>
-                              ) : (
-                                  text
-                              )}
-                          </TableCell>
-                      );
-                  });
+                    let text: any = row[item.name];
+                    let colSpan = 1;
+                    if (item.render) text = item.render(row, item, row[item.name], index, rowIndex);
+                    if (formatter) text = formatter(row, item, row[item.name], index, rowIndex);
+                    const itemStyle = handStyle(item);
+                    // 存在显示列,最后一列占两格
+                    if (showColumns === 'inside' && !operate && index === headData.length - 1) {
+                        colSpan = 2;
+                        if (itemStyle.right) {
+                            itemStyle.right = '0px';
+                        }
+                    }
+                    return (
+                        <TableCell
+                            align={item.align || align}
+                            key={item.name || index}
+                            className={handContentClass(item)}
+                            colSpan={colSpan}
+                            style={itemStyle}
+                        >
+                            {item.autoTips === undefined || item.autoTips === true ? (
+                                <AutoTips
+                                    beyondText={item.beyondText === undefined ? beyondText : item.beyondText}
+                                    tipMaxWidth={item.tipMaxWidth !== undefined ? item.tipMaxWidth : tipMaxWidth}
+                                >
+                                    {text}
+                                </AutoTips>
+                            ) : (
+                                text
+                            )}
+                        </TableCell>
+                    );
+                });
         },
         [
             tableCell,
@@ -570,7 +574,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         return (
             <TableRow
                 className="more-table-row"
-                style={{ height: `${lineHeight}px` }}
+                style={{height: `${lineHeight}px`}}
                 onClick={clickMore}
             >
                 {/* 加载更多 */}
@@ -578,7 +582,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                     align="center"
                     colSpan={expandableColSpan}
                 >
-                    {loadMoreRender ? loadMoreRender : <span className="more-btn">{intl({ id: 'loadMore' })}</span>}
+                    {loadMoreRender ? loadMoreRender : <span className="more-btn">{intl({id: 'loadMore'})}</span>}
                 </TableCell>
             </TableRow>
         );
@@ -597,7 +601,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                             <TableRow
                                 key={row[rowKey]}
                                 className={str}
-                                style={{ height: `${lineHeight}px` }}
+                                style={{height: `${lineHeight}px`}}
                                 onClick={(e: any) => {
                                     onClickRow && onClickRow(row, e);
                                 }}

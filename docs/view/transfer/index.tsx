@@ -5,7 +5,7 @@ import Popover from 'src/Popover';
 import Help from "@para-ui/icons/Help";
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicTransfer, colorTransfer, helpTransfer} from './codeString';
+import {basicTransfer, colorTransfer, helpTransfer, singleTransfer} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -53,6 +53,22 @@ const ParaTransfer: FunctionComponent = () => {
                 <Transfer
                     data={mockData}
                     value={val}
+                    onChange={(val) => {
+                        console.log(val)
+                    }} />
+            </CodeBox>
+            <CodeBox
+                components={{Transfer,useState,Help,Popover,Math}}
+                code={singleTransfer}
+                title={'基本'}
+                description={<div>
+                    <p>单选功能</p>
+                </div>}
+            >
+                <Transfer
+                    data={mockData}
+                    value={val}
+                    multiple={false}
                     onChange={(val) => {
                         console.log(val)
                     }} />

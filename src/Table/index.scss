@@ -137,7 +137,9 @@
       // 复选框
       & .table-checkbox {
         & > label {
-          vertical-align: middle;
+          display: flex;
+          justify-content: center;
+          align-items: center;
         }
 
         .table-header-box {
@@ -150,7 +152,9 @@
       // 单选框
       & .table-radio {
         & > label {
-          vertical-align: middle;
+          display: flex;
+          justify-content: center;
+          align-items: center;
         }
 
         .table-header-box {
@@ -641,7 +645,7 @@
 
           &.show-colums-select-item-select {
             & > span {
-              color: $NP1;
+              //color: $NP1;
             }
           }
 

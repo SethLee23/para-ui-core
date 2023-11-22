@@ -57,7 +57,7 @@
       height: 14px;
       direction: ltr;
       background-color: $NA4;
-      border: 1px solid #d9d9d9;
+      border: 1px solid $ND3;
       border-radius: 2px;
       border-collapse: separate;
       transition: all 0.3s;
@@ -124,9 +124,10 @@
     cursor: not-allowed;
     border-color: $NA1;
 
+
     &.#{$checkbox-prefix-cls}-checked {
       .#{$checkbox-inner-prefix-cls}  {
-        background-color: $NA2;
+        background-color: $NA1;
         border: none !important;
       }
       &:hover {
@@ -166,6 +167,9 @@
     .#{$checkbox-prefix-cls}-wrapper:hover &::after {
       visibility: hidden;
     }
+  }
+  .#{$checkbox-prefix-cls}-disabled + .paraui-v4-tree-node-content-wrapper {
+    color: $NT3 !important;
   }
 
   .#{$checkbox-prefix-cls}-wrapper {
@@ -460,14 +464,14 @@
       display: inline-block;
       width: 24px;
       height: 24px;
-      margin-left: -6px;
+      margin-left: -2px;
       line-height: 26px;
       text-align: center;
       vertical-align: top;
 
       > svg {
         vertical-align: -0.125em;
-        color: inherit;
+        color: $NT1;
       }
 
       &:empty {
@@ -569,6 +573,7 @@
     }
   }
 }
+
 
 @keyframes treeCheckboxEffect {
   0% {
