@@ -21,7 +21,7 @@
 
   .message-no-close{
     .msg-text{
-      width: 384px;
+      max-width: 384px;
       margin-right: 0;
     }
   }
@@ -42,7 +42,7 @@
   }
   .msg-text {
     display: inline-block;
-    width: 352px;
+    max-width: 352px;
     word-wrap: break-word;
     margin-right: 32px;
     margin-left: 24px;
