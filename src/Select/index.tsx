@@ -142,6 +142,16 @@ const textSize = (fontSize: string, fontFamily: string, text: string) => {
     return result;
 };
 
+const useDidMountEffect = (func: Function, deps: React.DependencyList | undefined) => {
+    const didMount = React.useRef(false);
+
+    React.useEffect(() => {
+        if (didMount.current) func();
+        else didMount.current = true;
+        // eslint-disable-next-line
+    }, deps);
+};
+
 const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const {
         className,
@@ -184,14 +194,74 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         renderContent,
         selectCheckIcon = true
     } = useGlobalProps<SelectProps>(props, 'Select');
+
+    /**
+     * 处理初始化数据,让list支持传入字符串
+     * 把数组转换成,组件能接收的格式
+     * */
+    const handList = (arr: any[]) => {
+        const handArr: any[] = [];
+        for (let i = 0, l = arr.length; i < l; i++) {
+            const item: any = arr[i];
+            if (typeof item === 'object' && item !== null) {
+                handArr.push(item);
+            } else {
+                const obj: any = {};
+                obj[showName] = item;
+                obj[showValue] = item;
+                handArr.push(obj);
+            }
+        }
+        return handArr;
+    };
+
+    const handleInitValue = () => {
+        let valArr: any[] = []
+        if (props.defaultValue !== undefined) {
+            if (props.multiple) { // 多选
+                valArr = DeepClone(props.defaultValue || []);
+            } else { // 单选
+                valArr = props.defaultValue === '' ? [] : [props.defaultValue];
+            }
+        }
+        if (value !== undefined) {
+            if (multiple) { // 多选
+                valArr = DeepClone(value || []);
+            } else { // 单选
+                valArr = value === '' ? [] : [value];
+            }
+        }
+        return valArr;
+    }
+
+    const handleIntlList = () => {
+        const listHand: any[] = handList(list);
+        const json: any = {};
+        for (let i = 0, l = listHand.length; i < l; i++) {
+            const item: any = listHand[i];
+            if (item[childrenName] && item[childrenName].length > 0) {
+                const childArr: any = item[childrenName];
+                for (let j = 0, k = childArr.length; j < k; j++) {
+                    const childItem: any = childArr[j];
+                    const key: any = childItem[showValue];
+                    json[key] = childItem;
+                }
+            } else {
+                const key: any = item[showValue];
+                json[key] = item;
+            }
+        }
+        return json;
+    }
+
     const posDom: any = useRef(null);
     const [classOne] = useState<string>(`${$prefixCls}-select-${UUID()}`); // 唯一class
     const [classOneSelect] = useState<string>(`select-popover-${UUID()}`); // 唯一class
     const [open, setOpen] = useState<boolean>(false); // 是否打开下拉框
     const [showText, setShowText] = useState<boolean>(false); // 是否显示lable,placeholder, true不显示
-    const [valueCom, setValueCom] = useState<any[]>([]); // 值
+    const [valueCom, setValueCom] = useState<any[]>(handleInitValue()); // 值
     const [listCom, setListCom] = useState<any[]>([]); // 下拉框渲染
-    const [listJson, setListJson] = useState<any>({}); // 下拉选项对象
+    const [listJson, setListJson] = useState<any>(handleIntlList()); // 下拉选项对象
     const [morePos, setMorePos] = useState<number | null>(null); // 超出在原始位置
     const [openMore, setOpenMore] = useState<boolean>(false); // 显示更多
     const [searchValue, setSearchValue] = useState<string>(''); // 搜索值
@@ -209,15 +279,6 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     constData.openMore = openMore;
 
     useEffect(() => {
-        if (props.defaultValue !== undefined) {
-            if (props.multiple) {
-                // 多选
-                setValueCom(DeepClone(props.defaultValue || []));
-            } else {
-                // 单选
-                setValueCom(props.defaultValue === '' ? [] : [props.defaultValue]);
-            }
-        }
         return () => {
             clearTimeout(constData.searchTimer);
             clearTimeout(constData.timer);
@@ -226,7 +287,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     }, []);
 
     // 赋值value
-    useEffect(() => {
+    useDidMountEffect(() => {
         if (value !== undefined) {
             if (multiple) {
                 // 多选
@@ -369,26 +430,6 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             setMorePos(constData.valueCom.length);
             handMultiline();
         }, 50);
-    };
-
-    /**
-     * 处理初始化数据,让list支持传入字符串
-     * 把数组转换成,组件能接收的格式
-     * */
-    const handList = (arr: any[]) => {
-        const handArr: any[] = [];
-        for (let i = 0, l = arr.length; i < l; i++) {
-            const item: any = arr[i];
-            if (typeof item === 'object' && item !== null) {
-                handArr.push(item);
-            } else {
-                const obj: any = {};
-                obj[showName] = item;
-                obj[showValue] = item;
-                handArr.push(obj);
-            }
-        }
-        return handArr;
     };
 
     /**
