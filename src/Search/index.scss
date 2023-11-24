@@ -1,6 +1,8 @@
 @import "../Styles/theme";
 
 .#{$prefixCls}-search {
+  width: 100%;
+
   .search-text-field {
     .text-field-content {
       .text-field-content-within {
