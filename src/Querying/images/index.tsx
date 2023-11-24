@@ -499,24 +499,19 @@ export const SmallSearch = () => {
             xmlns="http://www.w3.org/2000/svg"
             width="100%"
             height="100%"
-            viewBox="0 0 120 120"
+            viewBox="0 0 120 80"
         >
             <g
                 id="数据查询中-小"
-                transform="translate(-1048 -245)"
+                transform="translate(-1048 -265)"
             >
-                <g
-                    id="边缘框"
-                    transform="translate(1048 245)"
-                >
-                    <rect
-                        id="边缘框-2"
-                        data-name="边缘框"
-                        width="120"
-                        height="120"
-                        fill="none"
-                    />
-                </g>
+                <rect
+                    id="safe"
+                    width="120"
+                    height="80"
+                    transform="translate(1048 265)"
+                    fill="none"
+                />
                 <g
                     id="插画"
                     transform="translate(823.877 167.068)"
@@ -530,14 +525,13 @@ export const SmallSearch = () => {
                             data-name="路径 18536"
                             d="M3.723,0H99.067a3.723,3.723,0,0,1,3.723,3.723v56.8a3.723,3.723,0,0,1-3.723,3.723H3.723A3.723,3.723,0,0,1,0,60.521V3.723A3.723,3.723,0,0,1,3.723,0Z"
                             transform="translate(0.057 0.215)"
-                            fill="#dde7ff"
+                            fill="#d5e0fa"
                         />
                         <path
                             id="路径_18540"
                             data-name="路径 18540"
                             d="M3.723,0H99.067a3.723,3.723,0,0,1,3.723,3.723V7.215H0V3.723A3.723,3.723,0,0,1,3.723,0Z"
-                            transform="translate(0 0)"
-                            fill="#6487d9"
+                            fill="#5783eb"
                         />
                         <rect
                             id="矩形_139"
@@ -582,7 +576,7 @@ export const SmallSearch = () => {
                             id="路径_18537"
                             data-name="路径 18537"
                             d="M3.723,0H99.067a3.723,3.723,0,0,1,3.723,3.723V7.215H0V3.723A3.723,3.723,0,0,1,3.723,0Z"
-                            fill="#3666d6"
+                            fill="#2e65e6"
                         />
                         <rect
                             id="矩形_139-2"
@@ -635,7 +629,7 @@ export const SmallSearch = () => {
                         height="2.102"
                         rx="1.051"
                         transform="translate(250.008 106.066)"
-                        fill="#fff"
+                        fill="#f0f5ff"
                         opacity="0.4"
                     />
                     <rect
@@ -645,7 +639,7 @@ export const SmallSearch = () => {
                         height="14.291"
                         rx="2"
                         transform="translate(236.978 116.574)"
-                        fill="#dde7ff"
+                        fill="#d5e0fa"
                     />
                     <rect
                         id="矩形_19935"
@@ -654,7 +648,7 @@ export const SmallSearch = () => {
                         height="3.363"
                         rx="1.681"
                         transform="translate(236.978 138.01)"
-                        fill="#dde7ff"
+                        fill="#d5e0fa"
                     />
                     <rect
                         id="矩形_19936"
@@ -663,7 +657,7 @@ export const SmallSearch = () => {
                         height="3.363"
                         rx="1.681"
                         transform="translate(236.978 143.894)"
-                        fill="#dde7ff"
+                        fill="#d5e0fa"
                     />
                     <rect
                         id="矩形_19938"
@@ -672,7 +666,7 @@ export const SmallSearch = () => {
                         height="3.363"
                         rx="1.681"
                         transform="translate(236.978 149.778)"
-                        fill="#dde7ff"
+                        fill="#d5e0fa"
                     />
                     <rect
                         id="矩形_19939"
@@ -681,19 +675,19 @@ export const SmallSearch = () => {
                         height="3.363"
                         rx="1.681"
                         transform="translate(236.978 155.663)"
-                        fill="#dde7ff"
+                        fill="#d5e0fa"
                     />
                     <path
                         id="路径_17905"
                         data-name="路径 17905"
-                        d="M15.38,16.6l-5.26-5.674V12.2H9.1V9.83h6.211a2.188,2.188,0,1,1,0,4.375h-.363l-.943-1.019h1.3a1.164,1.164,0,0,0,0-2.329H11.436l4.415,4.749.9.994Zm-2.663-2.4H10.123v2.4H9.1v-3.41h2.659l.95,1.023Z"
+                        d="M15.38,16.6l-5.26-5.674V12.2H9.1V9.83h6.211a2.188,2.188,0,1,1,0,4.375h-.363l-.943-1.019h1.3a1.164,1.164,0,1,0,0-2.329H11.436l4.415,4.749.9.994Zm-2.663-2.4H10.123v2.4H9.1V13.19h2.659l.95,1.023Z"
                         transform="translate(231.243 110.503)"
-                        fill="#3666d6"
+                        fill="#2e65e6"
                     />
                     <g
                         id="组_19234"
                         data-name="组 19234"
-                        transform="matrix(0.819, -0.574, 0.574, 0.819, 283.948, 133.735)"
+                        transform="translate(283.948 133.735) rotate(-35.025)"
                     >
                         <rect
                             id="矩形_19826"
@@ -701,7 +695,7 @@ export const SmallSearch = () => {
                             width="2.131"
                             height="8.599"
                             transform="translate(9.208 19.557)"
-                            fill="#939fba"
+                            fill="#a1a8b3"
                         />
                         <circle
                             id="椭圆_10118"
@@ -710,7 +704,7 @@ export const SmallSearch = () => {
                             cy="10.273"
                             r="10.273"
                             transform="translate(0 0)"
-                            fill="#3666d6"
+                            fill="#2e65e6"
                         />
                         <circle
                             id="椭圆_10119"
@@ -719,7 +713,7 @@ export const SmallSearch = () => {
                             cy="8.142"
                             r="8.142"
                             transform="translate(2.131 2.131)"
-                            fill="#e2e9ff"
+                            fill="#d5e0fa"
                         />
                         <path
                             id="路径_17675"
@@ -728,8 +722,8 @@ export const SmallSearch = () => {
                             transform="matrix(0.848, 0.53, -0.53, 0.848, 6.564, 4.538)"
                             fill="none"
                             stroke="#fff"
-                            strokeLinecap="round"
-                            strokeWidth="3"
+                            stroke-linecap="round"
+                            stroke-width="1"
                         />
                         <rect
                             id="矩形_19827"
@@ -738,7 +732,7 @@ export const SmallSearch = () => {
                             height="12.86"
                             rx="1.598"
                             transform="translate(8.675 26.329)"
-                            fill="#3666d6"
+                            fill="#2e65e6"
                         />
                         <rect
                             id="矩形_19828"
@@ -746,7 +740,7 @@ export const SmallSearch = () => {
                             width="3.196"
                             height="0.609"
                             transform="translate(8.675 27.851)"
-                            fill="#ffa150"
+                            fill="#ff9326"
                         />
                         <rect
                             id="矩形_19829"
@@ -754,7 +748,7 @@ export const SmallSearch = () => {
                             width="3.196"
                             height="0.609"
                             transform="translate(8.675 37.135)"
-                            fill="#ffa150"
+                            fill="#ff9326"
                         />
                     </g>
                 </g>
