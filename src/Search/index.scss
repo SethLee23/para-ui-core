@@ -1,6 +1,7 @@
 @import "../Styles/theme";
 
 .#{$prefixCls}-search {
+  display: flex;
   width: 100%;
 
   .search-text-field {
