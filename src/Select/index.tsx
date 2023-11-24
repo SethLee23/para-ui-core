@@ -313,24 +313,8 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     }, [overLine, searchModel, multiple, input]);
 
     // 计算下拉选项,处理下拉选项json
-    useEffect(() => {
-        const listHand: any[] = handList(list);
-        const json: any = {};
-        for (let i = 0, l = listHand.length; i < l; i++) {
-            const item: any = listHand[i];
-            if (item[childrenName] && item[childrenName].length > 0) {
-                const childArr: any = item[childrenName];
-                for (let j = 0, k = childArr.length; j < k; j++) {
-                    const childItem: any = childArr[j];
-                    const key: any = childItem[showValue];
-                    json[key] = childItem;
-                }
-            } else {
-                const key: any = item[showValue];
-                json[key] = item;
-            }
-        }
-        setListJson(json);
+    useDidMountEffect(() => {
+        setListJson(handleIntlList());
     }, [list]);
 
     // 多行,不换行计算
