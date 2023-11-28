@@ -15,23 +15,6 @@
     pointer-events: none;
   }
 
-  .#{$prefixCls}-button {
-    color: $NT1;
-    border-color: $NA1;
-
-    &:hover {
-      border-color: $NPT8;
-      color: $NP1;
-    }
-
-    &-loading {
-      .button-icon {
-        color: $NP1;
-        animation: uploadLoadingCircle 1s infinite linear;
-      }
-    }
-  }
-
   //拖拽上传
   &-drag {
     position: relative;
