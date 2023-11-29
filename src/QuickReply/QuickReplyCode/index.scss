@@ -1,0 +1,18 @@
+@import "../../Styles/theme";
+
+.#{$prefixCls}-quick-reply-code {
+  box-shadow: $boxShadow;
+  border-radius: $radius;
+
+  & > .quick-reply-code-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 34px;
+
+  }
+
+  & > .quick-reply-code-bottom {
+    border-top: 1px solid $NA1;
+  }
+}
