@@ -20,15 +20,6 @@ $normal: 400;
 $weightMedium: 500;
 $bold: 700;
 
-// 阴影
-$boxShadow: 0px 2px 8px 0px rgba(234, 236, 241, 1);
-$boxShadowLeft: inset -10px 0 10px -8px rgba(234, 236, 241, 1); // 表格固定列
-$boxShadowRight: inset 10px 0 10px -8px rgba(234, 236, 241, 1); // 表格固定列
-$boxShadowD3: 0px 2px 8px 0px rgba(212, 218, 227, 0.4); // 表格固定列
-$radius-sm: 2px;
-$radius: 4px;
-$radius-lg: 8px;
-
 // 全局弹窗index,往body里面插入的,比如toolTip,popover这类
 $ZIndexBody: 1500;
 
@@ -119,5 +110,14 @@ $NL6: rgba(90, 210, 0, 1);
 $NM6: rgba(90, 210, 0, 0.1);
 $NL7: rgba(255, 111, 38, 1);
 $NM7: rgba(255, 111, 38, 0.1);
+
+// 阴影
+$boxShadow: 1px 1px 10px 2px $ND3;
+$boxShadowLeft: inset -10px 0 10px -8px $NA2; // 表格固定列
+$boxShadowRight: inset 10px 0 10px -8px $NA2; // 表格固定列
+$boxShadowD3: 0px 2px 8px 0px $ND3; // 表格固定列
+$radius-sm: 2px;
+$radius: 4px;
+$radius-lg: 8px;
 
 

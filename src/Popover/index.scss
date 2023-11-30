@@ -37,6 +37,7 @@
     background-clip: padding-box;
     border-radius: $radius;
     box-shadow: $boxShadow;
+    border: 1px solid $ND3;
   }
 
   & .#{$rcPrefixCls}-popover-title {
