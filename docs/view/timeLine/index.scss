@@ -53,9 +53,9 @@
       }
 
       & > .#{$rcPrefixCls}-collapse-content {
-        margin-top: 20px;
         & > .#{$rcPrefixCls}-collapse-content-box {
           padding-left: 0;
+          padding-bottom: 0;
           color: rgba(92, 101, 115, 1);
         }
       }

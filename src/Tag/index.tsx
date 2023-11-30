@@ -79,7 +79,7 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
         closable = false,
         editable = false,
         size = 'larage',
-        maxWidth = 300,
+        maxWidth,
         style,
         visible: visibleTag,
         editInputWidth,
