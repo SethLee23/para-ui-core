@@ -754,12 +754,26 @@ const handBtnList = (row: any): OperateBtnListProps[] => {
         {
             label: '删除',
             icon: <Delete />,
+            popConfirmProps: {
+                title: '这是标题',
+                content:'这是内容文案，这是内容文案这是内容文案这是内容文案？',
+                description:'这是描述文案这是描述文案'
+            }
         },
         {
             label: '清理'
         },
         {
             label: '清理清理'
+        },
+        {
+            label: '删除',
+            icon: <Delete />,
+            popConfirmProps: {
+                title: '这是标题',
+                content:'这是内容文案，这是内容文案这是内容文案这是内容文案？',
+                description:'这是描述文案这是描述文案'
+            }
         }
     ]
 }

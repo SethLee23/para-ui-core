@@ -8,6 +8,7 @@ import More from '@para-ui/icons/More';
 import Button from '../Button';
 import Tooltip from '../Tooltip';
 import Popover from '../Popover';
+import PopConfirm, {PopConfirmProps} from '../PopConfirm';
 import AutoTips from '../AutoTips';
 import {$prefixCls} from '../GlobalContext/constant';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
@@ -49,6 +50,8 @@ export interface OperateBtnListProps {
     danger?: boolean;
     /** 点击事件 */
     onClick?: (item: OperateBtnListProps, e: any) => void | Promise<boolean | any>;
+    /** 气泡确认框参数 */
+    popConfirmProps?: PopConfirmProps
 
     [name: string]: any;
 }
@@ -166,6 +169,18 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
         return str;
     };
 
+    // 处理PopConfirm内容
+    const handlePopConfirm = (item: OperateBtnListProps, children: ReactNode) => {
+        if (item.popConfirmProps) {
+            return (
+                <PopConfirm
+                    {...item.popConfirmProps}
+                >{children}</PopConfirm>
+            )
+        }
+        return children;
+    }
+
     const morePopoverContent = () => {
         const arr: OperateBtnListProps[] = list?.slice(showNum, list?.length) || [];
 
@@ -203,7 +218,7 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                             </Tooltip>
                         );
                     }
-                    return handleBox(
+                    return handlePopConfirm(item, handleBox(
                         item,
                         <AutoTips
                             tipMaxWidth={'none'}
@@ -211,7 +226,7 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                             {item.label || item.toolTipTitle}
                         </AutoTips>,
                         index
-                    );
+                    ))
                 })}
             </div>
         );
@@ -284,7 +299,9 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                             danger={item.danger}
                             onClick={clickItem(item, index)}
                         >
-                            {item.icon}
+                            {
+                                handlePopConfirm(item, item.icon)
+                            }
                         </Button.IconButton>
                         {bol && <span className={'operate-btn-line'}></span>}
                     </Fragment>

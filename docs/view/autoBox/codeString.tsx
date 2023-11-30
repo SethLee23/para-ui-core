@@ -18,13 +18,13 @@ return (
     <AutoBox list={list} />
 )
 
-<style>
+/*<style>
     .paraui-auto-box {
         & > button {
           margin-right: 10px;
         }
     }
-</style>
+</style>*/
 `;
 
 export const showNumAutoBox = `
@@ -42,13 +42,13 @@ return (
     <AutoBox list={list} showNum={3}/>
 )
 
-<style>
+/*<style>
     .paraui-auto-box {
         & > button {
           margin-right: 10px;
         }
     }
-</style>
+</style>*/
 `;
 
 export const customContentAutoBox = `
@@ -69,27 +69,27 @@ return (
     />
 )
 
-<style>
+/*<style>
     .paraui-auto-box {
         & > button {
           margin-right: 10px;
         }
     }
-</style>
+</style>*/
 `;
 
 export const customMoreAutoBox = `
 import AutoBox from '@para-ui/core/AutoBox';
-const [open, setOpen] = useState<boolean>(false)
-const [moreBol, setMoreBol] = useState<boolean>(false)
-const [list] = useState<any>([
+const [open, setOpen] = React.useState<boolean>(false)
+const [moreBol, setMoreBol] = React.useState<boolean>(false)
+const [list] =  React.useState<any>([
     <Button variant={"outlined"}>按钮1</Button>,
     <Button variant={"outlined"}>按钮2</Button>,
     <Button variant={"outlined"}>按钮3</Button>,
     <Button variant={"outlined"}>按钮4</Button>,
     <Button variant={"outlined"}>按钮5</Button>,
 ])
-const posDom = useRef<any>();
+const posDom = React.useRef<any>();
 
 const clickbtn = () => {
     if (!moreBol) return;
@@ -122,7 +122,7 @@ return (
     </div>
 )
 
-<style>
+/*<style>
     .custom-parui-auto-box {
         display: flex;
         
@@ -133,5 +133,5 @@ return (
             width: calc(100% - 70px);
         }
     }
-</style>
+</style>*/
 `;
