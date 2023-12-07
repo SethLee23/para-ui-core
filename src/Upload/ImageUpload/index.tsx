@@ -45,7 +45,8 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         showUploadError = true,
         stash = false,
         uploading = true,
-        showLoading: loading = true,
+        loading = false,
+        showLoading: showLoadingProp = false,
         defaultImage,
         readonly,
         ...restProps
@@ -61,12 +62,16 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         typeof showUploadError === 'boolean' ? {} : showUploadError; //错误信息提示
     const cropFileRef = useRef<RcFile>(); //裁剪文件
 
+    useEffect(() => {
+        setShowLoading(loading)
+    }, [loading])
+
     //复写属性
     const overrideProps = {
         accept: 'image/*',
         ...restProps,
         beforeUpload: async (file: RcFile, fileList: RcFile[]) => {
-            if (restProps.action && loading && uploading) setShowLoading(true);
+            if (restProps.action && (showLoadingProp && uploading)) setShowLoading(true);
             const result: any = await beforeUpload?.(file, fileList);
             if (result === false) {
                 setShowLoading(false);

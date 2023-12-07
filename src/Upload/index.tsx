@@ -39,7 +39,8 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         size = 'large',
         stash = false,
         uploading = true,
-        showLoading: loading = true,
+        showLoading: showLoadingProp = true,
+        loading = false,
         dragArea,
         disabledTooltip,
         ...restProps
@@ -61,7 +62,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
     const overrideProps = {
         ...restProps,
         beforeUpload(file: RcFile, fileList?: RcFile[]) {
-            if (restProps.action && loading && uploading) {
+            if (restProps.action && (showLoadingProp && uploading)) {
                 setShowLoading(true);
                 curFileRef.current = file;
             }
@@ -198,6 +199,10 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
             setUploadFileList([...fileList]);
         }
     }, [fileList]);
+
+    useEffect(() => {
+        setShowLoading(loading)
+    }, [loading])
 
     //渲染上传列表
     const renderUploadList = () =>
