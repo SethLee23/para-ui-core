@@ -6,8 +6,59 @@
 export const basicQuickReply = `
 import QuickReply from '@para-ui/core/QuickReply';
 
+const list = [
+    {
+        label: '快捷回复文本内容, 快捷回复文本',
+        id: '1'
+    },
+    {
+        label: '快捷回复文本内容, 快捷回复文本',
+        id: '2'
+    },
+    {
+        label: '快捷回复文本内容, 快捷回复文本',
+        id: '3'
+    },
+    {
+        label: '快捷回复文本内容, 快捷回复文本',
+        id: '4'
+    },
+    {
+        label: '快捷回复文本内容, 快捷回复文本',
+        id: '5'
+    },
+    {
+        label: '快捷回复文本内容, 快捷回复文本',
+        id: '6'
+    },
+    {
+        label: '快捷回复文本内容, 快捷回复文本',
+        id: '7'
+    },
+    {
+        label: '快捷回复文本内容, 快捷回复文本',
+        id: '8'
+    },
+    {
+        label: '快捷回复文本内容, 快捷回复文本',
+        id: '9'
+    },
+    {
+        label: '快捷回复文本内容, 快捷回复文本',
+        id: '10'
+    },
+    {
+        label: '快捷回复文本内容, 快捷回复文本',
+        id: '11'
+    },
+    {
+        label: '快捷回复文本内容, 快捷回复文本',
+        id: '12'
+    },
+]
+
 return (
-    <QuickReply />
+    <QuickReply quickReplyCodeProps={{list: list}} />
 )
 
 `;

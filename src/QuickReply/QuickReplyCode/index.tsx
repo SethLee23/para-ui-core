@@ -6,62 +6,88 @@
 import React, {FunctionComponent, useState} from 'react';
 import clxs from 'clsx';
 import {$prefixCls} from '../../GlobalContext/constant';
-import {QuickReplyCodeProps} from '../index';
+import {QuickReplyCodeListProps, QuickReplyCodeProps} from '../index';
 import {ReactSortable} from 'react-sortablejs';
 import Button from "../../Button";
 import Checkbox from "../../Checkbox";
 import TextField from "../../TextField";
+import AutoTips from "../../AutoTips";
 import Plus from "@para-ui/icons/Plus";
 import Drag from "@para-ui/icons/Drag";
 import Delete from "@para-ui/icons/Delete";
 import EditOutline from "@para-ui/icons/EditOutline";
 import './index.scss';
 
-
 export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: QuickReplyCodeProps) => {
-
     const {
+        rowKey = 'id',
         className,
         style,
+        list,
         add = true,
         edit = true,
         del = true,
-        sort = true
+        sort = true,
+        width = 440,
+        minHeight = 200,
+        maxHeight = 320,
+        onChange
     } = props;
-    const [status, setStatus] = useState<'input' | 'sort' | 'del' | undefined>(); // 输入 排序 删除
+    const [status, setStatus] = useState<'add' | 'edit' | 'sort' | 'del' | undefined>(); // 输入 排序 删除
 
     const addClick = () => {
+        setStatus('add');
+    }
 
+    const editClick = () => {
+        setStatus('edit');
     }
 
     const backClick = () => {
-
+        setStatus(undefined);
     }
 
     const sortClick = () => {
-
+        setStatus('sort');
     }
 
-    const delClick = () => {
+    const delClick = (item?: QuickReplyCodeListProps) => {
+        if (item) {
 
+        } else {
+            setStatus('del');
+        }
     }
 
     // 处理头部
     const handleHeader = () => {
+        if (!add && !sort && !del) return null;
         return (
             <div className={'quick-reply-code-top'}>
-                <div className={'add-box'}>
-                    <Button variant="text" startIcon={<Plus />} onClick={addClick}>添加</Button>
-                </div>
+                {
+                    add && (
+                        <div className={'add-box'}>
+                            <Button variant="text" startIcon={<Plus />} onClick={addClick}>添加</Button>
+                        </div>
+                    )
+                }
                 <div className={'sort-del-box'}>
-                    <Button variant="text" className={'back-btn'} onClick={backClick}>返回</Button>
-                    <Button variant="text" className={'sort-btn'} onClick={sortClick}>排序</Button>
                     {
-                        del && (
+                        (status === 'del' || status === 'sort') && (
+                            <Button variant="text" className={'back-btn'} onClick={backClick}>返回</Button>
+                        )
+                    }
+                    {
+                        sort && status !== 'sort' && status !== 'del' && (
+                            <Button variant="text" className={'sort-btn'} onClick={sortClick}>排序</Button>
+                        )
+                    }
+                    {
+                        del && status !== 'sort' && (
                             <Button
                                 variant="text"
                                 className={'del-btn'}
-                                onClick={delClick}>{status === 'del' ? '批量删除' : '删除'}</Button>
+                                onClick={() => delClick()}>{status === 'del' ? '批量删除' : '删除'}</Button>
                         )
                     }
                 </div>
@@ -69,11 +95,65 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
         )
     }
 
+    // 处理图标
+    const handleIcon = (item: QuickReplyCodeListProps) => {
+        if (status === 'del') return <Delete />;
+        if (status === 'sort') return <Drag className={'sort-icon'} />;
+        if (edit) return <EditOutline />;
+        return null;
+    }
+
     // 处理内容
     const handleContent = () => {
         return (
-            <div className={'quick-reply-code-bottom'}>
-                12312
+            <>
+                {
+                    list?.map((item: QuickReplyCodeListProps) => {
+                        return (
+                            <div className={'info-item'} key={item.id}>
+                                <Checkbox className={'info-item-checkbox'} />
+                                <div className={'label-box'}>
+                                    <AutoTips>{item.label}</AutoTips>
+                                </div>
+                                {handleIcon(item)}
+                            </div>
+                        )
+                    })
+                }
+            </>
+        )
+    }
+
+    const onDragSort = (newValueList: QuickReplyCodeListProps[]) => {
+        const arr: QuickReplyCodeListProps[] = [];
+        for (let i = 0, l = newValueList.length; i < l; i++) {
+            const item = newValueList[i];
+            delete item.chosen;
+            delete item.selected;
+            arr.push(item);
+        }
+        onChange && onChange(arr);
+    }
+
+    const handleContentRender = () => {
+        if (sort) {
+            return (
+                <ReactSortable
+                    id={rowKey}
+                    list={list as any}
+                    handle={'.sort-icon'}
+                    animation={150}
+                    setList={onDragSort}
+                    className={`quick-reply-code-bottom-scroll ${$prefixCls}-scrollbar-small`}
+                >
+                    {handleContent()}
+                </ReactSortable>
+            )
+        }
+
+        return (
+            <div className={`quick-reply-code-bottom-scroll ${$prefixCls}-scrollbar-small`}>
+                {handleContent()}
             </div>
         )
     }
@@ -83,7 +163,16 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
         const styleCom: React.CSSProperties = {
             ...style
         }
+        if (width) styleCom.width = typeof width === "number" ? (width + 'px') : width;
+        if (minHeight) styleCom.minHeight = typeof minHeight === "number" ? (minHeight + 'px') : minHeight;
+        if (maxHeight) styleCom.maxHeight = typeof maxHeight === "number" ? (maxHeight + 'px') : maxHeight;
         return styleCom
+    }
+
+    const handleLine = () => {
+        if (del && sort) return true;
+        if (del && status === 'del') return true;
+        return false;
     }
 
     return (
@@ -96,12 +185,15 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
                     [`${$prefixCls}-quick-reply-code-edit`]: edit,
                     [`${$prefixCls}-quick-reply-code-del`]: del,
                     [`${$prefixCls}-quick-reply-code-sort`]: sort,
+                    [`${$prefixCls}-quick-reply-code-line`]: handleLine(),
                 }
             )}
             style={handleStyle()}
         >
             {handleHeader()}
-            {handleContent()}
+            <div className={'quick-reply-code-bottom'}>
+                {handleContentRender()}
+            </div>
         </div>
     )
 }

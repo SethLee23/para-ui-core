@@ -3,6 +3,9 @@
 .#{$prefixCls}-quick-reply-code {
   box-shadow: $boxShadow;
   border-radius: $radius;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 
   & > .quick-reply-code-top {
     display: flex;
@@ -13,6 +16,68 @@
   }
 
   & > .quick-reply-code-bottom {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
     border-top: 1px solid $NA1;
+    padding: 4px 0;
+
+    & > .quick-reply-code-bottom-scroll {
+      overflow: auto;
+      width: 100%;
+
+      & > .info-item {
+        display: flex;
+        height: 30px;
+        align-items: center;
+        padding: 0 10px;
+        cursor: pointer;
+
+        &:hover {
+          background-color: $NA3;
+        }
+
+        & > .info-item-checkbox {
+          margin-right: 10px;
+        }
+
+        & > .label-box {
+          flex: 1;
+          overflow: hidden;
+          margin-right: 10px;
+          line-height: 30px;
+          font-size: 14px;
+          color: $NT1;
+        }
+
+        & > svg {
+          color: $NT2;
+
+          &:hover {
+            color: $NPT8;
+          }
+        }
+      }
+    }
+  }
+
+  &.#{$prefixCls}-quick-reply-code-line {
+    & > .quick-reply-code-top {
+      & > .sort-del-box {
+        & > .del-btn {
+          position: relative;
+
+          &:after {
+            content: "";
+            position: absolute;
+            left: -10px;
+            top: 10px;
+            width: 1px;
+            height: 12px;
+            background-color: $NPT2;
+          }
+        }
+      }
+    }
   }
 }
