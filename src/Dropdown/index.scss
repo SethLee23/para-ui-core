@@ -18,6 +18,7 @@
   background-color: $NA4;
   box-shadow: $boxShadow;
   border-radius: $radius;
+  border: 1px solid $ND3;
 
   &.#{$rcPrefixCls}-dropdown-hidden {
     display: none;

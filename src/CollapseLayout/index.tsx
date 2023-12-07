@@ -1,13 +1,20 @@
-import React, { FC, useState, useEffect, useRef } from 'react';
-import DoubleLeft from '@para-ui/icons/DoubleLeft';
-import DoubleRight from '@para-ui/icons/DoubleRight';
-import { $prefixCls } from '../GlobalContext/constant';
+import React, {FC, useState, useEffect, useRef} from 'react';
+import LeftTriangleF from "@para-ui/icons/LeftTriangleF";
+import RightTriangleF from "@para-ui/icons/RightTriangleF";
+import {$prefixCls} from '../GlobalContext/constant';
 import clsx from 'clsx';
-import { getAutoHeightDuration } from '../CollapseBox/util';
+import {getAutoHeightDuration} from '../CollapseBox/util';
 
 import './index.scss';
 
 type TypeDirection = 'marginLeft' | 'marginRight' | 'marginTop' | 'marginBottom';
+
+const SvgDrag = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="80" viewBox="0 0 20 80">
+        <path id="bg" d="M14.472,72.764,0,80V0L14.472,7.236A10,10,0,0,1,20,16.18V63.82a10,10,0,0,1-5.528,8.944" />
+    </svg>
+)
+
 
 export interface CollapseLayoutProps {
     className?: string;
@@ -351,10 +358,11 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
                 >
                     {computeLabel && <span>{computeLabel}</span>}
                     {showBox ? (
-                        <DoubleLeft className={`collapse-layout-icon-transform-${type}`} />
+                        <LeftTriangleF className={`collapse-layout-icon-transform-${type}`} />
                     ) : (
-                        <DoubleRight className={`collapse-layout-icon-transform-${type}`} />
+                        <RightTriangleF className={`collapse-layout-icon-transform-${type}`} />
                     )}
+                    <span className={'bg-svg'}><SvgDrag /></span>
                 </div>
                 <div
                     className={'drag-line'}

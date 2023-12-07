@@ -74,8 +74,8 @@ const apiData: RowsData = [
         type: '(num?: number) => void'
     },
     {
-        name: '改变每页行数',
-        desc: 'changeRowsPerPage',
+        name: 'changeRowsPerPage',
+        desc: '改变每页行数',
         type: '(num: number) => void'
     }
 ];

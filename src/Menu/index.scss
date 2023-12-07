@@ -412,6 +412,7 @@
   & > .menu-item-popper-content {
     box-shadow: $boxShadow;
     border-radius: $radius;
+    border: 1px solid $ND3;
     padding: 4px 0;
     max-height: 320px;
     overflow-y: auto;

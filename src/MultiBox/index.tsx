@@ -3,15 +3,16 @@
  * @date 2021/8/23 14:20
  * @description 多值框
  */
-import React, { FunctionComponent, useState, useEffect, ReactNode } from 'react';
-import TextField, { TextFieldProps } from '../TextField';
-import Label, { LabelTooltipProps } from '../Label';
-import HelperText, { HelperTextDetailProps } from '../HelperText';
+import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
+import TextField, {TextFieldProps} from '../TextField';
+import Label, {LabelTooltipProps} from '../Label';
+import HelperText, {HelperTextDetailProps} from '../HelperText';
 import Delete from '@para-ui/icons/Delete';
 import PlusCircleF from '@para-ui/icons/PlusCircleF';
-import { $prefixCls } from '../GlobalContext/constant';
+import {$prefixCls} from '../GlobalContext/constant';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
+import Tooltip, {TooltipProps} from "../Tooltip";
 import './index.scss';
 
 interface ReplaceFieldsProps {
@@ -42,6 +43,10 @@ export interface MultiBoxProps extends HelperTextDetailProps {
     placeholderValue?: ReactNode;
     /** 是否禁用 */
     disabled?: boolean | { [name: string]: boolean }[];
+    /**
+     * 禁用提示
+     */
+    disabledTooltip?: TooltipProps;
     /** 是否必填 */
     required?: boolean;
     /** 默认值 不受控 */
@@ -79,6 +84,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
         labelTooltip,
         labelSign,
         disabled = false,
+        disabledTooltip,
         required = false,
         error = false,
         hideErrorDom,
@@ -96,7 +102,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
     const isErrorArr: boolean = helperText instanceof Array;
     const intl = useFormatMessage('MultiBox', localeJson);
     const [valueCom, setValueCom] = useState<any[]>([]);
-    const [replaceFieldsCom, setReplaceFieldsCom] = useState<ReplaceFieldsProps>({ key: 'label', value: 'value' });
+    const [replaceFieldsCom, setReplaceFieldsCom] = useState<ReplaceFieldsProps>({key: 'label', value: 'value'});
 
     useEffect(() => {
         if (props.defaultValue !== undefined) setValueCom([...props.defaultValue]);
@@ -108,14 +114,14 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
 
     useEffect(() => {
         if (replaceFields) {
-            const json: ReplaceFieldsProps = { ...replaceFieldsCom, ...replaceFields };
+            const json: ReplaceFieldsProps = {...replaceFieldsCom, ...replaceFields};
             setReplaceFieldsCom(json);
         }
     }, [replaceFields]);
 
     /** 处理错误 */
     const handError = (index: number, name: string) => {
-        let obj: { error: boolean; helperText: ReactNode } = { error: false, helperText: '' };
+        let obj: { error: boolean; helperText: ReactNode } = {error: false, helperText: ''};
         if (isErrorArr) {
             const errorItem: Record<string, ReactNode> = (helperText as any)[index];
             if (errorItem && errorItem[name]) {
@@ -274,6 +280,39 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
         return str;
     };
 
+    /**
+     * 处理添加按钮
+     * */
+    const handleAddBtn = () => {
+        return (
+            <div
+                className="multi-box-add"
+                onClick={add}
+            >
+                <PlusCircleF />
+                <span>{intl({id: 'add'})}</span>
+            </div>
+        )
+    }
+
+    /**
+     * 处理添加按钮是否带提示
+     * */
+    const handleAddBtnTooltip = () => {
+        if (disabledTooltip) {
+            return (
+                <Tooltip
+                    disabled={true}
+                    placement={disabledTooltip.placement || 'top'}
+                    {...disabledTooltip}
+                >
+                    {handleAddBtn()}
+                </Tooltip>
+            );
+        }
+        return handleAddBtn();
+    }
+
     return (
         <div
             className={handClass()}
@@ -284,13 +323,7 @@ export const MultiBox: FunctionComponent<MultiBoxProps> = (props: MultiBoxProps)
             {/* 内容 */}
             {handContent()}
             {/* 加 */}
-            <div
-                className="multi-box-add"
-                onClick={add}
-            >
-                <PlusCircleF />
-                <span>{intl({ id: 'add' })}</span>
-            </div>
+            {handleAddBtnTooltip()}
             {/* 错误提示 */}
             <HelperText
                 className="multi-box-error-text"

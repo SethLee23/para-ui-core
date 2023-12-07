@@ -1,6 +1,7 @@
 ## 版本: 4.0.0-alpha
     para-ui/core@4.0.0-alpha 发布
         【lisq】
+        【Upload】添加loading属性
         【确认框-Confirm】修复确认框国际化问题
         【Upload】ImageUpload 文案添加居中
         【表单-FormItem】移除console.log
@@ -100,4 +101,5 @@
         【组织树-Tree】修改组织树icon和title不在同一行的问题
         【表单-Form】表单校验国际化
         【表单-Form】修复当单选框组的的值是boolean的时候，设置默认值为fasle选中不了的问题
+        【表单-Form】修改表单校验文案
 
