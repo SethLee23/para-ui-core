@@ -19,6 +19,7 @@ import {$prefixCls} from '../GlobalContext/constant';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import './index.scss';
+import Tooltip from "../Tooltip";
 
 interface ConstDataProps {
     timerScroll?: NodeJS.Timeout;
@@ -34,6 +35,7 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
         isFilter = false,
         className,
         disabledAdd = false,
+        disabledAddTooltip,
         titleMode = 'all',
         checkedValue,
         icon,
@@ -461,6 +463,39 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
     };
 
     /**
+     * 处理添加按钮
+     * */
+    const handleAddBtn = () => {
+        return (
+            <div
+                className={`add-button ${disabledAdd ? 'disabled-add' : 'normal-button'}`}
+                onClick={onAddEvent}
+            >
+                <PlusCircleF />
+                <span className="text">{intl({id: 'add'})}</span>
+            </div>
+        )
+    }
+
+    /**
+     * 处理添加按钮是否带提示
+     * */
+    const handleAddBtnTooltip = () => {
+        if (disabledAddTooltip) {
+            return (
+                <Tooltip
+                    disabled={true}
+                    placement={disabledAddTooltip.placement || 'top'}
+                    {...disabledAddTooltip}
+                >
+                    {handleAddBtn()}
+                </Tooltip>
+            );
+        }
+        return handleAddBtn();
+    }
+
+    /**
      * @desc 处理className
      * */
     const handClass = () => {
@@ -492,13 +527,7 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
                     ) : renderContent
                 }
             </div>
-            <div
-                className={`add-button ${disabledAdd ? 'disabled-add' : 'normal-button'}`}
-                onClick={onAddEvent}
-            >
-                <PlusCircleF />
-                <span className="text">{intl({id: 'add'})}</span>
-            </div>
+            {handleAddBtnTooltip()}
         </div>
     );
 };

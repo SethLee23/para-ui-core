@@ -14,6 +14,7 @@ import {
     DatePickerProps
 } from '@para-ui/core';
 import {LabelProps} from "../Label";
+import {TooltipProps} from "../Tooltip";
 
 /**组件类型：输入框，下拉框，开关，数字输入框，国际化输入框，日期框，时间选择框，组合选择器,自定义组件*/
 export type IInputType =
@@ -168,6 +169,10 @@ export interface IMultiValueProps {
      * 禁用新增标识
      */
     disabledAdd?: boolean;
+    /**
+     * 禁用提示
+     */
+    disabledAddTooltip?: TooltipProps;
     /**
      * 列之间icon
      * */

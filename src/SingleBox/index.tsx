@@ -3,15 +3,16 @@
  * @date 2021/8/23 14:20
  * @description 单值框
  */
-import React, { FunctionComponent, useState, useEffect, ReactNode } from 'react';
-import TextField, { TextFieldProps } from '../TextField';
-import Label, { LabelTooltipProps } from '../Label';
-import HelperText, { HelperTextDetailProps } from '../HelperText';
+import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
+import TextField, {TextFieldProps} from '../TextField';
+import Label, {LabelTooltipProps} from '../Label';
+import HelperText, {HelperTextDetailProps} from '../HelperText';
 import PlusCircleF from '@para-ui/icons/PlusCircleF';
 import Delete from '@para-ui/icons/Delete';
-import { $prefixCls } from '../GlobalContext/constant';
+import {$prefixCls} from '../GlobalContext/constant';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
+import Tooltip, {TooltipProps} from "../Tooltip";
 import './index.scss';
 
 export interface SingleBoxProps extends HelperTextDetailProps {
@@ -31,6 +32,10 @@ export interface SingleBoxProps extends HelperTextDetailProps {
     placeholder?: ReactNode;
     /** 是否禁用 */
     disabled?: boolean;
+    /**
+     * 禁用提示
+     */
+    disabledTooltip?: TooltipProps;
     /** 是否必填 */
     required?: boolean;
     /** 默认值 不受控 */
@@ -61,6 +66,7 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
         labelTooltip,
         labelSign,
         disabled = false,
+        disabledTooltip,
         required = false,
         hideErrorDom,
         helperText = '',
@@ -84,7 +90,7 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
 
     /** 处理错误 */
     const handError = (index: number) => {
-        let obj: { error: boolean; helperText: ReactNode } = { error: false, helperText: '' };
+        let obj: { error: boolean; helperText: ReactNode } = {error: false, helperText: ''};
         if (isErrorArr) {
             const errorItem: ReactNode = (helperText as any)[index];
             if (errorItem) {
@@ -165,6 +171,39 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
         return str;
     };
 
+    /**
+     * 处理添加按钮
+     * */
+    const handleAddBtn = () => {
+        return (
+            <div
+                className="single-box-add"
+                onClick={add}
+            >
+                <PlusCircleF />
+                <span>{intl({id: 'add'})}</span>
+            </div>
+        )
+    }
+
+    /**
+     * 处理添加按钮是否带提示
+     * */
+    const handleAddBtnTooltip = () => {
+        if (disabledTooltip) {
+            return (
+                <Tooltip
+                    disabled={true}
+                    placement={disabledTooltip.placement || 'top'}
+                    {...disabledTooltip}
+                >
+                    {handleAddBtn()}
+                </Tooltip>
+            );
+        }
+        return handleAddBtn();
+    }
+
     return (
         <div
             className={handClass()}
@@ -211,13 +250,7 @@ export const SingleBox: FunctionComponent<SingleBoxProps> = (props: SingleBoxPro
                 })}
             </div>
             {/* 加 */}
-            <div
-                className="single-box-add"
-                onClick={add}
-            >
-                <PlusCircleF />
-                <span>{intl({ id: 'add' })}</span>
-            </div>
+            {handleAddBtnTooltip()}
             {/* 错误提示 */}
             <HelperText
                 className="single-box-error"
