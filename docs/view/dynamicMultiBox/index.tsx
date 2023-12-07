@@ -3,7 +3,7 @@ import CodeBox from '../../components/codeBox';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import apiData, {apiDataProps} from './api';
-import {basicDynamicMultiBox, basicDynamicMultiBox2} from "./codeString";
+import {basicDynamicMultiBox, basicDynamicMultiBox2,basicDynamicMultiBox3} from "./codeString";
 import DynamicMultiBox from "src/DynamicMultiBox";
 import {IConfig, ICurrentItem, IErrors, IFilterParams, IValueList} from "../../../src/DynamicMultiBox/interface";
 import {ArrowRight} from "@para-ui/icons";
@@ -124,6 +124,15 @@ const ParaDynamicMultiBox: FunctionComponent = () => {
                         checkedValue={[]}
                     />
                 </div>
+            </CodeBox>
+            <CodeBox
+                code={basicDynamicMultiBox3}
+                title={'禁用'}
+                description={'禁用提示'}
+                components={{
+                    DynamicMultiBox, useState, ArrowRight
+                }}
+            >
             </CodeBox>
             <CodeBox
                 code={basicDynamicMultiBox2}
