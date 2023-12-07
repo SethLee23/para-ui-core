@@ -1,6 +1,7 @@
 ## 版本: 4.0.0-alpha
     para-ui/core@4.0.0-alpha 发布
         【lisq】
+        【Upload】添加loading属性
         【确认框-Confirm】修复确认框国际化问题
         【Upload】ImageUpload 文案添加居中
         【表单-FormItem】移除console.log

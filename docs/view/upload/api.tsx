@@ -145,7 +145,13 @@ const apiData: RowsData = [
     },
     {
         name: 'showLoading',
-        desc: '是否显示上传loading，uploading 是遗留写法',
+        desc: '是否显示上传loading，uploading 是遗留写法（仅存在action时生效）',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'loading',
+        desc: '是否显示上传loading',
         type: 'boolean',
         default: 'true'
     },
