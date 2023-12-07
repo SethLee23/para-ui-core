@@ -3,7 +3,7 @@
  * @date 2022/11/7 10:32 AM
  * @description 多值框组件接口定义
  */
-import { ReactNode } from 'react';
+import {ReactNode} from 'react';
 import {
     TextFieldProps,
     SelectProps,
@@ -48,6 +48,8 @@ export type IConfig = {
     style?: React.CSSProperties;
     /** 标题样式 */
     labelProps?: LabelProps;
+    /** 组件其他样式,返回每个组件的样式 */
+    otherProps?: (rowIndex: number, name: string, valueList?: IValueList) => any;
     /** 其他*/
     [name: string]: any;
 } & (
@@ -58,7 +60,7 @@ export type IConfig = {
     | InputLangProps
     | ComboSelectProps
     | DatePickerProps
-);
+    );
 
 /** value集合*/
 export interface IValueList {

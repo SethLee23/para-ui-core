@@ -62,6 +62,11 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'disabledAddTooltip',
+        desc: '禁用提示',
+        type: 'TooltipProps'
+    },
+    {
         name: 'icon',
         desc: '列之间icon',
         type: 'ReactNode'
@@ -160,6 +165,10 @@ export const apiDataProps: RowsData = [
         name: 'labelProps',
         desc: '标题参数',
         type: 'LabelProps'
+    }, {
+        name: 'otherProps',
+        desc: '组件其他样式,返回每个组件的样式',
+        type: '每个组件的props'
     }, {
         name: '说明',
         desc: '根据组件类型可以传入组件库对应组件的参数',
