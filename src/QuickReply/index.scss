@@ -1,5 +1,50 @@
 @import "../Styles/theme";
 
 .#{$prefixCls}-quick-reply {
+  box-shadow: $boxShadow;
+  border-radius: $radius;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  background-color: $NA4;
+  border: 1px solid $NA1;
 
+  & > .quick-reply-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    height: 34px;
+
+    & > button {
+      margin: 0;
+    }
+
+    & > .set {
+      svg {
+        font-size: 16px;
+      }
+    }
+  }
+
+  & > .quick-reply-content {
+    border-top: 1px solid $NA1;
+    flex: 1;
+    display: flex;
+
+    & > .input-box {
+      height: 100%;
+
+      .text-field-content {
+        border: none;
+        height: 100%;
+
+        textarea {
+          height: 100%;
+          min-height: 103px;
+        }
+      }
+    }
+  }
 }

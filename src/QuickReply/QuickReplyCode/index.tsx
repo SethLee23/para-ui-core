@@ -12,6 +12,7 @@ import Button from "../../Button";
 import Checkbox from "../../Checkbox";
 import TextField from "../../TextField";
 import PopConfirm from "../../PopConfirm";
+import Empty from "../../Empty";
 import AutoTips from "../../AutoTips";
 import Plus from "@para-ui/icons/Plus";
 import Drag from "@para-ui/icons/Drag";
@@ -27,6 +28,9 @@ interface ConstDataProps {
 export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: QuickReplyCodeProps) => {
     const {
         rowKey = 'id',
+        labelKey = 'label',
+        valueKey = 'label',
+        limitLength,
         className,
         style,
         list,
@@ -39,6 +43,7 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
         maxHeight = 320,
         onChange
     } = props;
+    const [editText, setEditText] = useState<QuickReplyCodeListProps>({});
     const [status, setStatus] = useState<'add' | 'edit' | 'sort' | 'del' | undefined>(); // 输入 排序 删除
     const [selectKey, setSelectKey] = useState<{ [name: string]: true }>({}); // 选中的值
     const [openDel, setOpenDel] = useState<string | undefined>() // 打开删除
@@ -47,16 +52,19 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
     })
 
     const addClick = () => {
+        setEditText({[rowKey]: UUID(), [labelKey]: '', [valueKey]: ''})
         setStatus('add');
     }
 
-    const editClick = () => {
+    const editClick = (item: QuickReplyCodeListProps) => () => {
+        setEditText({...item});
         setStatus('edit');
     }
 
     const backClick = () => {
         setStatus(undefined);
         setSelectKey({});
+        setEditText({})
     }
 
     const sortClick = () => {
@@ -84,17 +92,49 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
     }
 
     const onOkDel = (item?: QuickReplyCodeListProps) => {
+        let json: { [name: string]: true } = {};
+        if (item) {
+            json[item[rowKey]] = true;
+        }
         if (constData.current.uuid === openDel) {
             // 批量删除
+            json = {...selectKey};
         }
+        const handleArr: QuickReplyCodeListProps[] = [];
+        list?.forEach((listItem: QuickReplyCodeListProps) => {
+            const id = listItem[rowKey];
+            delete selectKey[id];
+            if (!json[id]) {
+                handleArr.push(listItem);
+            }
+        })
+        onChange && onChange(handleArr);
         setOpenDel(undefined);
+        setSelectKey({...selectKey});
     }
 
     const onCancelDel = () => {
-        if (constData.current.uuid === openDel) {
-            // 批量删除
-        }
         setOpenDel(undefined);
+    }
+
+    const changeInput = (event: React.ChangeEvent<HTMLInputElement>) => {
+        editText[labelKey] = event.target.value;
+        editText[valueKey] = event.target.value;
+        setEditText({...editText});
+    }
+
+    // 确认输入
+    const clickInput = () => {
+        if (status === 'add') onChange && onChange([editText, ...(list || [])]);
+        else {
+            const arr: QuickReplyCodeListProps[] = [];
+            list?.forEach((item: QuickReplyCodeListProps) => {
+                if (item[rowKey] === editText[rowKey]) arr.push(editText);
+                else arr.push(item);
+            })
+            onChange && onChange(arr);
+        }
+        backClick();
     }
 
     // 处理头部
@@ -117,7 +157,8 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
                     }
                     {
                         sort && status !== 'sort' && status !== 'del' && (
-                            <Button variant="text" className={'sort-btn'} onClick={sortClick}>排序</Button>
+                            <Button variant="text" className={'sort-btn'} onClick={sortClick}
+                                disabled={!list || list?.length === 0}>排序</Button>
                         )
                     }
                     {
@@ -145,6 +186,7 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
                                         <Button
                                             variant="text"
                                             className={'del-btn'}
+                                            disabled={!list || list?.length === 0}
                                             onClick={delStatus}>{'删除'}</Button>
                                     )
                                 }
@@ -166,7 +208,7 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
                     controllable={true}
                     open={item[rowKey] === openDel}
                     placement={'bottom-end'}
-                    onOk={onOkDel}
+                    onOk={() => onOkDel(item)}
                     onCancel={onCancelDel}
                     getPopupContainer={() => document.body}
                 >
@@ -175,23 +217,26 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
             )
         }
         if (status === 'sort') return <Drag className={'sort-icon'} />;
-        if (edit) return <EditOutline />;
+        if (edit) return <EditOutline onClick={editClick(item)} />;
         return null;
     }
 
     // 处理内容
     const handleContent = () => {
+        if (!list || list?.length === 0) {
+            return <div className={'list-empty'}><Empty size={'small'} /></div>
+        }
         return (
             <>
                 {
                     list?.map((item: QuickReplyCodeListProps) => {
                         return (
-                            <div className={'info-item'} key={item.id} onClick={() => clickItem(item)}>
+                            <div className={'info-item'} key={item[rowKey]} onClick={() => clickItem(item)}>
                                 {status === 'del' &&
                                     <Checkbox className={'info-item-checkbox'}
                                         checked={selectKey[item[rowKey]] || false} />}
                                 <div className={'label-box'}>
-                                    <AutoTips>{item.label}</AutoTips>
+                                    <AutoTips placement={'top-start'}>{item[labelKey]}</AutoTips>
                                 </div>
                                 {handleIcon(item)}
                             </div>
@@ -218,7 +263,7 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
             return (
                 <ReactSortable
                     id={rowKey}
-                    list={list as any}
+                    list={list as any || []}
                     handle={'.sort-icon'}
                     animation={150}
                     setList={onDragSort}
@@ -230,8 +275,29 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
         }
 
         return (
-            <div className={`quick-reply-code-bottom-scroll ${$prefixCls}-scrollbar-small`}>
+            <div className={`quick-reply-code-bottom-scroll`}>
                 {handleContent()}
+            </div>
+        )
+    }
+
+    const handleTextField = () => {
+        if (status !== 'add' && status !== 'edit') return;
+        return (
+            <div className={'edit-box'}>
+                <TextField
+                    multiline={true}
+                    className={'text-input'}
+                    placeholder={'请输入'}
+                    resize={false}
+                    limitLength={limitLength}
+                    value={editText[valueKey]}
+                    onChange={changeInput}
+                />
+                <div className={'edit-footer'}>
+                    <Button variant="outlined" size={"small"} onClick={backClick}>取 消</Button>
+                    <Button size={"small"} onClick={clickInput}>确 认</Button>
+                </div>
             </div>
         )
     }
@@ -257,6 +323,7 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
         <div
             className={clxs(
                 `${$prefixCls}-quick-reply-code`,
+                `${$prefixCls}-scrollbar-small`,
                 className,
                 {
                     [`${$prefixCls}-quick-reply-code-add`]: add,
@@ -272,6 +339,7 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
             <div className={'quick-reply-code-bottom'}>
                 {handleContentRender()}
             </div>
+            {handleTextField()}
         </div>
     )
 }

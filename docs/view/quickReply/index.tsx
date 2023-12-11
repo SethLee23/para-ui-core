@@ -1,9 +1,9 @@
-import React, {FunctionComponent} from 'react';
+import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import QuickReply, {QuickReplyCode} from "src/QuickReply";
-import {basicQuickReply} from './codeString';
+import {basicQuickReply, basicQuickReplyCode} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -12,12 +12,18 @@ const ParaQuickReply: FunctionComponent = () => {
         <div className={'paraui-quick-reply-demo'}>
             <Title name={'快捷回复'}>代码演示</Title>
             <CodeBox
-                code={basicQuickReply}
-                components={{QuickReply, QuickReplyCode}}
-                title={'基本'}
+                code={basicQuickReplyCode}
+                components={{QuickReply, QuickReplyCode, useState}}
+                title={'选择器'}
                 description={'基本。'}
             >
-                <div></div>
+            </CodeBox>
+            <CodeBox
+                code={basicQuickReply}
+                components={{QuickReply, QuickReplyCode, useState}}
+                title={'快捷回复'}
+                description={'基本。'}
+            >
             </CodeBox>
             <APITable data={apiData} />
         </div>
