@@ -2,9 +2,9 @@ import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import QuickReply, {QuickReplyCode} from "src/QuickReply";
+import QuickReply, {QuickReplyCode, QuickReplyCodeListProps, QuickReplyCodeProps} from "src/QuickReply";
 import {basicQuickReply, basicQuickReplyCode} from './codeString';
-import apiData from './api';
+import apiData, {apiDataList} from './api';
 import './index.scss';
 
 const ParaQuickReply: FunctionComponent = () => {
@@ -25,7 +25,8 @@ const ParaQuickReply: FunctionComponent = () => {
                 description={'基本。'}
             >
             </CodeBox>
-            <APITable data={apiData} />
+            <APITable data={apiDataList} subTitle={'QuickReplyCodeProps'} />
+            <APITable data={apiData} subTitle={'QuickReplyProps'} showApi={false} />
         </div>
     );
 };

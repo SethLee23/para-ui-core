@@ -3,7 +3,7 @@
  * @date 2023/11/27 13:52
  * @description 快捷回复
  */
-import React, {FunctionComponent} from 'react';
+import React, {FunctionComponent, useState} from 'react';
 import clxs from 'clsx';
 import {$prefixCls} from '../GlobalContext/constant';
 import QuickReplyCode from "./QuickReplyCode";
@@ -12,6 +12,8 @@ import TextField from '../TextField';
 import Popover from '../Popover';
 import Message from "@para-ui/icons/Message";
 import Set from "@para-ui/icons/Set";
+import useFormatMessage from "../GlobalContext/useFormatMessage";
+import localeJson from "./lang";
 import './index.scss';
 
 export interface QuickReplyCodeListProps {
@@ -34,6 +36,8 @@ export interface QuickReplyCodeProps {
     valueKey?: string;
     /** 列表选项 */
     list?: QuickReplyCodeListProps[];
+    /** 提示语 */
+    placeholder?: string;
     /** 添加 */
     add?: boolean;
     /** 输入框长度限制 */
@@ -50,8 +54,10 @@ export interface QuickReplyCodeProps {
     minHeight?: number | string;
     /** 最大高度,默认320px */
     maxHeight?: number | string;
-    /** 改变值 */
-    onChange?: (val: QuickReplyCodeListProps[]) => void;
+    /** 改变list */
+    onChange?: (arr: QuickReplyCodeListProps[]) => void;
+    /** 选择list */
+    onSelect?: (item: QuickReplyCodeListProps) => void;
 }
 
 export interface QuickReplyProps {
@@ -67,44 +73,138 @@ export interface QuickReplyProps {
     valueKey?: string;
     /** 列表选项 */
     list?: QuickReplyCodeListProps[];
+    /** 输入框行 */
+    rows?: number;
     /** 值, 可控 */
     value?: string;
     /** 默认值 不受控 */
     defaultValue?: string;
-    /** 选择器参数 */
-    quickReplyCodeProps?: QuickReplyCodeProps;
+    /** 提示语 */
+    placeholder?: string;
+    /** 选择器参数
+     *  select -> 快捷回复
+     *  setting -> 设置
+     * */
+    quickReplyCodeProps?: (type: 'select' | 'setting') => QuickReplyCodeProps;
     /** 快捷回复按钮 */
     renderQuickReplyBtn?: React.ReactNode;
+    /** 改变list */
+    onChangeList?: (arr: QuickReplyCodeListProps[]) => void;
     /** 改变值 */
     onChange?: (val: string) => void;
 }
 
 export const QuickReply: FunctionComponent<QuickReplyProps> = (props: QuickReplyProps) => {
-
     const {
         className,
         style,
-        rowKey,
-        labelKey,
-        valueKey,
+        rowKey = 'id',
+        labelKey = 'label',
+        valueKey = 'label',
+        placeholder,
         list,
+        rows,
         value,
         defaultValue,
         quickReplyCodeProps,
         renderQuickReplyBtn,
-        onChange
+        onChange,
+        onChangeList
     } = props;
+    const intl = useFormatMessage('QuickReply', localeJson);
+    const [valueCom, setValueCom] = useState<string | undefined>(defaultValue);
+    const [open, setOpen] = useState<boolean>(false); // 打开快捷回复
+
+    const handleValue = () => {
+        if (value !== undefined) return value;
+        return valueCom;
+    }
+
+    const changeInput = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const val = event.target.value;
+        if (value === undefined) setValueCom(val);
+        onChange && onChange(val);
+    }
+
+    const onSelect = (item: QuickReplyCodeListProps) => {
+        const val = item[valueKey];
+        if (value === undefined) setValueCom(val);
+        onChange && onChange(val);
+        setOpen(false);
+    }
+
+    const onChangeQuickReplyBtn = (arr: QuickReplyCodeListProps[]) => {
+        onChangeList && onChangeList(arr);
+    }
+
+    const onChangeSetting = (arr: QuickReplyCodeListProps[]) => {
+        onChangeList && onChangeList(arr);
+    }
+
+    const onVisibleChange = (bol: boolean) => {
+        setOpen(bol);
+    }
 
     // 快捷回复按钮
     const handleQuickReplyBtn = () => {
         return (
             <Popover
-                content={<QuickReplyCode />}
+                open={open}
+                content={
+                    <QuickReplyCode
+                        rowKey={rowKey}
+                        labelKey={labelKey}
+                        valueKey={valueKey}
+                        add={false}
+                        edit={false}
+                        sort={false}
+                        del={false}
+                        list={list}
+                        onChange={onChangeQuickReplyBtn}
+                        onSelect={onSelect}
+                        {...(quickReplyCodeProps && quickReplyCodeProps('select'))}
+                    />
+                }
                 trigger={'click'}
+                placement={'bottom-start'}
+                onVisibleChange={onVisibleChange}
             >
-                <Button variant="text" startIcon={<Message />}>
-                    快捷回复
-                </Button>
+                {
+                    renderQuickReplyBtn || (
+                        <Button variant="text" startIcon={<Message />}>
+                            {intl('quickReply')}
+                        </Button>
+                    )
+                }
+            </Popover>
+        )
+    }
+
+    // 处理设置按钮
+    const handleSetting = () => {
+        return (
+            <Popover
+                content={
+                    <QuickReplyCode
+                        rowKey={rowKey}
+                        labelKey={labelKey}
+                        valueKey={valueKey}
+                        list={list}
+                        placeholder={placeholder}
+                        onChange={onChangeSetting}
+                        {...(quickReplyCodeProps && quickReplyCodeProps('setting'))}
+                    />
+                }
+                trigger={'click'}
+                placement={'bottom-start'}
+            >
+                <Button.IconButton
+                    variant={"text"}
+                    className={'set'}
+                    toolTipTitle={intl('edit')}
+                >
+                    <Set />
+                </Button.IconButton>
             </Popover>
         )
     }
@@ -113,9 +213,7 @@ export const QuickReply: FunctionComponent<QuickReplyProps> = (props: QuickReply
         return (
             <div className={'quick-reply-header'}>
                 {handleQuickReplyBtn()}
-                <Button.IconButton variant={"text"} className={'set'}>
-                    <Set />
-                </Button.IconButton>
+                {handleSetting()}
             </div>
         )
     }
@@ -126,14 +224,18 @@ export const QuickReply: FunctionComponent<QuickReplyProps> = (props: QuickReply
                 <TextField
                     className={'input-box'}
                     multiline={true}
-                    placeholder={'请输入'}
+                    hideErrorDom={true}
+                    rows={rows}
+                    placeholder={placeholder || intl('pleaseEnter')}
+                    value={handleValue()}
+                    onChange={changeInput}
                 />
             </div>
         )
     }
 
     return (
-        <div className={clxs(`${$prefixCls}-quick-reply`)}>
+        <div className={clxs(`${$prefixCls}-quick-reply`, className)} style={style}>
             {handleHeader()}
             {handleContent()}
         </div>

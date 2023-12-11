@@ -14,14 +14,13 @@
     justify-content: space-between;
     align-items: center;
     height: 34px;
-
+    border-bottom: 1px solid $NA1;
   }
 
   & > .quick-reply-code-bottom {
     display: flex;
     flex: 1;
     overflow: hidden;
-    border-top: 1px solid $NA1;
     padding: 4px 0;
 
     & > .quick-reply-code-bottom-scroll {

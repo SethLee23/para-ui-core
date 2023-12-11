@@ -62,7 +62,10 @@ const onChange = (arr)=>{
 };
 
 return (
-    <QuickReplyCode list={list} onChange={onChange} />
+    <QuickReplyCode 
+        list={list} 
+        onChange={onChange} 
+    />
 );
 
 `;
@@ -120,13 +123,18 @@ const [list, setList] = useState([
         id: '12'
     }
 ]);
+const [val, setVal] = useState('');
 
-const onChange = (arr)=>{
+const onChange = (str)=>{
+    setVal(str);
+};
+
+const onChangeList = (arr)=>{
     setList(arr);
 };
 
 return (
-    <QuickReply />
+    <QuickReply value={val} list={list} onChange={onChange} onChangeList={onChangeList} style={{width: '590px'}}/>
 );
 
 `;

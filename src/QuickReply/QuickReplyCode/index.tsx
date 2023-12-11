@@ -19,6 +19,8 @@ import Drag from "@para-ui/icons/Drag";
 import Delete from "@para-ui/icons/Delete";
 import EditOutline from "@para-ui/icons/EditOutline";
 import {UUID} from "@paraview/lib";
+import useFormatMessage from "../../GlobalContext/useFormatMessage";
+import localeJson from "../lang";
 import './index.scss';
 
 interface ConstDataProps {
@@ -41,8 +43,11 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
         width = 440,
         minHeight = 200,
         maxHeight = 320,
-        onChange
+        placeholder,
+        onChange,
+        onSelect
     } = props;
+    const intl = useFormatMessage('QuickReply', localeJson);
     const [editText, setEditText] = useState<QuickReplyCodeListProps>({});
     const [status, setStatus] = useState<'add' | 'edit' | 'sort' | 'del' | undefined>(); // 输入 排序 删除
     const [selectKey, setSelectKey] = useState<{ [name: string]: true }>({}); // 选中的值
@@ -80,6 +85,10 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
     }
 
     const clickItem = (item: QuickReplyCodeListProps) => {
+        if (!status) {
+            onSelect && onSelect(item);
+            return;
+        }
         if (status !== 'del' || openDel) return;
         if (selectKey[item[rowKey]]) delete selectKey[item[rowKey]]
         else selectKey[item[rowKey]] = true;
@@ -145,20 +154,20 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
                 {
                     add && (
                         <div className={'add-box'}>
-                            <Button variant="text" startIcon={<Plus />} onClick={addClick}>添加</Button>
+                            <Button variant="text" startIcon={<Plus />} onClick={addClick}>{intl('add')}</Button>
                         </div>
                     )
                 }
                 <div className={'sort-del-box'}>
                     {
                         (status === 'del' || status === 'sort') && (
-                            <Button variant="text" className={'back-btn'} onClick={backClick}>返回</Button>
+                            <Button variant="text" className={'back-btn'} onClick={backClick}>{intl('back')}</Button>
                         )
                     }
                     {
                         sort && status !== 'sort' && status !== 'del' && (
                             <Button variant="text" className={'sort-btn'} onClick={sortClick}
-                                disabled={!list || list?.length === 0}>排序</Button>
+                                disabled={!list || list?.length === 0}>{intl('sort')}</Button>
                         )
                     }
                     {
@@ -167,8 +176,8 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
                                 {
                                     status === 'del' ? (
                                         <PopConfirm
-                                            title={'删除'}
-                                            content={'删除后此回复将无法使用，确认要删除吗？'}
+                                            title={intl('del')}
+                                            content={intl('delTip')}
                                             controllable={true}
                                             open={constData.current.uuid === openDel}
                                             getPopupContainer={() => document.body}
@@ -180,14 +189,14 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
                                                 disabled={JSON.stringify(selectKey) === '{}'}
                                                 variant="text"
                                                 className={'del-btn'}
-                                                onClick={delStatus}>{'批量删除'}</Button>
+                                                onClick={delStatus}>{intl('batchDel')}</Button>
                                         </PopConfirm>
                                     ) : (
                                         <Button
                                             variant="text"
                                             className={'del-btn'}
                                             disabled={!list || list?.length === 0}
-                                            onClick={delStatus}>{'删除'}</Button>
+                                            onClick={delStatus}>{intl('del')}</Button>
                                     )
                                 }
                             </>
@@ -203,8 +212,8 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
         if (status === 'del') {
             return (
                 <PopConfirm
-                    title={'删除'}
-                    content={'删除后此回复将无法使用，确认要删除吗？'}
+                    title={intl('del')}
+                    content={intl('delTip')}
                     controllable={true}
                     open={item[rowKey] === openDel}
                     placement={'bottom-end'}
@@ -288,15 +297,16 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
                 <TextField
                     multiline={true}
                     className={'text-input'}
-                    placeholder={'请输入'}
+                    placeholder={placeholder || intl('pleaseEnter')}
                     resize={false}
+                    hideErrorDom={true}
                     limitLength={limitLength}
                     value={editText[valueKey]}
                     onChange={changeInput}
                 />
                 <div className={'edit-footer'}>
-                    <Button variant="outlined" size={"small"} onClick={backClick}>取 消</Button>
-                    <Button size={"small"} onClick={clickInput}>确 认</Button>
+                    <Button variant="outlined" size={"small"} onClick={backClick}>{intl('cancel')}</Button>
+                    <Button size={"small"} onClick={clickInput}>{intl('confirm')}</Button>
                 </div>
             </div>
         )

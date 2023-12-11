@@ -4,6 +4,106 @@
  * @description api
  */
 import {RowsData} from '../../components/apiTable';
+import {QuickReplyCodeListProps} from "../../../src/QuickReply";
+
+export const apiDataList: RowsData = [
+    {
+        name: 'className',
+        desc: 'class样式名',
+        type: 'string'
+    },
+    {
+        name: 'style',
+        desc: 'style',
+        type: 'CSSProperties'
+    },
+    {
+        name: 'rowKey',
+        desc: '行唯一key,默认id',
+        type: 'string',
+        default: 'id'
+    },
+    {
+        name: 'labelKey',
+        desc: '显示值key, 默认label',
+        type: 'string',
+        default: 'label'
+    },
+    {
+        name: 'valueKey',
+        desc: '每行值的key,默认label',
+        type: 'string',
+        default: 'label'
+    },
+    {
+        name: 'list',
+        desc: '选项',
+        type: 'QuickReplyCodeListProps[]'
+    },
+    {
+        name: 'placeholder',
+        desc: '提示语',
+        type: 'string',
+        default: '请输入'
+    },
+    {
+        name: 'add',
+        desc: '添加',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'limitLength',
+        desc: '输入框长度限制',
+        type: 'number'
+    },
+    {
+        name: 'edit',
+        desc: '编辑',
+        type: 'boolean | string[]',
+        default: 'true'
+    },
+    {
+        name: 'del',
+        desc: '删除',
+        type: 'boolean | string[]',
+        default: 'true'
+    },
+    {
+        name: 'sort',
+        desc: '排序',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
+        name: 'width',
+        desc: '宽度,默认440px',
+        type: 'number | string',
+        default: '440px'
+    },
+    {
+        name: 'minWidth',
+        desc: '最小高度,默认200px',
+        type: 'number | string',
+        default: '200px'
+    },
+    {
+        name: 'maxHeight',
+        desc: '最大高度,默认320px',
+        type: 'number | string',
+        default: '320px'
+    },
+    {
+        name: 'onChange',
+        desc: '改变list',
+        type: '(arr: QuickReplyCodeListProps[]) => void'
+    },
+    {
+        name: 'onSelect',
+        desc: '选择list',
+        type: '(item: QuickReplyCodeListProps) => void'
+    },
+]
 
 const apiData: RowsData = [
     {
@@ -17,63 +117,69 @@ const apiData: RowsData = [
         type: 'CSSProperties'
     },
     {
-        name: 'list',
-        desc: '选项',
-        type: 'any[]'
+        name: 'rowKey',
+        desc: '行唯一key,默认id',
+        type: 'string',
+        default: 'id'
     },
     {
-        name: 'showNum',
-        desc: '指定渲染几项,存在这个参数,则不自适应',
+        name: 'labelKey',
+        desc: '显示值key, 默认label',
+        type: 'string',
+        default: 'label'
+    },
+    {
+        name: 'valueKey',
+        desc: '每行值的key,默认label',
+        type: 'string',
+        default: 'label'
+    },
+    {
+        name: 'list',
+        desc: '选项',
+        type: 'QuickReplyCodeListProps[]'
+    },
+    {
+        name: 'placeholder',
+        desc: '提示语',
+        type: 'string',
+        default: '请输入'
+    },
+    {
+        name: 'rows',
+        desc: '输入框行',
         type: 'number'
     },
     {
-        name: 'popoverClassName',
-        desc: '下拉框样式',
+        name: 'value',
+        desc: '值, 可控',
         type: 'string'
     },
     {
-        name: 'moreCustomize',
-        desc: '自定义更多内容',
-        type: 'ReactNode'
+        name: 'defaultValue',
+        desc: '值, 不可控',
+        type: 'string'
     },
     {
-        name: 'hideMore',
-        desc: '隐藏更多按钮',
-        type: 'boolean',
-        default: 'false'
+        name: 'quickReplyCodeProps',
+        desc: '选择器参数',
+        type: '(type: \'select\' | \'setting\') => QuickReplyCodeProps'
     },
     {
-        name: 'openMore',
-        desc: '打开下拉框',
-        type: 'boolean',
-        default: 'false'
+        name: 'renderQuickReplyBtn',
+        desc: '快捷回复按钮',
+        type: 'React.ReactNode'
     },
     {
-        name: 'anchorEl',
-        desc: '定位元素',
-        type: 'any'
+        name: 'onChangeList',
+        desc: '改变list',
+        type: '(arr: QuickReplyCodeListProps[]) => void'
     },
     {
-        name: 'onCloseMore',
-        desc: '关闭弹窗',
-        type: '() => void'
+        name: 'onChange',
+        desc: '改变值',
+        type: '(val: string) => void'
     },
-    {
-        name: 'onShowMore',
-        desc: '显示更多',
-        type: '(bol: boolean) => void'
-    },
-    {
-        name: 'trigger',
-        desc: '更多触发方式',
-        type: 'click | hover',
-        default: 'click'
-    },
-    {
-        name: 'placement',
-        desc: '位置',
-        type: 'TooltipPlacement',
-        default: 'bottomLeft'
-    }
 ];
+
 export default apiData;
