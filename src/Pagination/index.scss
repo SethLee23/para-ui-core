@@ -48,6 +48,7 @@
 
   // 分页
   & > .pagination-content {
+    display: flex;
     border-radius: $radius;
     height: 32px;
     background-color: $NA4;
