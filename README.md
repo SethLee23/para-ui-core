@@ -1,6 +1,7 @@
 ## 版本: 4.0.0-alpha
     para-ui/core@4.0.0-alpha 发布
         【lisq】
+        【Upload】添加loading属性
         【确认框-Confirm】修复确认框国际化问题
         【Upload】ImageUpload 文案添加居中
         【表单-FormItem】移除console.log
@@ -83,6 +84,7 @@
         【多值框-MultiBox】修复多值框删除渲染错乱
         【单值框-SingleBox】修复单值框删除渲染错乱
         【表格-Table】修改表格超出文字提示宽度
+        【表格-Table】修复ie上面出现滚动条
 
         【zrh】
         【切换按钮-ToggleButton】导出ToggleButtonItemProps类型

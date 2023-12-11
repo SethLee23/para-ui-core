@@ -299,3 +299,24 @@ return(
 `;
 
 
+
+export const loadingUpload = `
+import {Dragger} from "@para-ui/core/Upload";
+
+const [loading1, setLoading1] = React.useState(false)
+    
+    return (
+    <Dragger
+                multiple={true}
+                name={'file'}
+                defaultFileList={defaultFileList}
+                onChange={onChange}
+                loading={loading1}
+                customRequest={(e) => {
+                    console.log('e:::', e)
+                    setLoading1(true)
+                    setTimeout(() => { setLoading1(false) }, 3000)
+                }}
+            />
+    )
+`
