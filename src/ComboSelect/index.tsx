@@ -718,7 +718,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
                             <div className="loading-icon">
                                 <LoadingF />
                             </div>
-                            搜索中
+                            {intl({ id: 'searching' })}
                         </div>
                     }
                 />
