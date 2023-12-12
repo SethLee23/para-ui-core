@@ -3,7 +3,7 @@
  * @date 2023/11/27 13:52
  * @description 快捷回复
  */
-import React, {FunctionComponent, useState} from 'react';
+import React, {FunctionComponent, useState, useRef} from 'react';
 import clxs from 'clsx';
 import {$prefixCls} from '../GlobalContext/constant';
 import QuickReplyCode from "./QuickReplyCode";
@@ -43,9 +43,9 @@ export interface QuickReplyCodeProps {
     /** 输入框长度限制 */
     limitLength?: number;
     /** 编辑 */
-    edit?: boolean | string[];
+    edit?: boolean;
     /** 删除 */
-    del?: boolean | string[];
+    del?: boolean;
     /** 排序 */
     sort?: boolean;
     /** 宽度,默认440px */
@@ -58,6 +58,8 @@ export interface QuickReplyCodeProps {
     onChange?: (arr: QuickReplyCodeListProps[]) => void;
     /** 选择list */
     onSelect?: (item: QuickReplyCodeListProps) => void;
+    /** 删除 */
+    onShowDelete?: (bol: boolean) => void;
 }
 
 export interface QuickReplyProps {
@@ -94,6 +96,10 @@ export interface QuickReplyProps {
     onChange?: (val: string) => void;
 }
 
+interface ConstDataProps {
+    delOpen: boolean;
+}
+
 export const QuickReply: FunctionComponent<QuickReplyProps> = (props: QuickReplyProps) => {
     const {
         className,
@@ -114,6 +120,10 @@ export const QuickReply: FunctionComponent<QuickReplyProps> = (props: QuickReply
     const intl = useFormatMessage('QuickReply', localeJson);
     const [valueCom, setValueCom] = useState<string | undefined>(defaultValue);
     const [open, setOpen] = useState<boolean>(false); // 打开快捷回复
+    const [openSetting, setOpenSetting] = useState<boolean>(false); // 打开快捷回复
+    const constData = useRef<ConstDataProps>({
+        delOpen: false
+    })
 
     const handleValue = () => {
         if (value !== undefined) return value;
@@ -142,7 +152,13 @@ export const QuickReply: FunctionComponent<QuickReplyProps> = (props: QuickReply
     }
 
     const onVisibleChange = (bol: boolean) => {
+        if (openSetting) return;
         setOpen(bol);
+    }
+
+    const onVisibleChangeSetting = (bol: boolean) => {
+        if (constData.current.delOpen) return;
+        setOpenSetting(bol);
     }
 
     // 快捷回复按钮
@@ -184,6 +200,7 @@ export const QuickReply: FunctionComponent<QuickReplyProps> = (props: QuickReply
     const handleSetting = () => {
         return (
             <Popover
+                open={openSetting}
                 content={
                     <QuickReplyCode
                         rowKey={rowKey}
@@ -193,10 +210,14 @@ export const QuickReply: FunctionComponent<QuickReplyProps> = (props: QuickReply
                         placeholder={placeholder}
                         onChange={onChangeSetting}
                         {...(quickReplyCodeProps && quickReplyCodeProps('setting'))}
+                        onShowDelete={(bol: boolean) => {
+                            constData.current.delOpen = bol;
+                        }}
                     />
                 }
                 trigger={'click'}
                 placement={'bottom-start'}
+                onVisibleChange={onVisibleChangeSetting}
             >
                 <Button.IconButton
                     variant={"text"}

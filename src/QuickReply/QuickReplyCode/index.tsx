@@ -3,7 +3,7 @@
  * @date 2023/11/27 13:52
  * @description 快捷回复
  */
-import React, {FunctionComponent, useMemo, useRef, useState} from 'react';
+import React, {FunctionComponent, useRef, useState} from 'react';
 import clxs from 'clsx';
 import {$prefixCls} from '../../GlobalContext/constant';
 import {QuickReplyCodeListProps, QuickReplyCodeProps} from '../index';
@@ -45,7 +45,8 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
         maxHeight = 320,
         placeholder,
         onChange,
-        onSelect
+        onSelect,
+        onShowDelete
     } = props;
     const intl = useFormatMessage('QuickReply', localeJson);
     const [editText, setEditText] = useState<QuickReplyCodeListProps>({});
@@ -78,6 +79,7 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
 
     const delStatus = () => {
         if (status === 'del') {
+            onShowDelete && onShowDelete(true);
             setOpenDel(constData.current.uuid);
             return;
         }
@@ -97,6 +99,7 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
 
     const delClick = (item: QuickReplyCodeListProps) => (event: React.MouseEvent) => {
         event.stopPropagation();
+        onShowDelete && onShowDelete(true);
         setOpenDel(item[rowKey]);
     }
 
@@ -118,11 +121,13 @@ export const QuickReplyCode: FunctionComponent<QuickReplyCodeProps> = (props: Qu
             }
         })
         onChange && onChange(handleArr);
+        onShowDelete && onShowDelete(false);
         setOpenDel(undefined);
         setSelectKey({...selectKey});
     }
 
     const onCancelDel = () => {
+        onShowDelete && onShowDelete(false);
         setOpenDel(undefined);
     }
 

@@ -60,13 +60,13 @@ export const apiDataList: RowsData = [
     {
         name: 'edit',
         desc: '编辑',
-        type: 'boolean | string[]',
+        type: 'boolean',
         default: 'true'
     },
     {
         name: 'del',
         desc: '删除',
-        type: 'boolean | string[]',
+        type: 'boolean',
         default: 'true'
     },
     {
