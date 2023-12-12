@@ -111,9 +111,10 @@
 
   &-contained {
     @include btn-contained;
-
+    border: 1px solid $NP1;
     &:hover {
       background-color: $NPT8;
+      border: 1px solid rgba(255, 255, 255, 0);
     }
 
     &.#{$prefixCls}-button-link-disabled {
@@ -124,9 +125,11 @@
 
     &.#{$prefixCls}-button-dangerous {
       background-color: $NG1;
+      border: 1px solid $NG1;
 
       &:hover {
         background-color: $NGT8;
+        border: 1px solid rgba(255, 255, 255, 0);
       }
     }
   }
