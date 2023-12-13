@@ -216,7 +216,7 @@ export const QuickReply: FunctionComponent<QuickReplyProps> = (props: QuickReply
                     />
                 }
                 trigger={'click'}
-                placement={'bottom-start'}
+                placement={'bottom-end'}
                 onVisibleChange={onVisibleChangeSetting}
             >
                 <Button.IconButton

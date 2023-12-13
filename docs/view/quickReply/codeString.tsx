@@ -4,9 +4,9 @@
 * @description 快捷回复
 */
 export const basicQuickReplyCode = `
-import {QuickReplyCode} from '@para-ui/core/QuickReply';
+import {QuickReplyCode,QuickReplyCodeListProps} from '@para-ui/core/QuickReply';
 
-const [list, setList] = useState([
+const [list, setList] = useState<QuickReplyCodeListProps[]>([
     {
         label: '快捷回复文本内容, 快捷回复文本',
         id: '1'
@@ -57,7 +57,7 @@ const [list, setList] = useState([
     }
 ]);
 
-const onChange = (arr)=>{
+const onChange = (arr:QuickReplyCodeListProps[])=>{
     setList(arr);
 };
 
@@ -71,9 +71,9 @@ return (
 `;
 
 export const basicQuickReply = `
-import QuickReply from '@para-ui/core/QuickReply';
+import QuickReply,{QuickReplyCodeListProps} from '@para-ui/core/QuickReply';
 
-const [list, setList] = useState([
+const [list, setList] = useState<QuickReplyCodeListProps[]>([
     {
         label: '快捷回复文本内容, 快捷回复文本',
         id: '1'
@@ -123,13 +123,13 @@ const [list, setList] = useState([
         id: '12'
     }
 ]);
-const [val, setVal] = useState('');
+const [val, setVal] = useState<string>('');
 
-const onChange = (str)=>{
+const onChange = (str:string)=>{
     setVal(str);
 };
 
-const onChangeList = (arr)=>{
+const onChangeList = (arr:QuickReplyCodeListProps[])=>{
     setList(arr);
 };
 

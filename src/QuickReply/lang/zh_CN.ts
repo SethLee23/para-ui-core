@@ -8,6 +8,6 @@ export default {
     batchDel: '批量删除',
     quickReply: '快捷回复',
     confirm: '确 认',
-    cancel: '删 除',
+    cancel: '取 消',
     pleaseEnter: '请输入'
 };

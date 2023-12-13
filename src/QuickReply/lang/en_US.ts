@@ -8,6 +8,6 @@ export default {
     batchDel: 'Batch Delete',
     quickReply: 'Quick reply',
     confirm: 'Confirm',
-    cancel: 'Delete',
+    cancel: 'Cancel',
     pleaseEnter: 'Please enter'
 };
