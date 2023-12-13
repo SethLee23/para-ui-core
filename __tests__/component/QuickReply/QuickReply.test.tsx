@@ -126,6 +126,8 @@ describe('QuickReply Component', () => {
         fireEvent.click(sortBackBtn!);
     });
     it('QuickReply correctly', () => {
+        let changVal: string = '';
+        let changeList: string = '';
         const Test = () => {
             const [list, setList] = useState<QuickReplyCodeListProps[]>([
                 {
@@ -181,10 +183,12 @@ describe('QuickReply Component', () => {
 
             const onChange = (str: string) => {
                 setVal(str);
+                changVal = str;
             };
 
             const onChangeList = (arr: QuickReplyCodeListProps[]) => {
                 setList(arr);
+                changeList = arr[0].label!;
             };
 
             return (
@@ -203,6 +207,20 @@ describe('QuickReply Component', () => {
         expect(dom).toBeInTheDocument();
         const quickCodeBtn = container.querySelector('.quick-reply-header button');
         fireEvent.click(quickCodeBtn!);
-
+        const infoDom = document.querySelector('.info-item');
+        fireEvent.click(infoDom!);
+        expect(changVal).toBe('label1');
+        const inputDom = container.querySelector('textarea')!;
+        fireEvent.change(inputDom, {target: {value: '123'}});
+        expect(changVal).toBe('123');
+        const settingBtn = container.querySelector('.quick-reply-header button:last-child');
+        fireEvent.click(settingBtn!);
+        const addBtn = document.querySelector('.add-box button');
+        fireEvent.click(addBtn!);
+        const listInputDom = document.querySelector('.edit-box textarea')!;
+        fireEvent.change(listInputDom, {target: {value: '456'}});
+        const confirm = document.querySelector('.edit-footer button:last-child');
+        fireEvent.click(confirm!);
+        expect(changeList).toBe('456');
     });
 });

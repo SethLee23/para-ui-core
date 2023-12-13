@@ -143,10 +143,6 @@ export const QuickReply: FunctionComponent<QuickReplyProps> = (props: QuickReply
         setOpen(false);
     }
 
-    const onChangeQuickReplyBtn = (arr: QuickReplyCodeListProps[]) => {
-        onChangeList && onChangeList(arr);
-    }
-
     const onChangeSetting = (arr: QuickReplyCodeListProps[]) => {
         onChangeList && onChangeList(arr);
     }
@@ -176,7 +172,6 @@ export const QuickReply: FunctionComponent<QuickReplyProps> = (props: QuickReply
                         sort={false}
                         del={false}
                         list={list}
-                        onChange={onChangeQuickReplyBtn}
                         onSelect={onSelect}
                         {...(quickReplyCodeProps && quickReplyCodeProps('select'))}
                     />
