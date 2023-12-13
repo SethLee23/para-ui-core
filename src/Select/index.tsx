@@ -1088,7 +1088,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const ContentMemo = useMemo(() => {
         return (
             <Popover
-                placement="rightTop"
+                placement="bottom-end"
                 visible={openMore}
                 content={morePopoverContent()}
                 onVisibleChange={handleCloseMore}
