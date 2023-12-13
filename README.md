@@ -84,6 +84,7 @@
         【多值框-MultiBox】修复多值框删除渲染错乱
         【单值框-SingleBox】修复单值框删除渲染错乱
         【表格-Table】修改表格超出文字提示宽度
+        【表格-Table】修复ie上面出现滚动条
 
         【zrh】
         【切换按钮-ToggleButton】导出ToggleButtonItemProps类型
