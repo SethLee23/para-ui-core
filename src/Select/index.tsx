@@ -199,7 +199,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
      * 处理初始化数据,让list支持传入字符串
      * 把数组转换成,组件能接收的格式
      * */
-    const handList = (arr: any[]) => {
+    const handList = (arr: any[] = []) => {
         const handArr: any[] = [];
         for (let i = 0, l = arr.length; i < l; i++) {
             const item: any = arr[i];
@@ -1088,7 +1088,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const ContentMemo = useMemo(() => {
         return (
             <Popover
-                placement="rightTop"
+                placement="bottom-end"
                 visible={openMore}
                 content={morePopoverContent()}
                 onVisibleChange={handleCloseMore}

@@ -500,6 +500,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             component: lazy(() => import('../view/copyText')),
             author: '林海东'
         },
+        {
+            label: 'QuickReply 快捷回复',
+            type: 'router',
+            path: '/scene/quickReply',
+            component: lazy(() => import('../view/quickReply')),
+            author: '林海东',
+            newCom: true
+        },
         // 其它
         {label: '其它', type: 'level', path: '/other',},
         {
