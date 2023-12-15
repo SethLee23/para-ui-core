@@ -286,7 +286,7 @@
     border-radius: $radius;
 
     .#{$rcPrefixCls}-tabs-nav {
-      height: 32px;
+      height: 36px;
 
       .#{$rcPrefixCls}-tabs-nav-wrap {
         padding: 0 4px;
@@ -306,7 +306,7 @@
       }
 
       .#{$rcPrefixCls}-tabs-tab {
-        height: 24px;
+        height: 28px;
         margin: 4px 0;
         padding: 0 10px;
         border-radius: 2px;
