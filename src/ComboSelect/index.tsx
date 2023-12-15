@@ -12,7 +12,7 @@ import AutoTips from '../AutoTips';
 import Tooltip from '../Tooltip';
 import { ComboSelectProps, SelectedOptions, TreeNodeProps, SelectOpt } from './interface';
 import clsx from 'clsx';
-import { getReplaceField, toArray, isRemoteLoad, getOverlaySize, debounce } from './utils';
+import { getReplaceField, toArray, isRemoteLoad, getOverlaySize, debounce, closest } from './utils';
 import { DeepClone, ArrayToObject } from '@paraview/lib';
 import GlobalContext from '@para-ui/core/GlobalContext';
 import useGlobalProps from '../Hooks/useGlobalProps';
@@ -432,18 +432,22 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
             if (mode === 'table') {
                 //表格模式时，显示点击popover时阻止 关闭弹框
                 //表格分页popover
-                const tablePageSelectCls = `.${$prefixCls}-select-popover .select-popover-content`;
+                const tablePageSelectCls = `.${$prefixCls}-select-popover`;
                 //表格显示列popover
                 const tableColumCls = `.${$prefixCls}-table-show-colums-popover`;
                 //表格过滤popover
                 const tableFilterCls = `.${$prefixCls}-filter-popover`;
 
-                const tablePageSelectDom = document.querySelector(tablePageSelectCls);
-                const tableColumn = document.querySelector(tableColumCls);
-                const tableFilter = document.querySelector(tableFilterCls);
-                if (tablePageSelectDom && tablePageSelectDom.contains(target)) return;
-                if (tableColumn && tableColumn.contains(target)) return;
-                if (tableFilter && tableFilter.contains(target)) return;
+                // 检测元素是否在指定的DOM内
+                const bol = closest(target, `${tablePageSelectCls}, ${tableColumCls}, ${tableFilterCls}`);
+                if (bol) return;
+
+                // const tablePageSelectDom = document.querySelector(tablePageSelectCls);
+                // const tableColumn = document.querySelector(tableColumCls);
+                // const tableFilter = document.querySelector(tableFilterCls);
+                // if (tablePageSelectDom && tablePageSelectDom.contains(target)) return;
+                // if (tableColumn && tableColumn.contains(target)) return;
+                // if (tableFilter && tableFilter.contains(target)) return;
             }
             if (hasPopup.current && !insideDOM) {
                 handlePopoverClose(null);
@@ -709,7 +713,14 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
                     onSelect={handleSelect}
                     titleRender={_titleRender}
                     refresh={refresh ?? inRefresh}
-                    loadingNode={<div className='loading-node-content'><div className='loading-icon'><LoadingF /></div>搜索中</div>}
+                    loadingNode={
+                        <div className="loading-node-content">
+                            <div className="loading-icon">
+                                <LoadingF />
+                            </div>
+                            {intl({ id: 'searching' })}
+                        </div>
+                    }
                 />
             </div>
         );

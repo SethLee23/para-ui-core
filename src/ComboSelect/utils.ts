@@ -58,3 +58,19 @@ export function debounce<T extends (...args: any[]) => any>(func: T, delay: numb
         }, delay);
     } as T;
 }
+
+/** 
+ * @description 查询元素是不是在父元素内
+ * @param {HTMLElement} el 当前元素
+ * @param {any} parent 父元素的匹配器
+ */
+export const closest = (el: any, selector: any) => {
+    const matchesSelector = el.matches || el.webkitMatchesSelector || el.mozMatchesSelector || el.msMatchesSelector;
+    while (el) {
+        if (matchesSelector.call(el, selector)) {
+            break;
+        }
+        el = el.parentElement;
+    }
+    return el;
+};
