@@ -216,7 +216,7 @@ const ParaComboSelect: FunctionComponent = () => {
                     }}
                 />
             </CodeBox>
-            <CodeBox components={{useRef,ComboSelect}} code={treeCombo} title={'树用法'} description={'数据以树形式展示。（严格模式）checkStrictly 设置为 true'}>
+            {/* <CodeBox components={{useRef,ComboSelect}} code={treeCombo} title={'树用法'} description={'数据以树形式展示。（严格模式）checkStrictly 设置为 true'}>
                 <ComboSelect
                     mode={'tree'}
                     allowClear={true}
@@ -224,7 +224,7 @@ const ParaComboSelect: FunctionComponent = () => {
                     value={treeValue}
                     onChange={onTreeChange}
                 />
-            </CodeBox>
+            </CodeBox> */}
             <CodeBox components={{useRef,ComboSelect}} code={listCombo} title={'列表用法'} description={'数据以列表形式展示。'}>
                 <ComboSelect
                     mode={'list'}
@@ -247,7 +247,7 @@ const ParaComboSelect: FunctionComponent = () => {
                     showSearch={true}
                 />
             </CodeBox>
-            <CodeBox components={{useRef,ComboSelect}} code={radioTreeCombo} title={'单选树用法'}
+            {/* <CodeBox components={{useRef,ComboSelect}} code={radioTreeCombo} title={'单选树用法'}
                      description={'单选树用法。添加 checkable 属性可设置单选，toggleSelectedOnSingle 可设置切换选中值。'}>
                 <ComboSelect
                     mode={'tree'}
@@ -258,7 +258,7 @@ const ParaComboSelect: FunctionComponent = () => {
                     value={treeValue}
                     onChange={onTreeChange}
                 />
-            </CodeBox>
+            </CodeBox> */}
             <CodeBox components={{useRef,ComboSelect}} code={radiosListCombo} title={'单选列表用法'} description={'单选列表用法。添加 checkable 属性可设置单选。'}>
                 <ComboSelect
                     mode={'list'}
@@ -273,9 +273,9 @@ const ParaComboSelect: FunctionComponent = () => {
             </CodeBox>
             <CodeBox components={{useRef,ComboSelect}} code={defaultValueCombo} title={'默认选中项'} description={'使用 defaultValue 设置默认选中项。'}>
                 <ComboSelect
-                    mode={'tree'}
+                    mode={'list'}
                     TreeProps={{
-                        treeData,
+                        treeData: listData,
                         checkStrictly: true
                     }}
                     value={defaultValue}
@@ -315,16 +315,6 @@ const ParaComboSelect: FunctionComponent = () => {
                     label={'必填'}
                     required={true}
                     labelTooltip={{tooltip: '帮助提示'}}
-                />
-                <br/>
-                <ComboSelect
-                    mode={'tree'}
-                    TreeProps={{
-                        treeData,
-                        checkStrictly: true
-                    }}
-                    label={'选填'}
-                    labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
                 />
             </CodeBox>
             <CodeBox components={{useRef,ComboSelect}} code={disablePopupCombo} title={'非弹框模式'} description={'非弹框模式，添加 disablePopup 即内容直接平铺展示。'}>
