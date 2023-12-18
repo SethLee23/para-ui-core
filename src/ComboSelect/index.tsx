@@ -313,6 +313,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
                     showBtn={false}
                     rightIcon={<SearchIcon />}
                     btnType="inside"
+                    size="small"
                     value={inputValue}
                     ref={searchInputRef}
                     onChange={handleInputChange}
@@ -841,8 +842,8 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
             <div className="comboselect-more-wrapper">
                 <span className="comboselect-more-title">
                     <span>
-                        {intl({ id: 'selected' })}
-                        {` ( ${moreTagList.length} )`}
+                        {intl({ id: 'more' })}
+                        {/* {` ( ${moreTagList.length} )`} */}
                     </span>
                 </span>
                 <div className={'comboselect-more-content'}>{generateMoreTag()}</div>
