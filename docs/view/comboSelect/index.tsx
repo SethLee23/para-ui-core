@@ -305,9 +305,9 @@ const ParaComboSelect: FunctionComponent = () => {
             </CodeBox>
             <CodeBox components={{useRef,ComboSelect}} code={comboWithError} title={'错误提示、帮助提示'} description={'带有错误提示和帮助提示。'}>
                 <ComboSelect
-                    mode={'tree'}
+                    mode={'list'}
                     TreeProps={{
-                        treeData,
+                        treeData: listData,
                         checkStrictly: true
                     }}
                     error={true}

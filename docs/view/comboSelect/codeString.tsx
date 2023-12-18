@@ -523,43 +523,43 @@ return(
 export const comboWithError = `
 import ComboSelect from '@para-ui/core/ComboSelect';
 
-const treeData = [
+const listData = [
     {
         title: '0-0',
         key: '0-0',
-        children: [
-            {
-                title: '0-0-0',
-                key: '0-0-0',
-                children: [
-                    {title: '0-0-0-0', key: '0-0-0-0'},
-                    {title: '0-0-0-1', key: '0-0-0-1'},
-                    {title: '0-0-0-2', key: '0-0-0-2'},
-                ],
-            }
-        ]
     },
     {
         title: '0-1',
-        key: '0-1',
-        children: [
-            {title: '0-1-0-0', key: '0-1-0-0'},
-            {title: '0-1-0-1', key: '0-1-0-1'},
-            {title: '0-1-0-2', key: '0-1-0-2'},
-        ],
+        key: '0-1'
     },
     {
         title: '0-2',
         key: '0-2',
+    },
+    {
+        title: '0-3',
+        key: '0-3',
+    },
+    {
+        title: '0-4',
+        key: '0-4',
+    },
+    {
+        title: '0-5',
+        key: '0-5',
+    },
+    {
+        title: '0-6',
+        key: '0-6',
     }
 ];
 
 return(
     <>
         <ComboSelect
-            mode={'tree'}
+            mode={'list'}
             TreeProps={{
-                treeData,
+                treeData: listData,
                 checkStrictly: true
             }}
             error={true}
