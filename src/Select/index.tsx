@@ -1321,7 +1321,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const handDropdown = () => {
         return (
             <Dropdown
-                visible={open}
+                visible={showSelect ? open : false}
                 placement={'bottomLeft'}
                 trigger={['click']}
                 overlay={<>{SelectPopoverMemo}</>}

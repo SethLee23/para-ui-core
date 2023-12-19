@@ -8,6 +8,7 @@ import Copy from '@para-ui/icons/Copy';
 import CheckS from '@para-ui/icons/CheckS';
 import TextField, { TextFieldProps } from '../TextField';
 import Label from '../Label';
+import AutoTips from '../AutoTips';
 import { $prefixCls } from '../GlobalContext/constant';
 import './index.scss';
 
@@ -121,7 +122,7 @@ const CopyText: FunctionComponent<CopyTextProps> = (props: CopyTextProps) => {
         return (
             <div className={'copy-text-text'}>
                 {label && <Label label={label} />}
-                {value && <span className={'content'}>{value}</span>}
+                {value && <span className={'content'}><AutoTips>{value}</AutoTips></span>}
                 {renderCopy()}
             </div>
         );

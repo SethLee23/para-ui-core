@@ -43,6 +43,10 @@
 
           .upload-list-actions {
             position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: -1;
             opacity: 0;
             visibility: hidden;
             line-height: 0;
@@ -63,6 +67,7 @@
             .upload-list-actions {
               visibility: visible;
               opacity: 1;
+              z-index: 1;
             }
 
             .upload-list-fileicon-active {

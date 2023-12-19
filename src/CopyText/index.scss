@@ -57,7 +57,7 @@
   .copy-text-text {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    //flex-wrap: wrap;
 
     & > .#{$prefixCls}-label {
       margin-bottom: 0;
@@ -70,6 +70,7 @@
       color: $NT1;
       margin-right: 10px;
       line-height: 1.43;
+      overflow: hidden;
     }
 
     & > .copy-text-icon {
