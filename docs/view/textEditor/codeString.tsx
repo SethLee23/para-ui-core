@@ -6,7 +6,7 @@
 export const controltEditor = `
 import TextEditor from '@para-ui/core/TextEditor';
 
-const [value,setValue] = useState<string>('<p>hellow</p>')
+const [value,setValue] = useState<string>('<p>hello</p>')
 
 const handleChange = (value:string,text:string) => {
     setValue(value)
@@ -28,7 +28,7 @@ return (
 export const i18Editor = `
 import TextEditor from '@para-ui/core/TextEditor';
 
-const [value,setValue] = useState<string>('<p>hellow</p>')
+const [value,setValue] = useState<string>('<p>hello</p>')
 
 const handleChange = (value:string,text:string) => {
     setValue(value)
@@ -52,7 +52,7 @@ export const excludeControltEditor = `
 import TextEditor,{TextEditorRef} from '@para-ui/core/TextEditor';
 
 const ref = useRef<TextEditorRef>(null)
-const [value, setValue] = useState<string>('<p>hellow</p>')
+const [value, setValue] = useState<string>('<p>hello</p>')
 
 useEffect(() => {
     console.log('ref',ref.current)
@@ -84,7 +84,7 @@ export const unControltEditor = `
 import TextEditor,{TextEditorRef} from '@para-ui/core/TextEditor';
 
 const ref = useRef<TextEditorRef>(null)
-const [value, setValue] = useState<string>('<p>hellow</p>');
+const [value, setValue] = useState<string>('<p>hello</p>');
 
 useEffect(() => {
     console.log('ref',ref.current)
@@ -114,7 +114,7 @@ return (
 export const uploadImgEditor = `
 import TextEditor,{UpLoadImgConfig,UpLoadVideoConfig} from '@para-ui/core/TextEditor';
 
-const [value, setValue] = useState<string>('<p>hellow</p>');
+const [value, setValue] = useState<string>('<p>hello</p>');
 
 const uploadImage:Partial<UpLoadImgConfig> = {
     server:'/api/xxxxx',
