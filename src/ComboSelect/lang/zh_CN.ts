@@ -5,5 +5,6 @@ export default {
     fullPath: '完整路径',
     pleaseSelect: '请选择',
     selected: '已选中',
-    searching: '搜索中'
+    searching: '搜索中',
+    more: '更多'
 };
