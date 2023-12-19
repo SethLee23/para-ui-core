@@ -37,9 +37,11 @@ const FormItem = (props: IFormItem) => {
         isFixed,
         selected,
         text,
+        otherProps,
         ...rest
     } = formItemProps || {};
-    const disabled = typeof isDisabled === 'function' ? isDisabled(rowIndex, name, valueList as any) : isDisabled;
+    const disabled = typeof isDisabled === 'function' ? isDisabled(rowIndex, name, valueList) : isDisabled;
+    const otherPropsCom = otherProps && otherProps(rowIndex, name, valueList);
     const getComponent = () => {
         switch (inputType) {
             case 'TextField':
@@ -93,6 +95,7 @@ const FormItem = (props: IFormItem) => {
                 label=""
                 disabled={disabled}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => inputChange(e.target.value)}
+                {...otherPropsCom}
             />
         );
     };
@@ -111,6 +114,7 @@ const FormItem = (props: IFormItem) => {
                 disabled={disabled}
                 onChange={(value: string) => inputChange(value)}
                 getPopupContainer={() => document.body}
+                {...otherPropsCom}
             />
         );
     };
@@ -134,6 +138,7 @@ const FormItem = (props: IFormItem) => {
                         label={''}
                         labelPlacement={'start'}
                         onChange={(checked: boolean) => inputChange(checked)}
+                        {...otherPropsCom}
                     />
                 </div>
             </div>
@@ -151,6 +156,7 @@ const FormItem = (props: IFormItem) => {
                 label=""
                 disabled={disabled}
                 onChange={(value: string) => inputChange(value)}
+                {...otherPropsCom}
             />
         );
     };
@@ -165,6 +171,7 @@ const FormItem = (props: IFormItem) => {
                 required={false}
                 label=""
                 onChange={(value: { [name: string]: string }) => inputChange(value)}
+                {...otherPropsCom}
             />
         );
     };
@@ -181,6 +188,7 @@ const FormItem = (props: IFormItem) => {
                 disabled={disabled}
                 onChange={onDatePickerChange}
                 getPopupContainer={() => document.body}
+                {...otherPropsCom}
             />
         );
     };
@@ -196,6 +204,7 @@ const FormItem = (props: IFormItem) => {
                 label=""
                 disabled={disabled}
                 onChange={(options: any) => inputChange(options)}
+                {...otherPropsCom}
             />
         );
     };

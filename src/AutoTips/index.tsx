@@ -108,7 +108,7 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
     // 判断浏览器是否是safari
     const isSafari = () => {
         const userAgent = navigator.userAgent;
-        if (userAgent.indexOf('Safari') > -1) {
+        if (/^((?!chrome|android).)*safari/i.test(userAgent)) {
             return true;
         }
     };

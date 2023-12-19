@@ -307,7 +307,7 @@
 
           & > svg {
             font-size: 18px;
-            color: $NT2;
+            color: $NT1;
             position: relative;
 
             &:after {
@@ -373,7 +373,7 @@
         font-size: 18px;
 
         & > svg {
-          color: $NT1;
+          color: $NT2;
           font-size: 18px;
         }
       }
@@ -459,7 +459,7 @@
             & > svg {
               font-size: 18px;
               transition: all .3s;
-              color: $NT1;
+              color: $NT2;
               transform: rotate(270deg);
               position: relative;
 
@@ -518,6 +518,7 @@
       box-shadow: $boxShadow;
       border-radius: $radius;
       background-color: white;
+      border: 1px solid $ND3;
     }
   }
 }
@@ -569,7 +570,7 @@
 
         & > svg {
           font-size: 18px;
-          color: $NT1;
+          color: $NT2;
 
           &:after {
             position: absolute;

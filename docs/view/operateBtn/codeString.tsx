@@ -11,7 +11,7 @@ const list: OperateBtnListProps[] = [
         label: '编辑',
         icon: <EditOutline />,
         onClick: (item: OperateBtnListProps) => {
-            console.log(item)
+            console.log(item);
         }
     },
     {
@@ -22,6 +22,11 @@ const list: OperateBtnListProps[] = [
     {
         label: '删除',
         icon: <Delete />,
+        popConfirmProps: {
+            title: '这是标题',
+            content:'这是内容文案，这是内容文案这是内容文案这是内容文案？',
+            description:'这是描述文案这是描述文案'
+        }
     },
     {
         label: '清理',
@@ -37,14 +42,19 @@ const list: OperateBtnListProps[] = [
         icon: <Accelerate />
     },
     {
-        label: '清理',
-        icon: <Accelerate />
+        label: '删除',
+        icon: <Delete />,
+        popConfirmProps: {
+            title: '这是标题',
+            content:'这是内容文案，这是内容文案这是内容文案这是内容文案？',
+            description:'这是描述文案这是描述文案'
+        }
     }
 ];
 
 return(
     <OperateBtn list={list} onClick={clickBtn} />
-)
+);
 `;
 
 export const clickOperateBtn = `

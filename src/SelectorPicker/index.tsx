@@ -20,6 +20,7 @@ import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import Tooltip, { TooltipProps } from '../Tooltip';
 import './index.scss';
+import clxs from "clsx";
 
 //下拉选择器属性
 export interface SelectorPickerProps extends HelperTextDetailProps {
@@ -252,7 +253,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = props => {
 
         return (
             <div
-                className={'selector-picker-dropdown-content'}
+                className={`selector-picker-dropdown-content ${$prefixCls}-scrollbar-small`}
                 style={{ width: `${refDom && refDom.current ? refDom.current.offsetWidth : 0}px` }}
             >
                 <Selector {...handSelectorProps()} />
@@ -454,7 +455,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = props => {
                 placement={'bottomLeft'}
                 trigger={['click']}
                 onVisibleChange={onVisibleChange}
-                overlayClassName={`${$prefixCls}-selector-picker-dropdown`}
+                overlayClassName={clxs(`${$prefixCls}-selector-picker-dropdown`, {[`${$prefixCls}-selector-picker-dropdown-search`]: selectorProps?.search})}
                 getPopupContainer={getPopupContainer}
             >
                 {disabledTooltip ? (

@@ -39,8 +39,10 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         size = 'large',
         stash = false,
         uploading = true,
-        showLoading: loading = true,
+        showLoading: showLoadingProp = true,
+        loading = false,
         dragArea,
+        disabledTooltip,
         ...restProps
     } = props;
 
@@ -60,7 +62,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
     const overrideProps = {
         ...restProps,
         beforeUpload(file: RcFile, fileList?: RcFile[]) {
-            if (restProps.action && loading && uploading) {
+            if (restProps.action && (showLoadingProp && uploading)) {
                 setShowLoading(true);
                 curFileRef.current = file;
             }
@@ -198,6 +200,10 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         }
     }, [fileList]);
 
+    useEffect(() => {
+        setShowLoading(loading)
+    }, [loading])
+
     //渲染上传列表
     const renderUploadList = () =>
         showUploadList && (
@@ -216,14 +222,16 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         let icon: ReactNode = <UploadIcon />;
         let text: ReactNode = children;
         if (showLoading) {
-            icon = <LoadingIcon />;
             text = intl({ id: 'uploading' });
         }
         return (
             <Button
+                disabled={props.disabled}
+                toolTipTitle={disabledTooltip}
                 variant={'outlined'}
                 size={size}
                 startIcon={icon}
+                loading={showLoading}
                 className={clsx(showLoading && `${$prefixCls}-button-loading`)}
             >
                 {text}

@@ -15,7 +15,7 @@ import {
     manualUpload,
     dragUpload,
     updateAvatar,
-    cropImage
+    cropImage, loadingUpload
 } from './codeString';
 import apiData, {imgCropApi} from './api';
 import {Post} from '@paraview/lib';
@@ -225,6 +225,9 @@ const ParaUpload: FunctionComponent = () => {
                     defaultFileList={defaultFileList}
                     onChange={onChange}
                 />
+            </CodeBox>
+            <CodeBox code={loadingUpload} components={{Upload,Button,Message,ImageUpload,Dragger}} title={'loading'}
+                     description={`上传带loading`}>
             </CodeBox>
 
             <APITable data={apiData}/>

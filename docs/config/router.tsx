@@ -397,14 +397,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '林海东',
             newCom: true
         },
-        /*{
+        {
             label: 'Descriptions 描述文本+描述列表',
             type: 'router',
             path: '/dataDisplay/Descriptions',
             component: lazy(() => import('../view/descriptions')),
             author: '林海东',
             newCom: true
-        },*/
+        },
         // 反馈
         {label: '反馈', type: 'level', path: '/feedback',},
         {
@@ -499,6 +499,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             path: '/scene/copyText',
             component: lazy(() => import('../view/copyText')),
             author: '林海东'
+        },
+        {
+            label: 'QuickReply 快捷回复',
+            type: 'router',
+            path: '/scene/quickReply',
+            component: lazy(() => import('../view/quickReply')),
+            author: '林海东',
+            newCom: true
         },
         // 其它
         {label: '其它', type: 'level', path: '/other',},

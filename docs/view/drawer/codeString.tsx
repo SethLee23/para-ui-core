@@ -110,6 +110,45 @@ return(
     </section>
 </Drawer>
 </>)`;
+export const drawerOnlyClose = `
+import Drawer from '@para-ui/core/Drawer';
+import Button from '@para-ui/core/Button';
+
+const [open, setOpen] = React.useState<boolean>(false);
+
+const showDrawer = () => {
+    setOpen(true);
+};
+
+const onClose = () => {
+    setOpen(false);
+};
+
+return(
+<>
+<Button onClick={showDrawer}>
+    Open
+</Button>
+<Drawer 
+        open={open}
+        title={'标题超出隐藏'}
+        okButtonProps={{
+            style: { display: 'none' }
+        }}
+        cancelButtonProps={{
+            children: '关闭'
+        }}
+        onOk={onClose}
+        onCancel={onClose}
+        onClose={onClose}
+>
+    <section style={{padding: 24}}>
+        <p>Some contents...</p>
+        <p>Some contents...</p>
+        <p>Some contents...</p>
+    </section>
+</Drawer>
+</>)`;
 export const drawerWithResize = `
 import Drawer from '@para-ui/core/Drawer';
 import Button from '@para-ui/core/Button';

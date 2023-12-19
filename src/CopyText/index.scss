@@ -25,7 +25,7 @@
 
     &:hover {
       svg {
-        color: $NP1;
+        color: $NPT8;
       }
     }
 
@@ -42,6 +42,12 @@
           .copy-text-icon {
             justify-items: center;
             @include copyTextIcon;
+
+            &:hover {
+              svg {
+                color: $NP1;
+              }
+            }
           }
         }
       }
@@ -51,7 +57,7 @@
   .copy-text-text {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    //flex-wrap: wrap;
 
     & > .#{$prefixCls}-label {
       margin-bottom: 0;
@@ -64,6 +70,7 @@
       color: $NT1;
       margin-right: 10px;
       line-height: 1.43;
+      overflow: hidden;
     }
 
     & > .copy-text-icon {

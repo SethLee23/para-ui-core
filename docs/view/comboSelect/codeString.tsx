@@ -27,8 +27,7 @@ const tableProps: TableProps = {
         {
             name: 'name',
             label: '名称',
-            selected: true,
-            width: '200px'
+            selected: true
         },
         {
             name: 'sex',
@@ -185,7 +184,6 @@ return(
         <ComboSelect
             mode={'list'}
             allowClear={true}
-            
             ctx={'demo'}
             url={'/test'}
             replaceFields={{key: 'id', title: 'name'}}
@@ -222,14 +220,12 @@ const tableProps: TableProps = {
         {
             name: 'title',
             label: '名称',
-            selected: true,
-            width: '200px'
+            selected: true
         },
         {
             name: 'address',
             label: '地址',
-            selected: true,
-            width: '200px'
+            selected: true
         }
     ],
     data: getTableData()
@@ -372,34 +368,34 @@ export const defaultValueCombo = `
 import ComboSelect from '@para-ui/core/ComboSelect';
 import {SelectedOptions} from '@para-ui/core/ComboSelect/interface';
 
-const treeData = [
+const listData = [
     {
         title: '0-0',
         key: '0-0',
-        children: [
-            {
-                title: '0-0-0',
-                key: '0-0-0',
-                children: [
-                    {title: '0-0-0-0', key: '0-0-0-0'},
-                    {title: '0-0-0-1', key: '0-0-0-1'},
-                    {title: '0-0-0-2', key: '0-0-0-2'},
-                ],
-            }
-        ]
     },
     {
         title: '0-1',
-        key: '0-1',
-        children: [
-            {title: '0-1-0-0', key: '0-1-0-0'},
-            {title: '0-1-0-1', key: '0-1-0-1'},
-            {title: '0-1-0-2', key: '0-1-0-2'},
-        ],
+        key: '0-1'
     },
     {
         title: '0-2',
         key: '0-2',
+    },
+    {
+        title: '0-3',
+        key: '0-3',
+    },
+    {
+        title: '0-4',
+        key: '0-4',
+    },
+    {
+        title: '0-5',
+        key: '0-5',
+    },
+    {
+        title: '0-6',
+        key: '0-6',
     }
 ];
 
@@ -421,9 +417,9 @@ const defaultValue: SelectedOptions = [
 return(
     <>
         <ComboSelect
-            mode={'tree'}
+            mode={'list'}
             TreeProps={{
-                treeData,
+                treeData: listData,
                 checkStrictly: true
             }}
             value={defaultValue}
@@ -500,14 +496,12 @@ const tableProps: TableProps = {
         {
             name: 'title',
             label: '名称',
-            selected: true,
-            width: '200px'
+            selected: true
         },
         {
             name: 'address',
             label: '地址',
-            selected: true,
-            width: '200px'
+            selected: true
         }
     ],
     data: getTableData()
@@ -529,43 +523,43 @@ return(
 export const comboWithError = `
 import ComboSelect from '@para-ui/core/ComboSelect';
 
-const treeData = [
+const listData = [
     {
         title: '0-0',
         key: '0-0',
-        children: [
-            {
-                title: '0-0-0',
-                key: '0-0-0',
-                children: [
-                    {title: '0-0-0-0', key: '0-0-0-0'},
-                    {title: '0-0-0-1', key: '0-0-0-1'},
-                    {title: '0-0-0-2', key: '0-0-0-2'},
-                ],
-            }
-        ]
     },
     {
         title: '0-1',
-        key: '0-1',
-        children: [
-            {title: '0-1-0-0', key: '0-1-0-0'},
-            {title: '0-1-0-1', key: '0-1-0-1'},
-            {title: '0-1-0-2', key: '0-1-0-2'},
-        ],
+        key: '0-1'
     },
     {
         title: '0-2',
         key: '0-2',
+    },
+    {
+        title: '0-3',
+        key: '0-3',
+    },
+    {
+        title: '0-4',
+        key: '0-4',
+    },
+    {
+        title: '0-5',
+        key: '0-5',
+    },
+    {
+        title: '0-6',
+        key: '0-6',
     }
 ];
 
 return(
     <>
         <ComboSelect
-            mode={'tree'}
+            mode={'list'}
             TreeProps={{
-                treeData,
+                treeData: listData,
                 checkStrictly: true
             }}
             error={true}
@@ -573,16 +567,6 @@ return(
             label={'必填'}
             required={true}
             labelTooltip={{tooltip: '帮助提示'}}
-        />
-
-        <ComboSelect
-            mode={'tree'}
-            TreeProps={{
-                treeData,
-                checkStrictly: true
-            }}
-            label={'选填'}
-            labelTooltip={{tooltip: '帮助提示', tooltipType: 'line'}}
         />
     </>
 )
@@ -605,14 +589,12 @@ const tableProps: TableProps = {
         {
             name: 'title',
             label: '名称',
-            selected: true,
-            width: '200px'
+            selected: true
         },
         {
             name: 'address',
             label: '地址',
-            selected: true,
-            width: '200px'
+            selected: true
         }
     ],
     data: getTableData()

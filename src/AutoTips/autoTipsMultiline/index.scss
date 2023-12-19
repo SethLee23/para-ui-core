@@ -50,7 +50,7 @@
 
 .#{$prefixCls}-auto-tips-multiline-tooltip {
   & .#{$rcPrefixCls}-tooltip-inner {
-    max-height: calc(100vh - 25px);
+    max-height: 80vh;
     overflow: auto;
   }
 }

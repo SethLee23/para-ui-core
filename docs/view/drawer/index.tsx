@@ -11,6 +11,7 @@ import {
     drawerSize,
     drawerPlace,
     drawerWithTitle,
+    drawerOnlyClose,
     drawerWithResize,
     drawerMultiLevel,
     drawerRenderDom
@@ -135,6 +136,14 @@ const ParaDrawer: FunctionComponent = () => {
                         <p>Some contents...</p>
                     </section>
                 </Drawer>
+            </CodeBox>
+            <CodeBox
+                components={{ Button, Drawer, RadioGroup, Badge }}
+                code={drawerOnlyClose}
+                title={'只有关闭按钮'}
+                description={'右侧操作栏只有关闭按钮，不需要确认按钮。'}
+            >
+                <></>
             </CodeBox>
             <CodeBox
                 components={{ Button, Drawer, RadioGroup, Badge }}

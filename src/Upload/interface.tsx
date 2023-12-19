@@ -1,4 +1,5 @@
 import React, { ReactNode } from 'react';
+import { TooltipProps } from '../Tooltip';
 import {
     RcFile as OriRcFile,
     Action,
@@ -65,6 +66,8 @@ export interface UploadProps<T = any> {
     className?: string;
     /**禁用*/
     disabled?: boolean;
+    /** 禁用提示 */
+    disabledTooltip?: TooltipProps;
     /**控件默认span*/
     component?: React.JSXElementConstructor<any>;
     /**上传地址*/
@@ -123,6 +126,8 @@ export interface UploadProps<T = any> {
     showLoading?: boolean;
     /** 是否显示上传loading，后期删除*/
     uploading?: boolean;
+    /** 是否展示loading */
+    loading?: boolean;
     /** 当文件被拖入上传区域时执行的回调功能 */
     onDrop?: (event: React.DragEvent) => void;
     /** 拖拽上传时 拖拽区域元素 */

@@ -164,6 +164,7 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
                                 {item.map((itemChild: RadioListProps, inx: number) => {
                                     return (
                                         <span
+                                            className={'checkbox-item-box'}
                                             style={handStyleItem(itemChild, inx, item)}
                                             key={inx}
                                         >
@@ -184,6 +185,7 @@ export const CheckboxGroup: FunctionComponent<CheckboxGroupProps> = (props: Chec
                     }
                     return (
                         <span
+                            className={'checkbox-item-box'}
                             style={handStyleItem(item, index, list)}
                             key={index}
                         >
