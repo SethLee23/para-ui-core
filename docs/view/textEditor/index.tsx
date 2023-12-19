@@ -16,8 +16,8 @@ import './index.scss';
 
 const ParaEditor: FunctionComponent = () => {
 
-    const [value, setValue] = useState<string>('<p>hellow</p>');
-    const [value2,setValue2] = useState<string>('<p>hellow</p>')
+    const [value, setValue] = useState<string>('<p>hello</p>');
+    const [value2,setValue2] = useState<string>('<p>hello</p>')
     const ref = useRef<TextEditorRef>(null);
     const handleChange = (value: string, text: string) => {
         setValue(value);
