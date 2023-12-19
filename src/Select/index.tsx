@@ -610,6 +610,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             str += ` ${$prefixCls}-select-popover-radio`;
         }
         if (selectPopoverClassName) str += ` ${selectPopoverClassName}`;
+        if (!showSelect) str += ` ${$prefixCls}-select-popover-hide`;
         return str;
     };
 
@@ -1321,7 +1322,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     const handDropdown = () => {
         return (
             <Dropdown
-                visible={showSelect ? open : false}
+                visible={open}
                 placement={'bottomLeft'}
                 trigger={['click']}
                 overlay={<>{SelectPopoverMemo}</>}

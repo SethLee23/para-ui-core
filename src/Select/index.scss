@@ -296,7 +296,7 @@
         }
       }
 
-      & > .radio-select-content{
+      & > .radio-select-content {
         color: $NT2;
       }
 
@@ -464,9 +464,14 @@
 }
 
 .#{$prefixCls}-select-popover {
+  &.#{$prefixCls}-select-popover-hide {
+    display: none !important;
+  }
+
   &.#{$rcPrefixCls}-dropdown {
     & .select-popover-content {
       padding: 4px 0;
+
       &.select-popover-content-search {
         & > .select-popover-list {
           padding-top: 0px;
