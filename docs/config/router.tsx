@@ -53,7 +53,20 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             component: lazy(() => import('../view/container')),
             author: '李思情'
         },
-
+        {
+            label: 'Loading 加载',
+            type: 'router',
+            path: '/currency/loading',
+            component: lazy(() => import('../view/loading')),
+            author: '林海东'
+        },
+        {
+            label: '滚动条',
+            type: 'router',
+            path: '/currency/scrollBar',
+            component: lazy(() => import('../view/scrollBar')),
+            author: '林海东'
+        },
         // 导航
         {label: '导航', type: 'level', path: '/nav',},
         {
@@ -64,7 +77,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '何男杰'
         },
         {
-            label: 'Menu 菜单',
+            label: 'Menu 侧导航',
             type: 'router',
             path: '/nav/menu',
             component: lazy(() => import('../view/menu')),
@@ -178,7 +191,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '林海东'
         },*/
         {
-            label: 'DynamicMultiBox 动态多值框',
+            label: 'DynamicMultiBox 多值框',
             type: 'router',
             path: '/dataEntry/dynamicMultiBox',
             component: lazy(() => import('../view/dynamicMultiBox')),
@@ -220,7 +233,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '何男杰'
         },
         {
-            label: 'Cascader 级联选择器',
+            label: 'Cascader 级联选择',
             type: 'router',
             path: '/dataEntry/cascader',
             component: lazy(() => import('../view/cascader')),
@@ -255,7 +268,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '周瑞豪'
         },
         {
-            label: 'Search 搜索',
+            label: 'Search 搜索框',
             type: 'router',
             path: '/dataEntry/search',
             component: lazy(() => import('../view/search')),
@@ -272,7 +285,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '林海东'
         },
         {
-            label: 'OperateBtn 表格操作按钮',
+            label: 'OperateBtn 操作按钮',
             type: 'router',
             path: '/dataDisplay/operateBtn',
             component: lazy(() => import('../view/operateBtn')),
@@ -290,7 +303,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             type: 'router',
             path: '/dataDisplay/tabs',
             component: lazy(() => import('../view/tabs')),
-            author: '李思情'
+            author: '王聪'
         },
         {
             label: 'Tag 标签',
@@ -332,7 +345,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             type: 'router',
             path: '/dataDisplay/toolTip',
             component: lazy(() => import('../view/toolTip')),
-            author: '李思情'
+            author: '王聪'
         },
         {
             label: 'TimeLine 时间轴',
@@ -362,7 +375,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '李思情'
         },
         {
-            label: 'Label 表单组件标题',
+            label: 'Label 表单类标题',
             type: 'router',
             path: '/dataDisplay/label',
             component: lazy(() => import('../view/label')),
@@ -412,7 +425,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             type: 'router',
             path: '/feedback/message',
             component: lazy(() => import('../view/message')),
-            author: '李思情'
+            author: '周瑞豪'
         },
         {
             label: 'Help 帮助提示',
@@ -426,7 +439,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             type: 'router',
             path: '/feedback/drawer',
             component: lazy(() => import('../view/drawer')),
-            author: '李思情'
+            author: '王聪'
         },
         {
             label: 'Modal 对话框',
@@ -440,7 +453,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             type: 'router',
             path: '/feedback/popConfirm',
             component: lazy(() => import('../view/popConfirm')),
-            author: '李思情'
+            author: '王聪'
         },
         {
             label: 'Notification 通知提醒框',
@@ -459,7 +472,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         // 场景组件
         {label: '场景', type: 'level', path: '/scene'},
         {
-            label: 'DeskTop 文件夹功能',
+            label: 'DeskTop 应用管理',
             type: 'router',
             path: '/scene/deskTop',
             component: lazy(() => import('../view/deskTop')),
@@ -509,21 +522,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             newCom: true
         },
         // 其它
-        {label: '其它', type: 'level', path: '/other',},
-        {
-            label: 'Loading 加载',
-            type: 'router',
-            path: '/other/loading',
-            component: lazy(() => import('../view/loading')),
-            author: '林海东'
-        },
-        {
-            label: '滚动条',
-            type: 'router',
-            path: '/other/scrollBar',
-            component: lazy(() => import('../view/scrollBar')),
-            author: '林海东'
-        },
+        // {label: '其它', type: 'level', path: '/other',},
         {label: '国际化', type: 'router', path: '/locale', component: lazy(() => import('../view/locale'))},
     ];
 }
