@@ -184,9 +184,9 @@ return(
         <ComboSelect
             mode={'list'}
             allowClear={true}
-            ctx={'demo'}
-            url={'/test'}
-            replaceFields={{key: 'id', title: 'name'}}
+            TreeProps={{
+                treeData: listData
+            }}
             value={value}
             onChange={onChange}
         />
