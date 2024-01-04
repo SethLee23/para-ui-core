@@ -8,6 +8,7 @@ import {
     BeforeUploadFileType,
     UploadRequestOption
 } from 'rc-upload/lib/interface';
+import {OperateBtnListProps} from 'src/OperateBtn';
 
 type UploadType = 'drag' | 'select';
 
@@ -34,8 +35,14 @@ export interface UploadFile<T = any> {
     url?: string;
     /** file 上传时 dataUrl */
     dataUrl?: string;
+    /** 缩略图 */
+    thumbUrl?: string;
     /** 原始文件 */
     originFileObj?: RcFile;
+    /** 上传状态，不同状态展示颜色也会有所不同,默认为 done */
+    status?: 'error' | 'done' | 'removed'
+    /** 响应 */
+    response?: string;
 }
 
 //显示文件列表
@@ -44,8 +51,11 @@ export interface IShowUploadList {
     showRemoveIcon?: boolean;
     /** 删除图标 */
     removeIcon?: React.ReactNode;
+    /** 是否显示预览图标 */
+    showPreviewIcon?: boolean;
+    /** 预览图标 */
+    previewIcon?: React.ReactNode;
 }
-
 type ItemRender<T = any> = (file: UploadFile, fileList?: Array<UploadFile<T>>) => React.ReactNode;
 
 interface UploadChangeParam<T extends object = UploadFile> {
@@ -67,7 +77,7 @@ export interface UploadProps<T = any> {
     /**禁用*/
     disabled?: boolean;
     /** 禁用提示 */
-    disabledTooltip?: TooltipProps;
+    disabledTooltip?: TooltipProps | NonNullable<React.ReactNode>;
     /**控件默认span*/
     component?: React.JSXElementConstructor<any>;
     /**上传地址*/
@@ -139,6 +149,23 @@ export interface UploadProps<T = any> {
         /** 描述 */
         areaDesc?: ReactNode;
     };
+    /**
+     * 上传列表操作按钮组
+     * @param actions 上传列表方法
+     */
+    actionRender?: (file: UploadFile, actions: IActions) => React.ReactNode;
+    operateBtnProps?: (file: UploadFile, actions: IActions) => OperateBtnListProps;
+    /**点击文件链接或预览图标时的回调, 返回值为false时，阻止组件默认的预览*/
+    onPreview?: async (file: UploadFile<T>, event?: React.MouseEvent) => Promise<Boolean | void>;
+    /**
+     * 是否移除错误提示弹窗,默认不移除
+     */
+    removeErrorTip?: boolean
+}
+
+interface IActions {
+    onRemove: () => void;
+    onPreview: () => void
 }
 
 //文件列表
@@ -151,10 +178,26 @@ export interface UploadListProps<T = any> {
     onRemove?: (file: UploadFile<T>) => void | boolean;
     /**是否显示删除图标*/
     showRemoveIcon?: boolean;
+    /**预览图标*/
+    showPreviewIcon?: boolean;
     /**删除图标节点*/
     removeIcon?: React.ReactNode | ((file: UploadFile) => React.ReactNode);
+    /**预览图标节点*/
+    previewIcon?: React.ReactNode | ((file: UploadFile) => React.ReactNode);
     /**自定义上传列表项*/
     itemRender?: ItemRender<T>;
     /**用于控制这个组件只回显图片 不能上传和删除*/
     readonly?: boolean;
+    /**
+     * 自定义渲染上传列表操作按钮组
+     * @param actions 上传列表方法
+     */
+    actionRender?: (file: UploadFile, actions: IActions) => React.ReactNode;
+    /**
+     * 渲染上传列表操作按钮组
+     * @param actions 上传列表方法
+     */
+    operateBtnProps?: (file: UploadFile, actions: IActions) => OperateBtnListProps;
+     /**点击文件链接或预览图标时的回调, 返回值为false时，阻止组件默认的预览*/
+     onPreview?: (file: UploadFile<T>, event?: React.MouseEvent) => Boolean | void;
 }

@@ -31,7 +31,11 @@ export const ImgCrop: FC<ImgCropProps> = forwardRef<Cropper, ImgCropProps>((prop
         onUploadFail,
         cropperProps,
         children,
-        fixedCropSize = { width: 120, height: 120 }
+        fixedCropSize = { width: 120, height: 120 },
+        zoomTipFormatter = (val) => `${Number(val) * 10 * 10}`,
+        zoomMarks = true,
+        rotateMarks = true,
+        rotateTipFormatter = (val) => `${val}`
     } = props;
 
     const intl = useFormatMessage('Upload', localeJson);
@@ -256,6 +260,10 @@ export const ImgCrop: FC<ImgCropProps> = forwardRef<Cropper, ImgCropProps>((prop
                         maxZoom={maxZoom}
                         fixedCropSize={fixedCropSize!}
                         cropperProps={cropperProps!}
+                        zoomTipFormatter={zoomTipFormatter}
+                        zoomMarks={zoomMarks}
+                        rotateMarks={rotateMarks}
+                        rotateTipFormatter={rotateTipFormatter}
                     />
                 </Modal>
             )}

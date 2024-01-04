@@ -6,16 +6,17 @@
 @import "../../Styles/theme";
 
 .#{$prefixCls}-upload-list {
+
   //text
   &-text {
     .upload-list-item {
-      margin-top: 8px;
+      margin-top: 10px;
+      position: relative;
 
       &-info {
         display: flex;
         align-items: center;
-        padding: 0 8px;
-        line-height: 28px;
+        line-height: 30px;
         font-size: $small;
         color: $NT1;
         border-radius: 4px;
@@ -25,6 +26,40 @@
           position: relative;
           display: inline-flex;
           align-items: center;
+          width: 440px;
+          height: 30px;
+          background-color: $NA3;
+          border-radius: $radius;
+
+          .upload-list-text-item {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            padding-left: 10px;
+            max-width: 76%;
+
+            .upload-list-text-name {
+              margin-left: 10px;
+            }
+
+            .upload-list-text-name {
+              color: $NT1;
+              text-decoration: none;
+              &:hover {
+                color: $NP1;
+              }
+            }
+
+
+            &-error {
+              color: $NG1;
+              cursor: pointer;
+              .upload-list-text-name,
+              .upload-list-text-name:hover {
+                color: $NG1;
+              }
+            }
+          }
 
           .upload-list-fileicon {
             line-height: 0;
@@ -33,47 +68,32 @@
 
             svg {
               color: inherit;
-              font-size: inherit;
+              font-size: $large;
             }
           }
 
-          &-name {
-            margin-left: 10px;
-          }
 
           .upload-list-actions {
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: -1;
-            opacity: 0;
-            visibility: hidden;
-            line-height: 0;
-            transition: opacity .3s;
-            cursor: pointer;
 
             svg {
-              color: $NG1;
-              font-size: inherit;
+              font-size: $large;
+
+              &:hover {
+                background-color: $NA2;
+                border-radius: 2px;
+              }
             }
           }
         }
+      }
 
-        &:hover {
-          background-color: $NA3;
+      .upload-list-actions {
+        margin-left: auto;
+        margin-right: 10px;
 
-          .upload-list-text {
-            .upload-list-actions {
-              visibility: visible;
-              opacity: 1;
-              z-index: 1;
-            }
-
-            .upload-list-fileicon-active {
-              opacity: 0;
-            }
-          }
+        & > span {
+          display: flex;
+          align-items: center;
         }
       }
     }
@@ -83,6 +103,30 @@
   &-picture {
     display: inline-flex;
     align-items: center;
+
+    .upload-list-picture-error {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: $NA3;
+      border: 1px dashed $NGT8;
+      border-radius: $radius;
+      color: $NGT8;
+
+      > svg {
+        font-size: 30px;
+        color: $NGT8;
+        margin-bottom: 6px;
+      }
+
+      &-name {
+        font-size: $small;
+        color: $NG1;
+      }
+    }
 
     .upload-list-picture-item {
       position: relative;
@@ -100,7 +144,7 @@
         right: 0;
         bottom: 0;
         top: 0;
-        background-color: $NT1;
+        background-color: $ND1;
         border-radius: $radius;
         opacity: 0;
         transition: .3s;
@@ -111,6 +155,16 @@
         height: 100%;
         border-radius: $radius;
       }
+      .upload-list-picture-file {
+        font-size: 100px
+      }
+
+      .upload-list-picture-filea {fill: none;}
+      .upload-list-picture-fileb {opacity:0.4;}
+      .upload-list-picture-filec {fill:#2e65e6;}
+      .upload-list-picture-filed {fill:#5783eb;}
+      .upload-list-picture-filee {fill:#ffb900;}
+      .upload-list-picture-filef {fill:#fff;}
 
       .upload-list-picture-name {
         position: absolute;
@@ -142,6 +196,12 @@
 
         svg {
           color: $NA4;
+          transition: all 0.3s;
+
+          &:hover {
+              background-color: $NA6;
+              border-radius: 2px;
+          }
         }
       }
 
@@ -156,6 +216,21 @@
 
         .upload-list-picture-name {
           opacity: 0;
+        }
+      }
+    }
+  }
+}
+
+// 拖拽模式下 uploadlist 的样式
+.#{$prefixCls}-upload-drag {
+  .#{$prefixCls}-upload-list {
+    &-text {
+      .upload-list-item {
+        &-info {
+          .upload-list-text {
+            width: 590px;
+          }
         }
       }
     }

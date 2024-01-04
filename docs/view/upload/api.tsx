@@ -65,6 +65,12 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'disabledTooltip',
+        desc: '禁用提示',
+        type: 'TooltipProps | NonNullable<React.ReactNode>;',
+        default: ''
+    },
+    {
         name: 'dragArea',
         desc: '拖拽上传时，自定义拖拽区域元素',
         type: `{
@@ -90,6 +96,16 @@ const apiData: RowsData = [
         name: 'itemRender',
         desc: '自定义上传列表项',
         type: '(file: UploadFile, fileList?: Array<UploadFile>) => React.ReactNode'
+    },
+    {
+        name: 'operateBtnProps',
+        desc: '上传列表操作按钮组',
+        type: '(file: UploadFile, actions: IActions) => OperateBtnListProps'
+    },
+    {
+        name: 'onPreview',
+        desc: '点击文件链接或预览图标时的回调, 返回值为false时，阻止组件默认的预览',
+        type: '(file: UploadFile<T>, event?: React.MouseEvent) => Boolean | void'
     },
     {
         name: 'maxCount',
@@ -128,6 +144,10 @@ const apiData: RowsData = [
             showRemoveIcon?: boolean;
             /** 删除图标 */
             removeIcon?: React.ReactNode;
+            /** 是否显示预览图标 */
+            showPreviewIcon?: boolean;
+            /** 预览图标 */
+            previewIcon?: React.ReactNode;
         }`,
         default: 'true'
     },
@@ -135,7 +155,7 @@ const apiData: RowsData = [
         name: 'showUploadError',
         desc: '是否显示上传错误提示',
         type: 'boolean | { uploadErrorMsg?: string; leaveDelay?: number }',
-        default: 'true'
+        default: 'false'
     },
     {
         name: 'stash',
@@ -242,10 +262,34 @@ export const imgCropApi: RowsData = [
         default: 'true'
     },
     {
+        name: 'zoomMarks',
+        desc: '放大缩小滑块快捷点:  0%、50%、100%、150%、200% 、250% 、300%  /  可自定义',
+        default: 'true',
+        type: 'Boolean |  SliderMarks | undefined'
+    },
+    {
+        name: 'zoomTipFormatter',
+        desc: '缩放滑块标签格式化',
+        type: 'null | ((value?: number) => React.ReactNode) | undefined',
+        default: '(value?: number) => `${value}'
+    },
+    {
         name: 'rotate',
         desc: '启用旋转图片',
         type: 'boolean',
         default: 'false'
+    },
+    {
+        name: 'rotateMarks',
+        desc: '旋转滑块快捷点:   -180°、 -90、0°、90° 、 180°  /  可自定义',
+        type: 'Boolean |  SliderMarks | undefined',
+        default: 'true'
+    },
+    {
+        name: 'rotateTipFormatter',
+        desc: '旋转滑块标签格式化',
+        type: 'null | ((value?: number) => React.ReactNode) | undefined',
+        default: '(value?: number) => `${value}'
     },
     {
         name: 'fixedCropSize',
@@ -316,6 +360,7 @@ export const imgCropApi: RowsData = [
         type: 'object',
     }
 ];
+
 
 
 export default apiData;

@@ -1,10 +1,26 @@
 import React, { useState, useCallback, useRef, useImperativeHandle, forwardRef, memo, MutableRefObject } from 'react';
-import Slider from '../../Slider';
-import Cropper from 'react-easy-crop';
 import type { Dispatch, SetStateAction, ForwardedRef } from 'react';
 import type { Point, Size, Area } from 'react-easy-crop/types';
+import Cropper from 'react-easy-crop';
+import PlusCircle from "@para-ui/icons/PlusCircle";
+import MinusCircle from "@para-ui/icons/MinusCircle";
+import TurnRight from "@para-ui/icons/TurnRight";
+import TurnLeft from "@para-ui/icons/TurnLeft";
 import type { ImgCropProps } from './interface';
-import { PREFIX, INIT_ZOOM, ZOOM_STEP, INIT_ROTATE, ROTATE_STEP, MIN_ROTATE, MAX_ROTATE } from './constants';
+import {
+    PREFIX,
+    INIT_ZOOM,
+    ZOOM_STEP,
+    INIT_ROTATE,
+    ROTATE_STEP,
+    MIN_ROTATE,
+    MAX_ROTATE,
+    DEFAULT_ZOOM_MARKS, DEFAULT_ROTATE_MARKS
+} from './constants';
+import Button from "../../Button";
+import Slider from '../../Slider';
+import {ImgCropMark} from "./interface";
+import {SliderMarks} from "../../Slider/interface";
 
 export type EasyCropHandle = {
     rotateVal: number;
@@ -17,7 +33,7 @@ interface EasyCropProps
     extends Required<
         Pick<
             ImgCropProps,
-            'aspect' | 'shape' | 'grid' | 'zoom' | 'rotate' | 'minZoom' | 'maxZoom' | 'cropperProps' | 'fixedCropSize'
+            'aspect' | 'shape' | 'grid' | 'zoom' | 'rotate' | 'minZoom' | 'maxZoom' | 'cropperProps' | 'fixedCropSize' | 'zoomMarks' | 'zoomTipFormatter' | 'rotateMarks' | 'rotateTipFormatter'
         >
     > {
     cropperRef: ForwardedRef<Cropper>;
@@ -25,7 +41,7 @@ interface EasyCropProps
 }
 
 const EasyCrop = forwardRef<EasyCropHandle, EasyCropProps>((props, ref) => {
-    const { cropperRef, image, aspect, shape, grid, zoom, rotate, minZoom, maxZoom, fixedCropSize, cropperProps } =
+    const { cropperRef, image, aspect, shape, grid, zoom, rotate, minZoom, maxZoom, fixedCropSize, cropperProps, zoomMarks, rotateMarks, rotateTipFormatter, zoomTipFormatter} =
         props;
 
     const [crop, onCropChange] = useState<Point>({ x: 0, y: 0 }); //裁剪变化
@@ -53,6 +69,12 @@ const EasyCrop = forwardRef<EasyCropHandle, EasyCropProps>((props, ref) => {
     const onCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
         cropPixelsRef.current = croppedAreaPixels;
     }, []);
+
+    const genMarks = (marks: ImgCropMark, defaultMarks: SliderMarks): SliderMarks | undefined => {
+        if(marks === false || marks === undefined) return
+        if(marks === true) return defaultMarks
+        return marks as SliderMarks
+    }
 
     //ref 暴露方法
     useImperativeHandle(
@@ -91,48 +113,64 @@ const EasyCrop = forwardRef<EasyCropHandle, EasyCropProps>((props, ref) => {
             />
             {zoom && (
                 <section className={`${PREFIX}-control ${PREFIX}-control-zoom`}>
-                    <button
-                        onClick={() => setZoomVal(zoomVal - ZOOM_STEP)}
-                        disabled={zoomVal - ZOOM_STEP < minZoom}
-                    >
-                        －
-                    </button>
                     <Slider
+                        marks={genMarks(zoomMarks, DEFAULT_ZOOM_MARKS)}
+                        prefix={
+                            <Button.IconButton
+                                disabled={zoomVal - ZOOM_STEP < minZoom}
+                                variant={'text'}
+                                onClick={() => setZoomVal(zoomVal - ZOOM_STEP)}
+                            >
+                                <MinusCircle/>
+                            </Button.IconButton>
+                        }
+                        suffix={
+                            <Button.IconButton
+                                variant={'text'}
+                                onClick={() => setZoomVal(zoomVal + ZOOM_STEP)}
+                                disabled={zoomVal + ZOOM_STEP > maxZoom}
+                            >
+                                <PlusCircle/>
+                            </Button.IconButton>
+                        }
                         min={minZoom}
                         max={maxZoom}
                         step={ZOOM_STEP}
                         value={zoomVal}
                         onChange={setZoomVal}
+                        tipFormatter={zoomTipFormatter}
                     />
-                    <button
-                        onClick={() => setZoomVal(zoomVal + ZOOM_STEP)}
-                        disabled={zoomVal + ZOOM_STEP > maxZoom}
-                    >
-                        ＋
-                    </button>
                 </section>
             )}
             {rotate && (
                 <section className={`${PREFIX}-control ${PREFIX}-control-rotate`}>
-                    <button
-                        onClick={() => setRotateVal(rotateVal - ROTATE_STEP)}
-                        disabled={rotateVal === MIN_ROTATE}
-                    >
-                        ↺
-                    </button>
                     <Slider
+                        marks={genMarks(rotateMarks, DEFAULT_ROTATE_MARKS)}
                         min={MIN_ROTATE}
                         max={MAX_ROTATE}
                         step={ROTATE_STEP}
                         value={rotateVal}
                         onChange={setRotateVal}
+                        tipFormatter={rotateTipFormatter}
+                        prefix={
+                            <Button.IconButton
+                                variant={'text'}
+                                onClick={() => setRotateVal(rotateVal - ROTATE_STEP)}
+                                disabled={rotateVal === MIN_ROTATE}
+                            >
+                                <TurnLeft/>
+                            </Button.IconButton>
+                        }
+                        suffix={
+                            <Button.IconButton
+                                variant={'text'}
+                                onClick={() => setRotateVal(rotateVal + ROTATE_STEP)}
+                                disabled={rotateVal === MAX_ROTATE}
+                            >
+                                <TurnRight/>
+                            </Button.IconButton>
+                        }
                     />
-                    <button
-                        onClick={() => setRotateVal(rotateVal + ROTATE_STEP)}
-                        disabled={rotateVal === MAX_ROTATE}
-                    >
-                        ↻
-                    </button>
                 </section>
             )}
         </>
