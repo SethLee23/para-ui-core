@@ -9,16 +9,6 @@
     display: inline-flex;
     align-items: center;
 
-    /* &-border {
-    .upload-image-select{
-      border: 2px dashed $NA1;
-
-      &:hover {
-        border: 2px dashed $NPT8;
-      }
-    }
-  } */
-
     .upload-image-select {
         position: relative;
         width: 100px;
@@ -32,17 +22,29 @@
             pointer-events: none;
         }
 
+
         .#{$rcPrefixCls}-upload {
             display: inline-block;
             width: 100%;
             height: 100%;
+            &-disabled {
+                color: $NT2;
+                cursor: not-allowed;
+                svg {
+                    color: $NT2;
+                }
+            }
         }
 
         &:hover {
             .upload-image-picture-card {
                 color: $NP1;
+                .upload-image-text {
+                    color: $NT2;
+                }
             }
         }
+
     }
 
     .upload-image-picture-card {
@@ -54,6 +56,16 @@
         height: 100%;
         font-size: $small;
         color: $NT1;
+
+
+        .upload-image-select-tooltip-wrapper {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
 
         .upload-img-wrapper {
             position: relative;

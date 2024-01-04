@@ -130,6 +130,16 @@ const apiData: RowsData = [
         name: 'onChange',
         desc: '当 Slider 的值发生改变时，会触发 onChange 事件，并把改变后的值作为参数传入',
         type: '(value) => void'
+    },
+    {
+        name: 'prefix',
+        desc: '前缀元素，位于滑块前',
+        type: 'ReactNode'
+    },
+    {
+        name: 'suffix',
+        desc: '后缀元素，位于滑块后',
+        type: 'ReactNode'
     }
 ];
 export default apiData;

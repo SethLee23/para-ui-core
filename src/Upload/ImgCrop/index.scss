@@ -22,19 +22,18 @@ $PREFIX: #{$prefixCls}-img-crop;
     margin-right: auto;
 
     &:first-of-type {
-      margin-top: 16px;
+      margin-top: 12px;
+      margin-bottom: 12px;
     }
 
     &:last-of-type {
-      margin-bottom: -8px;
+      //margin-bottom: -8px;
     }
 
     button {
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 34px;
-      height: 34px;
       padding: 0;
       font-style: normal;
       background: transparent;
@@ -52,7 +51,14 @@ $PREFIX: #{$prefixCls}-img-crop;
       margin: 0 8px;
     }
   }
-
+  .#{$PREFIX}-control-zoom, .#{$PREFIX}-control-rotate {
+    width: 100%;
+    background-color: $NA3;
+    border-radius: 4px;
+    height: 32px;
+    padding: 0 10px;
+    //padding: 4px 0;
+  }
   .#{$PREFIX}-control-zoom button {
     font-size: $large;
   }
@@ -60,12 +66,5 @@ $PREFIX: #{$prefixCls}-img-crop;
   .#{$PREFIX}-control-rotate button {
     font-size: $medium;
 
-    &:first-of-type {
-      transform: rotate(-20deg);
-    }
-
-    &:last-of-type {
-      transform: rotate(20deg);
-    }
   }
 }

@@ -4,12 +4,42 @@
 * @description
 */
 @import "../Styles/theme";
+.#{$prefixCls}-slider-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  flex: 1;
+
+  .#{$prefixCls}-slider-prefix, .#{$prefixCls}-slider-suffix {
+    display: flex;
+    align-items: center;
+
+    .#{$prefixCls}-button {
+      svg {
+        font-size: 18px;
+      }
+    }
+
+    svg.#{$prefixCls}-icon {
+      font-size: 18px;
+    }
+  }
+
+  .#{$prefixCls}-slider-prefix {
+    margin-right: 10px;
+  }
+  .#{$prefixCls}-slider-suffix {
+    margin-left: 10px;
+  }
+}
 
 .#{$prefixCls}-slider {
   position: relative;
+  flex: 1;
   height: 2px;
   padding: 0;
   width: 100%;
+
   border-radius: 4px;
   touch-action: none;
   box-sizing: border-box;

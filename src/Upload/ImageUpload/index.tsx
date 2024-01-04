@@ -1,15 +1,17 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react';
 import RcUpload from 'rc-upload';
+import clsx from 'clsx';
 import UploadIcon from '@para-ui/icons/UploadFile';
 import LoadingIcon from '@para-ui/icons/Loading';
+import EditOutline from '@para-ui/icons/EditOutline';
 import { UploadProps, UploadFile, RcFile, IShowUploadList, BeforeUploadFileType } from '../interface';
 import UploadList from '../UploadList';
-import clsx from 'clsx';
 import ErrorTip from '../ErroTip';
+import Tooltip, { TooltipProps } from '../../Tooltip';
 import useFormatMessage from '../../GlobalContext/useFormatMessage';
 import localeJson from '../lang';
-import EditOutline from '@para-ui/icons/EditOutline';
 import { $prefixCls, $rcPrefixCls } from '../../GlobalContext/constant';
+
 import './index.scss';
 
 export type ImageUploadProps = Omit<UploadProps, 'type'> & {
@@ -42,13 +44,18 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         maxCount,
         children = null,
         itemRender,
-        showUploadError = true,
+        showUploadError = false,
         stash = false,
         uploading = true,
         loading = false,
         showLoading: showLoadingProp = false,
         defaultImage,
         readonly,
+        onPreview,
+        actionRender,
+        operateBtnProps,
+        disabledTooltip,
+        removeErrorTip,
         ...restProps
     } = props;
     const intl = useFormatMessage('Upload', localeJson);
@@ -56,22 +63,22 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
     const [showLoading, setShowLoading] = useState<boolean>(false); //upload loading
     const [errTip, setErrTip] = useState<boolean>(false); //upload error tip
     const [avatar, setAvatar] = useState<{ imageUrl: string; imageName?: string }>({ imageUrl: '' }); //不显示列表时上传头像
-    const { showRemoveIcon, removeIcon } =
+    const { showRemoveIcon, removeIcon, showPreviewIcon, previewIcon } =
         typeof showUploadList === 'boolean' ? ({} as IShowUploadList) : showUploadList; //显示上传列表
     const { uploadErrorMsg = intl({ id: 'uploadError' }), leaveDelay = 2000 } =
         typeof showUploadError === 'boolean' ? {} : showUploadError; //错误信息提示
     const cropFileRef = useRef<RcFile>(); //裁剪文件
 
     useEffect(() => {
-        setShowLoading(loading)
-    }, [loading])
+        setShowLoading(loading);
+    }, [loading]);
 
     //复写属性
     const overrideProps = {
         accept: 'image/*',
         ...restProps,
         beforeUpload: async (file: RcFile, fileList: RcFile[]) => {
-            if (restProps.action && (showLoadingProp && uploading)) setShowLoading(true);
+            if (restProps.action && showLoadingProp && uploading) setShowLoading(true);
             const result: any = await beforeUpload?.(file, fileList);
             if (result === false) {
                 setShowLoading(false);
@@ -95,6 +102,12 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         onError(error: Error, response: any, file: RcFile) {
             setShowLoading(false);
             showErrTip(!!showUploadError);
+            if(!showUploadError) {
+                file.status = 'error';
+                file.response = error?.message || error?.msg || uploadErrorMsg
+                const nextFileList = updateFileList(file);
+                onInternalChange(nextFileList);
+            }
             onError?.(error, response, file);
         },
         onProgress(e: { percent: number }, file: RcFile) {
@@ -227,28 +240,32 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
                 items={uploadFileList}
                 showRemoveIcon={showRemoveIcon}
                 removeIcon={removeIcon}
+                showPreviewIcon={showPreviewIcon}
+                previewIcon={previewIcon}
                 onRemove={handleRemove}
                 itemRender={itemRender}
+                onPreview={onPreview}
+                actionRender={actionRender}
+                operateBtnProps={operateBtnProps}
             />
         );
 
-    //渲染内容
+    //渲染内容 avatar
     const renderUploadContent = () => {
-        if (!showUploadList && avatar.imageUrl && !showLoading) {
-            return (
-                <div className={'upload-img-wrapper'}>
-                    <img
-                        src={avatar.imageUrl}
-                        alt={avatar.imageName ?? ''}
-                    />
-                    {avatar.imageName && <span className={'upload-img-wrapper-name'}>{avatar.imageName}</span>}
-                    <span className={'upload-img-wrapper-action'}>
-                        <EditOutline />
-                    </span>
-                </div>
-            );
-        }
-        return (
+        const avatarUploadNode = (
+            <div className={'upload-img-wrapper'}>
+                <img
+                    src={avatar.imageUrl}
+                    alt={avatar.imageName ?? ''}
+                />
+                {avatar.imageName && <span className={'upload-img-wrapper-name'}>{avatar.imageName}</span>}
+                <span className={'upload-img-wrapper-action'}>
+                    <EditOutline />
+                </span>
+            </div>
+        );
+
+        const uploadNode = (
             <>
                 {showLoading ? (
                     <LoadingIcon className={'upload-image-loading'} />
@@ -260,6 +277,17 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
                 </span>
             </>
         );
+
+        if (restProps.disabled && disabledTooltip && disabledTooltip?.title)
+            return (
+                <Tooltip followCursor {...(disabledTooltip || {})} disabled >
+                    <div className="upload-image-select-tooltip-wrapper">{uploadNode}</div>
+                </Tooltip>
+            );
+        if (!showUploadList && avatar.imageUrl && !showLoading) {
+            return avatarUploadNode;
+        }
+        return <>{uploadNode}</>;
     };
 
     //渲染上传控件
@@ -273,7 +301,7 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
                 >
                     <div className={'upload-image-picture-card'}>{renderUploadContent()}</div>
                 </RcUpload>
-                {errTip && (
+                {errTip && !removeErrorTip && (
                     <ErrorTip
                         message={uploadErrorMsg}
                         className={`${$prefixCls}-upload-error-image`}
