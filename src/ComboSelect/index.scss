@@ -300,6 +300,8 @@
 
           .text-field-content{
             border: unset;
+            height: unset;
+            border-radius: unset;
           }
           &::placeholder {
             color: $NT3;
@@ -352,11 +354,17 @@
       position: relative;
       color: initial;
       overflow: hidden;
+      padding: 4px 0;
+      &.show-search{
+        padding-top: 0;
+      }
+      &.mode-table{
+        padding-top: 0;
+      }
     }
     .dropdown-content{
       display: flex;
       flex-direction: column;
-      padding: 4px 0;
     }
 
     .comboselect-search {
@@ -382,6 +390,8 @@
 
         .text-field-content{
           border: unset;
+          height: unset;
+          border-radius: unset;
         }
         &::placeholder {
           color: $NT3;
@@ -426,7 +436,6 @@
       flex: 1 1;
       overflow-y: auto;
       height: 100%;
-      padding: 2px 7px;
 
       .#{$prefixCls}-tree-empty {
         height: 100%;

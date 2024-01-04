@@ -313,7 +313,6 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
                     showBtn={false}
                     rightIcon={<SearchIcon />}
                     btnType="inside"
-                    size="small"
                     value={inputValue}
                     ref={searchInputRef}
                     onChange={handleInputChange}
@@ -800,7 +799,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
         return (
             <div
                 ref={popUpNodeRef as any}
-                className={'comboselect-dropdown-wrapper'}
+                className={`comboselect-dropdown-wrapper ${showSearch ? 'show-search' : ''} mode-${mode}`}
             >
                 <div
                     style={setPopoverWH()}

@@ -7,7 +7,7 @@ export const basicTransfer = `
 import Transfer,{IItemDataProps} from "@para-ui/icons/Transfer";
 
 const mockData: IItemDataProps[] = [];
-for (let i = 0; i < 4; i++) {
+for (let i = 0; i < 18; i++) {
     mockData.push({
         key: i.toString(),
         name: \`content\${i + 1}\`,
