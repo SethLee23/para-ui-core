@@ -516,7 +516,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
                         onEnter={onEnterSearch}
                         onClear={onClear}
                         placeholder={searchPlaceholder || intl({ id: 'pleaseEnter' })}
-                        onClickRightIcon={onClickRightIcon}
+                        onClickBtn={onClickRightIcon}
                     />
                 )}
             </>
