@@ -3,10 +3,10 @@
  * @date 2021/8/11 16:10
  * @description 搜索框
  */
-import React, { FunctionComponent, useState, useEffect, ReactNode } from 'react';
+import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
 import TextField from '../TextField';
 import SearchIcon from '@para-ui/icons/Search';
-import { $prefixCls } from '../GlobalContext/constant';
+import {$prefixCls} from '../GlobalContext/constant';
 
 import './index.scss';
 
@@ -38,7 +38,7 @@ export interface SearchProps {
     onKeyUp?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
     /** 点击按钮 */
     onClickBtn?: (val: string) => void;
-    /** 点击输入框右侧按钮 */
+    /** 点击输入框右侧按钮，不建议使用，请使用 onClickBtn */
     onClickRightIcon?: (val: string) => void;
     /** 点击清空内容回调 */
     onClear?: () => void;
@@ -96,8 +96,9 @@ export const Search: FunctionComponent<SearchProps> = (props: SearchProps) => {
      * 点击输入框右侧按钮
      */
     const clickRightIcon = () => {
-        if (onClickBtn) {
-            onClickBtn(valueCom);
+        if (onClickBtn || props.onClickRightIcon) {
+            onClickBtn?.(valueCom);
+            props.onClickRightIcon?.(valueCom);
             return;
         }
         onChange && onChange(valueCom, null);
