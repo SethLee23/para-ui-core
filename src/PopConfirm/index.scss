@@ -18,6 +18,12 @@
     border: 1px solid $ND3;
   }
 
+  &.#{$rcPrefixCls}-tooltip-hidden {
+    &.#{$prefixCls}-tooltip {
+      border: none;
+    }
+  }
+
   &.#{$prefixCls}-tooltip .#{$rcPrefixCls}-tooltip-inner {
     padding: 0;
     color: initial;
