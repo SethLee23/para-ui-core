@@ -32,7 +32,7 @@ interface CodeBoxProps {
     /**
      * 组件demo
      */
-    children: React.ReactNode;
+    children?: React.ReactNode;
     /**
      * 标题
      */

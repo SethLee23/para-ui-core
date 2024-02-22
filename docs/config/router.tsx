@@ -469,6 +469,13 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             component: lazy(() => import('../view/progress')),
             author: '李思情'
         },
+        {
+            label: 'Prompt 高亮提示',
+            type: 'router',
+            path: '/feedback/prompt',
+            component: lazy(() => import('../view/prompt')),
+            author: '周瑞豪'
+        },
         // 场景组件
         {label: '场景', type: 'level', path: '/scene'},
         {
