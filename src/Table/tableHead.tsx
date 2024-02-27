@@ -487,7 +487,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 >
                     <Popover
                         placement="bottom-start"
-                        visible={filterHead.name === headCell.name}
+                        visible={headCell.name !== undefined && filterHead.name === headCell.name}
                         content={filterPopoverContent()}
                         onVisibleChange={clickHideFilter}
                         overlayClassName={str}
