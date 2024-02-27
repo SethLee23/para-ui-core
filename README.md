@@ -2,6 +2,7 @@
     para-ui/core@4.0.2 发布
         【表格-Table】修复表格name不传，出现浮层边框
         【高亮提示-Prompt】新增组件
+        【标签-Tag】修复非图标tag与图标tag不对齐问题
 
 ## 版本: 4.0.1
     para-ui/core@4.0.1 发布
