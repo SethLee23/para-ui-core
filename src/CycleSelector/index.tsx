@@ -1,0 +1,573 @@
+/**
+ * @author linhd
+ * @date 2024/3/5 10:07
+ * @description 周期选择器
+ */
+import React, {FunctionComponent, useEffect, useRef, useState} from 'react';
+import clsx from 'clsx';
+import dayjs, {Dayjs} from 'dayjs';
+import Close from "@para-ui/icons/Close";
+import WarningCircleF from "@para-ui/icons/WarningCircleF";
+import {$prefixCls} from '../GlobalContext/constant';
+import DatePicker from '../DatePicker';
+import Select from '../Select';
+import TextField from '../TextField';
+import Popover from '../Popover';
+import Button from '../Button';
+import GlobalContext from "@para-ui/core/GlobalContext";
+import useFormatMessage from "../GlobalContext/useFormatMessage";
+import localeJson from "./lang";
+import './index.scss';
+
+export interface CycleSelectorValueProps {
+    /** 开始时间 */
+    startTime?: string;
+    /** 周期类型:0：不重复，1：每天重复，2：每周重复，3：每月重复，4：每年重复，5：自定义 */
+    cycleType?: number;
+    /** 周期频率 */
+    frequency?: number;
+    /** 频率单位；day：天，week：周，month：月，year：年 */
+    frequencyUnit?: string;
+    /** 当选择月维度，是按照天还是周；day：天，week：周 */
+    monthCycleType?: string;
+    /** 当选择周维度，指定周几(国外)，用逗号分隔 */
+    executionDay?: string;
+    /** 结束重复方式；0：无线重复，1：截至时间，2：限定次数 */
+    endType?: number;
+    /** 当结束方式是限定次数，限定的重复执行次数 */
+    limitNum?: number;
+    /** 当结束方式是限定时间，结束执行的日期 */
+    endTime?: string;
+}
+
+export interface CycleSelectorProps {
+    className?: string;
+    style?: React.CSSProperties;
+    value: CycleSelectorValueProps;
+    onChange: (val: CycleSelectorValueProps) => void;
+}
+
+interface ListItemProps {
+    label?: string;
+    value?: number | string;
+}
+
+interface ConstDataProps {
+    value?: CycleSelectorValueProps;
+    valueCom: CycleSelectorValueProps
+    timeDetail?: {
+        month?: number;
+        day?: number;
+        week?: number;
+        weekDay?: number;
+        hm?: string;
+        date?: string;
+    }
+    startTime?: string
+    timerTip?: any
+    endTypeMap?: {
+        [name: number]: string
+    }
+    monthCycleTypeListMap?: {
+        [name: string]: string
+    }
+}
+
+const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelectorProps) => {
+    const {
+        className,
+        style,
+        value,
+        onChange
+    } = props;
+    const {language, locale} = React.useContext(GlobalContext);
+    const intl = useFormatMessage('CycleSelector', localeJson);
+    const [valueCom, setValueCom] = useState<CycleSelectorValueProps>({});
+    const [list, setList] = useState<ListItemProps[]>([]);
+    const [open, setOpen] = useState<boolean>(false);
+    const [frequencyList, setFrequencyList] = useState<ListItemProps[]>([]);
+    const [frequencyTypeList, setFrequencyTypeList] = useState<ListItemProps[]>([]);
+    const [endType, setEndType] = useState<ListItemProps[]>([]);
+    const [monthCycleTypeList, setMonthCycleTypeList] = useState<ListItemProps[]>([]);
+    const [tipWeek, setTipWeek] = useState<boolean>(false);
+    const constData = useRef<ConstDataProps>({
+        valueCom,
+        value
+    })
+
+    constData.current.valueCom = valueCom;
+    constData.current.value = value;
+
+    useEffect(() => {
+        const arr: ListItemProps[] = [];
+        for (let i = 1; i < 30; i++) {
+            arr.push({
+                label: intl('every') + i,
+                value: i
+            })
+        }
+        setFrequencyList(arr);
+        setFrequencyTypeList([
+            {
+                label: intl('day'),
+                value: 'day'
+            },
+            {
+                label: intl('week'),
+                value: 'week'
+            },
+            {
+                label: intl('month'),
+                value: 'month'
+            },
+            {
+                label: intl('year'),
+                value: 'year'
+            }
+        ])
+        setEndType([
+            {
+                label: intl('infiniteRepetition'),
+                value: 0
+            },
+            {
+                label: intl('deadline'),
+                value: 1
+            },
+            {
+                label: intl('limitNum'),
+                value: 2
+            }
+        ])
+        constData.current.endTypeMap = {
+            0: intl('infiniteRepetition'),
+            1: intl('deadline'),
+            2: intl('limitNum')
+        }
+        return () => {
+            clearTimeout(constData.current.timerTip);
+        }
+    }, [language])
+
+    useEffect(() => {
+        const valC = value ? {...value} : {};
+        if (!valC.startTime) valC.cycleType = 0;
+        setValueCom(valC);
+        constData.current.valueCom = valC;
+        handleSelectData();
+    }, [value, language])
+
+    // 处理下拉框选择
+    const handleSelectData = () => {
+        if (!constData.current.valueCom?.startTime) {
+            setList([{
+                label: '不重复',
+                value: 0
+            }])
+            return;
+        }
+        const time = new Date(constData.current.valueCom?.startTime);
+        const month = time.getMonth() + 1;
+        const day = time.getDate();
+        const weekDay = time.getDay();
+        const hm = constData.current.valueCom?.startTime.split(' ')[1];
+        const date = constData.current.valueCom?.startTime.split(' ')[0];
+        const week = Math.ceil((day + 6 - (weekDay === 0 ? 7 : weekDay)) / 7);
+        constData.current.timeDetail = {
+            month,
+            day,
+            weekDay,
+            hm,
+            week,
+            date
+        }
+        const selectList: ListItemProps[] = [
+            {
+                label: intl('noRepetition'),
+                value: 0
+            },
+            {
+                label: intl('repeatEveryDay') + ' ' + hm,
+                value: 1
+            },
+            {
+                label: intl('repeatEveryWeek') + ' ' + intl('week' + weekDay) + ' ' + hm,
+                value: 2
+            },
+            {
+                label: intl('repeatEveryMonth') + ' ' + day + intl('th'),
+                value: 3
+            },
+            {
+                label: intl('repeatEveryYear') + ' ' + month + intl('month') + day + intl('th'),
+                value: 4
+            },
+            {
+                label: intl('customRepetition'),
+                value: 5
+            }
+        ];
+        setList(selectList);
+        setMonthCycleTypeList([
+            {
+                label: intl('day' + day),
+                value: 'day'
+            },
+            {
+                label: intl('the' + week) + intl('week' + weekDay),
+                value: 'week'
+            }
+        ])
+        constData.current.monthCycleTypeListMap = {
+            'day': intl('day' + day),
+            'week': intl('the' + week) + intl('week' + weekDay)
+        }
+    }
+
+    // 改变开始时间
+    const changeStartTime = (date: Dayjs | null, dateString: string) => {
+        constData.current.valueCom.startTime = dateString;
+        clearPopoverValue();
+        changeCom();
+    }
+
+    // 判断是否存在值
+    const isNotExist = (name: keyof CycleSelectorValueProps) => {
+        const val = constData.current.valueCom[name];
+        return val === undefined || val === '' || val === null;
+    }
+
+    // 处理弹窗里面的默认值
+    const handlePopoverDefaultValue = () => {
+        if (isNotExist('frequency')) constData.current.valueCom.frequency = 1;
+        if (isNotExist('frequencyUnit')) constData.current.valueCom.frequencyUnit = 'day';
+        if (isNotExist('endType')) constData.current.valueCom.endType = 0;
+        if (isNotExist('monthCycleType')) constData.current.valueCom.monthCycleType = 'day';
+        if (isNotExist('endTime')) constData.current.valueCom.endTime = constData.current.timeDetail?.date;
+        if (isNotExist('limitNum')) constData.current.valueCom.limitNum = 0;
+        if (isNotExist('executionDay')) constData.current.valueCom.executionDay = constData.current.timeDetail?.weekDay + '';
+        setValueCom({...constData.current.valueCom})
+    }
+
+    // 清空弹窗里面的默认值
+    const clearPopoverValue = () => {
+        constData.current.valueCom = {
+            startTime: constData.current.valueCom.startTime,
+            cycleType: 0,
+        }
+    }
+
+    // 选择下拉框
+    const changeSelect = (val: number) => {
+        constData.current.valueCom.cycleType = val;
+        setValueCom({...constData.current.valueCom})
+        if (val === 5) {
+            setOpen(true);
+            handlePopoverDefaultValue();
+        } else {
+            changeCom();
+        }
+    }
+
+    // 向外抛值
+    const changeCom = (cancel?: boolean) => {
+        if (constData.current.valueCom.cycleType === 5) {
+            if (constData.current.valueCom.frequencyUnit === 'week') {
+                delete constData.current.valueCom.monthCycleType;
+            } else if (constData.current.valueCom.frequencyUnit === 'month') {
+                delete constData.current.valueCom.executionDay;
+            } else {
+                delete constData.current.valueCom.monthCycleType;
+                delete constData.current.valueCom.executionDay;
+            }
+            if (constData.current.valueCom.endType === 0) {
+                delete constData.current.valueCom.endTime;
+                delete constData.current.valueCom.limitNum;
+            } else if (constData.current.valueCom.endType === 1) {
+                delete constData.current.valueCom.limitNum;
+            } else {
+                delete constData.current.valueCom.endTime;
+            }
+        } else {
+            delete constData.current.valueCom.frequency;
+            delete constData.current.valueCom.frequencyUnit;
+            delete constData.current.valueCom.endType;
+            delete constData.current.valueCom.monthCycleType;
+            delete constData.current.valueCom.endTime;
+            delete constData.current.valueCom.limitNum;
+            delete constData.current.valueCom.executionDay;
+        }
+        onChange(cancel ? {...constData.current.value} : {...constData.current.valueCom});
+    }
+
+    const onVisibleChange = (bol?: boolean) => {
+        if (!bol) setOpen(false);
+    }
+
+    const clickBtn = () => {
+        setOpen(true);
+        handlePopoverDefaultValue();
+    }
+
+    // 自定义周期文案提示
+    const handleText = () => {
+        if (value?.cycleType !== 5) return;
+        const text: any[] = [];
+        const everyText1 = intl('every') + value.frequency + intl(value.frequencyUnit)
+        const timeText = constData.current.timeDetail?.hm
+        if (value.frequencyUnit === 'week') {
+            const arr: string[] = [];
+            value.executionDay?.split(',').forEach((item) => {
+                arr.push(intl('week' + (item === '7' ? 0 : item)));
+            })
+            text.push(intl('text1', {
+                every: everyText1 + arr.join('、'),
+                time: timeText
+            }))
+        } else if (value.frequencyUnit === 'month') {
+            text.push(intl('text1', {
+                every: everyText1,
+                time: constData.current.monthCycleTypeListMap![value.monthCycleType!] + timeText
+            }))
+        } else {
+            text.push(intl('text1', {
+                every: everyText1,
+                time: timeText
+            }))
+        }
+        if (value.endType === 2) {
+            text.push(intl('text2', {limitNum: value.limitNum}));
+        }
+        if (value.endType === 1) {
+            text.push(intl('text3', {date: value.endTime}));
+        }
+        return (
+            <p className={'text-tip'}>
+                {text}
+                <Button variant={"text"} onClick={clickBtn}>{intl('update')}</Button>
+            </p>
+        )
+    }
+
+    // 改变结束时间
+    const changeEndTypeTime = (date: Dayjs | null, dateString: string) => {
+        valueCom.endTime = dateString;
+        setValueCom({...valueCom});
+    }
+
+    // 改变结束次数
+    const changeLimitNum = (event: React.ChangeEvent<HTMLInputElement>) => {
+        valueCom.limitNum = Number(event.target.value);
+        setValueCom({...valueCom});
+    }
+
+    const changeSelectVal = (name: keyof CycleSelectorValueProps) => (val: any) => {
+        valueCom[name] = val;
+        setValueCom({...valueCom});
+    }
+
+    // 点击周 按钮
+    const clickWeekBtn = (index: number) => () => {
+        if (constData.current.timeDetail?.weekDay === index) {
+            setTipWeek(true);
+            clearTimeout(constData.current.timerTip);
+            constData.current.timerTip = setTimeout(() => {
+                setTipWeek(false);
+            }, 1300)
+            return;
+        }
+        const arr = valueCom.executionDay?.split(',') || [];
+        const json: { [name: string]: true } = {};
+        arr.forEach((item: string) => {
+            json[item] = true;
+        })
+        if (json[index.toString()]) {
+            delete json[index.toString()];
+        } else {
+            json[index.toString()] = true;
+        }
+        valueCom.executionDay = Object.keys(json).join(',');
+        setValueCom({...valueCom});
+    }
+
+    // 处理 天 周 月 年 展示不一样的周期
+    const handleTypeContent = () => {
+        return (
+            <>
+                <div className={'item frequency'}>
+                    <div className={'label'}>{intl('repetitionFrequency')}</div>
+                    <div className={'form-content'}>
+                        <Select
+                            value={valueCom.frequency}
+                            list={frequencyList}
+                            className={'frequency-select'}
+                            onChange={changeSelectVal('frequency')}
+                        />
+                        <Select
+                            value={valueCom.frequencyUnit}
+                            list={frequencyTypeList}
+                            onChange={changeSelectVal('frequencyUnit')}
+                        />
+                    </div>
+                </div>
+                {/* 周 */}
+                {
+                    valueCom.frequencyUnit === 'week' && (
+                        <div className={'item execution-day'}>
+                            <div className={'label'}></div>
+                            <div className={'form-content'}>
+                                <div className={'execution-day-select'}>
+                                    {
+                                        (new Array(7).fill(1)).map((item, index: number) => {
+                                            const numMap: { [name: number]: string } = {
+                                                1: 'one',
+                                                2: 'two',
+                                                3: 'three',
+                                                4: 'four',
+                                                5: 'five',
+                                                6: 'six',
+                                                7: 'seven',
+                                            }
+                                            const oreder = index + 1;
+                                            const indexOfVal = valueCom.executionDay?.indexOf(oreder.toString());
+                                            let selectBol = indexOfVal !== undefined && indexOfVal !== -1;
+                                            if (constData.current.timeDetail?.weekDay === oreder) {
+                                                selectBol = true;
+                                            }
+                                            return (
+                                                <div key={index}
+                                                    className={selectBol ? 'select-item' : ''}
+                                                    onClick={clickWeekBtn(oreder)}
+                                                >{intl(numMap[oreder])}</div>
+                                            )
+                                        })
+                                    }
+                                </div>
+                                <p className={tipWeek ? 'tip show-tip' : 'tip'}>
+                                    <WarningCircleF />
+                                    <span>{intl('weekTip', {week: intl('week' + constData.current.timeDetail?.weekDay)})}</span>
+                                </p>
+                            </div>
+                        </div>
+                    )
+                }
+                {/* 月 */}
+                {
+                    valueCom.frequencyUnit === 'month' && (
+                        <div className={'item month-cycle-type-list'}>
+                            <div className={'label'}></div>
+                            <div className={'form-content'}>
+                                <div></div>
+                                <Select
+                                    value={valueCom.monthCycleType}
+                                    list={monthCycleTypeList}
+                                    onChange={changeSelectVal('monthCycleType')}
+                                />
+                            </div>
+                        </div>
+                    )
+                }
+                <div className={'item end-type'}>
+                    <div className={'label'}>{intl('endRepetition')}</div>
+                    <div className={'form-content'}>
+                        <Select
+                            value={valueCom.endType}
+                            list={endType}
+                            className={'end-type-select'}
+                            onChange={changeSelectVal('endType')}
+                        />
+                        <div className={'right-box'}>
+                            {
+                                valueCom.endType === 1 && (
+                                    <DatePicker
+                                        disabledDate={(current: Dayjs) => {
+                                            return current && current < dayjs(valueCom.startTime);
+                                        }}
+                                        value={valueCom.endTime}
+                                        format={'YYYY-MM-DD'}
+                                        onChange={changeEndTypeTime}
+                                    />
+                                )
+                            }
+                            {
+                                valueCom.endType === 2 && (
+                                    <TextField
+                                        min={0}
+                                        type={"number"}
+                                        placeholder={intl('placeholder')}
+                                        value={valueCom.limitNum}
+                                        onChange={changeLimitNum}
+                                        rightIcon={'次后'}
+                                    />
+                                )
+                            }
+                        </div>
+                    </div>
+                </div>
+            </>
+        )
+    }
+
+    const cancelPopover = () => {
+        setOpen(false);
+        changeCom(true);
+    }
+
+    const confirmPopover = () => {
+        setOpen(false);
+        changeCom();
+    }
+
+    // 浮层内容
+    const handleContent = () => {
+        return (
+            <div className={'cycle-selector-popover-content'}>
+                <div className={'title'}>
+                    <span className={'label'}>{intl('customCycle')}</span>
+                    <Close onClick={cancelPopover} />
+                </div>
+                <div className={'content'}>
+                    {handleTypeContent()}
+                </div>
+                <div className={'footer'}>
+                    <Button variant="outlined" onClick={cancelPopover}>{intl('cancel')}</Button>
+                    <Button onClick={confirmPopover}>{intl('confirm')}</Button>
+                </div>
+            </div>
+        )
+    }
+
+    return (
+        <div className={clsx(`${$prefixCls}-cycle-selector`, className)} style={style}>
+            <Popover
+                content={handleContent()}
+                open={open}
+                placement="bottomRight"
+                overlayClassName={`${$prefixCls}-cycle-selector-popover`}
+                onVisibleChange={onVisibleChange}
+            >
+                <div className={'cycle-selector-content'}>
+                    <DatePicker
+                        value={valueCom.startTime}
+                        className={'time-select'}
+                        showTime
+                        format={'YYYY-MM-DD HH:mm'}
+                        placeholder={intl('pleaseSelect')}
+                        onChange={changeStartTime}
+                    />
+                    <Select
+                        disabled={!valueCom.startTime}
+                        list={list}
+                        className={'select-type'}
+                        placeholder={intl('pleaseSelect')}
+                        value={valueCom.cycleType}
+                        onChange={changeSelect}
+                    />
+                </div>
+            </Popover>
+            {handleText()}
+        </div>
+    )
+}
+
+export default CycleSelector;

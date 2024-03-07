@@ -1,0 +1,191 @@
+@import "../Styles/theme";
+
+.#{$prefixCls}-cycle-selector {
+  .cycle-selector-content {
+    display: flex;
+
+    .time-select {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .select-type {
+      flex: 1;
+      overflow: hidden;
+      margin-left: 10px;
+    }
+  }
+
+  .text-tip {
+    font-size: 12px;
+    color: $NT1;
+    margin-top: 10px;
+
+    button {
+      height: inherit;
+      font-size: 12px;
+      margin-left: 8px;
+    }
+  }
+}
+
+.#{$prefixCls}-cycle-selector-popover {
+  .cycle-selector-popover-content {
+    width: 480px;
+    padding: 15px 20px 20px;
+
+    .title {
+      display: flex;
+      line-height: 20px;
+      align-items: center;
+
+      .label {
+        flex: 1;
+        font-size: 14px;
+        color: $NT1;
+        font-weight: 600;
+      }
+
+      svg {
+        color: $NT2;
+        cursor: pointer;
+        font-size: 18px;
+
+        &:hover {
+          color: $NPT8;
+        }
+      }
+
+    }
+
+    .content {
+      margin-top: 16px;
+
+      .item {
+        display: flex;
+        margin-bottom: 20px;
+
+        .label {
+          line-height: 32px;
+          width: 150px;
+          color: $NT2;
+          font-size: 14px;
+        }
+
+        .form-content {
+          display: flex;
+          flex: 1;
+          overflow: hidden;
+        }
+      }
+
+      .frequency {
+        .form-content {
+          .frequency-select {
+            margin-right: 10px;
+          }
+        }
+      }
+
+      .end-type {
+        .form-content {
+          .end-type-select {
+            flex: 1;
+            overflow: hidden;
+            margin-right: 10px;
+          }
+
+          .right-box {
+            flex: 1;
+            overflow: hidden;
+          }
+        }
+      }
+
+      .execution-day {
+        margin-bottom: 0;
+
+        .form-content {
+          display: flex;
+          flex-direction: column;
+
+          .execution-day-select {
+            display: flex;
+
+            & > div {
+              flex: 1;
+              overflow: hidden;
+              height: 28px;
+              margin-right: 6px;
+              border: 1px solid $NA1;
+              border-radius: 4px;
+              line-height: 26px;
+              text-align: center;
+              cursor: pointer;
+
+              &.select-item {
+                background-color: $NP1;
+                color: $NA4;
+                border-color: $NP1;
+              }
+
+              &:last-child {
+                margin-right: 0;
+              }
+            }
+          }
+
+          & > .tip {
+            min-height: 20px;
+            display: flex;
+            opacity: 0;
+            transition: all 0.3s;
+
+            &.show-tip {
+              opacity: 1;
+            }
+
+            svg {
+              color: $NF1;
+              font-size: 16px;
+              vertical-align: middle;
+              margin-right: 4px;
+              margin-top: 2px;
+            }
+
+            span {
+              font-size: 12px;
+              color: $NF1;
+              flex: 1;
+              overflow: hidden;
+              line-height: 20px;
+            }
+          }
+        }
+      }
+
+      .month-cycle-type-list {
+        .form-content {
+          & > div {
+            flex: 1;
+
+            &:first-child {
+              margin-right: 10px;
+            }
+          }
+        }
+      }
+    }
+
+    .footer {
+      text-align: right;
+      margin-top: 30px;
+
+      button {
+        &:last-child {
+          margin-left: 16px;
+        }
+      }
+    }
+  }
+}
