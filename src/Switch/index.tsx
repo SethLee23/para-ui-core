@@ -171,7 +171,7 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
                             loadingIcon={loadingIcon}
                         />
                     }
-                    <span className="sup-text">{supText && supText}</span>
+                    {supText && <span className="sup-text">{supText}</span>}
                 </div>
             </Tooltip>
         ) : (
@@ -189,7 +189,7 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
                                 disabled={disabled || loading}
                                 loadingIcon={loadingIcon}
                             />
-                            <span className="sup-text">{supText && supText}</span>
+                            {supText && <span className="sup-text">{supText}</span>}
                         </div>
                     </Tooltip>
                 ) : (
@@ -201,7 +201,7 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
                             disabled={disabled || loading}
                             loadingIcon={loadingIcon}
                         />
-                        <span className="sup-text">{supText && supText}</span>
+                        {supText && <span className="sup-text">{supText}</span>}
                     </div>
                 )}
             </>

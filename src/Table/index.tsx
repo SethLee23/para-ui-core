@@ -1379,8 +1379,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         rowData,
         checkJson,
         disabledJson,
-        totalDataJson,
-        rowData
+        totalDataJson
     ]);
 
     // 表格内容滚动

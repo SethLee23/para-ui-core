@@ -121,7 +121,7 @@
       & > .check-select-content-item {
         display: inline-block;
         background-color: $NA2;
-        border-radius: 4px;
+        border-radius: 2px;
         padding: 0 10px;
         color: $NT1;
         margin-right: 4px;
@@ -296,7 +296,7 @@
         }
       }
 
-      & > .radio-select-content{
+      & > .radio-select-content {
         color: $NT2;
       }
 
@@ -464,9 +464,14 @@
 }
 
 .#{$prefixCls}-select-popover {
+  &.#{$prefixCls}-select-popover-hide {
+    display: none !important;
+  }
+
   &.#{$rcPrefixCls}-dropdown {
     & .select-popover-content {
       padding: 4px 0;
+
       &.select-popover-content-search {
         & > .select-popover-list {
           padding-top: 0px;

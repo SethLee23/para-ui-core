@@ -799,7 +799,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
         return (
             <div
                 ref={popUpNodeRef as any}
-                className={'comboselect-dropdown-wrapper'}
+                className={`comboselect-dropdown-wrapper ${showSearch ? 'show-search' : ''} mode-${mode}`}
             >
                 <div
                     style={setPopoverWH()}
@@ -841,8 +841,8 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
             <div className="comboselect-more-wrapper">
                 <span className="comboselect-more-title">
                     <span>
-                        {intl({ id: 'selected' })}
-                        {` ( ${moreTagList.length} )`}
+                        {intl({ id: 'more' })}
+                        {/* {` ( ${moreTagList.length} )`} */}
                     </span>
                 </span>
                 <div className={'comboselect-more-content'}>{generateMoreTag()}</div>

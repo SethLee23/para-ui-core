@@ -30,6 +30,10 @@
 
   &.#{$rcPrefixCls}-popover-hidden {
     display: none;
+
+    & .#{$rcPrefixCls}-popover-inner {
+      border: none;
+    }
   }
 
   & .#{$rcPrefixCls}-popover-inner {

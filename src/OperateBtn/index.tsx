@@ -195,7 +195,6 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
             return (
                 <div
                     className={handPopoverClass(item)}
-                    key={index}
                     onClick={clickItem(item, index + showNum)}
                     style={style}
                 >
@@ -218,15 +217,19 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                             </Tooltip>
                         );
                     }
-                    return handlePopConfirm(item, handleBox(
-                        item,
-                        <AutoTips
-                            tipMaxWidth={'none'}
-                        >
-                            {item.label || item.toolTipTitle}
-                        </AutoTips>,
-                        index
-                    ))
+                    return (
+                        <Fragment key={index}>
+                            {handlePopConfirm(item, handleBox(
+                                item,
+                                <AutoTips
+                                    tipMaxWidth={'none'}
+                                >
+                                    {item.label || item.toolTipTitle}
+                                </AutoTips>,
+                                index
+                            ))}
+                        </Fragment>
+                    )
                 })}
             </div>
         );
