@@ -1,3 +1,7 @@
+## 版本: 4.0.3
+    para-ui/core@4.0.3 发布
+        【周期选择器-CycleSelector】新增周期选择器-CycleSelector
+
 ## 版本: 4.0.2
     para-ui/core@4.0.2 发布
         【表格-Table】修复表格name不传，出现浮层边框
