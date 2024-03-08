@@ -161,7 +161,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
     const handleSelectData = () => {
         if (!constData.current.valueCom?.startTime) {
             setList([{
-                label: '不重复',
+                label: intl('noRepetition'),
                 value: 0
             }])
             return;
