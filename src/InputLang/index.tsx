@@ -87,7 +87,7 @@ interface ConstDataProps {
     };
     /** 输出类型 默认object */
     typeOutput?: 'string' | 'object';
-    /** i18n标识 输出类型为string，默认true */
+    /** i18n标识 输出类型为string，无默认值：undefined */
     i18n?: boolean;
     _i18n?: any;
 }

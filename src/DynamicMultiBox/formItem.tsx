@@ -88,6 +88,21 @@ const FormItem = (props: IFormItem) => {
      * @param {*} ReactNode
      */
     const getTextField = (): ReactNode => {
+        const selectList = typeof list === 'function' ? list && list(rowIndex, id, name, valueList) : list || [];
+        const mergedProps =  {...otherPropsCom}
+
+        if (selectList.length > 0 && mergedProps.fetchSuggestions === undefined) {
+            mergedProps.fetchSuggestions = (value: string, cb: Function) => {
+                if (selectList.length > 0) {
+                    cb(selectList.filter((item: any) => {
+                        const label = item?.label || item?.value || item
+                        if(typeof label === 'string') return label.toLowerCase().indexOf(value.toLowerCase()) > -1
+                        return false
+                    }))
+                } else cb([])
+            }
+        }
+
         return (
             <TextField
                 {...(rest as TextFieldProps)}
@@ -95,7 +110,10 @@ const FormItem = (props: IFormItem) => {
                 label=""
                 disabled={disabled}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => inputChange(e.target.value)}
-                {...otherPropsCom}
+                onSelect={(value) => {
+                    inputChange(value?.value || value)
+                }}
+                {...mergedProps}
             />
         );
     };
