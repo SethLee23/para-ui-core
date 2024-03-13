@@ -1,3 +1,7 @@
+## 版本: 4.0.4
+    para-ui/core@4.0.4 发布
+        【国际化输入框-InputLang】支持输出输入为string | object, 是否带有i18n标识
+
 ## 版本: 4.0.3
     para-ui/core@4.0.3 发布
         【周期选择器-CycleSelector】新增周期选择器-CycleSelector

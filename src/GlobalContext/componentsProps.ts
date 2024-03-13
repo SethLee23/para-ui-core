@@ -10,6 +10,7 @@ import { EmptyProps } from '../Empty';
 import { QueryingProps } from '../Querying';
 import { SelectorProps } from '../Selector/interface';
 import { ComboSelectProps } from '../ComboSelect/interface';
+import { InputLangProps } from '../InputLang';
 
 interface ComponentsProps {
     Select?: Partial<SelectProps>;
@@ -19,6 +20,7 @@ interface ComponentsProps {
     Querying?: Partial<QueryingProps>;
     Selector?: Partial<SelectorProps>;
     ComboSelect?: Partial<ComboSelectProps>;
+    InputLang?: Partial<InputLangProps>;
 
     [name: string]: any;
 }

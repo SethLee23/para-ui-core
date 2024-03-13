@@ -4,97 +4,44 @@ import InputLang from 'src/InputLang';
 import {$prefixCls} from 'src/GlobalContext/constant';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicInputLang, customInputLang, sizeInputLang} from './codeString';
+import {basicInputLang, customInputLang, customOutputInputLang, sizeInputLang} from './codeString';
 import apiData from './api';
 import './index.scss';
 
 const ParaInputLang: FunctionComponent = () => {
-    const [val, setValue] = useState<any>({zh: '输入框'})
-
-    const change = (val: any) => {
-        setValue(val)
-    }
-
     return (
         <div className={`paraui-input-lang-demo ${$prefixCls}-form`}>
             <Title name={'国际化输入框'}>代码演示</Title>
             <CodeBox
-                components={{InputLang,useState}}
+                components={{InputLang, useState}}
                 code={basicInputLang}
                 title={'基本'}
                 description={'默认语言列表有中文跟英文。'}
             >
-                <InputLang
-                    label={'国际化'}
-                    placeholder={'请输入翻译'}
-                    placeholderKey={'请输入语种'}
-                />
-                <InputLang
-                    label={'国际化'}
-                    required={true}
-                    placeholder={'请输入翻译'}
-                    placeholderKey={'请输入语种'}
-                />
-                <InputLang
-                    label={'国际化'}
-                    disabled={true}
-                    disabledTooltip={{title: '禁用提示'}}
-                    placeholder={'请输入翻译'}
-                    placeholderKey={'请输入语种'}
-                />
-                <InputLang
-                    label={'国际化'}
-                    error={true}
-                    helperText={'请输入'}
-                    placeholder={'请输入翻译'}
-                    placeholderKey={'请输入语种'}
-                />
-                <InputLang
-                    label={'国际化'}
-                    labelTooltip={{tooltip: '帮助提示'}}
-                    placeholder={'请输入翻译'}
-                    placeholderKey={'请输入语种'}
-                />
             </CodeBox>
             <CodeBox
                 code={sizeInputLang}
                 title={'尺寸'}
-                components={{InputLang,useState}}
+                components={{InputLang, useState}}
                 description={'尺寸。'}
             >
-                <InputLang
-                    label={'国际化(大)'}
-                    size={"large"}
-                    placeholder={'请输入翻译'}
-                    placeholderKey={'请输入语种'}
-                />
-                <InputLang
-                    label={'国际化(中)'}
-                    size={"medium"}
-                    placeholder={'请输入翻译'}
-                    placeholderKey={'请输入语种'}
-                />
-                {/*<InputLang
-                    label={'国际化(小)'}
-                    size={"small"}
-                    placeholder={'请输入翻译'}
-                    placeholderKey={'请输入语种'}
-                />*/}
             </CodeBox>
             <CodeBox
                 code={customInputLang}
                 title={'自定义语言列表'}
-                components={{InputLang,useState}}
+                components={{InputLang, useState}}
                 description={'自定义语言列表, langList 下拉选项。'}
             >
-                <InputLang
-                    value={val}
-                    label={'国际化'}
-                    langList={[{label: '中文', value: 'zh'}, {label: '英文', value: 'en'}]}
-                    placeholder={'请输入翻译'}
-                    placeholderKey={'请输入语种'}
-                    onChange={change}
-                />
+            </CodeBox>
+            <CodeBox
+                code={customOutputInputLang}
+                title={'自定义输出类型'}
+                components={{InputLang, useState}}
+                description={<>
+                    <p>1、 typeOutput 控制输出类型</p>
+                    <p>2、 i8n 数据是否具有_i18n字段</p>
+                </>}
+            >
             </CodeBox>
             <APITable data={apiData} />
         </div>

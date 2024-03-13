@@ -78,3 +78,28 @@ return (
   </>
 );
 `
+
+export const customOutputInputLang = `import InputLang from "@para-ui/core/InputLang";
+const [val, setValue] = useState<any>('{"zh":"555","en":"y","_i18n":1}');
+
+const change = (val: any) => {
+  setValue(val);
+};
+
+return (
+  <>
+    <InputLang
+      value={val}
+      label={"国际化"}
+      langList={[
+        { label: "中文", value: "zh" },
+        { label: "英文", value: "en" },
+      ]}
+      placeholder={"请输入翻译内容"}
+      placeholderKey={"请输入语种"}
+      typeOutput={'string'}
+      onChange={change}
+    />
+  </>
+);
+`
