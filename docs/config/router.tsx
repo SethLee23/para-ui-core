@@ -528,6 +528,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '林海东',
             newCom: true
         },
+        {
+            label: 'CycleSelector 周期选择器',
+            type: 'router',
+            path: '/scene/cycleSelector',
+            component: lazy(() => import('../view/cycleSelector')),
+            author: '林海东',
+            newCom: true
+        },
         // 其它
         // {label: '其它', type: 'level', path: '/other',},
         {label: '国际化', type: 'router', path: '/locale', component: lazy(() => import('../view/locale'))},

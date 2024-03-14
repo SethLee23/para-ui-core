@@ -101,6 +101,16 @@ const apiData: RowsData = [
         type: '{[name: string]: string}'
     },
     {
+        name: 'typeOutput',
+        desc: '输出类型',
+        type: '\'string\' | \'object\''
+    },
+    {
+        name: 'i18n',
+        desc: 'i18n标识',
+        type: 'boolean'
+    },
+    {
         name: 'onChange',
         desc: '改变值',
         type: '(val: any) => void'

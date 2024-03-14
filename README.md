@@ -1,6 +1,17 @@
+## 版本: 4.0.4
+    para-ui/core@4.0.4 发布
+        【国际化输入框-InputLang】支持输出输入为string | object, 是否带有i18n标识
+        【DynamicMultibox】动态多值框中输入框支持联想下拉列表
+
+## 版本: 4.0.3
+    para-ui/core@4.0.3 发布
+        【周期选择器-CycleSelector】新增周期选择器-CycleSelector
+
 ## 版本: 4.0.2
     para-ui/core@4.0.2 发布
+        【表格-Table】修复表格name不传，出现浮层边框
         【高亮提示-Prompt】新增组件
+        【标签-Tag】修复非图标tag与图标tag不对齐问题
 
 ## 版本: 4.0.1
     para-ui/core@4.0.1 发布
