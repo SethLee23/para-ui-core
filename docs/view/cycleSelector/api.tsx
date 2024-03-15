@@ -37,6 +37,22 @@ const apiData: RowsData = [
         type: 'DisabledTime<Dayjs>'
     },
     {
+        name: 'error',
+        desc: '是否显示错误',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'hideErrorDom',
+        desc: 'true 没有错误的时候,不渲染; false 都渲染;null 不渲染,直接返回null',
+        type: 'boolean | null'
+    },
+    {
+        name: 'helperText',
+        desc: '错误提示',
+        type: 'ReactNode'
+    },
+    {
         name: 'onChange',
         desc: '改变值',
         type: '(val: CycleSelectorValueProps) => void'
