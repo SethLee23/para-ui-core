@@ -22,6 +22,21 @@ const apiData: RowsData = [
         type: 'CycleSelectorValueProps'
     },
     {
+        name: 'disabled',
+        desc: '禁用',
+        type: 'boolean'
+    },
+    {
+        name: 'disabledDate',
+        desc: '禁用日期',
+        type: '(date: Dayjs) => boolean'
+    },
+    {
+        name: 'disabledTime',
+        desc: '禁用时间',
+        type: 'DisabledTime<Dayjs>'
+    },
+    {
         name: 'onChange',
         desc: '改变值',
         type: '(val: CycleSelectorValueProps) => void'
