@@ -17,6 +17,7 @@ import Button from '../Button';
 import GlobalContext from "@para-ui/core/GlobalContext";
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 import localeJson from "./lang";
+import HelperText, {HelperTextDetailProps} from "../HelperText";
 import './index.scss';
 
 export interface CycleSelectorValueProps {
@@ -40,10 +41,24 @@ export interface CycleSelectorValueProps {
     endTime?: string;
 }
 
-export interface CycleSelectorProps {
+declare type DisabledTimes = {
+    disabledHours?: () => number[];
+    disabledMinutes?: (hour: number) => number[];
+    disabledSeconds?: (hour: number, minute: number) => number[];
+};
+
+declare type DisabledTime<DateType> = (date: DateType | null) => DisabledTimes;
+
+export interface CycleSelectorProps extends HelperTextDetailProps {
     className?: string;
     style?: React.CSSProperties;
     value: CycleSelectorValueProps;
+    /** 禁用 */
+    disabled?: boolean;
+    /** 禁用日期 */
+    disabledDate?: (date: Dayjs) => boolean;
+    /** 禁用时间 */
+    disabledTime?: DisabledTime<Dayjs>;
     onChange: (val: CycleSelectorValueProps) => void;
 }
 
@@ -78,6 +93,12 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         className,
         style,
         value,
+        disabled = false,
+        error,
+        hideErrorDom,
+        helperText,
+        disabledDate,
+        disabledTime,
         onChange
     } = props;
     const {language, locale} = React.useContext(GlobalContext);
@@ -311,7 +332,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
 
     // 自定义周期文案提示
     const handleText = () => {
-        if (value?.cycleType !== 5) return;
+        if (value?.cycleType !== 5 || error) return;
         const text: any[] = [];
         const everyText1 = intl('every') + value.frequency + intl(value.frequencyUnit)
         const timeText = constData.current.timeDetail?.hm
@@ -481,7 +502,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                                 valueCom.endType === 1 && (
                                     <DatePicker
                                         disabledDate={(current: Dayjs) => {
-                                            return current && current < dayjs(valueCom.startTime);
+                                            return current && current < dayjs(new Date(valueCom.startTime!).getTime() - 24 * 60 * 60 * 1000);
                                         }}
                                         value={valueCom.endTime}
                                         format={'YYYY-MM-DD'}
@@ -537,6 +558,31 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         )
     }
 
+    const disabledDateHand = () => {
+        if (disabledDate) return disabledDate;
+        return (current: Dayjs) => {
+            return current && current < dayjs(new Date().getTime() - 24 * 60 * 60 * 1000);
+        }
+    }
+
+    const range = (start: number, end: number) => {
+        const result: number[] = [];
+        for (let i = start; i < end; i++) {
+            result.push(i);
+        }
+        return result;
+    };
+
+    const disabledTimeHand = () => {
+        if (disabledTime) return disabledTime;
+        return () => {
+            return {
+                disabledHours: () => range(0, 24).splice(0, new Date().getHours()),
+                disabledMinutes: () => range(0, new Date().getMinutes())
+            }
+        }
+    }
+
     return (
         <div className={clsx(`${$prefixCls}-cycle-selector`, className)} style={style}>
             <Popover
@@ -548,15 +594,19 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
             >
                 <div className={'cycle-selector-content'}>
                     <DatePicker
+                        disabled={disabled}
                         value={valueCom.startTime}
                         className={'time-select'}
                         showTime
                         format={'YYYY-MM-DD HH:mm'}
+                        disabledDate={disabledDateHand()}
+                        disabledTime={disabledTimeHand()}
                         placeholder={intl('pleaseSelect')}
                         onChange={changeStartTime}
+                        error={error}
                     />
                     <Select
-                        disabled={!valueCom.startTime}
+                        disabled={!valueCom.startTime || disabled}
                         list={list}
                         className={'select-type'}
                         placeholder={intl('pleaseSelect')}
@@ -566,6 +616,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                 </div>
             </Popover>
             {handleText()}
+            <HelperText error={error} hideErrorDom={hideErrorDom} helperText={helperText} />
         </div>
     )
 }
