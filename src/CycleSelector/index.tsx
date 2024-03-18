@@ -19,6 +19,7 @@ import useFormatMessage from "../GlobalContext/useFormatMessage";
 import localeJson from "./lang";
 import HelperText, {HelperTextDetailProps} from "../HelperText";
 import './index.scss';
+import {numBreadcrumbs} from "../../docs/view/breadcrumbs/codeString";
 
 export interface CycleSelectorValueProps {
     /** 开始时间 */
@@ -121,7 +122,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
 
     useEffect(() => {
         const arr: ListItemProps[] = [];
-        for (let i = 1; i < 30; i++) {
+        for (let i = 1; i < 31; i++) {
             arr.push({
                 label: intl('every') + i,
                 value: i
@@ -190,10 +191,10 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         const time = new Date(constData.current.valueCom?.startTime);
         const month = time.getMonth() + 1;
         const day = time.getDate();
-        const weekDay = time.getDay();
+        const weekDay = time.getDay() === 0 ? 7 : time.getDay();
         const hm = constData.current.valueCom?.startTime.split(' ')[1];
         const date = constData.current.valueCom?.startTime.split(' ')[0];
-        const week = Math.ceil((day + 6 - (weekDay === 0 ? 7 : weekDay)) / 7);
+        const week = Math.ceil((day + 6 - weekDay) / 7);
         constData.current.timeDetail = {
             month,
             day,
@@ -266,7 +267,10 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         if (isNotExist('monthCycleType')) constData.current.valueCom.monthCycleType = 'day';
         if (isNotExist('endTime')) constData.current.valueCom.endTime = constData.current.timeDetail?.date;
         if (isNotExist('limitNum')) constData.current.valueCom.limitNum = 0;
-        if (isNotExist('executionDay')) constData.current.valueCom.executionDay = constData.current.timeDetail?.weekDay + '';
+        if (isNotExist('executionDay')) {
+            const index = handleWeekNum(Number(constData.current.timeDetail?.weekDay))
+            constData.current.valueCom.executionDay = index + '';
+        }
         setValueCom({...constData.current.valueCom})
     }
 
@@ -338,9 +342,17 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         const timeText = constData.current.timeDetail?.hm
         if (value.frequencyUnit === 'week') {
             const arr: string[] = [];
+            let str;
             value.executionDay?.split(',').forEach((item) => {
-                arr.push(intl('week' + (item === '7' ? 0 : item)));
+                let index = Number(item) - 1;
+                if (index === 0) {
+                    index = 7
+                    str = intl('week' + index);
+                } else {
+                    arr.push(intl('week' + index));
+                }
             })
+            if (str) arr.push(str);
             text.push(intl('text1', {
                 every: everyText1 + arr.join('、'),
                 time: timeText
@@ -348,12 +360,17 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         } else if (value.frequencyUnit === 'month') {
             text.push(intl('text1', {
                 every: everyText1,
-                time: constData.current.monthCycleTypeListMap![value.monthCycleType!] + timeText
+                time: constData.current.monthCycleTypeListMap!?.[value.monthCycleType!] + timeText
+            }))
+        } else if (value.frequencyUnit === 'day') {
+            text.push(intl('text1', {
+                every: everyText1,
+                time: timeText
             }))
         } else {
             text.push(intl('text1', {
                 every: everyText1,
-                time: timeText
+                time: constData.current.timeDetail?.date + " " + timeText
             }))
         }
         if (value.endType === 2) {
@@ -387,6 +404,12 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         setValueCom({...valueCom});
     }
 
+    const handleWeekNum = (index: number) => {
+        index += 1;
+        if (index === 8) index = 1;
+        return index;
+    }
+
     // 点击周 按钮
     const clickWeekBtn = (index: number) => () => {
         if (constData.current.timeDetail?.weekDay === index) {
@@ -397,6 +420,11 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
             }, 1300)
             return;
         }
+        handleWeekValue(index);
+    }
+
+    const handleWeekValue = (index: number) => {
+        index = handleWeekNum(index);
         const arr = valueCom.executionDay?.split(',') || [];
         const json: { [name: string]: true } = {};
         arr.forEach((item: string) => {
@@ -408,6 +436,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
             json[index.toString()] = true;
         }
         valueCom.executionDay = Object.keys(json).join(',');
+        constData.current.valueCom = {...valueCom};
         setValueCom({...valueCom});
     }
 
@@ -449,17 +478,17 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                                                 6: 'six',
                                                 7: 'seven',
                                             }
-                                            const oreder = index + 1;
+                                            const oreder = handleWeekNum(index + 1);
                                             const indexOfVal = valueCom.executionDay?.indexOf(oreder.toString());
                                             let selectBol = indexOfVal !== undefined && indexOfVal !== -1;
-                                            if (constData.current.timeDetail?.weekDay === oreder) {
+                                            if (constData.current.timeDetail?.weekDay === index + 1) {
                                                 selectBol = true;
                                             }
                                             return (
                                                 <div key={index}
                                                     className={selectBol ? 'select-item' : ''}
-                                                    onClick={clickWeekBtn(oreder)}
-                                                >{intl(numMap[oreder])}</div>
+                                                    onClick={clickWeekBtn(index + 1)}
+                                                >{intl(numMap[index + 1])}</div>
                                             )
                                         })
                                     }
