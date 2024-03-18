@@ -348,7 +348,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         } else if (value.frequencyUnit === 'month') {
             text.push(intl('text1', {
                 every: everyText1,
-                time: constData.current.monthCycleTypeListMap![value.monthCycleType!] + timeText
+                time: constData.current.monthCycleTypeListMap!?.[value.monthCycleType!] + timeText
             }))
         } else {
             text.push(intl('text1', {
