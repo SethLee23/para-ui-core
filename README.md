@@ -1,6 +1,8 @@
+
 ## 版本: 4.0.5
     para-ui/core@4.0.5 发布
         【周期选择器-CycleSelector】修改初始化报错
+        【树-tree】修改树样式问题
 
 ## 版本: 4.0.4
     para-ui/core@4.0.4 发布
