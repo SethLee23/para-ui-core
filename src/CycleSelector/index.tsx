@@ -266,7 +266,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         if (isNotExist('endType')) constData.current.valueCom.endType = 0;
         if (isNotExist('monthCycleType')) constData.current.valueCom.monthCycleType = 'day';
         if (isNotExist('endTime')) constData.current.valueCom.endTime = constData.current.timeDetail?.date;
-        if (isNotExist('limitNum')) constData.current.valueCom.limitNum = 0;
+        if (isNotExist('limitNum')) constData.current.valueCom.limitNum = 1;
         if (isNotExist('executionDay')) {
             const index = handleWeekNum(Number(constData.current.timeDetail?.weekDay))
             constData.current.valueCom.executionDay = index + '';
@@ -395,7 +395,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
 
     // 改变结束次数
     const changeLimitNum = (event: React.ChangeEvent<HTMLInputElement>) => {
-        valueCom.limitNum = Number(event.target.value);
+        valueCom.limitNum = Number(event.target.value) < 1 ? 1 : Number(event.target.value);
         setValueCom({...valueCom});
     }
 
@@ -542,7 +542,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                             {
                                 valueCom.endType === 2 && (
                                     <TextField
-                                        min={0}
+                                        min={1}
                                         type={"number"}
                                         placeholder={intl('placeholder')}
                                         value={valueCom.limitNum}
