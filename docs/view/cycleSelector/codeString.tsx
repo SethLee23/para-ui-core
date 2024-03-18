@@ -9,6 +9,7 @@ import CycleSelector,{CycleSelectorValueProps} from '@para-ui/core/CycleSelector
 const [val, setVal] = useState<CycleSelectorValueProps>({});
 
 const onChange = (data:CycleSelectorValueProps) => {
+    console.log(data)
     setVal(data);
 };
 

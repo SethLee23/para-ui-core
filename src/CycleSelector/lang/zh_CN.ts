@@ -7,7 +7,7 @@ export default {
     week4: '星期四',
     week5: '星期五',
     week6: '星期六',
-    week0: '星期日',
+    week7: '星期日',
     every: '每',
     day: '天',
     week: '周',

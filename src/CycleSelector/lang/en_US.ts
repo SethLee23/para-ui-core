@@ -7,7 +7,7 @@ export default {
     week4: 'Thursday',
     week5: 'Friday',
     week6: 'Saturday',
-    week0: 'Sunday',
+    week7: 'Sunday',
     every: 'Every ',
     day: 'Day',
     week: 'Week',
