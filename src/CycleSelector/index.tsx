@@ -18,8 +18,8 @@ import GlobalContext from "@para-ui/core/GlobalContext";
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 import localeJson from "./lang";
 import HelperText, {HelperTextDetailProps} from "../HelperText";
+import {getDateYYYYMMddHHMM} from "../Utils";
 import './index.scss';
-import {numBreadcrumbs} from "../../docs/view/breadcrumbs/codeString";
 
 export interface CycleSelectorValueProps {
     /** 开始时间 */
@@ -188,21 +188,15 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
             }])
             return;
         }
-        const time = new Date(constData.current.valueCom?.startTime);
-        const month = time.getMonth() + 1;
-        const day = time.getDate();
-        const weekDay = time.getDay() === 0 ? 7 : time.getDay();
-        const hm = constData.current.valueCom?.startTime.split(' ')[1];
-        const date = constData.current.valueCom?.startTime.split(' ')[0];
-        const week = Math.ceil((day + 6 - weekDay) / 7);
-        constData.current.timeDetail = {
+        constData.current.timeDetail = getDateYYYYMMddHHMM(constData.current.valueCom?.startTime);
+        const {
             month,
             day,
             weekDay,
             hm,
             week,
             date
-        }
+        } = constData.current.timeDetail
         const selectList: ListItemProps[] = [
             {
                 label: intl('noRepetition'),
@@ -296,21 +290,22 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
 
     // 向外抛值
     const changeCom = (cancel?: boolean) => {
-        if (constData.current.valueCom.cycleType === 5) {
-            if (constData.current.valueCom.frequencyUnit === 'week') {
+        if (constData.current.valueCom.cycleType === 5) { // 自定义重复
+            if (constData.current.valueCom.frequencyUnit === 'week') { // 周
                 delete constData.current.valueCom.monthCycleType;
-            } else if (constData.current.valueCom.frequencyUnit === 'month') {
+            } else if (constData.current.valueCom.frequencyUnit === 'month') { // 月
                 delete constData.current.valueCom.executionDay;
             } else {
+                // 天 年
                 delete constData.current.valueCom.monthCycleType;
                 delete constData.current.valueCom.executionDay;
             }
-            if (constData.current.valueCom.endType === 0) {
+            if (constData.current.valueCom.endType === 0) { // 结束方式 无限重复
                 delete constData.current.valueCom.endTime;
                 delete constData.current.valueCom.limitNum;
-            } else if (constData.current.valueCom.endType === 1) {
+            } else if (constData.current.valueCom.endType === 1) { // 结束方式 截止时间
                 delete constData.current.valueCom.limitNum;
-            } else {
+            } else { // 结束方式 限定次数
                 delete constData.current.valueCom.endTime;
             }
         } else {
@@ -547,7 +542,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                                         placeholder={intl('placeholder')}
                                         value={valueCom.limitNum}
                                         onChange={changeLimitNum}
-                                        rightIcon={'次后'}
+                                        rightIcon={intl('next')}
                                     />
                                 )
                             }
