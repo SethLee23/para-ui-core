@@ -75,5 +75,6 @@ export default {
     endRepetition: 'End repetition',
     customCycle: 'Custom cycle',
     cancel: 'Cancel',
-    confirm: 'Confirm'
+    confirm: 'Confirm',
+    next: 'Next'
 };
