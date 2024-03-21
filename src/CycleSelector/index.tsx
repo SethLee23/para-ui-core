@@ -122,7 +122,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
 
     useEffect(() => {
         const arr: ListItemProps[] = [];
-        for (let i = 1; i < 31; i++) {
+        for (let i = 1; i < 32; i++) {
             arr.push({
                 label: intl('every') + i,
                 value: i
@@ -211,11 +211,11 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                 value: 2
             },
             {
-                label: intl('repeatEveryMonth') + ' ' + day + intl('th'),
+                label: intl('repeatEveryMonth') + ' ' + day + intl('th') + ' ' + hm,
                 value: 3
             },
             {
-                label: intl('repeatEveryYear') + ' ' + month + intl('month') + day + intl('th'),
+                label: intl('repeatEveryYear') + ' ' + month + intl('month') + day + intl('th') + ' ' + hm,
                 value: 4
             },
             {
@@ -321,7 +321,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
     }
 
     const onVisibleChange = (bol?: boolean) => {
-        if (!bol) setOpen(false);
+        if (!bol) cancelPopover();
     }
 
     const clickBtn = () => {
@@ -428,7 +428,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         if (json[index.toString()]) {
             delete json[index.toString()];
         } else {
-            json[index.toString()] = true;
+            json[index.toString()] = true;``
         }
         valueCom.executionDay = Object.keys(json).join(',');
         constData.current.valueCom = {...valueCom};
@@ -599,12 +599,12 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
 
     const disabledTimeHand = () => {
         if (disabledTime) return disabledTime;
-        return () => {
+        /*return () => {
             return {
                 disabledHours: () => range(0, 24).splice(0, new Date().getHours()),
                 disabledMinutes: () => range(0, new Date().getMinutes())
             }
-        }
+        }*/
     }
 
     return (
