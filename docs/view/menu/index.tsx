@@ -4,6 +4,7 @@ import Menu from 'src/Menu';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import Application from '@para-ui/icons/Application'
+import EditOutline from "@para-ui/icons/EditOutline";
 import {basicMenu} from './codeString';
 import apiData, {
     apiDataLogoProps,
@@ -254,7 +255,7 @@ const ParaMenu: FunctionComponent = () => {
                 code={basicMenu}
                 title={'基本'}
                 description={'基本。'}
-                components={{Menu, ButtonGroup, Application, useState, img}}
+                components={{Menu, ButtonGroup, Application, useState, img, EditOutline}}
             >
                 <div style={{marginBottom: '20px'}}>
                     <ButtonGroup

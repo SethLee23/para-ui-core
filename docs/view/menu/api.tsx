@@ -125,6 +125,16 @@ export const apiDataMenuProps: RowsData = [
         name: 'shrinkOthers',
         desc: '选中菜单,是否收起其他展开项',
         type: 'boolean'
+    },
+    {
+        name: 'jumpIcon',
+        desc: '菜单分享icon',
+        type: 'ReactNode'
+    },
+    {
+        name: 'onClickJump',
+        desc: '点击菜单分享',
+        type: '(item: MenuChildrenProps) => void'
     }
 ];
 
@@ -188,6 +198,16 @@ export const apiDataMenuChildrenProps: RowsData = [
         name: 'shrinkOthers',
         desc: '选中菜单,是否收起其他展开项',
         type: 'boolean'
+    },
+    {
+        name: 'jumpIcon',
+        desc: '菜单分享icon',
+        type: 'ReactNode'
+    },
+    {
+        name: 'onClickJump',
+        desc: '点击菜单分享',
+        type: '(item: MenuChildrenProps) => void'
     }
 ];
 

@@ -3,7 +3,7 @@
  * @date 2021/8/10 14:24
  * @description 菜单参数
  */
-import React, { ReactNode } from 'react';
+import React, {ReactNode} from 'react';
 
 /** 菜单类型 */
 export type MenuListTypeType = 'redirect' | 'router' | 'iframe' | 'snack' | 'snackPage';
@@ -25,6 +25,10 @@ export interface LogoProps {
 export interface MenuChildrenProps {
     /** 样式class */
     className?: string;
+    /** 菜单分享icon */
+    jumpIcon?: ReactNode;
+    /* 点击菜单分享 */
+    onClickJump?: (item: MenuChildrenProps) => void;
     /** 菜单名 */
     label?: ReactNode;
     /** 菜单类型 */
@@ -67,6 +71,10 @@ export interface MenuListProps {
     expansion?: boolean;
     /** 菜单列表参数 */
     list?: MenuChildrenProps[];
+    /** 菜单分享icon */
+    jumpIcon?: ReactNode;
+    /* 点击菜单分享 */
+    onClickJump?: (item: MenuChildrenProps) => void;
     /** 当前选中菜单 */
     selectMenu?: string;
     /** 点击菜单 */
@@ -106,6 +114,10 @@ export interface MenuItemPopoverProps {
     /** 主题色 */
     color?: ColorType;
     className?: string;
+    /** 菜单分享icon */
+    jumpIcon?: ReactNode;
+    /* 点击菜单分享 */
+    onClickJump?: (item: MenuChildrenProps) => void;
 
     [name: string]: any;
 }
