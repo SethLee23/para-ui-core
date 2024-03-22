@@ -1,7 +1,21 @@
+## 版本: 4.0.7
+    para-ui/core@4.0.7 发布
+        【周期选择器-CycleSelector】修复选择年，不显示年份，改变第几个星期算法
+
+## 版本: 4.0.6
+    para-ui/core@4.0.6 发布
+        【周期选择器-CycleSelector】修复弹窗取消，未重置。取消时分的禁用
+
+## 版本: 4.0.5
+    para-ui/core@4.0.5 发布
+        【周期选择器-CycleSelector】修改初始化报错
+        【树-tree】修改树样式问题
+
 ## 版本: 4.0.4
     para-ui/core@4.0.4 发布
         【国际化输入框-InputLang】支持输出输入为string | object, 是否带有i18n标识
         【DynamicMultibox】动态多值框中输入框支持联想下拉列表
+        【周期选择器-CycleSelector】新增disabled，disabledDate，disabledTime，以及错误信息参数
 
 ## 版本: 4.0.3
     para-ui/core@4.0.3 发布

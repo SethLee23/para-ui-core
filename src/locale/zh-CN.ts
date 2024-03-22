@@ -28,7 +28,7 @@ export default {
     "week4": "星期四",
     "week5": "星期五",
     "week6": "星期六",
-    "week0": "星期日",
+    "week7": "星期日",
     "every": "每",
     "day": "天",
     "week": "周",
@@ -96,7 +96,8 @@ export default {
     "endRepetition": "结束重复",
     "customCycle": "自定义周期",
     "cancel": "取 消",
-    "confirm": "确 定"
+    "confirm": "确 定",
+    "next": "次后"
   },
   "DatePicker": {
     "lang": {

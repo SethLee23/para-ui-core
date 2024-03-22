@@ -17,6 +17,8 @@ import Button from '../Button';
 import GlobalContext from "@para-ui/core/GlobalContext";
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 import localeJson from "./lang";
+import HelperText, {HelperTextDetailProps} from "../HelperText";
+import {getDateYYYYMMddHHMM} from "../Utils";
 import './index.scss';
 
 export interface CycleSelectorValueProps {
@@ -40,10 +42,24 @@ export interface CycleSelectorValueProps {
     endTime?: string;
 }
 
-export interface CycleSelectorProps {
+declare type DisabledTimes = {
+    disabledHours?: () => number[];
+    disabledMinutes?: (hour: number) => number[];
+    disabledSeconds?: (hour: number, minute: number) => number[];
+};
+
+declare type DisabledTime<DateType> = (date: DateType | null) => DisabledTimes;
+
+export interface CycleSelectorProps extends HelperTextDetailProps {
     className?: string;
     style?: React.CSSProperties;
     value: CycleSelectorValueProps;
+    /** 禁用 */
+    disabled?: boolean;
+    /** 禁用日期 */
+    disabledDate?: (date: Dayjs) => boolean;
+    /** 禁用时间 */
+    disabledTime?: DisabledTime<Dayjs>;
     onChange: (val: CycleSelectorValueProps) => void;
 }
 
@@ -78,6 +94,12 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         className,
         style,
         value,
+        disabled = false,
+        error,
+        hideErrorDom,
+        helperText,
+        disabledDate,
+        disabledTime,
         onChange
     } = props;
     const {language, locale} = React.useContext(GlobalContext);
@@ -100,7 +122,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
 
     useEffect(() => {
         const arr: ListItemProps[] = [];
-        for (let i = 1; i < 30; i++) {
+        for (let i = 1; i < 32; i++) {
             arr.push({
                 label: intl('every') + i,
                 value: i
@@ -166,21 +188,15 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
             }])
             return;
         }
-        const time = new Date(constData.current.valueCom?.startTime);
-        const month = time.getMonth() + 1;
-        const day = time.getDate();
-        const weekDay = time.getDay();
-        const hm = constData.current.valueCom?.startTime.split(' ')[1];
-        const date = constData.current.valueCom?.startTime.split(' ')[0];
-        const week = Math.ceil((day + 6 - (weekDay === 0 ? 7 : weekDay)) / 7);
-        constData.current.timeDetail = {
+        constData.current.timeDetail = getDateYYYYMMddHHMM(constData.current.valueCom?.startTime);
+        const {
             month,
             day,
             weekDay,
             hm,
             week,
             date
-        }
+        } = constData.current.timeDetail
         const selectList: ListItemProps[] = [
             {
                 label: intl('noRepetition'),
@@ -195,11 +211,11 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                 value: 2
             },
             {
-                label: intl('repeatEveryMonth') + ' ' + day + intl('th'),
+                label: intl('repeatEveryMonth') + ' ' + day + intl('th') + ' ' + hm,
                 value: 3
             },
             {
-                label: intl('repeatEveryYear') + ' ' + month + intl('month') + day + intl('th'),
+                label: intl('repeatEveryYear') + ' ' + month + intl('month') + day + intl('th') + ' ' + hm,
                 value: 4
             },
             {
@@ -244,8 +260,11 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         if (isNotExist('endType')) constData.current.valueCom.endType = 0;
         if (isNotExist('monthCycleType')) constData.current.valueCom.monthCycleType = 'day';
         if (isNotExist('endTime')) constData.current.valueCom.endTime = constData.current.timeDetail?.date;
-        if (isNotExist('limitNum')) constData.current.valueCom.limitNum = 0;
-        if (isNotExist('executionDay')) constData.current.valueCom.executionDay = constData.current.timeDetail?.weekDay + '';
+        if (isNotExist('limitNum')) constData.current.valueCom.limitNum = 1;
+        if (isNotExist('executionDay')) {
+            const index = handleWeekNum(Number(constData.current.timeDetail?.weekDay))
+            constData.current.valueCom.executionDay = index + '';
+        }
         setValueCom({...constData.current.valueCom})
     }
 
@@ -271,21 +290,22 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
 
     // 向外抛值
     const changeCom = (cancel?: boolean) => {
-        if (constData.current.valueCom.cycleType === 5) {
-            if (constData.current.valueCom.frequencyUnit === 'week') {
+        if (constData.current.valueCom.cycleType === 5) { // 自定义重复
+            if (constData.current.valueCom.frequencyUnit === 'week') { // 周
                 delete constData.current.valueCom.monthCycleType;
-            } else if (constData.current.valueCom.frequencyUnit === 'month') {
+            } else if (constData.current.valueCom.frequencyUnit === 'month') { // 月
                 delete constData.current.valueCom.executionDay;
             } else {
+                // 天 年
                 delete constData.current.valueCom.monthCycleType;
                 delete constData.current.valueCom.executionDay;
             }
-            if (constData.current.valueCom.endType === 0) {
+            if (constData.current.valueCom.endType === 0) { // 结束方式 无限重复
                 delete constData.current.valueCom.endTime;
                 delete constData.current.valueCom.limitNum;
-            } else if (constData.current.valueCom.endType === 1) {
+            } else if (constData.current.valueCom.endType === 1) { // 结束方式 截止时间
                 delete constData.current.valueCom.limitNum;
-            } else {
+            } else { // 结束方式 限定次数
                 delete constData.current.valueCom.endTime;
             }
         } else {
@@ -301,7 +321,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
     }
 
     const onVisibleChange = (bol?: boolean) => {
-        if (!bol) setOpen(false);
+        if (!bol) cancelPopover();
     }
 
     const clickBtn = () => {
@@ -311,15 +331,23 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
 
     // 自定义周期文案提示
     const handleText = () => {
-        if (value?.cycleType !== 5) return;
+        if (value?.cycleType !== 5 || error) return;
         const text: any[] = [];
         const everyText1 = intl('every') + value.frequency + intl(value.frequencyUnit)
         const timeText = constData.current.timeDetail?.hm
         if (value.frequencyUnit === 'week') {
             const arr: string[] = [];
+            let str;
             value.executionDay?.split(',').forEach((item) => {
-                arr.push(intl('week' + (item === '7' ? 0 : item)));
+                let index = Number(item) - 1;
+                if (index === 0) {
+                    index = 7
+                    str = intl('week' + index);
+                } else {
+                    arr.push(intl('week' + index));
+                }
             })
+            if (str) arr.push(str);
             text.push(intl('text1', {
                 every: everyText1 + arr.join('、'),
                 time: timeText
@@ -327,12 +355,21 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         } else if (value.frequencyUnit === 'month') {
             text.push(intl('text1', {
                 every: everyText1,
-                time: constData.current.monthCycleTypeListMap![value.monthCycleType!] + timeText
+                time: constData.current.monthCycleTypeListMap!?.[value.monthCycleType!] + timeText
             }))
-        } else {
+        } else if (value.frequencyUnit === 'day') {
             text.push(intl('text1', {
                 every: everyText1,
                 time: timeText
+            }))
+        } else {
+            const str = intl('monthDay', {
+                month: constData.current.timeDetail?.month,
+                day: constData.current.timeDetail?.day
+            })
+            text.push(intl('text1', {
+                every: everyText1,
+                time: str.join('') + " " + timeText
             }))
         }
         if (value.endType === 2) {
@@ -357,13 +394,19 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
 
     // 改变结束次数
     const changeLimitNum = (event: React.ChangeEvent<HTMLInputElement>) => {
-        valueCom.limitNum = Number(event.target.value);
+        valueCom.limitNum = Number(event.target.value) < 1 ? 1 : Number(event.target.value);
         setValueCom({...valueCom});
     }
 
     const changeSelectVal = (name: keyof CycleSelectorValueProps) => (val: any) => {
         valueCom[name] = val;
         setValueCom({...valueCom});
+    }
+
+    const handleWeekNum = (index: number) => {
+        index += 1;
+        if (index === 8) index = 1;
+        return index;
     }
 
     // 点击周 按钮
@@ -376,6 +419,11 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
             }, 1300)
             return;
         }
+        handleWeekValue(index);
+    }
+
+    const handleWeekValue = (index: number) => {
+        index = handleWeekNum(index);
         const arr = valueCom.executionDay?.split(',') || [];
         const json: { [name: string]: true } = {};
         arr.forEach((item: string) => {
@@ -385,8 +433,10 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
             delete json[index.toString()];
         } else {
             json[index.toString()] = true;
+            ``
         }
         valueCom.executionDay = Object.keys(json).join(',');
+        constData.current.valueCom = {...valueCom};
         setValueCom({...valueCom});
     }
 
@@ -428,17 +478,17 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                                                 6: 'six',
                                                 7: 'seven',
                                             }
-                                            const oreder = index + 1;
+                                            const oreder = handleWeekNum(index + 1);
                                             const indexOfVal = valueCom.executionDay?.indexOf(oreder.toString());
                                             let selectBol = indexOfVal !== undefined && indexOfVal !== -1;
-                                            if (constData.current.timeDetail?.weekDay === oreder) {
+                                            if (constData.current.timeDetail?.weekDay === index + 1) {
                                                 selectBol = true;
                                             }
                                             return (
                                                 <div key={index}
                                                     className={selectBol ? 'select-item' : ''}
-                                                    onClick={clickWeekBtn(oreder)}
-                                                >{intl(numMap[oreder])}</div>
+                                                    onClick={clickWeekBtn(index + 1)}
+                                                >{intl(numMap[index + 1])}</div>
                                             )
                                         })
                                     }
@@ -481,7 +531,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                                 valueCom.endType === 1 && (
                                     <DatePicker
                                         disabledDate={(current: Dayjs) => {
-                                            return current && current < dayjs(valueCom.startTime);
+                                            return current && current < dayjs(new Date(valueCom.startTime!).getTime() - 24 * 60 * 60 * 1000);
                                         }}
                                         value={valueCom.endTime}
                                         format={'YYYY-MM-DD'}
@@ -492,12 +542,12 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                             {
                                 valueCom.endType === 2 && (
                                     <TextField
-                                        min={0}
+                                        min={1}
                                         type={"number"}
                                         placeholder={intl('placeholder')}
                                         value={valueCom.limitNum}
                                         onChange={changeLimitNum}
-                                        rightIcon={'次后'}
+                                        rightIcon={intl('next')}
                                     />
                                 )
                             }
@@ -537,6 +587,31 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         )
     }
 
+    const disabledDateHand = () => {
+        if (disabledDate) return disabledDate;
+        return (current: Dayjs) => {
+            return current && current < dayjs(new Date().getTime() - 24 * 60 * 60 * 1000);
+        }
+    }
+
+    const range = (start: number, end: number) => {
+        const result: number[] = [];
+        for (let i = start; i < end; i++) {
+            result.push(i);
+        }
+        return result;
+    };
+
+    const disabledTimeHand = () => {
+        if (disabledTime) return disabledTime;
+        /*return () => {
+            return {
+                disabledHours: () => range(0, 24).splice(0, new Date().getHours()),
+                disabledMinutes: () => range(0, new Date().getMinutes())
+            }
+        }*/
+    }
+
     return (
         <div className={clsx(`${$prefixCls}-cycle-selector`, className)} style={style}>
             <Popover
@@ -548,15 +623,19 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
             >
                 <div className={'cycle-selector-content'}>
                     <DatePicker
+                        disabled={disabled}
                         value={valueCom.startTime}
                         className={'time-select'}
                         showTime
                         format={'YYYY-MM-DD HH:mm'}
+                        disabledDate={disabledDateHand()}
+                        disabledTime={disabledTimeHand()}
                         placeholder={intl('pleaseSelect')}
                         onChange={changeStartTime}
+                        error={error}
                     />
                     <Select
-                        disabled={!valueCom.startTime}
+                        disabled={!valueCom.startTime || disabled}
                         list={list}
                         className={'select-type'}
                         placeholder={intl('pleaseSelect')}
@@ -566,6 +645,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                 </div>
             </Popover>
             {handleText()}
+            <HelperText error={error} hideErrorDom={hideErrorDom} helperText={helperText} />
         </div>
     )
 }
