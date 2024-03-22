@@ -21,7 +21,7 @@ export const getDateYYYYMMddHHMM = (str: string): DateYYYYMMddHHMM => {
     const weekDay = time.getDay() === 0 ? 7 : time.getDay();
     const hm = str.split(' ')[1];
     const date = str.split(' ')[0];
-    const week = Math.ceil((day + 6 - weekDay) / 7);
+    const week = Math.ceil(day / 7);
 
     return {
         month,

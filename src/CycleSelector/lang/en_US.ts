@@ -76,5 +76,6 @@ export default {
     customCycle: 'Custom cycle',
     cancel: 'Cancel',
     confirm: 'Confirm',
-    next: 'Next'
+    next: 'Next',
+    monthDay: `{month}th{day}st`
 };

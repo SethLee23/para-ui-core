@@ -363,9 +363,13 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                 time: timeText
             }))
         } else {
+            const str = intl('monthDay', {
+                month: constData.current.timeDetail?.month,
+                day: constData.current.timeDetail?.day
+            })
             text.push(intl('text1', {
                 every: everyText1,
-                time: constData.current.timeDetail?.date + " " + timeText
+                time: str.join('') + " " + timeText
             }))
         }
         if (value.endType === 2) {
@@ -428,7 +432,8 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         if (json[index.toString()]) {
             delete json[index.toString()];
         } else {
-            json[index.toString()] = true;``
+            json[index.toString()] = true;
+            ``
         }
         valueCom.executionDay = Object.keys(json).join(',');
         constData.current.valueCom = {...valueCom};
