@@ -1,5 +1,5 @@
 import React from 'react';
-import {IntlProvider} from "react-intl-hooks"; // 国际化
+import {IntlProvider} from "react-intl"; // 国际化
 import Global from './context/global'
 import Router from './Router';
 import Menu from './components/layout/menu';

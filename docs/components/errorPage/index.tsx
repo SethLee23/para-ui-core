@@ -1,6 +1,6 @@
 import React from 'react';
 import './index.scss';
-import {useFormatMessage} from "react-intl-hooks";
+import {useIntl} from "react-intl";
 
 interface Props {
     msg?: string, // 错误内容
@@ -9,7 +9,7 @@ interface Props {
 }
 
 const ErrorPage: ({msg, sub, code}: Props) => JSX.Element = ({msg, sub, code = 'notFound'}: Props) => {
-    const intl = useFormatMessage();
+    const intl = useIntl();
 
     const [style, setStyle] = React.useState({opacity: 0});
     React.useEffect(() => {
@@ -42,7 +42,7 @@ const ErrorPage: ({msg, sub, code}: Props) => JSX.Element = ({msg, sub, code = '
                         <span className="line" style={{'width': '50px'}}></span>
                     </div>
                 </div>
-                <div className="tips1">{intl({id: code})}</div>
+                <div className="tips1">{intl.formatMessage({id: code})}</div>
                 {msg ? <div className="tips2">{msg}</div> : null}
                 {sub ? <div className="tips3">{sub}</div> : null}
             </div>
