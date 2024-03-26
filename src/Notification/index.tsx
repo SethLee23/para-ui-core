@@ -274,11 +274,13 @@ function getNoticeProps(args: ArgsProps, prefixCls: string) {
                 }`}
             >
                 {iconNode}
-                <div className={`${prefixCls}-message`}>
+                <div className={`${prefixCls}-message ${!message ? 'msg-none' : ''}`}>
                     {autoMarginTag}
                     {message}
                 </div>
-                {description && <div className={`${prefixCls}-description`}>{description}</div>}
+                {description && (
+                    <div className={`${prefixCls}-description ${!message ? 'msg-none' : ''}`}>{description}</div>
+                )}
                 {btn ? <span className={`${prefixCls}-btn`}>{btn}</span> : null}
             </div>
         ),
