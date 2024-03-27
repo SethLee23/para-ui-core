@@ -11,6 +11,7 @@ import * as iconList from '@para-ui/icons';
 import {MenuListProps, MenuChildrenProps, MenuItemPopoverProps} from './interface';
 import {DeepClone, UUID} from '@paraview/lib';
 import {$prefixCls} from '../GlobalContext/constant';
+import AutoTips from '../AutoTips';
 
 /**
  * @description 处理菜单标签
@@ -174,7 +175,7 @@ const VerticalMenuListItem: FunctionComponent<MenuChildrenProps> = (props: MenuC
                 {handIcon()}
                 {/* label */}
                 <div className="menu-item-content">
-                    <span className={'menu-item-label'}>{label}</span>
+                    <span className={'menu-item-label'}><AutoTips>{label}</AutoTips></span>
                     {/* badge */}
                     {handBadge()}
                 </div>
@@ -201,6 +202,7 @@ const VerticalMenuListItem: FunctionComponent<MenuChildrenProps> = (props: MenuC
                                 key={index}
                                 {...item}
                                 jumpIcon={jumpIcon || item.jumpIcon}
+                                onClickJump={onClickJump}
                                 level={level + 1}
                                 idMenuLast={idMenuLast}
                                 selectMenu={selectMenu}
@@ -303,8 +305,10 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
      * 判断是否是第一级,且没有子级
      * */
     const handTooltip = () => {
+        return false; // 不要tooltip样式
+
         // 第一层,长度为1,且没有父级,,子级也没有
-        if (
+        /*if (
             level === 1 &&
             list.length === 1 &&
             list[0]._paraui_menu_first &&
@@ -312,7 +316,7 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
         ) {
             return true;
         }
-        return false;
+        return false;*/
     };
 
     /**
@@ -529,7 +533,7 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
                             >
                                 {handIcon(item.icon)}
                                 <div className="menu-item-content">
-                                    <span className={'menu-item-label'}>{item.label}</span>
+                                    <span className={'menu-item-label'}><AutoTips>{item.label}</AutoTips></span>
                                     {handBadge(item)}
                                 </div>
                                 <span className="menu-item-arrow">{handArrow(item.children, item)}</span>

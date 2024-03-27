@@ -90,7 +90,7 @@
             & > .menu-item-content {
               font-size: 14px;
               width: 100%;
-              $NA4-space: nowrap;
+              white-space: nowrap;
               font-weight: 400;
               display: flex;
               align-items: center;
@@ -199,7 +199,7 @@
     align-items: center;
     width: 100%;
     padding-bottom: 16px;
-    $NA4-space: nowrap;
+    white-space: nowrap;
     height: 48px;
     padding-left: 16px;
 
@@ -480,10 +480,16 @@
           font-size: 14px;
           width: 100%;
           font-weight: 400;
-          $NA4-space: nowrap;
+          white-space: nowrap;
           overflow: hidden;
           display: flex;
           align-items: center;
+
+          & > .menu-item-label {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+          }
 
           & > .menu-item-badge {
             height: 16px;
