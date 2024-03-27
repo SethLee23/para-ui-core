@@ -1,3 +1,8 @@
+## 版本: 4.0.8
+    para-ui/core@4.0.8 发布
+        【分体按钮-SplitButton】修复样式问题
+        【组合选择器-ComboSelect】修复样式问题
+
 ## 版本: 4.0.7
     para-ui/core@4.0.7 发布
         【周期选择器-CycleSelector】修复选择年，不显示年份，改变第几个星期算法
