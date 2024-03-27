@@ -492,6 +492,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         onVisibleChange={clickHideFilter}
                         overlayClassName={str}
                         getPopupContainer={getPopupContainer ? getPopupContainer : () => document.body}
+                        maxWidth={headCell.filterMaxWidth}
                     >
                         <div className={handCellClass(headCell)}>
                             <div className="table-header-title">

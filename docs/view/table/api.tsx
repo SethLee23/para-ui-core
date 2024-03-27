@@ -430,6 +430,11 @@ export const apiHeadData: RowsData = [
             '    }) => ReactNode'
     },
     {
+        name: 'filterMaxWidth',
+        desc: '过滤浮层最大宽度',
+        type: 'string | number'
+    },
+    {
         name: 'enums',
         desc: '枚举',
         type: 'any[]'

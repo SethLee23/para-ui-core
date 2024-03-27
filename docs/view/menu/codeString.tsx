@@ -11,7 +11,7 @@ const [expansion, setExpansion] = useState<boolean>(true);
 const [menuId, setMenuId] = useState<string>('');
 const menu: any = [
         {
-            label: "默认跳转",
+            label: "默认跳转默认跳转默认跳转",
             type: "redirect",
             path: "/",
             icon: <Application />,
@@ -25,14 +25,14 @@ const menu: any = [
             badge: 10,
             children: [
                 {
-                    label: "审计1",
+                    label: "审计1审计1审计1审计1审计1",
                     type: "router",
                     path: "/audit1",
                     //icon: <Application/>,
                     badge: 99,
                     children: [
                         {
-                            label: "审计1-1",
+                            label: "审计1-1审计1-1审计1-1审计1-1",
                             type: "router",
                             path: "/audit11"
                         },
