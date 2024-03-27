@@ -1,3 +1,7 @@
+## 版本: 4.0.9
+    para-ui/core@4.0.8 发布
+        【confirmLocale】支持国际化语言传入
+
 ## 版本: 4.0.8
     para-ui/core@4.0.8 发布
         【分体按钮-SplitButton】修复样式问题
