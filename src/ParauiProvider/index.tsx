@@ -36,7 +36,7 @@ export const ParauiProvider = (props: Props) => {
         const lang = props.language || GetLanguage();
         const locale = props.locale || {};
         const i18nData = locale[lang] || {};
-        changeConfirmLocale?.(i18nData);
+        changeConfirmLocale?.(i18nData, lang);
     }, [props.language, props.locale]);
 
     return (

@@ -1,5 +1,9 @@
+## 版本: 4.0.10
+    para-ui/core@4.0.10 发布
+        【ParauiProvider】修复confirm国际化问题
+
 ## 版本: 4.0.9
-    para-ui/core@4.0.8 发布
+    para-ui/core@4.0.9 发布
         【confirmLocale】支持国际化语言传入
 
 ## 版本: 4.0.8

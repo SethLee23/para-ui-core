@@ -32,7 +32,7 @@ function App(props: IProps) {
     // 路由路径
     const [router, setRouter] = React.useState<string>(window.location.hash.split('#')[1] || '');
     const [localeUI] = React.useState({
-        /*zh: {
+        zh: {
             Pagination: {
                 total: '共{total}条',
                 barPage: '条/页',
@@ -66,7 +66,7 @@ function App(props: IProps) {
                 ok: '确定',
             },
             Confirm: {
-                cancel: '取消',
+                cancel: '取消1',
                 ok: '确定',
             },
             PopConfirm: {
@@ -191,8 +191,8 @@ function App(props: IProps) {
                 ok: 'Ok',
             },
             Confirm: {
-                cancel: 'Cancel',
-                ok: 'Ok',
+                cancel: 'Cancel1',
+                ok: 'Ok1',
             },
             PopConfirm: {
                 cancel: 'Cancel',
@@ -277,7 +277,7 @@ function App(props: IProps) {
                 minValue:'The minimum value is {val}',
                 maxValue:'The maximum value is {val}',
             }
-        }*/
+        }
     })
 
     // 存储所选语言
