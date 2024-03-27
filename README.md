@@ -1,5 +1,7 @@
 ## 版本: 4.0.8
     para-ui/core@4.0.8 发布
+        【分体按钮-SplitButton】修复样式问题
+        【组合选择器-ComboSelect】修复样式问题
         【菜单-Menu】增加菜单内容超出...
         【分页-Pagination】分页国际化文案修改
         【表格-Table】表格增加自定义浮层宽度设置
