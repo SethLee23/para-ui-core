@@ -1,6 +1,6 @@
 export default {
     total: 'Total {total}',
-    barPage: ' / page',
+    barPage: ' / Page',
     prevPage: 'Prev',
     nextPage: 'Next',
     jumpTo: 'Go to',
