@@ -1,3 +1,7 @@
+## 版本: 4.0.11
+    para-ui/core@4.0.11 发布
+        【描述文本+描述列表-Descriptions】增加右边距参数设置，设置行高保证文字对齐
+
 ## 版本: 4.0.10
     para-ui/core@4.0.10 发布
         【ParauiProvider】修复confirm国际化问题
