@@ -14,6 +14,7 @@ import useGlobalProps from '../Hooks/useGlobalProps';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import './index.scss';
+import {pixelReplacement} from "../Utils";
 
 export interface DescriptionsListProps {
     /** 标题 */
@@ -31,6 +32,8 @@ export interface DescriptionsProps {
     className?: string;
     /** style */
     style?: React.CSSProperties;
+    /** 横向padding设置 */
+    paddingRight?: number | string;
     /** 布局 */
     layout?: 'horizontal' | 'vertical';
     /** 是否展示边框 */
@@ -73,6 +76,7 @@ const Descriptions: FunctionComponent<DescriptionsProps> = (props: DescriptionsP
     const {
         className,
         style,
+        paddingRight = 40,
         layout = 'horizontal',
         border,
         title,
@@ -143,7 +147,7 @@ const Descriptions: FunctionComponent<DescriptionsProps> = (props: DescriptionsP
                                         </>
                                     ) : (
                                         <td colSpan={itemChild.column || 1}>
-                                            <div className={'item-container'}>
+                                            <div className={'item-container'} style={{paddingRight: pixelReplacement(paddingRight)}}>
                                                 <span className={'title'}><AutoTips>{itemChild.label}</AutoTips>:</span>
                                                 <span
                                                     className={'content'}><AutoTips>{itemChild.content}</AutoTips></span>

@@ -33,4 +33,11 @@ export const getDateYYYYMMddHHMM = (str: string): DateYYYYMMddHHMM => {
     }
 }
 
-export default {getDateYYYYMMddHHMM}
+export const pixelReplacement = (str: number | string): string => {
+    if (typeof str === 'number') {
+        return str + 'px';
+    }
+    return str;
+}
+
+export default {getDateYYYYMMddHHMM, pixelReplacement}
