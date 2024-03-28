@@ -394,8 +394,18 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
 
     // 改变结束次数
     const changeLimitNum = (event: React.ChangeEvent<HTMLInputElement>) => {
-        valueCom.limitNum = Number(event.target.value) < 1 ? 1 : Number(event.target.value);
+        const val = event.target.value !== '' ? parseInt(event.target.value.toString()) : '';
+        valueCom.limitNum = event.target.value as any;
         setValueCom({...valueCom});
+    }
+
+    // 失焦次数
+    const blurLimitNum = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const val = event.target.value !== '' ? parseInt(event.target.value.toString()) : 0;
+        if (val <= 0) {
+            valueCom.limitNum = 1;
+            setValueCom({...valueCom});
+        }
     }
 
     const changeSelectVal = (name: keyof CycleSelectorValueProps) => (val: any) => {
@@ -433,7 +443,6 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
             delete json[index.toString()];
         } else {
             json[index.toString()] = true;
-            ``
         }
         valueCom.executionDay = Object.keys(json).join(',');
         constData.current.valueCom = {...valueCom};
@@ -547,6 +556,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                                         placeholder={intl('placeholder')}
                                         value={valueCom.limitNum}
                                         onChange={changeLimitNum}
+                                        onBlur={blurLimitNum}
                                         rightIcon={intl('next')}
                                     />
                                 )
