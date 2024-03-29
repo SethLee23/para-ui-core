@@ -10,7 +10,7 @@ build:
     - git config --global user.name  "${USER_NAME}"
     - echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc  # 将配置的NPM_TOKEN写入.npmrc文件
     - echo "unsafe-perm = true" >> ~/.npmrc  #由于ci里面用root账号发布，需要加这个
-    - npm install
+    - npm install --legacy-peer-deps
     - npm run build
     - cd dist
     - npm publish --access public
