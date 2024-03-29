@@ -1,27 +1,13 @@
-/**
-* @author Hanz
-* @date 2022/5/30 上午10:39
-* @description
-*/
-
-.#{$prefixCls}-tabs-small > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab {
-  padding: 8px 0;
-  font-size: $small;
-}
-
-.#{$prefixCls}-tabs-large > .#{$rcPrefixCls}-tabs-nav .#{$rcPrefixCls}-tabs-tab {
-  padding: 16px 0;
-  font-size: $medium;
-}
-
-.#{$prefixCls}-tabs-card.#{$prefixCls}-tabs-small
-  > .#{$rcPrefixCls}-tabs-nav
-  .#{$rcPrefixCls}-tabs-tab {
-  padding: 6px 16px;
-}
-
-.#{$prefixCls}-tabs-card.#{$prefixCls}-tabs-large
-  > .#{$rcPrefixCls}-tabs-nav
-  .#{$rcPrefixCls}-tabs-tab {
-  padding: 7px 16px 6px;
+.#{$prefixCls}-tabs.#{$prefixCls}-tabs-track {
+    &.#{$prefixCls}-tabs-medium {
+        .#{$rcPrefixCls}-tabs-nav {
+            height: 32px;
+            .#{$rcPrefixCls}-tabs-tab {
+                height: 24px;
+            }
+            .#{$rcPrefixCls}-tabs-nav-operations {
+                height: 100%;
+            }
+        }
+    }
 }
