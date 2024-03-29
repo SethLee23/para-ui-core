@@ -19,6 +19,13 @@
     pointer-events: none;
   }
 
+  .message-no-close{
+    .msg-text{
+      max-width: 384px;
+      margin-right: 0;
+    }
+  }
+
 
   .msg-item {
   }
@@ -35,7 +42,7 @@
   }
   .msg-text {
     display: inline-block;
-    width: 352px;
+    max-width: 352px;
     word-wrap: break-word;
     margin-right: 32px;
     margin-left: 24px;

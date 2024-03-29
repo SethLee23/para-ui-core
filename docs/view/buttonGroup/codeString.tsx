@@ -1,5 +1,5 @@
 export const iconBtnGroup = `import ButtonGroup from "@para-ui/core/ButtonGroup";
-import Search from "@para-ui/icons/Search";
+import SearchIcon from "@para-ui/icons/Search";
 import Off from "@para-ui/icons/Off";
 import Delete from "@para-ui/icons/Delete";
 
@@ -12,7 +12,7 @@ return (
     <ButtonGroup
       showToolTip={true}
       data={[
-        { icon: <Search />, text: "搜索" },
+        { icon: <SearchIcon />, text: "搜索" },
         { icon: <Off />, text: "退出" },
         { icon: <Delete />, text: "删除" },
       ]}
@@ -22,7 +22,7 @@ return (
 );
 `
 export const btnGroupSize = `import ButtonGroup from "@para-ui/core/ButtonGroup";
-import Search from "@para-ui/icons/Search";
+import SearchIcon from "@para-ui/icons/Search";
 import Off from "@para-ui/icons/Off";
 import Delete from "@para-ui/icons/Delete";
 
@@ -36,7 +36,7 @@ return (
     <ButtonGroup
       showToolTip={true}
       data={[
-        { icon: <Search />, text: "搜索" },
+        { icon: <SearchIcon />, text: "搜索" },
         { icon: <Off />, text: "退出" },
         { icon: <Delete />, text: "删除" },
       ]}
@@ -45,7 +45,7 @@ return (
     <ButtonGroup
       showToolTip={true}
       data={[
-        { icon: <Search />, text: "搜索", size: "medium" },
+        { icon: <SearchIcon />, text: "搜索", size: "medium" },
         { icon: <Off />, text: "退出", size: "medium" },
         { icon: <Delete />, text: "删除", size: "medium" },
       ]}
@@ -56,7 +56,7 @@ return (
 );
 `
 export const splitBtnGroup = `import ButtonGroup from "@para-ui/core/ButtonGroup";
-import Search from "@para-ui/icons/Search";
+import SearchIcon from "@para-ui/icons/Search";
 import Off from "@para-ui/icons/Off";
 import Delete from "@para-ui/icons/Delete";
 
@@ -66,7 +66,7 @@ return (
       mode={"iconSplit"}
       showToolTip={true}
       data={[
-        { icon: <Search />, text: "搜索" },
+        { icon: <SearchIcon />, text: "搜索" },
         { icon: <Off />, text: "退出" },
         { icon: <Delete />, text: "删除" },
       ]}
@@ -75,7 +75,7 @@ return (
 );
 `
 export const textBtnGroup = `import ButtonGroup from "@para-ui/core/ButtonGroup";
-import Search from "@para-ui/icons/Search";
+import SearchIcon from "@para-ui/icons/Search";
 import Off from "@para-ui/icons/Off";
 import Delete from "@para-ui/icons/Delete";
 
@@ -84,7 +84,7 @@ return (
     <ButtonGroup
       mode={"text"}
       data={[
-        { icon: <Search />, text: "搜索" },
+        { icon: <SearchIcon />, text: "搜索" },
         { icon: <Off />, text: "退出" },
         { icon: <Delete />, text: "删除" },
       ]}
@@ -93,7 +93,7 @@ return (
 );
 `
 export const disabledGroup = `import ButtonGroup from "@para-ui/core/ButtonGroup";
-import Search from "@para-ui/icons/Search";
+import SearchIcon from "@para-ui/icons/Search";
 import Off from "@para-ui/icons/Off";
 import Delete from "@para-ui/icons/Delete";
 
@@ -102,7 +102,7 @@ return (
     <ButtonGroup
       disabled
       data={[
-        { icon: <Search />, text: "搜索" },
+        { icon: <SearchIcon />, text: "搜索" },
         { icon: <Off />, text: "退出" },
         { icon: <Delete />, text: "删除" },
       ]}

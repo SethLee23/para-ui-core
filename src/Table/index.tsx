@@ -242,9 +242,12 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             handSize(size);
         } else {
             if (containerRef && containerRef.current) {
-                let height: number = containerRef.current.clientHeight - 50;
+                let height: number = containerRef.current.clientHeight - 48;
                 if (props.loadMore) height -= lineHeight;
-                const num: number = Math.floor(height / lineHeight);
+                let num: number = Math.floor(height / lineHeight);
+                /*// 取余大于0.5，加一条
+                const numRemainder = height % lineHeight / lineHeight;
+                if (numRemainder > 0.5) num += 1;*/
                 const columnsNUmber: number = num < 1 ? size : num;
                 if (sizeArr.indexOf(columnsNUmber) === -1) {
                     sizeArr.unshift(columnsNUmber);
@@ -804,8 +807,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     const itemWidth = getStringInNumber(handW);
                     item.paraui_right_width = rightOps;
                     rightOps += itemWidth;
-                    // 最后一个
-                    if (i === rightArr.length - 1) {
+                    // 第一个
+                    if (i === 0) {
                         item.paraui_fixed_right_first = true;
                     } else {
                         item.paraui_fixed_right_first = false;
@@ -1376,8 +1379,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         rowData,
         checkJson,
         disabledJson,
-        totalDataJson,
-        rowData
+        totalDataJson
     ]);
 
     // 表格内容滚动

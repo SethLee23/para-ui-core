@@ -5,12 +5,13 @@
  */
 export const basicMenu = `
 import Menu from '@para-ui/core/Menu';
+import EditOutline from "@para-ui/icons/EditOutline";
 
 const [expansion, setExpansion] = useState<boolean>(true);
 const [menuId, setMenuId] = useState<string>('');
 const menu: any = [
         {
-            label: "默认跳转",
+            label: "默认跳转默认跳转默认跳转",
             type: "redirect",
             path: "/",
             icon: <Application />,
@@ -24,21 +25,21 @@ const menu: any = [
             badge: 10,
             children: [
                 {
-                    label: "审计1",
+                    label: "审计1审计1审计1审计1审计1",
                     type: "router",
                     path: "/audit1",
                     //icon: <Application/>,
                     badge: 99,
                     children: [
                         {
-                            label: "审计1-1",
+                            label: "审计1-1审计1-1审计1-1审计1-1",
                             type: "router",
-                            path: "/audit11",
+                            path: "/audit11"
                         },
                         {
                             label: "审计1-2",
                             type: "router",
-                            path: "/audit12",
+                            path: "/audit12"
                         }
                     ]
                 }
@@ -57,35 +58,35 @@ const menu: any = [
                         {
                             label: "按钮1-1",
                             type: "router",
-                            path: "/button11",
+                            path: "/button11"
 
                         },
                         {
                             label: "按钮1-2",
                             type: "router",
-                            path: "/button12",
+                            path: "/button12"
                         },
                         {
                             label: "按钮1-3",
                             type: "router",
-                            path: "/button13",
+                            path: "/button13"
                         },
                         {
                             label: "按钮1-4",
                             type: "router",
-                            path: "/button14",
+                            path: "/button14"
                         },
                         {
                             label: "按钮1-5",
                             type: "router",
-                            path: "/button15",
+                            path: "/button15"
                         }
                     ]
                 },
                 {
                     label: "按钮2",
                     type: "router",
-                    path: "/button2",
+                    path: "/button2"
                 }
             ]
         },
@@ -164,9 +165,9 @@ const menu: any = [
                                     label: "菜单3-3-1",
                                     type: "router",
                                     path: "/caidan332"
-                                },
+                                }
                             ]
-                        },
+                        }
                     ]
                 },
                 {
@@ -216,18 +217,18 @@ const menu: any = [
                     type: "router",
                     path: "/caidan11",
                     icon: "Application"
-                },
+                }
             ]
-        },
-    ]
+        }
+    ];
 
 const clickExpansion = (bol: boolean) => {
     setExpansion(bol);
-}
+};
 
 const clickMenu = (item: any) => {
     setMenuId(item.path);
-}
+};
 
 return(
     <>
@@ -241,7 +242,11 @@ return(
             </div>
         }}
         menuListProps={{
-            list: menu
+            list: menu,
+            jumpIcon: <EditOutline />,
+            onClickJump: (item)=>{
+                console.log(item)
+            }
         }}
         footerExpansionProps={{
             version: 'V1.0.0'
@@ -262,7 +267,11 @@ return(
             </div>
         }}
         menuListProps={{
-            list: menu
+            list: menu,
+            jumpIcon: <EditOutline />,
+             onClickJump: (item)=>{
+                console.log(item)
+            }
         }}
         footerExpansionProps={{
             version: 'V1.0.0'
@@ -274,7 +283,7 @@ return(
     />
 </div>
 </>
-)
+);
 
 //<style>
 // .paraui-menu-demo {

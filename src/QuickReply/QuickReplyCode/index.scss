@@ -1,0 +1,122 @@
+@import "../../Styles/theme";
+
+.#{$prefixCls}-quick-reply-code {
+  box-shadow: $boxShadow;
+  border-radius: $radius;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  background-color: $NA4;
+
+  & > .quick-reply-code-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 34px;
+    border-bottom: 1px solid $NA1;
+  }
+
+  & > .quick-reply-code-bottom {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    padding: 4px 0;
+
+    & > .quick-reply-code-bottom-scroll {
+      overflow: auto;
+      width: 100%;
+
+      & > .list-empty {
+        text-align: center;
+      }
+
+      & > .info-item {
+        display: flex;
+        height: 30px;
+        align-items: center;
+        padding: 0 10px;
+        cursor: pointer;
+
+        &:hover {
+          background-color: $NA3;
+        }
+
+        & > .info-item-checkbox {
+          margin-right: 10px;
+        }
+
+        & > .label-box {
+          flex: 1;
+          overflow: hidden;
+          margin-right: 10px;
+          line-height: 30px;
+          font-size: 14px;
+          color: $NT1;
+        }
+
+        & > svg {
+          color: $NT2;
+
+          &:hover {
+            color: $NPT8;
+          }
+        }
+      }
+    }
+  }
+
+  & > .edit-box {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: $NA4;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+
+    & > .text-input {
+      flex: 1;
+
+      & > .text-field-content {
+        height: 100%;
+
+        textarea {
+          height: 100%;
+        }
+      }
+    }
+
+    & > .edit-footer {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+
+      & > button:first-child {
+        margin-right: 12px;
+      }
+    }
+  }
+
+  &.#{$prefixCls}-quick-reply-code-line {
+    & > .quick-reply-code-top {
+      & > .sort-del-box {
+        & > .del-btn {
+          position: relative;
+
+          &:after {
+            content: "";
+            position: absolute;
+            left: -10px;
+            top: 10px;
+            width: 1px;
+            height: 12px;
+            background-color: $NPT2;
+          }
+        }
+      }
+    }
+  }
+}

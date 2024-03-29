@@ -121,6 +121,7 @@ const webpackDevConfig = {
     hot: true,
     open: true,
   },
+  target: ["es5", "web"],
 };
 
 module.exports = merge(baseConfig, webpackDevConfig);

@@ -3,7 +3,7 @@
  * @date 2022/11/7 10:32 AM
  * @description 多值框组件接口定义
  */
-import { ReactNode } from 'react';
+import {ReactNode} from 'react';
 import {
     TextFieldProps,
     SelectProps,
@@ -14,6 +14,7 @@ import {
     DatePickerProps
 } from '@para-ui/core';
 import {LabelProps} from "../Label";
+import {TooltipProps} from "../Tooltip";
 
 /**组件类型：输入框，下拉框，开关，数字输入框，国际化输入框，日期框，时间选择框，组合选择器,自定义组件*/
 export type IInputType =
@@ -47,6 +48,8 @@ export type IConfig = {
     style?: React.CSSProperties;
     /** 标题样式 */
     labelProps?: LabelProps;
+    /** 组件其他样式,返回每个组件的样式 */
+    otherProps?: (rowIndex: number, name: string, valueList?: IValueList) => any;
     /** 其他*/
     [name: string]: any;
 } & (
@@ -57,7 +60,7 @@ export type IConfig = {
     | InputLangProps
     | ComboSelectProps
     | DatePickerProps
-);
+    );
 
 /** value集合*/
 export interface IValueList {
@@ -168,6 +171,10 @@ export interface IMultiValueProps {
      * 禁用新增标识
      */
     disabledAdd?: boolean;
+    /**
+     * 禁用提示
+     */
+    disabledAddTooltip?: TooltipProps;
     /**
      * 列之间icon
      * */

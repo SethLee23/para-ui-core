@@ -1,0 +1,119 @@
+/**
+* @author linhd
+* @date 2023/11/9 14:21
+* @description 样式
+*/
+@import "../Styles/theme";
+
+.#{$prefixCls}-descriptions {
+  .#{$prefixCls}-title {
+    margin-bottom: 20px;
+  }
+
+  .table-box {
+    display: inline-flex;
+
+    & > table {
+      table-layout: fixed;
+      width: 100%;
+
+      & > tbody {
+        & > tr {
+          text-align: left;
+
+          th, .title {
+            color: $NT2;
+            font-size: $small;
+            font-weight: $normal;
+          }
+
+          td, .content {
+            color: $NT1;
+            font-size: $small;
+            font-weight: $normal;
+          }
+        }
+      }
+    }
+  }
+
+  .collapse-btn {
+    margin: 0;
+    height: 20px;
+    line-height: 20px;
+  }
+
+  // 边框
+  &.#{$prefixCls}-descriptions-border {
+    .table-box {
+      border: 1px solid $NA1;
+      overflow: hidden;
+      border-radius: $radius;
+
+      & > table {
+        border-collapse: collapse;
+
+        & > tbody {
+          & > tr {
+            border-bottom: 1px solid $NA1;
+
+            &:last-child {
+              border-bottom: none;
+            }
+
+            & > th {
+              background-color: $NA3;
+            }
+
+            & > th, & > td {
+              height: 40px;
+              border-right: 1px solid $NA1;
+              padding: 0 10px;
+
+              &:last-child {
+                border-right: none;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 横向
+  &.#{$prefixCls}-descriptions-horizontal {
+    .table-box {
+      & > table {
+        & > tbody {
+          & > tr {
+            & > td {
+              & > .item-container {
+                display: flex;
+                padding-bottom: 10px;
+
+                & > .title {
+                  display: flex;
+                  overflow: hidden;
+                  max-width: 50%;
+                  margin-right: 10px;
+                  line-height: 20px;
+                }
+
+                & > .content {
+                  flex: 1;
+                  overflow: hidden;
+                  line-height: 20px;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 纵向
+  &.#{$prefixCls}-descriptions-vertical {
+
+  }
+}

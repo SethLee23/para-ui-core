@@ -73,7 +73,7 @@
       width: 100%;
       flex: auto;
       flex-wrap: wrap;
-      padding: 4px 30px 0 0;
+      padding: 3px 30px 0 0;
       //单选
       &-single.comboselect-overflow {
         height: 30px;
@@ -98,14 +98,14 @@
         .comboselect-item {
           display: inline-flex;
           align-items: center;
-          padding: 0 12px;
-          height: 22px;
-          margin: 0 8px 4px 0;
+          padding: 0 10px;
+          height: 24px;
+          margin: 0 4px 3px 0;
           max-width: 100%;
           color: $NT1;
-          line-height: 22px;
+          line-height: 24px;
           background-color: $NA2;
-          border-radius: 4px;
+          border-radius: 2px;
           user-select: none;
           transition: 0.3s;
           cursor: default;
@@ -154,11 +154,14 @@
 
   &-focused {
     .comboselect-wrapper {
-      border-color: $NPT8;
+      border-color: $NP1;
 
       .comboselect-arrow {
         transform: rotate(180deg);
-        color: $NPT8;
+        color: $NP1;
+        svg{
+          color: $NP1;
+        }
       }
     }
   }
@@ -167,7 +170,7 @@
     cursor: not-allowed;
 
     .comboselect-wrapper {
-      background-color: $NA2;
+      background-color: $NA3;
       border-color: $NA1;
       pointer-events: none;
     }
@@ -279,7 +282,6 @@
         display: flex;
         align-items: center;
         height: 40px;
-        padding: 0 10px;
         border-bottom: 1px solid $NA2;
 
         &-icon {
@@ -298,6 +300,8 @@
 
           .text-field-content{
             border: unset;
+            height: unset;
+            border-radius: unset;
           }
           &::placeholder {
             color: $NT3;
@@ -350,6 +354,13 @@
       position: relative;
       color: initial;
       overflow: hidden;
+      padding: 4px 0;
+      &.show-search{
+        padding-top: 0;
+      }
+      &.mode-table{
+        padding-top: 0;
+      }
     }
     .dropdown-content{
       display: flex;
@@ -359,9 +370,8 @@
     .comboselect-search {
       display: flex;
       align-items: center;
-      height: 40px;
-      min-height: 40px;
-      padding: 0 10px;
+      height: 30px;
+      min-height: 30px;
       border-bottom: 1px solid $NA2;
 
       &-icon {
@@ -380,6 +390,8 @@
 
         .text-field-content{
           border: unset;
+          height: unset;
+          border-radius: unset;
         }
         &::placeholder {
           color: $NT3;
@@ -406,16 +418,16 @@
       flex: 1 1;
       overflow-y: auto;
       height: 100%;
-      padding-bottom: 20px;
+      padding-bottom: 2px;
 
       .#{$prefixCls}-table {
         box-shadow: none;
         .table-pagination{
-          height: 52px;
-          padding-right: 20px;
+          height: 38px;
+          padding-right: 10px;
         }
         .table-contain {
-          height: calc(100% - 52px);
+          height: calc(100% - 38px);
         }
       }
     }
@@ -424,7 +436,6 @@
       flex: 1 1;
       overflow-y: auto;
       height: 100%;
-      padding: 6px 7px;
 
       .#{$prefixCls}-tree-empty {
         height: 100%;
@@ -483,7 +494,6 @@
 
     //列表形式
     .comboselect-list {
-      padding: 8px 0;
 
       .#{$prefixCls}-tree-empty {
         padding: 50px 0 72px 0;
@@ -503,7 +513,7 @@
         .#{$prefixCls}-tree-node-content-wrapper {
           width: 100%;
           margin: 0;
-          padding: 6px 28px 6px 12px;
+          padding: 3px 28px 3px 12px;
 
           &:hover {
             background-color: $NA3;
@@ -514,7 +524,7 @@
         &-checkbox-checked {
           .#{$prefixCls}-tree-node-content-wrapper {
             position: relative;
-            color: $NPT8;
+            color: $NP1;
 
             &::after {
               position: absolute;
@@ -525,7 +535,8 @@
               top: 50%;
               background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAVCAYAAABR915hAAAABHNCSVQICAgIfAhkiAAAAPhJREFUSEu91TsKwkAQANBZ0drOIjaWIkTiCcSbaLHgbTxAFPUGHkFvEAh4hASs7BXH3WBC/tmv24TAJG8/M7ME/jRcGq8JfnYIJAj3zor8w01QwGNqvaG/sA6XUUQ4sxWziVgcTSgnrcFtqDW4C7UCi6DGYVE0g2f04d39UaCTZzJoArs0urIMWyLgKfTHGxVcFk3gOY2e7DnkLyq4CvpbcbGryOCqaHbGlR8IbLsOWshqGVwXrZSTCG4Cra3jNtwU2thA6nCA3i1/taW3jEr5tXauMp4HdNHOllmHm0A7YR6Qx02hQjAPmm7jyeCFXnhwLqpnWv7uCxqa4b8ke3ZZAAAAAElFTkSuQmCC');
               transform: translateY(-50%);
-              background-size: 15px 11px;
+              background-size: 15px 10px;
+              background-repeat: no-repeat;
               // width: 5px;
               // height: 10px;
               // transform: translateY(-50%) rotate(45deg);
@@ -564,29 +575,33 @@
 
     .comboselect-more-wrapper {
       width: 300px;
-      padding: 12px 0;
+      padding: 4px 0;
 
       .comboselect-more {
         &-title {
-          display: block;
-          padding: 0 12px;
-          margin-bottom: 5px;
+          display: flex;
+          align-items: center;
+          height: 30px;
+          padding: 0 10px;
           font-size: $smallest;
-          color: $NT2;
+          color: $NT3;
         }
 
         &-content {
           max-height: 300px;
-          padding: 0 12px;
           overflow-y: auto;
         }
 
         &-item {
           display: flex;
           align-items: center;
-          height: 36px;
+          height: 30px;
           font-size: $small;
           color: $NT1;
+          padding: 0 10px;
+          &:hover {
+            background-color: $NA3;
+          }
 
           &-text {
             display: inline-block;
@@ -598,12 +613,12 @@
             margin-left: auto;
 
             svg {
-              font-size: 20px;
-              color: $NT1;
+              font-size: 18px;
+              color: $NT2;
               cursor: pointer;
 
               &:hover {
-                color: $NPT8;
+                color: $NP1;
               }
             }
           }

@@ -72,6 +72,8 @@ export interface HeadDataProps {
         /** 组装 selectFilter 值 */
         setFilter: (selectFilter: { [name: string]: any[] }) => void;
     }) => ReactNode;
+    /** 过滤浮层最大宽度 */
+    filterMaxWidth?: string | number;
     /** 枚举 */
     enums?: FilterEnumsProps[];
     /** 是否显示字段 */

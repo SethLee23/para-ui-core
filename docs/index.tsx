@@ -1,5 +1,6 @@
 import 'react-app-polyfill/ie11';
 import 'core-js';
+import 'babel-polyfill'
 import React from 'react';
 import ReactDOM from 'react-dom';
 import { SnackSDK } from '@para-snack/core';
@@ -13,7 +14,7 @@ import './styles/index.scss';
 import Debugger from '@paraview/lib/debugger'; /* @dynamic end */
 
 /* @dynamic version */
-window.ParaWeb = {name:'@para-ui/core',version: '4.0.0-rc.1', env: 'dev', buildTime: '11/6/2023, 10:09:18 AM'}
+window.ParaWeb = {name:'@para-ui/core',version: '4.0.11', env: 'dev', buildTime: '3/28/2024, 4:55:48 PM'}
 /* @dynamic end */
 
 const init = async (debug: Array<string> = []) => {

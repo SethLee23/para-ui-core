@@ -39,6 +39,11 @@
   &.#{$prefixCls}-cascader-select-disabled {
     background-color: $NA3;
     cursor: not-allowed;
+
+    .select-label-text {
+      color: $NT2;
+    }
+
     &:hover {
       border: 1px solid $NA1;
     }
@@ -71,7 +76,7 @@
     padding: 0 10px;
     line-height: 30px;
     color: $NT1;
-    display: inline-block;
+    display: inline-gblock;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

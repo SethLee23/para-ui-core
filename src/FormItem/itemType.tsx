@@ -52,7 +52,7 @@ export interface ItemTypeProps extends FormItemProps {
  * form 表单操作项 类型
  */
 const ItemType: FC<ItemTypeProps> = (props) => {
-    const { itemType, error, placeholder, label, inputProps, name, rules, setValue, setError, backData, disabled, change } = props;
+    const { itemType, error, placeholder, label, inputProps, name, rules, setValue, setError, backData, disabled, change, isComponent } = props;
     const intl = useFormatMessage('FormItem', localeJson);
     const tipsStr = placeholder || `${label}`;
     /**
@@ -99,6 +99,7 @@ const ItemType: FC<ItemTypeProps> = (props) => {
      */
     const selectType = () => {
         if (
+            !isComponent &&
             itemType &&
             typeof itemType !== 'string' &&
             (!(itemType as any).name || (itemType as any).name === 'InputType')

@@ -4,5 +4,7 @@ export default {
     ok: 'Ok',
     fullPath: 'Full path',
     pleaseSelect: 'Please select',
-    selected: 'selected'
+    selected: 'selected',
+    searching: 'Searching',
+    more: 'More'
 };

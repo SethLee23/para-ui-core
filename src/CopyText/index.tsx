@@ -8,6 +8,7 @@ import Copy from '@para-ui/icons/Copy';
 import CheckS from '@para-ui/icons/CheckS';
 import TextField, { TextFieldProps } from '../TextField';
 import Label from '../Label';
+import AutoTips from '../AutoTips';
 import { $prefixCls } from '../GlobalContext/constant';
 import './index.scss';
 
@@ -41,7 +42,7 @@ interface ConstDataProps {
 }
 
 const CopyText: FunctionComponent<CopyTextProps> = (props: CopyTextProps) => {
-    const { type = 'text', label, textFieldProps, value, copyValue, copyIcon, timeout = 300, onCopy } = props;
+    const { type = 'text', label, textFieldProps, value, copyValue, copyIcon, timeout = 800, onCopy } = props;
     const [copySuccess, setCopySuccess] = useState<boolean>(false); // 复制状态
     const [valueCom, setValueCom] = useState<string>(''); // 显示值 input使用
     const constData = useRef<ConstDataProps>({});
@@ -121,7 +122,7 @@ const CopyText: FunctionComponent<CopyTextProps> = (props: CopyTextProps) => {
         return (
             <div className={'copy-text-text'}>
                 {label && <Label label={label} />}
-                {value && <span className={'content'}>{value}</span>}
+                {value && <span className={'content'}><AutoTips>{value}</AutoTips></span>}
                 {renderCopy()}
             </div>
         );

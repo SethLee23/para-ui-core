@@ -37,9 +37,11 @@ const FormItem = (props: IFormItem) => {
         isFixed,
         selected,
         text,
+        otherProps,
         ...rest
     } = formItemProps || {};
-    const disabled = typeof isDisabled === 'function' ? isDisabled(rowIndex, name, valueList as any) : isDisabled;
+    const disabled = typeof isDisabled === 'function' ? isDisabled(rowIndex, name, valueList) : isDisabled;
+    const otherPropsCom = otherProps && otherProps(rowIndex, name, valueList);
     const getComponent = () => {
         switch (inputType) {
             case 'TextField':
@@ -86,6 +88,21 @@ const FormItem = (props: IFormItem) => {
      * @param {*} ReactNode
      */
     const getTextField = (): ReactNode => {
+        const selectList = typeof list === 'function' ? list && list(rowIndex, id, name, valueList) : list || [];
+        const mergedProps =  {...otherPropsCom}
+
+        if (selectList.length > 0 && mergedProps.fetchSuggestions === undefined) {
+            mergedProps.fetchSuggestions = (value: string, cb: Function) => {
+                if (selectList.length > 0) {
+                    cb(selectList.filter((item: any) => {
+                        const label = item?.label || item?.value || item
+                        if(typeof label === 'string') return label.toLowerCase().indexOf(value.toLowerCase()) > -1
+                        return false
+                    }))
+                } else cb([])
+            }
+        }
+
         return (
             <TextField
                 {...(rest as TextFieldProps)}
@@ -93,6 +110,10 @@ const FormItem = (props: IFormItem) => {
                 label=""
                 disabled={disabled}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => inputChange(e.target.value)}
+                onSelect={(value) => {
+                    inputChange(value?.value || value)
+                }}
+                {...mergedProps}
             />
         );
     };
@@ -111,6 +132,7 @@ const FormItem = (props: IFormItem) => {
                 disabled={disabled}
                 onChange={(value: string) => inputChange(value)}
                 getPopupContainer={() => document.body}
+                {...otherPropsCom}
             />
         );
     };
@@ -134,6 +156,7 @@ const FormItem = (props: IFormItem) => {
                         label={''}
                         labelPlacement={'start'}
                         onChange={(checked: boolean) => inputChange(checked)}
+                        {...otherPropsCom}
                     />
                 </div>
             </div>
@@ -151,6 +174,7 @@ const FormItem = (props: IFormItem) => {
                 label=""
                 disabled={disabled}
                 onChange={(value: string) => inputChange(value)}
+                {...otherPropsCom}
             />
         );
     };
@@ -165,6 +189,7 @@ const FormItem = (props: IFormItem) => {
                 required={false}
                 label=""
                 onChange={(value: { [name: string]: string }) => inputChange(value)}
+                {...otherPropsCom}
             />
         );
     };
@@ -181,6 +206,7 @@ const FormItem = (props: IFormItem) => {
                 disabled={disabled}
                 onChange={onDatePickerChange}
                 getPopupContainer={() => document.body}
+                {...otherPropsCom}
             />
         );
     };
@@ -196,6 +222,7 @@ const FormItem = (props: IFormItem) => {
                 label=""
                 disabled={disabled}
                 onChange={(options: any) => inputChange(options)}
+                {...otherPropsCom}
             />
         );
     };

@@ -15,6 +15,13 @@
     background-color: $NA4;
     box-shadow: $boxShadow;
     border-radius: 8px;
+    border: 1px solid $ND3;
+  }
+
+  &.#{$rcPrefixCls}-tooltip-hidden {
+    &.#{$prefixCls}-tooltip {
+      border: none;
+    }
   }
 
   &.#{$prefixCls}-tooltip .#{$rcPrefixCls}-tooltip-inner {

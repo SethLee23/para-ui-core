@@ -4,6 +4,9 @@ export * from './AutoBox';
 export { default as AutoTips } from './AutoTips';
 export * from './AutoTips';
 
+export { default as Badge } from './Badge';
+export * from './Badge';
+
 export { default as Breadcrumbs } from './Breadcrumbs';
 export * from './Breadcrumbs';
 
@@ -46,8 +49,14 @@ export * from './Container';
 export { default as CopyText } from './CopyText';
 export * from './CopyText';
 
+export { default as CycleSelector } from './CycleSelector';
+export * from './CycleSelector';
+
 export { default as DatePicker } from './DatePicker';
 export * from './DatePicker';
+
+export { default as Descriptions } from './Descriptions';
+export * from './Descriptions';
 
 export { default as Desktop } from './Desktop';
 export * from './Desktop';
@@ -136,8 +145,14 @@ export * from './Popover';
 export { default as Progress } from './Progress';
 export * from './Progress';
 
+export { default as Prompt } from './Prompt';
+export * from './Prompt';
+
 export { default as Querying } from './Querying';
 export * from './Querying';
+
+export { default as QuickReply } from './QuickReply';
+export * from './QuickReply';
 
 export { default as Radio } from './Radio';
 export * from './Radio';
@@ -214,5 +229,9 @@ export * from './Tree';
 export { default as Upload } from './Upload';
 export * from './Upload';
 
+export { default as Utils } from './Utils';
+export * from './Utils';
+
 export { default as locale } from './locale';
 export * from './locale';
+

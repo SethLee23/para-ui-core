@@ -27,7 +27,7 @@
 
 @mixin disableBtn {
   &[disabled] {
-    color: $NT1;
+    color: $NT2;
     background-color: $NA3;
     border: 1px solid $NA1;
     // cursor: default;
@@ -111,9 +111,10 @@
 
   &-contained {
     @include btn-contained;
-
+    border: 1px solid $NP1;
     &:hover {
       background-color: $NPT8;
+      border: 1px solid rgba(255, 255, 255, 0);
     }
 
     &.#{$prefixCls}-button-link-disabled {
@@ -124,9 +125,11 @@
 
     &.#{$prefixCls}-button-dangerous {
       background-color: $NG1;
+      border: 1px solid $NG1;
 
       &:hover {
         background-color: $NGT8;
+        border: 1px solid rgba(255, 255, 255, 0);
       }
     }
   }
@@ -174,7 +177,7 @@
     }
 
     &[disabled] {
-      color: $NT1;
+      color: $NT2;
       background-color: transparent;
       border: none;
       // pointer-events: none;
@@ -298,7 +301,7 @@
 
     &.#{$prefixCls}-button-link-disabled {
       pointer-events: none;
-      color: $NT1;
+      color: $NT2;
 
       &:hover {
         background-color: transparent;
@@ -408,10 +411,10 @@
 
     ul {
       .split-li {
-        padding: 8px 10px;
+        padding: 5px 10px;
         color: $NT1;
         font-size: $small;
-        line-height: 1;
+        line-height: 20px;
         cursor: pointer;
         transition: background-color .3s, color .3s;
         white-space: nowrap;

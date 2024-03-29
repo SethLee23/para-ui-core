@@ -7,6 +7,31 @@ export const basicTransfer = `
 import Transfer,{IItemDataProps} from "@para-ui/icons/Transfer";
 
 const mockData: IItemDataProps[] = [];
+for (let i = 0; i < 18; i++) {
+    mockData.push({
+        key: i.toString(),
+        name: \`content\${i + 1}\`,
+        disabled: i === 1
+    });
+}
+
+return(
+    <>
+        <Transfer
+            data={mockData}
+            value={val}
+            onChange={(val) => {
+                console.log(val)
+            }}
+        />
+    </>
+)
+`;
+
+export const singleTransfer = `
+import Transfer,{IItemDataProps} from "@para-ui/icons/Transfer";
+
+const mockData: IItemDataProps[] = [];
 for (let i = 0; i < 4; i++) {
     mockData.push({
         key: i.toString(),
@@ -19,6 +44,7 @@ return(
     <>
         <Transfer
             data={mockData}
+            multiple={false}
             value={val}
             onChange={(val) => {
                 console.log(val)

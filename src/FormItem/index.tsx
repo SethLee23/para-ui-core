@@ -172,6 +172,10 @@ export interface FormItemProps {
      * 会被backData，回填数据替换
      */
     defaultValue?: any;
+    /**
+     * 是否是paraui表单组件
+     * */
+    isComponent?: boolean;
 }
 
 /**

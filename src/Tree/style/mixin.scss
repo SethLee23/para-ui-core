@@ -28,20 +28,6 @@
       border-color: $NP1;
     }
 
-    &-checked::after {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 1px solid $NP1;
-      border-radius: 2px;
-      visibility: hidden;
-      animation: treeCheckboxEffect 0.36s ease-in-out;
-      animation-fill-mode: backwards;
-      content: '';
-      box-sizing: border-box;
-    }
 
     &:hover::after,
     .#{$checkbox-prefix-cls}-wrapper:hover &::after {
@@ -53,11 +39,12 @@
       top: 0;
       left: 0;
       display: block;
+      margin-top: 2px;
       width: 14px;
       height: 14px;
       direction: ltr;
       background-color: $NA4;
-      border: 1px solid #d9d9d9;
+      border: 1px solid $NA1;
       border-radius: 2px;
       border-collapse: separate;
       transition: all 0.3s;
@@ -124,9 +111,10 @@
     cursor: not-allowed;
     border-color: $NA1;
 
+
     &.#{$checkbox-prefix-cls}-checked {
       .#{$checkbox-inner-prefix-cls}  {
-        background-color: $NA2;
+        background-color: $NA1;
         border: none !important;
       }
       &:hover {
@@ -167,6 +155,9 @@
       visibility: hidden;
     }
   }
+  .#{$checkbox-prefix-cls}-disabled + .paraui-v4-tree-node-content-wrapper {
+    color: $NT3 !important;
+  }
 
   .#{$checkbox-prefix-cls}-wrapper {
     @include reset-component;
@@ -184,10 +175,6 @@
     }
   }
 
-  .#{$checkbox-prefix-cls} + span {
-    padding-right: 8px;
-    padding-left: 8px;
-  }
 
   .#{$checkbox-prefix-cls}-group {
     @include reset-component;
@@ -239,7 +226,6 @@
   .#{$tree-prefix-cls}-switcher-icon,
   .#{$select-tree-prefix-cls}-switcher-icon {
     display: inline-block;
-    font-size: $small;
     vertical-align: middle;
     transition: transform 0.3s;
     color: inherit;
@@ -307,7 +293,7 @@
   // ===================== TreeNode =====================
   .#{$custom-tree-node-prefix-cls} {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     //padding: 0 0 4px 0;
     outline: none;
     // Disabled
@@ -350,11 +336,9 @@
     @include paraTreeSwitcherIcon;
     position: relative;
     flex: none;
-    align-self: stretch;
-    width: 24px;
-    margin: 0;
-    line-height: 24px;
     text-align: center;
+    width: 16px;
+    margin-right: 4px;
     cursor: pointer;
     user-select: none;
 
@@ -429,16 +413,20 @@
   // >>> Checkbox
   &-checkbox {
     top: initial;
-    margin: 6px 6px 0 0;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   // >>> Title
   & &-node-content-wrapper {
+    padding: 0 8px;
     position: relative;
     z-index: auto;
     min-height: 24px;
     margin: 2px 0 0 0;
-    padding: 0 6px;
     color: inherit;
     line-height: 24px;
     background: transparent;
@@ -458,16 +446,15 @@
     // Icon
     .#{$custom-tree-prefix-cls}-iconEle {
       display: inline-block;
-      width: 24px;
       height: 24px;
-      margin-left: -6px;
+      margin-right: 8px;
       line-height: 26px;
       text-align: center;
       vertical-align: top;
 
       > svg {
         vertical-align: -0.125em;
-        color: inherit;
+        color: $NT1;
       }
 
       &:empty {
@@ -569,6 +556,7 @@
     }
   }
 }
+
 
 @keyframes treeCheckboxEffect {
   0% {

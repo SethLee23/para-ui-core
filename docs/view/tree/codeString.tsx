@@ -30,7 +30,7 @@ const treeData = [
             {
                 title: 'parent 1-1',
                 key: '0-0-1',
-                children: [{title: <span style={{color: '#1890ff'}}>sss</span>, key: '0-0-1-0'}],
+                children: [{title: <span>sss</span>, key: '0-0-1-0'}],
             },
         ],
     },
@@ -274,7 +274,7 @@ const treeData = [
     }
 ];
 
-const [showLine, setShowLine] = React.useState<boolean | { showLeafIcon: boolean }>(true);
+const [showLine, setShowLine] = React.useState<boolean | { showLeafIcon: boolean }>(false);
 const [showIcon, setShowIcon] = React.useState<boolean>(true);
 const [showLeafIcon, setShowLeafIcon] = React.useState<boolean>(true);
 

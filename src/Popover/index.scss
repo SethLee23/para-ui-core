@@ -30,6 +30,10 @@
 
   &.#{$rcPrefixCls}-popover-hidden {
     display: none;
+
+    & .#{$rcPrefixCls}-popover-inner {
+      border: none;
+    }
   }
 
   & .#{$rcPrefixCls}-popover-inner {
@@ -37,6 +41,7 @@
     background-clip: padding-box;
     border-radius: $radius;
     box-shadow: $boxShadow;
+    border: 1px solid $ND3;
   }
 
   & .#{$rcPrefixCls}-popover-title {

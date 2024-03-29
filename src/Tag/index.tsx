@@ -79,7 +79,7 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
         closable = false,
         editable = false,
         size = 'larage',
-        maxWidth = 300,
+        maxWidth,
         style,
         visible: visibleTag,
         editInputWidth,
@@ -139,7 +139,7 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
     //tag editIcon style
     const editIconStyle = {
         backgroundColor: editIconEnter ? tinycolor(color).setAlpha(0.1).toRgbString() : undefined,
-        marginRight: children ? '4px' : undefined,
+        marginRight: children ? (size === 'small'?'2px':'4px') : undefined,
         borderRadius: '2px'
     };
 
@@ -225,7 +225,7 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
         return (
             (editable || icon) && (
                 <span
-                    className="tag-edit-icon"
+                    className={`tag-edit-icon ${icon?"tag-custom-icon":''}`}
                     style={editIconStyle}
                     onMouseEnter={handleEditEnter}
                     onMouseLeave={handleEditLeave}

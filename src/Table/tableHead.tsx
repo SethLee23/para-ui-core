@@ -214,6 +214,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             const json: any = DeepClone(selectFilterCom);
             delete json[filterHead.name];
             setSelectFilterCom(json);
+            changeFilter && changeFilter({ ...json });
+            setFilterHead({});
         }
     };
 
@@ -485,11 +487,12 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 >
                     <Popover
                         placement="bottom-start"
-                        visible={filterHead.name === headCell.name}
+                        visible={headCell.name !== undefined && filterHead.name === headCell.name}
                         content={filterPopoverContent()}
                         onVisibleChange={clickHideFilter}
                         overlayClassName={str}
                         getPopupContainer={getPopupContainer ? getPopupContainer : () => document.body}
+                        maxWidth={headCell.filterMaxWidth}
                     >
                         <div className={handCellClass(headCell)}>
                             <div className="table-header-title">

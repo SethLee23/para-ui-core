@@ -11,6 +11,22 @@
     flex-direction: column;
   }
 
+  &.#{$prefixCls}-tabs-line.#{$rcPrefixCls}-nav-padding {
+    &.#{$rcPrefixCls}-tabs-top > .#{$rcPrefixCls}-tabs-nav,
+    &.#{$rcPrefixCls}-tabs-bottom > .#{$rcPrefixCls}-tabs-nav,
+    &.#{$rcPrefixCls}-tabs-top > div > .#{$rcPrefixCls}-tabs-nav,
+    &.#{$rcPrefixCls}-tabs-bottom > div > .#{$rcPrefixCls}-tabs-nav {
+      padding: 0 20px;
+    }
+
+    &.#{$rcPrefixCls}-tabs-left > .#{$rcPrefixCls}-tabs-nav,
+    &.#{$rcPrefixCls}-tabs-right > .#{$rcPrefixCls}-tabs-nav,
+    &.#{$rcPrefixCls}-tabs-left > div > .#{$rcPrefixCls}-tabs-nav,
+    &.#{$rcPrefixCls}-tabs-right > div > .#{$rcPrefixCls}-tabs-nav {
+      padding: 20px 0;
+    }
+  }
+
   &.#{$rcPrefixCls}-tabs-top > .#{$rcPrefixCls}-tabs-nav,
   &.#{$rcPrefixCls}-tabs-bottom > .#{$rcPrefixCls}-tabs-nav,
   &.#{$rcPrefixCls}-tabs-top > div > .#{$rcPrefixCls}-tabs-nav,
@@ -25,7 +41,7 @@
     position: absolute;
     right: 0;
     left: 0;
-    border-bottom: 1px solid $NA1;
+    border-bottom: 1px solid $NA2;
     content: '';
   }
 
@@ -345,7 +361,7 @@
   &.#{$rcPrefixCls}-tabs-left > .#{$rcPrefixCls}-tabs-content-holder,
   &.#{$rcPrefixCls}-tabs-left > div > .#{$rcPrefixCls}-tabs-content-holder {
     margin-left: -1px;
-    border-left: 1px solid #f0f0f0;
+    border-left: 1px solid $NA2;
   }
 
   &.#{$rcPrefixCls}-tabs-left
@@ -357,7 +373,7 @@
     > .#{$rcPrefixCls}-tabs-content-holder
     > .#{$rcPrefixCls}-tabs-content
     > .#{$rcPrefixCls}-tabs-tabpane {
-    padding-left: 24px;
+    padding-left: 20px;
   }
 
   &.#{$rcPrefixCls}-tabs-right > .#{$rcPrefixCls}-tabs-nav,
@@ -374,7 +390,7 @@
   &.#{$rcPrefixCls}-tabs-right > div > .#{$rcPrefixCls}-tabs-content-holder {
     order: 0;
     margin-right: -1px;
-    border-right: 1px solid #f0f0f0;
+    border-right: 1px solid $NA2;
   }
 
   &.#{$rcPrefixCls}-tabs-right
@@ -386,7 +402,7 @@
     > .#{$rcPrefixCls}-tabs-content-holder
     > .#{$rcPrefixCls}-tabs-content
     > .#{$rcPrefixCls}-tabs-tabpane {
-    padding-right: 24px;
+    padding-right: 20px;
   }
 }
 

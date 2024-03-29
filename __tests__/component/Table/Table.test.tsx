@@ -710,8 +710,6 @@ describe('Table Component', () => {
             await sleep(300);
             const cancelBtn = document.querySelector('.filter-select-footer button:first-child')!;
             fireEvent.click(cancelBtn);
-            const confirmBtn1 = document.querySelector('.filter-select-footer button:last-child')!;
-            fireEvent.click(confirmBtn1);
             const selectFilterDom1 = container.querySelector('.table-header-filter-select');
             expect(selectFilterDom1).not.toBeInTheDocument();
         })

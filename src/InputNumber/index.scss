@@ -359,6 +359,7 @@
           & > .#{$rcPrefixCls}-input-wrap {
             & > input {
               cursor: not-allowed;
+              color: $NT2;
             }
           }
 

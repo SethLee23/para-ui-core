@@ -3,18 +3,19 @@
  * @date 2021/8/30 16:00
  * @description 国际化输入框
  */
-import React, { FunctionComponent, useState, useEffect, ReactNode, useMemo, useRef } from 'react';
+import React, {FunctionComponent, useState, useEffect, ReactNode, useMemo, useRef} from 'react';
 import TextField from '../TextField';
-import HelperText, { HelperTextDetailProps } from '../HelperText';
+import HelperText, {HelperTextDetailProps} from '../HelperText';
 import MultiBox from '../MultiBox';
 import AutoTips from '../AutoTips';
-import { LabelTooltipProps } from '../Label';
+import {LabelTooltipProps} from '../Label';
 import Popover from '../Popover';
 import Internet from '@para-ui/icons/Internet';
-import { ArrayToObject, GetLanguage } from '@paraview/lib';
-import { $prefixCls } from '../GlobalContext/constant';
-import { TooltipProps } from '../Tooltip';
+import {ArrayToObject, GetLanguage} from '@paraview/lib';
+import {$prefixCls} from '../GlobalContext/constant';
+import {TooltipProps} from '../Tooltip';
 import './index.scss';
+import useGlobalProps from "../Hooks/useGlobalProps";
 
 interface valueProps {
     [name: string]: string;
@@ -48,11 +49,11 @@ export interface InputLangProps extends HelperTextDetailProps {
     /** 弹出框样式class */
     popoverClassName?: string;
     /** 默认值 不受控 */
-    defaultValue?: valueProps;
+    defaultValue?: string | valueProps;
     /** 值 */
-    value?: valueProps;
+    value?: string | valueProps;
     /** 改变值 */
-    onChange?: (val: valueProps) => void;
+    onChange?: (val: string | valueProps) => void;
     /** 语言列表 */
     langList?: (string | { label: string; value: string })[];
     /** 默认语种 */
@@ -63,6 +64,10 @@ export interface InputLangProps extends HelperTextDetailProps {
     disabledDelete?: boolean;
     /** 禁用key */
     disabledKey?: boolean | string[];
+    /** 输出类型 */
+    typeOutput?: 'string' | 'object';
+    /** i18n标识 */
+    i18n?: boolean;
 }
 
 interface ConstDataProps {
@@ -80,6 +85,11 @@ interface ConstDataProps {
     langLabelMapping: {
         [name: string]: { label: string; value: string };
     };
+    /** 输出类型 默认object */
+    typeOutput?: 'string' | 'object';
+    /** i18n标识 输出类型为string，无默认值：undefined */
+    i18n?: boolean;
+    _i18n?: any;
 }
 
 export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangProps) => {
@@ -105,8 +115,10 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
         defaultLang,
         disabledDelete,
         disabledAdd,
-        disabledKey
-    } = props;
+        disabledKey,
+        typeOutput = 'object',
+        i18n
+    } = useGlobalProps<InputLangProps>(props, 'InputLang');
     const [open, setOpen] = useState<boolean>(false); // 打开弹窗
     const [lang, setLang] = useState<string>(GetLanguage() || 'zh'); // 当前语言
     const [langMapping, setLangMapping] = useState<{ [name: string]: { label: string; value: string } }>({});
@@ -121,6 +133,8 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
     const refDom = useRef<HTMLDivElement>(null);
     constData.current.lang = lang;
     constData.current.disabledDelete = disabledDelete;
+    constData.current.typeOutput = typeOutput;
+    constData.current.i18n = typeOutput === "string" && i18n === undefined ? true : i18n;
 
     useEffect(() => {
         if (props.defaultValue !== undefined) {
@@ -172,8 +186,21 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
     /**
      * 处理值
      */
-    const handValue = (val?: valueProps) => {
-        const valueCopy: valueProps = { ...(val || constData.current.valueCom) };
+    const handValue = (val?: string | valueProps) => {
+        let jsonVal: valueProps | undefined
+        if (val) {
+            try {
+                if (typeof val === "string") jsonVal = JSON.parse(val);
+                else jsonVal = val || {};
+            } catch (e) {
+                jsonVal = {}
+            }
+            if (constData.current.i18n === true) {
+                constData.current._i18n = jsonVal!._i18n || 1;
+                delete jsonVal!._i18n;
+            }
+        }
+        const valueCopy: valueProps = {...(jsonVal || constData.current.valueCom)};
         const arr: valueProps[] = [];
         const json: { [name: string]: boolean } = {};
         if (constData.current.disabledDelete) {
@@ -205,7 +232,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                 });
             }
         }
-        constData.current.valueCom = { ...valueCopy };
+        constData.current.valueCom = {...valueCopy};
         setValueListLang(arr);
         setValueCom(valueCopy);
     };
@@ -214,11 +241,22 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
      * 向外抛值
      * */
     const outValue = (val: valueProps) => {
+        let valHand: string | valueProps = {...val};
         if (props.value === undefined) {
-            constData.current.valueCom = { ...val };
-            setValueCom(val);
+            constData.current.valueCom = {...valHand};
+            setValueCom(valHand);
         }
-        onChange && onChange(val);
+        if (constData.current.typeOutput === 'string') {
+            try {
+                if (constData.current.i18n === true) {
+                    valHand._i18n = constData.current._i18n || 1;
+                }
+                valHand = JSON.stringify(valHand);
+            } catch (e) {
+
+            }
+        }
+        onChange && onChange(valHand);
     };
 
     /**
@@ -227,7 +265,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
      */
     const changeValue = (event: React.ChangeEvent<HTMLInputElement>) => {
         valueCom[lang] = event.target.value;
-        const val: valueProps = { ...valueCom };
+        const val: valueProps = {...valueCom};
         outValue(val);
     };
 
@@ -249,7 +287,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                 item = item.label;
             }
             if (!jsonMapping[item] && item !== (langMapping[lang]?.label || lang))
-                arr.push({ label: item, value: item });
+                arr.push({label: item, value: item});
         }
         cb(arr);
     };
