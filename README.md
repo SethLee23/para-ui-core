@@ -1,3 +1,7 @@
+## 版本: 4.0.7-alpha
+    para-ui/core@4.0.7-alpha 发布
+        React版本升级到18.2.0
+
 ## 版本: 4.0.7
     para-ui/core@4.0.7 发布
         【周期选择器-CycleSelector】修复选择年，不显示年份，改变第几个星期算法
