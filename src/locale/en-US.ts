@@ -148,7 +148,7 @@ export default {
   "DynamicMultiBox": {
     "add": "Newly Added",
     "titleForm": "Form configuration (non mandatory)",
-    "default": "Restore default",
+    "default": "Restore Default",
     "noData": "There are currently no other attributes available"
   },
   "Empty": {
@@ -231,7 +231,7 @@ export default {
   "Table": {
     "empty": "Empty",
     "determine": "Ok",
-    "restoreDefault": "Restore default",
+    "restoreDefault": "Restore Default",
     "serial": "Sort",
     "loadMore": "Load more",
     "refresh": "Refresh",
