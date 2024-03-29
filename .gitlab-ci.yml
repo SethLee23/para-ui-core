@@ -19,5 +19,6 @@ build:
     - master
     - v3.x
     - v4.x
+    - v4.x-prepublish
   environment:
     name: production
