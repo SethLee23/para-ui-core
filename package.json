@@ -1,7 +1,7 @@
 {
   "name": "@para-ui/core",
   "private": false,
-  "version": "4.0.7-alpha",
+  "version": "4.0.7-alpha2",
   "main": "./index.js",
   "typings": "./index.d.ts",
   "description": "Powered by Para FED",
@@ -88,10 +88,10 @@
     "@testing-library/react": "^11.2.5",
     "@types/babel__standalone": "^7.1.5",
     "@types/jest": "^29.5.1",
-    "@types/react": "17.0.44",
+    "@types/react": "^18.2.73",
     "@types/react-color": "^3.0.6",
     "@types/react-copy-to-clipboard": "^5.0.2",
-    "@types/react-dom": "^17.0.2",
+    "@types/react-dom": "^18.2.23",
     "@types/react-router-dom": "^5.1.7",
     "@types/react-slick": "^0.23.8",
     "@types/react-syntax-highlighter": "^13.5.2",
@@ -160,11 +160,11 @@
     "webpack-merge": "^5.8.0"
   },
   "optionalDependencies": {
-    "@types/react": "17.0.44"
+    "@types/react": "^18.2.73"
   },
   "peerDependencies": {
-    "@types/react": "^18.2.69",
-    "@types/react-dom": "^18.2.69",
+    "@types/react": "^18.2.73",
+    "@types/react-dom": "^18.2.23",
     "clsx": "1.1.1",
     "dayjs": "^1.11.3",
     "rc-collapse": "3.1.2",
