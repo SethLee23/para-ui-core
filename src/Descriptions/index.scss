@@ -90,18 +90,19 @@
               & > .item-container {
                 display: flex;
                 padding-bottom: 10px;
-                padding-right: 40px;
 
                 & > .title {
                   display: flex;
                   overflow: hidden;
                   max-width: 50%;
                   margin-right: 10px;
+                  line-height: 20px;
                 }
 
                 & > .content {
                   flex: 1;
                   overflow: hidden;
+                  line-height: 20px;
                 }
               }
             }

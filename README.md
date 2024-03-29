@@ -1,6 +1,32 @@
+## 版本: 4.0.12
+    para-ui/core@4.0.12 发布
+        【标签页-Tabs】轨道式页签增加medium尺寸，高度为32px
+
+## 版本: 4.0.11
+    para-ui/core@4.0.11 发布
+        【描述文本+描述列表-Descriptions】增加右边距参数设置，设置行高保证文字对齐
+        【下拉框-Select】修复下拉输入模式，点击input，内容被清空
+
+## 版本: 4.0.10
+    para-ui/core@4.0.10 发布
+        【ParauiProvider】修复confirm国际化问题
+
+## 版本: 4.0.9
+    para-ui/core@4.0.9 发布
+        【confirmLocale】支持国际化语言传入
+
+## 版本: 4.0.8
+    para-ui/core@4.0.8 发布
+        【分体按钮-SplitButton】修复样式问题
+        【组合选择器-ComboSelect】修复样式问题
+        【菜单-Menu】增加菜单内容超出...
+        【分页-Pagination】分页国际化文案修改
+        【表格-Table】表格增加自定义浮层宽度设置
+
 ## 版本: 4.0.7
     para-ui/core@4.0.7 发布
         【周期选择器-CycleSelector】修复选择年，不显示年份，改变第几个星期算法
+        【菜单-Menu】增加分享图标
 
 ## 版本: 4.0.6
     para-ui/core@4.0.6 发布

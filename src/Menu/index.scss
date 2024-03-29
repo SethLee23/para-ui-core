@@ -104,7 +104,7 @@
               & > .menu-item-badge {
                 height: 16px;
                 min-width: 16px;
-                color: white;
+                color: $NA4;
                 background: $NP1;
                 border-radius: 8px;
                 margin-left: 10px;
@@ -136,6 +136,19 @@
 
               & > .opacity-pos-svg {
                 opacity: 0;
+              }
+
+              & > .jump-icon {
+                opacity: 0;
+                line-height: 0;
+              }
+            }
+
+            &:hover {
+              & > .menu-item-arrow {
+                & > .jump-icon {
+                  opacity: 1;
+                }
               }
             }
           }
@@ -267,7 +280,7 @@
                 position: absolute;
                 height: 16px;
                 min-width: 16px;
-                color: white;
+                color: $NA4;
                 background: $NP1;
                 border-radius: 8px;
                 display: flex;
@@ -472,10 +485,16 @@
           display: flex;
           align-items: center;
 
+          & > .menu-item-label {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+          }
+
           & > .menu-item-badge {
             height: 16px;
             min-width: 16px;
-            color: white;
+            color: $NA4;
             background: $NP1;
             border-radius: 8px;
             margin-left: 10px;
@@ -520,6 +539,21 @@
           & > .opacity-pos-svg {
             opacity: 0;
           }
+
+          & > .jump-icon {
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            line-height: 0;
+          }
+        }
+
+        &:hover {
+          & > .menu-item-arrow {
+            & > .jump-icon {
+              opacity: 1;
+            }
+          }
         }
       }
     }
@@ -540,10 +574,10 @@
 
   // logo
   & > .menu-logo {
-    color: white;
+    color: $NA4;
 
     svg {
-      color: white;
+      color: $NA4;
     }
   }
 
@@ -551,7 +585,7 @@
     & > .scroll-top, & > .scroll-bottom {
       & > span {
         & > svg {
-          color: white;
+          color: $NA4;
         }
 
         &:hover {
@@ -573,17 +607,29 @@
 
             & > .menu-item-icon {
               & > svg {
-                color: white;
+                color: $NA4;
               }
             }
 
             & > .menu-item-content {
-              color: white;
+              color: $NA4;
             }
 
             & > .menu-item-arrow {
               & > svg {
-                color: white;
+                color: $NA4;
+              }
+
+              & > .jump-icon {
+                & > svg {
+                  color: $NA4;
+                }
+
+                &:hover {
+                  & > svg {
+                    color: $NA5;
+                  }
+                }
               }
             }
           }
@@ -609,7 +655,7 @@
       background: $NB2;
 
       svg {
-        color: white;
+        color: $NA4;
       }
 
       &:hover {
@@ -620,7 +666,7 @@
     }
 
     & > .version {
-      color: white;
+      color: $NA4;
     }
   }
 
@@ -639,10 +685,10 @@
             }
 
             & > .vertical-menu-list-item-shrink-content {
-              color: white;
+              color: $NA4;
 
               & > svg {
-                color: white;
+                color: $NA4;
               }
             }
 
@@ -716,6 +762,18 @@
             & > .menu-item-arrow {
               & > svg {
                 color: $NT2;
+              }
+
+              & > .jump-icon {
+                & > svg {
+                  color: $NT2;
+                }
+
+                &:hover {
+                  & > svg {
+                    color: $NP1;
+                  }
+                }
               }
             }
           }
@@ -818,7 +876,7 @@
           padding: 2px 12px;
 
           & > .menu-item-content {
-            color: white;
+            color: $NA4;
           }
 
           & > .menu-item-arrow {
@@ -838,6 +896,35 @@
         }
       }
     }
+
+    // 具有跳转图标
+    &.#{$prefixCls}-vertical-menu-item-popper-tooltip {
+      & > .menu-item-popper-content {
+
+        & > .menu-item-popper-content-item {
+          & > .menu-item-popper-content-item-content {
+            & > .menu-item-arrow {
+              display: flex;
+              margin-left: 8px;
+
+              & > .jump-icon {
+                opacity: 1;
+
+                & > svg {
+                  color: $NA4;
+                }
+
+                &:hover {
+                  & > svg {
+                    color: $NA5;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   }
 }
 
@@ -847,24 +934,36 @@
 
   & > .menu-item-popper-content {
     background-color: $NB1;
-    color: white;
+    color: $NA4;
 
     & > .menu-item-popper-content-item {
       & > .menu-item-popper-content-item-content {
 
         & > .menu-item-icon {
           & > svg {
-            color: white;
+            color: $NA4;
           }
         }
 
         & > .menu-item-content {
-          color: white;
+          color: $NA4;
         }
 
         & > .menu-item-arrow {
           & > svg {
-            color: white;
+            color: $NA4;
+          }
+
+          & > .jump-icon {
+            & > svg {
+              color: $NA4;
+            }
+
+            &:hover {
+              & > svg {
+                color: $NA5;
+              }
+            }
           }
         }
 
@@ -915,6 +1014,18 @@
         & > .menu-item-arrow {
           & > svg {
             color: $NT2;
+          }
+
+          & > .jump-icon {
+            & > svg {
+              color: $NT2;
+            }
+
+            &:hover {
+              & > svg {
+                color: $NP1;
+              }
+            }
           }
         }
 

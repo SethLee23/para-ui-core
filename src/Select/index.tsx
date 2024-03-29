@@ -283,6 +283,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             clearTimeout(constData.searchTimer);
             clearTimeout(constData.timer);
             clearTimeout(constData.scrollTimer);
+            clearTimeout(constData.dropDownTimer);
         };
     }, []);
 
@@ -882,6 +883,14 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             return (
                 <input
                     {...searchInputProps}
+                    onClick={(event:any) => {
+                        constData.inputOpen = true;
+                        searchInputProps && searchInputProps.onClick?.(event)
+                    }}
+                    onBlur={(event) => {
+                        constData.inputOpen = false;
+                        searchInputProps && searchInputProps.onBlur?.(event)
+                    }}
                     className={str}
                     value={searchValue}
                     onChange={changeSearch}
@@ -1329,7 +1338,13 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
                 overlayClassName={handleClassPopover()}
                 getPopupContainer={getPopupContainer}
                 onVisibleChange={(bol: boolean) => {
-                    if (!bol) setOpen(false);
+                    if (!bol) {
+                        clearTimeout(constData.dropDownTimer);
+                        constData.dropDownTimer = setTimeout(() => {
+                            if (constData.inputOpen) return;
+                            setOpen(false);
+                        }, 0)
+                    }
                 }}
             >
                 {disabledTooltip ? (
