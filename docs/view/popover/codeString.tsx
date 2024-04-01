@@ -3,7 +3,7 @@ import Popover from '@para-ui/core/Popover';
 import Button from '@para-ui/core/Button';
 
 const content = (
-    <div style={{width: '200px', padding: '16px 24px'}}>
+    <div style={{width: '200px', padding: '16px 20px'}}>
         <p>Content</p>
         <p>Content</p>
     </div>
@@ -22,7 +22,7 @@ import Popover from '@para-ui/core/Popover';
 import Button from '@para-ui/core/Button';
 
 const content = (
-    <div style={{width: '200px', padding: '16px 24px'}}>
+    <div style={{width: '200px', padding: '16px 20px'}}>
         <p>Content</p>
         <p>Content</p>
     </div>
@@ -45,7 +45,7 @@ export const placementPopover = `
 import Popover from '@para-ui/core/Popover';
 import Button from '@para-ui/core/Button';
 const content = (
-    <div style={{width: '200px', padding: '16px 24px'}}>
+    <div style={{width: '200px', padding: '16px 20px'}}>
         <p>Content</p>
         <p>Content</p>
     </div>
@@ -120,7 +120,7 @@ return(
 <div className={'paraui-popover-demo'}>
 <Popover
     content={
-        <div style={{width: '200px', padding: '16px 24px'}}>
+        <div style={{width: '200px', padding: '16px 20px'}}>
             <a onClick={hide} style={{color: '#3666d6', cursor: 'pointer'}}>Close</a>
         </div>
     }

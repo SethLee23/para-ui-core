@@ -1,6 +1,16 @@
+## 版本: 4.0.14
+    para-ui/core@4.0.14 发布
+        【周期选择器-CycleSelector】禁用时，隐藏更改按钮
+
+## 版本: 4.0.13
+    para-ui/core@4.0.13 发布
+        【浮层-Popover】标题及内容区域间距改为20px
+
 ## 版本: 4.0.12
     para-ui/core@4.0.12 发布
         【标签页-Tabs】轨道式页签增加medium尺寸，高度为32px
+        【周期选择器-CycleSelector】限定次数失焦校验小于0，设置为1
+        【表格-Table】修改ok国际化文案
 
 ## 版本: 4.0.11
     para-ui/core@4.0.11 发布

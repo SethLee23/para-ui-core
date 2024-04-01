@@ -1,7 +1,7 @@
 export default {
     empty: 'Empty',
-    determine: 'Ok',
     restoreDefault: 'Restore Default',
+    determine: 'Confirm',
     serial: 'Sort',
     loadMore: 'Load more',
     refresh: 'Refresh',
