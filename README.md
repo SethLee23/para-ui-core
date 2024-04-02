@@ -1,3 +1,7 @@
+## 版本: 4.0.14
+    para-ui/core@4.0.14 发布
+        【组合选择器-ComboSelect】修复样式问题
+
 ## 版本: 4.0.13
     para-ui/core@4.0.13 发布
         【浮层-Popover】标题及内容区域间距改为20px
