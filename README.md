@@ -1,6 +1,7 @@
 ## 版本: 4.0.14
     para-ui/core@4.0.14 发布
         【组合选择器-ComboSelect】修复样式问题
+        【周期选择器-CycleSelector】禁用时，隐藏更改按钮
 
 ## 版本: 4.0.13
     para-ui/core@4.0.13 发布
