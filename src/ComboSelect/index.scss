@@ -11,7 +11,7 @@
     display: flex;
     width: 100%;
     min-height: 32px;
-    padding: 0 12px;
+    padding: 0 10px;
     font-size: $small;
     border: 1px solid $NA1;
     border-radius: $radius;
@@ -173,6 +173,9 @@
       background-color: $NA3;
       border-color: $NA1;
       pointer-events: none;
+    }
+    .comboselect-single-content{
+      color: $NT2 !important;
     }
   }
 
@@ -479,7 +482,7 @@
     .comboselect-fullPath {
       height: 34px;
       line-height: 34px;
-      padding: 0 12px;
+      padding: 0 10px;
       border-top: 1px solid $NA2;
       font-size: $small;
       color: $NT1;
