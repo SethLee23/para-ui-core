@@ -2,7 +2,7 @@ variables:
     GIT_DEPTH: 0 # 处理gitlab-runner缓存
 build:
   tags:
-   - fed-server
+   - fed-new-common
   stage: build
   script: 
     - npm set registry https://registry.npmjs.org/      # 配置npm源
