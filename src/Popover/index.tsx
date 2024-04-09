@@ -3,7 +3,7 @@
  * @date 2022/6/7 上午10:54
  * @description popover
  */
-import React, { FC } from 'react';
+import React, { FC, useEffect } from 'react';
 import Tooltip from '../Tooltip';
 import { TooltipProps } from '../Tooltip/interface';
 import { $prefixCls, $rcPrefixCls } from '../GlobalContext/constant';
@@ -24,6 +24,15 @@ export const Popover: FC<PopoverProps> = React.forwardRef<unknown, PopoverProps>
     const wrapRef = React.useRef<any>();
     const getPopupContainer = usePopupContainer(wrapRef, props.getPopupContainer);
 
+    useEffect(() => {
+        if (ref) {
+            if (typeof ref === 'function') {
+                ref(wrapRef.current);
+            } else {
+                ref.current = wrapRef.current;
+            }
+        }
+    }, [wrapRef.current]);
     //浮层
     const getOverlay = (prefixCls: string) => {
         if (!title && !content) return null;

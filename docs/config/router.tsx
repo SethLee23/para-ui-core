@@ -1,21 +1,21 @@
 // 异步路由数据
 
-import {FunctionComponent, lazy} from "react";
+import { FunctionComponent, lazy } from 'react';
 
 export interface RouterConfig {
-    label: string,
-    type: 'router' | 'iframe' | 'snack' | 'snackPage' | 'redirect' | 'level'
-    path: string // 通用 路由Hash
-    url?: string // iframe | iframe | snackPage 模式
-    component?: FunctionComponent // router | redirect 模式 两种模式实现方式相同，为了渲染菜单过滤重定向
-    snackType?: string // snack分类
-    author?: string // 开发者
+    label: string;
+    type: 'router' | 'iframe' | 'snack' | 'snackPage' | 'redirect' | 'level';
+    path: string; // 通用 路由Hash
+    url?: string; // iframe | iframe | snackPage 模式
+    component?: FunctionComponent; // router | redirect 模式 两种模式实现方式相同，为了渲染菜单过滤重定向
+    snackType?: string; // snack分类
+    author?: string; // 开发者
     newCom?: boolean; //新组件
 }
 
 export const router = async (): Promise<Array<RouterConfig>> => {
     return [
-        {label: '主页', type: 'router', path: '/home', component: lazy(() => import('../view/home'))},
+        { label: '主页', type: 'router', path: '/home', component: lazy(() => import('../view/home')) },
         {
             label: '图标库',
             type: 'router',
@@ -24,7 +24,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '林海东'
         },
         // 通用
-        {label: '通用', type: 'level', path: '/currency'},
+        { label: '通用', type: 'level', path: '/currency' },
         {
             label: 'Button 按钮',
             type: 'router',
@@ -68,7 +68,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '林海东'
         },
         // 导航
-        {label: '导航', type: 'level', path: '/nav',},
+        { label: '导航', type: 'level', path: '/nav' },
         {
             label: 'Stepper 步骤条',
             type: 'router',
@@ -105,7 +105,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '林海东'
         },
         // 数据录入
-        {label: '数据录入', type: 'level', path: '/dataEntry',},
+        { label: '数据录入', type: 'level', path: '/dataEntry' },
         {
             label: 'Form 表单',
             type: 'router',
@@ -276,7 +276,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         },
 
         // 数据展示
-        {label: '数据展示', type: 'level', path: '/dataDisplay',},
+        { label: '数据展示', type: 'level', path: '/dataDisplay' },
         {
             label: 'Table 表格',
             type: 'router',
@@ -375,6 +375,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '李思情'
         },
         {
+            label: 'popMenu 级联菜单弹出框',
+            type: 'router',
+            path: '/dataDisplay/popMenu',
+            component: lazy(() => import('../view/popMenu')),
+            author: 'ygj',
+            newCom: true
+        },
+        {
             label: 'Label 表单类标题',
             type: 'router',
             path: '/dataDisplay/label',
@@ -419,7 +427,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             newCom: true
         },
         // 反馈
-        {label: '反馈', type: 'level', path: '/feedback',},
+        { label: '反馈', type: 'level', path: '/feedback' },
         {
             label: 'Message 全局提示',
             type: 'router',
@@ -477,7 +485,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '周瑞豪'
         },
         // 场景组件
-        {label: '场景', type: 'level', path: '/scene'},
+        { label: '场景', type: 'level', path: '/scene' },
         {
             label: 'DeskTop 应用管理',
             type: 'router',
@@ -538,8 +546,8 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         },
         // 其它
         // {label: '其它', type: 'level', path: '/other',},
-        {label: '国际化', type: 'router', path: '/locale', component: lazy(() => import('../view/locale'))},
+        { label: '国际化', type: 'router', path: '/locale', component: lazy(() => import('../view/locale')) }
     ];
-}
+};
 
 export default router;
