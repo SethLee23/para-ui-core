@@ -11,6 +11,7 @@ import clsx from 'clsx';
 import { $prefixCls, $rcPrefixCls } from '../GlobalContext/constant';
 import Forbid from '@para-ui/icons/Forbid';
 import './index.scss';
+import { AlignType } from 'rc-trigger/lib/interface';
 
 //tooltip
 export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>((props, ref) => {
@@ -119,7 +120,10 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
     if (maxWidth) {
         mergeOverlayStyle.maxWidth = maxWidth;
     }
-
+    const align: AlignType = { targetOffset };
+    if (props.offset) {
+        align.offset = props.offset;
+    }
     return (
         <RcTooltip
             {...restProps}
@@ -136,7 +140,7 @@ export const Tooltip: FC<TooltipProps> = React.forwardRef<unknown, TooltipProps>
                 </>
             }
             visible={tempVisible}
-            align={{ targetOffset }}
+            align={align}
             onVisibleChange={onVisibleChange}
             onPopupAlign={onPopupAlign}
             overlayStyle={mergeOverlayStyle}

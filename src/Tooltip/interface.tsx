@@ -49,6 +49,8 @@ export interface TooltipProps extends Partial<Omit<RcTooltipProps, 'children'>> 
     maxWidth?: number | string;
     /** 禁用标志 */
     disabled?: boolean;
+    /** 偏移 */
+    offset?: [number, number];
 
     [name: string]: any;
 }
