@@ -1,3 +1,7 @@
+## 版本: 4.0.18
+    para-ui/core@4.0.18 发布
+        【对话框-Modal】去除 modal 的最大高度限制
+
 ## 版本: 4.0.17
     para-ui/core@4.0.17 发布
         【周期选择器-CycleSelector】去除截止时间清空
