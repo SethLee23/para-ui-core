@@ -1,3 +1,7 @@
+## 版本: 4.0.17
+    para-ui/core@4.0.17 发布
+        【周期选择器-CycleSelector】去除截止时间清空
+
 ## 版本: 4.0.16
     para-ui/core@4.0.16 发布
         【级联下拉菜单-PopMenu】组件新增

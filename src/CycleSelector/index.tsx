@@ -544,6 +544,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                                         }}
                                         value={valueCom.endTime}
                                         format={'YYYY-MM-DD'}
+                                        allowClear={false}
                                         onChange={changeEndTypeTime}
                                     />
                                 )
