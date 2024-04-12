@@ -3,13 +3,13 @@
  * @date 2023/2/14 10:24
  * @description 滑块验证
  */
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react';
+import React, {FunctionComponent, Touch, useEffect, useRef, useState} from 'react';
 import clsx from 'clsx';
 import DoubleRight from '@para-ui/icons/DoubleRight';
 import Close from '@para-ui/icons/Close';
 import Check from '@para-ui/icons/Check';
 import Refresh from '@para-ui/icons/Refresh';
-import { $prefixCls } from '../GlobalContext/constant';
+import {$prefixCls} from '../GlobalContext/constant';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import Loading from '../Loading';
@@ -68,12 +68,12 @@ interface ConstDataProps {
 }
 
 export const DragVerify: FunctionComponent<DragVerifyProps> = (props: DragVerifyProps) => {
-    const { className, style, refresh, getImgInfo, verify, width, height } = props;
+    const {className, style, refresh, getImgInfo, verify, width, height} = props;
     const intl = useFormatMessage('DragVerify', localeJson);
     const [refreshCom, setRefreshCom] = useState<number>();
     const [loading, setLoading] = useState<boolean>(false);
     const refDom = useRef<HTMLDivElement>(null);
-    const constData = useRef<ConstDataProps>({ getImgInfo, verify });
+    const constData = useRef<ConstDataProps>({getImgInfo, verify});
     const prefixCls = `${$prefixCls}-drag-verify`;
     constData.current.getImgInfo = getImgInfo;
     constData.current.verify = verify;
@@ -156,50 +156,77 @@ export const DragVerify: FunctionComponent<DragVerifyProps> = (props: DragVerify
         const moveDomRect = moveDom.getBoundingClientRect();
         const moveDomWidth = moveDomRect.width; // 移动箭头的框
         const moveSliderWidth = moveSliderRect.width; // 进度条的宽
+
+        // 移动
+        const moveFunc = (event: any, e: any) => {
+            let moveW = event.pageX - e.pageX; // 鼠标移动的距离
+            if (moveW < 0) moveW = 0;
+            if (moveW + moveDomWidth > imgBg.width) moveW = imgBg.width - moveDomWidth;
+            moveDom.style.left = `${moveW - 1}px`;
+            // 加一防止滑块与进度条之间有间隙
+            moveProgress.style.width = `${moveW < 2 ? 2 : moveW}px`;
+            // 进度条走过的比例
+            const ratio = moveW / (moveSliderWidth - moveDomWidth);
+            const imgMoveWidth = (imgBg.width - imgMove.width) * ratio;
+            imgMove.style.left = `${imgMoveWidth}px`;
+            sliderText.innerHTML = '';
+        }
+        // 抬起
+        const endFunc = () => {
+            sliderBox.classList.remove(`${prefixCls}-move`);
+            constData.current.padding = true;
+            const X = parseFloat(imgMove.style.left);
+            const handX = X * constData.current.imgScale!;
+            sliderPosiCheck(handX, (result: boolean) => {
+                if (!result) {
+                    // 错误
+                    sliderBox.classList.add(`${prefixCls}-error`);
+                    constData.current.timerError = setTimeout(() => {
+                        constData.current.padding = false;
+                        reset();
+                        sliderText.innerHTML = intl({id: 'tryAgain'}); // 再试一次
+                        getImgInfoReq();
+                    }, 1000);
+                    return;
+                }
+                sliderBox.classList.add(`${prefixCls}-success`);
+                /*constData.current.timerSuccess = setTimeout(() => {
+                    //constData.current.padding = false;
+                    //sliderBox.classList.remove(prefixCls + '-success');
+                }, 1000);*/
+            });
+        }
+
         moveDom.onmousedown = (e: MouseEvent) => {
             if (constData.current.padding) return;
             sliderBox.classList.add(`${prefixCls}-move`);
             document.onmousemove = (event: MouseEvent) => {
-                let moveW = event.pageX - e.pageX; // 鼠标移动的距离
-                if (moveW < 0) moveW = 0;
-                if (moveW + moveDomWidth > imgBg.width) moveW = imgBg.width - moveDomWidth;
-                moveDom.style.left = `${moveW - 1}px`;
-                // 加一防止滑块与进度条之间有间隙
-                moveProgress.style.width = `${moveW < 2 ? 2 : moveW}px`;
-                // 进度条走过的比例
-                const ratio = moveW / (moveSliderWidth - moveDomWidth);
-                const imgMoveWidth = (imgBg.width - imgMove.width) * ratio;
-                imgMove.style.left = `${imgMoveWidth}px`;
-                sliderText.innerHTML = '';
+                moveFunc(event, e)
             };
             // 鼠标抬起
             document.onmouseup = () => {
                 document.onmousemove = null;
                 document.onmouseup = null;
-                sliderBox.classList.remove(`${prefixCls}-move`);
-                constData.current.padding = true;
-                const X = parseFloat(imgMove.style.left);
-                const handX = X * constData.current.imgScale!;
-                sliderPosiCheck(handX, (result: boolean) => {
-                    if (!result) {
-                        // 错误
-                        sliderBox.classList.add(`${prefixCls}-error`);
-                        constData.current.timerError = setTimeout(() => {
-                            constData.current.padding = false;
-                            reset();
-                            sliderText.innerHTML = intl({ id: 'tryAgain' }); // 再试一次
-                            getImgInfoReq();
-                        }, 1000);
-                        return;
-                    }
-                    sliderBox.classList.add(`${prefixCls}-success`);
-                    /*constData.current.timerSuccess = setTimeout(() => {
-                        //constData.current.padding = false;
-                        //sliderBox.classList.remove(prefixCls + '-success');
-                    }, 1000);*/
-                });
+                endFunc();
             };
         };
+
+        moveDom.ontouchstart = (touchE: TouchEvent) => {
+            if (constData.current.padding) return;
+            const e = touchE.touches[0];
+            sliderBox.classList.add(`${prefixCls}-move`);
+            // 鼠标移动
+            document.ontouchmove = (touchEvent: TouchEvent) => {
+                const event = touchEvent.touches[0];
+                moveFunc(event, e)
+            }
+            // 鼠标抬起
+            document.ontouchend = () => {
+                document.ontouchmove = null;
+                document.ontouchend = null;
+                endFunc();
+            }
+        }
     };
 
     /** 复位 */
@@ -211,7 +238,7 @@ export const DragVerify: FunctionComponent<DragVerifyProps> = (props: DragVerify
         const moveDom: HTMLDivElement = sliderBox.querySelector('.slider-move-box')!; // 滑块
         const moveProgress: HTMLDivElement = sliderBox.querySelector('.slider-move-mask')!; // 滑动距离元素
         const sliderText: HTMLDivElement = sliderBox.querySelector('.slider-move-text')!; // 互动轨道显示的文字
-        sliderText.innerHTML = intl({ id: 'swipe' }); // 再试一次
+        sliderText.innerHTML = intl({id: 'swipe'}); // 再试一次
         moveDom.style.left = '-1px';
         moveProgress.style.width = '0px';
         if (constData.current.imgMove) constData.current.imgMove.style.left = '0px';
@@ -268,7 +295,7 @@ export const DragVerify: FunctionComponent<DragVerifyProps> = (props: DragVerify
                     </div>
                 </div>
                 {/* 向右滑动填充拼图 / 再试一次 */}
-                <span className="slider-move-text">{intl({ id: 'swipe' })}</span>
+                <span className="slider-move-text">{intl({id: 'swipe'})}</span>
             </div>
             {loading && <Loading />}
         </div>
