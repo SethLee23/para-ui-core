@@ -128,8 +128,8 @@ export const DragVerify: FunctionComponent<DragVerifyProps> = (props: DragVerify
             imgBg.style.display = 'inline-block';
             if (!refDom.current) return;
             const sliderImgEle: HTMLDivElement | null = refDom.current.querySelector('.slider-img');
-            const sliderImgEleRect = sliderImgEle?.getBoundingClientRect();
-            const b = sliderImgEleRect!.width;
+            //const sliderImgEleRect = sliderImgEle?.getBoundingClientRect();
+            const b = sliderImgEle?.clientWidth!;
             constData.current.imgScale = a / b;
             sliderImgEle?.append(imgMove);
             imgMove.onload = () => {
