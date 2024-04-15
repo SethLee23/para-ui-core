@@ -25,7 +25,7 @@ export interface TimelineItemProps {
     /** 时间轴点图标 */
     dotIcon?: ReactNode;
     /** 时间轴内容 */
-    content?: ReactNode;
+    content?: string;
     /** 是否禁用 */
     disabled?: boolean;
 }

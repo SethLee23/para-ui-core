@@ -4,7 +4,7 @@
  * @description 国际化钩子
  */
 import React from 'react';
-import GlobalContext from '@para-ui/core/GlobalContext';
+import GlobalContext from './index';
 import { I18nData } from './intl';
 
 const useFormatMessage = (comName: string, defI18nData: I18nData) => {

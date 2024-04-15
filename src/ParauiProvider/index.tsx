@@ -1,5 +1,5 @@
 import React, { ReactNode } from 'react';
-import GlobalContext, { GlobalContextProps, changeConfirmLocale } from '@para-ui/core/GlobalContext';
+import GlobalContext, { GlobalContextProps, changeConfirmLocale } from '../GlobalContext';
 import { GetLanguage } from '@paraview/lib';
 import { I18nData, i18nIntl } from '../GlobalContext/intl';
 import '../Styles/index.scss';

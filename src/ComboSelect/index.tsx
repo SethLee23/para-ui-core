@@ -14,7 +14,7 @@ import { ComboSelectProps, SelectedOptions, TreeNodeProps, SelectOpt } from './i
 import clsx from 'clsx';
 import { getReplaceField, toArray, isRemoteLoad, getOverlaySize, debounce, closest } from './utils';
 import { DeepClone, ArrayToObject } from '@paraview/lib';
-import GlobalContext from '@para-ui/core/GlobalContext';
+import GlobalContext from '../GlobalContext';
 import useGlobalProps from '../Hooks/useGlobalProps';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
