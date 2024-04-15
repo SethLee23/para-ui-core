@@ -381,7 +381,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         return (
             <p className={'text-tip'}>
                 {text}
-                <Button variant={"text"} onClick={clickBtn}>{intl('update')}</Button>
+                {!disabled && <Button variant={"text"} onClick={clickBtn}>{intl('update')}</Button>}
             </p>
         )
     }
@@ -544,6 +544,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                                         }}
                                         value={valueCom.endTime}
                                         format={'YYYY-MM-DD'}
+                                        allowClear={false}
                                         onChange={changeEndTypeTime}
                                     />
                                 )

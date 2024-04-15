@@ -1,5 +1,4 @@
 import React from 'react';
-import {IntlProvider} from "react-intl"; // 国际化
 import Global from './context/global'
 import Router from './Router';
 import Menu from './components/layout/menu';
@@ -298,8 +297,7 @@ function App(props: IProps) {
                 Message,
                 Confirm
             }}>
-            <IntlProvider locale={locale} defaultLocale={(defaultLocale as languages)} messages={locales[locale].pack}>
-                <ParaUIProvider
+            <ParaUIProvider
                     language={locale}
                     locale={localeUI}
                     /*componentsProps={{
@@ -326,7 +324,6 @@ function App(props: IProps) {
                         top={<Header/>}
                     />
                 </ParaUIProvider>
-            </IntlProvider>
         </Global.Provider>
     );
 }
