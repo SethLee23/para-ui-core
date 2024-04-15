@@ -69,9 +69,7 @@ export default [
             commonjs(),
             // typescript支持
             typescript({
-                useTsconfigDeclarationDir: true,
-                tsconfigOverride: { compilerOptions: { noEmitOnError: false } },
-                check: false // 禁用类型检查
+                useTsconfigDeclarationDir: true
             }),
             // 支持读取json文件
             json(),
