@@ -1,7 +1,7 @@
 {
   "name": "@para-ui/core",
   "private": false,
-  "version": "4.0.19-aplha",
+  "version": "4.0.19-aplha2",
   "main": "./index.js",
   "typings": "./index.d.ts",
   "description": "Powered by Para FED",
