@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import React, { version, ReactNode } from 'react';
 import GlobalContext, { GlobalContextProps, changeConfirmLocale } from '../GlobalContext';
 import { GetLanguage } from '@paraview/lib';
 import { I18nData, i18nIntl } from '../GlobalContext/intl';
