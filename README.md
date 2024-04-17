@@ -1,3 +1,7 @@
+## 版本: 4.0.21
+    para-ui/core@4.0.20 发布
+        【表格操作按钮-OperateBtn】阻止事件冒泡
+
 ## 版本: 4.0.20
     para-ui/core@4.0.20 发布
         【滑块验证码-DragVerify】适配移动端
