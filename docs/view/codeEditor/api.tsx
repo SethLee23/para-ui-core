@@ -232,4 +232,56 @@ export const apiCodeEditorData: RowsData = [
             '    }) => void'
     }
 ]
+
+export const apiSuggestionsPorpsData:RowsData = [
+    {
+        name: 'label',
+        desc: '显示的提示内容',
+        type: 'string'
+    },
+    {
+        name: 'kind',
+        desc: '提示前面的图标enum CompletionItemKind {\n' +
+            '    Method = 0,\n' +
+            '    Function = 1,\n' +
+            '    Constructor = 2,\n' +
+            '    Field = 3,\n' +
+            '    Variable = 4,\n' +
+            '    Class = 5,\n' +
+            '    Struct = 6,\n' +
+            '    Interface = 7,\n' +
+            '    Module = 8,\n' +
+            '    Property = 9,\n' +
+            '    Event = 10,\n' +
+            '    Operator = 11,\n' +
+            '    Unit = 12,\n' +
+            '    Value = 13,\n' +
+            '    Constant = 14,\n' +
+            '    Enum = 15,\n' +
+            '    EnumMember = 16,\n' +
+            '    Keyword = 17,\n' +
+            '    Text = 18,\n' +
+            '    Color = 19,\n' +
+            '    File = 20,\n' +
+            '    Reference = 21,\n' +
+            '    Customcolor = 22,\n' +
+            '    Folder = 23,\n' +
+            '    TypeParameter = 24,\n' +
+            '    User = 25,\n' +
+            '    Issue = 26,\n' +
+            '    Snippet = 27\n' +
+            '}',
+        type: 'CompletionItemKind'
+    },
+    {
+        name: 'insertText',
+        desc: '选择后粘贴到编辑器中的文字',
+        type: 'string'
+    },
+    {
+        name: 'detail',
+        desc: '提示内容后的说明',
+        type: 'string'
+    }
+]
 export default apiData;

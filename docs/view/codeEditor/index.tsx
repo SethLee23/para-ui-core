@@ -8,7 +8,7 @@ import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import Loading from 'src/Loading';
 import {basicCodeEditor} from './codeString';
-import apiData, {apiCodeEditorData} from './api';
+import apiData, {apiCodeEditorData, apiSuggestionsPorpsData} from './api';
 import './index.scss';
 
 const ParaCodeEditor: FunctionComponent = () => {
@@ -39,6 +39,8 @@ const ParaCodeEditor: FunctionComponent = () => {
             </CodeBox>
             <APITable data={apiData} subTitle={'EditorProps'} />
             <APITable data={apiCodeEditorData} showApi={false} subTitle={'EditorClassProps'}/>
+            <APITable data={apiCodeEditorData} showApi={false} subTitle={'EditorClassProps'}/>
+            <APITable data={apiSuggestionsPorpsData} showApi={false} subTitle={'SuggestionsPorps'}/>
         </div>
     );
 };
