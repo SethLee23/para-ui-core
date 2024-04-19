@@ -39,8 +39,9 @@
         &:hover {
             .upload-image-picture-card {
                 color: $NP1;
+                border: 1px dashed $NPT8;
                 .upload-image-text {
-                    color: $NT2;
+                    color: $NP1;
                 }
             }
         }
@@ -56,6 +57,7 @@
         height: 100%;
         font-size: $small;
         color: $NT1;
+        border: 1px dashed $NA1;
 
 
         .upload-image-select-tooltip-wrapper {

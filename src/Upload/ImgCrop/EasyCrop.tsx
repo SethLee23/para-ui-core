@@ -109,7 +109,7 @@ const EasyCrop = forwardRef<EasyCropHandle, EasyCropProps>((props, ref) => {
                 maxZoom={maxZoom}
                 onMediaLoaded={onMediaLoaded}
                 onCropComplete={onCropComplete}
-                classes={{ containerClassName: `${PREFIX}-container`, mediaClassName: `${PREFIX}-media` }}
+                classes={{ containerClassName: `${PREFIX}-container`, mediaClassName: `${PREFIX}-media`, cropAreaClassName: `${PREFIX}-crop` }}
             />
             {zoom && (
                 <section className={`${PREFIX}-control ${PREFIX}-control-zoom`}>

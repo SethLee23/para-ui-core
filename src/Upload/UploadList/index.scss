@@ -10,7 +10,7 @@
   //text
   &-text {
     .upload-list-item {
-      margin-top: 10px;
+      margin-top: 8px;
       position: relative;
 
       &-info {
@@ -118,13 +118,19 @@
 
       > svg {
         font-size: 30px;
-        color: $NGT8;
+        color: $NG1;
         margin-bottom: 6px;
       }
 
       &-name {
         font-size: $small;
         color: $NG1;
+        padding: 0 10px;
+        width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: center;
       }
     }
 
@@ -136,6 +142,7 @@
       margin-right: 16px;
       border-radius: $radius;
       cursor: default;
+      overflow: hidden;
 
       &::before {
         content: ' ';
@@ -178,7 +185,7 @@
         text-overflow: ellipsis;
         overflow: hidden;
         white-space: nowrap;
-        background-color: $NT1;
+        background-color: $ND1;
         border-radius: 0 0 $radius $radius;
         color: $NA4;
         transition: .3s;

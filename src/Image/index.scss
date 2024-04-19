@@ -171,6 +171,7 @@ $text-color-disabled: $NT3;
 
         &-progress {
             margin-bottom: 20px;
+            color: $NA4;
         }
 
         &-operations {
@@ -187,6 +188,7 @@ $text-color-disabled: $NT3;
                     color: $NA4;
                     transition: all 0.3s;
                     font-size: 24px;
+                    vertical-align: top;
                 }
 
                 &:hover {
