@@ -544,6 +544,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '林海东',
             newCom: true
         },
+        {
+            label: 'CodeEditor 代码编辑器',
+            type: 'router',
+            path: '/scene/codeEditor',
+            component: lazy(() => import('../view/codeEditor')),
+            author: '林海东',
+            newCom: true
+        },
         // 其它
         // {label: '其它', type: 'level', path: '/other',},
         { label: '国际化', type: 'router', path: '/locale', component: lazy(() => import('../view/locale')) }

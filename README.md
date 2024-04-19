@@ -1,3 +1,20 @@
+## 版本: 4.0.20
+    para-ui/core@4.0.20 发布
+        【滑块验证码-DragVerify】适配移动端
+        【表格操作按钮-OperateBtn】阻止事件冒泡
+
+## 版本: 4.0.19
+    para-ui/core@4.0.19 发布
+        【下拉框-Select】修改多选模式，布局方式，防止火狐浏览器宽度足够出现...
+
+## 版本: 4.0.18
+    para-ui/core@4.0.18 发布
+        【对话框-Modal】去除 modal 的最大高度限制
+
+## 版本: 4.0.17
+    para-ui/core@4.0.17 发布
+        【周期选择器-CycleSelector】去除截止时间清空
+
 ## 版本: 4.0.16
     para-ui/core@4.0.16 发布
         【级联下拉菜单-PopMenu】组件新增

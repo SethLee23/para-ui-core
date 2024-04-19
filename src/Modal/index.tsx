@@ -191,7 +191,7 @@ export const Modal: React.FC<ModalProps> = props => {
     //自定义内容样式
     const getContentStyle = () => {
         return {
-            maxHeight: 478,
+            // maxHeight: 'calc(100vh - 162px)',
             minHeight: 118,
             width: contentWidth,
             height: contentHeight,

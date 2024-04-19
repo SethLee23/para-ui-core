@@ -14,7 +14,8 @@ build:
     - npm run build
     - cd dist
     - npm publish --access public
-    - curl "http://fed.paraview.cn/cnpm-sync/sync?name=%40para-ui%2Fcore"
+    - curl -X PUT https://registry-direct.npmmirror.com/-/package/@para-ui/core/syncs
+    # - curl "http://fed.paraview.cn/cnpm-sync/sync?name=%40para-ui%2Fcore"
   only:
     - master
     - v3.x
