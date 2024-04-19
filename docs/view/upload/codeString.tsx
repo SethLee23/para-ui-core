@@ -18,7 +18,7 @@ return(
         action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
         onChange={onChange}
         >
-        点击上传
+        上传文件
         </Upload>
     </>
 )
@@ -144,7 +144,7 @@ return(
         </ImgCrop>
 
  <br/> <br/> <br/>
-        <p style={{marginBottom: 10}}> 2. 无限制拖动/指定裁剪大小/指定标签</p>
+        <p style={{marginBottom: 10}}> 2. 自定义裁剪区域尺寸 / 放大缩小快捷点位置 / 放大缩小快捷点百分比</p>
         <ImgCrop rotate
                 minZoom={0}
                 cropperProps={{restrictPosition: false}}
@@ -452,7 +452,7 @@ import Delete from '@para-ui/icons/Delete';
                        onChange={onChange}
                        defaultFileList={defaultFileList2}
                    >
-                       点击上传
+                       上传文件
                    </Upload>
                    <br/>
                    <br/>
@@ -571,7 +571,7 @@ import PreviewOpen from "@para-ui/icons/PreviewOpen";
                            event?.stopPropagation()
                        }}
                    >
-                       点击上传
+                       上传文件
                    </Upload>
                </>)`
 
@@ -653,7 +653,7 @@ import PreviewOpen from "@para-ui/icons/PreviewOpen";
                        onChange={onChange}
                        defaultFileList={defaultFileList2}
                    >
-                       点击上传
+                       上传文件
                    </Upload>
                    <br/>
                    <br/>
@@ -758,7 +758,7 @@ import PreviewOpen from "@para-ui/icons/PreviewOpen";
                            return false
                        }}
                    >
-                       点击上传
+                       上传文件
                    </Upload>
                    <br/>
                    <br/>
@@ -865,7 +865,7 @@ import PreviewOpen from "@para-ui/icons/PreviewOpen";
                        onChange={onChange}
                        defaultFileList={defaultFileList2}
                    >
-                       点击上传
+                       上传文件
                    </Upload>
                    <br/>
                    <br/>

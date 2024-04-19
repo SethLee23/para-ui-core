@@ -40,7 +40,7 @@
             align-items: center;
             font-size: $small;
             line-height: 1;
-            border: 2px dashed $NA1;
+            border: 1px dashed $NA1;
             background-color: $NA3;
             border-radius: $radius;
             cursor: pointer;
@@ -49,6 +49,10 @@
             &:hover {
                 border-color: $NPT8;
                 //background-color: $B5;
+
+                .upload-drag-text {
+                    color: $NP1;
+                }
             }
 
             .upload-drag-icon {

@@ -7,7 +7,7 @@ import Microsoft from '@para-ui/icons/Microsoft';
 import BlacklistAudit from '@para-ui/icons/BlacklistAudit';
 import Delete from '@para-ui/icons/Delete';
 import PreviewOpen from "@para-ui/icons/PreviewOpen";
-import InfoCircleIcon from '@para-ui/icons/InfoCircle';
+import WarningCircleIcon from '@para-ui/icons/WarningCircle';
 import { UploadListProps, UploadFile } from '../interface';
 import Tooltip from '../../Tooltip';
 import AutoTips from '../../AutoTips';
@@ -17,7 +17,7 @@ import { $prefixCls } from '../../GlobalContext/constant';
 import { isImageUrl } from '../util';
 import './index.scss';
 
-const FileIcon = (props: {className: srting}) => {
+const FileIcon = (props: {className: string}) => {
     const {className='upload-list-picture-file'} = props
 
     return (
@@ -79,6 +79,12 @@ export const UploadList: FunctionComponent<UploadListProps> = (props: UploadList
     };
 
     const isError = (file: UploadFile) => file.status === 'error';
+
+    const onImageError = (file: UploadFile) => {
+        if (file.status === 'error') return;
+        file.status = 'error';
+        setUploadList([...uploadList]);
+    }
 
     const previewItems = useMemo(() => {
         const originItems = items?.filter(item => isImageUrl(item) && !isError(item));
@@ -156,7 +162,7 @@ export const UploadList: FunctionComponent<UploadListProps> = (props: UploadList
     // 渲染图标
     const renderIcon = (file: UploadFile) => {
         const isImage: boolean = isImageUrl(file);
-        if (file.status === 'error') return <InfoCircleIcon />;
+        if (file.status === 'error') return <WarningCircleIcon />;
         return isImage ? <PhotoIcon /> : <TextIcon />;
     };
 
@@ -235,6 +241,7 @@ export const UploadList: FunctionComponent<UploadListProps> = (props: UploadList
                         <img
                             src={file.thumbUrl || file.dataUrl || file.url}
                             alt={file.name}
+                            onError={() => onImageError(file)}
                         />
                     ) : (
                         <FileIcon className={'upload-list-picture-file'}/>
