@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react';
+import React, { FunctionComponent, useEffect, useRef, useState, useMemo } from 'react';
 import RcUpload from 'rc-upload';
 import clsx from 'clsx';
 import UploadIcon from '@para-ui/icons/UploadFile';
@@ -68,6 +68,10 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
     const { uploadErrorMsg = intl({ id: 'uploadError' }), leaveDelay = 2000 } =
         typeof showUploadError === 'boolean' ? {} : showUploadError; //错误信息提示
     const cropFileRef = useRef<RcFile>(); //裁剪文件
+    const isAvatarMode = useMemo(
+        () => !showUploadList && avatar.imageUrl && !showLoading,
+        [showUploadList, avatar.imageUrl, showLoading]
+    );
 
     useEffect(() => {
         setShowLoading(loading);
@@ -284,7 +288,7 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
                     <div className="upload-image-select-tooltip-wrapper">{uploadNode}</div>
                 </Tooltip>
             );
-        if (!showUploadList && avatar.imageUrl && !showLoading) {
+        if (isAvatarMode) {
             return avatarUploadNode;
         }
         return <>{uploadNode}</>;
@@ -299,7 +303,7 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
                     {...(overrideProps as any)}
                     prefixCls={`${$rcPrefixCls}-upload`}
                 >
-                    <div className={'upload-image-picture-card'}>{renderUploadContent()}</div>
+                    <div className={`${isAvatarMode ? 'is-avatar ' : ''}upload-image-picture-card`}>{renderUploadContent()}</div>
                 </RcUpload>
                 {errTip && !removeErrorTip && (
                     <ErrorTip

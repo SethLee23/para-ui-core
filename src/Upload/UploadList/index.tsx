@@ -197,7 +197,7 @@ export const UploadList: FunctionComponent<UploadListProps> = (props: UploadList
                 <div className={clsx('upload-list-fileicon', showRemoveIcon && 'upload-list-fileicon-active')}>
                     {renderIcon(file)}
                 </div>
-                <AutoTips>{fileName}</AutoTips>
+                <AutoTips placement="top-start">{fileName}</AutoTips>
             </div>
         );
         if (isError(file) && typeof file.response === 'string') return <Tooltip title={file.response}>{listItem}</Tooltip>;
