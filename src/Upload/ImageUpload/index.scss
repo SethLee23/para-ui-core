@@ -33,19 +33,23 @@
                 svg {
                     color: $NT2;
                 }
-            }
-        }
-
-        &:hover {
-            .upload-image-picture-card {
-                color: $NP1;
-                border: 1px dashed $NPT8;
-                .upload-image-text {
-                    color: $NP1;
+                .upload-image-picture-card {
+                    color: $NT2;
                 }
             }
         }
 
+        &:hover {
+            .#{$rcPrefixCls}-upload:not(.#{$rcPrefixCls}-upload-disabled) {
+                .upload-image-picture-card {
+                    color: $NP1;
+                    border-color: $NPT8;
+                    .upload-image-text {
+                        color: $NP1;
+                    }
+                }
+            }
+        }
     }
 
     .upload-image-picture-card {
@@ -58,6 +62,11 @@
         font-size: $small;
         color: $NT1;
         border: 1px dashed $NA1;
+        border-radius: $radius;
+
+        &.is-avatar {
+            border: none;
+        }
 
 
         .upload-image-select-tooltip-wrapper {

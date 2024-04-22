@@ -16,6 +16,7 @@ $PREFIX: #{$prefixCls}-img-crop;
 
     .#{$PREFIX}-crop {
       border-radius: $radius;
+      border: none;
     }
   }
 

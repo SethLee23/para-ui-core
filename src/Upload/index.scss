@@ -33,7 +33,6 @@
         .upload-drag-container {
             display: inline-flex;
             width: 100%;
-            max-width: 590px;
             height: 200px;
             flex-direction: column;
             justify-content: center;
@@ -91,9 +90,13 @@
 
         .#{$rcPrefixCls}-upload {
             display: block;
+            max-width: 590px;
             &-disabled {
                 color: $NT2;
                 cursor: not-allowed;
+                & > div {
+                    width: 100%;
+                }
                 .upload-drag-container {
                     cursor: not-allowed;
                     &:hover {
@@ -101,7 +104,7 @@
                     }
                     .upload-drag-icon {
                         svg {
-                            color: $NT2;
+                            color: $NT3;
                         }
                     }
                     .upload-drag-text {
