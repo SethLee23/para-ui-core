@@ -115,6 +115,7 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
 
     // 点击选项
     const clickItem = (item: OperateBtnListProps, index: number) => async (e: any) => {
+        e.stopPropagation();
         if (item.disabled || handLoadStatus(item, index)) return;
         if (clickCloseMore) closeMore();
         const handKey = item[key];
@@ -257,6 +258,9 @@ const OperateBtn: FunctionComponent<OperateBtnProps> = (props: OperateBtnProps) 
                             }}*/
                             //onClick={clickMore}
                             className={'operate-btn-more'}
+                            onClick={(e: any) => {
+                                e.stopPropagation();
+                            }}
                         >
                             <More />
                         </Button.IconButton>
