@@ -2,6 +2,7 @@
     para-ui/core@4.0.20 发布
         【滑块验证码-DragVerify】适配移动端
         【表格操作按钮-OperateBtn】阻止事件冒泡
+        【表格-Table】修复表格拖拽，过滤不显示列宽度叠加
 
 ## 版本: 4.0.19
     para-ui/core@4.0.19 发布

@@ -1163,7 +1163,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             width: result.width
         };
         setHeadDataConfig({...constData.current.headDataConfig}); // 设置表格列配置,被拖动的width
-        handHeadDataCom([...headData]); // 重新计算表格的最小宽度
+        handHeadDataCom([...headDataCom]); // 重新计算表格的最小宽度
         // 本地记住拖动列宽度
         setLocalStorageHeadCom({
             headDataConfig: constData.current.headDataConfig,
