@@ -1,5 +1,5 @@
-import React, { ReactNode } from 'react';
-import GlobalContext, { GlobalContextProps, changeConfirmLocale } from '@para-ui/core/GlobalContext';
+import React, { version, ReactNode } from 'react';
+import GlobalContext, { GlobalContextProps, changeConfirmLocale } from '../GlobalContext';
 import { GetLanguage } from '@paraview/lib';
 import { I18nData, i18nIntl } from '../GlobalContext/intl';
 import '../Styles/index.scss';
@@ -32,6 +32,7 @@ export const ParauiProvider = (props: Props) => {
     };
 
     React.useEffect(() => {
+        // console.log('%c para-ui react version ===>', 'color:#ff4d4f', version);
         // Confirm 国际化
         const lang = props.language || GetLanguage();
         const locale = props.locale || {};

@@ -4,7 +4,7 @@
  * @description 分页组件
  */
 import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from 'react';
-import GlobalContext from '@para-ui/core/GlobalContext';
+import GlobalContext from '../GlobalContext';
 import { $prefixCls, $rcPrefixCls } from '../GlobalContext/constant';
 import TextField from '../TextField';
 import useFormatMessage from '../GlobalContext/useFormatMessage';

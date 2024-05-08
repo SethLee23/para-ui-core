@@ -1,6 +1,5 @@
 import React, {FunctionComponent} from 'react';
 import {useHistory} from 'react-router-dom'
-import {useFormatMessage} from 'react-intl-hooks';
 import {languages} from '../../locale/index'
 import Global from '../../context/global'
 import {Prism as SyntaxHighlighter} from 'react-syntax-highlighter';
@@ -15,7 +14,6 @@ const Home: FunctionComponent = (props: Props) => {
     const history = useHistory();
     // 引用全局共享数据context
     const {setLocale, locales, locale, Message, Confirm} = React.useContext(Global);
-    const intl = useFormatMessage();
 
     const changeLang = async (locale: languages) => {
         const ok = await Confirm.info({content: '是否切换语言?'});

@@ -1,3 +1,7 @@
+## 版本: 4.0.21
+        【React】升级React版本到17.0.2
+        【GlobalContext】调整GlobalContext为引用本地
+
 ## 版本: 4.0.20
         【组合选择器-ComboSelect】选中项新增超出收起、表格固定分页样式
         【滑块验证码-DragVerify】适配移动端

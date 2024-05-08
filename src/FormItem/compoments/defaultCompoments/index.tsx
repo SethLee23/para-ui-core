@@ -1,5 +1,4 @@
 import React, { FC, ReactNode } from 'react';
-// import * as paraUi from '@para-ui/core';
 
 interface DefaultCompomentsProps {
     moudle: any;

@@ -16,7 +16,7 @@ import {
 } from '../util';
 import { PickerProps, PickerTimeProps, Components, pickerFormatMap } from '.';
 import ELocale from '../lang';
-import GlobalContext from '@para-ui/core/GlobalContext';
+import GlobalContext from '../../GlobalContext';
 import Label from '../../Label';
 import HelperText from '../../HelperText';
 import { $prefixCls } from '../../GlobalContext/constant';
