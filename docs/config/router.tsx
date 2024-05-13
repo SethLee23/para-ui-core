@@ -554,7 +554,18 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         },
         // 其它
         // {label: '其它', type: 'level', path: '/other',},
-        { label: '国际化', type: 'router', path: '/locale', component: lazy(() => import('../view/locale')) }
+        { label: '国际化', type: 'router', path: '/locale', component: lazy(() => import('../view/locale')) },
+        // 设计
+        { label: '设计', type: 'level', path: '/design' },
+        {
+            label: '色卡',
+            type: 'router',
+            path: '/design/colors',
+            component: lazy(() => import('../view/design/colors')),
+            author: '李思情',
+            newCom: true
+        },
+
     ];
 };
 
