@@ -241,7 +241,7 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
                             if (inputType === 'Switch') str += ' row-form-switch';
                             if (className) str += ` ${className}`;
                             const styleCom = {...style};
-                            if (!style?.width && !style?.flex) styleCom.flex = 1;
+                            if (!style?.width && !style?.flex) (styleCom as any).flex = 1;
                             return (
                                 <div
                                     key={index}

@@ -70,7 +70,7 @@ const Root: FunctionComponent = () => {
                     }
                 </Switch>
                 {
-                    !['/home', '/icons', '/locale'].includes(currentRouter) ? <IndexBar/> : null
+                    !['/home', '/icons', '/locale', "/design/colors"].includes(currentRouter) ? <IndexBar/> : null
                 }
             </Suspense>
         </HashRouter>

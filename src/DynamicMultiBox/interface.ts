@@ -12,7 +12,7 @@ import {
     InputLangProps,
     ComboSelectProps,
     DatePickerProps
-} from '@para-ui/core';
+} from '../index';
 import {LabelProps} from "../Label";
 import {TooltipProps} from "../Tooltip";
 

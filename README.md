@@ -1,7 +1,16 @@
+## 版本: 4.0.22
+        【Tree】修复从左侧移入树节点时，超出省略弹窗未展示
+        【colors】添加色卡
+
+## 版本: 4.0.21
+        【React】升级React版本到17.0.2
+        【GlobalContext】调整GlobalContext为引用本地
+
 ## 版本: 4.0.20
-    para-ui/core@4.0.20 发布
+        【组合选择器-ComboSelect】选中项新增超出收起、表格固定分页样式
         【滑块验证码-DragVerify】适配移动端
         【表格操作按钮-OperateBtn】阻止事件冒泡
+        【表格-Table】修复表格拖拽，过滤不显示列宽度叠加
 
 ## 版本: 4.0.19
     para-ui/core@4.0.19 发布

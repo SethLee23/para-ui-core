@@ -40,7 +40,10 @@ export interface ComboSelectProps extends HelperTextDetailProps {
     /**search 占位符*/
     searchPlaceholder?: string;
     /**最大显示数*/
+    /** @deprecated This attribute has been deprecated */
     maxCount?: number; //最大显示tag数量
+    /** 超出换行 */
+    overLine?: boolean;
     /**禁用选择器*/
     disabled?: boolean; //禁用
     /** 支持清除 */

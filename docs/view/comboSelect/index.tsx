@@ -281,19 +281,6 @@ const ParaComboSelect: FunctionComponent = () => {
                     value={defaultValue}
                 />
             </CodeBox>
-
-            <CodeBox components={{useRef,ComboSelect}} code={maxCountCombo} title={'最大显示数'} description={'使用 maxCount 限制最大显示数。'}>
-                <ComboSelect
-                    mode={'list'}
-                    TreeProps={{
-                        treeData: listData
-                    }}
-                    maxCount={3}
-                    allowClear={true}
-                    maxTagTextLength={10}
-                />
-            </CodeBox>
-
             <CodeBox components={{useRef,ComboSelect}} code={comboWithSearch} title={'搜索'} description={'带有搜索的选择器。'}>
                 <ComboSelect
                     mode={'table'}

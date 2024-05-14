@@ -97,7 +97,8 @@ export default {
     "customCycle": "Custom cycle",
     "cancel": "Cancel",
     "confirm": "Confirm",
-    "next": "Next"
+    "next": "Next",
+    "monthDay": "`{month}th{day}st`"
   },
   "DatePicker": {
     "lang": {
@@ -177,7 +178,7 @@ export default {
   },
   "Pagination": {
     "total": "Total {total}",
-    "barPage": " / page",
+    "barPage": " / Page",
     "prevPage": "Prev",
     "nextPage": "Next",
     "jumpTo": "Go to",
@@ -230,8 +231,8 @@ export default {
   },
   "Table": {
     "empty": "Empty",
-    "determine": "Ok",
     "restoreDefault": "Restore Default",
+    "determine": "Confirm",
     "serial": "Sort",
     "loadMore": "Load more",
     "refresh": "Refresh",

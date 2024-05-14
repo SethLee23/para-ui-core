@@ -1,9 +1,7 @@
 import React, {FunctionComponent} from 'react';
 import './index.scss';
-import {useFormatMessage} from "react-intl-hooks";
 
 const Loading: FunctionComponent = () => {
-    const intl = useFormatMessage();
 
     const [style, setStyle] = React.useState({opacity: 0});
     React.useEffect(() => {
