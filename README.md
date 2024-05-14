@@ -1,3 +1,6 @@
+## 版本: 4.0.22
+        【Tree】修复从左侧移入树节点时，超出省略弹窗未展示
+
 ## 版本: 4.0.21
         【React】升级React版本到17.0.2
         【GlobalContext】调整GlobalContext为引用本地
