@@ -14,7 +14,7 @@ import Select from '../Select';
 import TextField from '../TextField';
 import Popover from '../Popover';
 import Button from '../Button';
-import GlobalContext from "@para-ui/core/GlobalContext";
+import GlobalContext from "../GlobalContext";
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 import localeJson from "./lang";
 import HelperText, {HelperTextDetailProps} from "../HelperText";

@@ -35,11 +35,6 @@ const apiData: RowsData = [
         default: '请输入'
     },
     {
-        name: 'maxCount',
-        desc: '最大显示数',
-        type: 'number'
-    },
-    {
         name: 'disabled',
         desc: '是否禁用选择器',
         type: 'boolean',

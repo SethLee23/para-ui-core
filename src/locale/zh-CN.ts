@@ -97,7 +97,8 @@ export default {
     "customCycle": "自定义周期",
     "cancel": "取 消",
     "confirm": "确 定",
-    "next": "次后"
+    "next": "次后",
+    "monthDay": "`{month}月{day}日`"
   },
   "DatePicker": {
     "lang": {

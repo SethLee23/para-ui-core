@@ -7,7 +7,6 @@ import React from 'react';
 import SlickCarousel, { Settings } from 'react-slick';
 import clsx from 'clsx';
 import { $prefixCls } from '../GlobalContext/constant';
-import Button from '@para-ui/core/Button';
 import RightCircleF from '@para-ui/icons/RightCircleF';
 import LeftCircleF from '@para-ui/icons/LeftCircleF';
 

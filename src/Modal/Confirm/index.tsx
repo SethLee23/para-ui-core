@@ -8,7 +8,7 @@ import CloseCircleF from '@para-ui/icons/CloseCircleF';
 import clsx from 'clsx';
 import Button, { ButtonProps } from '../../Button';
 import { UUID } from '@paraview/lib';
-import { getConfirmLocale } from '@para-ui/core/GlobalContext';
+import { getConfirmLocale } from '../../GlobalContext';
 import { $prefixCls } from '../../GlobalContext/constant';
 import './index.scss';
 

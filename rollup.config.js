@@ -69,7 +69,7 @@ export default [
             commonjs(),
             // typescript支持
             typescript({
-                useTsconfigDeclarationDir: true,
+                useTsconfigDeclarationDir: true
             }),
             // 支持读取json文件
             json(),

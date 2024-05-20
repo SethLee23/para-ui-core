@@ -8,7 +8,7 @@ import Empty, {EmptyProps} from '../Empty';
 import Label, {LabelTooltipProps} from '../Label';
 import Dropdown from '../Dropdown';
 import {DeepClone, UUID} from '@paraview/lib';
-import GlobalContext from '@para-ui/core/GlobalContext';
+import GlobalContext from '../GlobalContext';
 import CloseIcon from '@para-ui/icons/Close';
 import CloseCircleF from '@para-ui/icons/CloseCircleF';
 import Down from '@para-ui/icons/Down';
