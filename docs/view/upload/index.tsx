@@ -15,23 +15,89 @@ import {
     manualUpload,
     dragUpload,
     updateAvatar,
-    cropImage, loadingUpload
+    cropImage,
+    loadingUpload,
+    uploadResult,
+    customAction,
+    preview, customPreview, disableToolTip, imageUploadReadOnly
 } from './codeString';
 import apiData, {imgCropApi} from './api';
 import {Post} from '@paraview/lib';
+import EditOutline from '@para-ui/icons/EditOutline';
+import BlacklistAudit from '@para-ui/icons/BlacklistAudit';
+import Delete from '@para-ui/icons/Delete';
+import PreviewOpen from "@para-ui/icons/PreviewOpen";
 import './index.scss';
 
 const {ImageUpload, Dragger, ImgCrop} = Upload;
 
 //upload
 const ParaUpload: FunctionComponent = () => {
-
+    const [loading1, setLoading1] = React.useState(false)
     const [uploading, setUploading] = React.useState<boolean>(false);
     const [manualFileList, setManualFileList] = React.useState<UploadFile[]>([]);
     const [image, setImage] = React.useState<any>({
         imageUrl: '',
         imageName: ''
     });
+
+    const [visible, setVisible] = React.useState(false);
+    const [current, setCurrent] = React.useState(0)
+
+
+    const defaultFileList2: UploadFile[] = [
+        {
+            uid: '1',
+            url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+            name: '1.png'
+        },
+        {
+            uid: '2',
+            name: '2.png',
+            type: 'image/png',
+            status: 'error',
+            url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+            response: 'Server Error 500', // custom error message to show
+        },
+        {
+            uid: '3',
+            url: 'https://gw.alipayobjects.com/zos/antfincdn/cV16ZqzMjW/photo-1473091540282-9b846e7965e3.webp',
+            name: '3.png'
+        },
+        {
+            uid: '4',
+            name: '4.xlsx',
+            url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.xlsx',
+            type: 'xlsx'
+        },
+
+
+        {
+            uid: '5',
+            url: 'https://gw.alipayobjects.com/zos/antfincdn/LlvErxo8H9/photo-1503185912284-5271ff81b9a8.webp',
+            name: '5.png'
+        },
+    ];
+
+    const list: OperateBtnListProps[] = [
+        {
+            label: '预览',
+            icon: <PreviewOpen/>,
+            key: 'edit'
+        },
+        {
+            label: '删除',
+            key: 'delete',
+            icon: <Delete />,
+        }
+    ]
+
+
+    const clickBtn = (file: UploadFile, actions: IActions, item: OperateBtnListProps) => {
+        console.log(file, actions.onRemove, item, 'clickBtn')
+        if(item.key === 'delete') actions.onRemove(file)
+        if(item.key === 'edit') actions.onPreview(file)
+    }
 
 
     const onChange = (files: UploadFile[]) => {
@@ -119,7 +185,7 @@ const ParaUpload: FunctionComponent = () => {
                     上传图片
                 </ImageUpload>
             </CodeBox>
-            <CodeBox components={{Upload,Button,Message}} code={imageUpload} title={'照片墙 readonly 模式'} description={'照片墙预览模式'}>
+            <CodeBox components={{Upload,Button,Message}} code={imageUploadReadOnly} title={'照片墙 readonly 模式'} description={'照片墙预览模式'}>
                 <ImageUpload
                     action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
                     onChange={onChange}
@@ -228,7 +294,224 @@ const ParaUpload: FunctionComponent = () => {
             </CodeBox>
             <CodeBox code={loadingUpload} components={{Upload,Button,Message,ImageUpload,Dragger}} title={'loading'}
                      description={`上传带loading`}>
+                          <Dragger
+                multiple={true}
+                name={'file'}
+                defaultFileList={defaultFileList}
+                onChange={onChange}
+                loading={loading1}
+                customRequest={(e) => {
+                    console.log('e:::', e)
+                    setLoading1(true)
+                    setTimeout(() => { setLoading1(false) }, 3000)
+                }}
+            />
             </CodeBox>
+
+            <CodeBox code={uploadResult}
+                     components={{Upload,Button,Message,ImageUpload,Dragger, EditOutline, BlacklistAudit, Delete}}
+                     title={'上传结果'}
+                     description={`①  成功:  显示对应图标、文件名、删除按钮②  失败:  显示赌赢图标、文件名 ( 红色高亮 )  +  后台返回错误提示, hover后显示 `}>
+                <>
+                    <h3>Upload</h3>
+                    <br/>
+                    <Upload
+                        name={'file'}
+                        action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                        onChange={onChange}
+                        defaultFileList={defaultFileList2}
+                    >
+                        点击上传
+                    </Upload>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <h3>ImageUpload</h3>
+                    <br/>
+                    <Upload.ImageUpload
+                        // action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                        defaultFileList={defaultFileList2}
+                        onChange={onChange}
+                        stash
+                    >
+                        上传图片
+                    </Upload.ImageUpload>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <h3>Dragger</h3>
+                    <br/>
+                    <Upload.Dragger
+                        action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                        multiple={true}
+                        name={'file'}
+                        defaultFileList={defaultFileList2}
+                        onChange={onChange}
+                    />
+                </>
+            </CodeBox>
+
+            <CodeBox code={customAction}
+                     components={{Upload,Button,Message,ImageUpload,Dragger, EditOutline, BlacklistAudit, Delete, PreviewOpen}}
+                     title={'操作功能自定义'}
+                     description={`使用场景: 新增其他操作按钮;按钮组数: <= 2个, 如刷新功能 ( 由产线自定义开发 ) `}>
+                <>
+                    <Upload
+                        disabledTooltip={'错误提示'}
+                        name={'file'}
+                        action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                        onChange={onChange}
+                        defaultFileList={defaultFileList2}
+                        operateBtnProps={(file, actions) => ({
+                            list: file.status === 'error' ? [{
+                                label: '删除',
+                                key: 'delete',
+                                icon: <Delete />,
+                            }] : list,
+                            onClick: (item) => clickBtn(file, actions, item)
+                        })}
+                        onPreview={(file, event) => {
+                            event?.preventDefault()
+                            event?.stopPropagation()
+                        }}
+                    >
+                        点击上传
+                    </Upload>
+                </>
+            </CodeBox>
+
+            <CodeBox code={preview}
+                     components={{Upload,Button,Message,ImageUpload,Dragger, EditOutline, BlacklistAudit, Delete, PreviewOpen}}
+                     title={'预览'}
+                     description={`- 按钮 / 卡片 点击文件名:  新开页面进行展示\r\n - 图片 直接预览`}>
+                <>
+                    <h3>Upload</h3>
+                    <br/>
+                    <Upload
+                        name={'file'}
+                        action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                        onChange={onChange}
+                        defaultFileList={defaultFileList2}
+                    >
+                        点击上传
+                    </Upload>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <h3>ImageUpload</h3>
+                    <br/>
+                    <Upload.ImageUpload
+                        defaultFileList={defaultFileList2}
+                        onChange={onChange}
+                        stash
+                        accept='*'
+                    >
+                        上传文件
+                    </Upload.ImageUpload>
+                    <br/>
+                    <br/>
+                    <br/>
+                </>
+            </CodeBox>
+
+            <CodeBox code={customPreview}
+                     components={{Upload,Button,Message,ImageUpload,Dragger, EditOutline, BlacklistAudit, Delete, PreviewOpen}}
+                     title={'自定义预览'}
+                     description={`onPreview 自定义预览`}>
+                <>
+                    <h3>Upload</h3>
+                    <br/>
+                    <Upload
+                        name={'file'}
+                        action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                        onChange={onChange}
+                        defaultFileList={defaultFileList2}
+                        onPreview={(file, evt) => {
+                            console.log(file)
+                            // 阻止新开页面
+                            evt?.preventDefault()
+                            Message.success('自定义预览')
+                            return false
+                        }}
+                    >
+                        点击上传
+                    </Upload>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <h3>ImageUpload</h3>
+                    <br/>
+                    <Upload.ImageUpload
+                        defaultFileList={defaultFileList2}
+                        onChange={onChange}
+                        stash
+                        accept='*'
+                        onPreview={(file, evt) => {
+                            console.log(file)
+                            // 阻止新开页面
+                            evt?.preventDefault()
+                            Message.success('自定义预览')
+                            return false
+                        }}
+                    >
+                        上传图片
+                    </Upload.ImageUpload>
+                    <br/>
+                    <br/>
+                    <br/>
+                </>
+            </CodeBox>
+
+            <CodeBox code={disableToolTip}
+                     components={{Upload,Button,Message,ImageUpload,Dragger, EditOutline, BlacklistAudit, Delete, PreviewOpen}}
+                     title={'禁用'}
+                     description={`禁用态`}>
+                <>
+                    <h3>Upload</h3>
+                    <br/>
+                    <Upload
+                        disabled
+                        disabledTooltip={'错误提示'}
+                        name={'file'}
+                        action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                        onChange={onChange}
+                        defaultFileList={defaultFileList2}
+                    >
+                        点击上传
+                    </Upload>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <h3>ImageUpload</h3>
+                    <br/>
+                    <Upload.ImageUpload
+                        disabled
+                        disabledTooltip={{title: '错误提示'}}
+                        // action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                        defaultFileList={defaultFileList2}
+                        onChange={onChange}
+                        stash
+                        accept='*'
+                    >
+                        上传图片
+                    </Upload.ImageUpload>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <h3>Dragger</h3>
+                    <br/>
+                    <Upload.Dragger
+                        disabled
+                        disabledTooltip={{title: '错误提示'}}
+                        action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                        multiple={true}
+                        name={'file'}
+                        defaultFileList={defaultFileList2}
+                        onChange={onChange}
+                    />
+                </>
+            </CodeBox>
+
 
             <APITable data={apiData}/>
             <APITable data={imgCropApi} showApi={false} subTitle={'ImgCrop'}/>

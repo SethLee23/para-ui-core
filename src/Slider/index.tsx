@@ -18,12 +18,14 @@ import './index.scss';
 
 //handle visible type
 export type Visibles = { [index: number]: boolean };
+const sliderPrefixCls = `${$prefixCls}-slider`;
 
 //slider 滑块
 export const Slider: FunctionComponent<SliderSingleProps | SliderRangeProps> = (
     props: SliderSingleProps | SliderRangeProps
 ) => {
-    const { range, step, className, ...restProps } = props;
+    const { range, step, className, prefix = null, suffix = null, ...restProps } = props;
+
     const prefixCls = `${$rcPrefixCls}-slider`;
     const tooltipPrefixCls = `${$rcPrefixCls}-slider-tooltip`;
     let draggableTrack: boolean | undefined;
@@ -61,13 +63,13 @@ export const Slider: FunctionComponent<SliderSingleProps | SliderRangeProps> = (
         } = config;
         const {
             tipFormatter = tipFormatterFn,
-            tooltipVisible,
+            tooltipVisible = true,
             tooltipPlacement,
             getTooltipPopupContainer = (triggerNode: any) => triggerNode,
             vertical
         } = props;
         const isTipFormatter = tipFormatter ? visibles[index] || dragging : false;
-        const visible = tooltipVisible || (tooltipVisible === undefined && isTipFormatter);
+        const visible = tooltipVisible || ([undefined, false].includes(tooltipVisible) && isTipFormatter);
 
         return (
             <SliderTooltip
@@ -110,13 +112,17 @@ export const Slider: FunctionComponent<SliderSingleProps | SliderRangeProps> = (
     }
 
     return (
-        <RcSlider
-            {...(restProps as SliderSingleProps)}
-            className={clsx(`${$prefixCls}-slider`, className)}
-            step={step}
-            handle={(info: HandleGeneratorInfo) => handleWithTooltip({ tooltipPrefixCls, info })}
-            prefixCls={prefixCls}
-        />
+       <div  className={clsx(`${sliderPrefixCls}-wrapper`)}>
+           {prefix && <span className={`${sliderPrefixCls}-prefix`}>{prefix}</span>}
+           <RcSlider
+               {...(restProps as SliderSingleProps)}
+               className={clsx(`${sliderPrefixCls}`, className)}
+               step={step}
+               handle={(info: HandleGeneratorInfo) => handleWithTooltip({ tooltipPrefixCls, info })}
+               prefixCls={prefixCls}
+           />
+           {suffix && <span className={`${sliderPrefixCls}-suffix`}>{suffix}</span>}
+       </div>
     );
 };
 

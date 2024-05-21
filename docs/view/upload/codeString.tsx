@@ -18,7 +18,7 @@ return(
         action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
         onChange={onChange}
         >
-        点击上传
+        上传文件
         </Upload>
     </>
 )
@@ -50,6 +50,39 @@ return(
         action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
         defaultFileList={defaultImageList}
         onChange={onChange}
+        >
+        上传图片
+        </ImageUpload>
+    </>
+)
+`;
+export const imageUploadReadOnly = `
+import Upload from '@para-ui/core/Upload';
+import {UploadFile} from '@para-ui/core/Upload/interface';
+
+const {ImageUpload} = Upload;
+
+const defaultImageList: UploadFile[] = [{
+    uid: '1',
+    name: '1号.png',
+    url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+}, {
+    uid: '2',
+    name: '这是2号选手.png',
+    url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+}];
+
+const onChange = (files: UploadFile[]) => {
+    console.log('onChange:::', files);
+};
+
+return(
+    <>
+        <ImageUpload
+        action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+        defaultFileList={defaultImageList}
+        onChange={onChange}
+        readonly
         >
         上传图片
         </ImageUpload>
@@ -110,11 +143,14 @@ return(
             </ImageUpload>
         </ImgCrop>
 
-        <p style={{marginBottom: 10}}> 2. 无限制拖动与指定裁剪大小</p>
+ <br/> <br/> <br/>
+        <p style={{marginBottom: 10}}> 2. 自定义裁剪区域尺寸 / 放大缩小快捷点位置 / 放大缩小快捷点百分比</p>
         <ImgCrop rotate
                 minZoom={0}
                 cropperProps={{restrictPosition: false}}
                 fixedCropSize={{width: 120, height: 120}}
+                rotateMarks={{ '0': '' }}
+                zoomMarks={{ '0.5': '', '1.5': '', '2.5': '' }}
         >
             <ImageUpload
                 showUploadList={false}
@@ -320,3 +356,545 @@ const [loading1, setLoading1] = React.useState(false)
             />
     )
 `
+
+// 上传结果
+export const uploadResult = `
+import Upload from "@para-ui/core/Upload";
+import EditOutline from '@para-ui/icons/EditOutline';
+import BlacklistAudit from '@para-ui/icons/BlacklistAudit';
+import Delete from '@para-ui/icons/Delete';
+
+ const [visible, setVisible] = React.useState(false);
+    const [current, setCurrent] = React.useState(0)
+
+    const onChange = (files: UploadFile[]) => {
+        console.log('onChange:::', files);
+    };
+
+    const defaultFileList2: UploadFile[] = [
+        {
+            uid: '1',
+            url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+            name: '1.png'
+        },
+        {
+            uid: '2',
+            name: '2.png',
+            type: 'image/png',
+            status: 'error',
+            url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+            response: 'Server Error 500', // custom error message to show
+        },
+        {
+            uid: '3',
+            url: 'https://gw.alipayobjects.com/zos/antfincdn/cV16ZqzMjW/photo-1473091540282-9b846e7965e3.webp',
+            name: '3.png'
+        },
+        {
+            uid: '4',
+            name: '4.xlsx',
+            url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.xlsx',
+            type: 'xlsx'
+        },
+
+
+        {
+            uid: '5',
+            url: 'https://gw.alipayobjects.com/zos/antfincdn/LlvErxo8H9/photo-1503185912284-5271ff81b9a8.webp',
+            name: '5.png'
+        },
+    ];
+
+    const list: OperateBtnListProps[] = [
+        {
+            label: '编辑',
+            icon: <EditOutline />,
+            key: 'edit'
+        },
+        {
+            label: '删除',
+            key: 'delete',
+            icon: <Delete />,
+        },
+        // {
+        //     label: '清理',
+        //     icon: <Accelerate />
+        // },
+        // {
+        //     label: '清理清理清理清理清理',
+        //     icon: <Accelerate />
+        // },
+        // {
+        //     label: '清理禁用',
+        //     disabled: true,
+        //     icon: <Accelerate />
+        // },
+        // {
+        //     label: '清理',
+        //     icon: <Accelerate />
+        // }
+    ]
+
+
+    const clickBtn = (file: UploadFile, actions: IActions, item: OperateBtnListProps) => {
+        console.log(file, actions.onRemove, item, 'clickBtn')
+        if(item.key === 'delete') actions.onRemove(file)
+        if(item.key === 'edit') actions.onPreview(file)
+    }
+    
+    
+    return ( <>
+    <h3>Upload</h3>
+     <br/>
+                   <Upload
+                       name={'file'}
+                       action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                       onChange={onChange}
+                       defaultFileList={defaultFileList2}
+                   >
+                       上传文件
+                   </Upload>
+                   <br/>
+                   <br/>
+                   <br/>
+                   <h3>ImageUpload</h3>
+                    <br/>
+                   <Upload.ImageUpload
+                       // action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                       defaultFileList={defaultFileList2}
+                       onChange={onChange}
+                       stash
+                   >
+                       上传图片
+                   </Upload.ImageUpload>
+                   <br/>
+                   <br/>
+                   <br/>
+                   <h3>Dragger</h3>
+                    <br/>
+                   <Upload.Dragger
+                       action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                       multiple={true}
+                       name={'file'}
+                       defaultFileList={defaultFileList2}
+                       onChange={onChange}
+                   />
+               </>)
+`
+
+// 自定义操作列
+export const customAction = `
+import Upload from "@para-ui/core/Upload";
+import EditOutline from '@para-ui/icons/EditOutline';
+import Delete from '@para-ui/icons/Delete';
+import PreviewOpen from "@para-ui/icons/PreviewOpen";
+
+ const [visible, setVisible] = React.useState(false);
+    const [current, setCurrent] = React.useState(0)
+
+    const onChange = (files: UploadFile[]) => {
+        console.log('onChange:::', files);
+    };
+
+    const defaultFileList2: UploadFile[] = [
+        {
+            uid: '1',
+            url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+            name: '1.png'
+        },
+        {
+            uid: '2',
+            name: '2.png',
+            type: 'image/png',
+            status: 'error',
+            url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+            response: 'Server Error 500', // custom error message to show
+        },
+        {
+            uid: '3',
+            url: 'https://gw.alipayobjects.com/zos/antfincdn/cV16ZqzMjW/photo-1473091540282-9b846e7965e3.webp',
+            name: '3.png'
+        },
+        {
+            uid: '4',
+            name: '4.xlsx',
+            url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.xlsx',
+            type: 'xlsx'
+        },
+
+
+        {
+            uid: '5',
+            url: 'https://gw.alipayobjects.com/zos/antfincdn/LlvErxo8H9/photo-1503185912284-5271ff81b9a8.webp',
+            name: '5.png'
+        },
+    ];
+
+    const list: OperateBtnListProps[] = [
+        {
+            label: '预览',
+            icon: <PreviewOpen/>,
+            key: 'edit'
+        },
+        {
+            label: '删除',
+            key: 'delete',
+            icon: <Delete />,
+        }
+    ]
+
+
+    const clickBtn = (file: UploadFile, actions: IActions, item: OperateBtnListProps) => {
+        console.log(file, actions.onRemove, item, 'clickBtn')
+        if(item.key === 'delete') actions.onRemove(file)
+        if(item.key === 'edit') actions.onPreview(file)
+    }
+    
+    
+    return ( <>
+                   <Upload
+                       disabledTooltip={'错误提示'}
+                       name={'file'}
+                       action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                       onChange={onChange}
+                       defaultFileList={defaultFileList2}
+                       operateBtnProps={(file, actions) => ({
+                           list: file.status === 'error' ? [{
+                               label: '删除',
+                               key: 'delete',
+                               icon: <Delete />,
+                           }] : list,
+                           onClick: (item) => clickBtn(file, actions, item)
+                       })}
+                       onPreview={(file, event) => {
+                           event?.preventDefault()
+                           event?.stopPropagation()
+                       }}
+                   >
+                       上传文件
+                   </Upload>
+               </>)`
+
+// 预览
+export const preview = `
+import Upload from "@para-ui/core/Upload";
+import EditOutline from '@para-ui/icons/EditOutline';
+import Delete from '@para-ui/icons/Delete';
+import PreviewOpen from "@para-ui/icons/PreviewOpen";
+
+ const [visible, setVisible] = React.useState(false);
+    const [current, setCurrent] = React.useState(0)
+
+    const onChange = (files: UploadFile[]) => {
+        console.log('onChange:::', files);
+    };
+
+   const defaultFileList2: UploadFile[] = [
+        {
+            uid: '1',
+            url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+            name: '1.png'
+        },
+        {
+            uid: '2',
+            name: '2.png',
+            type: 'image/png',
+            status: 'error',
+            url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+            response: 'Server Error 500', // custom error message to show
+        },
+        {
+            uid: '3',
+            url: 'https://gw.alipayobjects.com/zos/antfincdn/cV16ZqzMjW/photo-1473091540282-9b846e7965e3.webp',
+            name: '3.png'
+        },
+        {
+            uid: '4',
+            name: '4.xlsx',
+            url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.xlsx',
+            type: 'xlsx'
+        },
+
+
+        {
+            uid: '5',
+            url: 'https://gw.alipayobjects.com/zos/antfincdn/LlvErxo8H9/photo-1503185912284-5271ff81b9a8.webp',
+            name: '5.png'
+        },
+    ];
+
+    const list: OperateBtnListProps[] = [
+        {
+            label: '预览',
+            icon: <PreviewOpen/>,
+            key: 'edit'
+        },
+        {
+            label: '删除',
+            key: 'delete',
+            icon: <Delete />,
+        }
+    ]
+
+
+    const clickBtn = (file: UploadFile, actions: IActions, item: OperateBtnListProps) => {
+        console.log(file, actions.onRemove, item, 'clickBtn')
+        if(item.key === 'delete') actions.onRemove(file)
+        if(item.key === 'edit') actions.onPreview(file)
+    }
+    
+    
+    return ( <>
+    <h3>Upload</h3>
+     <br/>
+                   <Upload
+                       name={'file'}
+                       action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                       onChange={onChange}
+                       defaultFileList={defaultFileList2}
+                   >
+                       上传文件
+                   </Upload>
+                   <br/>
+                   <br/>
+                   <br/>
+                   <h3>ImageUpload</h3>
+                    <br/>
+                   <Upload.ImageUpload
+                       defaultFileList={defaultFileList2}
+                       onChange={onChange}
+                       stash
+                       accept='*'
+                   >
+                       上传文件
+                   </Upload.ImageUpload>
+                   <br/>
+                   <br/>
+                   <br/>
+               </>)
+`
+
+export const customPreview =  `
+import Upload from "@para-ui/core/Upload";
+import EditOutline from '@para-ui/icons/EditOutline';
+import Delete from '@para-ui/icons/Delete';
+import PreviewOpen from "@para-ui/icons/PreviewOpen";
+
+ const [visible, setVisible] = React.useState(false);
+    const [current, setCurrent] = React.useState(0)
+
+    const onChange = (files: UploadFile[]) => {
+        console.log('onChange:::', files);
+    };
+
+   const defaultFileList2: UploadFile[] = [
+        {
+            uid: '1',
+            url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+            name: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png'
+        },
+        {
+            uid: '2',
+            name: '2.png',
+            type: 'image/png',
+            status: 'error',
+            url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+            response: 'Server Error 500', // custom error message to show
+        },
+        {
+            uid: '3',
+            url: 'https://gw.alipayobjects.com/zos/antfincdn/cV16ZqzMjW/photo-1473091540282-9b846e7965e3.webp',
+            name: '3.png'
+        },
+        {
+            uid: '4',
+            name: '4.xlsx',
+            url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.xlsx',
+            type: 'xlsx'
+        },
+
+
+        {
+            uid: '5',
+            url: 'https://gw.alipayobjects.com/zos/antfincdn/LlvErxo8H9/photo-1503185912284-5271ff81b9a8.webp',
+            name: '5.png'
+        },
+    ];
+
+    const list: OperateBtnListProps[] = [
+        {
+            label: '预览',
+            icon: <PreviewOpen/>,
+            key: 'edit'
+        },
+        {
+            label: '删除',
+            key: 'delete',
+            icon: <Delete />,
+        }
+    ]
+
+
+    const clickBtn = (file: UploadFile, actions: IActions, item: OperateBtnListProps) => {
+        console.log(file, actions.onRemove, item, 'clickBtn')
+        if(item.key === 'delete') actions.onRemove(file)
+        if(item.key === 'edit') actions.onPreview(file)
+    }
+    
+    
+    return ( <>
+    <h3>Upload</h3>
+     <br/>
+                   <Upload
+                       name={'file'}
+                       action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                       onChange={onChange}
+                       defaultFileList={defaultFileList2}
+                       onPreview={(file, evt) => {
+                           console.log(file)
+                           // 阻止新开页面
+                           evt?.preventDefault()
+                           Message.success('自定义预览')
+                           return false
+                       }}
+                   >
+                       上传文件
+                   </Upload>
+                   <br/>
+                   <br/>
+                   <br/>
+                   <h3>ImageUpload</h3>
+                    <br/>
+                   <Upload.ImageUpload
+                       defaultFileList={defaultFileList2}
+                       onChange={onChange}
+                       stash
+                       accept='*'
+                        onPreview={(file, evt) => {
+                           console.log(file)
+                           // 阻止新开页面
+                           evt?.preventDefault()
+                           Message.success('自定义预览')
+                           return false
+                       }}
+                   >
+                       上传图片
+                   </Upload.ImageUpload>
+                   <br/>
+                   <br/>
+                   <br/>
+               </>)
+`
+
+// 图片裁剪
+export const disableToolTip =  `import Upload from "@para-ui/core/Upload";
+import EditOutline from '@para-ui/icons/EditOutline';
+import Delete from '@para-ui/icons/Delete';
+import PreviewOpen from "@para-ui/icons/PreviewOpen";
+
+ const [visible, setVisible] = React.useState(false);
+    const [current, setCurrent] = React.useState(0)
+
+    const onChange = (files: UploadFile[]) => {
+        console.log('onChange:::', files);
+    };
+
+   const defaultFileList2: UploadFile[] = [
+        {
+            uid: '1',
+            url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+            name: '1.png'
+        },
+        {
+            uid: '2',
+            name: '2.png',
+            type: 'image/png',
+            status: 'error',
+            url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+            response: 'Server Error 500', // custom error message to show
+        },
+        {
+            uid: '3',
+            url: 'https://gw.alipayobjects.com/zos/antfincdn/cV16ZqzMjW/photo-1473091540282-9b846e7965e3.webp',
+            name: '3.png'
+        },
+        {
+            uid: '4',
+            name: '4.xlsx',
+            url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.xlsx',
+            type: 'xlsx'
+        },
+
+
+        {
+            uid: '5',
+            url: 'https://gw.alipayobjects.com/zos/antfincdn/LlvErxo8H9/photo-1503185912284-5271ff81b9a8.webp',
+            name: '5.png'
+        },
+    ];
+
+    const list: OperateBtnListProps[] = [
+        {
+            label: '预览',
+            icon: <PreviewOpen/>,
+            key: 'edit'
+        },
+        {
+            label: '删除',
+            key: 'delete',
+            icon: <Delete />,
+        }
+    ]
+
+
+    const clickBtn = (file: UploadFile, actions: IActions, item: OperateBtnListProps) => {
+        console.log(file, actions.onRemove, item, 'clickBtn')
+        if(item.key === 'delete') actions.onRemove(file)
+        if(item.key === 'edit') actions.onPreview(file)
+    }
+    
+    
+    return ( <>
+    <h3>Upload</h3>
+     <br/>
+                   <Upload
+                       disabled
+                       disabledTooltip={'错误提示'}
+                       name={'file'}
+                       action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                       onChange={onChange}
+                       defaultFileList={defaultFileList2}
+                   >
+                       上传文件
+                   </Upload>
+                   <br/>
+                   <br/>
+                   <br/>
+                   <h3>ImageUpload</h3>
+                    <br/>
+                   <Upload.ImageUpload
+                       disabled
+                       disabledTooltip={{title: '错误提示'}}
+                       // action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                       defaultFileList={defaultFileList2}
+                       onChange={onChange}
+                       stash
+                       accept='*'
+                   >
+                       上传图片
+                   </Upload.ImageUpload>
+                   <br/>
+                   <br/>
+                   <br/>
+                   <h3>Dragger</h3>
+                    <br/>
+                   <Upload.Dragger
+                       disabled
+                       disabledTooltip={{title: '错误提示'}}
+                       action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                       multiple={true}
+                       name={'file'}
+                       defaultFileList={defaultFileList2}
+                       onChange={onChange}
+                   />
+               </>)`

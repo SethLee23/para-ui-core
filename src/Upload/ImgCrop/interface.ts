@@ -1,7 +1,10 @@
 import React from 'react';
 import type { CropperProps } from 'react-easy-crop';
+import {SliderMarks} from "../../Slider/interface";
 
 export type { RcFile } from 'rc-upload/lib/interface';
+
+export type ImgCropMark = Boolean |  SliderMarks | undefined
 
 export interface ImgCropProps {
     /** 纵横比 默认 1 */
@@ -18,6 +21,14 @@ export interface ImgCropProps {
     zoom?: boolean;
     /** 是否支持旋转 */
     rotate?: boolean;
+    /** 缩放滑块标签，为true时展示默认滑块 */
+    zoomMarks?: ImgCropMark
+    /** 缩放滑块标签格式化 */
+    zoomTipFormatter?: null | ((value?: number) => React.ReactNode) | undefined;
+    /** 旋转滑块标签，为true时展示默认滑块 */
+    rotateMarks?: ImgCropMark
+    /** 旋转滑块标签格式化 */
+    rotateTipFormatter?: null | ((value?: number) => React.ReactNode);
     /** 固定裁剪大小 */
     fixedCropSize?: {
         width: number;
