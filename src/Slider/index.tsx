@@ -63,13 +63,13 @@ export const Slider: FunctionComponent<SliderSingleProps | SliderRangeProps> = (
         } = config;
         const {
             tipFormatter = tipFormatterFn,
-            tooltipVisible,
+            tooltipVisible = true,
             tooltipPlacement,
             getTooltipPopupContainer = (triggerNode: any) => triggerNode,
             vertical
         } = props;
         const isTipFormatter = tipFormatter ? visibles[index] || dragging : false;
-        const visible = tooltipVisible || (tooltipVisible === undefined && isTipFormatter);
+        const visible = tooltipVisible || ([undefined, false].includes(tooltipVisible) && isTipFormatter);
 
         return (
             <SliderTooltip
