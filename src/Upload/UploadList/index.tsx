@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useEffect, useMemo, useState, useRef } from 'react';
 import clsx from 'clsx';
 import DeleteIcon from '@para-ui/icons/Delete';
-import TextIcon from '@para-ui/icons/Text';
+import DocumentIcon from "@para-ui/icons/Document";
 import PhotoIcon from '@para-ui/icons/Photo';
 import Microsoft from '@para-ui/icons/Microsoft';
 import BlacklistAudit from '@para-ui/icons/BlacklistAudit';
@@ -163,7 +163,7 @@ export const UploadList: FunctionComponent<UploadListProps> = (props: UploadList
     const renderIcon = (file: UploadFile) => {
         const isImage: boolean = isImageUrl(file);
         if (file.status === 'error') return <WarningCircleIcon />;
-        return isImage ? <PhotoIcon /> : <TextIcon />;
+        return isImage ? <PhotoIcon /> : <DocumentIcon />;
     };
 
     const renderTextItem = (file: UploadFile) => {
