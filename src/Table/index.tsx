@@ -1355,7 +1355,10 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     changeRowsPerPage={changeRowsPerPage}
                     refreshInside={refreshInside}
                     checkCount={checkCount}
-                    onRefresh={() => setRefreshCom(Math.random())}
+                    onRefresh={() => {
+                        setRefreshCom(Math.random());
+                        clearCheckValue();
+                    }}
                     selectStatus={headSelectStatus}
                     selectAll={setAllCheck}
                     checkNumber={Object.keys(checkJson).length}
@@ -1379,7 +1382,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         rowData,
         checkJson,
         disabledJson,
-        totalDataJson
+        totalDataJson,
+        checkRememberPage
     ]);
 
     // 表格内容滚动
