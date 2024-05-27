@@ -106,6 +106,8 @@ export interface SelectProps extends HelperTextDetailProps {
     onClear?: () => void;
     /** 浮层渲染容器，默认body */
     getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
+    /** 失去焦点改变值 */
+    blurChangeValueBol?: boolean;
 
     [name: string]: any;
 }
@@ -192,7 +194,8 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         onClear,
         getPopupContainer,
         renderContent,
-        selectCheckIcon = true
+        selectCheckIcon = true,
+        blurChangeValueBol = false
     } = useGlobalProps<SelectProps>(props, 'Select');
 
     /**
@@ -662,6 +665,26 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
     };
 
     /**
+     * 失去焦点搜索框
+     * @param event 搜索框元素
+     */
+    const onBlurSearch = (event: React.FocusEvent<HTMLInputElement>) => {
+        if (props.input && blurChangeValueBol && searchValue.trim() !== '') {
+            let arr: any = '';
+            if (multiple) {
+                arr = [...valueCom, searchValue];
+            } else {
+                arr = searchValue;
+            }
+            if (props.value === undefined) setValueCom(arr);
+            onChange && onChange(arr, event);
+            setSearchValue('');
+        }
+        constData.inputOpen = false;
+        searchInputProps && searchInputProps.onBlur?.(event)
+    }
+
+    /**
      * 多选框设置input框长度
      * @param text 文本
      */
@@ -883,14 +906,11 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
             return (
                 <input
                     {...searchInputProps}
-                    onClick={(event:any) => {
+                    onClick={(event: any) => {
                         constData.inputOpen = true;
                         searchInputProps && searchInputProps.onClick?.(event)
                     }}
-                    onBlur={(event) => {
-                        constData.inputOpen = false;
-                        searchInputProps && searchInputProps.onBlur?.(event)
-                    }}
+                    onBlur={onBlurSearch}
                     className={str}
                     value={searchValue}
                     onChange={changeSearch}
@@ -937,7 +957,8 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         disabled,
         input,
         searchInputProps,
-        renderContent
+        renderContent,
+        blurChangeValueBol
     ]);
 
     // 多选内容
@@ -1009,7 +1030,8 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         searchModel,
         input,
         searchInputProps,
-        renderContent
+        renderContent,
+        blurChangeValueBol
     ]);
 
     const clickClean = (e: any) => {
@@ -1147,7 +1169,8 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         allowClear,
         onClear,
         openMore,
-        renderContent
+        renderContent,
+        blurChangeValueBol
     ]);
 
     // 下拉框popover 列表

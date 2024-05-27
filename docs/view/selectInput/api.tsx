@@ -28,6 +28,12 @@ const apiData: RowsData = [
         default: 'true'
     },
     {
+        name: 'blurChangeValueBol',
+        desc: '失去焦点改变值',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
         name: 'size',
         desc: '尺寸',
         type: 'small | medium | large',

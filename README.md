@@ -1,3 +1,9 @@
+## 版本: 4.0.23
+        【下拉框-Select】新增blurChangeValueBol,失去焦点改变值
+        【空状态-Empty】去除R
+        【查询-Querying】去除R
+        【表格-Table】刷新增加清空选中操作
+
 ## 版本: 4.0.22
         【Tree】修复从左侧移入树节点时，超出省略弹窗未展示
         【colors】添加色卡
