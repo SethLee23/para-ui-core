@@ -3,7 +3,7 @@ export default {
     uploading: 'Uploading',
     clickUploadFile: 'Click to upload file',
     dragFileUpload:
-        'After downloading the template and completing the information, you can directly drag and drop the file here to upload it. Supported formats: XLS, XLSX...',
+        'After downloading the template and completing the information, you can directly drag and drop the file here to upload it\nSupported formats: XLS, XLSX',
     add: 'Add',
     edit: 'Edit',
     disabled: 'Disabled',

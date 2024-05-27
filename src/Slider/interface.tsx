@@ -44,6 +44,10 @@ export type HandleGeneratorFn = (config: {
 }) => React.ReactElement;
 
 export interface SliderBaseProps {
+    /** 前缀 */
+    prefix?: React.ReactNode
+    /** 后缀 */
+    suffix?: React.ReactNode;
     /** 反向坐标 */
     reverse?: boolean;
     /** 最小值 */
@@ -83,6 +87,7 @@ export interface SliderBaseProps {
     /** 是否获得焦点 */
     autoFocus?: boolean;
 }
+
 
 export interface SliderSingleProps extends SliderBaseProps {
     /** 非范围slider */
