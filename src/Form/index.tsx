@@ -385,11 +385,9 @@ const Form: FC<FormProps> = (props) => {
             };
         }
     }, [form]);
-    return (
-        <form
-            {...FormProps}
-            className={`${$prefixCls}-form`}
-        >
+
+    const cRender = React.useMemo(() => {
+        return (
             <div className={`form-content ${className}`}>
                 {itemsConfig &&
                     itemsConfig.length > 0 &&
@@ -417,6 +415,15 @@ const Form: FC<FormProps> = (props) => {
                         );
                     })}
             </div>
+        )
+    }, [className, itemsConfig, onChange, refresh, labelWidth, type, disabled, disOnlySpace, requiredElement, disRequiredElement, labelProps, helperTextProps])
+
+    return (
+        <form
+            {...FormProps}
+            className={`${$prefixCls}-form`}
+        >
+            {cRender}
         </form>
     );
 };
