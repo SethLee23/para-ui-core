@@ -63,7 +63,8 @@
     "react-sortablejs": "6.1.0",
     "react-transition-group": "4.4.2",
     "sortablejs": "^1.15.0",
-    "sucrase": "^3.34.0"
+    "sucrase": "^3.34.0",
+    "rc-image": "^7.5.1"
   },
   "devDependencies": {
     "@babel/core": "^7.18.6",

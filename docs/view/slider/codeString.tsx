@@ -8,12 +8,125 @@ import Slider from '@para-ui/core/Slider';
 
 return(
     <>
-        <Slider defaultValue={30}/>
+        <Slider defaultValue={30} tooltipVisible/>
         <Slider range defaultValue={[20, 50]}/>
         <Slider defaultValue={60} disabled={true}/>
     </>
 )
 `;
+
+export const inputNumberSlider = `
+import React from 'react';
+import Slider from '@para-ui/core/Slider';
+import InputNumber from "@para-ui/core/InputNumber";
+
+const [value, setValue] = React.useState(20)
+
+return (
+    <>
+        <Slider 
+            defaultValue={30} 
+            tooltipVisible 
+            disabled={false} 
+            value={value} 
+            onChange={(val) => { setValue(val) }} 
+            suffix={ <InputNumber style={{width: 100}} value={value} onChange={(val) =>  setValue(val)  } /> } 
+        />
+   
+        <div 
+            style={{display: 'flex', alignItems: 'center', width: '100%'}}> 
+                <Slider 
+                    defaultValue={30} 
+                    tooltipVisible 
+                    disabled={false} 
+                    value={value} 
+                    onChange={(val) =>  setValue(val) } /> 
+                        <InputNumber 
+                            style={{width: 100, marginLeft: 10, boxSizing: 'border-box'}} 
+                            value={value} 
+                            onChange={(val) =>  setValue(val) } 
+                />
+        </div>
+    </>    
+)
+`
+
+export const iconSlider = `
+import Slider from '@para-ui/core/Slider';
+import VoiceNone from "@para-ui/icons/VoiceNone";
+import VoiceBig from "@para-ui/icons/VoiceBig";
+
+const [value, setValue] = React.useState(20)
+
+return (
+    <Slider 
+        defaultValue={30} 
+        tooltipVisible 
+        disabled={false} 
+        value={value} 
+        onChange={(val) => { setValue(val) }} 
+        prefix={<VoiceNone color={'secondary'}/>} 
+        suffix={<VoiceBig color={'secondary'}/>} 
+    />
+)
+`
+
+export const iconButtonSlider = `
+import Slider from '@para-ui/core/Slider';
+import Button from "@para-ui/core/Button";
+import PlusCircle from "@para-ui/icons/PlusCircle";
+import MinusCircle from "@para-ui/icons/MinusCircle";
+
+
+const [value, setValue] = React.useState(20)
+
+return (
+<>
+    <Slider 
+        defaultValue={30} 
+        tooltipVisible 
+        disabled={false} 
+        value={value} 
+        onChange={(val) => { setValue(val) }} 
+        prefix={ 
+            <Button.IconButton 
+                variant={'text'} 
+                onClick={() => { setValue(value - 1) }}> <MinusCircle/> </Button.IconButton> } 
+                suffix={ <Button.IconButton variant={'text'} onClick={() => setValue(value + 1)}
+            >
+                <PlusCircle/> 
+            </Button.IconButton> } 
+    />
+    <br/>
+    <br/>
+    <Slider 
+        defaultValue={30} 
+        tooltipVisible 
+        disabled={true} 
+        value={value} 
+        onChange={(val) => { setValue(val) }} 
+        prefix={ 
+            <Button.IconButton 
+                disabled 
+                variant={'text'} 
+                onClick={() => { setValue(value - 1) }}
+            >
+                <MinusCircle/>
+            </Button.IconButton> 
+            } 
+        suffix={
+            <Button.IconButton 
+                disabled 
+                variant={'text'} 
+                onClick={() => setValue(value + 1)}
+            >
+                <PlusCircle/>
+            </Button.IconButton> 
+        } 
+    />
+</>
+)
+`
 
 export const tipFormatter = `
 import Slider from '@para-ui/core/Slider';

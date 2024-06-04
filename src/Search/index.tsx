@@ -3,10 +3,10 @@
  * @date 2021/8/11 16:10
  * @description 搜索框
  */
-import React, { FunctionComponent, useState, useEffect, ReactNode } from 'react';
+import React, {FunctionComponent, useState, useEffect, ReactNode} from 'react';
 import TextField from '../TextField';
 import SearchIcon from '@para-ui/icons/Search';
-import { $prefixCls } from '../GlobalContext/constant';
+import {$prefixCls} from '../GlobalContext/constant';
 
 import './index.scss';
 
