@@ -1280,7 +1280,10 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 disabledExpand={disabledExpand}
                 onExpand={onExpand}
                 defaultExpandAllRows={defaultExpandAllRows}
-                onRefresh={() => setRefreshCom(Math.random())}
+                onRefresh={() => {
+                    setRefreshCom(Math.random());
+                    clearCheckValue();
+                }}
                 posFixed={posFixed}
                 beyondText={beyondText}
                 fixedColumn={fixedColumn}
@@ -1355,7 +1358,10 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     changeRowsPerPage={changeRowsPerPage}
                     refreshInside={refreshInside}
                     checkCount={checkCount}
-                    onRefresh={() => setRefreshCom(Math.random())}
+                    onRefresh={() => {
+                        setRefreshCom(Math.random());
+                        clearCheckValue();
+                    }}
                     selectStatus={headSelectStatus}
                     selectAll={setAllCheck}
                     checkNumber={Object.keys(checkJson).length}
