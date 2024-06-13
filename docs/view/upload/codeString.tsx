@@ -460,10 +460,9 @@ import Delete from '@para-ui/icons/Delete';
                    <h3>ImageUpload</h3>
                     <br/>
                    <Upload.ImageUpload
-                       // action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                       action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
                        defaultFileList={defaultFileList2}
                        onChange={onChange}
-                       stash
                    >
                        上传图片
                    </Upload.ImageUpload>
@@ -661,9 +660,9 @@ import PreviewOpen from "@para-ui/icons/PreviewOpen";
                    <h3>ImageUpload</h3>
                     <br/>
                    <Upload.ImageUpload
+                       action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
                        defaultFileList={defaultFileList2}
                        onChange={onChange}
-                       stash
                        accept='*'
                    >
                        上传文件
@@ -767,8 +766,8 @@ import PreviewOpen from "@para-ui/icons/PreviewOpen";
                     <br/>
                    <Upload.ImageUpload
                        defaultFileList={defaultFileList2}
+                       action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
                        onChange={onChange}
-                       stash
                        accept='*'
                         onPreview={(file, evt) => {
                            console.log(file)
