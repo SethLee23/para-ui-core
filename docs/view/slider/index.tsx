@@ -3,6 +3,7 @@ import CodeBox from '../../components/codeBox';
 import Slider from 'src/Slider';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
+import Button from '../../../src/Button'
 import {
     basicSlider,
     tipFormatter,
@@ -16,7 +17,6 @@ import apiData from './api';
 import PlusCircle from "@para-ui/icons/PlusCircle";
 import MinusCircle from "@para-ui/icons/MinusCircle";
 import './index.scss';
-import Button from "@para-ui/core/Button";
 import VoiceNone from "@para-ui/icons/VoiceNone";
 import VoiceBig from "@para-ui/icons/VoiceBig";
 import InputNumber from "src/InputNumber";

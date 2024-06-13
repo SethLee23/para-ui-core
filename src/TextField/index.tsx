@@ -428,6 +428,7 @@ export const TextField: FunctionComponent<TextFieldProps> = (props: TextFieldPro
         if (size) str += ` ${$prefixCls}-text-field-select-${size}`;
         if (selectPopoverClass) str += ` ${selectPopoverClass}`;
         if (selectData.length > 0) str += ` ${$prefixCls}-text-field-select-data`;
+        if (!selectData || selectData.length === 0) str += ` ${$prefixCls}-text-field-no-select-data`;
         return str;
     };
 
