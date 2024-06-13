@@ -77,7 +77,7 @@ export interface UploadProps<T = any> {
     /**禁用*/
     disabled?: boolean;
     /** 禁用提示 */
-    disabledTooltip?: TooltipProps | NonNullable<React.ReactNode>;
+    disabledTooltip?: TooltipProps;
     /**控件默认span*/
     component?: React.JSXElementConstructor<any>;
     /**上传地址*/
@@ -156,7 +156,7 @@ export interface UploadProps<T = any> {
     actionRender?: (file: UploadFile, actions: IActions) => React.ReactNode;
     operateBtnProps?: (file: UploadFile, actions: IActions) => OperateBtnListProps;
     /**点击文件链接或预览图标时的回调, 返回值为false时，阻止组件默认的预览*/
-    onPreview?: async (file: UploadFile<T>, event?: React.MouseEvent) => Promise<Boolean | void>;
+    onPreview?: (file: UploadFile<T>, event?: React.MouseEvent) => Promise<Boolean | void>;
     /**
      * 是否移除错误提示弹窗,默认不移除
      */
@@ -199,5 +199,5 @@ export interface UploadListProps<T = any> {
      */
     operateBtnProps?: (file: UploadFile, actions: IActions) => OperateBtnListProps;
      /**点击文件链接或预览图标时的回调, 返回值为false时，阻止组件默认的预览*/
-     onPreview?: (file: UploadFile<T>, event?: React.MouseEvent) => Boolean | void;
+     onPreview?: (file: UploadFile<T>, event?: React.MouseEvent) => Promise<Boolean | void>;
 }
