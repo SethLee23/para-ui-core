@@ -84,7 +84,7 @@ const AutoTipsMultiline: FunctionComponent<AutoTipsMultilineProps> = (props: Aut
 
                     // 最后一个字
                     if (i === singleWordRefs.current.length - 1) {
-                        if (lineArr.length < constData.current.line - 1) {
+                        if (lineArr.length < constData.current.line) {
                             // 没超出行数
                             lineArr.push(children.slice(linePos, children.length));
                         } else {
