@@ -23,6 +23,7 @@
   &.#{$rcPrefixCls}-dropdown-hidden {
     display: none;
     border: none;
+    box-shadow: none;
   }
 
   & .#{$rcPrefixCls}-dropdown-arrow {
