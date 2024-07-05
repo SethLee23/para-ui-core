@@ -23,7 +23,7 @@ import './index.scss';
 
 export interface CycleSelectorValueProps {
     /** 开始时间 */
-    startTime?: string;
+    startTime?: string | number;
     /** 周期类型:0：不重复，1：每天重复，2：每周重复，3：每月重复，4：每年重复，5：自定义 */
     cycleType?: number;
     /** 周期频率 */
@@ -39,7 +39,7 @@ export interface CycleSelectorValueProps {
     /** 当结束方式是限定次数，限定的重复执行次数 */
     limitNum?: number;
     /** 当结束方式是限定时间，结束执行的日期 */
-    endTime?: string;
+    endTime?: string | number;
 }
 
 declare type DisabledTimes = {
@@ -54,12 +54,24 @@ export interface CycleSelectorProps extends HelperTextDetailProps {
     className?: string;
     style?: React.CSSProperties;
     value: CycleSelectorValueProps;
+    /** 时间格式
+     * undefined：YYYY-MM-DD HH:mm:ss
+     * zone: YYYY-MM-DD[T]HH:mm:ss[Z]
+     * stamp: 时间戳
+     * */
+    timeType?: 'zone' | 'stamp',
+    /** 提示文本自定义渲染 */
+    tipRender?: () => React.ReactNode;
     /** 禁用 */
     disabled?: boolean;
     /** 禁用日期 */
     disabledDate?: (date: Dayjs) => boolean;
     /** 禁用时间 */
     disabledTime?: DisabledTime<Dayjs>;
+    /** 显示弹窗
+     * 不传：组件里面控制
+     * */
+    showPopover?: boolean;
     onChange: (val: CycleSelectorValueProps) => void;
 }
 
@@ -100,6 +112,9 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         helperText,
         disabledDate,
         disabledTime,
+        timeType,
+        tipRender,
+        showPopover,
         onChange
     } = props;
     const {language, locale} = React.useContext(GlobalContext);
@@ -174,10 +189,39 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
     useEffect(() => {
         const valC = value ? {...value} : {};
         if (!valC.startTime) valC.cycleType = 0;
+        if (valC.startTime) valC.startTime = handleTimeEnter(valC.startTime, 'YYYY-MM-DD HH:mm');
+        if (valC.endTime) valC.endTime = handleTimeEnter(valC.endTime, 'YYYY-MM-DD');
         setValueCom(valC);
         constData.current.valueCom = valC;
         handleSelectData();
     }, [value, language])
+
+    useEffect(() => {
+        if (showPopover !== undefined) {
+            if (showPopover) handlePopoverDefaultValue();
+        }
+    }, [showPopover])
+
+    // 出参
+    const handleTimeOut = (val: string) => {
+        if (!val) return '';
+        if (timeType === 'zone') {
+            // 时区
+            return new Date(val).toISOString();
+        }
+        if (timeType === 'stamp') {
+            // 时间戳
+            return new Date(val).getTime();
+        }
+        return val;
+    }
+
+    // 入参
+    const handleTimeEnter = (val?: string | number, format?: string) => {
+        if (!val) return '';
+        const timeVal = new Date(val).toLocaleString();
+        return dayjs(timeVal).format(format);
+    }
 
     // 处理下拉框选择
     const handleSelectData = () => {
@@ -188,7 +232,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
             }])
             return;
         }
-        constData.current.timeDetail = getDateYYYYMMddHHMM(constData.current.valueCom?.startTime);
+        constData.current.timeDetail = getDateYYYYMMddHHMM(constData.current.valueCom?.startTime as string);
         const {
             month,
             day,
@@ -317,7 +361,10 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
             delete constData.current.valueCom.limitNum;
             delete constData.current.valueCom.executionDay;
         }
-        onChange(cancel ? {...constData.current.value} : {...constData.current.valueCom});
+        const val = cancel ? {...constData.current.value} : {...constData.current.valueCom};
+        if (val.startTime) val.startTime = handleTimeOut(val.startTime as string);
+        if (val.endTime) val.endTime = handleTimeOut(val.endTime as string);
+        onChange(val);
     }
 
     const onVisibleChange = (bol?: boolean) => {
@@ -335,6 +382,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         const text: any[] = [];
         const everyText1 = intl('every') + value.frequency + intl(value.frequencyUnit)
         const timeText = constData.current.timeDetail?.hm
+        if (tipRender) return tipRender();
         if (value.frequencyUnit === 'week') {
             const arr: string[] = [];
             let str;
@@ -376,7 +424,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
             text.push(intl('text2', {limitNum: value.limitNum}));
         }
         if (value.endType === 1) {
-            text.push(intl('text3', {date: value.endTime}));
+            text.push(intl('text3', {date: handleTimeEnter(value.endTime, 'YYYY-MM-DD')}));
         }
         return (
             <p className={'text-tip'}>
@@ -542,7 +590,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                                         disabledDate={(current: Dayjs) => {
                                             return current && current < dayjs(new Date(valueCom.startTime!).getTime() - 24 * 60 * 60 * 1000);
                                         }}
-                                        value={valueCom.endTime}
+                                        value={valueCom.endTime as string}
                                         format={'YYYY-MM-DD'}
                                         allowClear={false}
                                         onChange={changeEndTypeTime}
@@ -623,11 +671,18 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         }*/
     }
 
+    const handleOpen = () => {
+        if (showPopover !== undefined) {
+            return showPopover;
+        }
+        return open;
+    }
+
     return (
         <div className={clsx(`${$prefixCls}-cycle-selector`, className)} style={style}>
             <Popover
                 content={handleContent()}
-                open={open}
+                open={handleOpen()}
                 placement="bottomRight"
                 overlayClassName={`${$prefixCls}-cycle-selector-popover`}
                 onVisibleChange={onVisibleChange}
@@ -635,7 +690,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                 <div className={'cycle-selector-content'}>
                     <DatePicker
                         disabled={disabled}
-                        value={valueCom.startTime}
+                        value={valueCom.startTime as string}
                         className={'time-select'}
                         showTime
                         format={'YYYY-MM-DD HH:mm'}

@@ -18,3 +18,32 @@ return (
 );
 `;
 
+export const basicCycleSelectorZone = `
+import CycleSelector,{CycleSelectorValueProps} from '@para-ui/core/CycleSelector';
+
+const [val, setVal] = useState<CycleSelectorValueProps>({});
+
+const onChange = (data:CycleSelectorValueProps) => {
+    console.log(data)
+    setVal(data);
+};
+
+return (
+    <CycleSelector style={{maxWidth: '550px'}} value={val} onChange={onChange} timeType={'zone'}/>
+);
+`;
+
+export const basicCycleSelectorStamp = `
+import CycleSelector,{CycleSelectorValueProps} from '@para-ui/core/CycleSelector';
+
+const [val, setVal] = useState<CycleSelectorValueProps>({});
+
+const onChange = (data:CycleSelectorValueProps) => {
+    console.log(data)
+    setVal(data);
+};
+
+return (
+    <CycleSelector style={{maxWidth: '550px'}} value={val} onChange={onChange} timeType={'stamp'}/>
+);
+`;
