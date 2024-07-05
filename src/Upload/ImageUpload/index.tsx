@@ -103,12 +103,12 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
             onInternalChange(nextFileList);
             onSuccess?.(response, file, xhr);
         },
-        onError(error: Error, response: any, file: RcFile) {
+        onError(error: Error, response: any, file: RcFile & UploadFile) {
             setShowLoading(false);
             showErrTip(!!showUploadError);
-            if(!showUploadError) {
+            if (!showUploadError) {
                 file.status = 'error';
-                file.response = error?.message || error?.msg || uploadErrorMsg
+                file.response = error?.message || uploadErrorMsg;
                 const nextFileList = updateFileList(file);
                 onInternalChange(nextFileList);
             }
