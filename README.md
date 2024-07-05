@@ -1,5 +1,9 @@
 ## 版本: 4.0.25
         【超出省略-AutoTips】修复未超出，只多出的最后一行一个字符出现浮层
+        【超出省略-AutoTips】更换Tooltip层级
+        【周期选择器-CycleSelector】增加时间类型timeType参数
+        【周期选择器-CycleSelector】增加提示文本自定义渲染tipRender参数
+        【周期选择器-CycleSelector】增加显示弹窗showPopover参数
 
 ## 版本: 4.0.24
         【超出省略-AutoTips】修复多行超出省略，丢失只多出的最后一个字符

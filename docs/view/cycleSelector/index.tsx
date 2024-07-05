@@ -1,9 +1,9 @@
-import React, {FunctionComponent, useRef, useState} from 'react';
+import React, {FunctionComponent, useState} from 'react';
 import CodeBox from '../../components/codeBox';
 import CycleSelector from 'src/CycleSelector';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicCycleSelector} from './codeString';
+import {basicCycleSelector, basicCycleSelectorStamp, basicCycleSelectorZone} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -17,6 +17,20 @@ const ParaCycleSelector: FunctionComponent = () => {
                 components={{CycleSelector, useState}}
                 title={'基本'}
                 description={'基本。'}
+            >
+            </CodeBox>
+            <CodeBox
+                code={basicCycleSelectorZone}
+                components={{CycleSelector, useState}}
+                title={'时区'}
+                description={'时区。'}
+            >
+            </CodeBox>
+            <CodeBox
+                code={basicCycleSelectorStamp}
+                components={{CycleSelector, useState}}
+                title={'时间戳'}
+                description={'时间戳。'}
             >
             </CodeBox>
             <APITable data={apiData} />

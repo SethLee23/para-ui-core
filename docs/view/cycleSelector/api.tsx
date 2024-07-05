@@ -22,6 +22,17 @@ const apiData: RowsData = [
         type: 'CycleSelectorValueProps'
     },
     {
+        name: 'timeType',
+        desc: '时间格式 YYYY-MM-DD HH:mm:ss |  YYYY-MM-DD[T]HH:mm:ss[Z] | 时间戳',
+        type: 'undefined | zone | stamp',
+        default: 'undefined'
+    },
+    {
+        name: 'tipRender',
+        desc: '提示文本自定义渲染',
+        type: '() => React.ReactNode'
+    },
+    {
         name: 'disabled',
         desc: '禁用',
         type: 'boolean'
@@ -51,6 +62,11 @@ const apiData: RowsData = [
         name: 'helperText',
         desc: '错误提示',
         type: 'ReactNode'
+    },
+    {
+        name: 'showPopover',
+        desc: '显示弹窗',
+        type: 'boolean'
     },
     {
         name: 'onChange',

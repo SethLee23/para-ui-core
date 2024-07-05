@@ -3,10 +3,10 @@
  * @date 2021/8/9 15:15
  * @description 超出...
  */
-import React, { FunctionComponent, useRef, useState, useEffect, ReactNode } from 'react';
+import React, {FunctionComponent, useRef, useState, useEffect, ReactNode} from 'react';
 import Tooltip from '../Tooltip';
-import { $prefixCls } from '../GlobalContext/constant';
-import { isIE } from '@paraview/lib';
+import {$prefixCls} from '../GlobalContext/constant';
+import {isIE} from '@paraview/lib';
 import AutoTipsMultiline from './autoTipsMultiline';
 import './index.scss';
 
@@ -122,32 +122,29 @@ const AutoTips: FunctionComponent<AutoTipsProps> = (props: AutoTipsProps) => {
     };
 
     return (
-        <div
-            ref={tipsElm}
-            className={handClass()}
-            onMouseOver={mouseHover}
-            style={style}
+        <Tooltip
+            arrow={arrow}
+            title={tTips!}
+            placement={placement}
+            interactive={interactive}
+            boundariesElement={'viewport'}
+            overlayClassName={`${$prefixCls}-auto-tips-tooltip`}
+            maxWidth={tipMaxWidth}
         >
-            <Tooltip
-                arrow={arrow}
-                title={tTips!}
-                placement={placement}
-                interactive={interactive}
-                boundariesElement={'viewport'}
-                overlayClassName={`${$prefixCls}-auto-tips-tooltip`}
-                maxWidth={tipMaxWidth}
+            <div
+                ref={tipsElm}
+                className={handClass()}
+                onMouseOver={mouseHover}
+                style={style}
             >
-                <div
-                    className="auto-tips-content"
-                    ref={textElm}
-                >
+                <div className="auto-tips-content" ref={textElm}>
                     {children}
                 </div>
-            </Tooltip>
-        </div>
+            </div>
+        </Tooltip>
     );
 };
 
-export { AutoTipsMultiline };
+export {AutoTipsMultiline};
 
 export default AutoTips;
