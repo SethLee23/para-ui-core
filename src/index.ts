@@ -94,6 +94,9 @@ export * from './Help';
 export { default as HelperText } from './HelperText';
 export * from './HelperText';
 
+export { default as Image } from './Image';
+export * from './Image';
+
 export { default as InputLang } from './InputLang';
 export * from './InputLang';
 
@@ -138,6 +141,9 @@ export * from './PasswordRules';
 
 export { default as PopConfirm } from './PopConfirm';
 export * from './PopConfirm';
+
+export { default as PopMenu } from './PopMenu';
+export * from './PopMenu';
 
 export { default as Popover } from './Popover';
 export * from './Popover';

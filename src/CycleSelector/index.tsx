@@ -3,7 +3,7 @@
  * @date 2024/3/5 10:07
  * @description 周期选择器
  */
-import React, {FunctionComponent, useEffect, useRef, useState} from 'react';
+import React, {FunctionComponent, useEffect, useImperativeHandle, useRef, useState} from 'react';
 import clsx from 'clsx';
 import dayjs, {Dayjs} from 'dayjs';
 import Close from "@para-ui/icons/Close";
@@ -50,6 +50,10 @@ declare type DisabledTimes = {
 
 declare type DisabledTime<DateType> = (date: DateType | null) => DisabledTimes;
 
+export interface CycleSelectorRefProps {
+    getTipText: (val?: CycleSelectorValueProps) => React.ReactNode
+}
+
 export interface CycleSelectorProps extends HelperTextDetailProps {
     className?: string;
     style?: React.CSSProperties;
@@ -62,6 +66,8 @@ export interface CycleSelectorProps extends HelperTextDetailProps {
     timeType?: 'zone' | 'stamp',
     /** 提示文本自定义渲染 */
     tipRender?: () => React.ReactNode;
+    /** 获取组件内部方法 */
+    cRef?: React.MutableRefObject<CycleSelectorRefProps>;
     /** 禁用 */
     disabled?: boolean;
     /** 禁用日期 */
@@ -115,6 +121,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         timeType,
         tipRender,
         showPopover,
+        cRef,
         onChange
     } = props;
     const {language, locale} = React.useContext(GlobalContext);
@@ -201,6 +208,14 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
             if (showPopover) handlePopoverDefaultValue();
         }
     }, [showPopover])
+
+    useImperativeHandle(cRef, () => {
+        return {
+            getTipText: (val?: CycleSelectorValueProps) => {
+                return handleText(val, true);
+            }
+        }
+    })
 
     // 出参
     const handleTimeOut = (val: string) => {
@@ -377,16 +392,17 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
     }
 
     // 自定义周期文案提示
-    const handleText = () => {
-        if (value?.cycleType !== 5 || error) return;
+    const handleText = (val?: CycleSelectorValueProps, bol?: boolean) => {
+        const handValue = val ? val : value;
+        if (handValue?.cycleType !== 5 || error) return;
         const text: any[] = [];
-        const everyText1 = intl('every') + value.frequency + intl(value.frequencyUnit)
+        const everyText1 = intl('every') + handValue.frequency + intl(handValue.frequencyUnit)
         const timeText = constData.current.timeDetail?.hm
         if (tipRender) return tipRender();
-        if (value.frequencyUnit === 'week') {
+        if (handValue.frequencyUnit === 'week') {
             const arr: string[] = [];
             let str;
-            value.executionDay?.split(',').forEach((item) => {
+            handValue.executionDay?.split(',').forEach((item) => {
                 let index = Number(item) - 1;
                 if (index === 0) {
                     index = 7
@@ -400,12 +416,12 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                 every: everyText1 + arr.join('、'),
                 time: timeText
             }))
-        } else if (value.frequencyUnit === 'month') {
+        } else if (handValue.frequencyUnit === 'month') {
             text.push(intl('text1', {
                 every: everyText1,
-                time: constData.current.monthCycleTypeListMap!?.[value.monthCycleType!] + timeText
+                time: constData.current.monthCycleTypeListMap!?.[handValue.monthCycleType!] + timeText
             }))
-        } else if (value.frequencyUnit === 'day') {
+        } else if (handValue.frequencyUnit === 'day') {
             text.push(intl('text1', {
                 every: everyText1,
                 time: timeText
@@ -420,12 +436,13 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                 time: str.join('') + " " + timeText
             }))
         }
-        if (value.endType === 2) {
-            text.push(intl('text2', {limitNum: value.limitNum}));
+        if (handValue.endType === 2) {
+            text.push(intl('text2', {limitNum: handValue.limitNum}));
         }
-        if (value.endType === 1) {
-            text.push(intl('text3', {date: handleTimeEnter(value.endTime, 'YYYY-MM-DD')}));
+        if (handValue.endType === 1) {
+            text.push(intl('text3', {date: handleTimeEnter(handValue.endTime, 'YYYY-MM-DD')}));
         }
+        if (bol) return text;
         return (
             <p className={'text-tip'}>
                 {text}
