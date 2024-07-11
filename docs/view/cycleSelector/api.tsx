@@ -33,6 +33,11 @@ const apiData: RowsData = [
         type: '() => React.ReactNode'
     },
     {
+        name: 'cRef',
+        desc: '获取组件内部方法',
+        type: 'React.MutableRefObject<CycleSelectorRefProps>'
+    },
+    {
         name: 'disabled',
         desc: '禁用',
         type: 'boolean'
