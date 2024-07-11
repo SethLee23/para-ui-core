@@ -93,7 +93,9 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
         dropdownMatchSelectWidth = true,
         getPopupContainer,
         maxTagTextLength,
-        renderInputContent
+        renderInputContent,
+        renderTagLabel,
+        renderMoreTagLabel
     } = useGlobalProps<ComboSelectProps>(props, 'ComboSelect');
 
     const { language, locale } = React.useContext(GlobalContext);
@@ -561,6 +563,9 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
             if (tagRender) return tagRender(item);
             const { disabled, closable = true } = item ?? {};
             let displayLabel = item[outputTitle];
+            if (renderTagLabel) {
+                displayLabel = renderTagLabel(item);
+            }
             let isOverflow = false;
             //限制tag文本长度
             if (typeof maxTagTextLength === 'number') {
@@ -650,6 +655,7 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
         outputTitle,
         tagRender,
         renderInputContent,
+        renderTagLabel,
         overLine
     ]);
 
@@ -869,13 +875,17 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
         const generateMoreTag = () => {
             return checkList.map((item: SelectOpt, idx: number) => {
                 if (morePos !== null && morePos > idx) return null;
+                let label = item[outputTitle];
+                if (renderMoreTagLabel) {
+                    label = renderMoreTagLabel(item);
+                }
                 return (
                     <div
                         className="comboselect-more-item"
                         key={idx}
                     >
                         <span className="comboselect-more-item-text">
-                            <AutoTips>{item[outputTitle]}</AutoTips>
+                            <AutoTips>{label}</AutoTips>
                         </span>
                         <span
                             className={'comboselect-more-item-remove'}
