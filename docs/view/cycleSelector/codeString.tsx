@@ -14,7 +14,29 @@ const onChange = (data:CycleSelectorValueProps) => {
 };
 
 return (
-    <CycleSelector style={{maxWidth: '550px'}} value={val} onChange={onChange}/>
+    <CycleSelector style={{maxWidth: '550px'}} value={val} onChange={onChange} cRef={cRef}/>
+);
+`;
+
+export const getTipCycleSelector = `
+import CycleSelector,{CycleSelectorValueProps,CycleSelectorRefProps} from '@para-ui/core/CycleSelector';
+
+const [val, setVal] = useState<CycleSelectorValueProps>({});
+
+const cRef = useRef<CycleSelectorRefProps>({
+        getTipText: () => {
+        }
+});
+
+const onChange = (data:CycleSelectorValueProps) => {
+    console.log(data)
+    // 不传默认用组件的val
+    console.log(cRef.current.getTipText(data))
+    setVal(data);
+};
+
+return (
+    <CycleSelector style={{maxWidth: '550px'}} value={val} onChange={onChange} cRef={cRef}/>
 );
 `;
 
