@@ -1,4 +1,5 @@
 ## 版本: 4.0.26
+        【组合选择器-ComboSelect】新增自定义渲染label
         【周期选择器-CycleSelector】增加cRef参数，用来获取组件内部方法
 
 ## 版本: 4.0.25
