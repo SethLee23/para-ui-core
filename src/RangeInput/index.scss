@@ -1,0 +1,116 @@
+@import "../Styles/theme";
+
+.#{$prefixCls}-range-input {
+  font-family: $font-family;
+  font-size: $small;
+  font-weight: $normal;
+  display: inline-block;
+  width: 100%;
+
+  & > .range-input-content {
+    border: 1px solid;
+    border-radius: $radius;
+    border-color: $NA1;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    background-color: $NA4;
+
+    &:hover {
+      border-color: $NP1;
+    }
+
+    & > .#{$prefixCls}-input-number {
+      & > .input-number-content {
+        border: none;
+        background-color: $NA4;
+      }
+    }
+
+    & > .separator {
+      color: $NT1;
+      font-size: $small;
+      padding-left: 10px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      line-height: 1;
+    }
+
+    & > .unit {
+      color: $NT1;
+      font-size: $small;
+      padding: 0 10px;
+    }
+  }
+
+  &.#{$prefixCls}-range-input-focus {
+    & > .range-input-content {
+      border-color: $NP1;
+    }
+  }
+
+  &.#{$prefixCls}-range-input-disabled {
+    & > .range-input-content {
+      cursor: not-allowed;
+      background-color: $NA3;
+
+      &:hover {
+        border-color: $NA1;
+      }
+
+      & > .#{$prefixCls}-input-number {
+        & > .input-number-content {
+          background-color: $NA3;
+        }
+      }
+    }
+  }
+
+  &.#{$prefixCls}-range-input-error {
+    & > .range-input-content {
+      border-color: $NG1;
+
+      &:hover {
+        border-color: $NG1;
+      }
+    }
+  }
+
+  &.#{$prefixCls}-range-input-small {
+    & > .range-input-content {
+      height: 28px;
+
+      & > .#{$prefixCls}-input-number {
+        .input-number-content {
+          height: 26px;
+        }
+      }
+    }
+  }
+
+  &.#{$prefixCls}-range-input-medium {
+    & > .range-input-content {
+      height: 28px;
+
+      & > .#{$prefixCls}-input-number {
+        .input-number-content {
+          height: 26px;
+        }
+      }
+    }
+  }
+
+  &.#{$prefixCls}-range-input-large {
+    & > .range-input-content {
+      height: 32px;
+
+      & > .#{$prefixCls}-input-number {
+        .input-number-content {
+          height: 30px;
+        }
+      }
+    }
+  }
+}

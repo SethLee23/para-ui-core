@@ -267,5 +267,15 @@ const apiData: RowsData = [
         desc: '自定义渲染输入框内容',
         type: '(option) => React.ReactNode'
     },
+    {
+        name: 'renderTagLabel',
+        desc: '自定义渲染标签内容',
+        type: '(option) => React.ReactNode'
+    },
+    {
+        name: 'renderMoreTagLabel',
+        desc: '自定义渲染更多标签内容',
+        type: '(option) => React.ReactNode'
+    },
 ];
 export default apiData;

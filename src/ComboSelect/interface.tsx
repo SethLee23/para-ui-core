@@ -151,4 +151,8 @@ export interface ComboSelectProps extends HelperTextDetailProps {
     maxTagTextLength?: number;
     /** 自定义渲染输入框内容 */
     renderInputContent?: (options: SelectOpt | SelectOpt[]) => React.ReactNode;
+    /** 渲染 tag label */
+    renderTagLabel?: (option: SelectOpt) => React.ReactNode;
+    /** 渲染 more tag label */
+    renderMoreTagLabel?: (option: SelectOpt) => React.ReactNode;
 }
