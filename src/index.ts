@@ -190,6 +190,9 @@ export * from './SingleBox';
 export { default as Slider } from './Slider';
 export * from './Slider';
 
+export { default as SortBox } from './SortBox';
+export * from './SortBox';
+
 export { default as Status } from './Status';
 export * from './Status';
 

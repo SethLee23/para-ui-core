@@ -434,6 +434,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '林海东',
             newCom: true
         },
+        {
+            label: 'SortBox 排序容器',
+            type: 'router',
+            path: '/dataDisplay/sortBox',
+            component: lazy(() => import('../view/sortBox')),
+            author: '林海东',
+            newCom: true
+        },
         // 反馈
         { label: '反馈', type: 'level', path: '/feedback' },
         {
