@@ -77,6 +77,12 @@ const apiData: RowsData = [
     desc: "style",
     type: "React.CSSProperties",
   },
+  {
+    name: "defaultCollapse",
+    desc: "折叠内容默认是否展开",
+    type: "boolean",
+    default:"false"
+  },
 ];
 
 export default apiData;
