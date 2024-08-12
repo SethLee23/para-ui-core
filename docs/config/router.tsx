@@ -300,6 +300,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '林海东'
         },
         {
+            label: 'Card 卡片',
+            type: 'router',
+            path: '/dataDisplay/card',
+            component: lazy(() => import('../view/card')),
+            author: '林海东',
+            newCom: true
+        },
+        {
             label: 'Tree 树形控件',
             type: 'router',
             path: '/dataDisplay/tree',
