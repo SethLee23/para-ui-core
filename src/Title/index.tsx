@@ -60,6 +60,8 @@ export interface TitleProps {
     className?: string;
     /** style */
     style?: React.CSSProperties;
+    /** 默认是否展开 */
+    defaultCollapse?: boolean;
 }
 
 const MARGIN_WIDTH = 20 + 12;
@@ -79,7 +81,9 @@ export const Title: FC<TitleProps> = props => {
         titoleTooltipIcon,
         placement,
         arrow,
-        style
+        style,
+        children,
+        defaultCollapse
     } = props;
 
     const titleTextRef: {
@@ -157,15 +161,20 @@ export const Title: FC<TitleProps> = props => {
 
     return (
         <div className={`${$prefixCls}-title`}>
-            {collapseContent ? (
-                <Collapse className={cloCls()}>
-                    <Panel
-                        header={titleContent()}
-                        key="1"
+            {collapseContent || children ? (
+                <div>
+                    <Collapse
+                        className={cloCls()}
+                        defaultActiveKey={defaultCollapse ? '1' : undefined}
                     >
-                        {collapseContent}
-                    </Panel>
-                </Collapse>
+                        <Panel
+                            header={titleContent()}
+                            key="1"
+                        >
+                            <div className={`${$prefixCls}-title-collapse-content`}>{children || collapseContent}</div>
+                        </Panel>
+                    </Collapse>
+                </div>
             ) : (
                 titleContent()
             )}
