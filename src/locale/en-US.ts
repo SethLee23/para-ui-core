@@ -5,6 +5,10 @@ export default {
   "Button": {
     "moreActions": "More actions"
   },
+  "Card": {
+    "more": "Mouse scrolling to load more data",
+    "loadingMore": "Loading..."
+  },
   "Cascader": {
     "placeholder": "Please Choose",
     "disableTilte": "Disable"

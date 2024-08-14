@@ -5,6 +5,10 @@ export default {
   "Button": {
     "moreActions": "更多操作"
   },
+  "Card": {
+    "more": "鼠标滚动，加载更多数据",
+    "loadingMore": "数据正在加载中…"
+  },
   "Cascader": {
     "placeholder": "请选择",
     "disableTilte": "禁用"

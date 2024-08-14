@@ -377,6 +377,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             component: lazy(() => import('../view/autoTips')),
             author: '林海东'
         },
+        {
+            label: 'AutoButton 自动按钮',
+            type: 'router',
+            path: '/dataDisplay/autoButton',
+            component: lazy(() => import('../view/autoButton')),
+            author: '林海东',
+            newCom: true
+        },
         /*{
             label: 'AutoBox 超出自适应盒子',
             type: 'router',
