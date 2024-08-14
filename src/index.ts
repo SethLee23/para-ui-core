@@ -241,3 +241,5 @@ export * from './Utils';
 export { default as locale } from './locale';
 export * from './locale';
 
+export { default as ContentBox } from './ContentBox';
+export * from './ContentBox';
