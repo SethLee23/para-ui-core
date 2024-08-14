@@ -7,7 +7,24 @@ describe('Badge Component', () => {
     it('Badge dot', () => {
         const Test = () => {
             return (
-                <Badge backgroundColor={'red'} color={'white'} className={'demo-badge'}>
+                <Badge backgroundColor={'red'} color={'white'} className={'demo-badge'} offset={[0, 0]}>
+                    <div style={{
+                        width: '32px',
+                        height: '32px',
+                        background: 'rgba(46,101,230,0.1)',
+                        borderRadius: '4px'
+                    }}></div>
+                </Badge>
+            )
+        }
+        const {container} = render(<Test />);
+        const dom = container.querySelector(`.${$prefixCls}-badge-dot`);
+        expect(dom).toBeInTheDocument();
+    });
+    it('Badge null', () => {
+        const Test = () => {
+            return (
+                <Badge backgroundColor={'red'} color={'white'} className={'demo-badge'} sign={null}>
                     <div style={{
                         width: '32px',
                         height: '32px',

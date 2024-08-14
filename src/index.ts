@@ -1,6 +1,9 @@
 export { default as AutoBox } from './AutoBox';
 export * from './AutoBox';
 
+export { default as AutoButton } from './AutoButton';
+export * from './AutoButton';
+
 export { default as AutoTips } from './AutoTips';
 export * from './AutoTips';
 

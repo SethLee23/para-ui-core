@@ -8,12 +8,30 @@ import Badge from '@para-ui/core/Badge';
 
 return (
     <>
-        <Badge>
+        <Badge sign={null}>
             <div style={{
                 width: '32px',
                 height: '32px',
                 background: 'rgba(46,101,230,0.1)',
                 borderRadius: '4px'
+            }}></div>
+        </Badge>
+        <Badge>
+            <div style={{
+                width: '32px',
+                height: '32px',
+                background: 'rgba(46,101,230,0.1)',
+                borderRadius: '4px',
+                marginLeft: '20px'
+            }}></div>
+        </Badge>
+          <Badge offset={[0, 10]}>
+            <div style={{
+                width: '32px',
+                height: '32px',
+                background: 'rgba(46,101,230,0.1)',
+                borderRadius: '4px',
+                marginLeft: '20px'
             }}></div>
         </Badge>
         <Badge sign={9}>
