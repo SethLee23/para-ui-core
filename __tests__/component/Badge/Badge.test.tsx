@@ -35,7 +35,7 @@ describe('Badge Component', () => {
             )
         }
         const {container} = render(<Test />);
-        const dom = container.querySelector(`.${$prefixCls}-badge-dot`);
+        const dom = container.querySelector(`.${$prefixCls}-badge-null`);
         expect(dom).toBeInTheDocument();
     });
     it('Badge number', () => {
