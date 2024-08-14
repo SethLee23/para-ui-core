@@ -597,7 +597,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '李思情',
             newCom: true
         },
-
+        {
+            label: 'ContentBox 内容容器',
+            type: 'router',
+            path: '/scene/contentBox',
+            component: lazy(() => import('../view/contentBox')),
+            author: 'ygj',
+            newCom: true
+        }
     ];
 };
 

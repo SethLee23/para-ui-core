@@ -49,13 +49,15 @@ export const titleCollapseContentTip = `import Title from "@para-ui/core/Title";
 return (
   <>
     <Title
-      title={"标题文本"}
-      link={{
-        href: "http://fed.paraview.cn/fed/",
-        text: "点击跳转",
-      }}
-      collapseContent={<>这里是折叠内容</>}
-    />
+    title={"标题文本"}
+    defaultCollapse={true}
+    link={{
+      href: "http://fed.paraview.cn/fed/",
+      text: "点击跳转",
+    }}
+    >
+      <>这里是折叠内容</>
+    </Title>
   </>
 );
 `
