@@ -11,6 +11,7 @@
 
     & > .card-item {
       border-radius: $radius;
+      overflow: auto;
     }
   }
 

@@ -50,7 +50,9 @@ export const SortBox: FunctionComponent<SortBoxProps> = (props: SortBoxProps) =>
                             {item.render}
                         </div>
                         <div className={'opera-box'}>
-                            <Drag className={'sort-icon'} />
+                            <span className={'sort-icon'}>
+                                <Drag />
+                            </span>
                         </div>
                     </div>
                 )
