@@ -1,3 +1,7 @@
+## 版本: 4.0.30
+    para-ui/core@4.0.30 发布
+        【范围输入框-RangeInput】新增组件范围输入框
+
 ## 版本: 4.0.29
         【展示内容容器-ContentBox】新增展示内容容器-ContentBox
 
