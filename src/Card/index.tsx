@@ -202,7 +202,7 @@ export const Card: FunctionComponent<CardProps> = (props: CardProps) => {
         }
         if (border) {
             if (border === true) {
-                styleCard.border = '1px solid #d4dae3';
+                styleCard.border = '1px solid rgba(212, 218, 227, 0.4)';
             } else {
                 styleCard.border = border;
             }
