@@ -399,7 +399,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '李思情'
         },
         {
-            label: 'popMenu 级联菜单弹出框',
+            label: 'popMenu 下拉级联菜单',
             type: 'router',
             path: '/dataDisplay/popMenu',
             component: lazy(() => import('../view/popMenu')),

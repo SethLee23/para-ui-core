@@ -3,7 +3,7 @@
  * @Date: 2024-04-07 14:56:01
  * @LastEditTime: 2024-04-09 16:02:19
  * @LastEditors: ygj
- * @Description: 级联下拉菜单
+ * @Description: 下拉级联菜单
  * @FilePath: /para-ui-core/docs/view/popMenu/index.tsx
  */
 import React, { FC } from 'react';
@@ -28,7 +28,7 @@ interface ParaPopMenuProps {}
 const ParaPopMenu: FC<ParaPopMenuProps> = props => {
     return (
         <div className={'paraui-popover-menu-demo'}>
-            <Title name={'级联下拉菜单'}>代码演示</Title>
+            <Title name={'下拉级联菜单'}>代码演示</Title>
             <CodeBox
                 components={{ Button, PopMenu }}
                 code={basicPopMenu}
