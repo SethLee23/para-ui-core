@@ -160,7 +160,7 @@ export const Card: FunctionComponent<CardProps> = (props: CardProps) => {
 
     const scroll = () => {
         if (!showMore || !refBox.current || !props.onMore || constData.current.loadingMore) return;
-        if (refBox.current.clientHeight + refBox.current.scrollTop >= refBox.current.scrollHeight) {
+        if (refBox.current.scrollHeight - (refBox.current.clientHeight + refBox.current.scrollTop) < 1) {
             if (constData.current.pos?.clientHeight === refBox.current.clientHeight
                 && constData.current.pos?.scrollTop === refBox.current.scrollTop
                 && constData.current.pos?.scrollHeight === refBox.current.scrollHeight
@@ -195,7 +195,7 @@ export const Card: FunctionComponent<CardProps> = (props: CardProps) => {
         };
         if (boxShadow) {
             if (boxShadow === true) {
-                styleCard.boxShadow = '1px 1px 10px 0px rgba(212,218,227,0.40)'
+                styleCard.boxShadow = '1px 1px 10px 2px rgba(212,218,227,0.40)'
             } else {
                 styleCard.boxShadow = boxShadow;
             }

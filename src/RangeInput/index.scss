@@ -45,6 +45,10 @@
     }
   }
 
+  & > .range-input-warning-text {
+    color: $NF1;
+  }
+
   &.#{$prefixCls}-range-input-focus {
     & > .range-input-content {
       border-color: $NP1;

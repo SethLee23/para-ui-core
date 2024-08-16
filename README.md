@@ -1,3 +1,10 @@
+## 版本: 4.0.30
+        【范围输入框-RangeInput】新增组件范围输入框
+        【排序容器-SortBox】新增排序组件
+        【卡片-Card】新增卡片组件
+        【自动按钮-AutoButton】新增自动按钮组件
+        【消息角标-Badge】新增偏移量offset参数，sign传null为不显示角标
+
 ## 版本: 4.0.29
         【展示内容容器-ContentBox】新增展示内容容器-ContentBox
 

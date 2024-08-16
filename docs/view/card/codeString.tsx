@@ -106,7 +106,7 @@ const lineNum = [
 ];
 
 return (
-    <Card list={list} lineNum={lineNum} boxShadow/>
+    <Card list={list} lineNum={lineNum} boxShadow style={{padding: '10px'}}/>
 );
 `;
 
