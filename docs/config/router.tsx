@@ -177,6 +177,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '林海东'
         },
         {
+            label: 'RangeInput 范围输入框',
+            type: 'router',
+            path: '/dataEntry/rangeInput',
+            component: lazy(() => import('../view/rangeInput')),
+            author: '林海东',
+            newCom: true
+        },
+        {
             label: 'InputLang 国际化输入框',
             type: 'router',
             path: '/dataEntry/inputLang',

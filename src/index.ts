@@ -166,6 +166,9 @@ export * from './Radio';
 export { default as RadioGroup } from './RadioGroup';
 export * from './RadioGroup';
 
+export { default as RangeInput } from './RangeInput';
+export * from './RangeInput';
+
 export { default as Search } from './Search';
 export * from './Search';
 
