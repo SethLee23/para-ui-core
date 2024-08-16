@@ -81,8 +81,10 @@ const ParaTitle: FunctionComponent = () => {
             href: "http://fed.paraview.cn/fed/",
             text: "点击跳转",
           }}
-          collapseContent={<>这里是折叠内容</>}
-        />
+          defaultCollapse={true}
+        >
+          <>这里是折叠内容</>
+        </Title>
       </CodeBox>
       <APITable data={apiData} />
     </div>

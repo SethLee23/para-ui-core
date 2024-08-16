@@ -10,6 +10,10 @@
   & > .#{$rcPrefixCls}-collapse-item {
     border-top: none;
 
+    .#{$prefixCls}-title-collapse-content {
+      padding-top: 20px;
+    }
+
     & > .#{$rcPrefixCls}-collapse-header {
       flex-direction: row-reverse;
       justify-content: space-between;

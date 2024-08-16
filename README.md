@@ -1,9 +1,8 @@
+## 版本: 4.0.29
+        【展示内容容器-ContentBox】新增展示内容容器-ContentBox
+
 ## 版本: 4.0.28
-        【范围输入框-RangeInput】新增组件范围输入框
-        【排序容器-SortBox】新增排序组件
-        【卡片-Card】新增卡片组件
-        【自动按钮-AutoButton】新增自动按钮组件
-        【消息角标-Badge】新增偏移量offset参数，sign传null为不显示角标
+        【标题-Title】标题折叠内容新增Children渲染，新增默认是否展开参数，调整折叠样式
 
 ## 版本: 4.0.27
         【组合选择器-ComboSelect】新增自定义渲染label
