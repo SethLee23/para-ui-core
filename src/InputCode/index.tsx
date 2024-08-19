@@ -1,63 +1,68 @@
 /**
-* @author linhd
-* @date 2024/8/16 16:33
-* @description 验证码
-*/
-import React, {FunctionComponent, useEffect, useState, Fragment, ReactNode, useRef} from 'react';
-import Button, {ButtonProps, IconButtonProps} from '../Button';
-import AutoTips from '../AutoTips';
-import {SplitButtonProps} from "../Button/SplitButton";
-import MoreVert from "@para-ui/icons/MoreVert";
-import {$prefixCls} from '../GlobalContext/constant';
-import Dropdown, {Placement} from '../Dropdown';
-import Tooltip from '../Tooltip';
-import clsx from "clsx";
-import useFormatMessage from "../GlobalContext/useFormatMessage";
-import localeJson from "./lang";
-
+ * @author linhd
+ * @date 2024/8/16 16:33
+ * @description 验证码
+ */
+import React, {FunctionComponent, ReactNode} from 'react';
+import {HelperTextDetailProps} from "../HelperText";
+import InputCodeCard from './inputCodeCard';
+import InputCodeInput from './inputCodeInput';
 import './index.scss';
 
 
-export interface InputCodeProps {
+export interface InputCodeCardProps extends HelperTextDetailProps {
     /** 样式class */
     className?: string;
     /** style */
     style?: React.CSSProperties;
-
+    /** 大小 */
+    size?: 'small' | 'medium' | 'large';
+    /** 卡片数量 */
+    cardNumber?: number;
+    /** 分隔符 none 不带 */
+    separator?: ReactNode;
+    /** 辅助文案 */
+    sendText?: string;
+    /** 倒计时 */
+    countdown?: number;
+    /** 默认值 不受控 */
+    defaultValue?: string;
+    /** 默认值 受控 */
+    value?: string;
 
     [name: string]: any;
 }
 
-interface ConstDataProps {
+export interface InputCodeInputProps extends HelperTextDetailProps {
+    /** 样式class */
+    className?: string;
+    /** style */
+    style?: React.CSSProperties;
+    /** 大小 */
+    size?: 'small' | 'medium' | 'large';
+    /** 标题 */
+    label?: ReactNode;
+    /** 提示语 */
+    placeholder?: ReactNode;
+    /** 是否必填 */
+    required?: boolean;
+    /** 默认值 不受控 */
+    defaultValue?: string;
+    /** 默认值 受控 */
+    value?: string;
+
+    [name: string]: any;
 
 }
 
-export const InputCode: FunctionComponent<InputCodeProps> = (props: InputCodeProps) => {
-    const {
-        className,
-        style,
-    } = props;
-    const intl = useFormatMessage('InputCode', localeJson);
-
-    const comRef = useRef<HTMLDivElement>(null);
-    const constData = useRef<ConstDataProps>({})
-
-    useEffect(() => {
-
-    }, []);
-
-    return (
-        <div
-            className={clsx(
-                className,
-                `${$prefixCls}-input-code`,
-            )}
-            style={style}
-            ref={comRef}
-        >
-
-        </div>
-    );
+type MergedInputCode = {
+    Card: typeof InputCodeCard;
+    Input: typeof InputCodeInput;
 };
+
+export const InputCode: MergedInputCode = {
+    Card: InputCodeCard,
+    Input: InputCodeInput
+}
 
 export default InputCode;

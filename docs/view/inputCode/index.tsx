@@ -6,7 +6,12 @@ import {basicInputCode} from './codeString';
 import apiData from './api';
 import './index.scss';
 
-const ParaAutoButton: FunctionComponent = () => {
+import InputCode from "src/InputCode";
+
+const ParaInputCode: FunctionComponent = () => {
+    return (
+        <InputCode.Card />
+    )
     return (
         <div className={'paraui-input-code-demo'}>
             <Title name={'验证码'}>代码演示</Title>
@@ -22,4 +27,4 @@ const ParaAutoButton: FunctionComponent = () => {
     );
 };
 
-export default ParaAutoButton;
+export default ParaInputCode;

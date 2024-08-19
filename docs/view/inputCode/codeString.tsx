@@ -6,6 +6,6 @@
 export const basicInputCode = `
 
 return (
-    <div>验证码</div>>
+    <div>验证码</div>
 );
 `;
