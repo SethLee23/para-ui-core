@@ -46,6 +46,9 @@ export * from './ComboSelect';
 export { default as Container } from './Container';
 export * from './Container';
 
+export { default as ContentBox } from './ContentBox';
+export * from './ContentBox';
+
 export { default as CopyText } from './CopyText';
 export * from './CopyText';
 
@@ -244,5 +247,3 @@ export * from './Utils';
 export { default as locale } from './locale';
 export * from './locale';
 
-export { default as ContentBox } from './ContentBox';
-export * from './ContentBox';
