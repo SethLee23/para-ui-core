@@ -1,4 +1,7 @@
 export default {
+  "AutoButton": {
+    "more": "More"
+  },
   "Breadcrumbs": {
     "back": "Back"
   },
@@ -169,6 +172,9 @@ export default {
     "unRule": "The parameter does not comply with the validation rule {rule}",
     "minValue": "The minimum value is {val}",
     "maxValue": "The maximum value is {val}"
+  },
+  "InputCode": {
+    "more": "More"
   },
   "Modal": {
     "cancel": "Cancel",

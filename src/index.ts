@@ -52,6 +52,9 @@ export * from './ComboSelect';
 export { default as Container } from './Container';
 export * from './Container';
 
+export { default as ContentBox } from './ContentBox';
+export * from './ContentBox';
+
 export { default as CopyText } from './CopyText';
 export * from './CopyText';
 
@@ -102,6 +105,9 @@ export * from './HelperText';
 
 export { default as Image } from './Image';
 export * from './Image';
+
+export { default as InputCode } from './InputCode';
+export * from './InputCode';
 
 export { default as InputLang } from './InputLang';
 export * from './InputLang';
@@ -253,5 +259,3 @@ export * from './Utils';
 export { default as locale } from './locale';
 export * from './locale';
 
-export { default as ContentBox } from './ContentBox';
-export * from './ContentBox';

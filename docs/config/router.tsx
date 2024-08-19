@@ -121,6 +121,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '林海东'
         },
         {
+            label: 'InputCode 验证码',
+            type: 'router',
+            path: '/dataEntry/inputCode',
+            component: lazy(() => import('../view/inputCode')),
+            author: '林海东',
+            newCom: true
+        },
+        {
             label: 'TextEditor 富文本编辑器',
             type: 'router',
             path: '/dataEntry/textEditor',
