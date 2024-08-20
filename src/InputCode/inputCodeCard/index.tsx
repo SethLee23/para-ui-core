@@ -14,9 +14,14 @@ import {InputCodeCardProps} from "../index";
 import './index.scss';
 
 interface ConstDataProps {
+    /** 倒计时 */
     timer?: any;
+    /** 倒计时初始时间 */
     countdown: number;
+    /** 倒计时计时 */
     countdownCom: number;
+    /** 请求loading */
+    reqLoading?: boolean;
 }
 
 export const InputCodeCard: FunctionComponent<InputCodeCardProps> = (props: InputCodeCardProps) => {
@@ -148,7 +153,10 @@ export const InputCodeCard: FunctionComponent<InputCodeCardProps> = (props: Inpu
     }
 
     const onResetCom = async () => {
+        if (constData.current.reqLoading) return;
+        constData.current.reqLoading = true;
         const bol = await onReset?.();
+        constData.current.reqLoading = false;
         if (bol) {
             startCountdown();
         }
@@ -172,14 +180,16 @@ export const InputCodeCard: FunctionComponent<InputCodeCardProps> = (props: Inpu
                         <span>{sendText}</span>
                         {
                             countdownCom !== 0 && (
-                                <>
-                                    <span className={'countdown'}>{countdownCom}</span>
-                                    <span>秒后可重新获取</span>
-                                </>
+                                <span>
+                                    {intl({id: 'retrievedAgain'}, {
+                                        second: <span className={'countdown'} key={'countdown'}>{countdownCom}</span>
+                                    })}
+                                </span>
                             )
                         }
                         {
-                            countdownCom === 0 && <span className={'reset-code'} onClick={onResetCom}>重新发送</span>
+                            countdownCom === 0 &&
+                            <span className={'reset-code'} onClick={onResetCom}>{intl({id: 'reset'})}</span>
                         }
                     </div>
                 )

@@ -9,12 +9,14 @@
       color: $NT1;
       line-height: 20px;
 
-      & > .countdown {
-        display: inline-block;
-        min-width: 20px;
-        text-align: center;
-        text-decoration: underline;
-        //text-underline-offset: 2px;
+      & > span {
+        .countdown {
+          display: inline-block;
+          min-width: 20px;
+          text-align: center;
+          text-decoration: underline;
+          //text-underline-offset: 2px;
+        }
       }
 
       & > .reset-code {

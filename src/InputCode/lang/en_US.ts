@@ -1,3 +1,4 @@
 export default {
-    more: 'More'
+    retrievedAgain: '{second} seconds to retrieve again',
+    reset: 'resend'
 };
