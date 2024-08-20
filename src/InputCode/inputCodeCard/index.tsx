@@ -8,51 +8,183 @@ import {$prefixCls} from '../../GlobalContext/constant';
 import clsx from "clsx";
 import useFormatMessage from "../../GlobalContext/useFormatMessage";
 import localeJson from "../lang";
-import HelperText, {HelperTextDetailProps} from "../../HelperText";
+import HelperText from "../../HelperText";
+import TextField from "../../TextField";
 import {InputCodeCardProps} from "../index";
 import './index.scss';
 
 interface ConstDataProps {
-
+    timer?: any;
+    countdown: number;
+    countdownCom: number;
 }
 
 export const InputCodeCard: FunctionComponent<InputCodeCardProps> = (props: InputCodeCardProps) => {
     const {
         className,
         style,
+        type = 'card',
         size = 'large',
         cardNumber = 6,
         separator = '-',
         defaultValue,
         value,
+        countdown = 60,
+        refreshCountdown,
         error = false,
         hideErrorDom,
         helperText,
+        sendText,
+        inputProps,
+        onChange,
+        onFinish,
+        onReset
     } = props;
     const intl = useFormatMessage('InputCode', localeJson);
 
+    const [valueCom, setValueCom] = useState<string[]>(new Array(cardNumber).fill(''));
+    const [countdownCom, setCountdownCom] = useState<number>(countdown);
     const comRef = useRef<HTMLDivElement>(null);
-    const constData = useRef<ConstDataProps>({})
+    const constData = useRef<ConstDataProps>({
+        countdown,
+        countdownCom
+    });
+
+    constData.current.countdownCom = countdownCom;
 
     useEffect(() => {
-
+        if (props.defaultValue !== undefined) {
+            setValueCom(props.defaultValue);
+        }
+        onFocusDom(0);
+        return () => {
+            clearInterval(constData.current.timer);
+        }
     }, []);
+
+    useEffect(() => {
+        if (value !== undefined) {
+            setValueCom(value);
+        }
+    }, [value]);
+
+    useEffect(() => {
+        if (refreshCountdown !== undefined) {
+            startCountdown();
+        }
+    }, [refreshCountdown])
+
+    // 倒计时
+    const startCountdown = () => {
+        clearInterval(constData.current.timer);
+        constData.current.countdownCom = constData.current.countdown;
+        setCountdownCom(constData.current.countdownCom);
+        onFocusDom(0);
+        constData.current.timer = setInterval(() => {
+            constData.current.countdownCom--;
+            setCountdownCom(constData.current.countdownCom);
+            if (constData.current.countdownCom === 0) {
+                clearInterval(constData.current.timer);
+            }
+        }, 1000)
+    }
+
+    // 得到焦点
+    const onFocusDom = (index: number) => {
+        if (!comRef.current) return;
+        const inputDom: HTMLInputElement = comRef.current.querySelector(`.card-input-${index} input`)!;
+        inputDom.focus();
+    }
+
+    const changeInput = (index: number) => (event: React.ChangeEvent<HTMLInputElement>) => {
+        let val = event.target.value.trim();
+        val = val[val.length - 1] || '';
+        valueCom[index] = val;
+        if (props.value === undefined) {
+            setValueCom([...valueCom])
+        }
+        onChange && onChange([...valueCom]);
+        if (index === cardNumber - 1) {
+            // 最后一个
+            const str = valueCom.join('');
+            if (str.length === cardNumber) onFinish && onFinish(str);
+        } else {
+            if (val !== '') onFocusDom(++index);
+        }
+    }
+
+    const onKeydown = (index: number) => (event: React.KeyboardEvent<HTMLInputElement>) => {
+        if (event.keyCode === 8 && index !== 0 && (event.target as any)?.value === '') {
+            onFocusDom(index - 1);
+        }
+    }
+
+    const handleContent = () => {
+        const evenNUmber = cardNumber % 2;
+        return (
+            <div className={'content'}>
+                {
+                    (new Array(cardNumber).fill(1)).map((item, index: number) => {
+                        return (
+                            <Fragment key={index}>
+                                <TextField
+                                    {...inputProps?.(index)}
+                                    className={`card-input card-input-${index}`}
+                                    error={error}
+                                    hideErrorDom={true}
+                                    value={valueCom[index]}
+                                    onChange={changeInput(index)}
+                                    onKeydown={onKeydown(index)}
+                                />
+                                {separator && evenNUmber === 0 && index + 1 === cardNumber / 2 && (
+                                    <div className={'separator'}>{separator}</div>
+                                )}
+                            </Fragment>
+                        )
+                    })
+                }
+            </div>
+        )
+    }
+
+    const onResetCom = async () => {
+        const bol = await onReset?.();
+        if (bol) {
+            startCountdown();
+        }
+    }
 
     return (
         <div
             className={clsx(
                 className,
-                `${$prefixCls}-input-code ${$prefixCls}-input-code-card`,
+                `${$prefixCls}-input-code`,
+                `${$prefixCls}-input-code-${size}`,
+                `${$prefixCls}-input-code-card`,
+                `${$prefixCls}-input-code-card-${type}`
             )}
             style={style}
             ref={comRef}
         >
-            <div className={'tip'}>
-
-            </div>
-            <div className={'content'}>
-
-            </div>
+            {
+                refreshCountdown !== undefined && (
+                    <div className={'tip'}>
+                        <span>{sendText}</span>
+                        {
+                            countdownCom !== 0 && (
+                                <>
+                                    <span className={'countdown'}>{countdownCom}</span>
+                                    <span>秒后可重新获取</span>
+                                </>
+                            )
+                        }
+                        {
+                            countdownCom === 0 && <span className={'reset-code'} onClick={onResetCom}>重新发送</span>
+                        }
+                    </div>
+                )
+            }
+            {handleContent()}
             {/* 错误提示 */}
             <HelperText
                 className="input-number-error-text"

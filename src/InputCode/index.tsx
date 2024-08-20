@@ -8,6 +8,7 @@ import {HelperTextDetailProps} from "../HelperText";
 import InputCodeCard from './inputCodeCard';
 import InputCodeInput from './inputCodeInput';
 import './index.scss';
+import {TextFieldProps} from "../TextField";
 
 
 export interface InputCodeCardProps extends HelperTextDetailProps {
@@ -17,6 +18,8 @@ export interface InputCodeCardProps extends HelperTextDetailProps {
     style?: React.CSSProperties;
     /** 大小 */
     size?: 'small' | 'medium' | 'large';
+    /** 类型 */
+    type?: 'card' | 'underline',
     /** 卡片数量 */
     cardNumber?: number;
     /** 分隔符 none 不带 */
@@ -25,10 +28,19 @@ export interface InputCodeCardProps extends HelperTextDetailProps {
     sendText?: string;
     /** 倒计时 */
     countdown?: number;
+    /** 倒计时开始计时,不等于undefined就开始计时 */
+    refreshCountdown?: number | undefined;
     /** 默认值 不受控 */
-    defaultValue?: string;
+    defaultValue?: string[];
     /** 默认值 受控 */
-    value?: string;
+    value?: string[];
+    /** 输入框props */
+    inputProps?: (index: number) => TextFieldProps;
+    onChange?: (val: string[]) => void;
+    /** 最后一个输入框完成输入 */
+    onFinish?: (val: string) => void;
+    /** 重新发送 */
+    onReset?: () => Promise<boolean> | boolean;
 
     [name: string]: any;
 }
