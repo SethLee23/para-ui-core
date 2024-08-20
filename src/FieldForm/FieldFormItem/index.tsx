@@ -62,7 +62,6 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
             validateTrigger={mergedValidateTrigger}
         >
             {(control, renderMeta, context) => {
-                console.log(control, renderMeta, context);
                 const isRequired =
                     required !== undefined
                         ? required
@@ -83,7 +82,12 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
                         layout={layout}
                     >
                         {Children.map(children, child =>
-                            cloneElement(child as ReactElement, { name, label, required: required ?? isRequired })
+                            cloneElement(child as ReactElement, {
+                                ...control,
+                                name,
+                                label,
+                                required: required ?? isRequired
+                            })
                         )}
                     </ItemHolder>
                 );

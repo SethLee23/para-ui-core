@@ -150,10 +150,10 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
         }
         return (
             <button
-                {...restProps}
                 disabled={disabled}
                 type="button"
                 className={makeCls()}
+                {...restProps}
             >
                 {renderBtnIcon('start')}
                 {children && <span className={'button-label'}>{children}</span>}

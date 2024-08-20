@@ -14,7 +14,7 @@ import React, {
     useRef
 } from 'react';
 import classNames from 'classnames';
-import RcFieldForm from 'rc-field-form';
+import RcFieldForm, { Field } from 'rc-field-form';
 import type { FormProps as RcFormProps } from 'rc-field-form/lib/Form';
 import type { FormRef, InternalNamePath, ValidateErrorEntity } from 'rc-field-form/lib/interface';
 import { $prefixCls } from '../GlobalContext/constant';

@@ -6,17 +6,13 @@
 export const basicForm = `
 import FieldForm from '@para-ui/core/FieldForm';
 import TextField from '@para-ui/core/TextField';
+import Button from '@para-ui/core/Button';
 
-const [value, setValue] = React.useState('');
-const [form] = FieldForm.useForm();
-const handleSubmit = () => {
-    console.log('Finish:', form.getFieldsValue());
-}
 
 return(
     <>
         <div className="para-form-demo-context">
-            <FieldForm name="basic">
+            <FieldForm name="basic" onFinish={values => { console.log('Finish:111', values); }}>
                 <FieldForm.Item
                     name="name"
                     label="姓名"
@@ -27,7 +23,7 @@ return(
                 >
                     <TextField />
                 </FieldForm.Item>
-                <Button onClick={handleSubmit}>提交</Button>
+                <Button type="submit">提交</Button>
             </FieldForm>
         </div>
     </>
