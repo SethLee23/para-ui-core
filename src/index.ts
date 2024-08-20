@@ -1,6 +1,9 @@
 export { default as AutoBox } from './AutoBox';
 export * from './AutoBox';
 
+export { default as AutoButton } from './AutoButton';
+export * from './AutoButton';
+
 export { default as AutoTips } from './AutoTips';
 export * from './AutoTips';
 
@@ -15,6 +18,9 @@ export * from './Button';
 
 export { default as ButtonGroup } from './ButtonGroup';
 export * from './ButtonGroup';
+
+export { default as Card } from './Card';
+export * from './Card';
 
 export { default as Carousel } from './Carousel';
 export * from './Carousel';
@@ -192,6 +198,9 @@ export * from './SingleBox';
 
 export { default as Slider } from './Slider';
 export * from './Slider';
+
+export { default as SortBox } from './SortBox';
+export * from './SortBox';
 
 export { default as Status } from './Status';
 export * from './Status';

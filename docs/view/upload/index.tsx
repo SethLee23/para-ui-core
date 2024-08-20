@@ -21,7 +21,7 @@ import {
     customAction,
     preview, customPreview, disableToolTip, imageUploadReadOnly
 } from './codeString';
-import apiData, {imgCropApi} from './api';
+import apiData, {imgCropApi, avatarPropsApi} from './api';
 import {Post} from '@paraview/lib';
 import EditOutline from '@para-ui/icons/EditOutline';
 import BlacklistAudit from '@para-ui/icons/BlacklistAudit';
@@ -198,6 +198,7 @@ const ParaUpload: FunctionComponent = () => {
             <CodeBox components={{Upload,Button,Message,imageUpload}} code={updateAvatar} title={'更换头像'} description={'点击上传头像。'}>
                 <ImageUpload
                     defaultImage={image}
+                    avatarProps={true}
                     showUploadList={false}
                     stash={true}
                     beforeUpload={(file) => false}
@@ -514,6 +515,7 @@ const ParaUpload: FunctionComponent = () => {
 
 
             <APITable data={apiData}/>
+            <APITable data={avatarPropsApi} showApi={false} subTitle={'AvatarProps'}/>
             <APITable data={imgCropApi} showApi={false} subTitle={'ImgCrop'}/>
         </div>
     );

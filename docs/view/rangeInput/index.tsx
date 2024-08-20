@@ -3,7 +3,7 @@ import {$prefixCls} from 'src/GlobalContext/constant';
 import CodeBox from '../../components/codeBox';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {basicRangeInput, sizeRangeInput} from './codeString';
+import {basicRangeInput, sizeRangeInput, warningRangeInput} from './codeString';
 import apiData from './api';
 import './index.scss';
 
@@ -26,6 +26,13 @@ const ParaRangeInput: FunctionComponent = () => {
                 description={
                     "我们为 <RangeInput /> 输入框定义了二种尺寸（大(默认)、中），高度分别为 32px 和 28px。"
                 }
+            >
+            </CodeBox>
+            <CodeBox
+                code={warningRangeInput}
+                components={{useState}}
+                title={"警告提示语"}
+                description={"警告提示语"}
             >
             </CodeBox>
             <APITable data={apiData} />
