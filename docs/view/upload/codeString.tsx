@@ -107,6 +107,7 @@ return(
                 imageUrl: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
                 imageName: 'avatar'
             }}
+            avatarProps={true}
             showUploadList={false}
             stash={true}
             beforeUpload={(file) => false}

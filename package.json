@@ -1,7 +1,7 @@
 {
   "name": "@para-ui/core",
   "private": false,
-  "version": "4.0.30",
+  "version": "4.0.31",
   "main": "./index.js",
   "typings": "./index.d.ts",
   "description": "Powered by Para FED",
@@ -17,7 +17,6 @@
     "npm:publish": "./publish.sh",
     "test": "jest",
     "test:hnj": "jest __tests__/component/Switch/switch.test.tsx",
-    "test:contentbox": "jest __tests__/component/ContentBox/ContentBox.test.tsx",
     "coverage": "jest --coverage",
     "lint:script": "git diff  --name-only --diff-filter=d | grep -E '(.ts$|.tsx$|.jsx$)' | xargs eslint --fix",
     "lint:style": "git diff  --name-only --diff-filter=d | grep -E '(.css$|.scss$)' | xargs stylelint --fix",
