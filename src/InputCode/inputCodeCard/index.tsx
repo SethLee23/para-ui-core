@@ -3,7 +3,7 @@
  * @date 2024/8/16 16:33
  * @description 验证码
  */
-import React, {FunctionComponent, useEffect, useState, Fragment, ReactNode, useRef} from 'react'
+import React, {FunctionComponent, useEffect, useState, Fragment, useRef} from 'react'
 import {$prefixCls} from '../../GlobalContext/constant';
 import clsx from "clsx";
 import useFormatMessage from "../../GlobalContext/useFormatMessage";
@@ -49,6 +49,7 @@ export const InputCodeCard: FunctionComponent<InputCodeCardProps> = (props: Inpu
 
     const [valueCom, setValueCom] = useState<string[]>(new Array(cardNumber).fill(''));
     const [countdownCom, setCountdownCom] = useState<number>(countdown);
+    const [countdownLoading, setCountdownLoading] = useState<boolean>(false);
     const comRef = useRef<HTMLDivElement>(null);
     const constData = useRef<ConstDataProps>({
         countdown,
@@ -85,11 +86,13 @@ export const InputCodeCard: FunctionComponent<InputCodeCardProps> = (props: Inpu
         constData.current.countdownCom = constData.current.countdown;
         setCountdownCom(constData.current.countdownCom);
         onFocusDom(0);
+        setCountdownLoading(true);
         constData.current.timer = setInterval(() => {
             constData.current.countdownCom--;
             setCountdownCom(constData.current.countdownCom);
             if (constData.current.countdownCom === 0) {
                 clearInterval(constData.current.timer);
+                setCountdownLoading(false);
             }
         }, 1000)
     }
@@ -127,7 +130,7 @@ export const InputCodeCard: FunctionComponent<InputCodeCardProps> = (props: Inpu
     const handleContent = () => {
         const evenNUmber = cardNumber % 2;
         return (
-            <div className={'content'}>
+            <div className={'content-card'}>
                 {
                     (new Array(cardNumber).fill(1)).map((item, index: number) => {
                         return (
@@ -169,7 +172,10 @@ export const InputCodeCard: FunctionComponent<InputCodeCardProps> = (props: Inpu
                 `${$prefixCls}-input-code`,
                 `${$prefixCls}-input-code-${size}`,
                 `${$prefixCls}-input-code-card`,
-                `${$prefixCls}-input-code-card-${type}`
+                `${$prefixCls}-input-code-card-${type}`,
+                {
+                    [`${$prefixCls}-input-code-input-countdown`]: countdownLoading
+                }
             )}
             style={style}
             ref={comRef}
@@ -179,29 +185,28 @@ export const InputCodeCard: FunctionComponent<InputCodeCardProps> = (props: Inpu
                     <div className={'tip'}>
                         <span>{sendText}</span>
                         {
-                            countdownCom !== 0 && (
+                            countdownLoading ? (
                                 <span>
                                     {intl({id: 'retrievedAgain'}, {
                                         second: <span className={'countdown'} key={'countdown'}>{countdownCom}</span>
                                     })}
                                 </span>
+                            ) : (
+                                <span className={'reset-code'} onClick={onResetCom}>{intl({id: 'reset'})}</span>
                             )
-                        }
-                        {
-                            countdownCom === 0 &&
-                            <span className={'reset-code'} onClick={onResetCom}>{intl({id: 'reset'})}</span>
                         }
                     </div>
                 )
             }
-            {handleContent()}
-            {/* 错误提示 */}
-            <HelperText
-                className="input-number-error-text"
-                error={error}
-                helperText={helperText}
-                hideErrorDom={hideErrorDom}
-            />
+            <div className={'content'}>
+                {handleContent()}
+                {/* 错误提示 */}
+                <HelperText
+                    error={error}
+                    helperText={helperText}
+                    hideErrorDom={hideErrorDom}
+                />
+            </div>
         </div>
     );
 };

@@ -3,12 +3,13 @@
  * @date 2024/8/16 16:33
  * @description 验证码
  */
-import React, {FunctionComponent, ReactNode} from 'react';
+import React, {ReactNode} from 'react';
 import {HelperTextDetailProps} from "../HelperText";
 import InputCodeCard from './inputCodeCard';
 import InputCodeInput from './inputCodeInput';
 import './index.scss';
 import {TextFieldProps} from "../TextField";
+import {LabelTooltipProps} from "../Label";
 
 
 export interface InputCodeCardProps extends HelperTextDetailProps {
@@ -52,16 +53,29 @@ export interface InputCodeInputProps extends HelperTextDetailProps {
     style?: React.CSSProperties;
     /** 大小 */
     size?: 'small' | 'medium' | 'large';
+    /** 类型 */
+    type?: 'btnIntegrated' | 'btnSplit',
     /** 标题 */
     label?: ReactNode;
+    /** label 提示信息 */
+    labelTooltip?: LabelTooltipProps;
     /** 提示语 */
     placeholder?: ReactNode;
     /** 是否必填 */
     required?: boolean;
+    /** 倒计时 */
+    countdown?: number;
     /** 默认值 不受控 */
     defaultValue?: string;
     /** 默认值 受控 */
     value?: string;
+    /** 获取验证码宽度 */
+    getCodeWidth?: string;
+    /** 输入框props */
+    inputProps?: (index: number) => TextFieldProps;
+    onChange?: (val: string) => void;
+    /** 获取验证码事件 */
+    onGetCode?: () => Promise<boolean> | boolean;
 
     [name: string]: any;
 
