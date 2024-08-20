@@ -45,6 +45,7 @@ export const InputCodeInput: FunctionComponent<InputCodeInputProps> = (props: In
         value,
         onGetCode,
         getCodeWidth = '100px',
+        inputProps,
         onChange
     } = props;
     const intl = useFormatMessage('InputCode', localeJson);
@@ -144,6 +145,7 @@ export const InputCodeInput: FunctionComponent<InputCodeInputProps> = (props: In
         return (
             <div className={'content'}>
                 <TextField
+                    {...inputProps}
                     className={'content-input'}
                     size={size}
                     error={error}

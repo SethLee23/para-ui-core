@@ -26,7 +26,7 @@ export interface InputCodeCardProps extends HelperTextDetailProps {
     /** 分隔符 none 不带 */
     separator?: ReactNode;
     /** 辅助文案 */
-    sendText?: string;
+    sendText?: ReactNode;
     /** 倒计时 */
     countdown?: number;
     /** 倒计时开始计时,不等于undefined就开始计时 */
@@ -72,7 +72,7 @@ export interface InputCodeInputProps extends HelperTextDetailProps {
     /** 获取验证码宽度 */
     getCodeWidth?: string;
     /** 输入框props */
-    inputProps?: (index: number) => TextFieldProps;
+    inputProps?: TextFieldProps;
     onChange?: (val: string) => void;
     /** 获取验证码事件 */
     onGetCode?: () => Promise<boolean> | boolean;

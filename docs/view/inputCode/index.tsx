@@ -11,7 +11,7 @@ import {
     basicInputSplitInputCode,
     basicErrorInputCode
 } from './codeString';
-import apiData from './api';
+import apiData,{apiDataInput} from './api';
 import {Delay} from '@paraview/lib';
 import './index.scss';
 
@@ -90,7 +90,8 @@ const ParaInputCode: FunctionComponent = () => {
                 </>}
             >
             </CodeBox>
-            <APITable data={apiData} />
+            <APITable data={apiData} subTitle={'InputCodeCardProps'} />
+            <APITable data={apiDataInput} subTitle={'InputCodeInputProps'} showApi={false} />
         </div>
     );
 };
