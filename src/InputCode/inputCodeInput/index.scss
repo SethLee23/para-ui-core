@@ -1,0 +1,58 @@
+@import "../../Styles/theme";
+
+.#{$prefixCls}-input-code {
+  &.#{$prefixCls}-input-code-input {
+    & > .content {
+      display: flex;
+
+      & > .get-code {
+        margin-left: 10px;
+        text-align: center;
+      }
+
+      & > .content-input {
+        flex: 1;
+        overflow: hidden;
+
+        .text-field-content-after {
+          padding: 0;
+
+          .get-code-input {
+            padding: 0 10px;
+            color: $NP1;
+            cursor: pointer;
+            text-align: center;
+
+            &:hover {
+              color: $NPT8;
+            }
+          }
+        }
+
+        & > .#{$prefixCls}-helper-text {
+          display: none;
+        }
+      }
+    }
+
+    &.#{$prefixCls}-input-code-input-countdown {
+      & > .content {
+        .text-field-content-after {
+
+          .get-code-input {
+            color: $NT2;
+            cursor: not-allowed;
+
+            &:hover {
+              color: $NT2;
+            }
+          }
+        }
+      }
+    }
+
+    &.#{$prefixCls}-input-code-input-btnIntegrated {
+
+    }
+  }
+}

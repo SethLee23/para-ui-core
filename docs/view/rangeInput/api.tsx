@@ -33,6 +33,17 @@ const apiData: RowsData = [
         type: 'ReactNode | [ReactNode, ReactNode]'
     },
     {
+        name: 'warningMessage',
+        desc: '警告提示语',
+        type: 'ReactNode'
+    },
+    {
+        name: 'warnTime',
+        desc: '警告提示语消失时间',
+        type: 'number',
+        default: '2000'
+    },
+    {
         name: 'labelTooltip',
         desc: '提示语配置,看表单label组件用法',
         type: 'LabelTooltipProps'
