@@ -3,7 +3,7 @@
  * @Date: 2024-04-07 16:10:07
  * @LastEditTime: 2024-04-09 16:05:29
  * @LastEditors: ygj
- * @Description: 级联下拉菜单Item
+ * @Description: 下拉级联菜单Item
  * @FilePath: /para-ui-core/src/PopMenu/item.tsx
  */
 import clsx from 'clsx';
@@ -19,6 +19,7 @@ import Help from '../Help';
 const PopMenuItem: FC<PopMenuListItemProps> = p => {
     const { title, children, disabled } = p;
     const { direction, props, handle, menuIndex, value, onChange, path, onClick } = usePopMenuContext();
+    const [childVisible, setChildVisible] = React.useState(false);
     const getArrow = () => {
         return <div className={'item-arrow'}>{<Right />}</div>;
     };
@@ -69,7 +70,11 @@ const PopMenuItem: FC<PopMenuListItemProps> = p => {
             }
             return (
                 <div
-                    className={clsx('pop-menu-item', { 'pop-menu-item-select': currentValue === item.name })}
+                    className={clsx(
+                        'pop-menu-item',
+                        { 'pop-menu-item-select': currentValue === item.name },
+                        { 'pop-menu-item-hover': childVisible }
+                    )}
                     onClick={() => clickItem(item, close)}
                 >
                     {contents}
@@ -87,8 +92,12 @@ const PopMenuItem: FC<PopMenuListItemProps> = p => {
                 className={clsx(`${$prefixCls}-pop-menu-item-content`, props.contentClassName)}
                 overlayInnerStyle={{ minWidth: 'auto', ...props.overlayInnerStyle }}
                 contentClassName={'item-content'}
-                offset={[direction === 'right' ? 4 : -4, 0]}
+                offset={[direction === 'right' ? 4 : -4, -5]}
                 path={[...path, p.name]}
+                onVisibleChange={visible => {
+                    props.onVisibleChange?.(visible);
+                    setChildVisible(visible);
+                }}
             >
                 {getItem(p, false)}
             </PopMenu>

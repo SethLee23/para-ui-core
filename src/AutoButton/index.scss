@@ -1,0 +1,33 @@
+@import "../Styles/theme";
+
+.#{$prefixCls}-auto-button {
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.#{$prefixCls}-auto-button-dropdown {
+  .auto-button-dropdown-content {
+    .item-btn {
+      height: 30px;
+      line-height: 30px;
+      color: $NT1;
+      cursor: pointer;
+      background-color: $NA4;
+
+      & > .#{$prefixCls}-auto-tips {
+        padding: 0 10px;
+      }
+
+      &:hover {
+        background-color: $NA3;
+      }
+
+      &.item-btn-disabled {
+        background-color: $NA4;
+        color: $NT3;
+        cursor: not-allowed;
+      }
+    }
+  }
+}

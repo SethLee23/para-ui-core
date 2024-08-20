@@ -24,7 +24,7 @@ const apiData: RowsData = [
     },
     {
         name: 'sign',
-        desc: '标记内容, 不传为圆点类型',
+        desc: '标记内容, 不传为圆点类型, null为不显示',
         type: 'ReactNode'
     },
     {
@@ -36,6 +36,11 @@ const apiData: RowsData = [
         name: 'color',
         desc: '文字色',
         type: 'string'
+    },
+    {
+        name: 'offset',
+        desc: '偏移量',
+        type: '[number,number]'
     },
 ];
 export default apiData;
