@@ -107,6 +107,13 @@ export const router = async (): Promise<Array<RouterConfig>> => {
         // 数据录入
         { label: '数据录入', type: 'level', path: '/dataEntry' },
         {
+            label: 'FieldForm 表单',
+            type: 'router',
+            path: '/dataEntry/fieldForm',
+            component: lazy(() => import('../view/fieldForm')),
+            author: '姚雪'
+        },
+        {
             label: 'Form 表单',
             type: 'router',
             path: '/dataEntry/form',

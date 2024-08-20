@@ -1,0 +1,37 @@
+import React, { FunctionComponent } from 'react';
+import CodeBox from '../../components/codeBox';
+import FieldForm from 'src/FieldForm';
+import Button from 'src/Button';
+import TextField from 'src/TextField';
+import SingleBox from 'src/SingleBox';
+import APITable from '../../components/apiTable';
+import Title from '../../components/title';
+import { basicForm } from './codeString';
+import apiData from './api';
+
+import './index.scss';
+
+const ParaFieldForm: FunctionComponent = () => {
+    return (
+        <div className={'paraui-form-demo'}>
+            <Title name={'表单'}>代码演示</Title>
+            <CodeBox
+                code={basicForm}
+                title={'基本'}
+                description={'表单。'}
+                components={{ FieldForm, Button, TextField, SingleBox }}
+            >
+                <div className="para-form-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <APITable
+                data={apiData}
+                subTitle={'FieldFormProps'}
+                showApi={false}
+            />
+        </div>
+    );
+};
+
+export default ParaFieldForm;
