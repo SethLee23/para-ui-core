@@ -3,8 +3,8 @@
  * @date 2023/10/23 14:19
  * @description 消息角标
  */
-import React, { FunctionComponent, ReactNode } from 'react';
-import { $prefixCls } from '../GlobalContext/constant';
+import React, {FunctionComponent, ReactNode} from 'react';
+import {$prefixCls} from '../GlobalContext/constant';
 import clsx from 'clsx';
 
 import './index.scss';
@@ -16,22 +16,35 @@ export interface BadgeProps {
     style?: React.CSSProperties;
     /** 内容 */
     children?: ReactNode;
-    /** 标记内容, 不传为圆点类型 */
+    /** 标记内容, 不传为圆点类型, null不显示 */
     sign?: ReactNode;
     /** 背景色 */
     backgroundColor?: string;
     /** 文字色 */
     color?: string;
+    /** 偏移量 */
+    offset?: [number, number];
 }
 
 export const Badge: FunctionComponent<BadgeProps> = (props: BadgeProps) => {
-    const { className, style, children, sign, backgroundColor, color } = props;
+    const {
+        className,
+        style,
+        children,
+        sign,
+        backgroundColor,
+        color,
+        offset
+    } = props;
 
     // 判断数据类型
     const handleType = (): string => {
         const type = typeof sign;
         if (type === 'undefined') return 'dot';
         if (type === 'number') return 'number';
+        if (sign === null) {
+            return 'null'
+        }
         return 'text';
     };
 
@@ -39,10 +52,16 @@ export const Badge: FunctionComponent<BadgeProps> = (props: BadgeProps) => {
 
     // 标记内容
     const handleSign = () => {
+        if (type === null) return null;
+        const styleSign: React.CSSProperties = {backgroundColor, color}
+        if (offset) {
+            styleSign.right = -offset[0] + 'px';
+            styleSign.marginTop = offset[1] + 'px';
+        }
         return (
             <span
                 className={`pos-box ${type}`}
-                style={{ backgroundColor, color }}
+                style={styleSign}
             >
                 {type === 'number' && <span>{handleNumber()}</span>}
                 {type === 'text' && <span>{sign}</span>}

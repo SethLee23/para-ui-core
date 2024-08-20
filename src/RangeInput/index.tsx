@@ -3,7 +3,7 @@
  * @date 2024/7/29 10:21
  * @description 范围输入框
  */
-import React, {FunctionComponent, useEffect, useState, ReactNode} from 'react';
+import React, {FunctionComponent, useEffect, useState, ReactNode, useRef} from 'react';
 import {$prefixCls} from '../GlobalContext/constant';
 import Label, {LabelTooltipProps} from '../Label';
 import InputNumber, {InputNumberProps} from '../InputNumber';
@@ -42,6 +42,10 @@ export interface RangeInputProps extends HelperTextDetailProps {
     unit?: ReactNode;
     /** 提示语 */
     placeholder?: ReactNode | [ReactNode, ReactNode];
+    /** 警告提示语 */
+    warningMessage?: ReactNode;
+    /** 警告提示语消失时间 */
+    warnTime?: number;
     /** 输入框其他参数 */
     otherProps?: [InputNumberProps, InputNumberProps];
     /**
@@ -56,6 +60,10 @@ export interface RangeInputProps extends HelperTextDetailProps {
     onEnter?: (event: React.KeyboardEventHandler<HTMLInputElement>, index: number) => void;
 }
 
+interface ConstDataProps {
+    timer: any
+}
+
 export const RangeInput: FunctionComponent<RangeInputProps> = (props: RangeInputProps) => {
     const {
         className,
@@ -66,6 +74,8 @@ export const RangeInput: FunctionComponent<RangeInputProps> = (props: RangeInput
         required = false,
         disabled = false,
         disabledTooltip,
+        warningMessage,
+        warnTime = 2000,
         defaultValue,
         value,
         error = false,
@@ -82,6 +92,10 @@ export const RangeInput: FunctionComponent<RangeInputProps> = (props: RangeInput
     } = props;
     const [valueCom, setValueCom] = useState<[number | null, number | null]>([null, null]);
     const [focus, setFocus] = useState<boolean>(false); // 是否获取焦点
+    const [showWarning, setShowWarning] = useState<boolean>(false);
+    const constData = useRef<ConstDataProps>({
+        timer: null
+    })
 
     useEffect(() => {
         if (props.defaultValue !== undefined) setValueCom(props.defaultValue);
@@ -123,8 +137,17 @@ export const RangeInput: FunctionComponent<RangeInputProps> = (props: RangeInput
         if (valueCom[0] !== null && valueCom[1] !== null) {
             if (valueCom[0] > valueCom[1]) {
                 onChangeCom(index)(null);
+                if (warningMessage) handleWarn()
             }
         }
+    }
+
+    const handleWarn = () => {
+        clearTimeout(constData.current.timer);
+        setShowWarning(true);
+        constData.current.timer = setTimeout(() => {
+            setShowWarning(false);
+        }, warnTime)
     }
 
     /** 回车事件 */
@@ -195,6 +218,26 @@ export const RangeInput: FunctionComponent<RangeInputProps> = (props: RangeInput
         return contentRender();
     };
 
+    const handleError = () => {
+        if (showWarning) {
+            return (
+                <HelperText
+                    className="range-input-warning-text"
+                    helperText={warningMessage}
+                    hideErrorDom={hideErrorDom}
+                />
+            )
+        }
+        return (
+            <HelperText
+                className="range-input-error-text"
+                error={error}
+                helperText={helperText}
+                hideErrorDom={hideErrorDom}
+            />
+        )
+    }
+
     return (
         <div
             className={clsx(
@@ -215,13 +258,7 @@ export const RangeInput: FunctionComponent<RangeInputProps> = (props: RangeInput
                 {...labelTooltip}
             />
             {handleContent()}
-            {/* 错误提示 */}
-            <HelperText
-                className="range-input-error-text"
-                error={error}
-                helperText={helperText}
-                hideErrorDom={hideErrorDom}
-            />
+            {handleError()}
         </div>
     );
 };

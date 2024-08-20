@@ -1,0 +1,78 @@
+@import "../Styles/theme";
+
+.#{$prefixCls}-sort-box {
+  .sort-item {
+    display: flex;
+    min-height: 40px;
+    border-radius: $radius;
+    background-color: $NA4;
+
+    &:last-child {
+      margin-bottom: 0 !important;
+    }
+
+    & > .content {
+      flex: 1;
+      overflow: hidden;
+      padding: 10px 0px;
+      font-size: 14px;
+      color: $NT1;
+    }
+
+    & > .opera-box {
+      text-align: center;
+
+      .sort-icon {
+        width: 40px;
+        height: 40px;
+        display: inline-block;
+        cursor: pointer;
+
+        &:hover {
+          svg {
+            color: $NP1;
+          }
+        }
+
+        svg {
+          font-size: 18px;
+          color: $NT2;
+        }
+      }
+    }
+  }
+
+  &.#{$prefixCls}-sort-box-fill {
+    .sort-item {
+      background-color: $NA3;
+
+      & > .opera-box {
+        svg {
+          margin-top: 11px;
+        }
+      }
+    }
+  }
+
+  &.#{$prefixCls}-sort-box-border {
+    .sort-item {
+      border: 1px solid $NA1;
+
+      & > .opera-box {
+        svg {
+          margin-top: 10px;
+        }
+      }
+    }
+  }
+
+  &.#{$prefixCls}-sort-box-none {
+    .sort-item {
+      & > .opera-box {
+        svg {
+          margin-top: 10px;
+        }
+      }
+    }
+  }
+}

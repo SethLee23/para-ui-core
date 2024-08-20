@@ -3,7 +3,7 @@
  * @Date: 2024-04-07 15:23:15
  * @LastEditTime: 2024-04-09 16:05:38
  * @LastEditors: ygj
- * @Description: 级联下拉菜单列表
+ * @Description: 下拉级联菜单菜单列表
  * @FilePath: /para-ui-core/src/PopMenu/list.tsx
  */
 import React, { FC } from 'react';

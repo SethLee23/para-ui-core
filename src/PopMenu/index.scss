@@ -13,7 +13,7 @@
 
 
     .pop-menu-separator {
-       &:after {
+        &:after {
             content: '';
             position: absolute;
             height: 1px;
@@ -44,9 +44,10 @@
                 margin-left: 4px;
                 display: flex;
                 align-items: center;
+                svg {
+                    color: $NT3;
 
-                &:hover {
-                    svg {
+                    &:hover {
                         color: $NP1;
                     }
                 }
@@ -59,8 +60,8 @@
                 align-items: center;
 
                 svg {
-                    width: 18px;
-                    height: 18px;
+                    width: 16px;
+                    height: 16px;
                 }
             }
 
@@ -73,6 +74,10 @@
             }
 
 
+        }
+
+        .pop-menu-item-hover {
+            background: $NA3;
         }
 
         .pop-menu-item-select {

@@ -97,6 +97,8 @@ describe('RangeInput Component', () => {
                 <RangeInput
                     label="范围输入框"
                     placeholder="请输入"
+                    warningMessage="范围中后面的数字不能小于前面的"
+                    warnTime={2000}
                     value={value}
                     onChange={(valC) => {
                         val = valC;

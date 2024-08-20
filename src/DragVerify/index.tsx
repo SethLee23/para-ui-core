@@ -292,7 +292,7 @@ export const DragVerify: FunctionComponent<DragVerifyProps> = (props: DragVerify
             <div className="slider-move">
                 <div className="slider-move-bg"></div>
                 <div className="slider-move-mask">
-                    <div className="slider-move-box">
+                    <div className="slider-move-box" draggable={false}>
                         <DoubleRight className={'svg-right'} />
                         <Close className={'svg-close'} />
                         <Check className={'svg-check'} />

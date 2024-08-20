@@ -300,6 +300,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '林海东'
         },
         {
+            label: 'Card 卡片',
+            type: 'router',
+            path: '/dataDisplay/card',
+            component: lazy(() => import('../view/card')),
+            author: '林海东',
+            newCom: true
+        },
+        {
             label: 'Tree 树形控件',
             type: 'router',
             path: '/dataDisplay/tree',
@@ -369,6 +377,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             component: lazy(() => import('../view/autoTips')),
             author: '林海东'
         },
+        {
+            label: 'AutoButton 自动按钮',
+            type: 'router',
+            path: '/dataDisplay/autoButton',
+            component: lazy(() => import('../view/autoButton')),
+            author: '林海东',
+            newCom: true
+        },
         /*{
             label: 'AutoBox 超出自适应盒子',
             type: 'router',
@@ -383,7 +399,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '李思情'
         },
         {
-            label: 'popMenu 级联菜单弹出框',
+            label: 'popMenu 下拉级联菜单',
             type: 'router',
             path: '/dataDisplay/popMenu',
             component: lazy(() => import('../view/popMenu')),
@@ -431,6 +447,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             type: 'router',
             path: '/dataDisplay/Descriptions',
             component: lazy(() => import('../view/descriptions')),
+            author: '林海东',
+            newCom: true
+        },
+        {
+            label: 'SortBox 排序容器',
+            type: 'router',
+            path: '/dataDisplay/sortBox',
+            component: lazy(() => import('../view/sortBox')),
             author: '林海东',
             newCom: true
         },
