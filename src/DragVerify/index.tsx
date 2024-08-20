@@ -212,13 +212,16 @@ export const DragVerify: FunctionComponent<DragVerifyProps> = (props: DragVerify
         };
 
         moveDom.ontouchstart = (touchE: TouchEvent) => {
-            if (constData.current.padding) return;
+            touchE.preventDefault();
+            if (constData.current.padding) return false;
             const e = touchE.touches[0];
             sliderBox.classList.add(`${prefixCls}-move`);
             // 鼠标移动
             document.ontouchmove = (touchEvent: TouchEvent) => {
+                touchEvent.preventDefault();
                 const event = touchEvent.touches[0];
-                moveFunc(event, e)
+                moveFunc(event, e);
+                return false;
             }
             // 鼠标抬起
             document.ontouchend = () => {
@@ -226,6 +229,7 @@ export const DragVerify: FunctionComponent<DragVerifyProps> = (props: DragVerify
                 document.ontouchend = null;
                 endFunc();
             }
+            return false;
         }
     };
 
@@ -288,7 +292,7 @@ export const DragVerify: FunctionComponent<DragVerifyProps> = (props: DragVerify
             <div className="slider-move">
                 <div className="slider-move-bg"></div>
                 <div className="slider-move-mask">
-                    <div className="slider-move-box">
+                    <div className="slider-move-box" draggable={false}>
                         <DoubleRight className={'svg-right'} />
                         <Close className={'svg-close'} />
                         <Check className={'svg-check'} />
