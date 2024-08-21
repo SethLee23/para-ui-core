@@ -1,0 +1,24 @@
+/**
+* @author yaoxue
+* @date 2024/08/21
+* @description 表单
+*/
+@import '../../Styles/theme';
+
+.#{$prefixCls}-field-form-item {
+    &.is-horizontal {
+        display: flex;
+
+        .#{$prefixCls}-field-form-label {
+            flex-shrink: 0;
+
+            &-comp {
+                margin: 5px 8px 0 0;
+            }
+        }
+
+        .#{$prefixCls}-field-form-content {
+            flex-grow: 1;
+        }
+    }
+}

@@ -1,4 +1,7 @@
+import React, { ReactNode } from 'react';
+import type { Meta } from 'rc-field-form/lib/interface';
 import type { InternalNamePath } from './interface';
+import type { ValidateStatus } from './FieldFormItem';
 
 const formItemNameBlackList = ['parentNode']; // formItemName黑名单
 const defaultItemNamePrefixCls: string = 'field-form_item'; // 默认的formItemName前缀
@@ -32,4 +35,32 @@ export function getFieldId(namePath: InternalNamePath, formName?: string): strin
     const isIllegalName = formItemNameBlackList.includes(mergedId);
 
     return isIllegalName ? `${defaultItemNamePrefixCls}_${mergedId}` : mergedId;
+}
+
+/**
+ * 通过 meta 或传递的“validateStatus”获取合并后的状态
+ */
+export function getStatus<DefaultValue>(
+    errors: ReactNode[],
+    warnings: ReactNode[],
+    meta: Meta,
+    defaultValidateStatus: ValidateStatus | DefaultValue,
+    hasFeedback?: boolean,
+    validateStatus?: ValidateStatus
+): ValidateStatus | DefaultValue {
+    let status = defaultValidateStatus;
+
+    if (validateStatus !== undefined) {
+        status = validateStatus;
+    } else if (meta.validating) {
+        status = 'validating';
+    } else if (errors.length) {
+        status = 'error';
+    } else if (warnings.length) {
+        status = 'warning';
+    } else if (meta.touched || (hasFeedback && meta.validated)) {
+        // hasFeedback= true 且 当前值为有效值时，显示成功状态
+        status = 'success';
+    }
+    return status;
 }

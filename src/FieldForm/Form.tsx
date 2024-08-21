@@ -24,9 +24,8 @@ import useForm from './hooks/useForm';
 import type { FormContextProps } from './context';
 import { FormProvider, FormContext } from './context';
 
-export type FormLayout = 'horizontal' | 'inline' | 'vertical';
+export type FormLayout = 'horizontal' | 'vertical';
 export type FormItemLayout = 'horizontal' | 'vertical';
-
 export interface FormProps<Values = any> extends Omit<RcFormProps<Values>, 'form'> {
     colon?: boolean;
     name?: string;
@@ -36,8 +35,8 @@ export interface FormProps<Values = any> extends Omit<RcFormProps<Values>, 'form
     form?: FormInstance<Values>;
     disabled?: boolean;
 }
-export interface FieldFormProps {}
 
+const prefixCls = `${$prefixCls}-field-form`;
 const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) => {
     const {
         className,
@@ -49,7 +48,6 @@ const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) 
         layout = 'vertical',
         onFinishFailed,
         name,
-        style,
         ...restFormProps
     } = props;
     const [wrapForm] = useForm(form);
@@ -62,10 +60,12 @@ const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) 
             name,
             labelAlign,
             labelWrap,
-            vertical: layout === 'vertical',
+            layout,
             colon,
             itemRef: __INTERNAL__.itemRef,
-            form: wrapForm
+            form: wrapForm,
+            prefixCls,
+            disabled
         }),
         [name, labelAlign, layout, wrapForm]
     );
@@ -94,7 +94,7 @@ const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) 
                     onFinishFailed={onInternalFinishFailed}
                     form={wrapForm}
                     ref={nativeElementRef}
-                    className={classNames(className, `${$prefixCls}-field-form`)}
+                    className={classNames(className, prefixCls)}
                 />
             </FormContext.Provider>
         </FormProvider>
