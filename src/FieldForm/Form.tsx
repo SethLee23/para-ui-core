@@ -11,12 +11,14 @@ import React, {
     ReactElement,
     FC,
     useMemo,
-    useRef
+    useRef,
+    useEffect,
+    useState
 } from 'react';
 import classNames from 'classnames';
-import RcFieldForm, { Field } from 'rc-field-form';
+import RcFieldForm from 'rc-field-form';
 import type { FormProps as RcFormProps } from 'rc-field-form/lib/Form';
-import type { FormRef, InternalNamePath, ValidateErrorEntity } from 'rc-field-form/lib/interface';
+import type { FormRef, ValidateErrorEntity } from 'rc-field-form/lib/interface';
 import { $prefixCls } from '../GlobalContext/constant';
 import type { FormLabelAlign } from './interface';
 import type { FormInstance } from './hooks/useForm';
@@ -24,19 +26,19 @@ import useForm from './hooks/useForm';
 import type { FormContextProps } from './context';
 import { FormProvider, FormContext } from './context';
 
-export type FormLayout = 'horizontal' | 'vertical';
-export type FormItemLayout = 'horizontal' | 'vertical';
+export type FormLayout = 'horizontal' | 'vertical'; // 表单布局
+export type FormItemLayout = 'horizontal' | 'vertical'; // 表单项布局
 export interface FormProps<Values = any> extends Omit<RcFormProps<Values>, 'form'> {
-    colon?: boolean;
-    name?: string;
-    layout?: FormLayout;
-    labelAlign?: FormLabelAlign;
-    labelWrap?: boolean;
-    form?: FormInstance<Values>;
-    disabled?: boolean;
+    colon?: boolean; // 是否显示label后面的冒号
+    name?: string; // 表单名称，会作为表单字段 id 前缀使用
+    layout?: FormLayout; // 表单布局
+    labelAlign?: FormLabelAlign; // label文本对齐方式
+    labelWrap?: boolean; // label换行
+    form?: FormInstance<Values>; // 表单实例
+    disabled?: boolean; // 表单是否禁用
 }
 
-const prefixCls = `${$prefixCls}-field-form`;
+const prefixCls = `${$prefixCls}-field-form`; // 表单样式前缀
 const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) => {
     const {
         className,
@@ -50,11 +52,56 @@ const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) 
         name,
         ...restFormProps
     } = props;
+    const [labelWidth, setLabelWidth] = useState<number>(0); // 表单项中label最大的宽度
     const [wrapForm] = useForm(form);
-    const { __INTERNAL__ } = wrapForm as any; // todo
-
+    const { __INTERNAL__ } = wrapForm as any; // TODO:
     __INTERNAL__.name = name;
 
+    const nativeElementRef = useRef<FormRef>(null); // 表单ref
+    React.useImperativeHandle(ref, () => ({
+        ...wrapForm,
+        nativeElement: nativeElementRef.current?.nativeElement
+    }));
+
+    /**
+     * 表单提交失败 TODO: 滚动到第一个错误的位置
+     */
+    const onInternalFinishFailed = (errorInfo: ValidateErrorEntity) => {
+        onFinishFailed?.(errorInfo);
+    };
+
+    /**
+     * 获取表单项中label最大的宽度
+     * @param $form 表单ref
+     */
+    const getLabelWidth = ($form: HTMLElement) => {
+        const $formItemList = $form.querySelectorAll(`.${prefixCls}-item`);
+        let labelMaxWidth: number = 0;
+
+        $formItemList?.forEach(div => {
+            const $label = div.querySelector('label');
+
+            if ($label) {
+                const curLabelWidth = $label.offsetWidth;
+
+                labelMaxWidth = Math.max(labelMaxWidth, curLabelWidth);
+            }
+        });
+
+        setLabelWidth(labelMaxWidth);
+    };
+
+    useEffect(() => {
+        const $form = nativeElementRef.current?.nativeElement;
+
+        if ($form) {
+            setTimeout(() => {
+                getLabelWidth($form);
+            }, 0);
+        }
+    }, []);
+
+    // 表单上下文
     const formContextValue = useMemo<FormContextProps>(
         () => ({
             name,
@@ -65,24 +112,11 @@ const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) 
             itemRef: __INTERNAL__.itemRef,
             form: wrapForm,
             prefixCls,
-            disabled
+            disabled,
+            labelWidth
         }),
-        [name, labelAlign, layout, wrapForm]
+        [name, labelAlign, layout, colon, wrapForm, disabled, labelWidth]
     );
-    const nativeElementRef = useRef<FormRef>(null);
-
-    React.useImperativeHandle(ref, () => ({
-        ...wrapForm,
-        nativeElement: nativeElementRef.current?.nativeElement
-    }));
-
-    /**
-     * 表单提交失败
-     */
-    const onInternalFinishFailed = (errorInfo: ValidateErrorEntity) => {
-        onFinishFailed?.(errorInfo);
-        // TODO: 滚动到第一个错误的位置
-    };
 
     return (
         <FormProvider>
