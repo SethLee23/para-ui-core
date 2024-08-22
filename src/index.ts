@@ -106,6 +106,9 @@ export * from './HelperText';
 export { default as Image } from './Image';
 export * from './Image';
 
+export { default as InputCode } from './InputCode';
+export * from './InputCode';
+
 export { default as InputLang } from './InputLang';
 export * from './InputLang';
 

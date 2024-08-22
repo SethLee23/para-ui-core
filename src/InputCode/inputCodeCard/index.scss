@@ -1,0 +1,90 @@
+@import "../../Styles/theme";
+
+.#{$prefixCls}-input-code {
+  &.#{$prefixCls}-input-code-card {
+    text-align: center;
+
+    & > .tip {
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 14px;
+      color: $NT1;
+      line-height: 20px;
+
+      & > span {
+        .countdown {
+          display: inline-block;
+          min-width: 20px;
+          text-align: center;
+          text-decoration: underline;
+          //text-underline-offset: 2px;
+        }
+      }
+
+      & > .reset-code {
+        color: $NP1;
+        cursor: pointer;
+
+        &:hover {
+          color: $NPT8;
+        }
+      }
+    }
+
+    & > .content {
+      display: inline-block;
+
+      & > .content-card {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        & > .card-input {
+          width: 40px;
+          height: 40px;
+          margin-right: 10px;
+
+          & > .text-field-content {
+            height: 40px;
+
+            & > .text-field-content-within {
+              & > .text-field-content-within-input {
+                height: 38px;
+
+                & > input {
+                  text-align: center;
+                  font-size: 20px;
+                  padding: 0;
+                }
+              }
+            }
+          }
+        }
+
+        & > .separator {
+          margin-right: 10px;
+        }
+      }
+
+      & > .#{$prefixCls}-helper-text {
+        text-align: left;
+      }
+    }
+
+    &.#{$prefixCls}-input-code-card-underline {
+      & > .content {
+        & > .content-card {
+          & > .card-input {
+
+            & > .text-field-content {
+              border-left: none;
+              border-top: none;
+              border-right: none;
+              border-radius: 0;
+            }
+          }
+        }
+      }
+    }
+  }
+}

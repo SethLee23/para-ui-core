@@ -7,7 +7,6 @@ import apiData from './api';
 import './index.scss';
 
 const ParaSortBox: FunctionComponent = () => {
-
     return (
         <div className={'paraui-sort-box-demo'}>
             <Title name={'排序容器'}>代码演示</Title>

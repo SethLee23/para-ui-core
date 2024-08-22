@@ -34,7 +34,7 @@ describe('SortBox Component', () => {
         const {container} = render(<Test />);
         const dom = document.querySelector(`.${$prefixCls}-sort-box-fill`);
         expect(dom).toBeInTheDocument();
-        const btn = document.querySelector(`.${$prefixCls}-sort-box-fill > div > .sort-item:first-child > .opera-box > svg`)!;
+        const btn = document.querySelector(`.${$prefixCls}-sort-box-fill > div > .sort-item:first-child > .opera-box .sort-icon`)!;
         fireEvent.mouseDown(btn!);
         expect(val).toBe('123');
     });

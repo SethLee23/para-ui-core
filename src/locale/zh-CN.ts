@@ -1,4 +1,7 @@
 export default {
+  "AutoButton": {
+    "more": "更多"
+  },
   "Breadcrumbs": {
     "back": "返回"
   },
@@ -169,6 +172,9 @@ export default {
     "unRule": "参数不符合校验规则{rule}",
     "minValue": "最小值为{val}",
     "maxValue": "最大值为{val}"
+  },
+  "InputCode": {
+    "more": "更多"
   },
   "Modal": {
     "cancel": "取 消",

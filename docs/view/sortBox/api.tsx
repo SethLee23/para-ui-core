@@ -34,6 +34,12 @@ const apiData: RowsData = [
         type: 'SortBoxListItemProps[]'
     },
     {
+        name: 'deleteSurplus',
+        desc: '删除多余字段selected,chosen,',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
         name: 'onSort',
         desc: '排序事件',
         type: '(list: SortBoxListItemProps[]) => void'
