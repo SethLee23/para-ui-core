@@ -3,15 +3,15 @@
  * @date 2024/08/20
  * @description 表单项容器
  */
-import React, { useMemo, useContext } from 'react';
+import React, { ReactNode, useContext } from 'react';
 import classNames from 'classnames';
 import type { Meta } from 'rc-field-form/lib/interface';
-import omit from 'rc-util/lib/omit';
 import type { ReportMetaChange } from '../context';
 import { FormContext } from '../context';
 import type { FormItemProps } from './index';
-import Label from '../../Label';
+import FormItemLabel from '../FormItemLabel';
 import FormItemInput from '../FormItemInput';
+import StatusProvider from './StatusProvider';
 import useDebounce from '../hooks/useDebounce';
 import { getStatus } from '../util';
 
@@ -19,8 +19,8 @@ import './index.scss';
 
 export interface ItemHolderProps extends FormItemProps {
     fieldId?: string;
-    errors: React.ReactNode[];
-    warnings: React.ReactNode[];
+    errors: ReactNode[];
+    warnings: ReactNode[];
     meta: Meta;
     onSubItemMetaChange: ReportMetaChange;
 }
@@ -28,6 +28,7 @@ export interface ItemHolderProps extends FormItemProps {
 function ItemHolder(props: ItemHolderProps) {
     const {
         className,
+        style,
         help,
         errors,
         warnings,
@@ -58,7 +59,7 @@ function ItemHolder(props: ItemHolderProps) {
         return getStatus(_errors, _warnings, meta, '', !!hasFeedback, validateStatus);
     };
     const mergedValidateStatus = getValidateState();
-    console.log(omit(restProps, []));
+
     return (
         <div
             className={classNames(className, `${prefixCls}-item`, {
@@ -72,17 +73,13 @@ function ItemHolder(props: ItemHolderProps) {
                 // 布局
                 [`is-${formItemLayout}`]: formItemLayout
             })}
+            style={style}
         >
-            {!hideLabel && (
-                <div className={classNames(`${prefixCls}-label`, `${prefixCls}-label__${name}`)}>
-                    <Label
-                        className={`${prefixCls}-label-comp`}
-                        {...labelProps}
-                        label={label}
-                        required={required}
-                    />
-                </div>
-            )}
+            <FormItemLabel
+                label={label}
+                labelProps={{ ...labelProps, required }}
+                hideLabel={hideLabel}
+            />
             <FormItemInput
                 {...props}
                 {...meta}
@@ -91,7 +88,16 @@ function ItemHolder(props: ItemHolderProps) {
                 status={mergedValidateStatus}
                 help={help}
             >
-                {children}
+                <StatusProvider
+                    prefixCls={prefixCls}
+                    meta={meta}
+                    errors={meta.errors}
+                    warnings={meta.warnings}
+                    hasFeedback={hasFeedback}
+                    validateStatus={mergedValidateStatus}
+                >
+                    {children}
+                </StatusProvider>
             </FormItemInput>
         </div>
     );

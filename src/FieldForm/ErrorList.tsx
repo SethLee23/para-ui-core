@@ -9,11 +9,18 @@ import type { ValidateStatus } from './FieldFormItem';
 import useDebounce from './hooks/useDebounce';
 
 interface ErrorEntity {
-    error: ReactNode;
-    errorStatus?: ValidateStatus;
-    key: string;
+    error: ReactNode; // 错误信息
+    errorStatus?: ValidateStatus; // 错误状态
+    key: string; // 错误唯一标识
 }
 
+/**
+ * 错误信息
+ * @param error 错误信息
+ * @param prefix 错误前缀
+ * @param errorStatus 错误状态
+ * @param index 错误索引
+ */
 function toErrorEntity(error: ReactNode, prefix: string, errorStatus?: ValidateStatus, index = 0): ErrorEntity {
     return {
         key: typeof error === 'string' ? error : `${prefix}-${index}`,
@@ -23,17 +30,20 @@ function toErrorEntity(error: ReactNode, prefix: string, errorStatus?: ValidateS
 }
 
 interface ErrorListProps {
-    help?: ReactNode;
-    helpStatus?: ValidateStatus;
-    errors?: ReactNode[];
-    warnings?: ReactNode[];
-    className?: string;
+    help?: ReactNode; // 帮助信息
+    helpStatus?: ValidateStatus; // 帮助状态
+    errors?: ReactNode[]; // 错误信息
+    warnings?: ReactNode[]; // 警告信息
+    className?: string; // 自定义类名
 }
 
 const ErrorList: FC<ErrorListProps> = ({ help, helpStatus, errors = [], warnings = [], className }) => {
-    const debounceErrors = useDebounce(errors);
-    const debounceWarnings = useDebounce(warnings);
+    const debounceErrors = useDebounce(errors); // 错误信息
+    const debounceWarnings = useDebounce(warnings); // 警告信息
 
+    /**
+     * 错误列表
+     */
     const fullKeyList = useMemo<ErrorEntity[]>(() => {
         if (help !== undefined && help !== null) {
             return [toErrorEntity(help, 'help', helpStatus)];

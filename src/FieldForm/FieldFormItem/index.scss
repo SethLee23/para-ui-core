@@ -19,6 +19,14 @@
 
         .#{$prefixCls}-field-form-content {
             flex-grow: 1;
+
+            .text-field-error-text {
+                display: none;
+            }
+
+            .#{$prefixCls}-field-form-errors {
+                min-height: 20px;
+            }
         }
     }
 }

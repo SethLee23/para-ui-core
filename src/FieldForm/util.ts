@@ -38,7 +38,7 @@ export function getFieldId(namePath: InternalNamePath, formName?: string): strin
 }
 
 /**
- * 通过 meta 或传递的“validateStatus”获取合并后的状态
+ * 通过 meta 或传递的 validateStatus 获取合并后的状态
  */
 export function getStatus<DefaultValue>(
     errors: ReactNode[],

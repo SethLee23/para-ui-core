@@ -11,8 +11,8 @@ import React, {
     ReactNode,
     cloneElement,
     ReactElement,
-    Children,
-    isValidElement
+    isValidElement,
+    CSSProperties
 } from 'react';
 import { Field, FieldContext, ListContext } from 'rc-field-form';
 import type { FieldProps } from 'rc-field-form/lib/Field';
@@ -22,7 +22,7 @@ import { supportRef } from 'rc-util/lib/ref';
 import type { FormInstance, FormItemLayout } from '../Form';
 import type { FormItemInputProps } from '../FormItemInput';
 import MemoInput from './MemoInput';
-import type { LabelProps } from '../../Label';
+import type { FormItemLabelProps } from '../FormItemLabel';
 import { FormContext, NoStyleItemContext } from '../context';
 import type { ReportMetaChange } from '../context';
 import useChildren from '../hooks/useChildren';
@@ -30,22 +30,28 @@ import useFrameState from '../hooks/useFrameState';
 import useItemRef from '../hooks/useItemRef';
 import { getFieldId, toArray } from '../util';
 import ItemHolder from './ItemHolder';
+import StatusProvider from './StatusProvider';
 
-type RenderChildren<Values = any> = (form: FormInstance<Values>) => ReactNode;
-type RcFieldProps<Values = any> = Omit<FieldProps<Values>, 'children'>;
-type ChildrenType<Values = any> = RenderChildren<Values> | ReactNode;
-
+type RenderChildren<Values = any> = (form: FormInstance<Values>) => ReactNode; // 渲染子元素
+type RcFieldProps<Values = any> = Omit<FieldProps<Values>, 'children'>; // rc-field-form 组件除 children 属性外的其他属性
+type ChildrenType<Values = any> = RenderChildren<Values> | ReactNode; // 子元素类型
+// 校验错误信息
 interface FieldError {
     errors: string[];
     warnings: string[];
 }
-
 // 校验状态
 const ValidateStatuses = ['success', 'warning', 'error', 'validating', ''] as const;
+// 校验状态类型
 export type ValidateStatus = (typeof ValidateStatuses)[number];
 
-export interface FormItemProps<Values = any> extends FormItemInputProps, RcFieldProps<Values> {
+export type FeedbackIcons = (itemStatus: { status: ValidateStatus; errors?: ReactNode[]; warnings?: ReactNode[] }) => {
+    [key in ValidateStatus]?: ReactNode;
+};
+
+export interface FormItemProps<Values = any> extends FormItemLabelProps, FormItemInputProps, RcFieldProps<Values> {
     noStyle?: boolean; // 是否无样式
+    style?: CSSProperties; // 自定义样式
     className?: string; // 自定义类名
     children?: ChildrenType<Values>; // 子元素
     id?: string; // 表单项id
@@ -53,26 +59,20 @@ export interface FormItemProps<Values = any> extends FormItemInputProps, RcField
     validateStatus?: ValidateStatus; // 校验状态
     required?: boolean; // 是否必填
     hidden?: boolean; // 是否隐藏
-    // initialValue?: any;
+    initialValue?: any; // 初始值
     messageVariables?: Record<string, string>; // 自定义错误信息变量
-    layout?: FormItemLayout;
-    label?: ReactNode; // 文字描述
-    labelProps?: Omit<LabelProps, 'label'>; // label 属性
-    hideLabel?: boolean; // 隐藏 label
+    layout?: FormItemLayout; // 布局
     hideError?: boolean; // 隐藏 error
     disabled?: boolean; // 禁用
 }
-
-const NAME_SPLIT = '__SPLIT__';
-
 export interface ItemHolderProps extends FormItemProps {
-    errors: React.ReactNode[];
-    warnings: React.ReactNode[];
-    meta: Meta;
-    children?: React.ReactNode;
-    fieldId?: string;
-    isRequired?: boolean;
-    onSubItemMetaChange: ReportMetaChange;
+    errors: ReactNode[]; // 错误信息
+    warnings: ReactNode[]; // 警告信息
+    meta: Meta; // 元数据
+    children?: ReactNode; // 子元素
+    fieldId?: string; // 字段id
+    isRequired?: boolean; // 是否必填
+    onSubItemMetaChange: ReportMetaChange; // 子项元数据更新
 }
 
 // 初始化-当前表单的元数据
@@ -86,7 +86,7 @@ function genEmptyMeta(): Meta {
         validated: false
     };
 }
-
+const NAME_SPLIT = '__SPLIT__';
 function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElement {
     const {
         noStyle,
@@ -106,7 +106,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
         help
     } = props;
     // form name
-    const { name: formName } = useContext(FormContext);
+    const { prefixCls, name: formName } = useContext(FormContext);
 
     const mergedChildren = useChildren(children);
 
@@ -197,34 +197,31 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
     const getItemRef = useItemRef();
 
     // 渲染布局
-    const renderLayout = (baseChildren: React.ReactNode, fieldId?: string, isRequired?: boolean): React.ReactNode => {
+    const renderLayout = (baseChildren: ReactNode, fieldId?: string, isRequired?: boolean): ReactNode => {
         if (noStyle && !hidden) {
             return (
-                <>1111</>
-                // <StatusProvider
-                //     // prefixCls={prefixCls}
-                //     // hasFeedback={props.hasFeedback}
-                //     // validateStatus={props.validateStatus}
-                //     meta={meta}
-                //     errors={mergedErrors}
-                //     warnings={mergedWarnings}
-                //     noStyle
-                // >
-                //     {baseChildren}
-                // </StatusProvider>
+                <StatusProvider
+                    prefixCls={prefixCls}
+                    hasFeedback={props.hasFeedback}
+                    validateStatus={props.validateStatus}
+                    meta={meta}
+                    errors={mergedErrors}
+                    warnings={mergedWarnings}
+                    noStyle
+                >
+                    {baseChildren}
+                </StatusProvider>
             );
         }
 
         return (
             <ItemHolder
                 {...props}
-                label={label}
                 required={required ?? isRequired}
                 errors={mergedErrors}
                 warnings={mergedWarnings}
                 meta={meta}
                 onSubItemMetaChange={onSubItemMetaChange}
-                layout={layout}
             >
                 {baseChildren}
             </ItemHolder>
@@ -331,8 +328,11 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
             onMetaChange={onMetaChange}
         >
             {(control, renderMeta, context) => {
+                // 合并name
                 const mergedName = toArray(name).length && renderMeta ? renderMeta.name : [];
+                // 合并id
                 const fieldId = getFieldId(mergedName, formName);
+                // 是否为必填项
                 const isRequired =
                     required !== undefined
                         ? required
@@ -346,19 +346,21 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
                               }
                               return false;
                           });
+                // 合并control
                 const mergedControl: typeof control = {
                     ...control
                 };
+                // 子节点
                 let childNode: ReactNode = null;
 
                 if (Array.isArray(mergedChildren) && hasName) {
                     childNode = mergedChildren;
-                } else if (React.isValidElement(mergedChildren)) {
+                } else if (isValidElement(mergedChildren)) {
                     childNode = getChildNode({ control: mergedControl, fieldId, isRequired, mergedName });
                 } else if (isRenderProps && (shouldUpdate || dependencies) && !hasName) {
                     childNode = mergedChildren(context as any);
                 } else {
-                    childNode = mergedChildren as React.ReactNode;
+                    childNode = mergedChildren as ReactNode;
                 }
                 return renderLayout(childNode, fieldId, isRequired);
             }}

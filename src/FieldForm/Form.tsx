@@ -13,7 +13,10 @@ import React, {
     useMemo,
     useRef,
     useEffect,
-    useState
+    useState,
+    useContext,
+    ReactNode,
+    useImperativeHandle
 } from 'react';
 import classNames from 'classnames';
 import RcFieldForm from 'rc-field-form';
@@ -24,8 +27,10 @@ import type { FormLabelAlign } from './interface';
 import type { FormInstance } from './hooks/useForm';
 import useForm from './hooks/useForm';
 import type { FormContextProps } from './context';
-import { FormProvider, FormContext } from './context';
+import { FormProvider, FormContext, ValidateMessagesContext } from './context';
+import type { FeedbackIcons } from './FieldFormItem';
 
+export type RequiredMark = boolean | 'optional' | ((labelNode: ReactNode, info: { required: boolean }) => ReactNode);
 export type FormLayout = 'horizontal' | 'vertical'; // 表单布局
 export type FormItemLayout = 'horizontal' | 'vertical'; // 表单项布局
 export interface FormProps<Values = any> extends Omit<RcFormProps<Values>, 'form'> {
@@ -35,7 +40,9 @@ export interface FormProps<Values = any> extends Omit<RcFormProps<Values>, 'form
     labelAlign?: FormLabelAlign; // label文本对齐方式
     labelWrap?: boolean; // label换行
     form?: FormInstance<Values>; // 表单实例
+    feedbackIcons?: FeedbackIcons;
     disabled?: boolean; // 表单是否禁用
+    requiredMark?: RequiredMark;
 }
 
 const prefixCls = `${$prefixCls}-field-form`; // 表单样式前缀
@@ -50,15 +57,17 @@ const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) 
         layout = 'vertical',
         onFinishFailed,
         name,
+        style,
         ...restFormProps
     } = props;
     const [labelWidth, setLabelWidth] = useState<number>(0); // 表单项中label最大的宽度
+    const contextValidateMessages = useContext(ValidateMessagesContext);
     const [wrapForm] = useForm(form);
     const { __INTERNAL__ } = wrapForm as any; // TODO:
     __INTERNAL__.name = name;
 
     const nativeElementRef = useRef<FormRef>(null); // 表单ref
-    React.useImperativeHandle(ref, () => ({
+    useImperativeHandle(ref, () => ({
         ...wrapForm,
         nativeElement: nativeElementRef.current?.nativeElement
     }));
@@ -119,7 +128,11 @@ const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) 
     );
 
     return (
-        <FormProvider>
+        <FormProvider
+            {...{
+                validateMessages: contextValidateMessages
+            }}
+        >
             <FormContext.Provider value={formContextValue}>
                 <RcFieldForm
                     id={name}
@@ -129,6 +142,7 @@ const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) 
                     form={wrapForm}
                     ref={nativeElementRef}
                     className={classNames(className, prefixCls)}
+                    style={{ ...style }}
                 />
             </FormContext.Provider>
         </FormProvider>
