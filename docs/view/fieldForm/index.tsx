@@ -6,7 +6,7 @@ import TextField from 'src/TextField';
 import SingleBox from 'src/SingleBox';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import { basicForm, layoutForm, multipleLayout } from './codeString';
+import { basicForm, layoutForm, multipleLayout, disableForm } from './codeString';
 import apiData from './api';
 
 import './index.scss';
@@ -39,6 +39,16 @@ const ParaFieldForm: FunctionComponent = () => {
                 code={multipleLayout}
                 title={'表单混合布局'}
                 description={'布局'}
+                components={{ FieldForm, Button, TextField, SingleBox }}
+            >
+                <div className="para-form-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={disableForm}
+                title={'表单禁用'}
+                description={'设置表单组件禁用'}
                 components={{ FieldForm, Button, TextField, SingleBox }}
             >
                 <div className="para-form-demo-context">

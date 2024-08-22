@@ -107,7 +107,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
         help
     } = props;
     // form name
-    const { prefixCls, name: formName } = useContext(FormContext);
+    const { prefixCls, name: formName, disabled: formDisabled } = useContext(FormContext);
 
     const mergedChildren = useChildren(children);
 
@@ -218,7 +218,8 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
                     {Children.map(children, child =>
                         cloneElement(child as ReactElement, {
                             ...control,
-                            name
+                            name,
+                            disabled: disabled ?? formDisabled
                         })
                     )}
                 </StatusProvider>
@@ -237,7 +238,8 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
                 {Children.map(children, child =>
                     cloneElement(child as ReactElement, {
                         ...control,
-                        name
+                        name,
+                        disabled: disabled ?? formDisabled
                     })
                 )}
             </ItemHolder>
