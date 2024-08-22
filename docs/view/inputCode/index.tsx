@@ -16,6 +16,7 @@ import {Delay} from '@paraview/lib';
 import './index.scss';
 
 const ParaInputCode: FunctionComponent = () => {
+
     return (
         <div className={'paraui-input-code-demo paraui-v4-form'}>
             <Title name={'验证码'}>代码演示</Title>

@@ -75,7 +75,7 @@ export const InputCodeCard: FunctionComponent<InputCodeCardProps> = (props: Inpu
     }, [value]);
 
     useEffect(() => {
-        if (refreshCountdown !== undefined) {
+        if (refreshCountdown !== undefined && refreshCountdown !== null) {
             startCountdown();
         }
     }, [refreshCountdown])
@@ -170,18 +170,19 @@ export const InputCodeCard: FunctionComponent<InputCodeCardProps> = (props: Inpu
             className={clsx(
                 className,
                 `${$prefixCls}-input-code`,
-                `${$prefixCls}-input-code-${size}`,
                 `${$prefixCls}-input-code-card`,
+                `${$prefixCls}-input-code-card-${size}`,
                 `${$prefixCls}-input-code-card-${type}`,
                 {
-                    [`${$prefixCls}-input-code-input-countdown`]: countdownLoading
+                    [`${$prefixCls}-input-code-card-countdown`]: countdownLoading,
+                    [`${$prefixCls}-input-code-card-error`]: error
                 }
             )}
             style={style}
             ref={comRef}
         >
             {
-                refreshCountdown !== undefined && (
+                refreshCountdown !== undefined && refreshCountdown !== null && (
                     <div className={'tip'}>
                         <span>{sendText}</span>
                         {

@@ -36,7 +36,7 @@ const apiData: RowsData = [
     },
     {
         name: 'separator',
-        desc: '分隔符 none不存在',
+        desc: '分隔符 没值 不存在',
         type: 'ReactNode',
         default: '-'
     },

@@ -176,11 +176,12 @@ export const InputCodeInput: FunctionComponent<InputCodeInputProps> = (props: In
             className={clsx(
                 className,
                 `${$prefixCls}-input-code`,
-                `${$prefixCls}-input-code-${size}`,
                 `${$prefixCls}-input-code-input`,
+                `${$prefixCls}-input-code-input-${size}`,
                 `${$prefixCls}-input-code-input-${type}`,
                 {
-                    [`${$prefixCls}-input-code-input-countdown`]: countdownLoading
+                    [`${$prefixCls}-input-code-input-countdown`]: countdownLoading,
+                    [`${$prefixCls}-input-code-input-error`]: error
                 }
             )}
             style={style}

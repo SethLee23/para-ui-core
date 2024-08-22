@@ -23,7 +23,7 @@ export interface InputCodeCardProps extends HelperTextDetailProps {
     type?: 'card' | 'underline',
     /** 卡片数量 */
     cardNumber?: number;
-    /** 分隔符 none 不带 */
+    /** 分隔符 没值 不带 */
     separator?: ReactNode;
     /** 辅助文案 */
     sendText?: ReactNode;
