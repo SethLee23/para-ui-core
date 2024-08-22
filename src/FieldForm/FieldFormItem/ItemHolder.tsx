@@ -47,7 +47,7 @@ function ItemHolder(props: ItemHolderProps) {
         ...restProps
     } = props;
     const { prefixCls, layout: formLayout } = useContext(FormContext);
-    const formItemLayout = formLayout ?? layout;
+    const formItemLayout = layout ?? formLayout;
     const debounceErrors = useDebounce(errors); // 防抖-错误
     const debounceWarnings = useDebounce(warnings); // 防抖-警告
 

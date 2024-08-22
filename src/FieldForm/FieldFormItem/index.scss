@@ -16,17 +16,17 @@
                 margin: 5px 8px 0 0;
             }
         }
+    }
 
-        .#{$prefixCls}-field-form-content {
-            flex-grow: 1;
+    .#{$prefixCls}-field-form-content {
+        flex-grow: 1;
 
-            .text-field-error-text {
-                display: none;
-            }
+        .text-field-error-text {
+            display: none;
+        }
 
-            .#{$prefixCls}-field-form-errors {
-                min-height: 20px;
-            }
+        .#{$prefixCls}-field-form-errors {
+            min-height: 20px;
         }
     }
 }

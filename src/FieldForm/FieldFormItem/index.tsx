@@ -12,7 +12,8 @@ import React, {
     cloneElement,
     ReactElement,
     isValidElement,
-    CSSProperties
+    CSSProperties,
+    Children
 } from 'react';
 import { Field, FieldContext, ListContext } from 'rc-field-form';
 import type { FieldProps } from 'rc-field-form/lib/Field';
@@ -197,7 +198,12 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
     const getItemRef = useItemRef();
 
     // 渲染布局
-    const renderLayout = (baseChildren: ReactNode, fieldId?: string, isRequired?: boolean): ReactNode => {
+    const renderLayout = (
+        baseChildren: ReactNode,
+        fieldId?: string,
+        isRequired?: boolean,
+        control?: any // TODO: ControlType
+    ): ReactNode => {
         if (noStyle && !hidden) {
             return (
                 <StatusProvider
@@ -209,7 +215,12 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
                     warnings={mergedWarnings}
                     noStyle
                 >
-                    {baseChildren}
+                    {Children.map(children, child =>
+                        cloneElement(child as ReactElement, {
+                            ...control,
+                            name
+                        })
+                    )}
                 </StatusProvider>
             );
         }
@@ -223,7 +234,12 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
                 meta={meta}
                 onSubItemMetaChange={onSubItemMetaChange}
             >
-                {baseChildren}
+                {Children.map(children, child =>
+                    cloneElement(child as ReactElement, {
+                        ...control,
+                        name
+                    })
+                )}
             </ItemHolder>
         );
     };
@@ -265,15 +281,11 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
             childProps.id = fieldId;
         }
 
-        if (help || mergedErrors.length > 0 || mergedWarnings.length > 0 || props.extra) {
+        if (help || mergedErrors.length > 0 || mergedWarnings.length > 0) {
             const describedbyArr = [];
 
             if (help || mergedErrors.length > 0) {
                 describedbyArr.push(`${fieldId}_help`);
-            }
-
-            if (props.extra) {
-                describedbyArr.push(`${fieldId}_extra`);
             }
 
             childProps['aria-describedby'] = describedbyArr.join(' ');
@@ -362,7 +374,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
                 } else {
                     childNode = mergedChildren as ReactNode;
                 }
-                return renderLayout(childNode, fieldId, isRequired);
+                return renderLayout(childNode, fieldId, isRequired, mergedControl);
             }}
         </Field>
     );

@@ -18,7 +18,7 @@ export interface FormItemLabelProps {
 const FormItemLabel: FC<FormItemLabelProps> = ({ label, labelProps, hideLabel }) => {
     const { prefixCls, labelWidth: formLabelWidth } = useContext(FormContext);
 
-    return hideLabel ? null : (
+    return hideLabel || !label ? null : (
         <div
             className={classNames(`${prefixCls}-label`, `${prefixCls}-label__${name}`)}
             style={{
