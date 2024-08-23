@@ -63,11 +63,10 @@ const FormItemLabel: FC<FormItemLabelProps> = ({
 
     return hideLabel || !label ? null : (
         <div
-            className={classNames(
-                `${prefixCls}-label`,
-                `${prefixCls}-label__${fieldId}`,
-                mergedLabelAlign === 'left' && layout === 'horizontal' && `is-left`
-            )}
+            className={classNames(`${prefixCls}-label`, {
+                [`${prefixCls}-label__${fieldId}`]: fieldId,
+                'is-left': mergedLabelAlign === 'left' && layout === 'horizontal'
+            })}
             style={{
                 width: formLabelWidth && layout === 'horizontal' ? +formLabelWidth + 2 : 'auto'
             }}

@@ -16,12 +16,15 @@
                 flex-shrink: 0;
                 text-align: end;
 
+                &.is-left {
+                    text-align: start;
+                }
+
                 &-comp {
                     margin: 0;
                     width: 100%;
                     min-height: 32px;
                     line-height: 32px;
-                    text-align: right;
                 }
             }
         }

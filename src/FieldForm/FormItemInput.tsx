@@ -30,10 +30,9 @@ const FormItemInput: FC<FormItemInputProps & FormItemInputMiscProps> = props => 
     return (
         <FormContext.Provider value={subFormContext}>
             <div
-                className={classNames(
-                    `${subFormContext.prefixCls}-content`,
-                    `${subFormContext.prefixCls}-content__${fieldId}`
-                )}
+                className={classNames(`${subFormContext.prefixCls}-content`, {
+                    [`${subFormContext.prefixCls}-content__${fieldId}`]: fieldId
+                })}
             >
                 <div className={`${subFormContext.prefixCls}-control-input`}>
                     <div className={`${subFormContext.prefixCls}-control-input-content`}>{children}</div>

@@ -12,7 +12,7 @@ import Checkbox from '@para-ui/core/Checkbox';
 return (
     <FieldForm
         name="basic"
-        onFinish={values => { console.log('Finish:111', values); }}
+        onFinish={values => { console.log('Finish:basic', values); }}
         initialValues={{ remember: true }}
     >
         <FieldForm.Item
@@ -51,18 +51,22 @@ import RadioGroup from '@para-ui/core/RadioGroup';
 import FieldForm from '@para-ui/core/FieldForm';
 import TextField from '@para-ui/core/TextField';
 
-const [formLayout, setFormLayout] = React.useState<"horizontal"| "vertical">('vertical');
+const [formLayout, setFormLayout] = React.useState<"horizontal"| "vertical">('horizontal');
 
 const onFormLayoutChange = ({layout}) => {
-    setFormLayout(layout);
+    if(layout) {
+        setFormLayout(layout);
+    }
 };
 
 return (
     <FieldForm
         name="field-form-layout"
         layout={formLayout}
+        labelAlign="left"
         initialValues={{ layout: formLayout }}
         onValuesChange={onFormLayoutChange}
+        onFinish={values => { console.log('Finish:layoutForm', values); }}
     >
         <FieldForm.Item label="Form Layout" name="layout">
             <RadioGroup list={[{
@@ -73,11 +77,17 @@ return (
                 name: 'horizontal'
             }]}/>
         </FieldForm.Item>
-        <FieldForm.Item label="Field A">
+        <FieldForm.Item label="Field A" name="fieldA">
             <TextField placeholder={'请输入'} />
         </FieldForm.Item>
-        <FieldForm.Item label="Field B">
+        <FieldForm.Item label="Field B" labelAlign="right" name="fieldB">
             <TextField placeholder={'请输入'} />
+        </FieldForm.Item>
+        <FieldForm.Item label="Field C" colon={false} name="fieldC">
+            <TextField placeholder={'请输入'} />
+        </FieldForm.Item>
+        <FieldForm.Item label=" " colon={false}>
+            <Button type="submit">提交</Button>
         </FieldForm.Item>
     </FieldForm>
 )`;
@@ -87,8 +97,8 @@ import FieldForm from '@para-ui/core/FieldForm';
 import TextField from '@para-ui/core/TextField';
 
 return (
-    <FieldForm name="layout-multiple-horizontal">
-        <FieldForm.Item layout="horizontal" label="horizontal" name="horizontal" rules={[{ required: true }]}>
+    <FieldForm name="layout-multiple-horizontal" layout="horizontal">
+        <FieldForm.Item label="horizontal" name="horizontal" rules={[{ required: true }]}>
             <TextField />
         </FieldForm.Item>
         <FieldForm.Item
@@ -97,8 +107,11 @@ return (
             name="vertical"
             rules={[{ required: true }]}
         >
-        <TextField />
-      </FieldForm.Item>
+            <TextField />
+        </FieldForm.Item>
+        <FieldForm.Item layout="horizontal" label="horizontal" name="horizontal" rules={[{ required: true }]}>
+            <TextField />
+        </FieldForm.Item>
     </FieldForm>
 )`;
 

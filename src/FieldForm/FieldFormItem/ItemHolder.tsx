@@ -44,6 +44,8 @@ function ItemHolder(props: ItemHolderProps) {
         hideLabel,
         label,
         labelProps,
+        labelAlign,
+        colon,
         ...restProps
     } = props;
     const { prefixCls, layout: formLayout } = useContext(FormContext);
@@ -63,12 +65,14 @@ function ItemHolder(props: ItemHolderProps) {
     return (
         <div
             className={classNames(className, `${prefixCls}-item`, {
+                [`${prefixCls}-item__${fieldId}`]: fieldId,
+
                 // 状态
-                [`is-success`]: mergedValidateStatus === 'success',
-                [`is-warning`]: mergedValidateStatus === 'warning',
-                [`is-error`]: mergedValidateStatus === 'error',
-                [`is-validating`]: mergedValidateStatus === 'validating',
-                [`is-hidden`]: hidden,
+                'is-success': mergedValidateStatus === 'success',
+                'is-warning': mergedValidateStatus === 'warning',
+                'is-error': mergedValidateStatus === 'error',
+                'is-validating': mergedValidateStatus === 'validating',
+                'is-hidden': hidden,
 
                 // 布局
                 [`is-${formItemLayout}`]: formItemLayout
@@ -78,6 +82,8 @@ function ItemHolder(props: ItemHolderProps) {
             <FormItemLabel
                 fieldId={fieldId}
                 label={label}
+                labelAlign={labelAlign}
+                colon={colon}
                 labelProps={{ ...labelProps, required }}
                 hideLabel={hideLabel}
                 layout={formItemLayout}
