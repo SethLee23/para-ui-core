@@ -19,13 +19,14 @@ export interface FormContextProps {
     name?: string; // 表单名称
     labelAlign?: FormLabelAlign; // 标签对齐方式
     labelWrap?: boolean; // 标签换行
+    labelWidth?: number | string; // 标签宽度
+    labelMaxWidth?: number | string; // 标签最大宽度
     layout: FormLayout; // 表单布局
     colon?: boolean; // 是否显示冒号
     itemRef: (name: (string | number)[]) => (node: ReactElement) => void; // 表单项引用
     form?: FormInstance; // 表单实例
     prefixCls?: string; // 表单样式前缀
     disabled?: boolean; // 是否禁用
-    labelWidth?: number | string; // 标签宽度
 }
 export const FormContext = createContext<FormContextProps>({
     labelAlign: 'left',

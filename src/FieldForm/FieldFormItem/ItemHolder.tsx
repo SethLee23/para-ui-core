@@ -3,7 +3,7 @@
  * @date 2024/08/20
  * @description 表单项容器
  */
-import React, { ReactNode, useContext } from 'react';
+import React, { ReactNode, useCallback, useContext, useMemo } from 'react';
 import classNames from 'classnames';
 import type { Meta } from 'rc-field-form/lib/interface';
 import type { ReportMetaChange } from '../context';
@@ -14,8 +14,6 @@ import FormItemInput from '../FormItemInput';
 import StatusProvider from './StatusProvider';
 import useDebounce from '../hooks/useDebounce';
 import { getStatus } from '../util';
-
-import './index.scss';
 
 export interface ItemHolderProps extends FormItemProps {
     fieldId?: string;
@@ -46,21 +44,25 @@ function ItemHolder(props: ItemHolderProps) {
         labelProps,
         labelAlign,
         colon,
+        labelWidth,
+        labelWrap,
         ...restProps
     } = props;
     const { prefixCls, layout: formLayout } = useContext(FormContext);
-    const formItemLayout = layout ?? formLayout;
+    const formItemLayout = useMemo(() => layout ?? formLayout, [layout, formLayout]);
     const debounceErrors = useDebounce(errors); // 防抖-错误
     const debounceWarnings = useDebounce(warnings); // 防抖-警告
 
     /** 状态 */
-    const getValidateState = (isDebounce = false) => {
-        const _errors = isDebounce ? debounceErrors : meta.errors;
-        const _warnings = isDebounce ? debounceWarnings : meta.warnings;
+    const getValidateState = useCallback(
+        (isDebounce = false) => {
+            const _errors = isDebounce ? debounceErrors : meta.errors;
+            const _warnings = isDebounce ? debounceWarnings : meta.warnings;
 
-        return getStatus(_errors, _warnings, meta, '', !!hasFeedback, validateStatus);
-    };
-    const mergedValidateStatus = getValidateState();
+            return getStatus(_errors, _warnings, meta, '', !!hasFeedback, validateStatus);
+        },
+        [debounceErrors, debounceWarnings, meta, hasFeedback, validateStatus]
+    );
 
     return (
         <div
@@ -68,10 +70,10 @@ function ItemHolder(props: ItemHolderProps) {
                 [`${prefixCls}-item__${fieldId}`]: fieldId,
 
                 // 状态
-                'is-success': mergedValidateStatus === 'success',
-                'is-warning': mergedValidateStatus === 'warning',
-                'is-error': mergedValidateStatus === 'error',
-                'is-validating': mergedValidateStatus === 'validating',
+                'is-success': getValidateState() === 'success',
+                'is-warning': getValidateState() === 'warning',
+                'is-error': getValidateState() === 'error',
+                'is-validating': getValidateState() === 'validating',
                 'is-hidden': hidden,
 
                 // 布局
@@ -82,6 +84,8 @@ function ItemHolder(props: ItemHolderProps) {
             <FormItemLabel
                 fieldId={fieldId}
                 label={label}
+                labelWidth={labelWidth}
+                labelWrap={labelWrap}
                 labelAlign={labelAlign}
                 colon={colon}
                 labelProps={{ ...labelProps, required }}
@@ -93,10 +97,11 @@ function ItemHolder(props: ItemHolderProps) {
                 {...meta}
                 errors={debounceErrors}
                 warnings={debounceWarnings}
-                status={mergedValidateStatus}
+                status={getValidateState()}
                 help={help}
             >
-                <StatusProvider
+                {children}
+                {/* <StatusProvider
                     prefixCls={prefixCls}
                     meta={meta}
                     errors={meta.errors}
@@ -104,8 +109,8 @@ function ItemHolder(props: ItemHolderProps) {
                     hasFeedback={hasFeedback}
                     validateStatus={mergedValidateStatus}
                 >
-                    {children}
-                </StatusProvider>
+                   {children}
+                </StatusProvider> */}
             </FormItemInput>
         </div>
     );

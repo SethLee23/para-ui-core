@@ -3,7 +3,7 @@
 * @date 2024/08/21
 * @description 表单
 */
-@import '../../Styles/theme';
+@import '../Styles/theme';
 
 .#{$prefixCls}-field-form {
     &-item {
@@ -20,11 +20,21 @@
                     text-align: start;
                 }
 
+                &.is-wrap{
+                    .#{$prefixCls}-field-form-label-comp{
+                        word-break: break-all;
+                        white-space: unset;
+                    }
+                }
+
                 &-comp {
+                    display: flex;
+                    align-items: center;
                     margin: 0;
                     width: 100%;
                     min-height: 32px;
-                    line-height: 32px;
+                    word-break: keep-all;
+                    white-space: nowrap;
                 }
             }
         }
@@ -52,7 +62,11 @@
         }
     }
 
-    &-errors {
+    &-helper-text {
         min-height: 20px;
+
+        .is-warning > .#{$prefixCls}-helper-text.#{$prefixCls}-helper-text-error{
+            color: $NF1;
+        }
     }
 }

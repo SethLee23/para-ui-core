@@ -3,7 +3,7 @@
  * @date 2024/08/21
  * @description 表单项输入框
  */
-import React, { FC, ReactNode, useContext, useMemo } from 'react';
+import React, { FC, ReactNode, useContext } from 'react';
 import classNames from 'classnames';
 import type { ValidateStatus } from './FieldFormItem';
 import ErrorList from './ErrorList';
@@ -23,29 +23,25 @@ export interface FormItemInputProps {
 
 const FormItemInput: FC<FormItemInputProps & FormItemInputMiscProps> = props => {
     const { fieldId, children, errors, warnings, status, help } = props;
-    const formContext = useContext(FormContext); // 获取父级 FormItem 信息
-    // 子 FormItem 信息
-    const subFormContext = useMemo(() => ({ ...formContext }), [formContext]);
+    const { prefixCls } = useContext(FormContext); // 获取 Form context
 
     return (
-        <FormContext.Provider value={subFormContext}>
-            <div
-                className={classNames(`${subFormContext.prefixCls}-content`, {
-                    [`${subFormContext.prefixCls}-content__${fieldId}`]: fieldId
-                })}
-            >
-                <div className={`${subFormContext.prefixCls}-control-input`}>
-                    <div className={`${subFormContext.prefixCls}-control-input-content`}>{children}</div>
-                </div>
-                <ErrorList
-                    className={`${subFormContext.prefixCls}-errors`}
-                    errors={errors}
-                    warnings={warnings}
-                    help={help}
-                    helpStatus={status}
-                />
+        <div
+            className={classNames(`${prefixCls}-content`, {
+                [`${prefixCls}-content__${fieldId}`]: fieldId
+            })}
+        >
+            <div className={`${prefixCls}-control-input`}>
+                <div className={`${prefixCls}-control-input-content`}>{children}</div>
             </div>
-        </FormContext.Provider>
+            <ErrorList
+                className={`${prefixCls}-errors`}
+                errors={errors}
+                warnings={warnings}
+                help={help}
+                helpStatus={status}
+            />
+        </div>
     );
 };
 

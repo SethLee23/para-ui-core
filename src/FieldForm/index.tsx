@@ -8,6 +8,8 @@ import InternalForm, { useForm } from './Form';
 import { FormProvider } from './context';
 import Item from './FieldFormItem';
 
+import './index.scss';
+
 type InternalFormType = typeof InternalForm;
 
 type CompoundedComponent = InternalFormType & {
@@ -20,9 +22,9 @@ type CompoundedComponent = InternalFormType & {
     Provider: typeof FormProvider;
 };
 
-const Form = InternalForm as CompoundedComponent;
+const FieldForm = InternalForm as CompoundedComponent;
 
-Form.Item = Item;
-Form.useForm = useForm;
+FieldForm.Item = Item;
+FieldForm.useForm = useForm;
 
-export default Form;
+export default FieldForm;

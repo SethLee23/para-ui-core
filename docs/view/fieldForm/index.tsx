@@ -6,7 +6,7 @@ import TextField from 'src/TextField';
 import SingleBox from 'src/SingleBox';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import { basicForm, layoutForm, multipleLayout, disableForm } from './codeString';
+import { basicForm, layoutForm, multipleLayout, disableForm, labelWrapFrom, warningOnlyFrom } from './codeString';
 import apiData from './api';
 
 import './index.scss';
@@ -49,6 +49,26 @@ const ParaFieldForm: FunctionComponent = () => {
                 code={disableForm}
                 title={'表单禁用'}
                 description={'设置表单组件禁用'}
+                components={{ FieldForm, Button, TextField, SingleBox }}
+            >
+                <div className="para-form-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={labelWrapFrom}
+                title={'表单标签可换行'}
+                description={'使用 labelWrap 可以开启 label 换行（需设置label宽度）。'}
+                components={{ FieldForm, Button, TextField, SingleBox }}
+            >
+                <div className="para-form-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={warningOnlyFrom}
+                title={'非阻塞校验'}
+                description={'rule 添加 warningOnly 后校验不再阻塞表单提交。'}
                 components={{ FieldForm, Button, TextField, SingleBox }}
             >
                 <div className="para-form-demo-context">

@@ -39,6 +39,7 @@ export interface FormProps<Values = any> extends Omit<RcFormProps<Values>, 'form
     layout?: FormLayout; // 表单布局
     labelAlign?: FormLabelAlign; // label文本对齐方式
     labelWrap?: boolean; // label换行
+    labelWidth?: number | string; // label宽度
     form?: FormInstance<Values>; // 表单实例
     feedbackIcons?: FeedbackIcons;
     disabled?: boolean; // 表单是否禁用
@@ -53,6 +54,7 @@ const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) 
         form,
         colon,
         labelAlign,
+        labelWidth,
         labelWrap,
         layout = 'vertical',
         onFinishFailed,
@@ -60,7 +62,7 @@ const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) 
         style,
         ...restFormProps
     } = props;
-    const [labelWidth, setLabelWidth] = useState<number>(0); // 表单项中label最大的宽度
+    const [labelMaxWidth, setLabelMaxWidth] = useState<number>(0); // 表单项中label最大的宽度
     const contextValidateMessages = useContext(ValidateMessagesContext);
     const [wrapForm] = useForm(form);
     const { __INTERNAL__ } = wrapForm as any; // TODO:
@@ -83,9 +85,11 @@ const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) 
      * 获取表单项中label最大的宽度
      * @param $form 表单ref
      */
-    const getLabelWidth = ($form: HTMLElement) => {
+    const getLabelWidth = ($form: HTMLElement | undefined) => {
+        if (!$form) return;
+
         const $formItemList = $form.querySelectorAll(`.${prefixCls}-item`);
-        let labelMaxWidth: number = 0;
+        let curLabelMaxWidth: number = 0;
 
         $formItemList?.forEach(div => {
             const $label = div.querySelector('label');
@@ -93,21 +97,19 @@ const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) 
             if ($label) {
                 const curLabelWidth = $label.offsetWidth;
 
-                labelMaxWidth = Math.max(labelMaxWidth, curLabelWidth);
+                curLabelMaxWidth = Math.max(curLabelMaxWidth, curLabelWidth);
             }
         });
 
-        setLabelWidth(labelMaxWidth);
+        setLabelMaxWidth(curLabelMaxWidth);
     };
 
     useEffect(() => {
-        const $form = nativeElementRef.current?.nativeElement;
+        const timer = setTimeout(() => {
+            getLabelWidth(nativeElementRef.current?.nativeElement);
+        }, 0);
 
-        if ($form) {
-            setTimeout(() => {
-                getLabelWidth($form);
-            }, 0);
-        }
+        return () => clearTimeout(timer);
     }, []);
 
     // 表单上下文
@@ -115,16 +117,17 @@ const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) 
         () => ({
             name,
             labelAlign,
-            labelWrap,
+            labelWrap: labelWidth ? labelWrap : false,
+            labelWidth: labelWidth || labelMaxWidth,
+            labelMaxWidth: labelMaxWidth,
             layout,
             colon,
             itemRef: __INTERNAL__.itemRef,
             form: wrapForm,
             prefixCls,
-            disabled,
-            labelWidth
+            disabled
         }),
-        [name, labelAlign, layout, colon, wrapForm, disabled, labelWidth]
+        [name, labelAlign, layout, colon, wrapForm, disabled, labelMaxWidth, labelWidth]
     );
 
     return (

@@ -16,6 +16,8 @@ import localeJson from './lang';
 export interface FormItemLabelProps {
     fieldId?: string; // 字段id
     labelAlign?: FormLabelAlign; // 标签对齐方式
+    labelWrap?: boolean; // 标签是否换行
+    labelWidth?: number | string; // 标签宽度
     label?: ReactNode; // 文字描述
     labelProps?: Omit<LabelProps, 'label'>; // label 属性
     hideLabel?: boolean; // 是否隐藏
@@ -30,29 +32,35 @@ const FormItemLabel: FC<FormItemLabelProps> = ({
     hideLabel,
     colon,
     layout,
-    labelAlign
+    labelAlign,
+    labelWidth,
+    labelWrap
 }) => {
     const {
         prefixCls,
-        labelWidth: formLabelWidth,
         colon: formColon,
-        labelAlign: formLabelAlign
+        labelWidth: formLabelWidth,
+        labelAlign: formLabelAlign,
+        labelWrap: formLabelWrap
     } = useContext(FormContext);
-    const mergedLabelAlign: FormLabelAlign | undefined = labelAlign || formLabelAlign;
-    const { language, locale } = useContext(GlobalContext);
+    const mergedLabelAlign: FormLabelAlign | undefined = labelAlign || formLabelAlign; // 标签对齐方式
+    const mergedLabelWidth: number | string = labelWidth || formLabelWidth || 0; // 标签宽度
+    const { language, locale } = useContext(GlobalContext); // 语言
     const intl = useFormatMessage('FieldForm', localeJson);
 
+    /**
+     * 标签内容
+     */
     const labelNode = useMemo(() => {
-        let labelChildren: ReactNode = label;
-
-        // 没有冒号-保持标签的原始状态
-        const computedColon = colon === true || (formColon !== false && colon !== false);
-        const haveColon = computedColon && layout === 'horizontal';
+        let labelChildren: ReactNode = label; // 标签内容
+        const computedColon = colon === true || (formColon !== false && colon !== false); // 冒号
+        const haveColon = computedColon && layout === 'horizontal'; // 是否显示冒号
 
         // 去掉重复的冒号
         if (haveColon && typeof label === 'string' && label.trim()) {
             labelChildren = label.replace(/[:|：]\s*$/, '');
         }
+
         return (
             <>
                 {labelChildren}
@@ -65,10 +73,11 @@ const FormItemLabel: FC<FormItemLabelProps> = ({
         <div
             className={classNames(`${prefixCls}-label`, {
                 [`${prefixCls}-label__${fieldId}`]: fieldId,
-                'is-left': mergedLabelAlign === 'left' && layout === 'horizontal'
+                'is-left': mergedLabelAlign === 'left' && layout === 'horizontal',
+                'is-wrap': labelWrap ?? formLabelWrap ?? false
             })}
             style={{
-                width: formLabelWidth && layout === 'horizontal' ? +formLabelWidth + 2 : 'auto'
+                width: mergedLabelWidth && layout === 'horizontal' ? +mergedLabelWidth : 'auto'
             }}
         >
             <Label

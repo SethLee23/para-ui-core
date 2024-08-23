@@ -205,15 +205,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
     ): ReactNode => {
         if (noStyle && !hidden) {
             return (
-                <StatusProvider
-                    prefixCls={prefixCls}
-                    hasFeedback={props.hasFeedback}
-                    validateStatus={props.validateStatus}
-                    meta={meta}
-                    errors={mergedErrors}
-                    warnings={mergedWarnings}
-                    noStyle
-                >
+                <>
                     {Children.map(children, child =>
                         cloneElement(child as ReactElement, {
                             ...control,
@@ -221,7 +213,18 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
                             disabled: disabled ?? formDisabled
                         })
                     )}
-                </StatusProvider>
+                </>
+                // <StatusProvider
+                //     prefixCls={prefixCls}
+                //     hasFeedback={props.hasFeedback}
+                //     validateStatus={props.validateStatus}
+                //     meta={meta}
+                //     errors={mergedErrors}
+                //     warnings={mergedWarnings}
+                //     noStyle
+                // >
+
+                // </StatusProvider>
             );
         }
 
