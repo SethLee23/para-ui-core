@@ -5,28 +5,51 @@
 */
 @import '../../Styles/theme';
 
-.#{$prefixCls}-field-form-item {
-    &.is-horizontal {
-        display: flex;
+.#{$prefixCls}-field-form {
+    &-item {
+        &.is-horizontal {
+            display: flex;
 
-        .#{$prefixCls}-field-form-label {
-            flex-shrink: 0;
+            .#{$prefixCls}-field-form-label {
+                margin-right: 8px;
+                padding: 0;
+                flex-shrink: 0;
+                text-align: end;
 
-            &-comp {
-                margin: 5px 8px 0 0;
+                &-comp {
+                    margin: 0;
+                    width: 100%;
+                    min-height: 32px;
+                    line-height: 32px;
+                    text-align: right;
+                }
             }
         }
     }
 
-    .#{$prefixCls}-field-form-content {
-        flex-grow: 1;
+    &-content {
+        flex: 1;
+    }
 
-        .text-field-error-text {
-            display: none;
-        }
+    &-control-input {
+        display: flex;
+        align-items: center;
+        min-height: 32px;
 
-        .#{$prefixCls}-field-form-errors {
-            min-height: 20px;
+        &-content {
+            width: 100%;
+
+            .#{$prefixCls}-radio-group > .radio-group-content .radio-item-box {
+                margin-bottom: 0;
+            }
+
+            .text-field-error-text {
+                display: none;
+            }
         }
+    }
+
+    &-errors {
+        min-height: 20px;
     }
 }

@@ -97,7 +97,6 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
         trigger = 'onChange',
         validateTrigger,
         children,
-        layout,
         required,
         hidden,
         rules,
@@ -229,6 +228,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
         return (
             <ItemHolder
                 {...props}
+                fieldId={fieldId}
                 required={required ?? isRequired}
                 errors={mergedErrors}
                 warnings={mergedWarnings}

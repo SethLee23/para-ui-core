@@ -4,6 +4,7 @@
  * @description 表单项输入框
  */
 import React, { FC, ReactNode, useContext, useMemo } from 'react';
+import classNames from 'classnames';
 import type { ValidateStatus } from './FieldFormItem';
 import ErrorList from './ErrorList';
 import { FormContext } from './context';
@@ -21,14 +22,19 @@ export interface FormItemInputProps {
 }
 
 const FormItemInput: FC<FormItemInputProps & FormItemInputMiscProps> = props => {
-    const { children, errors, warnings, status, help } = props;
+    const { fieldId, children, errors, warnings, status, help } = props;
     const formContext = useContext(FormContext); // 获取父级 FormItem 信息
     // 子 FormItem 信息
     const subFormContext = useMemo(() => ({ ...formContext }), [formContext]);
 
     return (
         <FormContext.Provider value={subFormContext}>
-            <div className={`${subFormContext.prefixCls}-content`}>
+            <div
+                className={classNames(
+                    `${subFormContext.prefixCls}-content`,
+                    `${subFormContext.prefixCls}-content__${fieldId}`
+                )}
+            >
                 <div className={`${subFormContext.prefixCls}-control-input`}>
                     <div className={`${subFormContext.prefixCls}-control-input-content`}>{children}</div>
                 </div>

@@ -76,9 +76,11 @@ function ItemHolder(props: ItemHolderProps) {
             style={style}
         >
             <FormItemLabel
+                fieldId={fieldId}
                 label={label}
                 labelProps={{ ...labelProps, required }}
                 hideLabel={hideLabel}
+                layout={formItemLayout}
             />
             <FormItemInput
                 {...props}
