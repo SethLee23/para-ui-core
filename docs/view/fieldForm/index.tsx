@@ -6,7 +6,15 @@ import TextField from 'src/TextField';
 import SingleBox from 'src/SingleBox';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import { basicForm, layoutForm, multipleLayout, disableForm, labelWrapFrom, warningOnlyFrom } from './codeString';
+import {
+    basicForm,
+    formMethod,
+    layoutForm,
+    multipleLayout,
+    disableForm,
+    labelWrapFrom,
+    warningOnlyFrom
+} from './codeString';
 import apiData from './api';
 
 import './index.scss';
@@ -19,6 +27,18 @@ const ParaFieldForm: FunctionComponent = () => {
                 code={basicForm}
                 title={'基本'}
                 description={'表单'}
+                components={{ FieldForm, Button, TextField, SingleBox }}
+            >
+                <div className="para-form-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={formMethod}
+                title={'表单方法调用'}
+                description={
+                    '通过 Form.useForm 对表单数据域进行交互。（注意 useForm 是 React Hooks 的实现，只能用于函数组件。如果是在 Class Component 下，也可以通过 ref 获取数据域）'
+                }
                 components={{ FieldForm, Button, TextField, SingleBox }}
             >
                 <div className="para-form-demo-context">

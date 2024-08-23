@@ -332,7 +332,75 @@ return (
     </FieldForm>
 )`;
 
-export const layoutFormCode = `
+export const formMethod = `
+import FieldForm from '@para-ui/core/FieldForm';
+import TextField from '@para-ui/core/TextField';
+
+const [fieldForm] = FieldForm.useForm();
+
+const onGenderChange = (value: string) => {
+    switch (value) {
+        case 'male':
+            form.setFieldsValue({ note: 'Hi, man!' });
+        break;
+        case 'female':
+            form.setFieldsValue({ note: 'Hi, lady!' });
+        break;
+        case 'other':
+            form.setFieldsValue({ note: 'Hi there!' });
+        break;
+        default:
+    }
+};
+
+const onReset = () => {
+    fieldForm.resetFields();
+};
+
+const onFill = () => {
+    fieldForm.setFieldsValue({ note: 'Hello world!', gender: 'male' });
+};
+
+return (
+    <FieldForm
+      form={fieldForm}
+      name="control-hooks"
+      onFinish={(values: any) => console.log(values)}
+    >
+      <FieldForm.Item name="note" label="Note" rules={[{ required: true }]}>
+        <TextField />
+      </FieldForm.Item>
+      <FieldForm.Item name="gender" label="Gender" rules={[{ required: true }]}>
+        <Select list={[{
+                label: 'male',
+                value: 'male'
+            },{
+                label: 'female',
+                value: 'female'
+            },{
+                label: 'other',
+                value: 'other'
+            }]} onChange={onGenderChange} />
+      </FieldForm.Item>
+      <FieldForm.Item
+        noStyle
+        shouldUpdate={(prevValues, currentValues) => prevValues.gender !== currentValues.gender}
+      >
+        {({ getFieldValue }) =>
+          getFieldValue('gender') === 'other' ? (
+            <FieldForm.Item name="customizeGender" label="Customize Gender" rules={[{ required: true }]}>
+              <TextField />
+            </FieldForm.Item>
+          ) : null
+        }
+      </FieldForm.Item>
+      <FieldForm.Item>
+        <Button type="submit">提交</Button>
+        <Button variant="outlined" onClick={onReset} style={{marginLeft: 8}}>重置</Button>
+        <Button variant="text" onClick={onFill} style={{marginLeft: 8}}>填充</Button>
+      </FieldForm.Item>
+    </FieldForm>
+)
 `;
 
 export const layoutForm = `
