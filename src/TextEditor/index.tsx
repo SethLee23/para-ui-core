@@ -3,7 +3,7 @@
  * @date 2022/09/06 11:26
  * @description 基于wangEditor的富文本编辑器
  */
-import React, { useState, useEffect, forwardRef, useImperativeHandle, ReactNode, useMemo } from 'react';
+import React, { useState, useEffect, forwardRef, useImperativeHandle, ReactNode, useMemo, useCallback, useRef } from 'react';
 import Label, { LabelTooltipProps } from '../Label';
 import { Editor, Toolbar } from '@wangeditor/editor-for-react';
 import { IDomEditor, IEditorConfig, IToolbarConfig, i18nChangeLanguage } from '@wangeditor/editor';
@@ -341,6 +341,15 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
         );
     }, [label, labelSign, required, labelTooltip]);
 
+    const unmounted = useRef(false);
+    const onCreated = useCallback((editor: any) => {
+        if (unmounted.current) return;
+        setEditor(editor);
+    }, []);
+    useEffect(() => () => {
+        unmounted.current = true;
+    },[]);
+
     return (
         <div
             className={handClass()}
@@ -361,7 +370,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
                     <Editor
                         defaultConfig={editorConfig}
                         value={valueCom}
-                        onCreated={setEditor}
+                        onCreated={onCreated}
                         onChange={onChangeCom}
                         mode="default"
                         style={editorStyle}
