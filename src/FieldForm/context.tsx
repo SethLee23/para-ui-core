@@ -48,6 +48,3 @@ export interface FormItemStatusContextProps {
     feedbackIcon?: ReactNode; // 反馈图标
 }
 export const FormItemInputContext = createContext<FormItemStatusContextProps>({});
-
-// 验证消息上下文
-export const ValidateMessagesContext = createContext<ValidateMessages | undefined>(undefined);

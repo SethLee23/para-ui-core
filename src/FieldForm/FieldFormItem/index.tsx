@@ -201,12 +201,12 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
         baseChildren: ReactNode,
         fieldId?: string,
         isRequired?: boolean,
-        control?: any // TODO: ControlType
+        control?: Record<string, any>
     ): ReactNode => {
         if (noStyle && !hidden) {
             return (
                 <>
-                    {Children.map(children, child =>
+                    {Children.map(baseChildren, child =>
                         cloneElement(child as ReactElement, {
                             ...control,
                             name,
@@ -238,7 +238,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
                 meta={meta}
                 onSubItemMetaChange={onSubItemMetaChange}
             >
-                {Children.map(children, child =>
+                {Children.map(baseChildren, child =>
                     cloneElement(child as ReactElement, {
                         ...control,
                         name,
@@ -282,8 +282,8 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
 
         const childProps = { ...mergedChildren.props, ...control };
 
-        if (!childProps.id) {
-            childProps.id = fieldId;
+        if (!childProps.fieldId) {
+            childProps.fieldId = fieldId;
         }
 
         if (help || mergedErrors.length > 0 || mergedWarnings.length > 0) {

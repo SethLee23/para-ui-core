@@ -27,8 +27,11 @@ import type { FormLabelAlign } from './interface';
 import type { FormInstance } from './hooks/useForm';
 import useForm from './hooks/useForm';
 import type { FormContextProps } from './context';
-import { FormProvider, FormContext, ValidateMessagesContext } from './context';
+import { FormProvider, FormContext } from './context';
 import type { FeedbackIcons } from './FieldFormItem';
+
+import { defaultValidateMessages } from './lang';
+import GlobalContext from '../GlobalContext';
 
 export type RequiredMark = boolean | 'optional' | ((labelNode: ReactNode, info: { required: boolean }) => ReactNode);
 export type FormLayout = 'horizontal' | 'vertical'; // 表单布局
@@ -63,7 +66,13 @@ const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) 
         ...restFormProps
     } = props;
     const [labelMaxWidth, setLabelMaxWidth] = useState<number>(0); // 表单项中label最大的宽度
-    const contextValidateMessages = useContext(ValidateMessagesContext);
+
+    const { language } = useContext(GlobalContext); // 语言
+    const validateMessages = useMemo(
+        () => defaultValidateMessages[(language as keyof typeof defaultValidateMessages) || 'zh'],
+        [language]
+    ); // 校验信息
+
     const [wrapForm] = useForm(form);
     const { __INTERNAL__ } = wrapForm as any; // TODO:
     __INTERNAL__.name = name;
@@ -131,11 +140,7 @@ const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) 
     );
 
     return (
-        <FormProvider
-            {...{
-                validateMessages: contextValidateMessages
-            }}
-        >
+        <FormProvider validateMessages={validateMessages}>
             <FormContext.Provider value={formContextValue}>
                 <RcFieldForm
                     id={name}

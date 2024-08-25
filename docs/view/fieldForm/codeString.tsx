@@ -277,8 +277,9 @@ return (
                 onAdd={onDynamicMultiBoxChange}
                 onDelete={onDynamicMultiBoxChange}
                 // errors={errors}
-                // icon={<div className={'arrow-right'}><ArrowRight /></div>}
-                // isSort={true}
+                icon={<div className={'arrow-right'}> == </div>}
+                isSort={true}
+                onSort={onDynamicMultiBoxChange}
                 // checkedValue={[]}
             />
         </FieldForm.Item>
