@@ -3,10 +3,10 @@
  * @date 2021/8/6 11:05
  * @description 表格
  */
-import React, { ReactNode } from 'react';
-import { EmptyProps } from '../Empty';
-import { OperateBtnProps } from '../OperateBtn';
-import { PaginationFlippingArrow, PaginationLayout } from '../Pagination';
+import React, {ReactNode} from 'react';
+import {EmptyProps} from '../Empty';
+import {OperateBtnProps} from '../OperateBtn';
+import {PaginationFlippingArrow, PaginationLayout} from '../Pagination';
 
 /** 任意类型 */
 export interface Anyjson {
@@ -154,7 +154,7 @@ export interface TableHeadBodyPublicProps {
     showColumns?: 'inside' | false;
     /** 是否等分表格,出滚动条 */
     fixedTable?: boolean;
-    /** 是否具有固定列 */
+    /** 是否具有固定列,必须要有宽度 */
     fixedColumn?: boolean;
     /** 排序字段 */
     orderFieldArr?: string[];
@@ -242,6 +242,8 @@ export interface TableProps extends TableHeadBodyPublicProps {
     serialNumber?: boolean | HeadDataProps;
     /** 是否拖动列 */
     dragColumn?: boolean;
+    /** 拖动行 */
+    dragRow?: boolean;
     /** 是否过滤 */
     filter?: boolean;
     /** 排序 多个/单个 */
@@ -310,6 +312,12 @@ export interface TableProps extends TableHeadBodyPublicProps {
      * 不返回或者返回false，走外部逻辑
      * */
     onError?: (err: any) => Promise<boolean | void> | (boolean | void);
+    /** 拖动行事件
+     * list: 排序后的数据
+     * evt: 拖拽信息，可拿到拖拽前后的数据对比
+     * 返回true,组件内部不设置
+     * */
+    onDragRow?: (list: any[], evt: any) => Promise<boolean | void> | (boolean | void);
 
     [key: string]: any;
 }

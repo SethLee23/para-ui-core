@@ -31,7 +31,25 @@
       width: 105px;
 
       & > .table-header-box {
-        width: 105px;
+        width: 100%;
+      }
+    }
+
+    &.table-operate-not-columns {
+      &.table-operate-small {
+        width: 158px;
+      }
+    }
+
+    &.table-operate-drag-row {
+      &.table-operate-small {
+        width: 145px;
+      }
+
+      &.table-operate-not-columns {
+        &.table-operate-small {
+          width: 198px;
+        }
       }
     }
   }
