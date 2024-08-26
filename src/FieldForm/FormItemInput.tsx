@@ -17,12 +17,12 @@ interface FormItemInputMiscProps {
 
 export interface FormItemInputProps {
     status?: ValidateStatus; // 校验状态
-    help?: ReactNode; // 帮助信息
+    helperText?: ReactNode; // 提示文案
     fieldId?: string; // 字段ID
 }
 
 const FormItemInput: FC<FormItemInputProps & FormItemInputMiscProps> = props => {
-    const { fieldId, children, errors, warnings, status, help } = props;
+    const { fieldId, children, errors, warnings, status, helperText } = props;
     const { prefixCls } = useContext(FormContext); // 获取 Form context
 
     return (
@@ -38,7 +38,7 @@ const FormItemInput: FC<FormItemInputProps & FormItemInputMiscProps> = props => 
                 className={`${prefixCls}-helper-text`}
                 errors={errors}
                 warnings={warnings}
-                help={help}
+                helperText={helperText}
                 helpStatus={status}
             />
         </div>

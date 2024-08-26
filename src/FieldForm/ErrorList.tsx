@@ -29,15 +29,15 @@ function toErrorEntity(error: ReactNode, prefix: string, errorStatus?: ValidateS
     };
 }
 
-interface ErrorListProps {
-    help?: ReactNode; // 帮助信息
+export interface ErrorListProps {
+    helperText?: ReactNode; // 帮助信息
     helpStatus?: ValidateStatus; // 帮助状态
     errors?: ReactNode[]; // 错误信息
     warnings?: ReactNode[]; // 警告信息
     className?: string; // 自定义类名
 }
 
-const ErrorList: FC<ErrorListProps> = ({ help, helpStatus, errors = [], warnings = [], className }) => {
+const ErrorList: FC<ErrorListProps> = ({ helperText, helpStatus, errors = [], warnings = [], className }) => {
     const debounceErrors = useDebounce(errors); // 错误信息
     const debounceWarnings = useDebounce(warnings); // 警告信息
 
@@ -45,15 +45,15 @@ const ErrorList: FC<ErrorListProps> = ({ help, helpStatus, errors = [], warnings
      * 错误列表
      */
     const fullKeyList = useMemo<ErrorEntity[]>(() => {
-        if (help !== undefined && help !== null) {
-            return [toErrorEntity(help, 'help', helpStatus)];
+        if (helperText !== undefined && helperText !== null) {
+            return [toErrorEntity(helperText, 'help', helpStatus)];
         }
 
         return [
             ...debounceErrors.map((error, index) => toErrorEntity(error, 'error', 'error', index)),
             ...debounceWarnings.map((warning, index) => toErrorEntity(warning, 'warning', 'warning', index))
         ];
-    }, [help, helpStatus, debounceErrors, debounceWarnings]);
+    }, [helperText, helpStatus, debounceErrors, debounceWarnings]);
 
     return (
         <div className={className}>

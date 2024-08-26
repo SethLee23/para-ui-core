@@ -5,7 +5,6 @@
  */
 import React, {
     useContext,
-    useEffect,
     useRef,
     useMemo,
     ReactNode,
@@ -31,7 +30,7 @@ import useFrameState from '../hooks/useFrameState';
 import useItemRef from '../hooks/useItemRef';
 import { getFieldId, toArray } from '../util';
 import ItemHolder from './ItemHolder';
-import StatusProvider from './StatusProvider';
+import { getStatus } from '../util';
 
 type RenderChildren<Values = any> = (form: FormInstance<Values>) => ReactNode; // 渲染子元素
 type RcFieldProps<Values = any> = Omit<FieldProps<Values>, 'children'>; // rc-field-form 组件除 children 属性外的其他属性
@@ -103,11 +102,11 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
         name,
         label,
         disabled,
-        help
+        helperText,
+        hasFeedback,
+        validateStatus
     } = props;
-    // form name
-    const { prefixCls, name: formName, disabled: formDisabled } = useContext(FormContext);
-
+    const { name: formName, disabled: formDisabled } = useContext(FormContext);
     const mergedChildren = useChildren(children);
 
     const isRenderProps = typeof mergedChildren === 'function'; // 是否是函数
@@ -116,11 +115,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
     const { validateTrigger: contextValidateTrigger } = useContext(FieldContext); // 校验时机
     const mergedValidateTrigger = validateTrigger !== undefined ? validateTrigger : contextValidateTrigger; // 合并校验时机
 
-    const [hasName, setHasName] = React.useState<boolean>(false); // formItem 是否有 name
-
-    useEffect(() => {
-        setHasName(name !== undefined && name !== null);
-    }, [name]);
+    const hasName = !(name === undefined || name === null);
 
     /** === noStyle === */
     const listContext = useContext(ListContext);
@@ -139,7 +134,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
         // 销毁则将重置整个表单项
         setMeta(nextMeta.destroy ? genEmptyMeta() : nextMeta, true);
 
-        if (noStyle && help !== false && notifyParentMetaChange) {
+        if (noStyle && helperText !== false && notifyParentMetaChange) {
             let namePath = nextMeta.name;
 
             if (!nextMeta.destroy) {
@@ -194,14 +189,18 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
     }, [subFieldErrors, meta.errors, meta.warnings]);
     /** === 错误 end === */
 
-    const getItemRef = useItemRef();
+    /** === 校验状态 === */
+    const mergedValidateStatus = useMemo(
+        () => getStatus(meta.errors, meta.warnings, meta, '', !!hasFeedback, validateStatus),
+        [meta, hasFeedback, validateStatus]
+    );
 
     // 渲染布局
     const renderLayout = (
         baseChildren: ReactNode,
         fieldId?: string,
         isRequired?: boolean,
-        control?: Record<string, any>
+        control?: object
     ): ReactNode => {
         if (noStyle && !hidden) {
             return (
@@ -210,21 +209,11 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
                         cloneElement(child as ReactElement, {
                             ...control,
                             name,
-                            disabled: disabled ?? formDisabled
+                            disabled: disabled ?? formDisabled,
+                            error: !!(mergedValidateStatus === 'error' || mergedValidateStatus === 'warning')
                         })
                     )}
                 </>
-                // <StatusProvider
-                //     prefixCls={prefixCls}
-                //     hasFeedback={props.hasFeedback}
-                //     validateStatus={props.validateStatus}
-                //     meta={meta}
-                //     errors={mergedErrors}
-                //     warnings={mergedWarnings}
-                //     noStyle
-                // >
-
-                // </StatusProvider>
             );
         }
 
@@ -235,6 +224,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
                 required={required ?? isRequired}
                 errors={mergedErrors}
                 warnings={mergedWarnings}
+                status={mergedValidateStatus}
                 meta={meta}
                 onSubItemMetaChange={onSubItemMetaChange}
             >
@@ -242,7 +232,8 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
                     cloneElement(child as ReactElement, {
                         ...control,
                         name,
-                        disabled: disabled ?? formDisabled
+                        disabled: disabled ?? formDisabled,
+                        error: !!(mergedValidateStatus === 'error' || mergedValidateStatus === 'warning')
                     })
                 )}
             </ItemHolder>
@@ -263,33 +254,25 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
         variables = { ...variables, ...messageVariables };
     }
 
-    // const variables = useRef<Record<string, string>>({}); // 错误信息变量
-
-    // useEffect(() => {
-    //     // TODO: 优化
-    //     if (typeof label === 'string') {
-    //         variables.current.label = label;
-    //     } else if (name) {
-    //         variables.current.label = String(name);
-    //     }
-    //     if (messageVariables) {
-    //         variables.current = { ...variables.current, ...messageVariables };
-    //     }
-    // }, [label, name, messageVariables]);
-
+    const getItemRef = useItemRef();
     const getChildNode = ({ control, fieldId, isRequired, mergedName }: Record<string, any>) => {
         if (!isValidElement(mergedChildren)) return null;
 
-        const childProps = { ...mergedChildren.props, ...control };
+        const childProps = {
+            ...mergedChildren.props,
+            ...control,
+            disabled: disabled ?? formDisabled,
+            error: !!(mergedValidateStatus === 'error' || mergedValidateStatus === 'warning')
+        };
 
         if (!childProps.fieldId) {
-            childProps.fieldId = fieldId;
+            childProps['data-field-id'] = fieldId;
         }
 
-        if (help || mergedErrors.length > 0 || mergedWarnings.length > 0) {
+        if (helperText || mergedErrors.length > 0 || mergedWarnings.length > 0) {
             const describedbyArr = [];
 
-            if (help || mergedErrors.length > 0) {
+            if (helperText || mergedErrors.length > 0) {
                 describedbyArr.push(`${fieldId}_help`);
             }
 

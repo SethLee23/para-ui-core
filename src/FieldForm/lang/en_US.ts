@@ -1,14 +1,14 @@
 const typeTemplate = "'${name}' is not a valid ${type}";
 
 export const defaultValidateMessages = {
-    default: "Validation error on field '${name}'",
-    required: "'${name}' is required",
-    enum: "'${name}' must be one of [${enum}]",
-    whitespace: "'${name}' cannot be empty",
+    default: 'Field validation error for ${label}',
+    required: '${label} is required',
+    enum: '${label} must be one of [${enum}]',
+    whitespace: '${label} cannot be a blank character',
     date: {
-        format: "'${name}' is invalid for format date",
-        parse: "'${name}' could not be parsed as date",
-        invalid: "'${name}' is invalid date"
+        format: '${label} date format is invalid',
+        parse: '${label} cannot be converted to a date',
+        invalid: '${label} is an invalid date'
     },
     types: {
         string: typeTemplate,
@@ -26,25 +26,25 @@ export const defaultValidateMessages = {
         hex: typeTemplate
     },
     string: {
-        len: "'${name}' must be exactly ${len} characters",
-        min: "'${name}' must be at least ${min} characters",
-        max: "'${name}' cannot be longer than ${max} characters",
-        range: "'${name}' must be between ${min} and ${max} characters"
+        len: '${label} must be ${len} characters',
+        min: '${label} must be at least ${min} characters',
+        max: '${label} must be up to ${max} characters',
+        range: '${label} must be between ${min}-${max} characters'
     },
     number: {
-        len: "'${name}' must equal ${len}",
-        min: "'${name}' cannot be less than ${min}",
-        max: "'${name}' cannot be greater than ${max}",
-        range: "'${name}' must be between ${min} and ${max}"
+        len: '${label} must be equal to ${len}',
+        min: '${label} must be minimum ${min}',
+        max: '${label} must be maximum ${max}',
+        range: '${label} must be between ${min}-${max}'
     },
     array: {
-        len: "'${name}' must be exactly ${len} in length",
-        min: "'${name}' cannot be less than ${min} in length",
-        max: "'${name}' cannot be greater than ${max} in length",
-        range: "'${name}' must be between ${min} and ${max} in length"
+        len: 'Must be ${len} ${label}',
+        min: 'At least ${min} ${label}',
+        max: 'At most ${max} ${label}',
+        range: 'The amount of ${label} must be between ${min}-${max}'
     },
     pattern: {
-        mismatch: "'${name}' does not match pattern ${pattern}"
+        mismatch: '${label} does not match the pattern ${pattern}'
     }
 };
 

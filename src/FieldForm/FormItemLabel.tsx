@@ -46,7 +46,7 @@ const FormItemLabel: FC<FormItemLabelProps> = ({
     const mergedLabelAlign: FormLabelAlign | undefined = labelAlign || formLabelAlign; // 标签对齐方式
     const mergedLabelWidth: number | string = labelWidth || formLabelWidth || 0; // 标签宽度
     const { language, locale } = useContext(GlobalContext); // 语言
-    const intl = useFormatMessage('FieldForm', localeJson);
+    const intl = useFormatMessage('FieldForm', localeJson); // 多语言
 
     /**
      * 标签内容

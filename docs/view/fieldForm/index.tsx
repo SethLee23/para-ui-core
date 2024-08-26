@@ -6,15 +6,11 @@ import TextField from 'src/TextField';
 import SingleBox from 'src/SingleBox';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import {
-    basicForm,
-    formMethod,
-    layoutForm,
-    multipleLayout,
-    disableForm,
-    labelWrapFrom,
-    warningOnlyFrom
-} from './codeString';
+import basicForm from './demo/basicForm';
+import { formMethod, watchForm } from './codeString';
+import { layoutForm, multipleLayout, labelWrapFrom } from './demo/layoutForm';
+import disableForm from './demo/disableForm';
+import { warningOnlyFrom, validateTriggerForm, validateOnlyForm } from './demo/validateForm';
 import apiData from './api';
 
 import './index.scss';
@@ -89,6 +85,38 @@ const ParaFieldForm: FunctionComponent = () => {
                 code={warningOnlyFrom}
                 title={'非阻塞校验'}
                 description={'rule 添加 warningOnly 后校验不再阻塞表单提交。'}
+                components={{ FieldForm, Button, TextField, SingleBox }}
+            >
+                <div className="para-form-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={watchForm}
+                title={'字段监听 Hooks'}
+                description={'useWatch 允许你监听字段变化，同时仅当该字段变化时重新渲染。'}
+                components={{ FieldForm, Button, TextField, SingleBox }}
+            >
+                <div className="para-form-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={validateTriggerForm}
+                title={'校验时机'}
+                description={
+                    '对于有异步校验的场景，过于频繁的校验会导致后端压力。可以通过 validateTrigger 改变校验时机，或者 validateDebounce 改变校验频率，或者 validateFirst 设置校验短路。'
+                }
+                components={{ FieldForm, Button, TextField, SingleBox }}
+            >
+                <div className="para-form-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={validateOnlyForm}
+                title={'仅校验'}
+                description={'通过 validateFields 的 validateOnly 可以动态调整提交按钮的 disabled 状态。'}
                 components={{ FieldForm, Button, TextField, SingleBox }}
             >
                 <div className="para-form-demo-context">

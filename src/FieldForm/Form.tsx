@@ -19,7 +19,7 @@ import React, {
     useImperativeHandle
 } from 'react';
 import classNames from 'classnames';
-import RcFieldForm from 'rc-field-form';
+import RcFieldForm, { useWatch } from 'rc-field-form';
 import type { FormProps as RcFormProps } from 'rc-field-form/lib/Form';
 import type { FormRef, ValidateErrorEntity } from 'rc-field-form/lib/interface';
 import { $prefixCls } from '../GlobalContext/constant';
@@ -74,7 +74,7 @@ const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) 
     ); // 校验信息
 
     const [wrapForm] = useForm(form);
-    const { __INTERNAL__ } = wrapForm as any; // TODO:
+    const { __INTERNAL__ } = wrapForm as any; // TODO
     __INTERNAL__.name = name;
 
     const nativeElementRef = useRef<FormRef>(null); // 表单ref
@@ -162,6 +162,6 @@ const FieldForm = forwardRef<FormRef, FormProps>(InternalForm) as (<Values = any
 ) => ReactElement) &
     Pick<FC, 'displayName'>;
 
-export { useForm, type FormInstance };
+export { useForm, useWatch, type FormInstance };
 
 export default FieldForm;
