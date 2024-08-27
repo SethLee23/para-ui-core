@@ -97,42 +97,47 @@ import Select from '@para-ui/core/Select';
 import Button from '@para-ui/core/Button';
 
 type Currency = 'rmb' | 'dollar';
-const PriceInput = props => {
+const PriceInput = (props: any) => {
     const { id, value = {}, onChange } = props;
-    // const [number, setNumber] = React.useState(0);
-//     const [currency, setCurrency] = React.useState<Currency>('rmb');
+    const [number, setNumber] = React.useState<number>(0);
+    const [currency, setCurrency] = React.useState<Currency>('rmb');
 
-    // const triggerChange = (changedValue: { number?: number; currency?: Currency }) => {
-    //     onChange?.({ number, currency, ...value, ...changedValue });
-    // };
+    const triggerChange = (changedValue: { number?: number; currency?: Currency }) => {
+        onChange?.({ number, currency, ...value, ...changedValue });
+    };
 
-    // const onNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    //     const newNumber = e.target.value || '0',;
-     
-    //     setNumber(newNumber);
-    //     triggerChange({ number: newNumber });
-    // };
-    console.log(onChange, "onChange")
+    const onNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const newNumber = parseInt(e.target.value || '0', 10);
+        if (Number.isNaN(number)) {
+            return;
+        }
+        if (!('number' in value)) {
+            setNumber(newNumber);
+        }
+        triggerChange({ number: newNumber });
+    };
 
-//     const onCurrencyChange = (newCurrency: Currency) => {
-//         setCurrency(newCurrency);
-//         triggerChange({ currency: newCurrency });
-//     };
+    const onCurrencyChange = (newCurrency: Currency) => {
+        if (!('currency' in value)) {
+            setCurrency(newCurrency);
+        }
+        triggerChange({ currency: newCurrency });
+    };
 
     return (
         <span id={id}>
             <TextField
                 value={value.number || number}
-                // onChange={onNumberChange}
+                onChange={onNumberChange}
                 style={{ width: 100 }}
             />
             <Select
-                // value={value.currency || currency}
+                value={value.currency || currency}
                 style={{ width: 80, margin: '0 8px' }}
-                // onChange={onCurrencyChange}
+                onChange={onCurrencyChange}
                 list={[
                     { label: 'RMB', value: 'rmb' },
-                    { label: 'Dollar', value: 'dollar' },
+                    { label: 'Dollar', value: 'dollar' }
                 ]}
             />
         </span>
@@ -143,12 +148,12 @@ const onFinish = (values: any) => {
     console.log('Received values from form: ', values);
 };
 
-// const checkPrice = (_: any, value: { number: number }) => {
-//     if (value.number > 0) {
-//         return Promise.resolve();
-//     }
-//     return Promise.reject(new Error('Price must be greater than zero!'));
-// };
+const checkPrice = (_: any, value: { number: number }) => {
+    if (value.number > 0) {
+        return Promise.resolve();
+    }
+    return Promise.reject(new Error('Price must be greater than zero!'));
+};
 
 return (
     <FieldForm
@@ -164,7 +169,7 @@ return (
         <FieldForm.Item
             name="price"
             label="Price"
-            // rules={[{ validator: checkPrice }]}
+            rules={[{ validator: checkPrice }]}
         >
             <PriceInput />
         </FieldForm.Item>
