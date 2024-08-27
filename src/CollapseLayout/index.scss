@@ -186,8 +186,10 @@
       }
     }
 
-    & > .collapse-layout-display-shadow {
-      @include animation-collapse-layout(margin-right);
+    & > .collapse-layout-display {
+      & > .collapse-layout-display-shadow {
+        @include animation-collapse-layout(margin-right);
+      }
     }
   }
 
@@ -204,8 +206,10 @@
       }
     }
 
-    & > .collapse-layout-display-shadow {
-      @include animation-collapse-layout(margin-left);
+    & > .collapse-layout-display {
+      & > .collapse-layout-display-shadow {
+        @include animation-collapse-layout(margin-left);
+      }
     }
   }
 
@@ -218,8 +222,10 @@
       position: relative;
     }
 
-    & > .collapse-layout-display-shadow {
-      height: 100%;
+    & > .collapse-layout-display {
+      & > .collapse-layout-display-shadow {
+        height: 100%;
+      }
     }
 
     & > .collapse-layout-display,
@@ -269,8 +275,10 @@
       }
     }
 
-    & > .collapse-layout-display-shadow {
-      transition-property: margin-top;
+    & > .collapse-layout-display {
+      & > .collapse-layout-display-shadow {
+        transition-property: margin-top;
+      }
     }
   }
 
@@ -293,8 +301,10 @@
       }
     }
 
-    & > .collapse-layout-display-shadow {
-      @include animation-collapse-layout(margin-bottom);
+    & > .collapse-layout-display {
+      & > .collapse-layout-display-shadow {
+        @include animation-collapse-layout(margin-bottom);
+      }
     }
   }
 
@@ -311,8 +321,10 @@
       @include animation-collapse-layout(height);
     }
 
-    & > .collapse-layout-display-shadow {
-      width: 100%;
+    & > .collapse-layout-display {
+      & > .collapse-layout-display-shadow {
+        width: 100%;
+      }
     }
 
     & > .collapse-layout-click {
