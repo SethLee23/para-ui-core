@@ -13,6 +13,8 @@ interface FormItemInputMiscProps {
     children: ReactNode; // 子元素
     errors: ReactNode[]; // 错误信息
     warnings: ReactNode[]; // 警告信息
+    marginBottom?: number | null;
+    onErrorVisibleChanged?: (visible: boolean) => void;
 }
 
 export interface FormItemInputProps {
@@ -22,7 +24,7 @@ export interface FormItemInputProps {
 }
 
 const FormItemInput: FC<FormItemInputProps & FormItemInputMiscProps> = props => {
-    const { fieldId, children, errors, warnings, status, helperText } = props;
+    const { fieldId, children, errors, warnings, status, helperText, marginBottom, onErrorVisibleChanged } = props;
     const { prefixCls } = useContext(FormContext); // 获取 Form context
 
     return (
@@ -30,18 +32,23 @@ const FormItemInput: FC<FormItemInputProps & FormItemInputMiscProps> = props => 
             className={classNames(`${prefixCls}-content`, {
                 [`${prefixCls}-content__${fieldId}`]: fieldId
             })}
+            style={{ marginBottom: marginBottom !== null ? `${marginBottom}px` : 20 }}
         >
             <div className={`${prefixCls}-control-input`}>
                 <div className={`${prefixCls}-control-input-content`}>{children}</div>
             </div>
             <div className={`${prefixCls}-helper-text`}>
-                {errors.length || warnings.length ? (
-                    <ErrorList
-                        errors={errors}
-                        warnings={warnings}
-                        helperText={helperText}
-                        helpStatus={status}
-                    />
+                {marginBottom !== null || errors.length || warnings.length ? (
+                    <>
+                        <ErrorList
+                            errors={errors}
+                            warnings={warnings}
+                            helperText={helperText}
+                            helpStatus={status}
+                            onVisibleChanged={onErrorVisibleChanged}
+                        />
+                        {!!marginBottom && <div style={{ width: 0, height: marginBottom }} />}
+                    </>
                 ) : null}
             </div>
         </div>

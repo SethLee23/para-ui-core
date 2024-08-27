@@ -33,6 +33,7 @@ export interface ErrorListProps {
     helpStatus?: ValidateStatus; // 帮助状态
     errors?: ReactNode[]; // 错误信息
     warnings?: ReactNode[]; // 警告信息
+    onVisibleChanged?: (visible: boolean) => void;
 }
 
 const ErrorList: FC<ErrorListProps> = ({ helperText, helpStatus, errors = [], warnings = [] }: ErrorListProps) => {

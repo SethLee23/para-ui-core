@@ -63,7 +63,7 @@
     }
 
     &-helper-text {
-        min-height: 20px;
+        line-height: 20px;
 
         .is-warning > .#{$prefixCls}-helper-text.#{$prefixCls}-helper-text-error{
             color: $NF1;

@@ -7,11 +7,12 @@ import SingleBox from 'src/SingleBox';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import basicForm from './demo/basicForm';
-import { formMethod, watchForm } from './codeString';
+import { formMethod, watchForm, nestMessages } from './codeString';
 import { layoutForm, multipleLayout, labelWrapFrom } from './demo/layoutForm';
 import disableForm from './demo/disableForm';
 import { warningOnlyFrom, validateTriggerForm, validateOnlyForm } from './demo/validateForm';
 import { dynamicForm, dynamicFormNestItem, dynamicFormComplex } from './demo/dynamicForm';
+import { complexForm, customizedFormControls } from './demo/complexForm';
 import apiData from './api';
 
 import './index.scss';
@@ -154,6 +155,86 @@ const ParaFieldForm: FunctionComponent = () => {
                     <FieldForm />
                 </div>
             </CodeBox>
+            <CodeBox
+                code={nestMessages}
+                title={'嵌套结构与校验信息'}
+                description={'name 属性支持嵌套数据结构。通过 validateMessages 或 message 自定义校验信息模板。'}
+                components={{ FieldForm, Button, TextField, SingleBox }}
+            >
+                <div className="para-form-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={complexForm}
+                title={'复杂一点的控件'}
+                description={
+                    <div>
+                        这里演示 Form.Item 内有多个元素的使用方式。 {`<Form.Item name="field" />`}
+                        只会对它的直接子元素绑定表单功能，例如直接包裹了
+                        Input/Select。如果控件前后还有一些文案或样式装点，或者一个表单项内有多个控件，你可以使用内嵌的
+                        Form.Item 完成。你可以给 Form.Item 自定义 style 进行内联布局，或者添加 noStyle
+                        作为纯粹的无样式绑定组件。
+                        <ul style={{ margin: '10px 0', padding: '20px', backgroundColor: '#f5f5f5' }}>
+                            <li>{`<Form.Item label="Field" name="field">`}</li>
+                            <li style={{ marginLeft: '20px' }}>{`<Input />`}</li>
+                            <li>{`</Form.Item>`}</li>
+                            <li>{`<Form.Item label="Field">`}</li>
+                            <li
+                                style={{ marginLeft: '20px' }}
+                            >{`<Form.Item name="field" noStyle><Input /></Form.Item> // 直接包裹才会绑定表单`}</li>
+                            <li style={{ marginLeft: '20px' }}>{`<span>description</span>`}</li>
+                            <li>{`</Form.Item>`}</li>
+                        </ul>
+                        这里展示了三种典型场景：
+                        <ul>
+                            <li>
+                                Username：输入框后面有描述文案或其他组件，在 Form.Item 内使用
+                                {`<Form.Item name="field" noStyle />`} 去绑定对应子控件。
+                            </li>
+                            <li>
+                                Address：有两个控件，在 Form.Item 内使用两个
+                                {`<Form.Item name="field" noStyle />`}
+                                分别绑定对应控件。{' '}
+                            </li>
+                            <li>
+                                BirthDate：有两个内联控件，错误信息展示各自控件下，使用两个
+                                {`<Form.Item name="field" />`}
+                                分别绑定对应控件，并修改 style 使其内联布局。
+                            </li>
+                        </ul>
+                        <p>
+                            注意，在 label 对应的 Form.Item 上不要在指定 name 属性，这个 Item 只作为布局作用。
+                            更复杂的封装复用方式可以参考下面的 自定义表单控件 演示。
+                        </p>
+                    </div>
+                }
+                components={{ FieldForm, Button, TextField, SingleBox }}
+            >
+                <div className="para-form-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={customizedFormControls}
+                title={'自定义表单控件'}
+                description={
+                    <div>
+                        自定义或第三方的表单控件，也可以与 Form 组件一起使用。只要该组件遵循以下的约定：
+                        <ul>
+                            <li>提供受控属性 value 或其它与 valuePropName 的值同名的属性。</li>
+                            <li>提供 onChange 事件或 trigger 的值同名的事件。</li>
+                            {/* <li>转发 ref 或者传递 id 属性到 dom 以支持 scrollToField 方法。</li> */}
+                        </ul>
+                    </div>
+                }
+                components={{ FieldForm, Button, TextField, SingleBox }}
+            >
+                <div className="para-form-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+
             <APITable
                 data={apiData}
                 subTitle={'FieldFormProps'}

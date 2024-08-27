@@ -3,9 +3,11 @@
  * @date 2024/08/20
  * @description 表单项容器
  */
-import React, { ReactNode, useContext, useMemo } from 'react';
+import React, { ReactNode, useContext, useMemo, useRef, useState } from 'react';
 import classNames from 'classnames';
 import type { Meta } from 'rc-field-form/lib/interface';
+import isVisible from 'rc-util/lib/Dom/isVisible';
+import useLayoutEffect from 'rc-util/lib/hooks/useLayoutEffect';
 import type { ReportMetaChange } from '../context';
 import { FormContext, NoStyleItemContext } from '../context';
 import type { FormItemProps } from './index';
@@ -45,6 +47,25 @@ function ItemHolder(props: ItemHolderProps) {
     const { prefixCls, layout: formLayout } = useContext(FormContext);
     const formItemLayout = useMemo(() => layout ?? formLayout, [layout, formLayout]);
 
+    const itemRef = useRef<HTMLDivElement>(null);
+    const hasHelp = helperText !== undefined && helperText !== null;
+    const hasError = !!(hasHelp || errors.length || warnings.length);
+    const isOnScreen = !!itemRef.current && isVisible(itemRef.current);
+    const [marginBottom, setMarginBottom] = useState<number | null>(null);
+
+    useLayoutEffect(() => {
+        if (hasError && itemRef.current) {
+            const itemStyle = getComputedStyle(itemRef.current);
+            setMarginBottom(parseInt(itemStyle.marginBottom, 10));
+        }
+    }, [hasError, isOnScreen]);
+
+    const onErrorVisibleChanged = (nextVisible: boolean) => {
+        if (!nextVisible) {
+            setMarginBottom(null);
+        }
+    };
+
     return (
         <div
             className={classNames(className, `${prefixCls}-item`, {
@@ -79,6 +100,8 @@ function ItemHolder(props: ItemHolderProps) {
                 warnings={warnings}
                 status={status}
                 helperText={helperText}
+                marginBottom={marginBottom}
+                onErrorVisibleChanged={onErrorVisibleChanged}
             >
                 <NoStyleItemContext.Provider value={onSubItemMetaChange}>{children}</NoStyleItemContext.Provider>
             </FormItemInput>
