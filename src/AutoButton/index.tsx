@@ -64,7 +64,7 @@ export const AutoButton: FunctionComponent<AutoButtonProps> = (props: AutoButton
         moreProps,
         morePlacement = 'bottomLeft',
         moreMaxWidth = '500px',
-        trigger = ['click']
+        trigger = ['hover']
     } = props;
     const intl = useFormatMessage('AutoButton', localeJson);
     const [morePos, setMorePos] = useState<number | null>(null); // 超出在原始位置
