@@ -74,6 +74,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
     const [expandableRow, setExpandableRow] = useState<ExpandableRow>({}); // 当前哪行展开表格嵌套
     const [showMoreBtn, setShowMoreBtn] = useState<boolean>(true); // 加载更多
     const [disabledExpandJson, setDisabledExpand] = useState<{ [name: string]: boolean }>({}); // 禁用加减部分嵌套
+    const [dragBol, setDragBol] = useState<boolean>(false);
     const intl = useFormatMessage('Table', localeJson);
 
     // 默认是否展开所有
@@ -536,7 +537,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                                     <Button.IconButton
                                         className={'drag-row-btn'}
                                         variant={'text'}
-                                        toolTipTitle={intl({id: 'dragSort'})}
+                                        toolTipTitle={!dragBol && intl({id: 'dragSort'})}
                                         TooltipProps={{
                                             placement: 'bottom-end',
                                             arrow: false
@@ -551,7 +552,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                 </TableCell>
             );
         }
-    }, [operate, align, showColumns, posFixed, fixedColumn, dragRow]);
+    }, [operate, align, showColumns, posFixed, fixedColumn, dragRow, onDragRow, dragBol]);
 
     // 嵌套表格useCallback
     const TableExpandableContentUseCallback = useCallback((row: any) => {
@@ -659,7 +660,10 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         onClickRow,
         rowClassMapping,
         tipMaxWidth,
-        lineHeight
+        lineHeight,
+        dragRow,
+        onDragRow,
+        dragBol
     ]);
 
     // 内容memo
@@ -701,7 +705,10 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         onClickRow,
         rowClassMapping,
         tipMaxWidth,
-        lineHeight
+        lineHeight,
+        dragRow,
+        onDragRow,
+        dragBol
     ]);
 
     // 处理内容
@@ -723,13 +730,22 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         return arr;
     }
 
+    const onChoose = () => {
+        setDragBol(true);
+    }
+
+    const onDragRowCom = (evt: any) => {
+        setDragBol(false);
+        onDragRow && onDragRow(evt);
+    }
 
     return <TableBodyElement
         className={handClass()}
         drag={dragRow}
         handle={'.drag-row-btn'}
         list={handleRowData()}
-        onDrag={onDragRow}
+        onDrag={onDragRowCom}
+        onChoose={onChoose}
     >{handContent()}</TableBodyElement>;
 };
 

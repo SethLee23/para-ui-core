@@ -8,6 +8,10 @@
 
 .#{$prefixCls}-auto-button-dropdown {
   .auto-button-dropdown-content {
+    border-radius: $radius;
+    overflow: hidden;
+    padding: 4px 0;
+
     .item-btn {
       height: 30px;
       line-height: 30px;

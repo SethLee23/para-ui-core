@@ -15,12 +15,13 @@ export interface TableBodyElementProps {
     handle?: any;
     drag?: boolean;
     onDrag?: any;
+    onChoose?: any;
 
     [name: string]: any;
 }
 
 export const TableBodyElement: FunctionComponent<TableBodyElementProps> = (props: TableBodyElementProps) => {
-    const {className, style, children, drag, handle, onDrag, list, ...otherProps} = props;
+    const {className, style, children, drag, handle, onDrag, onChoose, list, ...otherProps} = props;
 
     const handClass = () => {
         let str: string = 'table-body-element';
@@ -40,6 +41,7 @@ export const TableBodyElement: FunctionComponent<TableBodyElementProps> = (props
                 setList={() => {
                 }}
                 onEnd={onDrag}
+                onChoose={onChoose}
                 tag={'tbody'}
             >{children}</ReactSortable>
         )

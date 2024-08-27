@@ -64,7 +64,7 @@ export const AutoButton: FunctionComponent<AutoButtonProps> = (props: AutoButton
         moreProps,
         morePlacement = 'bottomLeft',
         moreMaxWidth = '500px',
-        trigger = ['hover']
+        trigger = ['click']
     } = props;
     const intl = useFormatMessage('AutoButton', localeJson);
     const [morePos, setMorePos] = useState<number | null>(null); // 超出在原始位置
@@ -189,12 +189,12 @@ export const AutoButton: FunctionComponent<AutoButtonProps> = (props: AutoButton
         } = (moreProps || {})
         let Dom = <Button variant={"outlined"} startIcon={icon} className="auto-button-more">{children}</Button>;
         if (buttonType === 'icon') {
-            Dom = <Button
+            Dom = <Button.IconButton
                 variant={"outlined"}
                 className="auto-button-more"
             >
                 {icon}
-            </Button>
+            </Button.IconButton>
         }
         return (
             <Dropdown
