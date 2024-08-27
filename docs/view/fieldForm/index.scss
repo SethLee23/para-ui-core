@@ -1,0 +1,16 @@
+.code-box-demo {
+    .dynamic_form_nest-item {
+        display: flex;
+    }
+    
+    .dynamic_form_complex-item {
+        margin-bottom: 20px;
+        padding: 20px;
+        border: 1px solid #eee;
+    }
+    
+    .dynamic_form_complex-sub-item {
+        display: flex;
+        margin-bottom: 20px;
+    }
+}

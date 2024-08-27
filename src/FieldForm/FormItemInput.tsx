@@ -34,13 +34,16 @@ const FormItemInput: FC<FormItemInputProps & FormItemInputMiscProps> = props => 
             <div className={`${prefixCls}-control-input`}>
                 <div className={`${prefixCls}-control-input-content`}>{children}</div>
             </div>
-            <ErrorList
-                className={`${prefixCls}-helper-text`}
-                errors={errors}
-                warnings={warnings}
-                helperText={helperText}
-                helpStatus={status}
-            />
+            <div className={`${prefixCls}-helper-text`}>
+                {errors.length || warnings.length ? (
+                    <ErrorList
+                        errors={errors}
+                        warnings={warnings}
+                        helperText={helperText}
+                        helpStatus={status}
+                    />
+                ) : null}
+            </div>
         </div>
     );
 };

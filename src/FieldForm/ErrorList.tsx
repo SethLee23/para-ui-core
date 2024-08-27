@@ -6,7 +6,6 @@
 import React, { FC, ReactNode, useMemo } from 'react';
 import HelperText from '../HelperText';
 import type { ValidateStatus } from './FieldFormItem';
-import useDebounce from './hooks/useDebounce';
 
 interface ErrorEntity {
     error: ReactNode; // 错误信息
@@ -34,31 +33,24 @@ export interface ErrorListProps {
     helpStatus?: ValidateStatus; // 帮助状态
     errors?: ReactNode[]; // 错误信息
     warnings?: ReactNode[]; // 警告信息
-    className?: string; // 自定义类名
 }
 
-const ErrorList: FC<ErrorListProps> = ({ helperText, helpStatus, errors = [], warnings = [], className }) => {
-    const debounceErrors = useDebounce(errors); // 错误信息
-    const debounceWarnings = useDebounce(warnings); // 警告信息
-
-    /**
-     * 错误列表
-     */
-    const fullKeyList = useMemo<ErrorEntity[]>(() => {
+const ErrorList: FC<ErrorListProps> = ({ helperText, helpStatus, errors = [], warnings = [] }: ErrorListProps) => {
+    const list = useMemo(() => {
         if (helperText !== undefined && helperText !== null) {
             return [toErrorEntity(helperText, 'help', helpStatus)];
         }
 
         return [
-            ...debounceErrors.map((error, index) => toErrorEntity(error, 'error', 'error', index)),
-            ...debounceWarnings.map((warning, index) => toErrorEntity(warning, 'warning', 'warning', index))
+            ...errors.map((error, index) => toErrorEntity(error, 'error', 'error', index)),
+            ...warnings.map((warning, index) => toErrorEntity(warning, 'warning', 'warning', index))
         ];
-    }, [helperText, helpStatus, debounceErrors, debounceWarnings]);
+    }, [helperText, errors, warnings, helpStatus]);
 
     return (
-        <div className={className}>
-            {Array.isArray(fullKeyList) && fullKeyList.length
-                ? fullKeyList.map(entity => (
+        <>
+            {Array.isArray(list) && list.length
+                ? list.map(entity => (
                       <div
                           key={entity.key}
                           className={`is-${entity.errorStatus}`}
@@ -70,7 +62,7 @@ const ErrorList: FC<ErrorListProps> = ({ helperText, helpStatus, errors = [], wa
                       </div>
                   ))
                 : null}
-        </div>
+        </>
     );
 };
 

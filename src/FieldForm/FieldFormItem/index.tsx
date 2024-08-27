@@ -30,7 +30,7 @@ import useFrameState from '../hooks/useFrameState';
 import useItemRef from '../hooks/useItemRef';
 import { getFieldId, toArray } from '../util';
 import ItemHolder from './ItemHolder';
-import { getStatus } from '../util';
+import { getStatus, isReactComponent } from '../util';
 
 type RenderChildren<Values = any> = (form: FormInstance<Values>) => ReactNode; // 渲染子元素
 type RcFieldProps<Values = any> = Omit<FieldProps<Values>, 'children'>; // rc-field-form 组件除 children 属性外的其他属性
@@ -205,18 +205,20 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
         if (noStyle && !hidden) {
             return (
                 <>
-                    {Children.map(baseChildren, child =>
-                        cloneElement(child as ReactElement, {
-                            ...control,
-                            name,
-                            disabled: disabled ?? formDisabled,
-                            error: !!(mergedValidateStatus === 'error' || mergedValidateStatus === 'warning')
-                        })
-                    )}
+                    {Children.map(baseChildren, child => {
+                        if (isReactComponent(child as ReactElement)) {
+                            return cloneElement(child as ReactElement, {
+                                ...control,
+                                name,
+                                disabled: disabled ?? formDisabled,
+                                error: !!(mergedValidateStatus === 'error' || mergedValidateStatus === 'warning')
+                            });
+                        }
+                        return child;
+                    })}
                 </>
             );
         }
-
         return (
             <ItemHolder
                 {...props}
@@ -228,14 +230,17 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
                 meta={meta}
                 onSubItemMetaChange={onSubItemMetaChange}
             >
-                {Children.map(baseChildren, child =>
-                    cloneElement(child as ReactElement, {
-                        ...control,
-                        name,
-                        disabled: disabled ?? formDisabled,
-                        error: !!(mergedValidateStatus === 'error' || mergedValidateStatus === 'warning')
-                    })
-                )}
+                {Children.map(baseChildren, child => {
+                    if (isReactComponent(child as ReactElement)) {
+                        return cloneElement(child as ReactElement, {
+                            ...control,
+                            name,
+                            disabled: disabled ?? formDisabled,
+                            error: !!(mergedValidateStatus === 'error' || mergedValidateStatus === 'warning')
+                        });
+                    }
+                    return child;
+                })}
             </ItemHolder>
         );
     };
@@ -307,7 +312,6 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
             childProps['aria-invalid'],
             childProps['aria-describedby']
         ];
-
         return (
             <MemoInput
                 control={control}

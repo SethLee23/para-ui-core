@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import React, { ReactNode, isValidElement } from 'react';
 import type { Meta } from 'rc-field-form/lib/interface';
 import type { InternalNamePath } from './interface';
 import type { ValidateStatus } from './FieldFormItem';
@@ -63,4 +63,14 @@ export function getStatus<DefaultValue>(
         status = 'success';
     }
     return status;
+}
+
+// 判断是否为 React 组件
+export function isReactComponent(element: React.ReactElement): boolean {
+    return isValidElement(element) && (typeof element.type === 'function' || typeof element.type === 'object');
+}
+
+// 判断是否为 DOM 元素
+export function isDOMElement(element: React.ReactElement): boolean {
+    return isValidElement(element) && typeof element.type === 'string';
 }

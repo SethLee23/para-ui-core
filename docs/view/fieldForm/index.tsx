@@ -11,6 +11,7 @@ import { formMethod, watchForm } from './codeString';
 import { layoutForm, multipleLayout, labelWrapFrom } from './demo/layoutForm';
 import disableForm from './demo/disableForm';
 import { warningOnlyFrom, validateTriggerForm, validateOnlyForm } from './demo/validateForm';
+import { dynamicForm, dynamicFormNestItem, dynamicFormComplex } from './demo/dynamicForm';
 import apiData from './api';
 
 import './index.scss';
@@ -117,6 +118,36 @@ const ParaFieldForm: FunctionComponent = () => {
                 code={validateOnlyForm}
                 title={'仅校验'}
                 description={'通过 validateFields 的 validateOnly 可以动态调整提交按钮的 disabled 状态。'}
+                components={{ FieldForm, Button, TextField, SingleBox }}
+            >
+                <div className="para-form-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={dynamicForm}
+                title={'动态增减表单项'}
+                description={'动态增加、减少表单项。add 方法参数可用于设置初始值。'}
+                components={{ FieldForm, Button, TextField, SingleBox }}
+            >
+                <div className="para-form-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={dynamicFormNestItem}
+                title={'动态增减嵌套字段'}
+                description={'嵌套表单字段需要对 field 进行拓展，将 field.name 应用于控制字段。'}
+                components={{ FieldForm, Button, TextField, SingleBox }}
+            >
+                <div className="para-form-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={dynamicFormComplex}
+                title={'复杂的动态增减表单项'}
+                description={'多个 Form.List 嵌套的使用场景。'}
                 components={{ FieldForm, Button, TextField, SingleBox }}
             >
                 <div className="para-form-demo-context">
