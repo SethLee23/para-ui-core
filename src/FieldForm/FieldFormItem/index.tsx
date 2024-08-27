@@ -211,7 +211,8 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
                                 ...control,
                                 name,
                                 disabled: disabled ?? formDisabled,
-                                error: !!(mergedValidateStatus === 'error' || mergedValidateStatus === 'warning')
+                                error: !!(mergedValidateStatus === 'error' || mergedValidateStatus === 'warning'),
+                                ...(child as ReactElement).props
                             });
                         }
                         return child;
@@ -236,7 +237,8 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
                             ...control,
                             name,
                             disabled: disabled ?? formDisabled,
-                            error: !!(mergedValidateStatus === 'error' || mergedValidateStatus === 'warning')
+                            error: !!(mergedValidateStatus === 'error' || mergedValidateStatus === 'warning'),
+                            ...(child as ReactElement).props
                         });
                     }
                     return child;
