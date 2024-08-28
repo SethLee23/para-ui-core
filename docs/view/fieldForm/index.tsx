@@ -1,32 +1,112 @@
 import React, { FunctionComponent } from 'react';
 import CodeBox from '../../components/codeBox';
+import dayjs from 'dayjs';
 import FieldForm from 'src/FieldForm';
+import type { FormInstance } from 'src/FieldForm';
 import Button from 'src/Button';
+import Checkbox from 'src/Checkbox';
 import TextField from 'src/TextField';
 import Select from 'src/Select';
+import CheckboxGroup, { CheckboxListProps } from 'src/CheckboxGroup';
+import RadioGroup from 'src/RadioGroup';
+import TextEditor from 'src/TextEditor';
+import InputLang from 'src/InputLang';
+import Selector from 'src/Selector';
+import SelectorPicker from 'src/SelectorPicker';
+import SelectInput from 'src/SelectInput';
+import InputNumber from 'src/InputNumber';
+import RangeInput from 'src/RangeInput';
+import DynamicMultiBox from 'src/DynamicMultiBox';
+import ArrowRight from '@para-ui/icons/ArrowRight';
+import { IConfig, IErrors, IValueList } from 'src/DynamicMultiBox/interface';
+import DatePicker from 'src/DatePicker';
+import TimePicker from 'src/TimePicker';
+import ComboSelect from 'src/ComboSelect';
+import { TableProps, SelectedOptions } from 'src/ComboSelect/interface';
+import Transfer, { IItemDataProps } from 'src/Transfer';
+import Cascader from 'src/Cascader';
+import Switch from 'src/Switch';
+import Slider from 'src/Slider';
+import Upload from 'src/Upload';
+import SketchPicker from 'src/ColorPicker';
+import Search from 'src/Search';
+import AutoTips from 'src/AutoTips';
 import SingleBox from 'src/SingleBox';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import basicForm from './demo/basicForm';
-import { formMethod, watchForm, nestMessages, storedUpper, handleSelfFrom } from './demo/codeString';
+import {
+    formMethod,
+    watchForm,
+    nestMessages,
+    storedUpper,
+    handleSelfFrom,
+    dependenciesForm,
+    getValuePropsForm
+} from './demo/others';
 import { layoutForm, multipleLayout, labelWrapFrom } from './demo/layoutForm';
-import disableForm from './demo/disableForm';
 import { warningOnlyFrom, validateTriggerForm, validateOnlyForm } from './demo/validateForm';
-import { dynamicForm, dynamicFormNestItem, dynamicFormComplex } from './demo/dynamicForm';
+import { dynamicForm, dynamicFormNestItem, dynamicFormComplex, dynamicRule } from './demo/dynamicForm';
 import { complexForm, customizedFormControls } from './demo/complexForm';
 import apiData from './api';
 
 import './index.scss';
 
 const ParaFieldForm: FunctionComponent = () => {
+    const [fieldForm] = FieldForm.useForm();
+
     return (
         <div className={'paraui-form-demo'}>
             <Title name={'表单'}>代码演示</Title>
             <CodeBox
                 code={basicForm}
                 title={'基本'}
-                description={'表单'}
-                components={{ FieldForm, Button, TextField, SingleBox }}
+                description={
+                    <div>
+                        <ul>
+                            <li>1. 所有数据录入组件调用</li>
+                            <li>2. 设置表单组件禁用态</li>
+                            <li>
+                                3. 自定义校验
+                                <p
+                                    style={{ marginLeft: '20px' }}
+                                >{`（1）validateStatus：校验状态，可选 'success', 'warning', 'error', 'validating'。`}</p>
+                                <p style={{ marginLeft: '20px' }}>（2）helperText：设置校验文案。</p>
+                            </li>
+                        </ul>
+                    </div>
+                }
+                components={{
+                    Math,
+                    dayjs,
+                    FieldForm,
+                    Button,
+                    TextField,
+                    Checkbox,
+                    Select,
+                    CheckboxGroup,
+                    RadioGroup,
+                    TextEditor,
+                    InputLang,
+                    Selector,
+                    SelectorPicker,
+                    SelectInput,
+                    InputNumber,
+                    RangeInput,
+                    DynamicMultiBox,
+                    ArrowRight,
+                    DatePicker,
+                    TimePicker,
+                    ComboSelect,
+                    Transfer,
+                    Cascader,
+                    Switch,
+                    Slider,
+                    Upload,
+                    SketchPicker,
+                    Search,
+                    SingleBox
+                }}
             >
                 <div className="para-form-demo-context">
                     <FieldForm />
@@ -38,7 +118,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 description={
                     '通过 FieldForm.useForm 对表单数据域进行交互。（注意 useForm 是 React Hooks 的实现，只能用于函数组件。如果是在 Class Component 下，也可以通过 ref 获取数据域）'
                 }
-                components={{ FieldForm, Button, TextField, SingleBox }}
+                components={{ FieldForm, Button, TextField, Select }}
             >
                 <div className="para-form-demo-context">
                     <FieldForm />
@@ -48,7 +128,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 code={layoutForm}
                 title={'表单布局'}
                 description={'两种布局'}
-                components={{ FieldForm, Button, TextField, SingleBox }}
+                components={{ FieldForm, Button, TextField, RadioGroup }}
             >
                 <div className="para-form-demo-context">
                     <FieldForm />
@@ -58,17 +138,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 code={multipleLayout}
                 title={'表单混合布局'}
                 description={'布局'}
-                components={{ FieldForm, Button, TextField, SingleBox }}
-            >
-                <div className="para-form-demo-context">
-                    <FieldForm />
-                </div>
-            </CodeBox>
-            <CodeBox
-                code={disableForm}
-                title={'表单禁用'}
-                description={'设置表单组件禁用'}
-                components={{ FieldForm, Button, TextField, SingleBox }}
+                components={{ FieldForm, Button, TextField }}
             >
                 <div className="para-form-demo-context">
                     <FieldForm />
@@ -78,7 +148,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 code={labelWrapFrom}
                 title={'表单标签可换行'}
                 description={'使用 labelWrap 可以开启 label 换行（需设置label宽度）。'}
-                components={{ FieldForm, Button, TextField, SingleBox }}
+                components={{ FieldForm, Button, TextField, AutoTips }}
             >
                 <div className="para-form-demo-context">
                     <FieldForm />
@@ -88,7 +158,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 code={warningOnlyFrom}
                 title={'非阻塞校验'}
                 description={'rule 添加 warningOnly 后校验不再阻塞表单提交。'}
-                components={{ FieldForm, Button, TextField, SingleBox }}
+                components={{ FieldForm, Button, TextField }}
             >
                 <div className="para-form-demo-context">
                     <FieldForm />
@@ -98,7 +168,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 code={watchForm}
                 title={'字段监听 Hooks'}
                 description={'useWatch 允许你监听字段变化，同时仅当该字段变化时重新渲染。'}
-                components={{ FieldForm, Button, TextField, SingleBox }}
+                components={{ FieldForm, TextField }}
             >
                 <div className="para-form-demo-context">
                     <FieldForm />
@@ -110,7 +180,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 description={
                     '对于有异步校验的场景，过于频繁的校验会导致后端压力。可以通过 validateTrigger 改变校验时机，或者 validateDebounce 改变校验频率，或者 validateFirst 设置校验短路。'
                 }
-                components={{ FieldForm, Button, TextField, SingleBox }}
+                components={{ FieldForm, Button, TextField }}
             >
                 <div className="para-form-demo-context">
                     <FieldForm />
@@ -130,7 +200,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 code={dynamicForm}
                 title={'动态增减表单项'}
                 description={'动态增加、减少表单项。add 方法参数可用于设置初始值。'}
-                components={{ FieldForm, Button, TextField, SingleBox }}
+                components={{ FieldForm, Button, TextField }}
             >
                 <div className="para-form-demo-context">
                     <FieldForm />
@@ -140,7 +210,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 code={dynamicFormNestItem}
                 title={'动态增减嵌套字段'}
                 description={'嵌套表单字段需要对 field 进行拓展，将 field.name 应用于控制字段。'}
-                components={{ FieldForm, Button, TextField, SingleBox }}
+                components={{ FieldForm, Button, TextField }}
             >
                 <div className="para-form-demo-context">
                     <FieldForm />
@@ -150,7 +220,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 code={dynamicFormComplex}
                 title={'复杂的动态增减表单项'}
                 description={'多个 FieldForm.List 嵌套的使用场景。'}
-                components={{ FieldForm, Button, TextField, SingleBox }}
+                components={{ FieldForm, Button, TextField, JSON }}
             >
                 <div className="para-form-demo-context">
                     <FieldForm />
@@ -160,7 +230,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 code={nestMessages}
                 title={'嵌套结构与校验信息'}
                 description={'name 属性支持嵌套数据结构。通过 validateMessages 或 message 自定义校验信息模板。'}
-                components={{ FieldForm, Button, TextField, SingleBox }}
+                components={{ FieldForm, Button, TextField }}
             >
                 <div className="para-form-demo-context">
                     <FieldForm />
@@ -210,7 +280,7 @@ const ParaFieldForm: FunctionComponent = () => {
                         </p>
                     </div>
                 }
-                components={{ FieldForm, Button, TextField, SingleBox }}
+                components={{ FieldForm, Button, TextField, Select }}
             >
                 <div className="para-form-demo-context">
                     <FieldForm />
@@ -225,11 +295,10 @@ const ParaFieldForm: FunctionComponent = () => {
                         <ul>
                             <li>提供受控属性 value 或其它与 valuePropName 的值同名的属性。</li>
                             <li>提供 onChange 事件或 trigger 的值同名的事件。</li>
-                            {/* <li>转发 ref 或者传递 id 属性到 dom 以支持 scrollToField 方法。</li> */}
                         </ul>
                     </div>
                 }
-                components={{ FieldForm, Button, TextField, SingleBox }}
+                components={{ FieldForm, Button, TextField, Select, parseInt }}
             >
                 <div className="para-form-demo-context">
                     <FieldForm />
@@ -245,7 +314,7 @@ const ParaFieldForm: FunctionComponent = () => {
                         <p>注意： 将表单数据存储于外部容器并非好的实践，如无必要请避免使用。</p>
                     </div>
                 }
-                components={{ FieldForm, Button, TextField, SingleBox }}
+                components={{ FieldForm, Button, TextField, JSON }}
             >
                 <div className="para-form-demo-context">
                     <FieldForm />
@@ -257,13 +326,46 @@ const ParaFieldForm: FunctionComponent = () => {
                 description={
                     'FieldForm 具有自动收集数据并校验的功能，但如果您不需要这个功能，或者默认的行为无法满足业务需求，可以选择自行处理数据'
                 }
-                components={{ FieldForm, Button, TextField, SingleBox }}
+                components={{ FieldForm, InputNumber }}
             >
                 <div className="para-form-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
-
+            <CodeBox
+                code={dynamicRule}
+                title={'动态校验规则'}
+                description={'根据不同情况执行不同的校验规则。'}
+                components={{ FieldForm, TextField, Checkbox, Button }}
+            >
+                <div className="para-form-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={dependenciesForm}
+                title={'校验与更新依赖'}
+                description={
+                    'FieldForm.Item 可以通过 dependencies 属性，设置关联字段。当关联字段的值发生变化时，会触发校验与更新。'
+                }
+                components={{ FieldForm, TextField, JSON }}
+            >
+                <div className="para-form-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={getValuePropsForm}
+                title={'getValueProps + normalize'}
+                description={
+                    '配合 getValueProps 和 normalize，可以转换 value 的格式，如将时间戳转成 dayjs 对象再传给 DatePicker。'
+                }
+                components={{ FieldForm, DatePicker, Button, dayjs }}
+            >
+                <div className="para-form-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
             <APITable
                 data={apiData}
                 subTitle={'FieldFormProps'}

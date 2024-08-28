@@ -4,14 +4,13 @@ import TextField from '@para-ui/core/TextField';
 import Select from '@para-ui/core/Select';
 import Button from '@para-ui/core/Button';
 
-const onFinish = (values: any) => {
-  console.log('Received values of form: ', values);
-};
-
 return (
     <FieldForm
         name="complex-form"
-        onFinish={onFinish}
+        onFinish={(values: any) => {
+            console.log('Received values of form: ', values);
+        }}
+        className="complex-form"
     >
         <FieldForm.Item label="Username">
             <div>
@@ -29,14 +28,13 @@ return (
             </div>
         </FieldForm.Item>
         <FieldForm.Item label="Address">
-            <div>
+            <div className="address">
                 <FieldForm.Item
                     name={['address', 'province']}
                     noStyle
                     rules={[{ required: true, message: 'Province is required' }]}
                 >
                     <Select
-                        label={'下拉框'}
                         placeholder={'Select province'}
                         list={[
                             {
@@ -129,11 +127,11 @@ const PriceInput = (props: any) => {
             <TextField
                 value={value.number || number}
                 onChange={onNumberChange}
-                style={{ width: 100 }}
+                style={{ width: 100, marginRight:8 }}
             />
             <Select
                 value={value.currency || currency}
-                style={{ width: 80, margin: '0 8px' }}
+                style={{ width: 100 }}
                 onChange={onCurrencyChange}
                 list={[
                     { label: 'RMB', value: 'rmb' },
@@ -144,9 +142,6 @@ const PriceInput = (props: any) => {
     );
 };
 
-const onFinish = (values: any) => {
-    console.log('Received values from form: ', values);
-};
 
 const checkPrice = (_: any, value: { number: number }) => {
     if (value.number > 0) {
@@ -158,7 +153,9 @@ const checkPrice = (_: any, value: { number: number }) => {
 return (
     <FieldForm
         name="customized_form_controls"
-        onFinish={onFinish}
+        onFinish={(values: any) => {
+            console.log('Received values from form: ', values);
+        }}
         initialValues={{
             price: {
                 number: 0,

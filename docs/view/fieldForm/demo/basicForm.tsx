@@ -1,4 +1,5 @@
 export default `
+import dayjs from 'dayjs';
 import Button from '@para-ui/core/Button';
 import CheckboxGroup, {CheckboxListProps} from '@para-ui/core/CheckboxGroup';
 import FieldForm from '@para-ui/core/FieldForm';
@@ -27,304 +28,503 @@ import Upload from '@para-ui/core/Upload';
 import SketchPicker from "@para-ui/core/ColorPicker";
 import Search from '@para-ui/core/Search';
 
-const [fieldForm] = FieldForm.useForm();
-const data: any = [{
-    label: '选项内容一',
-    key: '1-1',
-    info: '11',
-    img: './selector.png',
-    subTitle: '副标题',
-    tag: '标签',
-    type: 'org',
-    name: 'org1'
-},
-{
-    label: '选项内容一下下级一',
-    key: '1-1-1-1',
-    info: '1111',
-    img: './selector.png',
-    subTitle: '副标题',
-    tag: '标签',
-    type: 'org',
-     name: 'org2'
-}];
-
-const addressOptions = [
+type ValidateStatus = Parameters<typeof FieldForm.Item>[0]['validateStatus'];
+const data: any = [
     {
-      label: "福建",
-      value: "fj",
-      children: [
-        {
-          label: "福州",
-          value: "fuzhou",
-          children: [
-            {
-              label: "马尾",
-              value: "mawei",
-            },
-          ],
-        },
-        {
-          label: "泉州",
-          value: "quanzhou",
-        },
-      ],
+        label: '选项内容一',
+        key: '1-1',
+        info: '11',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'org',
+        name: 'org1'
     },
     {
-      label: "浙江",
-      value: "zj",
-      children: [
-        {
-          label: "杭州",
-          value: "hangzhou",
-          children: [
-            {
-              label: "余杭",
-              value: "yuhang",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      label: "北京",
-      value: "bj",
-      children: [
-        {
-          label: "朝阳区",
-          value: "chaoyang",
-        },
-        {
-          label: "海淀区",
-          value: "haidian",
-          disabled: true,
-        },
-      ],
-    },
+        label: '选项内容一下下级一',
+        key: '1-1-1-1',
+        info: '1111',
+        img: './selector.png',
+        subTitle: '副标题',
+        tag: '标签',
+        type: 'org',
+        name: 'org2'
+    }
 ];
-
+const selectList = [
+    { label: '编码', value: 'code' },
+    { label: '备注', value: 'remark' },
+    { label: '中文', value: 'chinese' },
+    { label: '英文', value: 'english' },
+    { label: '名字', value: 'username' },
+    { label: '年龄', value: 'age' },
+    { label: '电话', value: 'phone' },
+    {
+        label: '邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱',
+        value: 'email'
+    }
+];
+const getTableData = () => {
+    const data = [];
+    for (let i = 0; i < 10; i++) {
+        data.push({ title: \`para-ui-\${i}\`, address: '上海', key: i + '' });
+    }
+    return data;
+};
 const tableProps: TableProps = {
     headData: [
         {
-            name: 'name',
+            name: 'title',
             label: '名称',
             selected: true
         },
         {
-            name: 'sex',
-            label: '性别',
-            selected: true,
-            filter: true,
-            enums: [
-                {
-                    displayName: '男',
-                    value: 1
-                },
-                {
-                    displayName: '女',
-                    value: 0
-                }
-            ]
-        },
-        {
             name: 'address',
             label: '地址',
-            selected: true,
+            selected: true
         }
-    ]
+    ],
+    data: getTableData()
 };
-const selectList = [
-    {label: '编码', value: 'code'},
-    {label: '备注', value: 'remark'},
-    {label: '中文', value: 'chinese'},
-    {label: '英文', value: 'english'},
-    {label: '名字', value: 'username'},
-    {label: '年龄', value: 'age'},
-    {label: '电话', value: 'phone'},
+const transferData: IItemDataProps[] = [];
+for (let i = 0; i < 18; i++) {
+    transferData.push({
+        key: i.toString(),
+        name: \`content\${i}\`,
+        disabled: i === 1
+    });
+}
+
+const addressOptions = [
     {
-        label: '邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱邮箱',
-        value: 'email'
+        label: '福建',
+        value: 'fj',
+        children: [
+            {
+                label: '福州',
+                value: 'fuzhou',
+                children: [
+                    {
+                        label: '马尾',
+                        value: 'mawei'
+                    }
+                ]
+            },
+            {
+                label: '泉州',
+                value: 'quanzhou'
+            }
+        ]
     },
-]
+    {
+        label: '浙江',
+        value: 'zj',
+        children: [
+            {
+                label: '杭州',
+                value: 'hangzhou',
+                children: [
+                    {
+                        label: '余杭',
+                        value: 'yuhang'
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        label: '北京',
+        value: 'bj',
+        children: [
+            {
+                label: '朝阳区',
+                value: 'chaoyang'
+            },
+            {
+                label: '海淀区',
+                value: 'haidian',
+                disabled: true
+            }
+        ]
+    }
+];
+
+const [fieldForm] = FieldForm.useForm();
+const [componentDisabled, setComponentDisabled] = React.useState<boolean>(false);
+const [validateStatus, setValidateStatus] = React.useState<ValidateStatus>();
+
 const [config, setConfig] = React.useState<IConfig[]>([
     {
-        name: 'iamProperty', inputType: 'Select', isFixed: true, label: 'IAM系统内属性', list: selectList,
-        isDisabled: (rowIndex: number, name: string, valueList: IValueList) => {
+        name: 'iamProperty',
+        inputType: 'Select',
+        isFixed: true,
+        label: 'IAM系统内属性',
+        list: selectList,
+        isDisabled: (rowIndex: number, name: string, valueList?: IValueList) => {
             let rowValue = valueList && valueList[rowIndex] && valueList[rowIndex][name];
-            let values: string[] = ['code', 'remark', 'chinese', 'english']
+            let values: string[] = ['code', 'remark', 'chinese', 'english'];
             return name === 'iamProperty' && values.includes(rowValue);
         },
         labelProps: {
             tooltip: '123'
         }
     },
-    {name: 'tableProperty', inputType: 'Select', isFixed: true, label: '上传表格属性', list: selectList},
+    { name: 'tableProperty', inputType: 'Select', isFixed: true, label: '上传表格属性', list: selectList }
 ]);
 
 const onDynamicMultiBoxChange = (valueList: IValueList[]) => {
     fieldForm.setFieldsValue({
-        DynamicMultiBox: valueList,
+        DynamicMultiBox: valueList
     });
-}
-
-const transferData: IItemDataProps[] =  Array.from({ length: 10}, (_, index) => ({
-    name: String(index),
-    key: index,
-    disabled: index === 1,
-}));
-
-
+};
 return (
-    <FieldForm
-        form={fieldForm}
-        name="basic"
-        onFinish={values => { console.log('Finish:basic', values); }}
-        onValuesChange={values => { console.log('Change:basic', values); }}
-        initialValues={{ DynamicMultiBox: [
-            { id: '1',iamProperty: 'code', tableProperty: 'code' },
-            { id: '2',iamProperty: 'remark', tableProperty: 'remark' },
-            { id: '3',iamProperty: 'chinese', tableProperty: 'chinese' },
-            { id: '4',iamProperty: 'english', tableProperty: 'english' },
-            { id: '5',iamProperty: 'username', tableProperty: 'username' },
-            { id: '6',iamProperty: 'age', tableProperty: 'age' },
-            { id: '7',iamProperty: 'phone', tableProperty: 'phone' },
-            { id: '8',iamProperty: 'email', tableProperty: 'email' },
-        ]}}
-    >
-        <FieldForm.Item label="Checkbox" name="Checkbox" valuePropName="checked">
-            <CheckboxGroup list={[ {
-                label: '选项1',
-                name: '1'
-            },
-            {
-                label: '选项2',
-                name: '2'
-            },
-            {
-                label: '选项3',
-                name: '3'
-            }]} />
-        </FieldForm.Item>
-        <FieldForm.Item label="Radio" name="Radio">
-            <RadioGroup list={[{
-                label: 'apple',
-                name: 'apple'
-            },{
-                label: 'pear',
-                name: 'pear'
-            }]}/>
-        </FieldForm.Item>
-        <FieldForm.Item label="TextField" name="TextField">
-            <TextField />
-        </FieldForm.Item>
-        <FieldForm.Item label="TextEditor" name="TextEditor">
-            <TextEditor />
-        </FieldForm.Item>
-        <FieldForm.Item label="Select" name="Select">
-            <Select list={[{
-                label: 'apple',
-                value: 'apple'
-            },{
-                label: 'pear',
-                value: 'pear'
-            }]} />
-        </FieldForm.Item>
-        <FieldForm.Item label="InputLang" name="InputLang">
-            <InputLang />
-        </FieldForm.Item>
-        <FieldForm.Item label="Selector" name="Selector">
-            <Selector
-                fieldConfig={{
-                    img: 'img',
-                    subTitle: 'subTitle',
-                    tag: 'tag'
-                }}
-                selectMode={"check"}
-                data={data}
-                showbreadcrumbsHead={false}
+    <>
+        <section className="control-form">
+            <Checkbox
+                style={{marginBottom: 20}}
+                label="禁用"
+                checked={componentDisabled}
+                onChange={e => setComponentDisabled(e.target.checked)}
             />
-        </FieldForm.Item>
-        <FieldForm.Item label="SelectorPicker" name="SelectorPicker">
-            <SelectorPicker
-                selectorProps={{
-                    data,
-                    fieldConfig: {
+            <RadioGroup
+                label="校验状态"
+                list={[
+                    {
+                        label: 'error',
+                        name: 'error'
+                    },
+                    {
+                        label: 'success',
+                        name: 'success'
+                    },
+                    {
+                        label: 'warning',
+                        name: 'warning'
+                    },
+                    {
+                        label: 'validating',
+                        name: 'validating'
+                    }
+                ]}
+                onChange={(value: ValidateStatus) => setValidateStatus(value)}
+            />
+        </section>
+        <FieldForm
+            form={fieldForm}
+            name="basic"
+            disabled={componentDisabled}
+            onFinish={fieldsValue => {
+                const dateValue = fieldsValue['DatePicker'];
+                const timeValue = fieldsValue['TimePicker'];
+                const values = {
+                    ...fieldsValue,
+                    DatePicker: dateValue.format('YYYY-MM-DD'),
+                    TimePicker: timeValue.format('HH:mm:ss')
+                };
+                console.log('Received values of form: ', values);
+            }}
+            onValuesChange={values => {
+                console.log('Change:basic', values);
+            }}
+            initialValues={{
+                Checkbox: ['1', '2'],
+                Radio: 'apple',
+                TextField: 'TextField',
+                TextEditor: '<p>TextEditor</p>',
+                InputLang: { zh: '中文', en: 'English' },
+                Selector: [
+                    {
+                        key: '1-1'
+                    }
+                ],
+                SelectorPicker: [
+                    {
+                        key: '1-1'
+                    }
+                ],
+                SelectInput: ['test111', 'test222'],
+                RangeInput: [11, 22],
+                DynamicMultiBox: [
+                    { id: '1', iamProperty: 'code', tableProperty: 'code' },
+                    { id: '2', iamProperty: 'remark', tableProperty: 'remark' },
+                    { id: '3', iamProperty: 'chinese', tableProperty: 'chinese' },
+                    { id: '4', iamProperty: 'english', tableProperty: 'english' },
+                    { id: '5', iamProperty: 'username', tableProperty: 'username' },
+                    { id: '6', iamProperty: 'age', tableProperty: 'age' },
+                    { id: '7', iamProperty: 'phone', tableProperty: 'phone' },
+                    { id: '8', iamProperty: 'email', tableProperty: 'email' }
+                ],
+                DatePicker: dayjs(),
+                TimePicker:  dayjs(),
+                ComboSelect: [{ key: '0', label: 'para-ui-0' }],
+                Transfer: ['3', '6'],
+                Cascader: ['fj', 'quanzhou'],
+                Switch: true,
+                Slider: 18,
+                Upload: [
+                    {
+                        uid: '1',
+                        name: 'xxx.png',
+                        type: 'image/png'
+                    },
+                    {
+                        uid: '2',
+                        name: 'yyy.png'
+                    },
+                    {
+                        uid: '3',
+                        name: 'zzz.png'
+                    }
+                ],
+                Search: '搜索'
+            }}
+        >
+            <FieldForm.Item label="Plain Text">
+                <span className="plain-text">China</span>
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="复选框"
+                name="Checkbox"
+            >
+                <CheckboxGroup
+                    list={[
+                        {
+                            label: '选项1',
+                            name: '1'
+                        },
+                        {
+                            label: '选项2',
+                            name: '2'
+                        },
+                        {
+                            label: '选项3',
+                            name: '3'
+                        }
+                    ]}
+                />
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="单选框"
+                name="Radio"
+            >
+                <RadioGroup
+                    list={[
+                        {
+                            label: '苹果',
+                            name: 'apple'
+                        },
+                        {
+                            label: '梨子',
+                            name: 'pear'
+                        }
+                    ]}
+                />
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="输入框"
+                name="TextField"
+            >
+                <TextField />
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="富文本编辑器"
+                name="TextEditor"
+            >
+                <TextEditor server={'/api/xxxx'} />
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="下拉框"
+                name="Select"
+                rules={[{ required: true, message: 'Please select your country!' }]}
+            >
+                <Select
+                    list={[
+                        {
+                            label: 'China',
+                            value: 'china'
+                        },
+                        {
+                            label: 'U.S.A',
+                            value: 'usa'
+                        }
+                    ]}
+                />
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="国际化输入框"
+                name="InputLang"
+            >
+                <InputLang />
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="选择器"
+                name="Selector"
+            >
+                <Selector
+                    fieldConfig={{
                         img: 'img',
                         subTitle: 'subTitle',
                         tag: 'tag'
-                    },
-                    breadcrumbsHead: {
-                        label: '上海派拉',
-                        value: ''
-                    }
-                }}
-            />
-        </FieldForm.Item>
-        <FieldForm.Item label="SelectInput" name="SelectInput">
-            <SelectInput multiple={true} showSelect={false}/>
-        </FieldForm.Item>
-        <FieldForm.Item label="RangeInput" name="RangeInput">
-            <RangeInput />
-        </FieldForm.Item>
-        <FieldForm.Item label="DynamicMultiBox" name="DynamicMultiBox" valuePropName="valueList">
-            <DynamicMultiBox
-                config={config}
-                // valueList={valueArr}
-                onAdd={onDynamicMultiBoxChange}
-                onDelete={onDynamicMultiBoxChange}
-                // errors={errors}
-                icon={<div className={'arrow-right'}> == </div>}
-                isSort={true}
-                onSort={onDynamicMultiBoxChange}
-                // checkedValue={[]}
-            />
-        </FieldForm.Item>
-        <FieldForm.Item label="DatePicker" name="DatePicker">
-            <DatePicker />
-        </FieldForm.Item>
-        <FieldForm.Item label="TimePicker" name="TimePicker">
-            <TimePicker />
-        </FieldForm.Item>
-        <FieldForm.Item label="ComboSelect" name="ComboSelect">
-            <ComboSelect
-                mode={'table'}
-                ctx={'demo'}
-                url={'/list/all'}
-                TableProps={tableProps}
-                showSearch={true}
-                replaceFields={{key: 'key', title: 'name'}}
-                paramsCallback={(params: any) => {
-                    params.keyword = params.searchKey || '';
-                    delete params.searchKey;
-                    return params;
-                }}
-            />
-        </FieldForm.Item>
-        <FieldForm.Item label="Transfer" name="Transfer">
-            <Transfer data={transferData} />
-        </FieldForm.Item>
-        <FieldForm.Item label="Cascader" name="Cascader">
-            <Cascader options={addressOptions} />
-        </FieldForm.Item>
-        <FieldForm.Item label="Switch" name="Switch">
-            <Switch />
-        </FieldForm.Item>
-        <FieldForm.Item label="Slider" name="Slider">
-            <Slider />
-        </FieldForm.Item>
-        <FieldForm.Item label="Upload" name="Upload" valuePropName="fileList">
-            <Upload
-                action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
-                maxCount={3}
+                    }}
+                    selectMode={'check'}
+                    data={data}
+                    showbreadcrumbsHead={false}
+                />
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="下拉选择器"
+                name="SelectorPicker"
             >
-                上传文件
-            </Upload>
-        </FieldForm.Item>
-        <FieldForm.Item label="SketchPicker" name="SketchPicker">
-        </FieldForm.Item>
-        <FieldForm.Item label="Search" name="Search">
-            <Search />
-        </FieldForm.Item>
-        <Button type="submit">提交</Button>
-    </FieldForm>
+                <SelectorPicker
+                    selectorProps={{
+                        data,
+                        fieldConfig: {
+                            img: 'img',
+                            subTitle: 'subTitle',
+                            tag: 'tag'
+                        },
+                        breadcrumbsHead: {
+                            label: '上海派拉',
+                            value: ''
+                        }
+                    }}
+                />
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="下拉输入"
+                name="SelectInput"
+            >
+                <SelectInput
+                    multiple={true}
+                    showSelect={false}
+                />
+            </FieldForm.Item>
+            <FieldForm.Item label="数字输入框" className="input-number">
+                <FieldForm.Item name="InputNumber" noStyle>
+                    <InputNumber min={1} max={10} />
+                </FieldForm.Item>
+                <span className="ant-form-text" style={{ marginLeft: 8, lineHeight: '32px'}}>
+                    machines
+                </span>
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="范围输入框"
+                name="RangeInput"
+            >
+                <RangeInput />
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="动态多值框"
+                name="DynamicMultiBox"
+                valuePropName="valueList"
+            >
+                <DynamicMultiBox
+                    config={config}
+                    onAdd={onDynamicMultiBoxChange}
+                    onDelete={onDynamicMultiBoxChange}
+                    // errors={errors}
+                    icon={
+                        <div className={'arrow-right'}>
+                            <ArrowRight />
+                        </div>
+                    }
+                    isSort={true}
+                    onSort={onDynamicMultiBoxChange}
+                    // checkedValue={[]}
+                />
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="日期选择框"
+                name="DatePicker"
+                rules={[{ type: 'object' as const, required: true, message: 'Please select time!' }]}
+            >
+                <DatePicker format={'YYYY-MM-DD'} />
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="时间选择框"
+                name="TimePicker"
+            >
+                <TimePicker />
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="组合选择器"
+                name="ComboSelect"
+            >
+                <ComboSelect
+                    mode={'table'}
+                    checkable={false}
+                    allowClear={true}
+                    TableProps={tableProps}
+                />
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="穿梭框"
+                name="Transfer"
+            >
+                <Transfer data={transferData} />
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="级联选择器"
+                name="Cascader"
+            >
+                <Cascader options={addressOptions} />
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="开关"
+                name="Switch"
+                valuePropName="checked"
+            >
+                <Switch />
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="滑动输入条"
+                name="Slider"
+            >
+                <Slider />
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="上传"
+                name="Upload"
+                valuePropName="fileList"
+            >
+                <Upload action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}>上传文件</Upload>
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="颜色选择器"
+                name="SketchPicker"
+                valuePropName="color"
+            >
+                <SketchPicker />
+            </FieldForm.Item>
+            <FieldForm.Item
+                validateStatus={validateStatus}
+                label="搜索框"
+                name="Search"
+            >
+                <Search />
+            </FieldForm.Item>
+            <Button type="submit">提交</Button>
+        </FieldForm>
+    </>
 )`;
+

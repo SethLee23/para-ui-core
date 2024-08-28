@@ -4,9 +4,11 @@ import TextField from '@para-ui/core/TextField';
 import Button from '@para-ui/core/Button';
 
 return (
-    <FieldForm
+   <FieldForm
         name="dynamic_form_item"
-        onFinish={onFinish}
+        onFinish={(values: any) => {
+            console.log('Received values of form:', values);
+        }}
     >
         <FieldForm.List
             name="names"
@@ -14,7 +16,7 @@ return (
                 {
                     validator: async (_, names) => {
                         if (!names || names.length < 2) {
-                            return Promise.reject(new Error('At least 2 passengers'));
+                            return Promise.reject(new Error('至少2名乘客'));
                         }
                     }
                 }
@@ -26,9 +28,10 @@ return (
                         {fields.map((field, index) => {
                             return (
                                 <FieldForm.Item
-                                    label={index === 0 ? 'Passengers' : ''}
+                                    label={index === 0 ? '乘客' : ''}
                                     required={false}
                                     key={field.key}
+                                    className="dynamic_form_item"
                                 >
                                     <FieldForm.Item
                                         {...field}
@@ -37,15 +40,20 @@ return (
                                             {
                                                 required: true,
                                                 whitespace: true,
-                                                message: "Please input passenger's name or delete this field."
+                                                message: "请输入乘客姓名或删除此项。"
                                             }
                                         ]}
                                         noStyle
                                     >
-                                        <TextField placeholder="passenger name" />
+                                        <TextField placeholder="乘客姓名" />
                                     </FieldForm.Item>
                                     {fields.length > 1 ? (
-                                        <Button variant="text" onClick={() => remove(field.name)}>删除</Button>
+                                        <Button
+                                            variant="text"
+                                            onClick={() => remove(field.name)}
+                                        >
+                                            删除
+                                        </Button>
                                     ) : null}
                                 </FieldForm.Item>
                             );
@@ -54,6 +62,7 @@ return (
                             <Button
                                 variant="outlined"
                                 onClick={() => add()}
+                                style={{ marginRight: 8 }}
                             >
                                 增加至尾部
                             </Button>
@@ -71,7 +80,7 @@ return (
                 );
             }}
         </FieldForm.List>
-    </FieldForm>
+    </FieldForm> 
 )`;
 
 export const dynamicFormNestItem = `
@@ -79,25 +88,27 @@ import FieldForm from '@para-ui/core/FieldForm';
 import TextField from '@para-ui/core/TextField';
 import Button from '@para-ui/core/Button';
 
-const onFinish = (values: any) => {
-    console.log('Received values of form:', values);
-};
-
 return (
     <FieldForm
         name="dynamic_form_nest"
-        onFinish={onFinish}
+        onFinish={(values: any) => {
+            console.log('Received values of form:', values);
+        }}
         autoComplete="off"
     >
         <FieldForm.List name="users">
             {(fields, { add, remove }) => (
                 <>
                     {fields.map(({ key, name, ...restField }) => (
-                        <div key={key} className="dynamic_form_nest-item">
+                        <div
+                            key={key}
+                            className="dynamic_form_nest-item"
+                        >
                             <FieldForm.Item
                                 {...restField}
                                 name={[name, 'first']}
                                 rules={[{ required: true, message: 'Missing first name' }]}
+                                style={{ marginRight: 8 }}
                             >
                                 <TextField placeholder="First Name" />
                             </FieldForm.Item>
@@ -108,7 +119,12 @@ return (
                             >
                                 <TextField placeholder="Last Name" />
                             </FieldForm.Item>
-                            <Button variant="text" onClick={() => remove(name)}>删除</Button>
+                            <Button
+                                variant="text"
+                                onClick={() => remove(name)}
+                            >
+                                删除
+                            </Button>
                         </div>
                     ))}
                     <FieldForm.Item>
@@ -150,14 +166,17 @@ return (
                             key={field.key}
                             className="dynamic_form_complex-item"
                         >
-                            <Button
-                                variant="text"
-                                onClick={() => {
-                                    remove(field.name);
-                                }}
-                            >
-                                删除Item
-                            </Button>
+                            <div className="dynamic_form_complex-item-header">
+                                <h3>{\`item-\${field.key}\`}</h3>
+                                <Button
+                                    variant="text"
+                                    onClick={() => {
+                                        remove(field.name);
+                                    }}
+                                >
+                                    删除Item
+                                </Button>
+                            </div>
                             <FieldForm.Item
                                 label="Name"
                                 name={[field.name, 'name']}
@@ -222,7 +241,75 @@ return (
             noStyle
             shouldUpdate
         >
-            {() => <div>{/* <pre>{JSON.stringify(form.getFieldsValue(), null, 2)}</pre> */}</div>}
+            {() => (
+                <div>
+                    <pre>{JSON.stringify(fieldForm.getFieldsValue(), null, 2)}</pre>
+                </div>
+            )}
         </FieldForm.Item>
     </FieldForm>
 )`;
+export const dynamicRule = `
+import FieldForm from '@para-ui/core/FieldForm';
+import TextField from '@para-ui/core/TextField';
+import Checkbox from '@para-ui/core/Checkbox';
+import Button from '@para-ui/core/Button';
+
+const [fieldForm] = FieldForm.useForm();
+
+const [checkNick, setCheckNick] = React.useState(false);
+
+React.useEffect(() => {
+    fieldForm.validateFields(['nickname']);
+}, [checkNick, fieldForm]);
+
+const onCheckboxChange = (e: { target: { checked: boolean } }) => {
+    setCheckNick(e.target.checked);
+};
+
+const onCheck = async () => {
+    try {
+        const values = await fieldForm.validateFields();
+        console.log('Success:', values);
+    } catch (errorInfo) {
+        console.log('Failed:', errorInfo);
+    }
+};
+
+return (
+    <FieldForm
+        form={fieldForm}
+        name="dynamic_rule"
+        style={{ maxWidth: 600 }}
+    >
+        <FieldForm.Item
+            name="username"
+            label="Name"
+            rules={[{ required: true, message: 'Please input your name' }]}
+        >
+            <TextField placeholder="Please input your name" />
+        </FieldForm.Item>
+        <FieldForm.Item
+            name="nickname"
+            label="Nickname"
+            rules={[{ required: checkNick, message: 'Please input your nickname' }]}
+        >
+            <TextField placeholder="Please input your nickname" />
+        </FieldForm.Item>
+        <FieldForm.Item>
+            <Checkbox
+                label="Nickname is required"
+                checked={checkNick}
+                onChange={onCheckboxChange}
+            />
+        </FieldForm.Item>
+        <FieldForm.Item>
+            <Button
+                type="submit"
+                onClick={onCheck}
+            >
+                提交
+            </Button>
+        </FieldForm.Item>
+    </FieldForm>
+)`

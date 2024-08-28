@@ -6,6 +6,7 @@
 export const formMethod = `
 import FieldForm from '@para-ui/core/FieldForm';
 import TextField from '@para-ui/core/TextField';
+import Select from '@para-ui/core/Select';
 import Button from '@para-ui/core/Button';
 
 const [fieldForm] = FieldForm.useForm();
@@ -108,14 +109,14 @@ return (
 export const watchForm = `
 import FieldForm from '@para-ui/core/FieldForm';
 import TextField from '@para-ui/core/TextField';
-import Button from '@para-ui/core/Button';
 
 const [fieldForm] = FieldForm.useForm();
+
 const nameValue = FieldForm.useWatch('name', fieldForm);
-const customValue = FieldForm.useWatch((values) => values.name || '', fieldForm);
+const customValue = FieldForm.useWatch(values => values.name || '', fieldForm);
 
 return (
-    <>
+   <>
         <FieldForm
             form={fieldForm}
             layout="vertical"
@@ -147,15 +148,24 @@ import FieldForm from '@para-ui/core/FieldForm';
 import TextField from '@para-ui/core/TextField';
 import Button from '@para-ui/core/Button';
 
-const onFinish = (values: any) => {
-  console.log(values);
+const validateMessages = {
+    required: '\${label} is required!',
+    types: {
+        email: '\${label} is not a valid email!',
+        number: '\${label} is not a valid number!'
+    },
+    number: {
+        range: '\${label} must be between \${min} and \${max}'
+    }
 };
 
 return (
-    <FieldForm
+   <FieldForm
         name="nest-messages"
-        onFinish={onFinish}
-        // validateMessages={validateMessages}
+        onFinish={(values: any) => {
+            console.log(values);
+        }}
+        validateMessages={validateMessages}
     >
         <FieldForm.Item
             name={['user', 'name']}
@@ -235,25 +245,30 @@ const [fields, setFields] = React.useState<FieldData[]>([{ name: ['username'], v
 console.log(fields, "fields")
 
 return (
-    <CustomizedForm
-        fields={fields}
-        onChange={newFields => {
-            setFields(newFields);
-        }}
-    />
+    <>
+        <CustomizedForm
+            fields={fields}
+            onChange={newFields => {
+                setFields(newFields);
+            }}
+        />
+        <div style={{ maxWidth: 440, marginTop: 24 }}>
+            <pre style={{ border: 'none' }}>{JSON.stringify(fields, null, 2)}</pre>
+        </div>
+    </>
 )`;
 
 export const handleSelfFrom = `
 import FieldForm from '@para-ui/core/FieldForm';
-import TextField from '@para-ui/core/TextField';
+import InputNumber from "@para-ui/core/InputNumber";
 
 type ValidateStatus = Parameters<typeof FieldForm.Item>[0]['validateStatus'];
-const [number, setNumber] = React.useState<{
-        value: number;
-        validateStatus?: ValidateStatus;
-        errorMsg?: string | null;
-    }>({ value: 11 });
-const validatePrimeNumber = (number: number)=> {
+const validatePrimeNumber = (
+    number: number
+): {
+    validateStatus: ValidateStatus;
+    errorMsg: string | null;
+} => {
     if (number === 11) {
         return {
             validateStatus: 'success',
@@ -262,15 +277,20 @@ const validatePrimeNumber = (number: number)=> {
     }
     return {
         validateStatus: 'error',
-        errorMsg: '8-12之间的质数是11!'
+        errorMsg: 'The prime between 8 and 12 is 11!'
     };
 };
 
-const onNumberChange = (e) => {
-    const newNumber = Number(e.target.value || '0');
+const [number, setNumber] = React.useState<{
+    value: number;
+    validateStatus?: ValidateStatus;
+    errorMsg?: string | null;
+}>({ value: 11 });
+
+const onNumberChange = (value: number) => {
     setNumber({
-      ...validatePrimeNumber(newNumber as number),
-      value: newNumber as number,
+        ...validatePrimeNumber(value),
+        value: value as number
     });
 };
 
@@ -281,10 +301,105 @@ return (
             validateStatus={number.validateStatus}
             helperText={number.errorMsg}
         >
-            <TextField
+            <InputNumber
+                min={8}
+                max={12}
                 value={number.value}
                 onChange={onNumberChange}
             />
+        </FieldForm.Item>
+    </FieldForm>
+)`;
+
+export const dependenciesForm = `
+import FieldForm from '@para-ui/core/FieldForm';
+import TextField from "@para-ui/core/TextField";
+
+const [fieldForm] = FieldForm.useForm();
+
+return (
+    <FieldForm
+        form={fieldForm}
+        name="dependencies"
+        autoComplete="off"
+    >
+        <FieldForm.Item
+            label="Password"
+            name="password"
+            rules={[{ required: true }]}
+        >
+            <TextField />
+        </FieldForm.Item>
+
+        <FieldForm.Item
+            label="Confirm Password"
+            name="password2"
+            dependencies={['password']}
+            rules={[
+                {
+                    required: true
+                },
+                ({ getFieldValue }) => ({
+                    validator(_, value) {
+                        if (!value || getFieldValue('password') === value) {
+                            return Promise.resolve();
+                        }
+                        return Promise.reject(new Error('The new password that you entered do not match!'));
+                    }
+                })
+            ]}
+        >
+            <TextField />
+        </FieldForm.Item>
+
+        <FieldForm.Item
+            noStyle
+            dependencies={['password2']}
+        >
+            {() => (
+                <div>
+                    <p>
+                        Only Update when <code>password2</code> updated:
+                    </p>
+                    <pre>{JSON.stringify(fieldForm.getFieldsValue(), null, 2)}</pre>
+                </div>
+            )}
+        </FieldForm.Item>
+    </FieldForm>
+)`;
+
+export const getValuePropsForm = `
+import dayjs from 'dayjs';
+import FieldForm from '@para-ui/core/FieldForm';
+import DatePicker from '@para-ui/core/DatePicker';
+import Button from '@para-ui/core/Button';
+
+const dateTimestamp = dayjs('2024-01-01').valueOf();
+type FieldType = {
+    date?: string;
+};
+
+return (
+    <FieldForm
+        name="getValueProps"
+        initialValues={{ date: dateTimestamp }}
+        onFinish={values => {
+            console.log('Success:', values);
+        }}
+        autoComplete="off"
+    >
+        <FieldForm.Item<FieldType>
+            label="Date"
+            name="date"
+            rules={[{ required: true }]}
+            getValueProps={value => ({ value: value && dayjs(Number(value)) })}
+            normalize={value => value && \`\${dayjs(value).valueOf()}\`}
+        >
+            <DatePicker />
+        </FieldForm.Item>
+
+        <FieldForm.Item>
+            <Button type="submit">提交</Button>
         </FieldForm.Item>
     </FieldForm>
 )`;

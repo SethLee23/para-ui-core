@@ -30,9 +30,13 @@ const FormItemInput: FC<FormItemInputProps & FormItemInputMiscProps> = props => 
     return (
         <div
             className={classNames(`${prefixCls}-content`, {
-                [`${prefixCls}-content__${fieldId}`]: fieldId
+                [`${prefixCls}-content__${fieldId}`]: fieldId,
+                ['has-helper-text']: !!(
+                    errors.length ||
+                    warnings.length ||
+                    (helperText && (status === 'error' || status === 'warning'))
+                )
             })}
-            style={{ marginBottom: marginBottom !== null ? `${marginBottom}px` : 20 }}
         >
             <div className={`${prefixCls}-control-input`}>
                 <div className={`${prefixCls}-control-input-content`}>{children}</div>

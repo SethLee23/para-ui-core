@@ -1,4 +1,17 @@
 .code-box-demo {
+
+    .control-form {
+        margin-bottom: 20px;
+        padding: 20px;
+        background-color: #eee;
+    }
+    .input-number,
+    .dynamic_form_item {
+        .paraui-v4-field-form-control-input-content {
+            display: flex;
+        }
+    }
+
     .dynamic_form_nest-item {
         display: flex;
     }
@@ -7,10 +20,21 @@
         margin-bottom: 20px;
         padding: 20px;
         border: 1px solid #eee;
+
+        &-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
     }
     
     .dynamic_form_complex-sub-item {
         display: flex;
         margin-bottom: 20px;
+    }
+
+    .complex-form {
+        .address {display: inline-flex;}
+
     }
 }

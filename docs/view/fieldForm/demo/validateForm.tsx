@@ -3,19 +3,13 @@ import FieldForm from '@para-ui/core/FieldForm';
 import TextField from '@para-ui/core/TextField';
 import Button from '@para-ui/core/Button';
 
-const onFinish = () => {    
-    console.log('Submit success!');
-};
-
-const onFinishFailed = () => {
-    console.log('Submit failed!');
-};
-
 return (
     <FieldForm
-      onFinish={onFinish}
-      onFinishFailed={onFinishFailed}
-      autoComplete="off"
+        onFinish={(values: any) => console.log('Submit success!', values)}
+        onFinishFailed={() => {
+            console.log('Submit failed!');
+        }}
+        autoComplete="off"
     >
         <FieldForm.Item
             name="url"
@@ -33,19 +27,15 @@ import FieldForm from '@para-ui/core/FieldForm';
 import TextField from '@para-ui/core/TextField';
 import Button from '@para-ui/core/Button';
 
-const onFinish = () => {    
-    console.log('Submit success!');
-};
-
-const onFinishFailed = () => {
-    console.log('Submit failed!');
-};
-
 return (
     <FieldForm
-      onFinish={onFinish}
-      onFinishFailed={onFinishFailed}
-      autoComplete="off"
+        onFinish={() => {
+            console.log('Submit success!');
+        }}
+        onFinishFailed={() => {
+            console.log('Submit failed!');
+        }}
+        autoComplete="off"
     >
         <FieldForm.Item
             label="Field A"
@@ -53,7 +43,7 @@ return (
             validateTrigger="onBlur"
             rules={[{ max: 3 }]}
         >
-            <TextField placeholder="失焦时校验"  />
+            <TextField placeholder="失焦时校验" />
         </FieldForm.Item>
         <FieldForm.Item
             label="Field B"
@@ -77,38 +67,63 @@ return (
 
 export const validateOnlyForm = `
 import FieldForm from '@para-ui/core/FieldForm';
+import type { FormInstance } from '@para-ui/core/FieldForm';
 import TextField from '@para-ui/core/TextField';
 import Button from '@para-ui/core/Button';
 
-const SubmitButton = ({ form, children }) => {
+interface SubmitButtonProps {
+    fieldForm: FormInstance;
+}
+const SubmitButton: React.FC<React.PropsWithChildren<SubmitButtonProps>> = ({ fieldForm, children }) => {
     const [submittable, setSubmittable] = React.useState<boolean>(false);
 
-    const values = FieldForm.useWatch([], form);
+    const values = FieldForm.useWatch([], fieldForm);
 
     React.useEffect(() => {
-        form
+        fieldForm
             .validateFields({ validateOnly: true })
             .then(() => setSubmittable(true))
             .catch(() => setSubmittable(false));
-    }, [form, values]);
+    }, [fieldForm, values]);
 
     return (
-        <Button type="submit" disabled={!submittable}>{children}</Button>
+        <Button
+            type="submit"
+            disabled={!submittable}
+        >
+            {children}
+        </Button>
     );
 };
+
 
 const [fieldForm] = FieldForm.useForm();
 
 return (
-    <FieldForm form={fieldForm} name="validateOnly" layout="vertical" autoComplete="off">
-        <FieldForm.Item name="name" label="Name" rules={[{ required: true }]}>
+    <FieldForm
+        form={fieldForm}
+        name="validateOnly"
+        layout="vertical"
+        autoComplete="off"
+    >
+        <FieldForm.Item
+            name="name"
+            label="Name"
+            rules={[{ required: true }]}
+        >
             <TextField />
         </FieldForm.Item>
-        <FieldForm.Item name="age" label="Age" rules={[{ required: true }]}>
+        <FieldForm.Item
+            name="age"
+            label="Age"
+            rules={[{ required: true }]}
+        >
             <TextField />
         </FieldForm.Item>
         <FieldForm.Item>
-            <SubmitButton form={fieldForm}>提交</SubmitButton>
+            <SubmitButton fieldForm={fieldForm}>提交</SubmitButton>
         </FieldForm.Item>
     </FieldForm>
 );`;
+
+
