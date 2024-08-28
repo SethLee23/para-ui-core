@@ -8,7 +8,7 @@ import SingleBox from 'src/SingleBox';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
 import basicForm from './demo/basicForm';
-import { formMethod, watchForm, nestMessages } from './codeString';
+import { formMethod, watchForm, nestMessages, storedUpper, handleSelfFrom } from './demo/codeString';
 import { layoutForm, multipleLayout, labelWrapFrom } from './demo/layoutForm';
 import disableForm from './demo/disableForm';
 import { warningOnlyFrom, validateTriggerForm, validateOnlyForm } from './demo/validateForm';
@@ -36,7 +36,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 code={formMethod}
                 title={'表单方法调用'}
                 description={
-                    '通过 Form.useForm 对表单数据域进行交互。（注意 useForm 是 React Hooks 的实现，只能用于函数组件。如果是在 Class Component 下，也可以通过 ref 获取数据域）'
+                    '通过 FieldForm.useForm 对表单数据域进行交互。（注意 useForm 是 React Hooks 的实现，只能用于函数组件。如果是在 Class Component 下，也可以通过 ref 获取数据域）'
                 }
                 components={{ FieldForm, Button, TextField, SingleBox }}
             >
@@ -149,7 +149,7 @@ const ParaFieldForm: FunctionComponent = () => {
             <CodeBox
                 code={dynamicFormComplex}
                 title={'复杂的动态增减表单项'}
-                description={'多个 Form.List 嵌套的使用场景。'}
+                description={'多个 FieldForm.List 嵌套的使用场景。'}
                 components={{ FieldForm, Button, TextField, SingleBox }}
             >
                 <div className="para-form-demo-context">
@@ -171,41 +171,41 @@ const ParaFieldForm: FunctionComponent = () => {
                 title={'复杂一点的控件'}
                 description={
                     <div>
-                        这里演示 Form.Item 内有多个元素的使用方式。 {`<Form.Item name="field" />`}
+                        这里演示 FieldForm.Item 内有多个元素的使用方式。 {`<FieldForm.Item name="field" />`}
                         只会对它的直接子元素绑定表单功能，例如直接包裹了
                         Input/Select。如果控件前后还有一些文案或样式装点，或者一个表单项内有多个控件，你可以使用内嵌的
-                        Form.Item 完成。你可以给 Form.Item 自定义 style 进行内联布局，或者添加 noStyle
+                        FieldForm.Item 完成。你可以给 FieldForm.Item 自定义 style 进行内联布局，或者添加 noStyle
                         作为纯粹的无样式绑定组件。
                         <ul style={{ margin: '10px 0', padding: '20px', backgroundColor: '#f5f5f5' }}>
-                            <li>{`<Form.Item label="Field" name="field">`}</li>
+                            <li>{`<FieldForm.Item label="Field" name="field">`}</li>
                             <li style={{ marginLeft: '20px' }}>{`<Input />`}</li>
-                            <li>{`</Form.Item>`}</li>
-                            <li>{`<Form.Item label="Field">`}</li>
+                            <li>{`</FieldForm.Item>`}</li>
+                            <li>{`<FieldForm.Item label="Field">`}</li>
                             <li
                                 style={{ marginLeft: '20px' }}
-                            >{`<Form.Item name="field" noStyle><Input /></Form.Item> // 直接包裹才会绑定表单`}</li>
+                            >{`<FieldForm.Item name="field" noStyle><Input /></FieldForm.Item> // 直接包裹才会绑定表单`}</li>
                             <li style={{ marginLeft: '20px' }}>{`<span>description</span>`}</li>
-                            <li>{`</Form.Item>`}</li>
+                            <li>{`</FieldForm.Item>`}</li>
                         </ul>
                         这里展示了三种典型场景：
                         <ul>
                             <li>
-                                Username：输入框后面有描述文案或其他组件，在 Form.Item 内使用
-                                {`<Form.Item name="field" noStyle />`} 去绑定对应子控件。
+                                Username：输入框后面有描述文案或其他组件，在 FieldForm.Item 内使用
+                                {`<FieldForm.Item name="field" noStyle />`} 去绑定对应子控件。
                             </li>
                             <li>
-                                Address：有两个控件，在 Form.Item 内使用两个
-                                {`<Form.Item name="field" noStyle />`}
+                                Address：有两个控件，在 FieldForm.Item 内使用两个
+                                {`<FieldForm.Item name="field" noStyle />`}
                                 分别绑定对应控件。{' '}
                             </li>
                             <li>
                                 BirthDate：有两个内联控件，错误信息展示各自控件下，使用两个
-                                {`<Form.Item name="field" />`}
+                                {`<FieldForm.Item name="field" />`}
                                 分别绑定对应控件，并修改 style 使其内联布局。
                             </li>
                         </ul>
                         <p>
-                            注意，在 label 对应的 Form.Item 上不要在指定 name 属性，这个 Item 只作为布局作用。
+                            注意，在 label 对应的 FieldForm.Item 上不要在指定 name 属性，这个 Item 只作为布局作用。
                             更复杂的封装复用方式可以参考下面的 自定义表单控件 演示。
                         </p>
                     </div>
@@ -221,13 +221,41 @@ const ParaFieldForm: FunctionComponent = () => {
                 title={'自定义表单控件'}
                 description={
                     <div>
-                        自定义或第三方的表单控件，也可以与 Form 组件一起使用。只要该组件遵循以下的约定：
+                        自定义或第三方的表单控件，也可以与 FieldForm 组件一起使用。只要该组件遵循以下的约定：
                         <ul>
                             <li>提供受控属性 value 或其它与 valuePropName 的值同名的属性。</li>
                             <li>提供 onChange 事件或 trigger 的值同名的事件。</li>
                             {/* <li>转发 ref 或者传递 id 属性到 dom 以支持 scrollToField 方法。</li> */}
                         </ul>
                     </div>
+                }
+                components={{ FieldForm, Button, TextField, SingleBox }}
+            >
+                <div className="para-form-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={storedUpper}
+                title={'表单数据存储于上层组件'}
+                description={
+                    <div>
+                        通过 onFieldsChange 和 fields，可以把表单的数据存储到上层组件或者 Redux、dva 中，更多可参考
+                        rc-field-form 示例。
+                        <p>注意： 将表单数据存储于外部容器并非好的实践，如无必要请避免使用。</p>
+                    </div>
+                }
+                components={{ FieldForm, Button, TextField, SingleBox }}
+            >
+                <div className="para-form-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={handleSelfFrom}
+                title={'自行处理表单数据'}
+                description={
+                    'FieldForm 具有自动收集数据并校验的功能，但如果您不需要这个功能，或者默认的行为无法满足业务需求，可以选择自行处理数据'
                 }
                 components={{ FieldForm, Button, TextField, SingleBox }}
             >

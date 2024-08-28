@@ -194,3 +194,97 @@ return (
         </FieldForm.Item>
     </FieldForm>
 )`;
+
+export const storedUpper = `
+import FieldForm from '@para-ui/core/FieldForm';
+import TextField from '@para-ui/core/TextField';
+import Button from '@para-ui/core/Button';
+
+interface FieldData {
+    name: string | number | (string | number)[];
+    value?: any;
+    touched?: boolean;
+    validating?: boolean;
+    errors?: string[];
+}
+
+interface CustomizedFormProps {
+    onChange: (fields: FieldData[]) => void;
+    fields: FieldData[];
+}
+
+const CustomizedForm: React.FC<CustomizedFormProps> = ({ onChange, fields }) => (
+    <FieldForm
+        name="global_state"
+        fields={fields}
+        onFieldsChange={(_, allFields) => {
+            onChange(allFields);
+        }}
+    >
+        <FieldForm.Item
+            name="username"
+            label="Username"
+            rules={[{ required: true, message: 'Username is required!' }]}
+        >
+            <TextField />
+        </FieldForm.Item>
+    </FieldForm>
+);
+
+const [fields, setFields] = React.useState<FieldData[]>([{ name: ['username'], value: 'test' }]);
+console.log(fields, "fields")
+
+return (
+    <CustomizedForm
+        fields={fields}
+        onChange={newFields => {
+            setFields(newFields);
+        }}
+    />
+)`;
+
+export const handleSelfFrom = `
+import FieldForm from '@para-ui/core/FieldForm';
+import TextField from '@para-ui/core/TextField';
+
+type ValidateStatus = Parameters<typeof FieldForm.Item>[0]['validateStatus'];
+const [number, setNumber] = React.useState<{
+        value: number;
+        validateStatus?: ValidateStatus;
+        errorMsg?: string | null;
+    }>({ value: 11 });
+const validatePrimeNumber = (number: number)=> {
+    if (number === 11) {
+        return {
+            validateStatus: 'success',
+            errorMsg: null
+        };
+    }
+    return {
+        validateStatus: 'error',
+        errorMsg: '8-12之间的质数是11!'
+    };
+};
+
+const onNumberChange = (e) => {
+    const newNumber = Number(e.target.value || '0');
+    setNumber({
+      ...validatePrimeNumber(newNumber as number),
+      value: newNumber as number,
+    });
+};
+
+return (           
+    <FieldForm>
+        <FieldForm.Item
+            label="8-12之间的质数"
+            validateStatus={number.validateStatus}
+            helperText={number.errorMsg}
+        >
+            <TextField
+                value={number.value}
+                onChange={onNumberChange}
+            />
+        </FieldForm.Item>
+    </FieldForm>
+)`;
