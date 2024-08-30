@@ -252,8 +252,8 @@ return (
                 setFields(newFields);
             }}
         />
-        <div style={{ maxWidth: 440, marginTop: 24 }}>
-            <pre style={{ border: 'none' }}>{JSON.stringify(fields, null, 2)}</pre>
+        <div style={{ maxWidth: 440, marginTop: 24, background: '#eee' }}>
+            <pre>{JSON.stringify(fields, null, 2)}</pre>
         </div>
     </>
 )`;
@@ -357,9 +357,9 @@ return (
             dependencies={['password2']}
         >
             {() => (
-                <div>
+                <div  style={{background: '#eee'}}>
                     <p>
-                        Only Update when <code>password2</code> updated:
+                        仅在password2更新时更新：
                     </p>
                     <pre>{JSON.stringify(fieldForm.getFieldsValue(), null, 2)}</pre>
                 </div>

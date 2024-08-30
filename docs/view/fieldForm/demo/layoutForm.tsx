@@ -27,6 +27,7 @@ return (
         <FieldForm.Item
             label="Form Layout"
             name="layout"
+            labelProps={{tooltip: 'tooltip',labelSign:'labelSign'}}
         >
             <RadioGroup
                 list={[
@@ -117,7 +118,7 @@ return (
         name="label-wrap-from"
         layout="horizontal"
         labelWrap
-        labelWidth="100"
+        labelWidth="100px"
     >
         <FieldForm.Item
             label="不换行不换行不换行不换行"
@@ -128,14 +129,15 @@ return (
         </FieldForm.Item>
         <FieldForm.Item
             label={<AutoTips>不换行不换行不换行不换行</AutoTips>}
-            name="labelNowrap"
+            name="labelNowrapAutoTips"
             labelWrap={false}
+            labelWidth="80px"
         >
             <TextField />
         </FieldForm.Item>
         <FieldForm.Item
             label={<AutoTips>不换行不换行不换行不换行</AutoTips>}
-            name="labelNowrap"
+            name="labelNowrapAutoTipsRequired"
             labelWrap={false}
             rules={[{ required: true }]}
         >
@@ -149,7 +151,7 @@ return (
         </FieldForm.Item>
         <FieldForm.Item
             label="换行换行换行换行换行换行"
-            name="labelWrap"
+            name="labelWrapRequired"
             rules={[{ required: true }]}
         >
             <TextField />

@@ -18,6 +18,10 @@ import InputNumber from 'src/InputNumber';
 import RangeInput from 'src/RangeInput';
 import DynamicMultiBox from 'src/DynamicMultiBox';
 import ArrowRight from '@para-ui/icons/ArrowRight';
+import Down from '@para-ui/icons/Down';
+import Up from '@para-ui/icons/Up';
+import User from '@para-ui/icons/User';
+import Lock from '@para-ui/icons/Lock';
 import { IConfig, IErrors, IValueList } from 'src/DynamicMultiBox/interface';
 import DatePicker from 'src/DatePicker';
 import TimePicker from 'src/TimePicker';
@@ -48,7 +52,20 @@ import { layoutForm, multipleLayout, labelWrapFrom } from './demo/layoutForm';
 import { warningOnlyFrom, validateTriggerForm, validateOnlyForm } from './demo/validateForm';
 import { dynamicForm, dynamicFormNestItem, dynamicFormComplex, dynamicRule } from './demo/dynamicForm';
 import { complexForm, customizedFormControls } from './demo/complexForm';
-import apiData from './api';
+import { searchForm, loginForm } from './demo/realForm';
+import {
+    API,
+    FormItemAPI,
+    FormListAPI,
+    OperationAPI,
+    FormErrorListAPI,
+    FormProviderAPI,
+    FormInstanceAPI,
+    NamePathAPI,
+    RuleAPI,
+    FieldDataAPI,
+    WatchOptionsAPI,
+} from './api';
 
 import './index.scss';
 
@@ -56,7 +73,7 @@ const ParaFieldForm: FunctionComponent = () => {
     const [fieldForm] = FieldForm.useForm();
 
     return (
-        <div className={'paraui-form-demo'}>
+        <div className={'parauiFieldForm-demo'}>
             <Title name={'表单'}>代码演示</Title>
             <CodeBox
                 code={basicForm}
@@ -108,7 +125,7 @@ const ParaFieldForm: FunctionComponent = () => {
                     SingleBox
                 }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
@@ -120,7 +137,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 }
                 components={{ FieldForm, Button, TextField, Select }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
@@ -130,7 +147,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 description={'两种布局'}
                 components={{ FieldForm, Button, TextField, RadioGroup }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
@@ -140,7 +157,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 description={'布局'}
                 components={{ FieldForm, Button, TextField }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
@@ -150,7 +167,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 description={'使用 labelWrap 可以开启 label 换行（需设置label宽度）。'}
                 components={{ FieldForm, Button, TextField, AutoTips }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
@@ -160,7 +177,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 description={'rule 添加 warningOnly 后校验不再阻塞表单提交。'}
                 components={{ FieldForm, Button, TextField }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
@@ -170,7 +187,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 description={'useWatch 允许你监听字段变化，同时仅当该字段变化时重新渲染。'}
                 components={{ FieldForm, TextField }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
@@ -182,7 +199,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 }
                 components={{ FieldForm, Button, TextField }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
@@ -192,7 +209,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 description={'通过 validateFields 的 validateOnly 可以动态调整提交按钮的 disabled 状态。'}
                 components={{ FieldForm, Button, TextField, SingleBox }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
@@ -200,9 +217,9 @@ const ParaFieldForm: FunctionComponent = () => {
                 code={dynamicForm}
                 title={'动态增减表单项'}
                 description={'动态增加、减少表单项。add 方法参数可用于设置初始值。'}
-                components={{ FieldForm, Button, TextField }}
+                components={{ FieldForm, Button, TextField, Promise }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
@@ -212,7 +229,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 description={'嵌套表单字段需要对 field 进行拓展，将 field.name 应用于控制字段。'}
                 components={{ FieldForm, Button, TextField }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
@@ -222,7 +239,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 description={'多个 FieldForm.List 嵌套的使用场景。'}
                 components={{ FieldForm, Button, TextField, JSON }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
@@ -232,7 +249,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 description={'name 属性支持嵌套数据结构。通过 validateMessages 或 message 自定义校验信息模板。'}
                 components={{ FieldForm, Button, TextField }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
@@ -282,7 +299,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 }
                 components={{ FieldForm, Button, TextField, Select }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
@@ -298,9 +315,9 @@ const ParaFieldForm: FunctionComponent = () => {
                         </ul>
                     </div>
                 }
-                components={{ FieldForm, Button, TextField, Select, parseInt }}
+                components={{ FieldForm, Button, TextField, Select, parseInt, Promise }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
@@ -316,7 +333,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 }
                 components={{ FieldForm, Button, TextField, JSON }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
@@ -328,7 +345,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 }
                 components={{ FieldForm, InputNumber }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
@@ -338,7 +355,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 description={'根据不同情况执行不同的校验规则。'}
                 components={{ FieldForm, TextField, Checkbox, Button }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
@@ -348,9 +365,9 @@ const ParaFieldForm: FunctionComponent = () => {
                 description={
                     'FieldForm.Item 可以通过 dependencies 属性，设置关联字段。当关联字段的值发生变化时，会触发校验与更新。'
                 }
-                components={{ FieldForm, TextField, JSON }}
+                components={{ FieldForm, TextField, JSON, Promise }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
@@ -362,13 +379,165 @@ const ParaFieldForm: FunctionComponent = () => {
                 }
                 components={{ FieldForm, DatePicker, Button, dayjs }}
             >
-                <div className="para-form-demo-context">
+                <div className="parauiFieldForm-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={searchForm}
+                title={'高级搜索'}
+                description={'高级搜索'}
+                components={{ FieldForm, TextField, Select, Button, Down, Up }}
+            >
+                <div className="parauiFieldForm-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={loginForm}
+                title={'登录框'}
+                description={'登录框'}
+                components={{ FieldForm, TextField, Checkbox, Button, User, Lock }}
+            >
+                <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
             <APITable
-                data={apiData}
-                subTitle={'FieldFormProps'}
+                data={API}
+                subTitle={'FieldForm'}
+            />
+            <h5 className="parauiFieldForm-demo__sub-title">ValidateMessages</h5>
+            <p className="parauiFieldForm-demo__desc">
+                FieldForm 为验证提供了默认的错误提示信息，你可以通过配置 validateMessages
+                属性，修改对应的提示模板。一种常见的使用方式，是配置国际化提示信息：
+            </p>
+            <div className="parauiFieldForm-demo__code">
+                {`
+                        const validateMessages = {
+                            required: "'$\{name}' 是必选字段",
+                            // ...
+                        };`}
+                <br />
+                <br />
+                {`<FieldForm validateMessages={validateMessages} />`}
+            </div>
+            <APITable
+                data={FormItemAPI}
+                subTitle={'FieldForm.Item'}
+                showApi={false}
+            />
+            <p
+                className="parauiFieldForm-demo__desc"
+                style={{ marginTop: 16 }}
+            >
+                被设置了 name 属性的 FieldForm.Item 包装的控件，表单控件会自动添加 value（或 valuePropName
+                指定的其他属性） onChange（或 trigger 指定的其他属性），数据同步将被 FieldForm 接管，这会导致以下结果：
+            </p>
+            <div className="parauiFieldForm-demo__desc">
+                <ul>
+                    <li>
+                        1. 不再需要也不应该用 onChange 来做数据收集同步（可以使用 FieldForm 的
+                        onValuesChange），但还是可以继续监听 onChange 事件。
+                    </li>
+                    <li>
+                        2. 不能用控件的 value 或 defaultValue 等属性来设置表单域的值，默认值可以用 FieldForm 里的
+                        initialValues 来设置。注意 initialValues 不能被 setState 动态更新，需要用 setFieldsValue
+                        来更新。
+                    </li>
+                    <li>3. 不应该用 setState，可以使用 fieldForm.setFieldsValue 来动态改变表单值。</li>
+                </ul>
+            </div>
+            <h5 className="parauiFieldForm-demo__sub-title">dependencies</h5>
+            <div className="parauiFieldForm-demo__desc">
+                当字段间存在依赖关系时使用。如果一个字段设置了 dependencies
+                属性。那么它所依赖的字段更新时，该字段将自动触发更新与校验。一种常见的场景，就是注册用户表单的“密码”与“确认密码”字段。“确认密码”校验依赖于“密码”字段，设置
+                dependencies 后，“密码”字段更新会重新触发“校验密码”的校验逻辑。可以参考具体例子（校验与更新依赖）。
+                <br />
+                dependencies 不应和 shouldUpdate 一起使用，因为这可能带来更新逻辑的混乱。
+            </div>
+            <h5 className="parauiFieldForm-demo__sub-title">shouldUpdate FieldForm</h5>
+            <div className="parauiFieldForm-demo__desc">
+                通过增量更新方式，只更新被修改的字段相关组件以达到性能优化目的。大部分场景下，你只需要编写代码或者与
+                dependencies
+                属性配合校验即可。而在某些特定场景，例如修改某个字段值后出现新的字段选项、或者纯粹希望表单任意变化都对某一个区域进行渲染。你可以通过
+                shouldUpdate 修改 FieldForm.Item 的更新逻辑。
+                <br />当 shouldUpdate 为 true 时，FieldForm 的任意变化都会使该 FieldForm.Item
+                重新渲染。这对于自定义渲染一些区域十分有帮助，要注意 FieldForm.Item 里包裹的子组件必须由函数返回，否则
+                shouldUpdate 不会起作用：
+            </div>
+            <div className="parauiFieldForm-demo__code">
+                {`<FieldForm.Item shouldUpdate>`} <br />
+                <div style={{ marginLeft: 20 }}>{`{() => {`}</div>
+                <div
+                    style={{ marginLeft: 40 }}
+                >{`return <pre>{JSON.stringify(fieldForm.getFieldsValue(), null, 2)}</pre>;`}</div>
+                <div style={{ marginLeft: 20 }}>{`}}`}</div>
+                {`</FieldForm.Item>`}
+            </div>
+            <p className="parauiFieldForm-demo__desc">
+                当 shouldUpdate
+                为方法时，表单的每次数值更新都会调用该方法，提供原先的值与当前的值以供你比较是否需要更新。这对于是否根据值来渲染额外字段十分有帮助：
+            </p>
+            <div className="parauiFieldForm-demo__code">
+                {`<Form.Item shouldUpdate={(prevValues, curValues) => prevValues.additional !== curValues.additional}>`}
+                <div style={{ marginLeft: 20 }}>{`{() => {`}</div>
+                <div style={{ marginLeft: 40 }}>{`return (`}</div>
+                <div style={{ marginLeft: 60 }}>{`<Form.Item name="other">`}</div>
+                <div style={{ marginLeft: 80 }}>{`<TextField />`}</div>
+                <div style={{ marginLeft: 60 }}>{`</Form.Item>`}</div>
+                <div style={{ marginLeft: 40 }}>{`);`}</div>
+                <div style={{ marginLeft: 20 }}>{`}}`}</div>
+                {`</Form.Item>`}
+            </div>
+            <APITable
+                data={FormListAPI}
+                subTitle={'FieldForm.List'}
+                showApi={false}
+            />
+            <APITable
+                data={OperationAPI}
+                subTitle={'operation'}
+                showApi={false}
+            />
+            <APITable
+                data={FormErrorListAPI}
+                subTitle={'FieldForm.ErrorList'}
+                showApi={false}
+            />
+
+            <APITable
+                data={FormProviderAPI}
+                subTitle={'FieldForm.Provider'}
+                showApi={false}
+            />
+            <APITable
+                data={FormInstanceAPI}
+                subTitle={'FormInstance'}
+                showApi={false}
+            />
+            <h4>Hooks</h4>
+            <h4>Interface</h4>
+            <APITable
+                data={NamePathAPI}
+                subTitle={'NamePath'}
+                showApi={false}
+            />
+
+            <APITable
+                data={FieldDataAPI}
+                subTitle={'FieldData'}
+                showApi={false}
+            />
+            <APITable
+                data={RuleAPI}
+                subTitle={'Rule'}
+                showApi={false}
+            />
+
+            <APITable
+                data={WatchOptionsAPI}
+                subTitle={'WatchOptions'}
                 showApi={false}
             />
         </div>

@@ -77,7 +77,12 @@ const FormItemLabel: FC<FormItemLabelProps> = ({
                 'is-wrap': labelWrap ?? formLabelWrap ?? false
             })}
             style={{
-                width: mergedLabelWidth && layout === 'horizontal' ? +mergedLabelWidth : 'auto'
+                width:
+                    mergedLabelWidth && layout === 'horizontal'
+                        ? typeof mergedLabelWidth === 'number'
+                            ? `${mergedLabelWidth}px`
+                            : mergedLabelWidth
+                        : 'auto'
             }}
         >
             <Label

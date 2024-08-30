@@ -30,10 +30,10 @@
                 }
 
                 &-comp {
-                    display: flex;
+                    display: inline-flex;
                     align-items: center;
                     margin: 0;
-                    width: 100%;
+                    max-width: 100%;
                     min-height: 32px;
                     word-break: keep-all;
                     white-space: nowrap;

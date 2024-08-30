@@ -242,7 +242,7 @@ return (
             shouldUpdate
         >
             {() => (
-                <div>
+                <div style={{background: '#eee'}}>
                     <pre>{JSON.stringify(fieldForm.getFieldsValue(), null, 2)}</pre>
                 </div>
             )}
