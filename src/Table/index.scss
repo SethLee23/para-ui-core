@@ -392,6 +392,14 @@
           }
         }
 
+        // 拖动行
+        & .drag-row {
+          width: 53px;
+          cursor: pointer;
+          border-left: 1px solid $NA2;
+          right: 0;
+        }
+
         &.table-head-inside {
         }
 
@@ -444,6 +452,35 @@
 
             &.table-operate {
               padding-right: 16px;
+
+              & > .table-operate-box {
+                display: flex;
+                align-items: center;
+
+                .drag-btn-line {
+                  display: inline-block;
+                  width: 1px;
+                  height: 12px;
+                  background-color: $NPT2;
+                  margin: 0 10px;
+                }
+
+                .drag-row-btn {
+                  cursor: all-scroll;
+
+                  svg {
+                    font-size: 18px;
+                  }
+                }
+              }
+
+              &.table-operate-center {
+                padding-right: 8px;
+
+                & > .table-operate-box {
+                  justify-content: center;
+                }
+              }
             }
           }
 

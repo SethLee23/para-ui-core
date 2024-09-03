@@ -3,13 +3,12 @@
  * @date 2024/8/1 15:42
  * @description 排序容器
  */
-import React, {FunctionComponent, ReactNode, useRef} from 'react';
+import React, {FunctionComponent, ReactNode} from 'react';
 import clsx from "clsx";
 import {$prefixCls} from "../GlobalContext/constant";
 import {ReactSortable} from 'react-sortablejs';
 import Drag from "@para-ui/icons/Drag";
 import './index.scss';
-import {DeepClone} from "@paraview/lib";
 
 export interface SortBoxListItemProps {
     render?: ReactNode;
@@ -28,8 +27,6 @@ export interface SortBoxProps {
     marginBottom?: string;
     /** 数据 */
     list?: SortBoxListItemProps[];
-    /** 删除多余字段selected,chosen, 默认true */
-    deleteSurplus?: boolean;
     /** 排序事件 */
     onSort?: (list: SortBoxListItemProps[]) => void;
 }
@@ -41,7 +38,6 @@ export const SortBox: FunctionComponent<SortBoxProps> = (props: SortBoxProps) =>
         type = 'fill',
         list,
         marginBottom = '10px',
-        deleteSurplus,
         onSort
     } = props;
 
@@ -80,13 +76,15 @@ export const SortBox: FunctionComponent<SortBoxProps> = (props: SortBoxProps) =>
         if (evt.oldIndex === evt.newIndex) return;
         const newList: SortBoxListItemProps[] = [...(list || [])];
         moveElementToNthPosition(newList, evt.oldIndex, evt.newIndex);
-        newList.forEach((item: SortBoxListItemProps) => {
-            if(deleteSurplus) {
-                delete item.selected;
-                delete item.chosen;
-            }
-        })
         onSort && onSort(newList);
+    }
+
+    const handleList = () => {
+        const arr: any[] = [];
+        list?.forEach((item) => {
+            arr.push({});
+        })
+        return arr;
     }
 
     return (
@@ -99,9 +97,9 @@ export const SortBox: FunctionComponent<SortBoxProps> = (props: SortBoxProps) =>
             style={style}
         >
             <ReactSortable
-                list={list as any || []}
+                list={handleList()}
                 handle={'.sort-icon'}
-                animation={150}
+                animation={300}
                 setList={onDragSort}
                 onEnd={onEnd}
             >

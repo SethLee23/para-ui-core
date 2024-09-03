@@ -11,6 +11,8 @@ import { DragResultProps } from './thElement';
 export interface TableHeadProps extends TableHeadBodyPublicProps {
     /** 是否拖动列 */
     dragColumn?: boolean;
+    /** 拖动行 */
+    dragRow?: boolean;
     /** 表格每列没设置宽度的默认宽度, 默认80 */
     lineWidth?: number;
     /** 排序触发事件 property: 属性名 */

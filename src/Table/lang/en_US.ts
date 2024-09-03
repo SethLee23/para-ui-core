@@ -6,5 +6,6 @@ export default {
     loadMore: 'Load more',
     refresh: 'Refresh',
     selectNum: 'Selected {num} items',
-    selectAll: 'Select All'
+    selectAll: 'Select All',
+    dragSort: 'Drag Sort'
 };

@@ -3,9 +3,9 @@
  * @date 2021/8/6 11:06
  * @description 表格内容参数
  */
-import React, { ReactNode } from 'react';
-import { TableHeadBodyPublicProps, Anyjson, ExpandableStatus } from './interface';
-import { EmptyProps } from '../Empty';
+import React, {ReactNode} from 'react';
+import {TableHeadBodyPublicProps, Anyjson, ExpandableStatus} from './interface';
+import {EmptyProps} from '../Empty';
 
 /** 表格头部参数 */
 export interface TableBodyProps extends TableHeadBodyPublicProps {
@@ -73,4 +73,8 @@ export interface TableBodyProps extends TableHeadBodyPublicProps {
     onClickRow?: (row: any, e: any) => void;
     /** 用来计算表格行数 */
     lineHeight?: number;
+    /** 拖动行 */
+    dragRow?: boolean;
+    /** 拖动行事件 */
+    onDragRow?: (evt: any) => void;
 }

@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {render, screen, fireEvent, act} from '@testing-library/react';
 import Table from '../../../src/Table';
+import Checkbox from '../../../src/Checkbox';
 import {HeadDataProps, OrderType} from "../../../src/Table/interface";
 import {sleep} from "../../utils";
 import {$prefixCls} from "../../../src/GlobalContext/constant";
@@ -913,4 +914,175 @@ describe('Table Component', () => {
             )
         }
     });*/
+    it('Table drag row', async () => {
+        let bol = false;
+        const Test = () => {
+            const [dataSource, setDataSource] = useState<any[]>([]);
+            const [loadingMapping, setLoadingMapping] = useState<any>({});
+            const [checked, setChecked] = useState<any>(true);
+
+            useEffect(() => {
+                const arr: any[] = [];
+                for (let i = 0; i < 5; i += 1) {
+                    const obj: any = {
+                        key: i + 'key',
+                        name: '张三',
+                        age: 18,
+                        sex: i % 2,
+                        address: `上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号
+            上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666
+            号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666
+            号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号
+            上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上
+            海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666
+            号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号上海市浦东新区川沙新镇666号`
+                    };
+                    arr.push(obj);
+                }
+                setDataSource(arr);
+            }, []);
+
+            const headData: HeadDataProps[] = [
+                {
+                    name: 'key',
+                    label: 'key',
+                    align: 'left',
+                    selected: true,
+                    sort: false,
+                    width: 80,
+                    fixed: "left"
+                },
+                {
+                    name: 'name',
+                    label: '姓名',
+                    selected: true
+                },
+                {
+                    name: 'age',
+                    label: '年龄',
+                    selected: true,
+                    filter: true,
+                    enums: [
+                        {
+                            displayName: '18',
+                            value: 18
+                        },
+                        {
+                            displayName: '20',
+                            value: 20
+                        }
+                    ]
+                },
+                {
+                    name: 'sex',
+                    label: '性别',
+                    selected: true,
+                    filter: true,
+                    filterRadioL: true,
+                    enums: [
+                        {
+                            displayName: '男',
+                            value: 1
+                        },
+                        {
+                            displayName: '女',
+                            value: 0
+                        }
+                    ]
+                },
+                {
+                    name: 'address',
+                    label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+                    selected: true,
+                    fixed: "right",
+                    width: '200px'
+                }
+            ];
+
+            const handBtnList = (row: any): OperateBtnListProps[] => {
+                return [
+                    {
+                        label: '编辑',
+                        icon: <EditOutline />,
+                        onClick: async (item: OperateBtnListProps) => {
+                            console.log(row, item);
+                            const reslut: boolean = await new Promise((resolve, reject) => {
+                                setTimeout(() => {
+                                    resolve(false);
+                                }, 2000);
+                            });
+                            return reslut;
+                        }
+                    },
+                    {
+                        key: 'view',
+                        label: '查看',
+                        icon: <BlacklistAudit />,
+                        onClick: (item: OperateBtnListProps) => {
+                            console.log(row, item);
+                            const loadingJson = loadingMapping[row.key] || {};
+                            loadingJson.view = true;
+                            loadingMapping[row.key] = loadingJson;
+                            setLoadingMapping({...loadingMapping});
+                            setTimeout(() => {
+                                loadingJson.view = false;
+                                loadingMapping[row.key] = loadingJson;
+                                setLoadingMapping({...loadingMapping});
+                            }, 1000);
+                        }
+                    },
+                    {
+                        label: '删除',
+                        icon: <Delete />,
+                        //danger: true
+                    },
+                    {
+                        label: '清理'
+                    },
+                    {
+                        label: '清理清理'
+                    }
+                ];
+            }
+
+            const changeCheck = (event: React.ChangeEvent<HTMLInputElement>, bol: boolean) => {
+                setChecked(bol);
+            };
+
+            const onDragRow = (list: any[], evt: any) => {
+
+            }
+
+            return (
+                <>
+                    <Checkbox label={'存在操作列'} checked={checked} onChange={changeCheck} />
+                    <div style={{width: '100%', height: '600px', marginTop: '20px'}}>
+                        <Table
+                            data={dataSource}
+                            headData={headData}
+                            dragRow={true}
+                            pagination={false}
+                            operate={checked ? {
+                                label: '操作',
+                                //width: '200px',
+                                operateBtnRender: (row: any) => {
+                                    return {
+                                        list: handBtnList(row),
+                                        loadingMapping: loadingMapping[row.key]
+                                    };
+                                }
+                            } : undefined}
+                            onDragRow={onDragRow}
+                        />
+                    </div>
+                </>
+            );
+        }
+        await act(async () => {
+            const {container} = render(<Test />);
+            await sleep(300);
+            const btn = container.querySelector('.drag-row-btn')!;
+            fireEvent.mouseDown(btn!);
+        })
+    });
 });
