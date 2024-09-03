@@ -13,28 +13,29 @@ import {
   customTimeLine,
 } from "./codeString";
 import apiData, { dataItemApi } from "./api";
-import LoadingOutlined from "@para-ui/icons/LoadingF";
 import Collapse from "src/Collapse";
 import CheckCircleF from "@para-ui/icons/CheckCircleF";
 import CloseCircleF from "@para-ui/icons/CloseCircleF";
-import Complete from '@para-ui/icons/CheckCircleF';
+// import Complete from '@para-ui/icons/CheckCircleF';
 import "./index.scss";
 
 const { Panel } = Collapse;
+
+
 
 //timeLine
 const ParaTimeLine: FunctionComponent = () => {
   const iconData = [
     {
-      dotIcon: <Complete/>,
+      dotIcon: <CheckCircleF/>,
       content: Date(),
     },
     {
-      dotIcon: <Complete/>,
+      dotIcon: <CheckCircleF/>,
       content: Date(),
     },
     {
-      dotIcon: <Complete/>,
+      dotIcon: <CheckCircleF/>,
       content: Date(),
     },
   ];
@@ -159,7 +160,6 @@ const ParaTimeLine: FunctionComponent = () => {
     <div className={"paraui-timeLine-demo"}>
       <Title name={"时间轴"}>代码演示</Title>
       <CodeBox
-        components={{Timeline,LoadingOutlined,Collapse,CheckCircleF,CloseCircleF,Panel}}
         code={numTimeLine}
         title={"基本用法"}
         description={"最基本的用法"}
@@ -168,7 +168,6 @@ const ParaTimeLine: FunctionComponent = () => {
       </CodeBox>
       <CodeBox
         code={TimeLineCollapse}
-        components={{Timeline,LoadingOutlined,Collapse,CheckCircleF,CloseCircleF,Panel}}
         title={"折叠的时间轴"}
         description={"组件库提供代码模板，需产线自行书写"}
       >
@@ -176,7 +175,6 @@ const ParaTimeLine: FunctionComponent = () => {
       </CodeBox>
       <CodeBox
         code={customTimeLine}
-        components={{Timeline,LoadingOutlined,Collapse,CheckCircleF,CloseCircleF,Panel}}
         title={"其他形式的时间轴"}
         description={"时间轴内容自定义，产线自行书写"}
       >
@@ -184,7 +182,6 @@ const ParaTimeLine: FunctionComponent = () => {
       </CodeBox>
       <CodeBox
         code={iconTimeLine}
-        components={{Timeline,LoadingOutlined,Collapse,CheckCircleF,CloseCircleF,Panel,Complete}}
         title={"图标用法"}
         description={"带有图标的时间轴"}
       >
@@ -193,14 +190,12 @@ const ParaTimeLine: FunctionComponent = () => {
       <CodeBox
         code={alignTimeline}
         title={"内容排列方向"}
-        components={{Timeline,LoadingOutlined,Collapse,CheckCircleF,CloseCircleF,Panel}}
         description={"align 可以设置内容位于时间轴的位置"}
       >
         <Timeline data={data} align={"right"} />
       </CodeBox>
       <CodeBox
         code={alternateTimeline}
-        components={{Timeline,LoadingOutlined,Collapse,CheckCircleF,CloseCircleF,Panel}}
         title={"交替展现"}
         description={"内容在时间轴两侧轮流出现。"}
       >
@@ -208,7 +203,6 @@ const ParaTimeLine: FunctionComponent = () => {
       </CodeBox>
       <CodeBox
         code={doubleTimeline}
-        components={{Timeline,LoadingOutlined,Collapse,CheckCircleF,CloseCircleF,Panel}}
         title={"双列展现"}
         description={"内容在时间轴两侧出现。"}
       >

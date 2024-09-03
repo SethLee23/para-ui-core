@@ -1,4 +1,4 @@
-import React, { FC, useState, useContext, useRef, useEffect } from 'react';
+import React, {FC, useState, useContext, useRef, useEffect, useCallback} from 'react';
 import ReactDOM from 'react-dom';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
@@ -16,9 +16,11 @@ import { debounce } from 'src/ComboSelect/utils';
 import EditFile from '@para-ui/icons/EditFile';
 import * as ParUI from 'src/index';
 import * as monaco from 'monaco-editor';
+import MergedModules from '../index'
+
+import dayjs from "dayjs";
 
 import './index.scss';
-
 const IconButton = Button.IconButton;
 
 loader.config({ monaco });
@@ -42,17 +44,27 @@ interface CodeBoxProps {
      */
     description: React.ReactNode;
     /**
-     * 依赖组件
+     * components
      */
-    components?: Record<string, any>;
+    components?: any;
 }
 
 const systemJsDefine = window.define;
 window.define = null;
 
+const COMMON_COMP = {
+    ...MergedModules,
+
+}
+
 const BOX_COMMON_DEPENDENCY = {
     ...window,
     ...ParUI,
+    useState,
+    useEffect,
+    useContext,
+    useRef,
+    useCallback,
     console,
     Array,
     Date,
@@ -66,12 +78,19 @@ const BOX_COMMON_DEPENDENCY = {
     WeakSet,
     Promise,
     Symbol,
-    Math
+    Math,
+    Error,
+    Document,
+    dayjs,
+    React
 };
+
+
+
 
 //code box
 const CodeBox: FC<CodeBoxProps> = props => {
-    const { code, title, description, components = {} } = props;
+    const { code, title, description, components} = props;
     const { Message } = useContext(Global);
     const [expandCode, setExpandCode] = useState<boolean>(false);
     const [editCode, setEditCode] = useState<boolean>(false);
@@ -84,12 +103,7 @@ const CodeBox: FC<CodeBoxProps> = props => {
         try {
             if (ref.current && code) {
                 const el = ref.current;
-                const sandbox = withSandbox({
-                  ...BOX_COMMON_DEPENDENCY,
-                  ...components,
-                    React,
-                    ReactDOM
-                });
+                const sandbox = withSandbox({...BOX_COMMON_DEPENDENCY, ...(components||{}), ...COMMON_COMP, React, ReactDOM});
                 const Template = () => {
                     return `
                 <>{

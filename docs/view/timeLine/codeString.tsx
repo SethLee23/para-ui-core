@@ -5,19 +5,19 @@
  */
 export const iconTimeLine = `
 import Timeline from '@para-ui/core/Timeline';
-import Complete from '@para-ui/icons/CheckCircleF';
+import CheckCircleF from '@para-ui/icons/CheckCircleF';
 
 const data = [
     {
-        dotIcon: <Complete/>,
+        dotIcon: <CheckCircleF/>,
         content: Date(),
     },
     {
-        dotIcon: <Complete/>,
+        dotIcon: <CheckCircleF/>,
         content: Date(),
     },
     {
-        dotIcon: <Complete/>,
+        dotIcon: <CheckCircleF/>,
         content: Date()
     }
 ];
@@ -31,7 +31,7 @@ return(
 
 export const TimeLineCollapse = `
 import Timeline from '@para-ui/core/Timeline';
-import Complete from '@para-ui/icons/CheckCircleF';
+import CheckCircleF from '@para-ui/icons/CheckCircleF';
 import Collapse from "src/Collapse";
 
 const { Panel } = Collapse;

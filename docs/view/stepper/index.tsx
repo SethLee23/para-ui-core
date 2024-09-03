@@ -38,7 +38,7 @@ const ParaStepper: FunctionComponent = () => {
     return (
         <div className={'paraui-stepper-demo'}>
             <Title name={'步骤条'}>代码演示</Title>
-            <CodeBox components={{Stepper,Accelerate,Unlock,StopCircle}}code={basicStepper} title={'基本'} description={'数字步骤条'}>
+            <CodeBox components={{Stepper,Accelerate,Unlock,StopCircle}} code={basicStepper} title={'基本'} description={'数字步骤条'}>
                 <Stepper  steps={steps} activeStep={0}/>
             </CodeBox>
             <CodeBox components={{Stepper,Accelerate,Unlock,StopCircle}}  code={stepperWithIcon} title={'带图标的步骤条'} description={'图标步骤条'}>

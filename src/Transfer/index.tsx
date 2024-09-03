@@ -44,7 +44,6 @@ interface TransferProps {
     render?: (data: ItemDataProps) => void;
     customKey?: string;
 }
-
 export const Transfer = (props: TransferProps) => {
     const intl = useFormatMessage('Transfer', localeJson);
     const {
@@ -62,7 +61,6 @@ export const Transfer = (props: TransferProps) => {
         render = item => {}
     } = props;
 
-    const [transData, setTransData] = useState<{ [name: string]: ItemDataProps }>({});
     const [leftData, setLeftData] = useState<ItemDataProps[]>([]);
     const [rightData, setRightData] = useState<ItemDataProps[]>([]);
     const [leftCount, setLeftCount] = useState<number[]>([]);
@@ -73,7 +71,7 @@ export const Transfer = (props: TransferProps) => {
     const [animationsLock, setAnimationLock] = useState(false);
 
     const onchange = useCallback(
-        (e: any, bol: boolean, index: number, direction: 'left' | 'right', multiple: boolean) => {
+        (e, bol: boolean, index: number, direction: 'left' | 'right', multiple: boolean) => {
             if (direction === 'left') {
                 !multiple && leftData.forEach(item => (item.checked = false));
                 leftData[index].checked = bol;
@@ -235,32 +233,26 @@ export const Transfer = (props: TransferProps) => {
     }, []);
 
     useEffect(() => {
-        if (data.length) {
-            const leftData: any = {};
-            data.forEach(item => {
-                const key = item[customKey];
-                render(item);
-                leftData[key] = item;
-            });
-            setTransData({ ...leftData });
-        }
-    }, [data]);
-
-    useEffect(() => {
         const rData: any = [];
         const lData = [];
+        const leftData: Record<string, ItemDataProps> = {};
+        data.forEach(item => {
+            const key = item[customKey];
+            render(item);
+            leftData[key] = item;
+        });
         value?.forEach(item => {
-            if (transData[item]) {
-                rData.push(transData[item]);
-                delete transData[item];
+            if (leftData[item]) {
+                rData.push(leftData[item]);
+                delete leftData[item];
             }
         });
-        for (const key in transData) {
-            lData.push(transData[key]);
+        for (const key in leftData) {
+            lData.push(leftData[key]);
         }
         setRightData([...rData]);
         setLeftData([...lData]);
-    }, [value, transData]);
+    }, [value, data]);
 
     useEffect(() => {
         const arr: number[] = [];
