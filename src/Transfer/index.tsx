@@ -43,6 +43,7 @@ interface TransferProps {
     rightIcon?: (item: ItemDataProps) => ReactNode;
     render?: (data: ItemDataProps) => void;
     customKey?: string;
+    disabled?: boolean;
 }
 export const Transfer = (props: TransferProps) => {
     const intl = useFormatMessage('Transfer', localeJson);
@@ -58,9 +59,9 @@ export const Transfer = (props: TransferProps) => {
         trim = false,
         multiple = true,
         rightIcon,
-        render = item => {}
+        render = item => {},
+        disabled
     } = props;
-
     const [leftData, setLeftData] = useState<ItemDataProps[]>([]);
     const [rightData, setRightData] = useState<ItemDataProps[]>([]);
     const [leftCount, setLeftCount] = useState<number[]>([]);
@@ -89,12 +90,12 @@ export const Transfer = (props: TransferProps) => {
         (checked, direction) => {
             if (direction === 'left') {
                 leftData.forEach(item => {
-                    if (!item.disabled && !item.hide) item.checked = checked;
+                    if (!item.disabled && !item.hide && !disabled) item.checked = checked;
                 });
                 setLeftData([...leftData]);
             } else {
                 rightData.forEach(item => {
-                    if (!item.disabled && !item.hide) item.checked = checked;
+                    if (!item.disabled && !item.hide  && !disabled) item.checked = checked;
                 });
                 setRightData([...rightData]);
             }
@@ -106,12 +107,12 @@ export const Transfer = (props: TransferProps) => {
         direction => {
             if (direction === 'left') {
                 leftData.forEach(item => {
-                    if (!item.disabled && !item.hide) item.checked = !item.checked;
+                    if (!item.disabled && !item.hide  && !disabled) item.checked = !item.checked;
                 });
                 setLeftData([...leftData]);
             } else {
                 rightData.forEach(item => {
-                    if (!item.disabled && !item.hide) item.checked = !item.checked;
+                    if (!item.disabled && !item.hide && !disabled) item.checked = !item.checked;
                 });
                 setRightData([...rightData]);
             }
@@ -272,100 +273,102 @@ export const Transfer = (props: TransferProps) => {
     }, [leftData, rightData]);
 
     return (
-        <div className={clsx(`${$prefixCls}-transfer`, className)}>
-            <Box
-                title={titles[0]}
-                queryAll={queryAll}
-                data={leftData}
-                style={style}
-                direction="left"
-                customKey={customKey}
-                rightIcon={rightIcon}
-                onchange={onchange}
-                multiple={multiple}
-                onMove={onMove}
-                inverse={inverse}
-                onSearch={onSearch}
-            />
-            <div className="moveBtn">
-                <Button.IconButton
-                    className={'btn btn-right'}
-                    disabled={leftCount.length <= 0}
-                    toolTipTitle={leftCount.length <= 0 ? intl({ id: 'rightBtnTips' }) : ''}
-                    TooltipProps={{
-                        arrow: false,
-                        placement: 'bottomLeft'
-                    }}
-                    onClick={() => {
-                        onMove('right');
-                    }}
-                >
-                    <Right />
-                </Button.IconButton>
-                <Button.IconButton
-                    className={'btn btn-left'}
-                    disabled={rightCount.length <= 0 || rightData[0]?.checked || animationsLock}
-                    toolTipTitle={rightCount.length <= 0 || rightData[0]?.checked ? intl({ id: 'leftBtnTips' }) : ''}
-                    TooltipProps={{
-                        arrow: false,
-                        placement: 'bottomLeft'
-                    }}
-                    onClick={() => {
-                        fluctuation('up');
-                    }}
-                >
-                    <Up />
-                </Button.IconButton>
-                <Button.IconButton
-                    className={'btn btn-left'}
-                    disabled={rightCount.length <= 0 || rightData[rightData.length - 1]?.checked || animationsLock}
-                    toolTipTitle={
-                        rightCount.length <= 0 || rightData[rightData.length - 1]?.checked
-                            ? intl({ id: 'leftBtnTips' })
-                            : ''
-                    }
-                    TooltipProps={{
-                        arrow: false,
-                        placement: 'bottomLeft'
-                    }}
-                    onClick={() => {
-                        fluctuation('down');
-                    }}
-                >
-                    <Down />
-                </Button.IconButton>
-                <Button.IconButton
-                    className={'btn btn-left'}
-                    disabled={rightCount.length <= 0}
-                    toolTipTitle={rightCount.length <= 0 ? intl({ id: 'leftBtnTips' }) : ''}
-                    TooltipProps={{
-                        arrow: false,
-                        placement: 'bottomLeft'
-                    }}
-                    onClick={() => {
-                        onMove('left');
-                    }}
-                >
-                    <Left />
-                </Button.IconButton>
+        <div className={clsx(`${$prefixCls}-transfer`, className, { [`${$prefixCls}-transfer-disabled`]: disabled })}>
+            <div className={`${$prefixCls}-transfer-container`}>
+                <Box
+                    title={titles[0]}
+                    queryAll={queryAll}
+                    data={leftData}
+                    style={style}
+                    direction="left"
+                    customKey={customKey}
+                    rightIcon={rightIcon}
+                    onchange={onchange}
+                    multiple={multiple}
+                    onMove={onMove}
+                    inverse={inverse}
+                    onSearch={onSearch}
+                />
+                <div className="moveBtn">
+                    <Button.IconButton
+                        className={'btn btn-right'}
+                        disabled={leftCount.length <= 0 || disabled}
+                        toolTipTitle={leftCount.length <= 0 ? intl({ id: 'rightBtnTips' }) : ''}
+                        TooltipProps={{
+                            arrow: false,
+                            placement: 'bottomLeft'
+                        }}
+                        onClick={() => {
+                            onMove('right');
+                        }}
+                    >
+                        <Right />
+                    </Button.IconButton>
+                    <Button.IconButton
+                        className={'btn btn-left'}
+                        disabled={rightCount.length <= 0 || rightData[0]?.checked || animationsLock || disabled}
+                        toolTipTitle={rightCount.length <= 0 || rightData[0]?.checked ? intl({ id: 'leftBtnTips' }) : ''}
+                        TooltipProps={{
+                            arrow: false,
+                            placement: 'bottomLeft'
+                        }}
+                        onClick={() => {
+                            fluctuation('up');
+                        }}
+                    >
+                        <Up />
+                    </Button.IconButton>
+                    <Button.IconButton
+                        className={'btn btn-left'}
+                        disabled={rightCount.length <= 0 || rightData[rightData.length - 1]?.checked || animationsLock || disabled}
+                        toolTipTitle={
+                            rightCount.length <= 0 || rightData[rightData.length - 1]?.checked
+                                ? intl({ id: 'leftBtnTips' })
+                                : ''
+                        }
+                        TooltipProps={{
+                            arrow: false,
+                            placement: 'bottomLeft'
+                        }}
+                        onClick={() => {
+                            fluctuation('down');
+                        }}
+                    >
+                        <Down />
+                    </Button.IconButton>
+                    <Button.IconButton
+                        className={'btn btn-left'}
+                        disabled={rightCount.length <= 0 || disabled}
+                        toolTipTitle={rightCount.length <= 0 ? intl({ id: 'leftBtnTips' }) : ''}
+                        TooltipProps={{
+                            arrow: false,
+                            placement: 'bottomLeft'
+                        }}
+                        onClick={() => {
+                            onMove('left');
+                        }}
+                    >
+                        <Left />
+                    </Button.IconButton>
+                </div>
+                <Box
+                    title={titles[1]}
+                    queryAll={queryAll}
+                    data={rightData}
+                    style={style}
+                    direction="right"
+                    customKey={customKey}
+                    rightIcon={rightIcon}
+                    onchange={onchange}
+                    multiple={multiple}
+                    onMove={onMove}
+                    inverse={inverse}
+                    fluctuationPosition={fluctuationPosition}
+                    fluctuationOrther={fluctuationOrther}
+                    onEndSort={onEndSort}
+                    onSearch={onSearch}
+                />
             </div>
-            <Box
-                title={titles[1]}
-                queryAll={queryAll}
-                data={rightData}
-                style={style}
-                direction="right"
-                customKey={customKey}
-                rightIcon={rightIcon}
-                onchange={onchange}
-                multiple={multiple}
-                onMove={onMove}
-                inverse={inverse}
-                fluctuationPosition={fluctuationPosition}
-                fluctuationOrther={fluctuationOrther}
-                onEndSort={onEndSort}
-                onSearch={onSearch}
-            />
         </div>
     );
 };

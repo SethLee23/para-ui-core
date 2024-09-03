@@ -23,6 +23,7 @@ import { $prefixCls } from '../GlobalContext/constant';
 import ToolTip, { TooltipProps } from '../../src/Tooltip';
 import localeJson from './lang';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
+import HelperText from "../HelperText";
 
 export interface ShowSearchType<OptionType extends BaseOptionType = DefaultOptionType> {
     filter?: (inputValue: string, options: OptionType[], fieldNames: FieldNames) => boolean;
@@ -150,6 +151,9 @@ export type InternalCascaderProps<OptionType extends BaseOptionType = DefaultOpt
     'onChange'
 > & {
     onChange?: (value: SingleValueType | SingleValueType[], selectOptions: OptionType[] | OptionType[][]) => void;
+    error?: boolean,
+    hideErrorDom?: boolean,
+    helperText?: string,
 };
 
 export type CascaderRef = Omit<BaseSelectRef, 'scrollTo'>;
@@ -177,6 +181,7 @@ const Cascader = React.forwardRef<CascaderRef, InternalCascaderProps>((props, re
         id,
         prefixCls = `${$prefixCls}-cascader`,
         fieldNames,
+        className,
 
         // Value
         defaultValue,
@@ -226,6 +231,11 @@ const Cascader = React.forwardRef<CascaderRef, InternalCascaderProps>((props, re
         disabled = false,
         loading,
         disabledTooltip,
+
+        // error
+        error = false,
+        hideErrorDom,
+        helperText = '',
 
         // Children
         children,
@@ -509,7 +519,8 @@ const Cascader = React.forwardRef<CascaderRef, InternalCascaderProps>((props, re
     const childrenMemo = React.useMemo(() => {
         const contentClass = clsx(`${$prefixCls}-cascader-select-content`, {
             [`${$prefixCls}-cascader-select-value`]: inputLabel,
-            [`${$prefixCls}-cascader-select-disabled`]: disabled
+            [`${$prefixCls}-cascader-select-disabled`]: disabled,
+            [`${$prefixCls}-cascader-error`]: error
         });
         const svgClass = clsx(`select-svg`, {
             [`select-svg-open`]: dropdownVisible
@@ -570,6 +581,13 @@ const Cascader = React.forwardRef<CascaderRef, InternalCascaderProps>((props, re
                 onDropdownVisibleChange={onInternalDropdownVisibleChange}
                 // Children
                 getRawInputElement={() => childrenMemo}
+            />
+            {/* 错误提示 */}
+            <HelperText
+                className="text-field-error-text"
+                error={error}
+                helperText={helperText}
+                hideErrorDom={hideErrorDom}
             />
         </CascaderContext.Provider>
     );
