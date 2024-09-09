@@ -1,0 +1,83 @@
+@import '../../Styles/theme';
+
+.anchor-menu-item {
+    width: 100%;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 400;
+    padding: 0 4px;
+    &:hover{
+        background: rgba(247,248,250,1);
+    }
+    &.active {
+        color: $NP1;
+        .icon-point {
+            background: $NP1;
+        }
+    }
+    &.expanded {
+        .icon-down {
+            transform: rotate(0deg);
+        }
+    }
+    .indent {
+        padding-left: 10px;
+    }
+    .item-content {
+        width: 100%;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        flex: 1 1;
+        overflow: hidden;
+        .title {
+            overflow: hidden;
+            height: 20px;
+            line-height: 20px;
+            cursor: pointer;
+            flex: 1 1;
+            white-space: nowrap;
+            height: 30px;
+            display: flex;
+            align-items: center;
+        }
+    }
+    .icon {
+        flex-shrink: 0;
+        font-size: 14px;
+        width: 14px;
+        height: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .btn-down{
+        height: 30px;
+        padding-right: 6px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        &.none {
+            cursor: none;
+        }
+    }
+    .icon-down {
+        transform: rotate(-90deg);
+        transition: 0.3s;
+        color: $NT1;
+        cursor: pointer;
+        svg{
+            font-size: 14px;
+            color: $NT1;
+        }
+    }
+    .icon-point {
+        width: 4px;
+        height: 4px;
+        background: $NT3;
+        border-radius: 50%;
+    }
+}
