@@ -1221,6 +1221,8 @@ return (
                 onSearch={onSearch}
                 onSelect={selectTip ? onSelect : undefined}
                 onChange={onchange}
+                error={true}
+                helperText={'错误提示'}
             />
         </div>
     </>
