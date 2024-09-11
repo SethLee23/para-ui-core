@@ -1,6 +1,7 @@
 import React, { ReactNode } from 'react';
 import { EmptyProps } from '../Empty';
 import { ReqFuncProps } from './util';
+import {HelperTextDetailProps} from "../HelperText";
 
 /** 搜索方法 */
 export interface SearchFuncProps {
@@ -343,7 +344,7 @@ export interface SelectorDataProps {
 }
 
 /** 组件props */
-export interface SelectorProps {
+export interface SelectorProps extends HelperTextDetailProps {
     /** className */
     className?: string;
     /** 样式 */

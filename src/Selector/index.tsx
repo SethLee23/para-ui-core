@@ -3,7 +3,7 @@
  * @date 2022/7/20 11:22 AM
  * @description 选择器
  */
-import React, { FunctionComponent, useEffect, useState, useRef } from 'react';
+import React, {FunctionComponent, useEffect, useState, useRef} from 'react';
 import {
     SelectorFieldConfigProps,
     SelectorProps,
@@ -15,13 +15,14 @@ import {
 } from './interface';
 import SelectorMain from './selectorMain';
 import SelectorData from './selectorData';
-import { reqFunc, ReqFuncProps } from './util';
-import { ArrayToObject, Cancel } from '@paraview/lib';
+import {reqFunc, ReqFuncProps} from './util';
+import {ArrayToObject, Cancel} from '@paraview/lib';
 import useGlobalProps from '../Hooks/useGlobalProps';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
-import { $prefixCls } from '../GlobalContext/constant';
+import {$prefixCls} from '../GlobalContext/constant';
 import localeJson from '../Selector/lang';
 import './index.scss';
+import HelperText from "../HelperText";
 
 export const handFieldConfig = (fieldConfig?: SelectorFieldConfigProps, rowKey?: string) => {
     const json: SelectorFieldConfigProps = {
@@ -74,18 +75,21 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         onChange,
         onSelect,
         onSearch,
-        onRefresh
+        onRefresh,
+        error = false,
+        hideErrorDom= true,
+        helperText = '',
     } = useGlobalProps<SelectorProps>(props, 'Selector');
     const intl = useFormatMessage('Selector', localeJson);
     const fieldConfigHand: SelectorFieldConfigProps = handFieldConfig(props.fieldConfig, rowKey); // 字段配置,对应数据字段
-    const selectorFieldConfigHand: SelectorFieldConfigProps = { ...fieldConfigHand, ...backDataFieldConfig }; // 选中值字段配置,对应数据字段
+    const selectorFieldConfigHand: SelectorFieldConfigProps = {...fieldConfigHand, ...backDataFieldConfig}; // 选中值字段配置,对应数据字段
     const [currentData, setCurrentData] = useState<SelectorAnyJson[]>([]); // 当前展示的数据
     const [loadMore, setLoadMore] = useState<boolean>(false); // 加载更多
     const [valueCom, setValueCom] = useState<SelectorAnyJson[]>([]); // 绑定的值
     const [valueJsonCom, setValueJsonCom] = useState<Record<string, SelectorAnyJson>>({}); // 绑定的值,json
     const [breadcrumbsList, setBreadcrumbsList] = useState<BreadcrumbsListItem[]>([]); // 面包屑
     const [searchLoading, setSearchLoading] = useState<boolean>(false); // 搜索loading
-    const [searchVal, setSearchVal] = useState<{ val: string }>({ val: '' }); // 搜索值
+    const [searchVal, setSearchVal] = useState<{ val: string }>({val: ''}); // 搜索值
     const [searchList, setSearchList] = useState<SelectorAnyJson[]>([]); // 搜索数据
     const [searchLoadMore, setSearchLoadMore] = useState<boolean>(false); // 是否显示搜索的加载更多按钮
     const [loadingCom, setLoadingCom] = useState<boolean>(true);
@@ -329,7 +333,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
     /** 请求 */
     const handReq = async (obj: ReqFuncProps) => {
         setLoadingCom(true);
-        const { data, err }: any = await reqFunc(obj);
+        const {data, err}: any = await reqFunc(obj);
         if (err) {
             setLoadingCom(false);
             if (constData.current.reqParams.isLazy) {
@@ -616,13 +620,13 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         const arr: BreadcrumbsListItem[] = [...breadcrumbsList];
         // 根路径
         const oneItem = breadcrumbsHead || {
-            label: intl({ id: 'root' }), // 根
+            label: intl({id: 'root'}), // 根
             value: '_paraui_first_floor'
         };
         // 具有搜索结果的上下级
         if (constData.current.searchVal) {
             arr.unshift({
-                label: props.searchBreadcrumbs ? props.searchBreadcrumbs : intl({ id: 'searchResult' }), // 搜索结果
+                label: props.searchBreadcrumbs ? props.searchBreadcrumbs : intl({id: 'searchResult'}), // 搜索结果
                 value: '_paraui_search'
             });
         }
@@ -655,7 +659,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         const oneValue = breadcrumbsHead ? breadcrumbsHead.value : '_paraui_first_floor';
         // 点击搜索结果,显示上一次的搜索
         if (item.value === '_paraui_search') {
-            setSearchVal({ val: constData.current.searchVal });
+            setSearchVal({val: constData.current.searchVal});
             setBreadcrumbsList([...(constData.current.beforeSearchBreadcrumbs || [])]);
             return;
         }
@@ -664,7 +668,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             // 清空搜索态
             constData.current.searchVal = '';
             constData.current.beforeSearchBreadcrumbs = null;
-            setSearchVal({ val: '' });
+            setSearchVal({val: ''});
             handBreadcrumbsList();
         }
         // 设置面包屑
@@ -725,7 +729,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
 
     /** 处理搜索接口 */
     const handReqSearchResult = (result: SearchReqDataProps) => {
-        const { data, err } = result;
+        const {data, err} = result;
         if (err) {
             setSearchLoading(false);
             if (constData.current.reqParams.pagination) {
@@ -887,6 +891,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         if (layout) str += ` ${$prefixCls}-selector-${layout}`;
         if (selectMode) str += ` ${$prefixCls}-selector-${selectMode}`;
         if (disabled === true) str += ` ${$prefixCls}-selector-disabled`;
+        if (error) str += ` ${$prefixCls}-selector-error`;
         return str;
     };
 
@@ -895,45 +900,53 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
             className={handClass()}
             style={style}
         >
-            {layout === 'tb' && handSelectorData()}
-            <SelectorMain
-                url={url}
-                rowKey={rowKey}
-                value={valueJsonCom}
-                loadMore={loadMore}
-                isAllCheck={isAllCheck}
-                list={currentData}
-                groupType={groupType}
-                groupRange={groupRange}
-                fieldConfig={fieldConfigHand}
-                nodeMode={nodeMode}
-                selectMode={selectMode}
-                isLazy={isLazy}
-                detail={detail}
-                detailRender={detailRender}
-                search={search}
-                searchTrigger={searchTrigger}
-                searchPlaceholder={searchPlaceholder}
-                searchLoading={searchLoading}
-                searchVal={searchVal}
-                disabled={disabled}
-                disabledChild={disabledChild}
-                loading={loadingCom}
-                searchLoadMore={searchLoadMore}
-                searchList={searchList}
-                breadcrumbs={breadcrumbs}
-                breadcrumbsSeparator={breadcrumbsSeparator}
-                breadcrumbsList={handBreadcrumbsList()}
-                emptyProps={emptyProps}
-                onLevel={onLevelCom}
-                onSelect={onSelectCom}
-                onLoad={onLoadCom}
-                onAllCheck={onAllCheckCom}
-                onClickBreadcrumbs={onClickBreadcrumbsCom}
-                onSearch={onSearchCom}
-                onRefresh={onRefresh}
+            <div className={'selector-content'}>
+                {layout === 'tb' && handSelectorData()}
+                <SelectorMain
+                    url={url}
+                    rowKey={rowKey}
+                    value={valueJsonCom}
+                    loadMore={loadMore}
+                    isAllCheck={isAllCheck}
+                    list={currentData}
+                    groupType={groupType}
+                    groupRange={groupRange}
+                    fieldConfig={fieldConfigHand}
+                    nodeMode={nodeMode}
+                    selectMode={selectMode}
+                    isLazy={isLazy}
+                    detail={detail}
+                    detailRender={detailRender}
+                    search={search}
+                    searchTrigger={searchTrigger}
+                    searchPlaceholder={searchPlaceholder}
+                    searchLoading={searchLoading}
+                    searchVal={searchVal}
+                    disabled={disabled}
+                    disabledChild={disabledChild}
+                    loading={loadingCom}
+                    searchLoadMore={searchLoadMore}
+                    searchList={searchList}
+                    breadcrumbs={breadcrumbs}
+                    breadcrumbsSeparator={breadcrumbsSeparator}
+                    breadcrumbsList={handBreadcrumbsList()}
+                    emptyProps={emptyProps}
+                    onLevel={onLevelCom}
+                    onSelect={onSelectCom}
+                    onLoad={onLoadCom}
+                    onAllCheck={onAllCheckCom}
+                    onClickBreadcrumbs={onClickBreadcrumbsCom}
+                    onSearch={onSearchCom}
+                    onRefresh={onRefresh}
+                />
+                {layout === 'lr' && handSelectorData()}
+            </div>
+            {/* 错误提示 */}
+            <HelperText
+                error={error}
+                helperText={helperText}
+                hideErrorDom={hideErrorDom}
             />
-            {layout === 'lr' && handSelectorData()}
         </div>
     );
 };
