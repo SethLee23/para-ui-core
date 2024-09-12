@@ -40,11 +40,16 @@
         }
     }
 
+    &__title,
     &__sub-title {
         margin: 16px 0;
         font-size: 16px;
         font-weight: 500;
         color: #333;
+    }
+    &__title {
+        font-size: 18px;
+        font-weight: 700;
     }
 
     &__desc {

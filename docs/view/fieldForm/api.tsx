@@ -140,7 +140,7 @@ export const FormItemAPI = [
     },
     {
         name: 'normalize',
-        desc: '组件获取值后进行转换，再放入 Form 中。不支持异步',
+        desc: '组件获取值后进行转换，再放入 FieldForm 中。不支持异步',
         type: '(value, prevValue, prevValues) => any'
     },
     {
@@ -253,41 +253,149 @@ export const FormItemAPI = [
 
 export const FormListAPI = [
     {
-        name: 'getFieldValue',
-        desc: '获取指定字段值',
-        type: 'function'
+        name: 'children',
+        desc: '渲染函数',
+        type: '(fields: Field[], operation: { add, remove, move }, meta: { errors }) => React.ReactNode'
+    },
+    {
+        name: 'name',
+        desc: '字段名，支持数组。List 本身也是字段，因而 getFieldsValue() 默认会返回 List 下所有值，你可以通过参数改变这一行为',
+        type: 'NamePath'
+    },
+    {
+        name: 'rules',
+        desc: '校验规则，仅支持自定义规则',
+        type: '{ validator, message }[]'
     }
 ];
 
 export const OperationAPI = [
     {
-        name: 'getFieldValue',
-        desc: '获取指定字段值',
-        type: 'function'
+        name: 'add',
+        desc: '新增表单项',
+        type: '(defaultValue?: any, insertIndex?: number) => void'
+    },
+    {
+        name: 'move',
+        desc: '移动表单项',
+        type: '(from: number, to: number) => void'
+    },
+    {
+        name: 'remove',
+        desc: '删除表单项',
+        type: '(index: number | number[]) => void'
     }
 ];
 
 export const FormErrorListAPI = [
     {
-        name: 'getFieldValue',
-        desc: '获取指定字段值',
-        type: 'function'
+        name: 'errors',
+        desc: '错误列表',
+        type: 'ReactNode[]'
     }
 ];
 
 export const FormProviderAPI = [
     {
-        name: 'getFieldValue',
-        desc: '获取指定字段值',
-        type: 'function'
+        name: 'onFormChange',
+        desc: '子表单字段更新时触发',
+        type: 'function(formName: string, info: { changedFields, forms })'
+    },
+    {
+        name: 'onFormFinish',
+        desc: '子表单提交时触发',
+        type: 'function(formName: string, info: { values, forms })'
     }
 ];
 
 export const FormInstanceAPI = [
     {
+        name: 'getFieldError',
+        desc: '获取对应字段名的错误信息',
+        type: '(name: NamePath) => string[]'
+    },
+    {
+        name: 'getFieldInstance',
+        desc: '获取对应字段实例',
+        type: '(name: NamePath) => any'
+    },
+    {
+        name: 'getFieldsError',
+        desc: '获取一组字段名对应的错误信息，返回为数组形式',
+        type: '(nameList?: NamePath[]) => FieldError[]'
+    },
+    {
+        name: 'getFieldsValue',
+        desc: '获取一组字段名对应的值，会按照对应结构返回。默认返回现存字段值，当调用 getFieldsValue(true) 时返回所有值',
+        type: 'GetFieldsValue'
+    },
+    {
         name: 'getFieldValue',
-        desc: '获取指定字段值',
-        type: 'function'
+        desc: '获取对应字段名的值',
+        type: '(name: NamePath) => any'
+    },
+    {
+        name: 'isFieldsTouched',
+        desc: '检查一组字段是否被用户操作过，allTouched 为 true 时检查是否所有字段都被操作过',
+        type: '(nameList?: NamePath[], allTouched?: boolean) => boolean'
+    },
+    {
+        name: 'isFieldTouched',
+        desc: '检查对应字段是否被用户操作过',
+        type: '(name: NamePath) => boolean'
+    },
+    {
+        name: 'isFieldValidating',
+        desc: '检查对应字段是否正在校验',
+        type: '(name: NamePath) => boolean'
+    },
+    {
+        name: 'resetFields',
+        desc: '重置一组字段到 initialValues',
+        type: '(fields?: NamePath[]) => void'
+    },
+    {
+        name: 'setFields',
+        desc: '设置一组字段状态',
+        type: '(fields: FieldData[]) => void'
+    },
+    {
+        name: 'setFieldValue',
+        desc: '设置表单的值（该值将直接传入 fieldForm store 中并且重置错误信息。如果你不希望传入对象被修改，请克隆后传入）',
+        type: '(name: NamePath, value: any) => void'
+    },
+    {
+        name: 'setFieldsValue',
+        desc: '设置表单的值（该值将直接传入 fieldForm store 中并且重置错误信息。如果你不希望传入对象被修改，请克隆后传入）。如果你只想修改 FieldForm.List 中单项值，请通过 setFieldValue 进行指定',
+        type: '(values) => void'
+    },
+    {
+        name: 'submit',
+        desc: '提交表单，与点击 submit 按钮效果相同',
+        type: '() => void'
+    },
+    {
+        name: 'validateFields',
+        desc: '触发表单验证，设置 recursive 时会递归校验所有包含的路径',
+        type: '(nameList?: NamePath[], config?: ValidateConfig) => Promise'
+    }
+];
+
+export const ValidateFieldsAPI = [
+    {
+        name: 'validateOnly',
+        desc: '仅校验内容而不会将错误信息展示到 UI 上',
+        type: 'boolean'
+    },
+    {
+        name: 'recursive',
+        desc: '对提供的 nameList 与其子路径进行递归校验',
+        type: 'boolean'
+    },
+    {
+        name: 'dirty',
+        desc: '可以很方便的仅校验用户操作过和被校验过的字段',
+        type: 'boolean'
     }
 ];
 
@@ -313,7 +421,7 @@ export const FieldDataAPI = [
     {
         name: 'name',
         desc: '字段名称',
-        type: 'NamePath'
+        type: 'NamePath[]'
     },
     {
         name: 'touched',
@@ -334,24 +442,93 @@ export const FieldDataAPI = [
 
 export const RuleAPI = [
     {
-        name: 'getFieldValue',
-        desc: '获取指定字段值',
-        type: 'function'
-    }
-];
-
-export const ValidateMessagesAPI = [
+        name: 'defaultField',
+        desc: '仅在 type 为 array 类型时有效，用于指定数组元素的校验规则',
+        type: 'rule'
+    },
     {
-        name: 'getFieldValue',
-        desc: '获取指定字段值',
-        type: 'function'
+        name: 'enum',
+        desc: '是否匹配枚举中的值（需要将 type 设置为 enum）',
+        type: 'any[]'
+    },
+    {
+        name: 'fields',
+        desc: '仅在 type 为 array 或 object 类型时有效，用于指定子元素的校验规则',
+        type: 'Record<string, rule>'
+    },
+    {
+        name: 'len',
+        desc: 'string 类型时为字符串长度；number 类型时为确定数字； array 类型时为数组长度',
+        type: 'number'
+    },
+    {
+        name: 'max',
+        desc: '必须设置 type：string 类型为字符串最大长度；number 类型时为最大值；array 类型时为数组最大长度',
+        type: 'number'
+    },
+    {
+        name: 'min',
+        desc: '必须设置 type：string 类型为字符串最小长度；number 类型时为最小值；array 类型时为数组最小长度',
+        type: 'number'
+    },
+    {
+        name: 'message',
+        desc: '错误信息，不设置时会通过模板自动生成',
+        type: 'string'
+    },
+    {
+        name: 'pattern',
+        desc: '正则表达式匹配',
+        type: 'RegExp'
+    },
+    {
+        name: 'required',
+        desc: '是否为必选字段',
+        type: 'boolean'
+    },
+    {
+        name: 'transform',
+        desc: '将字段值转换成目标值后进行校验',
+        type: '(value) => any'
+    },
+    {
+        name: 'type',
+        desc: '类型，常见有 string | number | boolean | url | email',
+        type: 'string'
+    },
+    {
+        name: 'validateTrigger',
+        desc: '设置触发验证时机，必须是 FieldForm.Item 的 validateTrigger 的子集',
+        type: 'string | string[]'
+    },
+    {
+        name: 'validator',
+        desc: '自定义校验，接收 Promise 作为返回值',
+        type: '(rule, value) => Promise'
+    },
+    {
+        name: 'warningOnly',
+        desc: '仅警告，不阻塞表单提交',
+        type: 'boolean'
+    },
+    {
+        name: 'whitespace',
+        desc: "如果字段仅包含空格则校验不通过，只在 type: 'string' 时生效",
+        type: 'boolean'
     }
 ];
 
 export const WatchOptionsAPI = [
     {
-        name: 'getFieldValue',
-        desc: '获取指定字段值',
-        type: 'function'
+        name: 'form',
+        desc: '指定 FieldForm 实例',
+        type: 'FormInstance',
+        default: '当前 context 中的 FieldForm'
+    },
+    {
+        name: 'preserve',
+        desc: '是否监视没有对应的 FieldForm.Item 的字段',
+        type: 'boolean',
+        default: 'false'
     }
 ];

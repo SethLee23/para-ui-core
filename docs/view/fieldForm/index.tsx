@@ -35,6 +35,7 @@ import Upload from 'src/Upload';
 import SketchPicker from 'src/ColorPicker';
 import Search from 'src/Search';
 import AutoTips from 'src/AutoTips';
+import Modal from 'src/Modal';
 import SingleBox from 'src/SingleBox';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
@@ -44,6 +45,7 @@ import {
     watchForm,
     nestMessages,
     storedUpper,
+    providerForm,
     handleSelfFrom,
     dependenciesForm,
     getValuePropsForm
@@ -61,10 +63,11 @@ import {
     FormErrorListAPI,
     FormProviderAPI,
     FormInstanceAPI,
+    ValidateFieldsAPI,
     NamePathAPI,
     RuleAPI,
     FieldDataAPI,
-    WatchOptionsAPI,
+    WatchOptionsAPI
 } from './api';
 
 import './index.scss';
@@ -260,17 +263,17 @@ const ParaFieldForm: FunctionComponent = () => {
                     <div>
                         这里演示 FieldForm.Item 内有多个元素的使用方式。 {`<FieldForm.Item name="field" />`}
                         只会对它的直接子元素绑定表单功能，例如直接包裹了
-                        Input/Select。如果控件前后还有一些文案或样式装点，或者一个表单项内有多个控件，你可以使用内嵌的
+                        TextField/Select。如果控件前后还有一些文案或样式装点，或者一个表单项内有多个控件，你可以使用内嵌的
                         FieldForm.Item 完成。你可以给 FieldForm.Item 自定义 style 进行内联布局，或者添加 noStyle
                         作为纯粹的无样式绑定组件。
                         <ul style={{ margin: '10px 0', padding: '20px', backgroundColor: '#f5f5f5' }}>
                             <li>{`<FieldForm.Item label="Field" name="field">`}</li>
-                            <li style={{ marginLeft: '20px' }}>{`<Input />`}</li>
+                            <li style={{ marginLeft: '20px' }}>{`<TextField />`}</li>
                             <li>{`</FieldForm.Item>`}</li>
                             <li>{`<FieldForm.Item label="Field">`}</li>
                             <li
                                 style={{ marginLeft: '20px' }}
-                            >{`<FieldForm.Item name="field" noStyle><Input /></FieldForm.Item> // 直接包裹才会绑定表单`}</li>
+                            >{`<FieldForm.Item name="field" noStyle><TextField /></FieldForm.Item> // 直接包裹才会绑定表单`}</li>
                             <li style={{ marginLeft: '20px' }}>{`<span>description</span>`}</li>
                             <li>{`</FieldForm.Item>`}</li>
                         </ul>
@@ -332,6 +335,21 @@ const ParaFieldForm: FunctionComponent = () => {
                     </div>
                 }
                 components={{ FieldForm, Button, TextField, JSON }}
+            >
+                <div className="parauiFieldForm-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={providerForm}
+                title={'多表单联动'}
+                description={
+                    <div>
+                        {`通过 FieldForm.Provider 在表单间处理数据。本例子中，Modal 的确认按钮在 FieldForm 之外，通过 fieldForm.submit
+                        方法调用表单提交功能。反之，则推荐使用 <Button type="submit">提交</Button> 调用 web 原生提交逻辑。`}
+                    </div>
+                }
+                components={{ FieldForm, Button, TextField, InputNumber, Modal }}
             >
                 <div className="parauiFieldForm-demo-context">
                     <FieldForm />
@@ -424,7 +442,7 @@ const ParaFieldForm: FunctionComponent = () => {
             </div>
             <APITable
                 data={FormItemAPI}
-                subTitle={'FieldForm.Item'}
+                subTitle={'FieldForm.Item（表单字段组件，用于数据双向绑定、校验、布局等。）'}
                 showApi={false}
             />
             <p
@@ -480,29 +498,33 @@ const ParaFieldForm: FunctionComponent = () => {
                 为方法时，表单的每次数值更新都会调用该方法，提供原先的值与当前的值以供你比较是否需要更新。这对于是否根据值来渲染额外字段十分有帮助：
             </p>
             <div className="parauiFieldForm-demo__code">
-                {`<Form.Item shouldUpdate={(prevValues, curValues) => prevValues.additional !== curValues.additional}>`}
+                {`<FieldForm.Item shouldUpdate={(prevValues, curValues) => prevValues.additional !== curValues.additional}>`}
                 <div style={{ marginLeft: 20 }}>{`{() => {`}</div>
                 <div style={{ marginLeft: 40 }}>{`return (`}</div>
-                <div style={{ marginLeft: 60 }}>{`<Form.Item name="other">`}</div>
+                <div style={{ marginLeft: 60 }}>{`<FieldForm.Item name="other">`}</div>
                 <div style={{ marginLeft: 80 }}>{`<TextField />`}</div>
-                <div style={{ marginLeft: 60 }}>{`</Form.Item>`}</div>
+                <div style={{ marginLeft: 60 }}>{`</FieldForm.Item>`}</div>
                 <div style={{ marginLeft: 40 }}>{`);`}</div>
                 <div style={{ marginLeft: 20 }}>{`}}`}</div>
-                {`</Form.Item>`}
+                {`</FieldForm.Item>`}
             </div>
             <APITable
                 data={FormListAPI}
-                subTitle={'FieldForm.List'}
+                subTitle={'FieldForm.List（为字段提供数组化管理。）'}
                 showApi={false}
             />
+            <p className="parauiFieldForm-demo__desc">
+                FieldForm.List 下的字段不应该配置 initialValue，始终应该通过 FieldForm.List 的 initialValue 或者
+                FieldForm 的 initialValues 来配置。
+            </p>
             <APITable
                 data={OperationAPI}
-                subTitle={'operation'}
+                subTitle={'operation（FieldForm.List 渲染表单相关操作函数。）'}
                 showApi={false}
             />
             <APITable
                 data={FormErrorListAPI}
-                subTitle={'FieldForm.ErrorList'}
+                subTitle={'FieldForm.ErrorList（错误展示组件，仅限配合 FieldForm.List 的 rules 一同使用）'}
                 showApi={false}
             />
 
@@ -516,30 +538,336 @@ const ParaFieldForm: FunctionComponent = () => {
                 subTitle={'FormInstance'}
                 showApi={false}
             />
-            <h4>Hooks</h4>
-            <h4>Interface</h4>
+            <h4 className="parauiFieldForm-demo__title">Hooks</h4>
+            <h5 className="parauiFieldForm-demo__sub-title">FieldForm.useForm</h5>
+            <div className="parauiFieldForm-demo__desc">
+                type FieldForm.useForm = (): [FormInstance]
+                <br />
+                创建 FieldForm 实例，用于管理所有数据状态。
+            </div>
+            <h5 className="parauiFieldForm-demo__sub-title">FieldForm.useFormInstance</h5>
+            <div className="parauiFieldForm-demo__desc">
+                type FieldForm.useFormInstance = (): FormInstance
+                <br />
+                获取当前上下文正在使用的 FieldForm 实例，常见于封装子组件消费无需透传 FieldForm 实例。
+            </div>
+            <div className="parauiFieldForm-demo__code">
+                {`const Sub = () => {`}
+                <div style={{ marginLeft: 20 }}>{`const fieldForm = FieldForm.useFormInstance();`}</div>
+                <div
+                    style={{ marginLeft: 20 }}
+                >{`return <Button onClick={() => fieldForm.setFieldsValue({})} />;`}</div>
+                {`};`}
+                <br />
+                {`export default () => {`}
+                <div style={{ marginLeft: 20 }}>{`const [fieldForm] = FieldForm.useForm();`}</div>
+                <div style={{ marginLeft: 20 }}>{`return (`}</div>
+                <div style={{ marginLeft: 40 }}>{` <FieldForm form={fieldForm}>`}</div>
+                <div style={{ marginLeft: 60 }}>{`<Sub />`}</div>
+                <div style={{ marginLeft: 40 }}>{`</FieldForm>`}</div>
+
+                <div style={{ marginLeft: 20 }}>{`);`}</div>
+                {` };`}
+            </div>
+            <h5 className="parauiFieldForm-demo__sub-title">FieldForm.useWatch</h5>
+            <div className="parauiFieldForm-demo__desc">
+                {`type FieldForm.useWatch = (namePath: NamePath | (selector: (values: Store)) => any, formInstance?: FormInstance | WatchOptions): Value`}
+                <br />
+                用于直接获取 fieldForm 中字段对应的值。通过该 Hooks 可以与诸如 useSWR 进行联动从而降低维护成本。
+            </div>
+            <div className="parauiFieldForm-demo__code">
+                {`const Demo = () => {`}
+                <div style={{ marginLeft: 20 }}>{`const [fieldForm] = FieldForm.useForm();`}</div>
+                <div style={{ marginLeft: 20 }}> {` const userName = FieldForm.useWatch('username', fieldForm);`}</div>
+                <div style={{ marginLeft: 20 }}>
+                    {`const { data: options } = useSWR(\`/api/user/$\{userName}\`, fetcher);`}
+                </div>
+                <br />
+                <div style={{ marginLeft: 20 }}>{` return (`}</div>
+                <div style={{ marginLeft: 40 }}> {`<FieldForm form={fieldForm}>`}</div>
+                <div style={{ marginLeft: 60 }}> {` <FieldForm.Item name="username">`}</div>
+                <div style={{ marginLeft: 80 }}> {`<AutoComplete options={options} />`}</div>
+                <div style={{ marginLeft: 60 }}> {`</FieldForm.Item>`}</div>
+                <div style={{ marginLeft: 40 }}> {`</FieldForm>`}</div>
+                <div style={{ marginLeft: 20 }}> {` );`}</div>
+                {`};`}
+            </div>
+            <div className="parauiFieldForm-demo__desc">
+                如果你的组件被包裹在 FieldForm.Item 内部，你可以省略第二个参数，FieldForm.useWatch 会自动找到上层最近的
+                FormInstance。
+                <br />
+                useWatch 默认只监听在 FieldForm 中注册的字段，如果需要监听非注册字段，可以通过配置 preserve 进行监听
+            </div>
+            <div className="parauiFieldForm-demo__code">
+                {`const Demo = () => {`}
+                <div style={{ marginLeft: 20 }}>{`const [fieldForm] = FieldForm.useForm();`}</div>
+                <div
+                    style={{ marginLeft: 20 }}
+                >{`const age = FieldForm.useWatch('age', { fieldForm, preserve: true });`}</div>
+                <div style={{ marginLeft: 20 }}>{`console.log(age);`}</div>
+                <div style={{ marginLeft: 20 }}>{`return (`}</div>
+                <div style={{ marginLeft: 40 }}>{`<div>`}</div>
+                <div
+                    style={{ marginLeft: 60 }}
+                >{`<Button onClick={() => fieldForm.setFieldValue('age', 2)}>Update</Button>`}</div>
+                <div style={{ marginLeft: 60 }}>{`<FieldForm form={fieldForm}>`}</div>
+                <div style={{ marginLeft: 80 }}>{`<FieldForm.Item name="name">`}</div>
+                <div style={{ marginLeft: 100 }}>{`<TextField />`}</div>
+                <div style={{ marginLeft: 80 }}> {`</FieldForm.Item>`}</div>
+                <div style={{ marginLeft: 60 }}>{`</FieldForm>`}</div>
+                <div style={{ marginLeft: 40 }}>{`</div>`}</div>
+                <div style={{ marginLeft: 20 }}>{`);`}</div>
+                {`};`}
+            </div>
+            <div className="parauiFieldForm-demo__sub-title">FieldForm.Item.useStatus</div>
+            <div className="parauiFieldForm-demo__desc">
+                {`type FieldForm.Item.useStatus = (): { status: ValidateStatus | undefined, errors: ReactNode[], warnings: ReactNode[] }`}
+                <br />
+                可用于获取当前 FieldForm.Item 的校验状态，如果上层没有 FieldForm.Item，status 将会返回 undefined。
+                <br />
+                errors 和 warnings，可用于获取当前 FieldForm.Item 的错误信息和警告信息
+            </div>
+            <div className="parauiFieldForm-demo__code">
+                {`const CustomInput = ({ value, onChange }) => {`}
+                <div style={{ marginLeft: 20 }}>{`const { status, errors } = FieldForm.Item.useStatus();`}</div>
+                <div style={{ marginLeft: 20 }}>{`return (`}</div>
+                <div style={{ marginLeft: 40 }}>{`<TextField`}</div>
+                <div style={{ marginLeft: 60 }}>{`value={value}`}</div>
+                <div style={{ marginLeft: 60 }}>{`onChange={onChange}`}</div>
+                <div style={{ marginLeft: 60 }}>{`className={\`custom-input-${status}\`}`}</div>
+                <div style={{ marginLeft: 60 }}>{`placeholder={(errors.length && errors[0]) || ''}`}</div>
+                <div style={{ marginLeft: 40 }}>{`/>`}</div>
+                <div style={{ marginLeft: 20 }}>{`);`}</div>
+                {`};`}
+                <br />
+                {`export default () => (`}
+                <div style={{ marginLeft: 20 }}> {`<FieldForm>`}</div>
+                <div style={{ marginLeft: 40 }}> {`<FieldForm.Item name="username">`}</div>
+                <div style={{ marginLeft: 60 }}> {`<CustomInput />`}</div>
+                <div style={{ marginLeft: 40 }}> {`</FieldForm.Item>`}</div>
+                <div style={{ marginLeft: 20 }}>{`</FieldForm>`}</div>
+                {`);`}
+            </div>
+            <h5 className="parauiFieldForm-demo__sub-title">与其他获取数据的方式的区别</h5>
+            <div className="parauiFieldForm-demo__desc">
+                FieldForm 仅会对变更的 Field 进行刷新，从而避免完整的组件刷新可能引发的性能问题。因而你无法在 render
+                阶段通过 fieldForm.getFieldsValue 来实时获取字段值，而 useWatch
+                提供了一种特定字段访问的方式，从而使得在当前组件中可以直接消费字段的值。同时，如果为了更好的渲染性能，你可以通过
+                Field 的 renderProps 仅更新需要更新的部分。而当当前组件更新或者 effect 都不需要消费字段值时，则可以通过
+                onValuesChange 将数据抛出，从而避免组件更新。
+            </div>
+
+            <h4 className="parauiFieldForm-demo__title">Interface</h4>
+            <APITable
+                data={ValidateFieldsAPI}
+                subTitle={'ValidateConfig'}
+                showApi={false}
+            />
             <APITable
                 data={NamePathAPI}
                 subTitle={'NamePath'}
                 showApi={false}
             />
-
+            <h5 className="parauiFieldForm-demo__sub-title">GetFieldsValue</h5>
+            <div className="parauiFieldForm-demo__desc">
+                getFieldsValue 提供了多种重载方法：
+                <br />
+                getFieldsValue(nameList?: true | NamePath[], filterFunc?: FilterFunc)
+                <br />
+                当不提供 nameList 时，返回所有注册字段，这也包含 List 下所有的值（即便 List 下没有绑定 Item）。
+                <br />
+                当 nameList 为 true 时，返回 store 中所有的值，包含未注册字段。例如通过 setFieldsValue 设置了不存在的
+                Item 的值，也可以通过 true 全部获取。
+                <br /> 当 nameList 为数组时，返回规定路径的值。需要注意的是，nameList
+                为嵌套数组。例如你需要某路径值应该如下：
+            </div>
+            <div className="parauiFieldForm-demo__code">
+                {`// 单个路径`}
+                <br />
+                {`fieldForm.getFieldsValue([['user', 'age']]);`}
+                <br />
+                {`// 多个路径`}
+                <br />
+                {`fieldForm.getFieldsValue([`}
+                <br />
+                <div style={{ marginLeft: 20 }}>{`['user', 'age'],`}</div>
+                <div style={{ marginLeft: 20 }}>{`['preset', 'account'],`}</div>
+                {`]);`}
+            </div>
+            <h5 className="parauiFieldForm-demo__sub-title">{`getFieldsValue({ strict?: boolean, filter?: FilterFunc })`}</h5>
+            <div className="parauiFieldForm-demo__desc">
+                {` 当 strict 为 true 时会仅匹配 Item 的值。例如 { list: [{ bamboo: 1, little: 2 }] } 中，如果 List 仅绑定了 bamboo 字段，那么 getFieldsValue({ strict: true }) 会只获得 { list: [{ bamboo: 1 }] }。`}
+            </div>
+            <h5 className="parauiFieldForm-demo__sub-title">FilterFunc</h5>
+            <div className="parauiFieldForm-demo__desc">
+                用于过滤一些字段值，meta 会返回字段相关信息。例如可以用来获取仅被用户修改过的值等等。
+            </div>
+            <div className="parauiFieldForm-demo__code">
+                {`type FilterFunc = (meta: { touched: boolean; validating: boolean }) => boolean;`}
+            </div>
             <APITable
                 data={FieldDataAPI}
                 subTitle={'FieldData'}
                 showApi={false}
             />
+            <h4 className="parauiFieldForm-demo__title">Rule</h4>
+            <div className="parauiFieldForm-demo__desc">
+                Rule 支持接收 object 进行配置，也支持 function 来动态获取 fieldForm 的数据
+            </div>
+            <div className="parauiFieldForm-demo__code">
+                {`type Rule = RuleConfig | ((form: FormInstance) => RuleConfig);`}
+            </div>
             <APITable
                 data={RuleAPI}
-                subTitle={'Rule'}
+                // subTitle={'Rule'}
                 showApi={false}
             />
-
             <APITable
                 data={WatchOptionsAPI}
                 subTitle={'WatchOptions'}
                 showApi={false}
             />
+            <h4 className="parauiFieldForm-demo__title">FAQ</h4>
+            <h5 className="parauiFieldForm-demo__sub-title">Switch、Checkbox 为什么不能绑定数据？</h5>
+            <div className="parauiFieldForm-demo__desc">
+                FieldForm.Item 默认绑定值属性到 value 上，而 Switch、Checkbox 等组件的值属性为 checked。你可以通过
+                valuePropName 来修改绑定的值属性。
+            </div>
+            <div className="parauiFieldForm-demo__code">
+                {`<FieldForm.Item name="fieldA" valuePropName="checked">`}
+                <div style={{ marginLeft: 20 }}>{`<Switch />`}</div>
+                {`</FieldForm.Item>`}
+            </div>
+            <h5 className="parauiFieldForm-demo__sub-title">name 为数组时的转换规则？</h5>
+            <div className="parauiFieldForm-demo__desc">
+                {`当 name 为数组时，会按照顺序填充路径。当存在数字且 fieldForm store 中没有该字段时会自动转变成数组。因而如果需要数组为 key 时请使用 string 如：['1', 'name']。`}
+            </div>
+            <h5 className="parauiFieldForm-demo__sub-title">为什么 FieldForm.Item 下的子组件 defaultValue 不生效？</h5>
+            <div className="parauiFieldForm-demo__desc">
+                当你为 FieldForm.Item 设置 name 属性后，子组件会转为受控模式。因而 defaultValue 不会生效。你需要在
+                FieldForm 上通过 initialValues 设置默认值。
+            </div>
+            <h5 className="parauiFieldForm-demo__sub-title">为什么第一次调用 ref 的 FieldForm 为空？</h5>
+            <div className="parauiFieldForm-demo__desc">
+                ref 仅在节点被加载时才会被赋值，请参考 React 官方文档：
+                <a href="https://reactjs.org/docs/refs-and-the-dom.html#accessing-refs">
+                    https://reactjs.org/docs/refs-and-the-dom.html#accessing-refs
+                </a>
+            </div>
+            <h5 className="parauiFieldForm-demo__sub-title">
+                FieldForm 的 initialValues 与 Item 的 initialValue 区别？
+            </h5>
+            <div className="parauiFieldForm-demo__desc">
+                在大部分场景下，我们总是推荐优先使用 FieldForm 的 initialValues。只有存在动态字段时你才应该使用 Item 的
+                initialValue。默认值遵循以下规则：
+                <br />
+                1. FieldForm 的 initialValues 拥有最高优先级
+                <br />
+                2. Field 的 initialValue 次之 *. 多个同 name Item 都设置 initialValue 时，则 Item 的 initialValue 不生效
+            </div>
+            <h5 className="parauiFieldForm-demo__sub-title">为什么 getFieldsValue 在初次渲染的时候拿不到值？</h5>
+            <div className="parauiFieldForm-demo__desc">
+                getFieldsValue 默认返回收集的字段数据，而在初次渲染时 FieldForm.Item
+                节点尚未渲染，因而无法收集到数据。你可以通过 getFieldsValue(true) 来获取所有字段数据。
+            </div>
+            <h5 className="parauiFieldForm-demo__sub-title">
+                为什么 setFieldsValue 设置字段为 undefined 时，有的组件不会重置为空？
+            </h5>
+            <div className="parauiFieldForm-demo__desc">
+                在 React 中，value 从确定值改为 undefined 表示从受控变为非受控，因而不会重置展示值（但是 FieldForm
+                中的值确实已经改变）。你可以通过 HOC 改变这一逻辑：
+            </div>
+            <div className="parauiFieldForm-demo__code">
+                {`const MyInput = ({`}
+                <div style={{ marginLeft: 20 }}>{`// 强制保持受控逻辑`}</div>
+                <div style={{ marginLeft: 20 }}>{`value = '',`}</div>
+                <div style={{ marginLeft: 20 }}>{`...rest`}</div>
+                {`}) => <TextField value={value} {...rest} />;`}
+                <br />
+                <br />
+                {`<FieldForm.Item name="my">`}
+                <div style={{ marginLeft: 20 }}>{`<MyInput />`}</div>
+                {`</FieldForm.Item>;`}
+            </div>
+            <h5 className="parauiFieldForm-demo__sub-title">
+                为什么字段设置 rules 后更改值 onFieldsChange 会触发三次？
+            </h5>
+            <div className="parauiFieldForm-demo__desc">
+                字段除了本身的值变化外，校验也是其状态之一。因而在触发字段变化会经历以下几个阶段：
+                <br />
+                Trigger value change
+                <br />
+                Rule validating
+                <br />
+                Rule validated
+                <br />
+                {`在触发过程中，调用 isFieldValidating 会经历 false > true > false 的变化过程。`}
+            </div>
+            <h5 className="parauiFieldForm-demo__sub-title">
+                为什么 FieldForm.List 不支持 label 还需要使用 ErrorList 展示错误？
+            </h5>
+            <div className="parauiFieldForm-demo__desc">
+                FieldForm.List 本身是 renderProps，内部样式非常自由。因而默认配置 label 和 error
+                节点很难与之配合。如果你需要有样式的 label，可以通过外部包裹 FieldForm.Item 来实现。
+            </div>
+            <h5 className="parauiFieldForm-demo__sub-title">
+                为什么 FieldForm.Item 的 dependencies 对 FieldForm.List 下的字段没有效果？
+            </h5>
+            <div className="parauiFieldForm-demo__desc">
+                FieldForm.List 下的字段需要包裹 FieldForm.List 本身的 name，比如：
+            </div>
+            <div className="parauiFieldForm-demo__code">
+                {`<FieldForm.List name="users">`}
+                <div style={{ marginLeft: 20 }}>{`{fields =>`}</div>
+                <div style={{ marginLeft: 40 }}>{`fields.map(field => (`}</div>
+                <div style={{ marginLeft: 60 }}>{`<React.Fragment key={field.key}>`}</div>
+                <div style={{ marginLeft: 80 }}>{`<FieldForm.Item name={[field.name, 'name']} {...someRest1} />`}</div>
+                <div style={{ marginLeft: 80 }}>{`<FieldForm.Item name={[field.name, 'age']} {...someRest1} />`}</div>
+                <div style={{ marginLeft: 60 }}>{`</React.Fragment>`}</div>
+                <div style={{ marginLeft: 40 }}>{`))`}</div>
+                <div style={{ marginLeft: 20 }}>{`}`}</div>
+                {`</FieldForm.List>`}
+            </div>
+            <div className="parauiFieldForm-demo__desc">{`依赖则是：['users', 0, 'name']`}</div>
+            <h5 className="parauiFieldForm-demo__sub-title">为什么 normalize 不能是异步方法？</h5>
+            <div className="parauiFieldForm-demo__desc">
+                React 中异步更新会导致受控组件交互行为异常。当用户交互触发 onChange 后，通过异步改变值会导致组件 value
+                不会立刻更新，使得组件呈现假死状态。如果你需要异步触发变更，请通过自定义组件实现内部异步状态。
+            </div>
+            <h5 className="parauiFieldForm-demo__sub-title">
+                setFieldsValue 不会触发 onFieldsChange 和 onValuesChange？
+            </h5>
+            <div className="parauiFieldForm-demo__desc">
+                是的，change 事件仅当用户交互才会触发。该设计是为了防止在 change 事件中调用 setFieldsValue
+                导致的循环问题。如果仅仅需要组件内消费，可以通过 useWatch 或者 Field.renderProps 来实现。
+            </div>
+            <h5 className="parauiFieldForm-demo__sub-title">为什么 FieldForm.Item 嵌套子组件后，不更新表单值？</h5>
+            <div className="parauiFieldForm-demo__desc">
+                FieldForm.Item 在渲染时会注入 value 与 onChange
+                事件给子元素，当你的字段组件被包裹时属性将无法传递。所以以下代码是不会生效的：
+            </div>
+            <div className="parauiFieldForm-demo__code">
+                {`<FieldForm.Item name="input">`}
+                <div style={{ marginLeft: 20 }}>{`<div>`}</div>
+                <div style={{ marginLeft: 40 }}>{`<h3>I am a wrapped Input</h3>`}</div>
+                <div style={{ marginLeft: 40 }}>{`<TextField />`}</div>
+                <div style={{ marginLeft: 20 }}>{`</div>`}</div>
+                {`</FieldForm.Item>`}
+            </div>
+            <div className="parauiFieldForm-demo__desc">你可以通过 HOC 自定义组件形式来解决这个问题：</div>
+            <div className="parauiFieldForm-demo__code">
+                {`const MyInput = (props) => (`}
+                <div style={{ marginLeft: 20 }}>{`<div>`}</div>
+                <div style={{ marginLeft: 40 }}>{`<h3>I am a wrapped Input</h3>`}</div>
+                <div style={{ marginLeft: 40 }}>{`<TextField {...props} />`}</div>
+                <div style={{ marginLeft: 20 }}>{`</div>`}</div>
+                {`);`}
+                <br />
+                <br />
+                {`<FieldForm.Item name="input">`}
+                <div style={{ marginLeft: 20 }}>{`<MyInput />`}</div>
+                {`</FieldForm.Item>;`}
+            </div>
         </div>
     );
 };

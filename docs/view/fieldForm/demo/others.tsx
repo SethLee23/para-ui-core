@@ -242,7 +242,6 @@ const CustomizedForm: React.FC<CustomizedFormProps> = ({ onChange, fields }) => 
 );
 
 const [fields, setFields] = React.useState<FieldData[]>([{ name: ['username'], value: 'test' }]);
-console.log(fields, "fields")
 
 return (
     <>
@@ -256,6 +255,166 @@ return (
             <pre>{JSON.stringify(fields, null, 2)}</pre>
         </div>
     </>
+)`;
+
+export const providerForm = `
+import FieldForm from '@para-ui/core/FieldForm';
+import InputNumber from "@para-ui/core/InputNumber";
+import TextField from "@para-ui/core/TextField";
+import Modal from '@para-ui/core/Modal';
+import Button from '@para-ui/core/Button';
+
+interface UserType {
+    name: string;
+    age: string;
+}
+
+interface ModalFormProps {
+    open: boolean;
+    onCancel: () => void;
+}
+
+// 当 Modal 为 Form， 关闭弹框重置表单域
+const useResetFormOnCloseModal = ({ fieldForm, open }: { fieldForm: FormInstance; open: boolean }) => {
+    const prevOpenRef = React.useRef<boolean>();
+
+    React.useEffect(() => {
+        prevOpenRef.current = open;
+    }, [open]);
+
+    const prevOpen = prevOpenRef.current;
+
+    React.useEffect(() => {
+        if (!open && prevOpen) {
+            fieldForm.resetFields();
+        }
+    }, [fieldForm, prevOpen, open]);
+};
+
+const ModalForm: React.FC<ModalFormProps> = ({ open, onCancel }) => {
+    const [fieldForm] = FieldForm.useForm();
+
+    useResetFormOnCloseModal({
+        fieldForm,
+        open
+    });
+
+    const onOk = () => {
+        fieldForm.submit();
+    };
+
+    return (
+        <Modal
+            open={open}
+            title={'Basic Modal'}
+            onCancel={onCancel}
+            onOk={onOk}
+        >
+            <FieldForm
+                form={fieldForm}
+                layout="vertical"
+                name="userForm"
+            >
+                <FieldForm.Item
+                    name="name"
+                    label="用户姓名"
+                    rules={[{ required: true }]}
+                >
+                    <TextField />
+                </FieldForm.Item>
+                <FieldForm.Item
+                    name="age"
+                    label="用户年龄"
+                    rules={[{ required: true }]}
+                >
+                    <InputNumber />
+                </FieldForm.Item>
+            </FieldForm>
+        </Modal>
+    );
+};
+
+const [open, setOpen] = React.useState<boolean>(false);
+
+const onFinish = (values: any) => {
+    console.log('Finish:', values);
+};
+
+const showUserModal = () => {
+    setOpen(true);
+};
+
+const hideUserModal = () => {
+    setOpen(false);
+};
+
+return (
+    <FieldForm.Provider
+        onFormFinish={(name, { values, forms }) => {
+            if (name === 'userForm') {
+                const { basicForm } = forms;
+                const users = basicForm.getFieldValue('users') || [];
+
+                basicForm.setFieldsValue({ users: [...users, values] });
+                setOpen(false);
+            }
+        }}
+    >
+        <FieldForm
+            name="basicForm"
+            onFinish={onFinish}
+            style={{ maxWidth: 600 }}
+        >
+            <FieldForm.Item
+                name="group"
+                label="Group Name"
+                rules={[{ required: true }]}
+            >
+                <TextField />
+            </FieldForm.Item>
+
+            {/* 创建一个隐藏字段，以使 Form 实例记录此字段 */}
+            <FieldForm.Item
+                name="users"
+                noStyle
+            />
+
+            <FieldForm.Item
+                label="User List"
+                shouldUpdate={(prevValues, curValues) => prevValues.users !== curValues.users}
+            >
+                {({ getFieldValue }) => {
+                    const users: UserType[] = getFieldValue('users') || [];
+
+                    return users.length ? (
+                        <div>
+                            {users.map(user => (
+                                <div key={user.name}>{\`\${user.name} - \${user.age}\`}</div>
+                            ))}
+                        </div>
+                    ) : (
+                        <div>No user yet.</div>
+                    );
+                }}
+            </FieldForm.Item>
+
+            <FieldForm.Item>
+                <Button type="submit">提交</Button>
+                <Button
+                    style={{ margin: '0 8px' }}
+                    onClick={showUserModal}
+                    variant="outlined"
+                >
+                    新增用户
+                </Button>
+            </FieldForm.Item>
+
+            <ModalForm
+                open={open}
+                onCancel={hideUserModal}
+            />
+        </FieldForm>
+    </FieldForm.Provider>
 )`;
 
 export const handleSelfFrom = `
