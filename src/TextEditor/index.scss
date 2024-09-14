@@ -1,6 +1,11 @@
 @import "../Styles/theme";
 
 .#{$prefixCls}-text-editor {
+  &.is-error {
+    .text-editor-content  {
+      border-color: $NG1;
+    }
+  }
 
   .w-e-max-length-info {
     color: $NT2;
@@ -50,7 +55,7 @@
       background-color: $NA3;
 
       &:hover {
-        border-color: $NA1;
+        // border-color: $NA1;
         cursor: not-allowed;
       }
 

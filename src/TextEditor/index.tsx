@@ -121,6 +121,8 @@ export interface TextEditorProps extends HelperTextDetailProps {
     onFocus?: (editor: IDomEditor) => void;
     /** 编辑器销毁钩子 */
     onDestroyed?: (editor: IDomEditor) => void;
+    /** 是否禁用 */
+    disabled?: boolean;
 }
 
 export interface TextEditorRef {
@@ -171,7 +173,8 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
         },
         uploadVideo = {
             timeout: 15 * 1000
-        }
+        },
+        disabled
     } = props;
 
     // editor 实例
@@ -261,6 +264,15 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
         }
     }, [value]);
 
+    useEffect(() => {
+        if (disabled) {
+            editor?.disable();
+        } else {
+            editor?.enable();
+        }
+    }, [disabled])
+    
+
     // 获取html格式的内容
     const getContent = () => {
         if (!editor) return;
@@ -318,6 +330,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     const handClass = (): string => {
         let str: string = `${$prefixCls}-text-editor`;
         if (className) str += ` ${className}`;
+        if (error) str += ` is-error`;
         return str;
     };
 
@@ -330,7 +343,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
             }
             return str;
         };
-        return (
+        return label ? (
             <Label
                 label={label}
                 required={required}
@@ -338,7 +351,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
                 {...labelTooltip}
                 className={handLabelClass()}
             />
-        );
+        ) : null;
     }, [label, labelSign, required, labelTooltip]);
 
     const unmounted = useRef(false);
