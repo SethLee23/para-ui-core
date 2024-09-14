@@ -11,16 +11,18 @@ import './index.scss';
 
 export type ToggleButtonItemProps = {
     label: string;
+    /** type为icon时有效 */
+    icon?: React.ReactNode;
     value: any;
     selected?: boolean;
     disabled?: boolean;
-    toolTipTitle?: NonNullable<React.ReactNode>;
+    toolTipTitle?: React.ReactNode;
     className?: string;
 };
 
 //切换按钮组属性
 export interface ToggleButtonGroupProps {
-    type?: 'text' | 'outlined';
+    type?: 'text' | 'outlined' | 'icon';
     /**
      * 类名
      */
@@ -113,12 +115,11 @@ const ToggleButtonGroup: FunctionComponent<ToggleButtonGroupProps> = props => {
                         {...rest}
                         style={style}
                         selected={hasSelected}
-                        autoToolTipOverflow={type !== 'text'}
-                        variant={type === 'text' ? 'text' : 'outlined'}
+                        type={type}
                         onClick={exclusive ? handleExclusiveChange : handleChange}
                         exclusive={exclusive}
                     >
-                        {label}
+                        {type === 'icon' ? item.icon || null : label}
                     </ToggleButton>
                 </div>
             );

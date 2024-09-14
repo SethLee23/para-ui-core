@@ -25,12 +25,16 @@ export interface ButtonItem extends ButtonProps {
 export interface ButtonGroupProps {
     /** 按钮组模式 */
     mode?: 'icon' | 'iconSplit' | 'text';
+    /** 布局 */
+    layout?: 'horizontal' | 'vertical';
     /** 按钮组数据 */
     data: ButtonItem[];
     /** cls */
     className?: string;
     /** 显示tooltip */
     showToolTip?: boolean;
+    /** 显示icon，仅在text模式下生效 */
+    showIcon?: boolean;
     /** 禁用按钮组 */
     disabled?: boolean;
     /**自定义样式*/
@@ -41,7 +45,17 @@ export interface ButtonGroupProps {
 
 //按钮组
 export const ButtonGroup: FunctionComponent<ButtonGroupProps> = (props: ButtonGroupProps) => {
-    const { mode = 'icon', data = [], className, showToolTip = false, onClick, disabled = false, style } = props;
+    const {
+        mode = 'icon',
+        layout = 'horizontal',
+        data = [],
+        showIcon,
+        className,
+        showToolTip = false,
+        onClick,
+        disabled = false,
+        style
+    } = props;
 
     //tooltip title
     const generateTooltipTitle = (disabled: boolean, title: ReactNode) => {
@@ -57,25 +71,33 @@ export const ButtonGroup: FunctionComponent<ButtonGroupProps> = (props: ButtonGr
         return title;
     };
 
+    const getPlaceholder = (index: number) => {
+        if (index === 0) return null;
+        if (mode === 'icon') return null;
+        if (mode === 'text' && layout === 'horizontal') {
+            return <div className={`split-line`} />;
+        }
+        return <div className="btn-padding"></div>;
+    };
+
     //渲染按钮组
     const renderButtonGroup = () => {
         if (!data || !data.length) return null;
         return data.map((item: ButtonItem, index: number) => {
-            let { text, disabled: _disabled } = item;
+            let { disabled: _disabled } = item;
             if (typeof _disabled === 'undefined') {
                 _disabled = disabled;
                 item.disabled = disabled;
             }
-            if (showToolTip && ['icon', 'iconSplit'].includes(mode))
-                return (
-                    <Tooltip
-                        title={generateTooltipTitle(_disabled, text)!}
-                        key={index}
-                    >
-                        <span>{generateButton(item)}</span>
-                    </Tooltip>
-                );
-            return <React.Fragment key={index}>{generateButton(item)}</React.Fragment>;
+            return (
+                <div
+                    className="button-group-item"
+                    key={index}
+                >
+                    {getPlaceholder(index)}
+                    {generateButton(item)}
+                </div>
+            );
         });
     };
 
@@ -86,16 +108,19 @@ export const ButtonGroup: FunctionComponent<ButtonGroupProps> = (props: ButtonGr
 
     //生成按钮
     const generateButton = (data: ButtonItem) => {
-        const { text, icon, ...rest } = data ?? {};
+        const { text, icon, toolTipTitle, ...rest } = data ?? {};
+        const toolTip = toolTipTitle ? toolTipTitle : showToolTip ? text : undefined;
         switch (mode) {
             case 'text':
                 return (
                     <Button
                         onClick={handleClickBubble(data)}
-                        variant={'outlined'}
+                        variant={'text'}
                         size={'small'}
+                        toolTipTitle={toolTip}
                         {...rest}
                     >
+                        {showIcon && <span className="text-icon">{icon}</span>}
                         {text}
                     </Button>
                 );
@@ -104,6 +129,7 @@ export const ButtonGroup: FunctionComponent<ButtonGroupProps> = (props: ButtonGr
                     <Button.IconButton
                         onClick={handleClickBubble(data)}
                         variant={'outlined'}
+                        toolTipTitle={toolTip}
                         {...rest}
                     >
                         {icon}
@@ -114,6 +140,7 @@ export const ButtonGroup: FunctionComponent<ButtonGroupProps> = (props: ButtonGr
                     <Button.IconButton
                         onClick={handleClickBubble(data)}
                         variant={'outlined'}
+                        toolTipTitle={toolTip}
                         {...rest}
                     >
                         {icon}
@@ -127,8 +154,11 @@ export const ButtonGroup: FunctionComponent<ButtonGroupProps> = (props: ButtonGr
             className={clsx(
                 `${$prefixCls}-button-group`,
                 `${$prefixCls}-button-group-${mode}`,
+                `layout-${layout}`,
                 className,
-                showToolTip && `${$prefixCls}-button-group-tooltip`
+                {
+                    [`${$prefixCls}-button-group-tooltip`]: showToolTip
+                }
             )}
             style={style}
         >

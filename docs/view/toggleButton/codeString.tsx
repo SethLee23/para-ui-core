@@ -1,4 +1,5 @@
 export const basicToggleBtn = `import ToggleButton from "@para-ui/core/ToggleButton";
+import Delete from "@para-ui/icons/Delete";
 
 const [selected, setSelected] = React.useState(false);
 
@@ -13,8 +14,17 @@ return (
       selected={selected}
       value={"toggle button"}
       onClick={handleClick}
+      className={"mr-24"}
     >
       按钮名称
+    </ToggleButton>
+    <ToggleButton
+      type='icon'
+      selected={selected}
+      value={"toggle button"}
+      onClick={handleClick}
+    >
+      <Delete />
     </ToggleButton>
   </>
 );
@@ -31,11 +41,19 @@ export const disabledToggleBtn = `import ToggleButton from "@para-ui/core/Toggle
 
 return (
   <>
-    <ToggleButton disabled toolTipTitle='disabled'>禁用</ToggleButton>
+    <ToggleButton disabled toolTipTitle='disabled' className={"mr-24"}>禁用</ToggleButton>
+    <ToggleButton disabled selected toolTipTitle='disabled'>禁用</ToggleButton>
+    <br />
+    <br />
+    <ToggleButton type='icon' disabled toolTipTitle='disabled' className={"mr-24"}><Delete /></ToggleButton>
+    <ToggleButton type='icon' selected disabled toolTipTitle='disabled'><Delete /></ToggleButton>
   </>
 );
 `
 export const toggleBtnGroup = `import { ToggleButtonGroup } from "@para-ui/core/ToggleButton";
+import SearchIcon from '@para-ui/icons/Search';
+import Off from '@para-ui/icons/Off';
+import User from "@para-ui/icons/User";
 
 const [value, setValue] = React.useState([]);
 
@@ -43,20 +61,24 @@ const data = [
   {
     value: "1",
     label: "按钮名称",
+    icon: <Delete />,
   },
   {
     value: "2",
     label: "按钮名称",
     disabled: true,
-    toolTipTitle: 'disabled'
+    toolTipTitle: 'disabled',
+    icon: <SearchIcon />,
   },
   {
     value: "3",
     label: "按钮名称",
+    icon: <Off />,
   },
   {
     value: "4",
     label: "按钮名称",
+    icon: <User />,
   },
 ];
 
@@ -68,10 +90,15 @@ const handleChange = (evt: React.MouseEvent, value: any) => {
 return (
   <>
     <ToggleButtonGroup data={data} value={value} onChange={handleChange} />
+    <br />
+    <ToggleButtonGroup type='icon' data={data} value={value} onChange={handleChange} />
   </>
 );
 `
 export const exclusiveToggleBtnGroup = `import { ToggleButtonGroup } from "@para-ui/core/ToggleButton";
+import SearchIcon from '@para-ui/icons/Search';
+import Off from '@para-ui/icons/Off';
+import User from "@para-ui/icons/User";
 
 const [valueE, setValueE] = React.useState([]);
 
@@ -79,20 +106,24 @@ const data = [
   {
     value: "1",
     label: "按钮名称",
+    icon: <Delete />,
   },
   {
     value: "2",
     label: "按钮名称",
     disabled: true,
-    toolTipTitle: '禁用'
+    toolTipTitle: '禁用',
+    icon: <SearchIcon />,
   },
   {
     value: "3",
     label: "按钮名称",
+    icon: <Off />,
   },
   {
     value: "4",
     label: "按钮名称",
+    icon: <User />,
   },
 ];
 
@@ -104,6 +135,14 @@ const handleExclusiveChange = (evt: React.MouseEvent, value: any) => {
 return (
   <>
     <ToggleButtonGroup
+      data={data}
+      value={valueE}
+      exclusive
+      onChange={handleExclusiveChange}
+    />
+    <br />
+    <ToggleButtonGroup
+      type='icon'
       data={data}
       value={valueE}
       exclusive

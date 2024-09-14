@@ -23,18 +23,19 @@ export interface ToggleButtonProps {
      * 样式
      */
     style?: React.CSSProperties;
+    type?: 'text' | 'outlined' | 'icon';
     /**
      * 子节点
      */
-    children?: string;
+    children?: React.ReactNode;
     /**
      * 禁用
      */
     disabled?: boolean;
     /**
-     * 禁用时提示文字 disabled 为true有效
+     * 提示文字
      */
-    toolTipTitle?: NonNullable<React.ReactNode>;
+    toolTipTitle?: React.ReactNode;
     /**
      * 是否选中
      */
@@ -66,13 +67,13 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = props => {
     const {
         className,
         style,
+        type = 'outlined',
         children,
         disabled = false,
         toolTipTitle,
         selected = false,
         exclusive = false,
         value,
-        autoToolTipOverflow = true,
         width,
         onClick,
         ...restProps
@@ -82,22 +83,44 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = props => {
     const prefixCls = `${$prefixCls}-toggle-button`;
 
     //className
-    const makeCls = clsx(prefixCls, className, {
-        [`${prefixCls}-${exclusive ? 'radio' : 'check'}`]: restProps?.variant !== 'text',
+    const makeCls = clsx(prefixCls, className, `toggle-button-${type}`, {
+        [`${prefixCls}-${exclusive ? 'radio' : 'check'}`]: type === 'outlined',
         [`${prefixCls}-selected`]: selected,
         [`${prefixCls}-disabled`]: disabled
     });
+
+    const toggleButtonProps ={
+
+    }
 
     //点击事件
     const handleClick = (evt: React.MouseEvent) => {
         if (onClick) onClick(evt, value);
     };
 
+    if (type === 'icon') {
+        return (
+            <Button.IconButton
+                data-id={id}
+                {...restProps}
+                variant='outlined'
+                style={{ width, ...style }}
+                className={makeCls}
+                disabled={disabled}
+                toolTipTitle={toolTipTitle}
+                value={value}
+                onClick={handleClick}
+            >
+                {children}
+            </Button.IconButton>
+        );
+    }
+
     return (
         <Button
             data-id={id}
-            variant={'outlined'}
             {...restProps}
+            variant={type === 'text' ? 'text' : 'outlined'}
             style={{ width, ...style }}
             className={makeCls}
             disabled={disabled}
@@ -108,10 +131,6 @@ export const ToggleButton: FunctionComponent<ToggleButtonProps> = props => {
             <span className={'toggle-button-text'}>
                 <AutoTips>{children}</AutoTips>
             </span>
-            {/* <div className="toggle-button-badge">
-                <div></div>
-                <Check />
-            </div> */}
         </Button>
     );
 };

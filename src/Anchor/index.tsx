@@ -2,7 +2,6 @@ import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { AnchorItem, AnchorMap, AnchorProps } from './type';
 import clsx from 'clsx';
 import { $prefixCls } from '../GlobalContext/constant';
-import { debounce, throttle } from '../Utils';
 import AnchorMenu from './anchorMenu';
 import ToRight from '@para-ui/icons/ToRight';
 import ToLeft from '@para-ui/icons/ToLeft';
@@ -10,6 +9,7 @@ import PreviewOpen from '@para-ui/icons/PreviewOpen';
 import Search from '../Search';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
+import { debounce, throttle } from '@paraview/lib';
 
 import './index.scss';
 

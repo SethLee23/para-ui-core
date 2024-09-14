@@ -20,7 +20,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<any> {
     /**
      * 禁用时提示文字 disabled 为true有效
      */
-    toolTipTitle?: NonNullable<React.ReactNode>;
+    toolTipTitle?: React.ReactNode;
     /**
      * tooltip props
      */
@@ -53,7 +53,7 @@ export interface IconButtonProps extends React.ButtonHTMLAttributes<any> {
     variant?: 'contained' | 'outlined' | 'text' | 'activate';
     size?: 'small' | 'medium' | 'large';
     /** tooltip title */
-    toolTipTitle?: NonNullable<React.ReactNode>;
+    toolTipTitle?: React.ReactNode;
     /** 设置按钮载入状态 */
     loading?: boolean | { delay: number };
     /**
@@ -166,7 +166,7 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
         setHasLoading(!!loading);
     }, [loading]);
 
-    return disabled && toolTipTitle ? (
+    return !!toolTipTitle ? (
         <Tooltip
             arrow={false}
             placement={'bottomLeft'}
@@ -174,7 +174,7 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
             disabled={disabled}
             title={toolTipTitle}
         >
-            <span className={`${$prefixCls}-button--disabled`}>{renderButton()}</span>
+            {disabled ? <span className={`${$prefixCls}-button--disabled`}>{renderButton()}</span> : renderButton()}
         </Tooltip>
     ) : (
         renderButton()

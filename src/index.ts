@@ -253,7 +253,6 @@ export * from './Tree';
 export { default as Upload } from './Upload';
 export * from './Upload';
 
-export { default as Utils } from './Utils';
 export * from './Utils';
 
 export { default as locale } from './locale';

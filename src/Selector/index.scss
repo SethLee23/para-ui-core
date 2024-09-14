@@ -1,40 +1,56 @@
 @import "../Styles/theme";
 
 .#{$prefixCls}-selector {
-  border: 1px solid $NA1;
-  border-radius: $radius;
-  display: flex;
   height: 100%;
   width: 100%;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 
   svg {
     overflow: hidden;
   }
 
-  &.#{$prefixCls}-selector-lr {
-    & > .#{$prefixCls}-selector-main {
-      width: 50%;
-    }
+  & > .selector-content {
+    border: 1px solid $NA1;
+    border-radius: $radius;
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
 
-    & > .#{$prefixCls}-selector-data {
-      width: 50%;
-      border-left: 1px solid $NA2;
+  &.#{$prefixCls}-selector-lr {
+    & > .selector-content {
+      & > .#{$prefixCls}-selector-main {
+        width: 50%;
+      }
+
+      & > .#{$prefixCls}-selector-data {
+        width: 50%;
+        border-left: 1px solid $NA2;
+      }
     }
   }
 
   &.#{$prefixCls}-selector-tb {
-    flex-direction: column;
+    & > .selector-content {
+      flex-direction: column;
 
-    & > .#{$prefixCls}-selector-data {
-      border-bottom: 1px solid $NA1;
-      max-height: 100px;
+      & > .#{$prefixCls}-selector-data {
+        border-bottom: 1px solid $NA1;
+        max-height: 100px;
+      }
+
+      & > .#{$prefixCls}-selector-main {
+        overflow-y: auto;
+        height: auto;
+        flex: 1;
+      }
     }
+  }
 
-    & > .#{$prefixCls}-selector-main {
-      overflow-y: auto;
-      height: auto;
-      flex: 1;
+  &.#{$prefixCls}-selector-error {
+    & > .selector-content {
+      border-color: $NG1 !important;
     }
   }
 }

@@ -1,6 +1,12 @@
+## 版本: 4.0.35
+    para-ui/core@4.0.35 发布
+        【锚点-Anchor】新增锚点组件
+        【按钮组-ButtonGroup】新增竖向布局、新增图标文字按钮组
+        【切换按钮-ToggleButton】新增图标切换按钮
+
 ## 版本: 4.0.34
     para-ui/core@4.0.34 发布
-        【锚点-Anchor】新增锚点组件
+        【选择器-Selector】选择器新增错误状态
 
 ## 版本: 4.0.33
     para-ui/core@4.0.33 发布
