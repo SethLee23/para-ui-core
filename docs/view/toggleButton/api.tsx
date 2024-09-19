@@ -17,6 +17,12 @@ const apiData: RowsData = [
         type: 'React.CSSProperties'
     },
     {
+        name: 'type',
+        desc: '按钮类型',
+        type: 'outlined | icon',
+        default: 'outlined'
+    },
+    {
         name: 'value',
         desc: '按钮选中的值',
         type: 'any'
@@ -63,8 +69,8 @@ export const toggleButtonGroupApi: RowsData = [
     },
     {
         name: 'type',
-        desc: '切换按钮组类型',
-        type: 'text | outlined',
+        desc: '按钮类型',
+        type: 'outlined | icon',
         default: 'outlined'
     },
     {
@@ -87,7 +93,7 @@ export const toggleButtonGroupApi: RowsData = [
     {
         name: 'data',
         desc: '按钮组数据',
-        type: `{ label: string, value: any, selected?: boolean; disabled?: boolean;}[]`
+        type: `{ label: string, value: any, icon?: ReactNode, selected?: boolean; disabled?: boolean;}[]`
     },
     {
         name: 'onChange',

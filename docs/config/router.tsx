@@ -464,6 +464,13 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             path: '/dataDisplay/sortBox',
             component: lazy(() => import('../view/sortBox')),
             author: '林海东',
+        },
+        {
+            label: 'Anchor 锚点',
+            type: 'router',
+            path: '/dataDisplay/Anchor',
+            component: lazy(() => import('../view/anchor')),
+            author: '周瑞豪',
             newCom: true
         },
         // 反馈

@@ -1,0 +1,86 @@
+@import '../Styles/theme';
+
+.#{$prefixCls}-anchor {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    .anchor-menu-list {
+        position: absolute;
+        top: 0;
+        right: 10px;
+        width: 140px;
+        transition: width 0.3s;
+    }
+    .anchor-scroll {
+        width: 100%;
+        height: 100%;
+        overflow-y: auto;
+        scroll-behavior: smooth;
+        padding-right: 160px;
+        transition: padding 0.3s;
+    }
+    .anchor-menu-title {
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        padding: 0 4px;
+        .title {
+            font-size: 14px;
+            font-weight: 600;
+            color: $NT1;
+            white-space: nowrap;
+        }
+    }
+    .collapse-icon-area {
+        transition: unset;
+        position: absolute;
+        right: 10px;
+        top: 0;
+        width: 30px;
+        height: 30px;
+        background: $NP1;
+        border-radius: 2px;
+        box-shadow: 1px 1px 10px 0px $ND3;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        svg {
+            color: $NA4;
+        }
+    }
+    .opera-area {
+        display: flex;
+        color: $NT3;
+        svg {
+            color: $NT3;
+            cursor: pointer;
+        }
+        .split-line {
+            width: 1px;
+            height: 12px;
+            background-color: $NA1;
+            margin: 0 8px;
+        }
+        &>div{
+            display: flex;
+            align-items: center;
+        }
+    }
+    &.#{$prefixCls}-anchor-left {
+        .anchor-menu-list {
+            left: 10px;
+        }
+        .collapse-icon-area {
+            left: 10px;
+        }
+        .anchor-scroll {
+            padding-left: 160px;
+        }
+    }
+    .mr-6 {
+        margin-right: 6px;
+    }
+}

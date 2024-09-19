@@ -1,8 +1,12 @@
-import React, {FunctionComponent} from 'react';
+import React, { FunctionComponent } from 'react';
 import CodeBox from '../../components/codeBox';
-import ToggleButton, {ToggleButtonGroup} from 'src/ToggleButton';
+import ToggleButton, { ToggleButtonGroup } from 'src/ToggleButton';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
+import Delete from '@para-ui/icons/Delete';
+import SearchIcon from '@para-ui/icons/Search';
+import Off from '@para-ui/icons/Off';
+import User from "@para-ui/icons/User";
 import {
     basicToggleBtn,
     disabledToggleBtn,
@@ -11,7 +15,7 @@ import {
     exclusiveToggleBtnGroup,
     exclusiveTextBtnGroup
 } from './codeString';
-import apiData, {toggleButtonGroupApi} from './api';
+import apiData, { toggleButtonGroupApi } from './api';
 import './index.scss';
 
 //toggleButton
@@ -42,7 +46,7 @@ const ParaToggleButton: FunctionComponent = () => {
     ];
 
     const handleClick = (evt: React.MouseEvent, value: any) => {
-        setSelected(!selected)
+        setSelected(!selected);
         console.log(':::', evt, value);
     };
 
@@ -59,31 +63,51 @@ const ParaToggleButton: FunctionComponent = () => {
     return (
         <div className={'paraui-toggleButton-demo'}>
             <Title name={'切换按钮'}>代码演示</Title>
-            <CodeBox components={{ToggleButton,ToggleButtonGroup}} code={basicToggleBtn} title={'基本'} description={'最简单的切换按钮。'}>
-                <ToggleButton selected={selected}
-                              value={'toggle button'}
-                              onClick={handleClick}>
+            <CodeBox
+                components={{ ToggleButton, ToggleButtonGroup, Delete }}
+                code={basicToggleBtn}
+                title={'基本'}
+                description={'基本用法'}
+            >
+                <ToggleButton
+                    selected={selected}
+                    value={'toggle button'}
+                    onClick={handleClick}
+                >
                     点击切换
                 </ToggleButton>
             </CodeBox>
-            <CodeBox components={{ToggleButton,ToggleButtonGroup}} code={selectedToggleBtn} title={'默认选中'} description={'添加 selected 属性即可选中。'}>
-                <ToggleButton selected>
-                    selected
-                </ToggleButton>
-            </CodeBox>
-            <CodeBox components={{ToggleButton}} code={disabledToggleBtn} title={'不可用'} description={'添加 disabled 属性即可处于不可用状态。'}>
-                <ToggleButton disabled toolTipTitle='禁用'>
+            <CodeBox
+                components={{ ToggleButton, ToggleButtonGroup, Delete }}
+                code={disabledToggleBtn}
+                title={'禁用与选中禁用'}
+                description={'添加 disabled 属性即可处于禁用状态。'}
+            >
+                <ToggleButton
+                    disabled
+                    toolTipTitle="禁用"
+                >
                     disabled
                 </ToggleButton>
             </CodeBox>
-            <CodeBox components={{ToggleButton,ToggleButtonGroup}} code={toggleBtnGroup} title={'切换按钮组（复选）'} description={'提供方便使用的切换按钮组'}>
+            <CodeBox
+                components={{ ToggleButton, ToggleButtonGroup, Delete, User, SearchIcon, Off }}
+                code={toggleBtnGroup}
+                title={'切换按钮组（复选）'}
+                description={'提供方便使用的切换按钮组'}
+            >
                 <ToggleButtonGroup
                     data={data}
                     value={value}
                     onChange={handleChange}
                 />
             </CodeBox>
-            <CodeBox components={{ToggleButtonGroup}} code={exclusiveToggleBtnGroup} title={'切换按钮组（单选）'} description={'互斥的切换按钮组'}>
+            <CodeBox
+                components={{ ToggleButton, ToggleButtonGroup, Delete, User, SearchIcon, Off }}
+                code={exclusiveToggleBtnGroup}
+                title={'切换按钮组（单选）'}
+                description={'互斥的切换按钮组'}
+            >
                 <ToggleButtonGroup
                     data={data}
                     value={valueE}
@@ -91,8 +115,12 @@ const ParaToggleButton: FunctionComponent = () => {
                     onChange={handleExclusiveChange}
                 />
             </CodeBox>
-            <APITable data={apiData}/>
-            <APITable data={toggleButtonGroupApi} showApi={false} subTitle={'ToggleButtonGroup'}/>
+            <APITable data={apiData} />
+            <APITable
+                data={toggleButtonGroupApi}
+                showApi={false}
+                subTitle={'ToggleButtonGroup'}
+            />
         </div>
     );
 };

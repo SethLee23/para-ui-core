@@ -39,5 +39,3 @@ export const pixelReplacement = (str: number | string): string => {
     }
     return str;
 }
-
-export default {getDateYYYYMMddHHMM, pixelReplacement}

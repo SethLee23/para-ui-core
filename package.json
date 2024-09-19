@@ -1,7 +1,7 @@
 {
   "name": "@para-ui/core",
   "private": false,
-  "version": "4.0.34",
+  "version": "4.0.35",
   "main": "./index.js",
   "typings": "./index.d.ts",
   "description": "Powered by Para FED",
@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@monaco-editor/react": "^4.6.0",
-    "@paraview/lib": "^2.0.3",
+    "@paraview/lib": "^3.0.4",
     "@wangeditor/editor": "^5.1.15",
     "@wangeditor/editor-for-react": "^1.0.5",
     "clsx": "1.1.1",
