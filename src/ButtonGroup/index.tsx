@@ -58,18 +58,18 @@ export const ButtonGroup: FunctionComponent<ButtonGroupProps> = (props: ButtonGr
     } = props;
 
     //tooltip title
-    const generateTooltipTitle = (disabled: boolean, title: ReactNode) => {
-        if (disabled && title) {
-            const svgObj = { marginRight: '4px', fontSize: '11px', color: 'inherit' };
-            return (
-                <span>
-                    <Forbid style={svgObj} />
-                    {title}
-                </span>
-            );
-        }
-        return title;
-    };
+    // const generateTooltipTitle = (disabled: boolean, title: ReactNode) => {
+    //     if (disabled && title) {
+    //         const svgObj = { marginRight: '4px', fontSize: '11px', color: 'inherit' };
+    //         return (
+    //             <span>
+    //                 <Forbid style={svgObj} />
+    //                 {title}
+    //             </span>
+    //         );
+    //     }
+    //     return title;
+    // };
 
     const getPlaceholder = (index: number) => {
         if (index === 0) return null;
