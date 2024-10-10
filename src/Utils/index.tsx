@@ -48,3 +48,9 @@ export const pixelReplacement = (str: number | string): string => {
 export const isObject = (val: any) => {
     return Object.prototype.toString.call(val) === '[object Object]';
 }
+
+export default {
+    isObject,
+    getDateYYYYMMddHHMM,
+    pixelReplacement
+}
