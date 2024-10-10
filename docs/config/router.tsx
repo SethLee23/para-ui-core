@@ -619,6 +619,13 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             component: lazy(() => import('../view/contentBox')),
             author: 'ygj',
             newCom: true
+        },
+        {
+            label: '更新日志',
+            type: 'router',
+            path: '/changelog',
+            component: lazy(() => import('../view/changeLog')),
+            author: '王聪'
         }
     ];
 };
