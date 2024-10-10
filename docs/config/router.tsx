@@ -621,6 +621,13 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             newCom: true
         },
         {
+            label: '更新日志',
+            type: 'router',
+            path: '/changelog',
+            component: lazy(() => import('../view/changeLog')),
+            author: '王聪'
+        },
+        {
             label: 'Argv 环境变量',
             type: 'router',
             path: '/scene/argv',
