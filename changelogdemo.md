@@ -1,4 +1,4 @@
-## 🎉 4.0.36
+## 🎉 para-ui/core@4.0.36 发布
 💡【New Component】
 
 - 【Anchor】新增锚点组件
