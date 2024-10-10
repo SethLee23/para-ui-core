@@ -1,0 +1,116 @@
+@import '../Styles/theme';
+
+.#{$prefixCls}-argv {
+    position: relative;
+    .btn-batch-edit{
+        position: absolute;
+        right: 0;
+        top: -8px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+    }
+    .argv-label{
+
+    }
+    .argv-list{
+
+    }
+    .argv-item {
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+        .argv-key{
+            width: 200px;
+        }
+        .argv-value{
+            flex: 1;
+        }
+        .middle-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 30px;
+            margin: 0 12px;
+            line-height: 1;
+            color: rgb(92, 101, 115);
+        }
+    }
+    .#{$prefixCls}-helper-text{
+        min-height: 10px;
+    }
+    .argv-btn-add {
+        height: 32px;
+        line-height: 32px;
+        text-align: center;
+        border: 1px dashed;
+        border-color: $NA1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: $radius;
+        cursor: pointer;
+        background-color: $NA3;
+        color: $NP1;
+        font-size: 14px;
+    
+        & > svg {
+            font-size: 16px;
+            color: $NP1;
+            margin-right: 8px;
+        }
+    
+        &:hover {
+            border-color: $NPT8;
+            background-color: $NPT05;
+        }
+        &.disabled {
+            cursor: not-allowed;
+            background-color: $NA3;
+            color: $NT3;
+    
+            & > svg {
+                color: $NT3;
+            }
+    
+            &:hover {
+                border-color: $NA1;
+                background-color: $NA3;
+            }
+        }
+    }
+    .argv-btn-del {
+        flex-shrink: 0;
+        cursor: pointer;
+        width: 32px;
+        height: 32px;
+        margin-left: 12px;
+        border-radius: $radius;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        &:hover {
+            background-color: $NA3;
+            svg {
+                color: $NP1;
+            }
+        }
+        svg {
+            font-size: 24px;
+            color: $NT2;
+        }
+        &.disabled {
+            cursor: not-allowed;
+            &:hover {
+                background-color: transparent;
+                svg {
+                    color: $NT2;
+                }
+            }
+            svg {
+                color: $NT2;
+            }
+        }
+    }
+
+}

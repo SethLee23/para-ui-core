@@ -29,7 +29,7 @@ const Anchor = (props: AnchorProps) => {
         listWidth
     } = props;
 
-    const intl = useFormatMessage('TextEditor', localeJson);
+    const intl = useFormatMessage('Anchor', localeJson);
 
     const [currentAnchorId, setCurrentAnchorId] = useState<string>(''); // 当前锚点id
     // 判断list中是否存在children，切换不同的样式
