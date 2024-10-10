@@ -21,6 +21,7 @@ import Button from '../../Button';
 import useFormatMessage from '../../GlobalContext/useFormatMessage';
 import localeJson from '../lang';
 import { $prefixCls, $rcPrefixCls } from '../../GlobalContext/constant';
+import {composeDefaultFile, composeDefaultFileList, processUploadFiles} from "../util";
 
 import './index.scss';
 
@@ -62,10 +63,11 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         disabledTooltip,
         removeErrorTip,
         avatarProps,
+        defaultFile,
         ...restProps
     } = props;
     const intl = useFormatMessage('Upload', localeJson);
-    const [uploadFileList, setUploadFileList] = useState<UploadFile[]>(defaultFileList); //文件列表
+    const [uploadFileList, setUploadFileList] = useState<UploadFile[]>(composeDefaultFileList(defaultFileList, defaultFile)); //文件列表
     const [showResetBtn, setShowResetBtn] = useState<boolean>(false); // 是否展示重置按钮-默认不展示
     const [borderRadius, setBorderRadius] = useState<string | number>(); // border-radius样式
     const [isAvatar, setIsAvatar] = useState<boolean>(false); // 是否为头像组件
@@ -204,11 +206,7 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
             }
             return;
         }
-        if (maxCount === 1) {
-            cloneList = cloneList.slice(-1);
-        } else if (maxCount) {
-            cloneList = cloneList.slice(0, maxCount);
-        }
+        cloneList =  processUploadFiles(maxCount, cloneList, defaultFile);
         onChange?.(cloneList);
         setUploadFileList(cloneList);
     };
@@ -280,10 +278,13 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
     };
 
     useEffect(() => {
-        if (fileList) {
+        const newDefaultFile = composeDefaultFile(defaultFile)
+        if(newDefaultFile && !fileList?.length) {
+            setUploadFileList([newDefaultFile]);
+        } else if (fileList) {
             setUploadFileList([...fileList]);
         }
-    }, [fileList]);
+    }, [fileList, defaultFile]);
 
     //渲染上传列表
     const renderUploadList = () =>

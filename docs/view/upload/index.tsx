@@ -19,7 +19,7 @@ import {
     loadingUpload,
     uploadResult,
     customAction,
-    preview, customPreview, disableToolTip, imageUploadReadOnly
+    preview, customPreview, disableToolTip, imageUploadReadOnly, defaultFileUpload
 } from './codeString';
 import apiData, {imgCropApi, avatarPropsApi} from './api';
 import {Post} from '@paraview/lib';
@@ -358,7 +358,7 @@ const ParaUpload: FunctionComponent = () => {
                      description={`使用场景: 新增其他操作按钮;按钮组数: <= 2个, 如刷新功能 ( 由产线自定义开发 ) `}>
                 <>
                     <Upload
-                        disabledTooltip={'错误提示'}
+                        // disabledTooltip={'错误提示'}
                         name={'file'}
                         action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
                         onChange={onChange}
@@ -371,10 +371,10 @@ const ParaUpload: FunctionComponent = () => {
                             }] : list,
                             onClick: (item) => clickBtn(file, actions, item)
                         })}
-                        onPreview={(file, event) => {
-                            event?.preventDefault()
-                            event?.stopPropagation()
-                        }}
+                        // onPreview={(file, event) => {
+                        //     event?.preventDefault()
+                        //     event?.stopPropagation()
+                        // }}
                     >
                         点击上传
                     </Upload>
@@ -513,6 +513,47 @@ const ParaUpload: FunctionComponent = () => {
                 </>
             </CodeBox>
 
+            <CodeBox code={defaultFileUpload}
+                     components={{Upload,Button,Message,ImageUpload,Dragger, EditOutline, BlacklistAudit, Delete, PreviewOpen}}
+                     title={'默认文件'}
+                     description={`默认文件`}>
+                <>
+                    <h3>Upload</h3>
+                    <br/>
+                    <Upload
+                        name={'file'}
+                        action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                        onChange={onChange}
+                        defaultFile={{url:  "/asset/add56.svg", name: "demo", uid: "7788666"}}
+                    >
+                        点击上传
+                    </Upload>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <h3>ImageUpload</h3>
+                    <br/>
+                    <Upload.ImageUpload
+                        name={'file'}
+                        action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                        onChange={onChange}
+                        defaultFile={{url:  "/asset/add56.svg", name: "demo", uid: "7788666"}}
+                    >
+                        上传图片
+                    </Upload.ImageUpload>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <h3>Dragger</h3>
+                    <br/>
+                    <Upload.Dragger
+                        name={'file'}
+                        action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                        onChange={onChange}
+                        defaultFile={{url:  "/asset/add56.svg", name: "demo", uid: "7788666"}}
+                    />
+                </>
+            </CodeBox>
 
             <APITable data={apiData}/>
             <APITable data={avatarPropsApi} showApi={false} subTitle={'AvatarProps'}/>

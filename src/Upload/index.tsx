@@ -14,6 +14,7 @@ import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import { $prefixCls, $rcPrefixCls } from '../GlobalContext/constant';
 import Tooltip from '../Tooltip';
+import {composeDefaultFile, composeDefaultFileList, processUploadFiles} from "./util";
 import './index.scss';
 
 //upload
@@ -48,11 +49,12 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         actionRender,
         onPreview,
         removeErrorTip,
+        defaultFile,
         ...restProps
     } = props;
 
     const intl = useFormatMessage('Upload', localeJson);
-    const [uploadFileList, setUploadFileList] = useState<UploadFile[]>(defaultFileList); //文件列表
+    const [uploadFileList, setUploadFileList] = useState<UploadFile[]>(composeDefaultFileList(defaultFileList, defaultFile)); //文件列表
     const [showLoading, setShowLoading] = useState<boolean>(false); //upload loading
     const [errTip, setErrTip] = useState<boolean>(false); //upload error tip
     const { showRemoveIcon, removeIcon, showPreviewIcon, previewIcon } =
@@ -122,11 +124,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
     const onInternalChange = (changedFileList: UploadFile[]) => {
         let cloneList = [...changedFileList];
         // Cut to match count
-        if (maxCount === 1) {
-            cloneList = cloneList.slice(-1);
-        } else if (maxCount) {
-            cloneList = cloneList.slice(0, maxCount);
-        }
+        cloneList =  processUploadFiles(maxCount, cloneList, defaultFile);
         onChange?.(cloneList);
         setUploadFileList(cloneList);
     };
@@ -206,10 +204,13 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
     };
 
     useEffect(() => {
-        if (fileList) {
+        const newDefaultFile = composeDefaultFile(defaultFile)
+        if(newDefaultFile && !fileList?.length) {
+            setUploadFileList([newDefaultFile]);
+        } else if (fileList) {
             setUploadFileList([...fileList]);
         }
-    }, [fileList]);
+    }, [fileList, defaultFile]);
 
     useEffect(() => {
         setShowLoading(loading)

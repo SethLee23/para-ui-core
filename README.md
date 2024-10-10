@@ -1,3 +1,7 @@
+## 版本: 4.0.37
+    para-ui/core@4.0.37 发布
+        【上传-Upload】新增 defaultFile 参数支持
+
 ## 版本: 4.0.36
     para-ui/core@4.0.36 发布
         【环境变量-Argv】新增环境变量组件

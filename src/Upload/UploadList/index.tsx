@@ -113,7 +113,7 @@ export const UploadList: FunctionComponent<UploadListProps> = (props: UploadList
         const list: OperateBtnListProps[] = [];
 
         if (isImageUrl(file) && !isError(file) && showPreviewIcon) list.push({ icon: previewIcon || <PreviewOpen />, key: 'view' });
-        if (showRemoveIcon && !readonly) list.push({ icon: removeIcon || <Delete />, key: 'delete' });
+        if (showRemoveIcon && !readonly && !file.isDefault) list.push({ icon: removeIcon || <Delete />, key: 'delete' });
 
         if(!list.length) return null;
 
@@ -147,7 +147,7 @@ export const UploadList: FunctionComponent<UploadListProps> = (props: UploadList
         if (listType === 'picture-card') return pictureCardAction(file);
 
         return (
-            !readonly && (
+            !readonly && !file.isDefault && (
                 <div className={'upload-list-actions'}>
                     {showRemoveIcon && (
                         <span onClick={(evt: React.MouseEvent) => handleRemove(file, evt)}>

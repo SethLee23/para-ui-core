@@ -53,6 +53,11 @@ const apiData: RowsData = [
         type: 'UploadFile[]'
     },
     {
+        name: 'defaultFile',
+        desc: '默认上传的文件，defaultFileList和defaultFile只允许传其中一个',
+        type: 'UploadFile'
+    },
+    {
         name: 'directory',
         desc: '支持上传文件夹',
         type: 'boolean',

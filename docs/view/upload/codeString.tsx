@@ -898,3 +898,53 @@ import PreviewOpen from "@para-ui/icons/PreviewOpen";
                        onChange={onChange}
                    />
                </>)`
+
+export const defaultFileUpload = `
+import Upload from "@para-ui/core/Upload";
+import EditOutline from '@para-ui/icons/EditOutline';
+import Delete from '@para-ui/icons/Delete';
+import PreviewOpen from "@para-ui/icons/PreviewOpen";
+
+const onChange = (files: UploadFile[]) => {
+        console.log('onChange:::', files);
+    };
+ 
+ return (
+ <>
+                    <h3>Upload</h3>
+                    <br/>
+                    <Upload
+                        name={'file'}
+                        action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                        onChange={onChange}
+                        defaultFile={{url:  "/asset/add56.svg", name: "demo", uid: "7788666"}}
+                    >
+                        点击上传
+                    </Upload>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <h3>ImageUpload</h3>
+                    <br/>
+                    <Upload.ImageUpload
+                        name={'file'}
+                        action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                        onChange={onChange}
+                         defaultFile={{url:  "/asset/add56.svg", name: "demo", uid: "7788666"}}
+                    >
+                        上传图片
+                    </Upload.ImageUpload>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <h3>Dragger</h3>
+                    <br/>
+                    <Upload.Dragger
+                        name={'file'}
+                        action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}
+                        onChange={onChange}
+                         defaultFile={{url:  "/asset/add56.svg", name: "demo", uid: "7788666"}}
+                    />
+                </>
+ )
+`

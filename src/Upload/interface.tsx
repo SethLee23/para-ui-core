@@ -43,6 +43,8 @@ export interface UploadFile<T = any> {
     status?: 'error' | 'done' | 'removed'
     /** 响应 */
     response?: string;
+    /** 默认文件 */
+    isDefault?: boolean;
 }
 
 //显示文件列表
@@ -181,6 +183,8 @@ export interface UploadProps<T = any> {
      * 是否移除错误提示弹窗,默认不移除
      */
     removeErrorTip?: boolean
+    /** 默认文件 */
+    defaultFile?: UploadFile<T>;
 }
 
 interface IActions {
