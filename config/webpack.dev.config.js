@@ -81,6 +81,10 @@ const webpackDevConfig = {
         test: /\.ttf$/,
         type: "asset/resource",
       },
+      {
+        test: /\.md$/,
+        use: 'raw-loader',
+      },
     ],
   },
   plugins: [
