@@ -28,7 +28,7 @@ interface ConstDataProps {
 const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValueProps) => {
     const {
         rowKey = 'id',
-        valueList,
+        valueList = [],
         config = [],
         errors = [],
         isSort = false,

@@ -176,6 +176,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
         },
         disabled
     } = props;
+    const valueRef = useRef<string>('');
 
     // editor 实例
     const [editor, setEditor] = useState<IDomEditor | null>(null);
@@ -211,6 +212,8 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     /** 改变事件 */
     const onChangeCom = (editor: IDomEditor) => {
         if (props.value === undefined) setValueCom(editor.getHtml());
+        if (valueRef.current === editor.getHtml()) return;
+        valueRef.current = editor.getHtml();
         onChange && onChange(editor.getHtml(), editor.getText());
     };
 
@@ -262,6 +265,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
         if (value !== undefined) {
             setValueCom(value);
         }
+        valueRef.current = value || '';
     }, [value]);
 
     useEffect(() => {

@@ -6,13 +6,17 @@
 import type { Rule, RuleObject, RuleRender } from 'rc-field-form/lib/interface';
 import { FormProvider } from './context';
 import InternalForm, { useForm, useWatch } from './Form';
-import type { FormInstance, FormProps } from './Form';
+import type { FormInstance as FieldFormInstance, FormProps as FieldFormProps } from './Form';
 import ErrorList from './ErrorList';
 import type { ErrorListProps } from './ErrorList';
 import Item from './FieldFormItem';
-import type { FormItemProps } from './FieldFormItem';
+import type { FormItemProps as FieldFormItemProps } from './FieldFormItem';
 import List from './FormList';
-import type { FormListFieldData, FormListOperation, FormListProps } from './FormList';
+import type {
+    FormListFieldData as FieldFormListFieldData,
+    FormListOperation as FieldFormListOperation,
+    FormListProps as FieldFormListProps
+} from './FormList';
 import useFormInstance from './hooks/useFormInstance';
 
 import './index.scss';
@@ -41,12 +45,12 @@ FieldForm.Provider = FormProvider;
 
 export type {
     ErrorListProps,
-    FormInstance,
-    FormItemProps,
-    FormListFieldData,
-    FormListOperation,
-    FormListProps,
-    FormProps,
+    FieldFormInstance,
+    FieldFormItemProps,
+    FieldFormListFieldData,
+    FieldFormListOperation,
+    FieldFormListProps,
+    FieldFormProps,
     Rule,
     RuleObject,
     RuleRender

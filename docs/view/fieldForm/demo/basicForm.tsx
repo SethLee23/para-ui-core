@@ -230,7 +230,7 @@ return (
                 Checkbox: ['1', '2'],
                 Radio: 'apple',
                 TextField: 'TextField',
-                TextEditor: '<p>TextEditor</p>',
+                // TextEditor: '<p>TextEditor</p>',
                 InputLang: { zh: '中文', en: 'English' },
                 Selector: [
                     {
@@ -333,6 +333,7 @@ return (
                 validateStatus={validateStatus}
                 label="富文本编辑器"
                 name="TextEditor"
+                rules={[{ required: true, message: 'Please enter!' }]}
             >
                 <TextEditor server={'/api/xxxx'} />
             </FieldForm.Item>
