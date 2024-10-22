@@ -1,4 +1,4 @@
-## 🎉 4.0.38 发布
+## 🎉 para-ui/core@4.0.38 发布
 
 🎁【Feature】
 - 【changelog】样式调整
