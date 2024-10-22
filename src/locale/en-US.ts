@@ -1,4 +1,21 @@
 export default {
+  "Anchor": {
+    "pleaseEnter": "Please enter"
+  },
+  "Argv": {
+    "environmentVariable": "Environment Variable",
+    "pleaseEnterKey": "Please enter key",
+    "pleaseEnterValue": "Please enter value",
+    "add": "Add",
+    "batchEdit": "Batch Edit",
+    "ok": "OK",
+    "formatErrorJson": "Format error, please enter valid JSON",
+    "formatErrorArrayJson": "Format error, please enter a valid JSON array",
+    "pleaseEnter": "Please enter",
+    "pleaseSelect": "Please select",
+    "formatError": "Format error",
+    "required": "Required, cannot be empty"
+  },
   "AutoButton": {
     "more": "More"
   },
@@ -174,7 +191,10 @@ export default {
     "maxValue": "The maximum value is {val}"
   },
   "InputCode": {
-    "more": "More"
+    "retrievedAgain": "{second} seconds to retrieve again",
+    "reset": "resend",
+    "getCode": "Get Code",
+    "secondCountdown": "{second}s"
   },
   "Modal": {
     "cancel": "Cancel",
@@ -247,7 +267,8 @@ export default {
     "loadMore": "Load more",
     "refresh": "Refresh",
     "selectNum": "Selected {num} items",
-    "selectAll": "Select All"
+    "selectAll": "Select All",
+    "dragSort": "Drag Sort"
   },
   "Tabs": {
     "confirmDelete": "Are you sure delete?"
