@@ -3,6 +3,7 @@
 🎁【Feature】
 
 - 【changelog】样式调整
+- 【表格-Table】修复自定义filter,多次渲染，导致自定义filter组件重复渲染
 
 
 

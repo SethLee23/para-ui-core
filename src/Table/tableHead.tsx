@@ -487,9 +487,10 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     lineWidth={lineWidth}
                 >
                     <Popover
+                        //key={headCell.name}
                         placement="bottom-start"
                         visible={headCell.name !== undefined && filterHead.name === headCell.name}
-                        content={filterPopoverContent()}
+                        content={headCell.name !== undefined && filterHead.name === headCell.name && filterPopoverContent()}
                         onVisibleChange={clickHideFilter}
                         overlayClassName={str}
                         getPopupContainer={getPopupContainer ? getPopupContainer : () => document.body}

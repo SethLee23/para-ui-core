@@ -1,4 +1,21 @@
 export default {
+  "Anchor": {
+    "pleaseEnter": "请输入"
+  },
+  "Argv": {
+    "environmentVariable": "环境变量",
+    "pleaseEnterKey": "请输入key",
+    "pleaseEnterValue": "请输入value",
+    "add": "新增",
+    "batchEdit": "批量编辑",
+    "ok": "确定",
+    "formatErrorJson": "格式有误，请输入正确的JSON",
+    "formatErrorArrayJson": "格式有误，请输入正确的JSON数组",
+    "pleaseEnter": "请输入",
+    "pleaseSelect": "请选择",
+    "formatError": "格式错误",
+    "required": "必填项，不能为空"
+  },
   "AutoButton": {
     "more": "更多"
   },
@@ -174,7 +191,10 @@ export default {
     "maxValue": "最大值为{val}"
   },
   "InputCode": {
-    "more": "更多"
+    "retrievedAgain": "{second}秒后可重新获取",
+    "reset": "重新发送",
+    "getCode": "获取验证码",
+    "secondCountdown": "{second}秒"
   },
   "Modal": {
     "cancel": "取 消",
@@ -247,7 +267,8 @@ export default {
     "loadMore": "加载更多",
     "refresh": "刷新",
     "selectNum": "已选{num}项",
-    "selectAll": "全选"
+    "selectAll": "全选",
+    "dragSort": "拖动排序"
   },
   "Tabs": {
     "confirmDelete": "确定删除吗？"

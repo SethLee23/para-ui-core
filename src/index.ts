@@ -1,3 +1,9 @@
+export { default as Anchor } from './Anchor';
+export * from './Anchor';
+
+export { default as Argv } from './Argv';
+export * from './Argv';
+
 export { default as AutoBox } from './AutoBox';
 export * from './AutoBox';
 
@@ -253,6 +259,7 @@ export * from './Tree';
 export { default as Upload } from './Upload';
 export * from './Upload';
 
+export { default as Utils } from './Utils';
 export * from './Utils';
 
 export { default as locale } from './locale';
