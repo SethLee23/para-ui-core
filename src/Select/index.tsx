@@ -429,7 +429,7 @@ const Select: FunctionComponent<SelectProps> = (props: SelectProps) => {
         const arr: any[] = [];
         const listDeep: any = [...listData];
         for (let i = 0, l = listDeep.length; i < l; i++) {
-            const item: any = listDeep[i];
+            const item: any = {...listDeep[i]};
             if (item[childrenName] && item[childrenName].length > 0) {
                 const childArr: any = item[childrenName];
                 const handChildArr: any[] = [];

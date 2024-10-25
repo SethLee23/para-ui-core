@@ -1,3 +1,10 @@
+## 🎉 para-ui/core@4.0.39 发布
+
+🔧【Bugfix】
+- 【动态多值框-DynamicMultiBox】修复keepLastItem为false,标题错位
+- 【下拉框-Select】修复分组下拉框搜索数据丢失
+
+
 ## 🎉 para-ui/core@4.0.38 发布
 
 🎁【Feature】
