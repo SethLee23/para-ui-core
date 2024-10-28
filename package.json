@@ -1,7 +1,7 @@
 {
   "name": "@para-ui/core",
   "private": false,
-  "version": "4.0.39",
+  "version": "4.0.40",
   "main": "./index.js",
   "typings": "./index.d.ts",
   "description": "Powered by Para FED",
@@ -23,8 +23,7 @@
     "lint": "npm run lint:script && npm run lint:style",
     "lint:script-all": "eslint --ext .js,.jsx,.ts,.tsx --fix  src",
     "lint:style-all": "stylelint 'src/**/*.{css,scss}' --fix",
-    "lint:all": "npm run lint:script-all && npm run lint:style-all",
-    "prepare": "if [ \"$CI\" != \"true\" ]; then npx husky install; fi"
+    "lint:all": "npm run lint:script-all && npm run lint:style-all"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.6.0",

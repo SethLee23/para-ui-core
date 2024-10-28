@@ -1,3 +1,9 @@
+## 🎉 para-ui/core@4.0.40 发布
+
+🔧【Bugfix】
+- 【级联选择-Cascader】修复异常数据导致页面报错问题
+
+
 ## 🎉 para-ui/core@4.0.39 发布
 
 🔧【Bugfix】

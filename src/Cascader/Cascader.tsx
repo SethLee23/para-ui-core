@@ -292,7 +292,7 @@ const Cascader = React.forwardRef<CascaderRef, InternalCascaderProps>((props, re
         const valueOptions = handleValueToOptions(value);
         const triggerOptions = valueOptions[0] as any;
         if (!triggerOptions) return;
-        setInputLable(triggerOptions.map((o: { label: any }) => o.label).join(expandJoin));
+        setInputLable(triggerOptions.map((o: { label: any }) => o?.label).join(expandJoin));
     }, [value]);
 
     // =========================== Values ===========================
