@@ -214,7 +214,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
                                 name,
                                 disabled: disabled ?? formDisabled,
                                 error: !!(mergedValidateStatus === 'error' || mergedValidateStatus === 'warning'),
-                                size: size || formSize || 'medium',
+                                size: size ?? formSize,
                                 ...(child as ReactElement).props
                             });
                         }
@@ -241,7 +241,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
                             name,
                             disabled: disabled ?? formDisabled,
                             error: !!(mergedValidateStatus === 'error' || mergedValidateStatus === 'warning'),
-                            size: size || formSize || 'medium',
+                            size: size ?? formSize,
                             ...(child as ReactElement).props
                         });
                     }
@@ -273,7 +273,8 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
             ...mergedChildren.props,
             ...control,
             disabled: disabled ?? formDisabled,
-            error: !!(mergedValidateStatus === 'error' || mergedValidateStatus === 'warning')
+            error: !!(mergedValidateStatus === 'error' || mergedValidateStatus === 'warning'),
+            size: size ?? formSize
         };
 
         if (!childProps.fieldId) {
