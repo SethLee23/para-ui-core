@@ -64,6 +64,7 @@ export interface FormItemProps<Values = any> extends FormItemLabelProps, FormIte
     layout?: FormItemLayout; // 布局
     hideError?: boolean; // 隐藏 error
     disabled?: boolean; // 禁用
+    size?: 'small' | 'medium' | 'large'; // 尺寸
 }
 export interface ItemHolderProps extends FormItemProps {
     errors: ReactNode[]; // 错误信息
@@ -104,9 +105,10 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
         disabled,
         helperText,
         hasFeedback,
-        validateStatus
+        validateStatus,
+        size
     } = props;
-    const { name: formName, disabled: formDisabled } = useContext(FormContext);
+    const { name: formName, disabled: formDisabled, size: formSize } = useContext(FormContext);
     const mergedChildren = useChildren(children);
 
     const isRenderProps = typeof mergedChildren === 'function'; // 是否是函数
@@ -212,6 +214,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
                                 name,
                                 disabled: disabled ?? formDisabled,
                                 error: !!(mergedValidateStatus === 'error' || mergedValidateStatus === 'warning'),
+                                size: size || formSize || 'medium',
                                 ...(child as ReactElement).props
                             });
                         }
@@ -238,6 +241,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
                             name,
                             disabled: disabled ?? formDisabled,
                             error: !!(mergedValidateStatus === 'error' || mergedValidateStatus === 'warning'),
+                            size: size || formSize || 'medium',
                             ...(child as ReactElement).props
                         });
                     }

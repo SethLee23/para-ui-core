@@ -27,6 +27,7 @@ export interface FormContextProps {
     form?: FormInstance; // 表单实例
     prefixCls?: string; // 表单样式前缀
     disabled?: boolean; // 是否禁用
+    size?: 'small' | 'medium' | 'large'; // 表单大小
 }
 export const FormContext = createContext<FormContextProps>({
     labelAlign: 'left',

@@ -2,7 +2,7 @@ import React, { FunctionComponent } from 'react';
 import CodeBox from '../../components/codeBox';
 import dayjs from 'dayjs';
 import FieldForm from 'src/FieldForm';
-import type { FormInstance } from 'src/FieldForm';
+import type { FieldFormInstance } from 'src/FieldForm';
 import Button from 'src/Button';
 import Checkbox from 'src/Checkbox';
 import TextField from 'src/TextField';
@@ -39,7 +39,7 @@ import Modal from 'src/Modal';
 import SingleBox from 'src/SingleBox';
 import APITable from '../../components/apiTable';
 import Title from '../../components/title';
-import basicForm from './demo/basicForm';
+import { allForm, basicForm } from './demo/basicForm';
 import {
     formMethod,
     watchForm,
@@ -72,6 +72,36 @@ import {
 
 import './index.scss';
 
+interface FieldData {
+    name: string | number | (string | number)[];
+    value?: any;
+    touched?: boolean;
+    validating?: boolean;
+    errors?: string[];
+}
+interface CustomizedFormProps {
+    onChange: (fields: FieldData[]) => void;
+    fields: FieldData[];
+}
+
+const CustomizedForm = ({ onChange, fields }: CustomizedFormProps) => (
+    <FieldForm
+        name="global_state"
+        fields={fields}
+        onFieldsChange={(_, allFields) => {
+            onChange(allFields);
+        }}
+    >
+        <FieldForm.Item
+            name="username"
+            label="Username"
+            rules={[{ required: true, message: 'Username is required!' }]}
+        >
+            <TextField />
+        </FieldForm.Item>
+    </FieldForm>
+);
+
 const ParaFieldForm: FunctionComponent = () => {
     const [fieldForm] = FieldForm.useForm();
 
@@ -80,53 +110,9 @@ const ParaFieldForm: FunctionComponent = () => {
             <Title name={'表单'}>代码演示</Title>
             <CodeBox
                 code={basicForm}
-                title={'基本'}
-                description={
-                    <div>
-                        <ul>
-                            <li>1. 所有数据录入组件调用</li>
-                            <li>2. 设置表单组件禁用态</li>
-                            <li>
-                                3. 自定义校验
-                                <p
-                                    style={{ marginLeft: '20px' }}
-                                >{`（1）validateStatus：校验状态，可选 'success', 'warning', 'error', 'validating'。`}</p>
-                                <p style={{ marginLeft: '20px' }}>（2）helperText：设置校验文案。</p>
-                            </li>
-                        </ul>
-                    </div>
-                }
-                components={{
-                    Math,
-                    dayjs,
-                    FieldForm,
-                    Button,
-                    TextField,
-                    Checkbox,
-                    Select,
-                    CheckboxGroup,
-                    RadioGroup,
-                    TextEditor,
-                    InputLang,
-                    Selector,
-                    SelectorPicker,
-                    SelectInput,
-                    InputNumber,
-                    RangeInput,
-                    DynamicMultiBox,
-                    ArrowRight,
-                    DatePicker,
-                    TimePicker,
-                    ComboSelect,
-                    Transfer,
-                    Cascader,
-                    Switch,
-                    Slider,
-                    Upload,
-                    SketchPicker,
-                    Search,
-                    SingleBox
-                }}
+                title={'基本使用'}
+                description={'基本的表单数据域控制展示，包含布局、初始化、验证、提交。'}
+                components={{ FieldForm, Button, TextField }}
             >
                 <div className="parauiFieldForm-demo-context">
                     <FieldForm />
@@ -334,7 +320,7 @@ const ParaFieldForm: FunctionComponent = () => {
                         <p>注意： 将表单数据存储于外部容器并非好的实践，如无必要请避免使用。</p>
                     </div>
                 }
-                components={{ FieldForm, Button, TextField, JSON }}
+                components={{ FieldForm, Button, TextField, JSON, CustomizedForm }}
             >
                 <div className="parauiFieldForm-demo-context">
                     <FieldForm />
@@ -416,6 +402,58 @@ const ParaFieldForm: FunctionComponent = () => {
                 title={'登录框'}
                 description={'登录框'}
                 components={{ FieldForm, TextField, Checkbox, Button, User, Lock }}
+            >
+                <div className="parauiFieldForm-demo-context">
+                    <FieldForm />
+                </div>
+            </CodeBox>
+            <CodeBox
+                code={allForm}
+                title={'所有表单'}
+                description={
+                    <div>
+                        <ul>
+                            <li>1. 所有数据录入组件调用</li>
+                            <li>2. 设置表单组件禁用态</li>
+                            <li>
+                                3. 自定义校验
+                                <p style={{ marginLeft: '20px' }}>{`（1）validateStatus：校验状态，可选 'error'。`}</p>
+                                <p style={{ marginLeft: '20px' }}>（2）helperText：设置校验文案。</p>
+                            </li>
+                        </ul>
+                    </div>
+                }
+                components={{
+                    Math,
+                    dayjs,
+                    FieldForm,
+                    Button,
+                    TextField,
+                    Checkbox,
+                    Select,
+                    CheckboxGroup,
+                    RadioGroup,
+                    TextEditor,
+                    InputLang,
+                    Selector,
+                    SelectorPicker,
+                    SelectInput,
+                    InputNumber,
+                    RangeInput,
+                    DynamicMultiBox,
+                    ArrowRight,
+                    DatePicker,
+                    TimePicker,
+                    ComboSelect,
+                    Transfer,
+                    Cascader,
+                    Switch,
+                    Slider,
+                    Upload,
+                    SketchPicker,
+                    Search,
+                    SingleBox
+                }}
             >
                 <div className="parauiFieldForm-demo-context">
                     <FieldForm />

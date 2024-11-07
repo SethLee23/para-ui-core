@@ -1,4 +1,47 @@
-export default `
+export const basicForm = `
+import FieldForm from '@para-ui/core/FieldForm';
+import TextField from '@para-ui/core/TextField';
+import Button from '@para-ui/core/Button';
+
+return (
+    <FieldForm
+        name="basic"
+        initialValues={{ remember: true }}
+        onFinish={(values: any) => {
+            console.log('Success:', values);
+        }}
+        onFinishFailed={(values: any) => {
+            console.log('Failed:', values);
+        }}
+        size="small"
+    >
+        <FieldForm.Item
+            label="Username"
+            name="username"
+            rules={[{ required: true, message: 'Please input your username!' }]}
+        >
+            <TextField />
+        </FieldForm.Item>
+        <FieldForm.Item
+            label="Password"
+            name="password"
+            rules={[{ required: true, message: 'Please input your password!' }]}
+        >
+            <TextField  type={"password"} autoComplete={'new-password'} />
+        </FieldForm.Item>
+        <FieldForm.Item
+            name="remember"
+            valuePropName="checked"
+        >
+            <Checkbox label="Remember me" />
+        </FieldForm.Item>
+        <FieldForm.Item>
+            <Button type="submit">提交</Button>
+        </FieldForm.Item>
+    </FieldForm>
+)`;
+
+export const allForm = `
 import dayjs from 'dayjs';
 import Button from '@para-ui/core/Button';
 import CheckboxGroup, {CheckboxListProps} from '@para-ui/core/CheckboxGroup';
@@ -28,7 +71,6 @@ import Upload from '@para-ui/core/Upload';
 import SketchPicker from "@para-ui/core/ColorPicker";
 import Search from '@para-ui/core/Search';
 
-type ValidateStatus = Parameters<typeof FieldForm.Item>[0]['validateStatus'];
 const data: any = [
     {
         label: '选项内容一',
@@ -151,8 +193,7 @@ const addressOptions = [
 
 const [fieldForm] = FieldForm.useForm();
 const [componentDisabled, setComponentDisabled] = React.useState<boolean>(false);
-const [validateStatus, setValidateStatus] = React.useState<ValidateStatus>();
-
+const [size, setSize] = React.useState<"small" | "medium" | "large">('medium');
 const [config, setConfig] = React.useState<IConfig[]>([
     {
         name: 'iamProperty',
@@ -177,42 +218,43 @@ const onDynamicMultiBoxChange = (valueList: IValueList[]) => {
         DynamicMultiBox: valueList
     });
 };
+
 return (
     <>
         <section className="control-form">
             <Checkbox
-                style={{marginBottom: 20}}
                 label="禁用"
                 checked={componentDisabled}
                 onChange={e => setComponentDisabled(e.target.checked)}
             />
             <RadioGroup
-                label="校验状态"
+                style={{marginTop: 20}}
+                value={size}
+                label="表单大小"
                 list={[
                     {
-                        label: 'error',
-                        name: 'error'
+                        label: 'small',
+                        name: 'small'
                     },
                     {
-                        label: 'success',
-                        name: 'success'
+                        label: 'medium',
+                        name: 'medium'
                     },
                     {
-                        label: 'warning',
-                        name: 'warning'
-                    },
-                    {
-                        label: 'validating',
-                        name: 'validating'
+                        label: 'large',
+                        name: 'large'
                     }
                 ]}
-                onChange={(value: ValidateStatus) => setValidateStatus(value)}
+                onChange={(value: 'small' | 'medium' | 'large') => {
+                    setSize(value);
+                }}
             />
         </section>
         <FieldForm
             form={fieldForm}
-            name="basic"
+            name="all"
             disabled={componentDisabled}
+            size={size}
             onFinish={fieldsValue => {
                 const dateValue = fieldsValue['DatePicker'];
                 const timeValue = fieldsValue['TimePicker'];
@@ -279,11 +321,7 @@ return (
                 Search: '搜索'
             }}
         >
-            <FieldForm.Item label="Plain Text">
-                <span className="plain-text">China</span>
-            </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="复选框"
                 name="Checkbox"
             >
@@ -305,7 +343,6 @@ return (
                 />
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="单选框"
                 name="Radio"
             >
@@ -323,14 +360,13 @@ return (
                 />
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="输入框"
                 name="TextField"
+                size={size}
             >
                 <TextField />
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="富文本编辑器"
                 name="TextEditor"
                 rules={[{ required: true, message: 'Please enter!' }]}
@@ -338,7 +374,6 @@ return (
                 <TextEditor server={'/api/xxxx'} />
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="下拉框"
                 name="Select"
                 rules={[{ required: true, message: 'Please select your country!' }]}
@@ -357,14 +392,12 @@ return (
                 />
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="国际化输入框"
                 name="InputLang"
             >
                 <InputLang />
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="选择器"
                 name="Selector"
             >
@@ -380,7 +413,6 @@ return (
                 />
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="下拉选择器"
                 name="SelectorPicker"
             >
@@ -400,7 +432,6 @@ return (
                 />
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="下拉输入"
                 name="SelectInput"
             >
@@ -418,14 +449,12 @@ return (
                 </span>
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="范围输入框"
                 name="RangeInput"
             >
                 <RangeInput />
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="动态多值框"
                 name="DynamicMultiBox"
                 valuePropName="valueList"
@@ -446,7 +475,6 @@ return (
                 />
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="日期选择框"
                 name="DatePicker"
                 rules={[{ type: 'object' as const, required: true, message: 'Please select time!' }]}
@@ -454,14 +482,12 @@ return (
                 <DatePicker format={'YYYY-MM-DD'} />
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="时间选择框"
                 name="TimePicker"
             >
                 <TimePicker />
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="组合选择器"
                 name="ComboSelect"
             >
@@ -473,21 +499,18 @@ return (
                 />
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="穿梭框"
                 name="Transfer"
             >
                 <Transfer data={transferData} />
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="级联选择器"
                 name="Cascader"
             >
                 <Cascader options={addressOptions} />
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="开关"
                 name="Switch"
                 valuePropName="checked"
@@ -495,14 +518,12 @@ return (
                 <Switch />
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="滑动输入条"
                 name="Slider"
             >
                 <Slider />
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="上传"
                 name="Upload"
                 valuePropName="fileList"
@@ -510,7 +531,6 @@ return (
                 <Upload action={'https://www.mocky.io/v2/5cc8019d300000980a055e76'}>上传文件</Upload>
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="颜色选择器"
                 name="SketchPicker"
                 valuePropName="color"
@@ -518,7 +538,6 @@ return (
                 <SketchPicker />
             </FieldForm.Item>
             <FieldForm.Item
-                validateStatus={validateStatus}
                 label="搜索框"
                 name="Search"
             >
@@ -528,4 +547,3 @@ return (
         </FieldForm>
     </>
 )`;
-

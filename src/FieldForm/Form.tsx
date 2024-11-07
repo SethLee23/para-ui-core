@@ -47,6 +47,7 @@ export interface FormProps<Values = any> extends Omit<RcFormProps<Values>, 'form
     feedbackIcons?: FeedbackIcons;
     disabled?: boolean; // 表单是否禁用
     requiredMark?: RequiredMark;
+    size?: 'small' | 'medium' | 'large'; // 表单大小
 }
 
 const prefixCls = `${$prefixCls}-field-form`; // 表单样式前缀
@@ -63,6 +64,7 @@ const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) 
         onFinishFailed,
         name,
         style,
+        size,
         ...restFormProps
     } = props;
     const [labelMaxWidth, setLabelMaxWidth] = useState<number>(0); // 表单项中label最大的宽度
@@ -134,9 +136,10 @@ const InternalForm: ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) 
             itemRef: __INTERNAL__.itemRef,
             form: wrapForm,
             prefixCls,
-            disabled
+            disabled,
+            size
         }),
-        [name, labelAlign, layout, colon, wrapForm, disabled, labelMaxWidth, labelWidth]
+        [name, labelAlign, layout, colon, wrapForm, disabled, labelMaxWidth, labelWidth, size]
     );
 
     return (

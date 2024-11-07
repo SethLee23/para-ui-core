@@ -210,37 +210,6 @@ import FieldForm from '@para-ui/core/FieldForm';
 import TextField from '@para-ui/core/TextField';
 import Button from '@para-ui/core/Button';
 
-interface FieldData {
-    name: string | number | (string | number)[];
-    value?: any;
-    touched?: boolean;
-    validating?: boolean;
-    errors?: string[];
-}
-
-interface CustomizedFormProps {
-    onChange: (fields: FieldData[]) => void;
-    fields: FieldData[];
-}
-
-const CustomizedForm: React.FC<CustomizedFormProps> = ({ onChange, fields }) => (
-    <FieldForm
-        name="global_state"
-        fields={fields}
-        onFieldsChange={(_, allFields) => {
-            onChange(allFields);
-        }}
-    >
-        <FieldForm.Item
-            name="username"
-            label="Username"
-            rules={[{ required: true, message: 'Username is required!' }]}
-        >
-            <TextField />
-        </FieldForm.Item>
-    </FieldForm>
-);
-
 const [fields, setFields] = React.useState<FieldData[]>([{ name: ['username'], value: 'test' }]);
 
 return (
