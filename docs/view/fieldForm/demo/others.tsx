@@ -503,9 +503,6 @@ import DatePicker from '@para-ui/core/DatePicker';
 import Button from '@para-ui/core/Button';
 
 const dateTimestamp = dayjs('2024-01-01').valueOf();
-type FieldType = {
-    date?: string;
-};
 
 return (
     <FieldForm
@@ -516,7 +513,7 @@ return (
         }}
         autoComplete="off"
     >
-        <FieldForm.Item<FieldType>
+        <FieldForm.Item
             label="Date"
             name="date"
             rules={[{ required: true }]}

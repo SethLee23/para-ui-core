@@ -50,7 +50,7 @@ import {
     dependenciesForm,
     getValuePropsForm
 } from './demo/others';
-import { layoutForm, multipleLayout, labelWrapFrom } from './demo/layoutForm';
+import { layoutForm, multipleLayout } from './demo/layoutForm';
 import { warningOnlyFrom, validateTriggerForm, validateOnlyForm } from './demo/validateForm';
 import { dynamicForm, dynamicFormNestItem, dynamicFormComplex, dynamicRule } from './demo/dynamicForm';
 import { complexForm, customizedFormControls } from './demo/complexForm';
@@ -145,16 +145,6 @@ const ParaFieldForm: FunctionComponent = () => {
                 title={'表单混合布局'}
                 description={'布局'}
                 components={{ FieldForm, Button, TextField }}
-            >
-                <div className="parauiFieldForm-demo-context">
-                    <FieldForm />
-                </div>
-            </CodeBox>
-            <CodeBox
-                code={labelWrapFrom}
-                title={'表单标签可换行'}
-                description={'使用 labelWrap 可以开启 label 换行（需设置label宽度）。'}
-                components={{ FieldForm, Button, TextField, AutoTips }}
             >
                 <div className="parauiFieldForm-demo-context">
                     <FieldForm />

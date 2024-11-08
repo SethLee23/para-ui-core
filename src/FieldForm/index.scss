@@ -22,24 +22,32 @@
                     text-align: start;
                 }
 
-                &.is-wrap {
+                &.is-multiline {
                     .#{$prefixCls}-field-form-label-comp {
-                        word-break: break-all;
-                        white-space: unset;
+                        display: inline-block;
                     }
                 }
 
+                // &.is-wrap {
+                //     .#{$prefixCls}-field-form-label-comp {
+                //         word-break: break-all;
+                //         white-space: unset;
+                //     }
+                // }
+
                 &-comp {
-                    display: inline-flex;
-                    align-items: center;
-                    margin: 0;
-                    max-width: 100%;
-                    min-height: 32px;
-                    word-break: keep-all;
-                    white-space: nowrap;
+                    width: 100%;
+                    // display: inline-flex;
+                    // align-items: center;
+                    // margin: 0;
+                    // max-width: 100%;
+                    // min-height: 32px;
                 }
             }
         }
+
+        
+
     }
 
     &-content {

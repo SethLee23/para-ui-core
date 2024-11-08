@@ -43,28 +43,26 @@ return (
             />
         </FieldForm.Item>
         <FieldForm.Item
-            label="Field A"
+            label="继承formLayout，horizontal时默认右对齐"
             name="fieldA"
         >
             <TextField placeholder={'请输入'} />
         </FieldForm.Item>
         <FieldForm.Item
-            label="Field B"
+            label="右对齐"
             labelAlign="right"
             name="fieldB"
         >
             <TextField placeholder={'请输入'} />
         </FieldForm.Item>
         <FieldForm.Item
-            label="Field C"
-            colon={false}
+            label="继承formLayout，horizontal时默认右对齐"
             name="fieldC"
         >
             <TextField placeholder={'请输入'} />
         </FieldForm.Item>
         <FieldForm.Item
             label=" "
-            colon={false}
         >
             <Button type="submit">提交</Button>
         </FieldForm.Item>
@@ -80,9 +78,17 @@ return (
     <FieldForm
         name="multiple-layout"
         layout="horizontal"
+        labelWidth="100px"
     >
         <FieldForm.Item
-            label="horizontal"
+            label="horizontal无超出省略horizontal无超出省略horizontal无超出省略horizontal无超出省略horizontal无超出省略horizontal无超出省略"
+            name="horizontal"
+            rules={[{ required: true }]}
+        >
+            <TextField />
+        </FieldForm.Item>
+        <FieldForm.Item
+            label={<AutoTipsMultiline line={2}>horizontal超出省略horizontal超出省略horizontal超出省略horizontal超出省略</AutoTipsMultiline>}
             name="horizontal"
             rules={[{ required: true }]}
         >

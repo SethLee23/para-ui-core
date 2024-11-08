@@ -3,15 +3,13 @@
  * @date 2024/08/22
  * @description 表单项标签
  */
-import React, { FC, ReactNode, useContext, useMemo } from 'react';
+import React, { FC, ReactNode, useContext, useMemo, useRef, useLayoutEffect } from 'react';
 import classNames from 'classnames';
 import GlobalContext from '../GlobalContext';
-import useFormatMessage from '../GlobalContext/useFormatMessage';
 import { FormLabelAlign } from './interface';
 import { FormContext } from './context';
 import type { LabelProps } from '../Label';
 import Label from '../Label';
-import localeJson from './lang';
 
 export interface FormItemLabelProps {
     fieldId?: string; // 字段id
@@ -44,9 +42,23 @@ const FormItemLabel: FC<FormItemLabelProps> = ({
         labelWrap: formLabelWrap
     } = useContext(FormContext);
     const mergedLabelAlign: FormLabelAlign | undefined = labelAlign || formLabelAlign; // 标签对齐方式
-    const mergedLabelWidth: number | string = labelWidth || formLabelWidth || 0; // 标签宽度
     const { language, locale } = useContext(GlobalContext); // 语言
-    const intl = useFormatMessage('FieldForm', localeJson); // 多语言
+    const componentRef = useRef<HTMLDivElement>(null);
+
+    const ensurePxSuffix = (value: string | number) => {
+        if (typeof value === 'number') {
+            return `${value}px`;
+        } else if (typeof value === 'string') {
+            return value.endsWith('px') ? value : `${value}px`;
+        }
+        return value;
+    };
+
+    const curWidth = useMemo(() => {
+        const mergedLabelWidth: number | string = labelWidth || formLabelWidth || 0; // 标签宽度
+
+        return mergedLabelWidth && layout === 'horizontal' ? ensurePxSuffix(mergedLabelWidth) : 'auto';
+    }, [labelWidth, formLabelWidth, layout]);
 
     /**
      * 标签内容
@@ -64,26 +76,32 @@ const FormItemLabel: FC<FormItemLabelProps> = ({
         return (
             <>
                 {labelChildren}
-                {haveColon && <span>{intl({ id: 'colon' })}</span>}
+                {/* 暂时没有冒号 */}
+                {/* {haveColon && <span>{intl({ id: 'colon' })}</span>} */}
             </>
         );
     }, [language, locale, label, colon, formColon, layout]);
 
+    useLayoutEffect(() => {
+        if (componentRef.current) {
+            const $label = componentRef.current.querySelector(`.${prefixCls}-label-comp`);
+            const height = $label?.clientHeight;
+
+            if (height && height > 32) {
+                componentRef.current.classList.add('is-multiline');
+            }
+        }
+    }, []);
+
     return hideLabel || !label ? null : (
         <div
+            ref={componentRef}
             className={classNames(`${prefixCls}-label`, {
                 [`${prefixCls}-label__${fieldId}`]: fieldId,
                 'is-left': mergedLabelAlign === 'left' && layout === 'horizontal',
                 'is-wrap': labelWrap ?? formLabelWrap ?? false
             })}
-            style={{
-                width:
-                    mergedLabelWidth && layout === 'horizontal'
-                        ? typeof mergedLabelWidth === 'number'
-                            ? `${mergedLabelWidth}px`
-                            : mergedLabelWidth
-                        : 'auto'
-            }}
+            style={{ width: curWidth }}
         >
             <Label
                 className={`${prefixCls}-label-comp`}

@@ -77,22 +77,10 @@ export const API: RowsData = [
         default: 'vertical'
     },
     {
-        name: 'colon',
-        desc: '配置 FieldForm.Item 的 `colon` 的默认值。表示是否显示 label 后面的冒号 (只有在属性 layout 为 horizontal 时有效)',
-        type: 'boolean',
-        default: 'true'
-    },
-    {
         name: 'labelAlign',
         desc: 'label 文本对齐方式 (只有在属性 layout 为 horizontal 时有效)',
         type: 'left | right',
         default: 'right'
-    },
-    {
-        name: 'labelWrap',
-        desc: 'label 标签的文本换行方式 (只有在属性 layout 为 horizontal 且设置了 labelWidth 时有效)',
-        type: 'boolean',
-        default: 'true'
     },
     {
         name: 'labelWidth',
@@ -172,21 +160,9 @@ export const FormItemAPI = [
         default: 'right'
     },
     {
-        name: 'labelWrap',
-        desc: 'label 标签的文本换行方式 (只有在属性 layout 为 horizontal 且设置了 labelWidth 时有效)',
-        type: 'boolean',
-        default: 'true'
-    },
-    {
         name: 'labelWidth',
         desc: 'label 的宽度 (只有在属性 layout 为 horizontal 时有效)',
         type: 'number | string'
-    },
-    {
-        name: 'colon',
-        desc: '配合 label 属性使用，表示是否显示 label 后面的冒号 (只有在属性 layout 为 horizontal 时有效)',
-        type: 'boolean',
-        default: 'true'
     },
     {
         name: 'required',

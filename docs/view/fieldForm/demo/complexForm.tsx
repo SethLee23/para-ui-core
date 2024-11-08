@@ -81,7 +81,6 @@ return (
         </FieldForm.Item>
         <FieldForm.Item
             label=" "
-            colon={false}
         >
             <Button type="submit">提交</Button>
         </FieldForm.Item>
