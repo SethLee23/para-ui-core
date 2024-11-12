@@ -101,9 +101,36 @@ const CustomizedForm = ({ onChange, fields }: CustomizedFormProps) => (
         </FieldForm.Item>
     </FieldForm>
 );
+const CustomInput = ({ value, onChange, ...props }: any) => {
+    const { status, errors } = FieldForm.Item.useStatus();
+    console.log(value, status, errors);
 
+    return (
+        <TextField
+            {...props}
+            value={value}
+            onChange={e => {
+                onChange(e.target.value);
+            }}
+            className={`custom-input-${status}`}
+            placeholder={(errors.length && errors[0]) || ''}
+        />
+    );
+};
 const ParaFieldForm: FunctionComponent = () => {
     const [fieldForm] = FieldForm.useForm();
+
+    return (
+        <FieldForm>
+            <FieldForm.Item
+                name="username"
+                label="用户名"
+                rules={[{ required: true, message: 'Please input your username!' }]}
+            >
+                <CustomInput />
+            </FieldForm.Item>
+        </FieldForm>
+    );
 
     return (
         <div className={'parauiFieldForm-demo'}>

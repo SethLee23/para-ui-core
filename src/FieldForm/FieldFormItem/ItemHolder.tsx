@@ -13,12 +13,13 @@ import { FormContext, NoStyleItemContext } from '../context';
 import type { FormItemProps } from './index';
 import FormItemLabel from '../FormItemLabel';
 import FormItemInput from '../FormItemInput';
+import StatusProvider from './StatusProvider';
 
 export interface ItemHolderProps extends FormItemProps {
     fieldId?: string;
     errors: ReactNode[];
     warnings: ReactNode[];
-    meta?: Meta;
+    meta: Meta;
     onSubItemMetaChange: ReportMetaChange;
 }
 
@@ -67,45 +68,50 @@ function ItemHolder(props: ItemHolderProps) {
     };
 
     return (
-        <div
-            className={classNames(className, `${prefixCls}-item`, {
-                [`${prefixCls}-item__${fieldId}`]: fieldId,
-
-                // 状态
-                'is-success': status === 'success',
-                'is-warning': status === 'warning',
-                'is-error': status === 'error',
-                'is-validating': status === 'validating',
-                'is-hidden': hidden,
-
-                // 布局
-                [`is-${formItemLayout}`]: formItemLayout
-            })}
-            style={style}
+        <StatusProvider
+            {...props}
+            prefixCls={prefixCls}
         >
-            <FormItemLabel
-                fieldId={fieldId}
-                label={label}
-                labelWidth={labelWidth}
-                labelWrap={labelWrap}
-                labelAlign={labelAlign}
-                colon={colon}
-                labelProps={{ ...labelProps, required }}
-                hideLabel={hideLabel}
-                layout={formItemLayout}
-            />
-            <FormItemInput
-                fieldId={fieldId}
-                errors={errors}
-                warnings={warnings}
-                status={status}
-                helperText={helperText}
-                marginBottom={marginBottom}
-                onErrorVisibleChanged={onErrorVisibleChanged}
+            <div
+                className={classNames(className, `${prefixCls}-item`, {
+                    [`${prefixCls}-item__${fieldId}`]: fieldId,
+
+                    // 状态
+                    'is-success': status === 'success',
+                    'is-warning': status === 'warning',
+                    'is-error': status === 'error',
+                    'is-validating': status === 'validating',
+                    'is-hidden': hidden,
+
+                    // 布局
+                    [`is-${formItemLayout}`]: formItemLayout
+                })}
+                style={style}
             >
-                <NoStyleItemContext.Provider value={onSubItemMetaChange}>{children}</NoStyleItemContext.Provider>
-            </FormItemInput>
-        </div>
+                <FormItemLabel
+                    fieldId={fieldId}
+                    label={label}
+                    labelWidth={labelWidth}
+                    labelWrap={labelWrap}
+                    labelAlign={labelAlign}
+                    colon={colon}
+                    labelProps={{ ...labelProps, required }}
+                    hideLabel={hideLabel}
+                    layout={formItemLayout}
+                />
+                <FormItemInput
+                    fieldId={fieldId}
+                    errors={errors}
+                    warnings={warnings}
+                    status={status}
+                    helperText={helperText}
+                    marginBottom={marginBottom}
+                    onErrorVisibleChanged={onErrorVisibleChanged}
+                >
+                    <NoStyleItemContext.Provider value={onSubItemMetaChange}>{children}</NoStyleItemContext.Provider>
+                </FormItemInput>
+            </div>
+        </StatusProvider>
     );
 }
 
