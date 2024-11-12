@@ -106,42 +106,7 @@ return (
     </FieldForm>
 )`;
 
-export const watchForm = `
-import FieldForm from '@para-ui/core/FieldForm';
-import TextField from '@para-ui/core/TextField';
 
-const [fieldForm] = FieldForm.useForm();
-
-const nameValue = FieldForm.useWatch('name', fieldForm);
-const customValue = FieldForm.useWatch(values => values.name || '', fieldForm);
-
-return (
-   <>
-        <FieldForm
-            form={fieldForm}
-            layout="vertical"
-            autoComplete="off"
-        >
-            <FieldForm.Item
-                name="name"
-                label="Name (Watch to trigger rerender)"
-            >
-                <TextField />
-            </FieldForm.Item>
-            <FieldForm.Item
-                name="age"
-                label="Age (Not Watch)"
-            >
-                <TextField />
-            </FieldForm.Item>
-        </FieldForm>
-
-        <div>
-            <p>Name Value: {nameValue}</p>
-            <p>Custom Value: {customValue}</p>
-        </div>
-    </>
-)`;
 
 export const nestMessages = `
 import FieldForm from '@para-ui/core/FieldForm';
@@ -210,6 +175,14 @@ import FieldForm from '@para-ui/core/FieldForm';
 import TextField from '@para-ui/core/TextField';
 import Button from '@para-ui/core/Button';
 
+interface FieldData {
+    name: string | number | (string | number)[];
+    value?: any;
+    touched?: boolean;
+    validating?: boolean;
+    errors?: string[];
+}
+
 const [fields, setFields] = React.useState<FieldData[]>([{ name: ['username'], value: 'test' }]);
 
 return (
@@ -243,7 +216,7 @@ interface ModalFormProps {
     onCancel: () => void;
 }
 
-// 当 Modal 为 Form， 关闭弹框重置表单域
+// 当 Modal 为 FieldForm， 关闭弹框重置表单
 const useResetFormOnCloseModal = ({ fieldForm, open }: { fieldForm: FormInstance; open: boolean }) => {
     const prevOpenRef = React.useRef<boolean>();
 
@@ -336,20 +309,20 @@ return (
         >
             <FieldForm.Item
                 name="group"
-                label="Group Name"
+                label="组名"
                 rules={[{ required: true }]}
             >
                 <TextField />
             </FieldForm.Item>
 
-            {/* 创建一个隐藏字段，以使 Form 实例记录此字段 */}
+            {/* 创建一个隐藏字段，以使 FieldForm 实例记录此字段 */}
             <FieldForm.Item
                 name="users"
                 noStyle
             />
 
             <FieldForm.Item
-                label="User List"
+                label="用户列表"
                 shouldUpdate={(prevValues, curValues) => prevValues.users !== curValues.users}
             >
                 {({ getFieldValue }) => {
@@ -362,7 +335,7 @@ return (
                             ))}
                         </div>
                     ) : (
-                        <div>No user yet.</div>
+                        <div>暂无用户</div>
                     );
                 }}
             </FieldForm.Item>
@@ -405,7 +378,7 @@ const validatePrimeNumber = (
     }
     return {
         validateStatus: 'error',
-        errorMsg: 'The prime between 8 and 12 is 11!'
+        errorMsg: '8和12之间的质数是11！'
     };
 };
 
@@ -449,7 +422,6 @@ return (
     <FieldForm
         form={fieldForm}
         name="dependencies"
-        autoComplete="off"
     >
         <FieldForm.Item
             label="Password"
@@ -511,7 +483,6 @@ return (
         onFinish={values => {
             console.log('Success:', values);
         }}
-        autoComplete="off"
     >
         <FieldForm.Item
             label="Date"

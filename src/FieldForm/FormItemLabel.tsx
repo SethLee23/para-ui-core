@@ -88,6 +88,9 @@ const FormItemLabel: FC<FormItemLabelProps> = ({
             const height = $label?.clientHeight;
 
             if (height && height > 32) {
+                const marginTop = (height - 32) / 2;
+
+                componentRef.current.style.marginTop = `-${marginTop}px`;
                 componentRef.current.classList.add('is-multiline');
             }
         }

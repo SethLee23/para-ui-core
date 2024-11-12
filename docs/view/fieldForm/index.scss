@@ -17,20 +17,20 @@
         }
 
         .dynamic_form_complex-item {
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             padding: 20px;
             border: 1px solid #eee;
 
             &-header {
                 display: flex;
                 justify-content: space-between;
-                margin-bottom: 20px;
+                margin-bottom: 16px;
             }
         }
 
         .dynamic_form_complex-sub-item {
             display: flex;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         .complex-form {
@@ -43,17 +43,16 @@
     &__title,
     &__sub-title {
         margin: 16px 0;
-        font-size: 16px;
-        font-weight: 500;
+        font-size: 20px;
         color: #333;
     }
     &__title {
-        font-size: 18px;
+        font-size: 22px;
         font-weight: 700;
     }
 
     &__desc {
-        font-size: 14px;
+        font-size: 16px;
         line-height: 1.5;
         margin-bottom: 8px;
     }
@@ -63,5 +62,6 @@
         padding: 20px;
         background-color: #eee;
         font-size: 14px;
+        line-height: 1.5;
     }
 }

@@ -23,11 +23,12 @@ return (
         onFinish={values => {
             console.log('Finish:layoutForm', values);
         }}
+        labelWidth="220"
     >
         <FieldForm.Item
-            label="Form Layout"
+            label="标题继承form左对齐，标题宽度继承form220px"
             name="layout"
-            labelProps={{tooltip: 'tooltip',labelSign:'labelSign'}}
+            labelProps={{tooltip: 'tooltip'}}
         >
             <RadioGroup
                 list={[
@@ -43,20 +44,22 @@ return (
             />
         </FieldForm.Item>
         <FieldForm.Item
-            label="继承formLayout，horizontal时默认右对齐"
+            label="标题继承form左对齐，标题宽度继承form220px"
             name="fieldA"
+            rules={[{ required: true }]}
         >
             <TextField placeholder={'请输入'} />
         </FieldForm.Item>
         <FieldForm.Item
-            label="右对齐"
+            label="标题右对齐，标题宽度为100px"
             labelAlign="right"
             name="fieldB"
+            labelWidth="100"
         >
             <TextField placeholder={'请输入'} />
         </FieldForm.Item>
         <FieldForm.Item
-            label="继承formLayout，horizontal时默认右对齐"
+            label="标题继承form左对齐，标题宽度继承form220px"
             name="fieldC"
         >
             <TextField placeholder={'请输入'} />

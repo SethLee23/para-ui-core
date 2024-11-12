@@ -35,6 +35,7 @@ return (
                     rules={[{ required: true, message: 'Province is required' }]}
                 >
                     <Select
+                        style={{ width: 160 }}
                         placeholder={'Select province'}
                         list={[
                             {
@@ -54,7 +55,7 @@ return (
                     rules={[{ required: true, message: 'Street is required' }]}
                 >
                     <TextField
-                        style={{ width: '50%' }}
+                        style={{ width: 160, marginLeft: 8 }}
                         placeholder="Input street"
                     />
                 </FieldForm.Item>
@@ -133,8 +134,8 @@ const PriceInput = (props: any) => {
                 style={{ width: 100 }}
                 onChange={onCurrencyChange}
                 list={[
-                    { label: 'RMB', value: 'rmb' },
-                    { label: 'Dollar', value: 'dollar' }
+                    { label: '人民币', value: 'rmb' },
+                    { label: '美元', value: 'dollar' }
                 ]}
             />
         </span>
@@ -146,14 +147,14 @@ const checkPrice = (_: any, value: { number: number }) => {
     if (value.number > 0) {
         return Promise.resolve();
     }
-    return Promise.reject(new Error('Price must be greater than zero!'));
+    return Promise.reject(new Error('价格必须大于零！'));
 };
 
 return (
     <FieldForm
         name="customized_form_controls"
         onFinish={(values: any) => {
-            console.log('Received values from form: ', values);
+            console.log('表单的值：', values);
         }}
         initialValues={{
             price: {
@@ -164,7 +165,7 @@ return (
     >
         <FieldForm.Item
             name="price"
-            label="Price"
+            label="价格"
             rules={[{ validator: checkPrice }]}
         >
             <PriceInput />

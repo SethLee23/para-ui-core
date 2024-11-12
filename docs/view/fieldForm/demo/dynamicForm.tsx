@@ -94,7 +94,6 @@ return (
         onFinish={(values: any) => {
             console.log('Received values of form:', values);
         }}
-        autoComplete="off"
     >
         <FieldForm.List name="users">
             {(fields, { add, remove }) => (
@@ -107,17 +106,17 @@ return (
                             <FieldForm.Item
                                 {...restField}
                                 name={[name, 'first']}
-                                rules={[{ required: true, message: 'Missing first name' }]}
+                                rules={[{ required: true, message: '姓不能为空' }]}
                                 style={{ marginRight: 8 }}
                             >
-                                <TextField placeholder="First Name" />
+                                <TextField placeholder="姓" />
                             </FieldForm.Item>
                             <FieldForm.Item
                                 {...restField}
                                 name={[name, 'last']}
-                                rules={[{ required: true, message: 'Missing last name' }]}
+                                rules={[{ required: true, message: '名不能为空' }]}
                             >
-                                <TextField placeholder="Last Name" />
+                                <TextField placeholder="名" />
                             </FieldForm.Item>
                             <Button
                                 variant="text"
@@ -155,7 +154,6 @@ return (
     <FieldForm
         form={fieldForm}
         name="dynamic_form_complex"
-        autoComplete="off"
         initialValues={{ items: [{}] }}
     >
         <FieldForm.List name="items">
@@ -197,7 +195,7 @@ return (
                                                         noStyle
                                                         name={[subField.name, 'first']}
                                                     >
-                                                        <TextField placeholder="first" />
+                                                        <TextField placeholder="first" style={{marginRight: 8}} />
                                                     </FieldForm.Item>
                                                     <FieldForm.Item
                                                         noStyle
@@ -242,7 +240,7 @@ return (
             shouldUpdate
         >
             {() => (
-                <div style={{background: '#eee'}}>
+                <div style={{background: '#eee', marginTop: 16}}>
                     <pre>{JSON.stringify(fieldForm.getFieldsValue(), null, 2)}</pre>
                 </div>
             )}
@@ -312,4 +310,4 @@ return (
             </Button>
         </FieldForm.Item>
     </FieldForm>
-)`
+)`;

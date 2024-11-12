@@ -26,6 +26,7 @@ import type { FormItemLabelProps } from '../FormItemLabel';
 import { FormContext, NoStyleItemContext } from '../context';
 import type { ReportMetaChange } from '../context';
 import useChildren from '../hooks/useChildren';
+import useFormItemStatus from '../hooks/useFormItemStatus';
 import useFrameState from '../hooks/useFrameState';
 import useItemRef from '../hooks/useItemRef';
 import { getFieldId, toArray } from '../util';
@@ -381,6 +382,12 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
 
 type InternalFormItemType = typeof InternalFormItem;
 
-const FieldFormItem = InternalFormItem as InternalFormItemType;
+type CompoundedComponent = InternalFormItemType & {
+    useStatus: typeof useFormItemStatus;
+};
+
+const FieldFormItem = InternalFormItem as CompoundedComponent;
+
+FieldFormItem.useStatus = useFormItemStatus;
 
 export default FieldFormItem;
