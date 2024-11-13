@@ -22,22 +22,22 @@
 
     &.#{$prefixCls}-modal-sm {
         .#{$prefixCls}-modal-content {
-            width: 430px;
-            max-height: 250px;
+            //width: 430px;
+            //max-height: 250px;
         }
     }
 
     &.#{$prefixCls}-modal-md {
         .#{$prefixCls}-modal-content {
-            width: 486px;
-            max-height: 610px;
+            //width: 486px;
+            //max-height: 610px;
         }
     }
 
     &.#{$prefixCls}-modal-lg {
         .#{$prefixCls}-modal-content {
-            width: 948px;
-            max-height: 610px;
+            //width: 948px;
+            //max-height: 610px;
         }
     }
 
@@ -139,6 +139,7 @@
         align-items: center;
         justify-content: flex-end;
         height: 72px;
+        min-height: 72px;
         padding: 0 20px;
         text-align: right;
 

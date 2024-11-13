@@ -2,9 +2,44 @@ export const basicModal = `
 import Modal from '@para-ui/core/Modal';
 import Button from '@para-ui/core/Button';
 
+const [openSize, setOpenSize] = React.useState<boolean>('');
+
+const showModal = (size) => {
+    setOpenSize(size);
+};
+
+const handleOk = () => {
+    setOpenSize('');
+};
+
+const handleCancel = () => {
+    setOpenSize('');
+};
+
+return(
+<>
+<Button style={{marginRight: 20}} onClick={()=>showModal('sm')}>
+    小
+</Button>
+<Button style={{marginRight: 20}}  onClick={()=>showModal('md')}>
+    中
+</Button>
+<Button style={{marginRight: 20}} onClick={()=>showModal('lg')}>
+    大
+</Button>
+<Modal size={openSize} open={!!openSize} title={'Basic Modal'} onCancel={handleCancel} onOk={handleOk}>
+    <p>Some contents...</p>
+    <p>Some contents...</p>
+    <p>Some contents...</p>
+</Modal>
+</>)`
+export const customModalWH = `
+import Modal from '@para-ui/core/Modal';
+import Button from '@para-ui/core/Button';
+
 const [open, setOpen] = React.useState<boolean>(false);
 
-const showModal = () => {
+const showModal = (size) => {
     setOpen(true);
 };
 
@@ -18,15 +53,16 @@ const handleCancel = () => {
 
 return(
 <>
-<Button onClick={showModal}>
-    Open Modal
+<Button style={{marginRight: 20}} onClick={showModal}>
+    设置内容区宽400px、高400px
 </Button>
-<Modal open={open} title={'Basic Modal'} onCancel={handleCancel} onOk={handleOk}>
+<Modal contentWidth={"400px"} contentHeight={"400px"} open={open} title={'自定义宽高'} onCancel={handleCancel} onOk={handleOk}>
     <p>Some contents...</p>
     <p>Some contents...</p>
     <p>Some contents...</p>
 </Modal>
 </>)`
+
 export const noMaskModal = `
 import Modal from '@para-ui/core/Modal';
 import Button from '@para-ui/core/Button';

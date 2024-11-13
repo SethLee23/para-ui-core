@@ -1,3 +1,8 @@
+## 🎉 para-ui/core@4.0.41 发布
+
+🔧【Bugfix】
+- 【对话框-Modal】修复同时存在size和contentHeight时，size失效问题
+
 ## 🎉 para-ui/core@4.0.40 发布
 
 🔧【Bugfix】
