@@ -174,10 +174,31 @@ export const Modal: React.FC<ModalProps> = props => {
             auto: `${prefixCls}-auto`,
             fullScreen: `${prefixCls}-fullscreen`
         };
-        if (contentWidth || contentHeight || contentStyle) return;
+        if (contentStyle) return;
         if (isFullScreen) return sizeMap['fullScreen'];
         return sizeMap[size];
     };
+
+    const makeSizeStyle = () => {
+        if(!size) return
+        if(size === 'fullScreen' || size === 'auto') return
+        const sizeMap: Record<'sm' | 'md' | 'lg', React.CSSProperties> = {
+            sm: {
+                width: 430,
+                maxHeight: 118
+            },
+            md: {
+                width: 486,
+                maxHeight: 478
+            },
+            lg: {
+                width: 948,
+                maxHeight: 478
+            },
+        };
+
+        return sizeMap[size]
+    }
 
     const getModalCls = () => {
         if (mask) return `${prefixCls}-with-mask`;
@@ -188,17 +209,23 @@ export const Modal: React.FC<ModalProps> = props => {
     const getCStyle = () => {
         return { ...customizeSize, ...style };
     };
+
     //自定义内容样式
     const getContentStyle = () => {
+        const {maxHeight, width} = makeSizeStyle() || {}
+
         return {
-            // maxHeight: 'calc(100vh - 162px)',
-            minHeight: 118,
-            width: contentWidth,
+            // contentWidth 和 contentHeight 优先级总是最高
+            maxHeight: contentHeight || maxHeight || 'calc(100vh - 142px)',
+            width: contentWidth || width,
             height: contentHeight,
+            // minHeight: contentHeight || 118,
             ...bodyStyle,
             ...contentStyle
         };
     };
+
+
     //header
     const renderHeader = () => {
         if (hideHeader) return null;
