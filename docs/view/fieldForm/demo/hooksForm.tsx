@@ -94,19 +94,19 @@ console.log('年龄', age);
     </>
 );`;
 
-// todo
 export const useStatusForm = `
 import FieldForm from '@para-ui/core/FieldForm';
 import TextField from "@para-ui/core/TextField";
 
 const [fieldForm] = FieldForm.useForm();
 
-const CustomInput = ({ value, onChange }: any) => {
+const CustomInput = ({ value, onChange, ...props }: any) => {
     const { status, errors } = FieldForm.Item.useStatus();
     console.log(value, status, errors);
 
     return (
         <TextField
+            {...props}
             value={value}
             onChange={e => {
                 onChange(e.target.value);
@@ -116,7 +116,6 @@ const CustomInput = ({ value, onChange }: any) => {
         />
     );
 };
-
 
 return (
     <FieldForm>

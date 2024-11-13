@@ -101,36 +101,9 @@ const CustomizedForm = ({ onChange, fields }: CustomizedFormProps) => (
         </FieldForm.Item>
     </FieldForm>
 );
-const CustomInput = ({ value, onChange, ...props }: any) => {
-    const { status, errors } = FieldForm.Item.useStatus();
-    console.log(value, status, errors);
 
-    return (
-        <TextField
-            {...props}
-            value={value}
-            onChange={e => {
-                onChange(e.target.value);
-            }}
-            className={`custom-input-${status}`}
-            placeholder={(errors.length && errors[0]) || ''}
-        />
-    );
-};
 const ParaFieldForm: FunctionComponent = () => {
     const [fieldForm] = FieldForm.useForm();
-
-    return (
-        <FieldForm>
-            <FieldForm.Item
-                name="username"
-                label="用户名"
-                rules={[{ required: true, message: 'Please input your username!' }]}
-            >
-                <CustomInput />
-            </FieldForm.Item>
-        </FieldForm>
-    );
 
     return (
         <div className={'parauiFieldForm-demo'}>
@@ -560,15 +533,15 @@ const ParaFieldForm: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={searchForm}
-                title={'高级搜索'}
-                description={'高级搜索'}
+                title={'折叠功能'}
+                description={'折叠功能'}
                 components={{ FieldForm, TextField, Select, Button, Down, Up }}
             >
                 <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
             </CodeBox>
-            <CodeBox
+            {/* <CodeBox
                 code={loginForm}
                 title={'登录框'}
                 description={'登录框'}
@@ -577,7 +550,7 @@ const ParaFieldForm: FunctionComponent = () => {
                 <div className="parauiFieldForm-demo-context">
                     <FieldForm />
                 </div>
-            </CodeBox>
+            </CodeBox> */}
             <CodeBox
                 code={allForm}
                 title={'所有表单'}
@@ -705,7 +678,7 @@ const ParaFieldForm: FunctionComponent = () => {
                     </div>
                 </div>
 
-                {/* <div>
+                <div>
                     <h5 className="parauiFieldForm-demo__sub-title">FieldForm.Item.useStatus</h5>
                     <div className="parauiFieldForm-demo__code">
                         {`type FieldForm.Item.useStatus = (): { status: ValidateStatus | undefined, errors: ReactNode[], warnings: ReactNode[] }`}
@@ -717,7 +690,7 @@ const ParaFieldForm: FunctionComponent = () => {
                         </p>
                         <p>errors 和 warnings，可用于获取当前 FieldForm.Item 的错误信息和警告信息</p>
                     </div>
-                </div> */}
+                </div>
             </div>
             {/* hooks end */}
 
