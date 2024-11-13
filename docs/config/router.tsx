@@ -128,6 +128,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '林海东'
         },
         {
+            label: 'InputCode 验证码',
+            type: 'router',
+            path: '/dataEntry/inputCode',
+            component: lazy(() => import('../view/inputCode')),
+            author: '林海东',
+            newCom: true
+        },
+        {
             label: 'TextEditor 富文本编辑器',
             type: 'router',
             path: '/dataEntry/textEditor',
@@ -307,6 +315,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '林海东'
         },
         {
+            label: 'Card 卡片',
+            type: 'router',
+            path: '/dataDisplay/card',
+            component: lazy(() => import('../view/card')),
+            author: '林海东',
+            newCom: true
+        },
+        {
             label: 'Tree 树形控件',
             type: 'router',
             path: '/dataDisplay/tree',
@@ -376,6 +392,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             component: lazy(() => import('../view/autoTips')),
             author: '林海东'
         },
+        {
+            label: 'AutoButton 自动按钮',
+            type: 'router',
+            path: '/dataDisplay/autoButton',
+            component: lazy(() => import('../view/autoButton')),
+            author: '林海东',
+            newCom: true
+        },
         /*{
             label: 'AutoBox 超出自适应盒子',
             type: 'router',
@@ -390,7 +414,7 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '李思情'
         },
         {
-            label: 'popMenu 级联菜单弹出框',
+            label: 'popMenu 下拉级联菜单',
             type: 'router',
             path: '/dataDisplay/popMenu',
             component: lazy(() => import('../view/popMenu')),
@@ -439,6 +463,21 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             path: '/dataDisplay/Descriptions',
             component: lazy(() => import('../view/descriptions')),
             author: '林海东',
+            newCom: true
+        },
+        {
+            label: 'SortBox 排序容器',
+            type: 'router',
+            path: '/dataDisplay/sortBox',
+            component: lazy(() => import('../view/sortBox')),
+            author: '林海东',
+        },
+        {
+            label: 'Anchor 锚点',
+            type: 'router',
+            path: '/dataDisplay/Anchor',
+            component: lazy(() => import('../view/anchor')),
+            author: '周瑞豪',
             newCom: true
         },
         // 反馈
@@ -567,6 +606,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '林海东',
             newCom: true
         },
+        {
+            label: 'Result 结果',
+            type: 'router',
+            path: '/scene/result',
+            component: lazy(() => import('../view/result')),
+            author: '林海东',
+            newCom: true
+        },
         // 其它
         // {label: '其它', type: 'level', path: '/other',},
         { label: '国际化', type: 'router', path: '/locale', component: lazy(() => import('../view/locale')) },
@@ -586,6 +633,21 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             path: '/scene/contentBox',
             component: lazy(() => import('../view/contentBox')),
             author: 'ygj',
+            newCom: true
+        },
+        {
+            label: '更新日志',
+            type: 'router',
+            path: '/changelog',
+            component: lazy(() => import('../view/changeLog')),
+            author: '王聪'
+        },
+        {
+            label: 'Argv 环境变量',
+            type: 'router',
+            path: '/scene/argv',
+            component: lazy(() => import('../view/argv')),
+            author: '周瑞豪',
             newCom: true
         }
     ];

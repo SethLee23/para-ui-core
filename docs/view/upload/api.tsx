@@ -53,6 +53,11 @@ const apiData: RowsData = [
         type: 'UploadFile[]'
     },
     {
+        name: 'defaultFile',
+        desc: '默认上传的文件，defaultFileList和defaultFile只允许传其中一个',
+        type: 'UploadFile'
+    },
+    {
         name: 'directory',
         desc: '支持上传文件夹',
         type: 'boolean',
@@ -188,6 +193,12 @@ const apiData: RowsData = [
         default: '{imageUrl: ""}'
     },
     {
+        name: 'avatarProps',
+        desc: '头像属性',
+        type: `boolean | AvatarProps`,
+        default: 'false'
+    },
+    {
         name: 'onRemove',
         desc: '点击移除文件时的回调',
         type: 'function(file): boolean | Promise'
@@ -221,6 +232,33 @@ const apiData: RowsData = [
         name: 'onDrop',
         desc: '当文件被拖入上传区域时回调',
         type: 'function(event: React.DragEvent)'
+    }
+];
+
+export const avatarPropsApi: RowsData = [
+    {
+        name: 'borderRadius',
+        desc: '圆角',
+        type: 'string | number',
+        default: '50%'
+    },
+    {
+        name: 'showReset',
+        desc: '是否展示重置按钮',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'defaultImage',
+        desc: '头像上传时默认图片',
+        type: '{imageUrl: string; imageName?: string;}',
+        default: '{imageUrl: ""}'
+    },
+    {
+        name: 'showName',
+        desc: '是否展示图片名称',
+        type: 'boolean',
+        default: 'false'
     }
 ];
 

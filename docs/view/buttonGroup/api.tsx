@@ -23,6 +23,12 @@ const apiData: RowsData = [
         default: 'icon'
     },
     {
+        name: 'layout',
+        desc: '布局',
+        type: 'horizontal | vertical',
+        default: 'horizontal'
+    },
+    {
         name: 'data',
         desc: '按钮组数据',
         type: `ButtonItem[]，interface ButtonItem extends ButtonProps {
@@ -33,6 +39,12 @@ const apiData: RowsData = [
         
             [key: string]: any;
         }`
+    },
+    {
+        name: 'showIcon',
+        desc: '显示icon，仅在text模式下生效',
+        type: 'boolean',
+        default: 'false'
     },
     {
         name: 'showToolTip',

@@ -1,0 +1,24 @@
+.argv-data-generator{
+    .data-generator-content{
+        width: 100%;
+        display: flex;
+        .datatype-select{
+            width: 120px;
+            flex-shrink: 0;
+            margin-right: 8px;
+        }
+    }
+    .data-input{
+        .text-field-content-within-input{
+            min-height: 30px;
+            .text-field-label-placeholder{
+                padding-top: 9px !important;
+                height: unset !important;
+            }
+        }
+        textarea{
+            min-height: 30px;
+            padding: 6px 10px !important;
+        }
+    }
+}

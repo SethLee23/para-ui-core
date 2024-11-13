@@ -27,6 +27,7 @@ import apiData, {apiHeadData} from './api';
 import DragTable from './demo/dragTable';
 import LocalFilterSeachTable from './demo/localFilterSeachTable';
 import DefaultFilterSortTable from './demo/defaultFilterSortTable';
+import DragSortTable from './demo/dragSortTable';
 import './index.scss';
 
 const ParaTable: FunctionComponent = () => {
@@ -319,7 +320,7 @@ const ParaTable: FunctionComponent = () => {
         <div className={'paraui-table-demo'}>
             <Title name={'表格'}>代码演示</Title>
             <CodeBox
-                components={{Table,useEffect,useState,EditOutline,BlacklistAudit,Delete}}
+                components={{Table, useEffect, useState, EditOutline, BlacklistAudit, Delete}}
                 code={basicTable}
                 title={'基本'}
                 description={<div>
@@ -338,7 +339,7 @@ const ParaTable: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={operateTable}
-                components={{Table,useEffect,useState,EditOutline,BlacklistAudit,Delete}}
+                components={{Table, useEffect, useState, EditOutline, BlacklistAudit, Delete}}
                 title={'操作列'}
                 description={<div>
                     <p>1. operateBtnRender 按钮配置。存在这个参数,操作列宽度将会设置168px</p>
@@ -366,7 +367,7 @@ const ParaTable: FunctionComponent = () => {
             <CodeBox
                 code={customTable}
                 title={'自定义内容'}
-                components={{Table,Tag, useEffect,useState,EditOutline,BlacklistAudit,Delete}}
+                components={{Table, Tag, useEffect, useState, EditOutline, BlacklistAudit, Delete}}
                 description={'可以通过formatter属性,或者headData里面的render来自定义。formatter的优先级大于headData里面的render方法。'}
             >
                 <div style={{width: '100%', height: '600px'}}>
@@ -379,7 +380,7 @@ const ParaTable: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={fixedTable}
-                components={{Table,Tag, useEffect,useState,EditOutline,BlacklistAudit,Delete}}
+                components={{Table, Tag, useEffect, useState, EditOutline, BlacklistAudit, Delete}}
                 title={'固定列'}
                 description={<div>
                     <p>1. 表格默认固定操作栏, 复选框, 单选框, 嵌套按钮。</p>
@@ -396,11 +397,11 @@ const ParaTable: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={selectTableCheck}
-                components={{Table,Tag, useEffect,useState,EditOutline,BlacklistAudit,Delete}}
+                components={{Table, Tag, useEffect, useState, EditOutline, BlacklistAudit, Delete}}
                 title={'可选择多选'}
                 description={<div>
                     <p>1. disabledArr=[] 来设置禁用选择项。</p>
-                   {/* <p>2. 多选可以通过 checkRememberPage=true 记住前面选中的数据,默认是不记录的。</p>*/}
+                    {/* <p>2. 多选可以通过 checkRememberPage=true 记住前面选中的数据,默认是不记录的。</p>*/}
                     <p>2. 可以通过 disabledArrStatus 属性来更改禁用时复选框的状态是 选中/不选中/不显示。注意这边的选中不选中与checkDefaultValue无关</p>
                     <p>3. 必须搭配 checkDefaultValue 属性来使用,否则改变不了状态</p>
                 </div>}
@@ -420,7 +421,7 @@ const ParaTable: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={selectTableRadio}
-                components={{Table,Tag, useEffect,useState,EditOutline,BlacklistAudit,Delete}}
+                components={{Table, Tag, useEffect, useState, EditOutline, BlacklistAudit, Delete}}
                 title={'可选择单选'}
                 description={<div>
                     <p>1. disabledArr=[] 来设置禁用选择项。</p>
@@ -443,7 +444,7 @@ const ParaTable: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={expandableTable}
-                components={{Table,Tag, useEffect,useState,EditOutline,BlacklistAudit,Delete}}
+                components={{Table, Tag, useEffect, useState, EditOutline, BlacklistAudit, Delete}}
                 title={'嵌套'}
                 description={<div>
                     <p>1. expandValue=[] 来设置默认展开项。</p>
@@ -463,7 +464,7 @@ const ParaTable: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={reqTable}
-                components={{Table,Tag, useEffect,useState,EditOutline,BlacklistAudit,Delete}}
+                components={{Table, Tag, useEffect, useState, EditOutline, BlacklistAudit, Delete}}
                 title={'远程数据'}
                 description={<div>
                     <p>1. pagination 控制表格的分页, 分页数据 {JSON.stringify({
@@ -487,7 +488,7 @@ const ParaTable: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={filterSortTable}
-                components={{Table,Tag, useEffect,useState,EditOutline,BlacklistAudit,Delete}}
+                components={{Table, Tag, useEffect, useState, EditOutline, BlacklistAudit, Delete}}
                 title={'过滤与筛选'}
                 description={<div>
                     <p>1. paramsCallback 处理请求参数。</p>
@@ -507,7 +508,7 @@ const ParaTable: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={loadMoreTable}
-                components={{Table,Tag, useEffect,useState,EditOutline,BlacklistAudit,Delete}}
+                components={{Table, Tag, useEffect, useState, EditOutline, BlacklistAudit, Delete}}
                 title={'加载更多'}
                 description={<div>
                     <p>1. loadMoreRender 加载更多自定义。</p>
@@ -525,7 +526,7 @@ const ParaTable: FunctionComponent = () => {
             </CodeBox>
             <CodeBox
                 code={reqAllTable}
-                components={{Table,Tag, useEffect,useState,EditOutline,BlacklistAudit,Delete}}
+                components={{Table, Tag, useEffect, useState, EditOutline, BlacklistAudit, Delete}}
                 title={'远程集合(所有配置走接口)'}
                 description={<div>
                     <p>1. 通过接口 columns 字段来渲染。</p>
@@ -544,7 +545,7 @@ const ParaTable: FunctionComponent = () => {
             <DragTable />
             <CodeBox
                 code={nullTable}
-                components={{Table,Tag,useEffect,useState,EditOutline,BlacklistAudit}}
+                components={{Table, Tag, useEffect, useState, EditOutline, BlacklistAudit}}
                 title={'空状态'}
                 description={<div>
                     <p>1. 又请求的空状态,默认展示了刷新按钮</p>
@@ -564,6 +565,8 @@ const ParaTable: FunctionComponent = () => {
             <LocalFilterSeachTable />
             {/* 默认排序过滤 */}
             <DefaultFilterSortTable />
+            {/* 拖拽行 */}
+            <DragSortTable />
             <APITable data={apiHeadData} subTitle={'HeadDataProps'} />
             <APITable data={apiData} subTitle={'TableProps'} showApi={false} />
         </div>

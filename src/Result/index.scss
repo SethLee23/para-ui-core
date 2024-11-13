@@ -1,0 +1,97 @@
+@import "../Styles/theme";
+
+.#{$prefixCls}-result {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  @keyframes rotateLoading {
+    0% {
+      transformOrigin: 50% 50%
+    }
+    100% {
+      transform: rotate(360deg)
+    }
+  }
+
+  & > .icon-box {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+
+    & > .icon-bg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+
+      & > svg {
+        font-size: 40px;
+      }
+    }
+  }
+
+  & > .title {
+    color: $NT1;
+    font-size: 18px;
+    font-weight: 700;
+    max-width: 100%;
+    margin-bottom: 4px;
+  }
+
+  & > .sub-title {
+    max-width: 100%;
+    font-size: 14px;
+    color: $NT2;
+    text-align: center;
+  }
+
+  & > .footer {
+    margin-top: 40px;
+  }
+
+  &.#{$prefixCls}-result-success {
+    & > .icon-box {
+      & > .icon-bg {
+        background-color: $NE2;
+
+        & > svg {
+          color: $NE1;
+        }
+      }
+    }
+  }
+
+  &.#{$prefixCls}-result-error {
+    & > .icon-box {
+      & > .icon-bg {
+        background-color: $NG2;
+
+        & > svg {
+          color: $NG1;
+        }
+      }
+    }
+  }
+
+  &.#{$prefixCls}-result-loading {
+    & > .icon-box {
+      & > .icon-bg {
+        background-color: $NP2;
+
+        & > svg {
+          transition: all .3s ease-in-out;
+          animation: rotateLoading 1s infinite linear;
+          color: $NP1;
+        }
+      }
+    }
+  }
+}

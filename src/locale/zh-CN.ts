@@ -1,9 +1,33 @@
 export default {
+  "Anchor": {
+    "pleaseEnter": "请输入"
+  },
+  "Argv": {
+    "environmentVariable": "环境变量",
+    "pleaseEnterKey": "请输入key",
+    "pleaseEnterValue": "请输入value",
+    "add": "新增",
+    "batchEdit": "批量编辑",
+    "ok": "确定",
+    "formatErrorJson": "格式有误，请输入正确的JSON",
+    "formatErrorArrayJson": "格式有误，请输入正确的JSON数组",
+    "pleaseEnter": "请输入",
+    "pleaseSelect": "请选择",
+    "formatError": "格式错误",
+    "required": "必填项，不能为空"
+  },
+  "AutoButton": {
+    "more": "更多"
+  },
   "Breadcrumbs": {
     "back": "返回"
   },
   "Button": {
     "moreActions": "更多操作"
+  },
+  "Card": {
+    "more": "鼠标滚动，加载更多数据",
+    "loadingMore": "数据正在加载中…"
   },
   "Cascader": {
     "placeholder": "请选择",
@@ -212,6 +236,12 @@ export default {
     "minValue": "最小值为{val}",
     "maxValue": "最大值为{val}"
   },
+  "InputCode": {
+    "retrievedAgain": "{second}秒后可重新获取",
+    "reset": "重新发送",
+    "getCode": "获取验证码",
+    "secondCountdown": "{second}秒"
+  },
   "Modal": {
     "cancel": "取 消",
     "ok": "确 定"
@@ -283,7 +313,8 @@ export default {
     "loadMore": "加载更多",
     "refresh": "刷新",
     "selectNum": "已选{num}项",
-    "selectAll": "全选"
+    "selectAll": "全选",
+    "dragSort": "拖动排序"
   },
   "Tabs": {
     "confirmDelete": "确定删除吗？"

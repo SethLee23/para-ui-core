@@ -8,21 +8,39 @@
 .#{$prefixCls}-button-group {
   display: inline-flex;
   align-items: center;
-
-  &-iconSplit {
-    .#{$prefixCls}-icon-button {
-      &:not(:last-child) {
-        margin-right: 8px;
-      }
+  .button-group-item{
+    display: flex;
+    align-items: center;
+  }
+  &.layout-vertical {
+    flex-direction: column;
+    .button-group-item{
+      flex-direction: column;
     }
-
-    &.#{$prefixCls}-button-group-tooltip {
-      > span {
+    &.#{$prefixCls}-button-group-icon {
+      .button-group-item {
         &:not(:last-child) {
-          margin-right: 8px;
+          .#{$prefixCls}-icon-button{
+            border-bottom: 1px solid $NA1;
+            border-right: 0;
+          }
+        }
+        &:first-child {
+          .#{$prefixCls}-icon-button{
+            border-radius: $radius $radius 0 0;
+          }
+        }
+        &:last-child {
+          .#{$prefixCls}-icon-button{
+            border-radius: 0 0 $radius $radius;
+          }
         }
       }
     }
+  }
+
+  &-iconSplit {
+    
   }
 
   &-icon {
@@ -32,36 +50,20 @@
     .#{$prefixCls}-icon-button {
       border: none;
       border-radius: 0;
-
-      &:not(:last-child) {
-        border-right: 1px solid $NA1;
-      }
-
-      &:first-child {
-        border-radius: $radius 0 0 $radius;
-      }
-
-      &:last-child {
-        border-radius: 0 $radius $radius 0;
-      }
     }
-
-    &.#{$prefixCls}-button-group-tooltip {
-      > span {
-        .#{$prefixCls}-icon-button {
-          border: none;
-          border-radius: 0;
-        }
-
-        &:not(:last-child) .#{$prefixCls}-icon-button {
+    .button-group-item {
+      &:not(:last-child) {
+        .#{$prefixCls}-icon-button{
           border-right: 1px solid $NA1;
         }
-
-        &:first-child .#{$prefixCls}-icon-button {
+      }
+      &:first-child {
+        .#{$prefixCls}-icon-button{
           border-radius: $radius 0 0 $radius;
         }
-
-        &:last-child .#{$prefixCls}-icon-button {
+      }
+      &:last-child {
+        .#{$prefixCls}-icon-button{
           border-radius: 0 $radius $radius 0;
         }
       }
@@ -70,12 +72,23 @@
 
   &-text {
     .#{$prefixCls}-button {
-      border: none;
-      border-radius: 0;
-
-      &:not(:last-child) {
-        border-right: 1px solid $NA1;
-      }
+      
     }
+  }
+
+  .text-icon{
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-right: 4px;
+  }
+  .btn-padding{
+    width: 16px;
+    height: 16px;
+  }
+  .split-line {
+    width: 1px;
+    height: 12px;
+    background: $NA1;
   }
 }

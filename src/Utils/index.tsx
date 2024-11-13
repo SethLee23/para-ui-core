@@ -40,4 +40,17 @@ export const pixelReplacement = (str: number | string): string => {
     return str;
 }
 
-export default {getDateYYYYMMddHHMM, pixelReplacement}
+/**
+ * @desc 判断是否为对象
+ * @param val
+ * @return boolean
+ * */
+export const isObject = (val: any) => {
+    return Object.prototype.toString.call(val) === '[object Object]';
+}
+
+export default {
+    isObject,
+    getDateYYYYMMddHHMM,
+    pixelReplacement
+}

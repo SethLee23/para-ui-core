@@ -43,6 +43,8 @@ export interface UploadFile<T = any> {
     status?: 'error' | 'done' | 'removed'
     /** 响应 */
     response?: string;
+    /** 默认文件 */
+    isDefault?: boolean;
 }
 
 //显示文件列表
@@ -62,6 +64,24 @@ interface UploadChangeParam<T extends object = UploadFile> {
     file: T;
     fileList: UploadFile[];
     event?: { percent: number };
+}
+
+export interface DefaultImage {
+    /** 图片地址 */
+    imageUrl: string;
+    /** 图片名称 */
+    imageName?: string;
+}
+
+export interface AvatarProps {
+    /** 圆角 */
+    borderRadius?: string | number;
+    /** 是否展示重置按钮 */
+    showReset?: boolean;
+    /** 图片地址 */
+    defaultImage?: DefaultImage;
+    /** 是否展示图片名称 */
+    showName?: boolean;
 }
 
 //上传属性
@@ -94,6 +114,8 @@ export interface UploadProps<T = any> {
     accept?: string;
     /**是否支持多选文件,开启后按住 ctrl 可选择多个文件*/
     multiple?: boolean;
+    /** 头像 */
+    avatarProps?: boolean | AvatarProps;
     /**上传文件改变时的状态*/
     onChange?: (info: UploadFile[]) => void;
     /**上传开始*/
@@ -161,6 +183,8 @@ export interface UploadProps<T = any> {
      * 是否移除错误提示弹窗,默认不移除
      */
     removeErrorTip?: boolean
+    /** 默认文件 */
+    defaultFile?: UploadFile<T>;
 }
 
 interface IActions {

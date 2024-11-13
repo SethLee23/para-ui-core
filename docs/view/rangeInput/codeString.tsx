@@ -94,3 +94,15 @@ return (
     </>
 )
 `;
+
+export const warningRangeInput = `
+import RangeInput from '@para-ui/core/RangeInput';
+
+return (
+    <RangeInput  
+        label="范围输入框"
+        placeholder="请输入" 
+        warningMessage="范围中后面的数字不能小于前面的"
+    />
+)
+`;

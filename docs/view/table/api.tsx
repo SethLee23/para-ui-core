@@ -57,6 +57,12 @@ const apiData: RowsData = [
         default: 'true'
     },
     {
+        name: 'dragRow',
+        desc: '拖动行',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
         name: 'refresh',
         desc: '刷新表格',
         type: 'any'
@@ -370,7 +376,12 @@ const apiData: RowsData = [
         desc: `浮层渲染节点，默认渲染到 body 上`,
         type: 'function(triggerNode)',
         default: '() => document.body'
-    }
+    },
+    {
+        name: 'onDragRow',
+        desc: '拖动行事件排序事件',
+        type: '(list: any[], evt: any) => Promise<boolean | void> | (boolean | void)'
+    },
 ];
 
 export const apiHeadData: RowsData = [

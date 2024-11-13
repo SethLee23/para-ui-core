@@ -226,11 +226,32 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
     };
 
     /**
+     * 判断是否全部隐藏删除
+     * 默认全部隐藏
+     * */
+    const isAllHideDelete = () => {
+        let bol = true;
+        if (valueList.length > deleteDisable.length) {
+            return false;
+        }
+        for (let i = 0, l = valueList?.length; i < l; i++) {
+            const id = valueList[i]?.[rowKey];
+            if (id && deleteDisable.indexOf(id) === -1) {
+                bol = false;
+                break;
+            }
+        }
+        return bol;
+    };
+
+    /**
      * 渲染表头
      * */
     const renderTitle = useMemo(() => {
         const config = [...fixedConfig, ...selectedConfig];
         if (!config?.length) return null;
+        const showDeleteIcon = keepLastItem ? valueList.length > 1 : true;
+        const isAllHideDelBol = isAllHideDelete();
         return (
             <div className={'title-config'}>
                 {titleMode === 'all' ? (
@@ -263,7 +284,7 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
                         label={singleTitle?.label}
                     />
                 ) : null}
-                <div className={`operator-column-40 ${isSort && valueList?.length > 1 ? 'operator-column-80' : ''}`}>
+                <div className={`operator-column-40 ${isSort && showDeleteIcon && !isAllHideDelBol ? 'operator-column-80' : ''}`}>
                     {isSort && <div className={'blank-block'} />}
                     {isFilter && (
                         <Popover
@@ -285,26 +306,7 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
                 </div>
             </div>
         );
-    }, [titleMode, fixedConfig, selectedConfig, isSort, isFilter, checked, onCheckChange, onRestoreDefault, rowKey]);
-
-    /**
-     * 判断是否全部隐藏删除
-     * 默认全部隐藏
-     * */
-    const isAllHideDelete = () => {
-        let bol = true;
-        if (valueList.length > deleteDisable.length) {
-            return false;
-        }
-        for (let i = 0, l = valueList?.length; i < l; i++) {
-            const id = valueList[i]?.[rowKey];
-            if (id && deleteDisable.indexOf(id) === -1) {
-                bol = false;
-                break;
-            }
-        }
-        return bol;
-    };
+    }, [titleMode, fixedConfig, selectedConfig, isSort, isFilter, checked, onCheckChange, onRestoreDefault, rowKey, keepLastItem, valueList, deleteDisable]);
 
     /**
      *@desc 渲染内容
@@ -373,7 +375,7 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
                 </>
             );
         }
-    }, [valueList, isSort, isFilter, errors, fixedConfig, selectedConfig, keepLastItem, deleteRender, rowKey]);
+    }, [valueList, isSort, isFilter, errors, fixedConfig, selectedConfig, keepLastItem, deleteRender, rowKey, deleteDisable]);
 
     /**
      * @desc 删除事件

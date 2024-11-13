@@ -37,6 +37,7 @@ import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import {DragResultProps} from './thElement';
 import './index.scss';
+import {SortBoxListItemProps} from "../SortBox";
 
 // 常量配置
 interface TableConstDataProps {
@@ -132,6 +133,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         fixedTable = true,
         fixedColumn = true,
         dragColumn = true,
+        dragRow,
         formatter,
         lineHeight = 48,
         lineWidth = 80,
@@ -158,7 +160,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         onSort,
         onError,
         refreshInside = props.url ? true : false,
-        checkCount = props.check ? true : false
+        checkCount = props.check ? true : false,
+        onDragRow
     } = props;
     const intl = useFormatMessage('Table', localeJson);
     const dayNum: number = props.expirationTime ? (props.expirationTime === 0 ? 100000000 : props.expirationTime) : 7; // 过期天数
@@ -707,8 +710,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     // 计算右边的差量
     const handRightWidth = (): number => {
         let rightNum: number = 0;
-        // 显示列宽度
-        if (props.showColumns === 'inside' || props.showColumns === undefined) {
+        // 显示列宽度 拖拽
+        if (props.showColumns === 'inside' || props.showColumns === undefined || props.dragRow) {
             rightNum += 53;
         }
         // 操作列
@@ -717,10 +720,13 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 rightNum += getStringInNumber(props.operate.width);
             } else {
                 if (props.operate.operateBtnRender) {
-                    // 操作按钮组
-                    rightNum += 105;
+                    if (props.dragRow) {
+                        rightNum += 145;
+                    } else {
+                        rightNum += (rightNum === 0 ? 158 : 105);
+                    }
                 } else {
-                    rightNum += lineWidth; // 自定义操作
+                    rightNum += lineWidth; // 自定义操作, 补偿一个最小的宽度
                 }
             }
         }
@@ -1171,6 +1177,24 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         });
     };
 
+    /** 数组交换位置 */
+    const moveElementToNthPosition = (arr: SortBoxListItemProps[], indexA: number, indexB: number) => {
+        // 使用splice方法移除索引a处的元素，并将其存储在变量element中
+        const element = arr.splice(indexA, 1)[0];
+        // 在索引n处插入被移除的元素
+        arr.splice(indexB, 0, element);
+        return arr;
+    }
+
+    /** 拖动行 */
+    const onDragRowCom = async (evt: any) => {
+        if (evt.oldIndex === evt.newIndex) return;
+        const newList: SortBoxListItemProps[] = [...(rowData || [])];
+        moveElementToNthPosition(newList, evt.oldIndex, evt.newIndex);
+        const bol = await onDragRow?.(newList, evt);
+        if (!bol) setRowData(newList);
+    }
+
     // 表格头部memo
     const TableHeadMemo = useMemo(() => {
         return (
@@ -1200,6 +1224,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 beyondText={beyondText}
                 lineWidth={lineWidth}
                 dragColumn={dragColumn}
+                dragRow={dragRow}
                 headDataConfig={headDataConfig}
                 tipMaxWidth={tipMaxWidth}
                 changeColumnWidth={changeColumnWidth}
@@ -1234,6 +1259,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         fixedColumn,
         lineWidth,
         dragColumn,
+        dragRow,
         headDataConfig,
         getPopupContainer,
         onSort,
@@ -1292,6 +1318,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 rowClassMapping={rowClassMapping}
                 tipMaxWidth={tipMaxWidth}
                 lineHeight={lineHeight}
+                dragRow={dragRow}
+                onDragRow={onDragRowCom}
             />
         );
     }, [
@@ -1338,7 +1366,9 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         onClickRow,
         rowClassMapping,
         tipMaxWidth,
-        lineHeight
+        lineHeight,
+        dragRow,
+        onDragRow
     ]);
 
     // 表格分页memo
@@ -1417,6 +1447,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         if (fixedTable) str += ` ${$prefixCls}-table-fixed-table`;
         if (fixedColumn) str += ` ${$prefixCls}-table-fixed-cloumn`;
         if (dragColumn) str += ` ${$prefixCls}-table-drag-column`;
+        if (dragRow) str += ` ${$prefixCls}-table-drag-row`;
         if (check) str += ` ${$prefixCls}-table-check`;
         if (radio) str += ` ${$prefixCls}-table-radio`;
         if (expandable) str += ` ${$prefixCls}-table-expandable`;

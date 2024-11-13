@@ -11,7 +11,7 @@ import {
     actionBtnText,
     confirmCode,
     confirmDestroyCode,
-    noMaskModal
+    noMaskModal, customModalWH
 } from './codeString';
 import apiData from './api';
 import './index.scss';
@@ -160,6 +160,8 @@ const ParaModal: FunctionComponent = () => {
                     <p>Some contents...</p>
                     <p>Some contents...</p>
                 </Modal>
+            </CodeBox>
+            <CodeBox components={{Button,Modal,Confirm}} code={customModalWH} title={'自定义对话框内容区宽高'} description={'通过contentHeight和contentWidth设置对话框内容区宽高'}>
             </CodeBox>
             <CodeBox components={{Button,Modal,Confirm}} code={noMaskModal} title={'无遮罩'} description={'不含遮罩层。'}>
                 <Button onClick={() => setOpenMask(!openMask)}>

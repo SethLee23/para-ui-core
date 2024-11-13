@@ -18,6 +18,12 @@ const apiData: RowsData = [
         type: 'CSSProperties'
     },
     {
+        name: 'paddingRight',
+        desc: '横向padding设置',
+        type: 'number | string',
+        default: '40'
+    },
+    {
         name: 'layout',
         desc: '布局',
         type: 'horizontal | vertical',

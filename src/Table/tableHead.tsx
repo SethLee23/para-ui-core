@@ -3,24 +3,24 @@
  * @date 2021/8/6 11:06
  * @description 表格头部
  */
-import React, { FunctionComponent, useEffect, useState, useMemo } from 'react';
+import React, {FunctionComponent, useEffect, useState, useMemo} from 'react';
 import TableHeadElement from './tableHeadElement';
 import TableRow from './trElement';
-import TableCell, { DragResultProps } from './thElement';
+import TableCell, {DragResultProps} from './thElement';
 import Popover from '../Popover';
 import Checkbox from '../Checkbox';
 import Button from '../Button';
 import AutoTips from '../AutoTips';
-import { TableHeadProps } from './tableHeadInterface';
-import { FilterEnumsProps, HeadDataProps } from './interface';
-import { DeepClone } from '@paraview/lib';
+import {TableHeadProps} from './tableHeadInterface';
+import {FilterEnumsProps, HeadDataProps} from './interface';
+import {DeepClone} from '@paraview/lib';
 import Screen from '@para-ui/icons/ScreenF';
 import SolidArrowUp from '@para-ui/icons/UpTriangleF';
 import SolidArrowDown from '@para-ui/icons/DownTriangleF';
 import Panel from '@para-ui/icons/Panel';
 import localeJson from './lang';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
-import { $prefixCls } from '../GlobalContext/constant';
+import {$prefixCls} from '../GlobalContext/constant';
 import Empty from '../Empty';
 
 export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadProps) => {
@@ -49,6 +49,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         beyondText,
         lineWidth,
         dragColumn,
+        dragRow,
         changeColumnWidth,
         headDataConfig,
         getPopupContainer,
@@ -166,14 +167,14 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
      */
     const clickShowFilter = (headCell: HeadDataProps) => (event: React.MouseEvent<HTMLSpanElement>) => {
         setFilterHead(headCell);
-        setSelectFilterCom({ ...selectFilter });
+        setSelectFilterCom({...selectFilter});
     };
 
     // 点击隐藏过滤
     const clickHideFilter = (bol: boolean) => {
         if (bol) return;
         setFilterHead({});
-        setSelectFilterCom({ ...selectFilter });
+        setSelectFilterCom({...selectFilter});
     };
 
     // 点击过滤
@@ -197,7 +198,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             }
         }
         selectFilterCom[name] = filterValue;
-        setSelectFilterCom({ ...selectFilterCom });
+        setSelectFilterCom({...selectFilterCom});
     };
 
     /**
@@ -207,14 +208,14 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
     const filterFunc = (type: 'reset' | 'confirm') => () => {
         if (type === 'confirm') {
             // 确定
-            changeFilter && changeFilter({ ...selectFilterCom });
+            changeFilter && changeFilter({...selectFilterCom});
             setFilterHead({});
         } else {
             // 重置
             const json: any = DeepClone(selectFilterCom);
             delete json[filterHead.name];
             setSelectFilterCom(json);
-            changeFilter && changeFilter({ ...json });
+            changeFilter && changeFilter({...json});
             setFilterHead({});
         }
     };
@@ -224,7 +225,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
      * @param val {[name: string]: any[]}
      * */
     const filterCustomConfirm = (val: { [name: string]: any[] } = {}) => {
-        changeFilter && changeFilter({ ...val });
+        changeFilter && changeFilter({...val});
         setFilterHead({});
     };
 
@@ -364,7 +365,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 {arr.length === 0 ? (
                     <Empty
                         size={'small'}
-                        imageStyle={{ width: '80px', height: '80px' }}
+                        imageStyle={{width: '80px', height: '80px'}}
                     />
                 ) : (
                     <>
@@ -395,14 +396,14 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                                 onClick={filterFunc('reset')}
                                 variant="text"
                             >
-                                {intl({ id: 'empty' })}
+                                {intl({id: 'empty'})}
                             </Button>
                             {/* 确定 */}
                             <Button
                                 onClick={filterFunc('confirm')}
                                 variant="text"
                             >
-                                {intl({ id: 'determine' })}
+                                {intl({id: 'determine'})}
                             </Button>
                         </div>
                     </>
@@ -463,7 +464,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     json.right = `${item.paraui_right_width}px`;
                 }
             }
-            return { ...json, ...item.style };
+            return {...json, ...item.style};
         };
         // 处理拖拽
         const handDrag = (item: HeadDataProps) => {
@@ -486,9 +487,10 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                     lineWidth={lineWidth}
                 >
                     <Popover
+                        //key={headCell.name}
                         placement="bottom-start"
                         visible={headCell.name !== undefined && filterHead.name === headCell.name}
-                        content={filterPopoverContent()}
+                        content={headCell.name !== undefined && filterHead.name === headCell.name && filterPopoverContent()}
                         onVisibleChange={clickHideFilter}
                         overlayClassName={str}
                         getPopupContainer={getPopupContainer ? getPopupContainer : () => document.body}
@@ -560,6 +562,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
             const handCls = (): string => {
                 let str: string = 'table-operate';
                 if (operate.operateBtnRender) str += ' table-operate-small';
+                if (showColumns === false) str += ' table-operate-not-columns';
+                if (dragRow) str += ' table-operate-drag-row'
                 if (fixedColumn) {
                     str += ' table-fixed-dom-right';
                     // 存在显示列,且没有右侧固定列
@@ -576,9 +580,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 if (fixedColumn) {
                     json.right = showColumns === 'inside' ? '53px' : '0px';
                 }
-                return { ...json, ...operate.style };
+                return {...json, ...operate.style};
             };
-
             return (
                 <TableCell
                     align={operate.align || align}
@@ -601,7 +604,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 </TableCell>
             );
         }
-    }, [operate, align, posFixed, showColumns, posFixed, beyondText, fixedColumn, tipMaxWidth]);
+    }, [operate, align, posFixed, showColumns, posFixed, beyondText, fixedColumn, tipMaxWidth, dragRow]);
 
     // 显示列弹窗内容
     const showListContent = () => {
@@ -636,7 +639,7 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                         variant="text"
                         onClick={resetShowList}
                     >
-                        {intl({ id: 'restoreDefault' })}
+                        {intl({id: 'restoreDefault'})}
                     </Button>
                 </div>
             </div>
@@ -678,6 +681,27 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
         );
     }, [showColumns, posFixed, operate, anchorElColums, showList, headDataJson, getPopupContainer, tipMaxWidth]);
 
+    // 拖动行
+    const TbaleDragRow = useMemo(() => {
+        if (!dragRow || operate || showColumns === 'inside') return null;
+        const handCls = (): string => {
+            let str: string = 'drag-row table-fixed-dom-right';
+            // 没有固定列参数 或者 没有操作栏且没有右侧固定列
+            if (!fixedColumn || (!operate && !posFixed?.rightBol)) {
+                str += ' table-fixed-dom-right-first';
+            }
+            return str;
+        };
+        return (
+            <TableCell
+                align="center"
+                className={handCls()}
+                draggable={false}
+            >
+            </TableCell>
+        )
+    }, [operate, showColumns, fixedColumn, posFixed, dragRow])
+
     // 处理class
     const handClass = (): string => {
         let str: string = 'table-head';
@@ -703,6 +727,8 @@ export const TableHead: FunctionComponent<TableHeadProps> = (props: TableHeadPro
                 {TableOperateMemo}
                 {/* 显示列 */}
                 {TableShowList}
+                {/* 拖动行 */}
+                {TbaleDragRow}
             </TableRow>
         </TableHeadElement>
     );

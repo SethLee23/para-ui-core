@@ -4,24 +4,30 @@ import clsx from 'clsx';
 import UploadIcon from '@para-ui/icons/UploadFile';
 import LoadingIcon from '@para-ui/icons/Loading';
 import EditOutline from '@para-ui/icons/EditOutline';
-import { UploadProps, UploadFile, RcFile, IShowUploadList, BeforeUploadFileType } from '../interface';
+import Close from '@para-ui/icons/Close';
+import {
+    UploadProps,
+    UploadFile,
+    RcFile,
+    IShowUploadList,
+    BeforeUploadFileType,
+    DefaultImage,
+    AvatarProps
+} from '../interface';
 import UploadList from '../UploadList';
 import ErrorTip from '../ErroTip';
 import Tooltip, { TooltipProps } from '../../Tooltip';
+import Button from '../../Button';
 import useFormatMessage from '../../GlobalContext/useFormatMessage';
 import localeJson from '../lang';
 import { $prefixCls, $rcPrefixCls } from '../../GlobalContext/constant';
+import {composeDefaultFile, composeDefaultFileList, processUploadFiles} from "../util";
 
 import './index.scss';
 
 export type ImageUploadProps = Omit<UploadProps, 'type'> & {
     /** 默认图片 showUploadList为false时有效 */
-    defaultImage?: {
-        /** 图片地址 */
-        imageUrl: string;
-        /** 图片名称 */
-        imageName?: string;
-    };
+    defaultImage?: DefaultImage;
     /** 用于控制这个组件只回显图片 不能上传和删除 */
     readonly?: boolean;
 };
@@ -56,10 +62,16 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         operateBtnProps,
         disabledTooltip,
         removeErrorTip,
+        avatarProps,
+        defaultFile,
         ...restProps
     } = props;
     const intl = useFormatMessage('Upload', localeJson);
-    const [uploadFileList, setUploadFileList] = useState<UploadFile[]>(defaultFileList); //文件列表
+    const [uploadFileList, setUploadFileList] = useState<UploadFile[]>(composeDefaultFileList(defaultFileList, defaultFile)); //文件列表
+    const [showResetBtn, setShowResetBtn] = useState<boolean>(false); // 是否展示重置按钮-默认不展示
+    const [borderRadius, setBorderRadius] = useState<string | number>(); // border-radius样式
+    const [isAvatar, setIsAvatar] = useState<boolean>(false); // 是否为头像组件
+    const [showPicName, setShowPicName] = useState<boolean>(true); // 是否展示图片名称
     const [showLoading, setShowLoading] = useState<boolean>(false); //upload loading
     const [errTip, setErrTip] = useState<boolean>(false); //upload error tip
     const [avatar, setAvatar] = useState<{ imageUrl: string; imageName?: string }>({ imageUrl: '' }); //不显示列表时上传头像
@@ -72,6 +84,49 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         () => !showUploadList && avatar.imageUrl && !showLoading,
         [showUploadList, avatar.imageUrl, showLoading]
     );
+
+    useEffect(() => {
+        if (
+            avatarProps &&
+            Object.prototype.toString.call(avatarProps) === '[object Object]' &&
+            Object.keys(avatarProps).length > 0
+        ) {
+            const {
+                showReset = false,
+                borderRadius: borderRadiusVal = '50%',
+                defaultImage: avatarDefaultImage,
+                showName = false
+            } = (avatarProps as AvatarProps) || {};
+
+            setShowResetBtn(showReset);
+            setBorderRadius(
+                String(borderRadiusVal).includes('px') || String(borderRadiusVal).includes('%')
+                    ? String(borderRadiusVal)
+                    : `${borderRadiusVal}px`
+            );
+            setIsAvatar(true);
+            setShowPicName(showName);
+
+            const nextAvatarDefaultImage = avatarDefaultImage || defaultImage || { imageUrl: '' };
+
+            setAvatar({ ...nextAvatarDefaultImage });
+        } else if (typeof avatarProps === 'boolean' && avatarProps) {
+            setBorderRadius('50%');
+            setIsAvatar(true);
+            setShowPicName(false);
+
+            if (defaultImage) {
+                setAvatar({ ...defaultImage });
+            }
+        } else {
+            setIsAvatar(false);
+            setShowPicName(true);
+
+            if (defaultImage) {
+                setAvatar({ ...defaultImage });
+            }
+        }
+    }, [avatarProps, defaultImage]);
 
     useEffect(() => {
         setShowLoading(loading);
@@ -144,15 +199,14 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
                 avatar.imageUrl = imageUrl;
                 avatar.imageName = file.name;
                 setAvatar({ ...avatar });
+                onChange?.([file]);
+            } else {
+                setAvatar({ imageUrl: '' });
+                onChange?.([]);
             }
-            onChange?.([file]);
             return;
         }
-        if (maxCount === 1) {
-            cloneList = cloneList.slice(-1);
-        } else if (maxCount) {
-            cloneList = cloneList.slice(0, maxCount);
-        }
+        cloneList =  processUploadFiles(maxCount, cloneList, defaultFile);
         onChange?.(cloneList);
         setUploadFileList(cloneList);
     };
@@ -224,16 +278,13 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
     };
 
     useEffect(() => {
-        if (fileList) {
+        const newDefaultFile = composeDefaultFile(defaultFile)
+        if(newDefaultFile && !fileList?.length) {
+            setUploadFileList([newDefaultFile]);
+        } else if (fileList) {
             setUploadFileList([...fileList]);
         }
-    }, [fileList]);
-
-    useEffect(() => {
-        if (defaultImage) {
-            setAvatar({ ...defaultImage });
-        }
-    }, [defaultImage]);
+    }, [fileList, defaultFile]);
 
     //渲染上传列表
     const renderUploadList = () =>
@@ -257,12 +308,18 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
     //渲染内容 avatar
     const renderUploadContent = () => {
         const avatarUploadNode = (
-            <div className={'upload-img-wrapper'}>
+            <div
+                className={'upload-img-wrapper'}
+                style={borderRadius ? { borderRadius } : {}}
+            >
                 <img
                     src={avatar.imageUrl}
                     alt={avatar.imageName ?? ''}
+                    style={borderRadius ? { borderRadius } : {}}
                 />
-                {avatar.imageName && <span className={'upload-img-wrapper-name'}>{avatar.imageName}</span>}
+                {avatar.imageName && showPicName && (
+                    <span className={'upload-img-wrapper-name'}>{avatar.imageName}</span>
+                )}
                 <span className={'upload-img-wrapper-action'}>
                     <EditOutline />
                 </span>
@@ -296,14 +353,25 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
 
     //渲染上传控件
     const renderUploadSelector = () => {
-        if (readonly) return null;
         return (
-            <div className={clsx('upload-image-select', showLoading && 'upload-image-select-loading')}>
+            <div
+                className={clsx(
+                    'upload-image-select',
+                    showLoading && 'upload-image-select-loading',
+                    isAvatar && 'is-avatar'
+                )}
+                style={borderRadius ? { borderRadius } : {}}
+            >
                 <RcUpload
                     {...(overrideProps as any)}
                     prefixCls={`${$rcPrefixCls}-upload`}
                 >
-                    <div className={`${isAvatarMode ? 'is-avatar ' : ''}upload-image-picture-card`}>{renderUploadContent()}</div>
+                    <div
+                        className={`${isAvatarMode ? 'is-avatar ' : ''}upload-image-picture-card`}
+                        style={borderRadius ? { borderRadius } : {}}
+                    >
+                        {renderUploadContent()}
+                    </div>
                 </RcUpload>
                 {errTip && !removeErrorTip && (
                     <ErrorTip
@@ -315,13 +383,35 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
         );
     };
 
+    const handleReset = () => {
+        handleRemove(uploadFileList[0]);
+    };
+
     return (
         <div
             className={clsx(`${$prefixCls}-upload-image`, className)}
             style={style}
         >
             {renderUploadList()}
-            {renderUploadSelector()}
+            {!readonly ? (
+                showResetBtn && avatar.imageUrl ? (
+                    <div className="upload-img-wrapper-container">
+                        <Button.IconButton
+                            className="upload-img-wrapper-container__del-btn"
+                            variant="text"
+                            size="small"
+                            onClick={handleReset}
+                        >
+                            <Close />
+                        </Button.IconButton>
+                        {renderUploadSelector()}
+                    </div>
+                ) : (
+                    renderUploadSelector()
+                )
+            ) : (
+                <></>
+            )}
         </div>
     );
 };

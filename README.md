@@ -1,14 +1,85 @@
-## 版本: 4.0.31
-    para-ui/core@4.0.30 发布
-    【穿梭框-Transfer】修复传入data数据不变时，穿梭框数据更新异常问题；支持禁用态
-    【文档-codeBox】添加所有组件和icon默认依赖
-     【开关-switch】过滤error
-      【级联选择器】支持错误态
-     
+## 🎉 para-ui/core@4.0.41 发布
 
+🔧【Bugfix】
+- 【对话框-Modal】修复同时存在size和contentHeight时，size失效问题
+
+🎁【Feature】
+- 【结果-Result】新增组件-结果
+
+## 🎉 para-ui/core@4.0.40 发布
+
+🔧【Bugfix】
+- 【级联选择-Cascader】修复异常数据导致页面报错问题
+
+
+## 🎉 para-ui/core@4.0.39 发布
+
+🔧【Bugfix】
+- 【动态多值框-DynamicMultiBox】修复keepLastItem为false,标题错位
+- 【下拉框-Select】修复分组下拉框搜索数据丢失
+
+
+## 🎉 para-ui/core@4.0.38 发布
+
+🎁【Feature】
+- 【changelog】样式调整
+
+🔧【Bugfix】
+- 【表格-Table】修复自定义filter,多次渲染，导致自定义filter组件重复渲染
+
+
+
+## 🎉 4.0.37 发布
+
+🎁【Feature】
+
+- 【上传-Upload】新增 defaultFile 参数支持
+- 【changelog】新增changelog模块
+
+
+## 版本: 4.0.36
+    para-ui/core@4.0.36 发布
+        【环境变量-Argv】新增环境变量组件
+
+
+## 版本: 4.0.35
+    para-ui/core@4.0.35 发布
+        【锚点-Anchor】新增锚点组件
+        【按钮组-ButtonGroup】新增竖向布局、新增图标文字按钮组
+        【切换按钮-ToggleButton】新增图标切换按钮
+
+## 版本: 4.0.34
+    para-ui/core@4.0.34 发布
+        【选择器-Selector】选择器新增错误状态
+
+## 版本: 4.0.33
+    para-ui/core@4.0.33 发布
+        【表格-Table】新增拖拽排序表格
+        【自动按钮-AutoButton】新增拖拽排序表格
+
+## 版本: 4.0.32
+    para-ui/core@4.0.32 发布
+        【验证码-InputCode】新增验证码组件
+        【排序容器-SortBox】修改排序事件
+
+## 版本: 4.0.31
+    para-ui/core@4.0.31 发布
+        【滑块验证码-DragVerify】阻止移动端滑块触发屏幕滑动事件
+        【上传-Upload】更换头像增加头像属性，可配置圆角、是否展示重置按钮、默认图片（地址、名称）、是否展示图片名称功能
+        【范围输入框-RangeInput】新增组件范围输入框
+        【排序容器-SortBox】新增排序组件
+        【卡片-Card】新增卡片组件
+        【自动按钮-AutoButton】新增自动按钮组件
+        【消息角标-Badge】新增偏移量offset参数，sign传null为不显示角标
+
+    
 ## 版本: 4.0.30
     para-ui/core@4.0.30 发布
         【范围输入框-RangeInput】新增组件范围输入框
+        【穿梭框-Transfer】修复传入data数据不变时，穿梭框数据更新异常问题；支持禁用态
+        【文档-codeBox】添加所有组件和icon默认依赖
+        【开关-switch】过滤error
+        【级联选择器】支持错误态
 
 ## 版本: 4.0.29
         【展示内容容器-ContentBox】新增展示内容容器-ContentBox
