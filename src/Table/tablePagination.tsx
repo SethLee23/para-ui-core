@@ -107,6 +107,7 @@ export const TableHead: FunctionComponent<TablePaginationProps> = (props: TableP
             {handlePaginationRight()}
             <Pagination
                 className={'table-pagination-com'}
+                pageMaxLimit={false}
                 type={paginationType}
                 autoType={autoPagination}
                 flippingArrow={flippingArrow}

@@ -49,6 +49,10 @@ export interface PaginationProps {
     currentRowsPerPage?: number;
     /** 当前页数 */
     page?: number;
+    /** 当前页数最大限制,
+     * true 默认限制,不超过总页数
+     * */
+    pageMaxLimit?: boolean;
     /** 跳转页数 */
     skipFunc?: (num?: number, skipValue?: number) => void;
     /** 下拉框弹窗内容 */
@@ -91,6 +95,7 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
         flippingArrow = ['prev', 'next'],
         currentRowsPerPage = 10,
         page = 1,
+        pageMaxLimit = true,
         skipFunc,
         changePage,
         changeRowsPerPage,
@@ -147,10 +152,10 @@ export const Pagination: FunctionComponent<PaginationProps> = (props: Pagination
 
     useEffect(() => {
         const num: number = Number(totalPage);
-        if (pageCom > num && num !== pageCom) {
+        if (pageMaxLimit && pageCom > num && num !== pageCom) {
             setPageCom(num);
         }
-    }, [pageCom, totalPage]);
+    }, [pageCom, totalPage, pageMaxLimit]);
 
     useEffect(() => {
         const num: number = Math.ceil(total / currentRowsPerPageCom);

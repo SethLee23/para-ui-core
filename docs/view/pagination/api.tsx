@@ -64,6 +64,12 @@ const apiData: RowsData = [
         default: '1'
     },
     {
+        name: 'pageMaxLimit',
+        desc: '当前页数最大限制',
+        type: 'boolean',
+        default: 'true'
+    },
+    {
         name: 'skipFunc',
         desc: '跳转页数',
         type: '(num?: number, skipValue?: number) => void',

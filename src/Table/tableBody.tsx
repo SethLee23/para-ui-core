@@ -200,11 +200,30 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
             if (emptyProps?.showRefresh !== undefined) {
                 return emptyProps?.showRefresh;
             }
-            if (url) {
+            if (url && Number(page) <= 1) {
                 return true;
             }
             return false;
         };
+
+        // 处理非首页非空状态
+        const handleDescription = () => {
+            if (emptyProps?.description) return emptyProps?.description;
+            if (Number(page) > 1) {
+                return (
+                    <div className={'no-home-page-empty'}>
+                        <div className={'empty-desc'}>
+                            {intl({id: 'noHomePageEmpty'})}
+                        </div>
+                        <div className={'return-prev-page'}>
+                            <Button variant={"text"} size={"small"} onClick={() => {
+                                changePage && changePage(Number(page) - 1);
+                            }}>{intl({id: 'returnPrevPage'})}</Button>
+                        </div>
+                    </div>
+                )
+            }
+        }
 
         // 处理className
         const handClassNoData = () => {
@@ -223,6 +242,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                     {/*暂无数据*/}
                     <Empty
                         {...emptyProps}
+                        description={handleDescription()}
                         showRefresh={handRefreshBtn()}
                         onRefresh={(event: React.MouseEvent) => {
                             if (emptyProps?.onRefresh) {
@@ -235,7 +255,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                 </TableCell>
             </TableRow>
         );
-    }, [expandableColSpan, emptyProps, url, onRefresh]);
+    }, [expandableColSpan, emptyProps, url, onRefresh, page, changePage]);
 
     // 复选框useCallback
     const TableCheckCallback = useCallback((row: any) => {
