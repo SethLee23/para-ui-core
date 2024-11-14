@@ -1,3 +1,9 @@
+## 🎉 para-ui/core@4.0.43 发布
+
+🔧【Bugfix】
+- 【分页-Pagination】增加pageMaxLimit参数
+- 【表格-Table】增加非首页空状态展示
+
 ## 🎉 para-ui/core@4.0.42 发布
 
 🔧【Bugfix】

@@ -975,8 +975,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     /**
      * 加载更多,点击改变分页
      */
-    const changePageMore = () => {
-        const pageHnad: number = Number(pageCom) + 1;
+    const changePageMore = (num?: number) => {
+        const pageHnad: number = num ? num : Number(pageCom) + 1;
         handPage(pageHnad);
     };
 

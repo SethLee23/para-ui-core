@@ -7,5 +7,7 @@ export default {
     refresh: '刷新',
     selectNum: '已选{num}项',
     selectAll: '全选',
-    dragSort: '拖动排序'
+    dragSort: '拖动排序',
+    noHomePageEmpty: '当前页面无数据',
+    returnPrevPage: '返回上一页'
 };
