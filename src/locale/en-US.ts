@@ -33,6 +33,12 @@ export default {
     "placeholder": "Please Choose",
     "disableTilte": "Disable"
   },
+  "CodeEditor": {
+    "format": "format",
+    "pleaseEnter": "Please enter",
+    "codeSnippet": "code snippet",
+    "help": "help"
+  },
   "ComboSelect": {
     "searchPlaceholder": "Please enter",
     "cancel": "Cancel",
@@ -268,7 +274,9 @@ export default {
     "refresh": "Refresh",
     "selectNum": "Selected {num} items",
     "selectAll": "Select All",
-    "dragSort": "Drag Sort"
+    "dragSort": "Drag Sort",
+    "noHomePageEmpty": "There is no data on this page",
+    "returnPrevPage": "Return to previous page"
   },
   "Tabs": {
     "confirmDelete": "Are you sure delete?"

@@ -1,3 +1,8 @@
+## 🎉 para-ui/core@4.0.44 发布
+
+🎁【Feature】
+- 【代码编辑器-CodeEditor】新增组件-代码编辑器
+
 ## 🎉 para-ui/core@4.0.43 发布
 
 🔧【Bugfix】

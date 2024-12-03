@@ -30,6 +30,11 @@ const apiData: RowsData = [
         default: 'vs-light'
     },
     {
+        name: 'title',
+        desc: '左上角标题',
+        type: 'string'
+    },
+    {
         name: 'resize',
         desc: '是否监听屏幕变化',
         type: 'boolean',
@@ -61,6 +66,18 @@ const apiData: RowsData = [
     {
         name: 'disabledSelectLanguage',
         desc: '禁用语言下拉框',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'hideSelectLanguage',
+        desc: '隐藏语言下拉',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'hideLineNumber',
+        desc: '是否隐藏行号',
         type: 'boolean',
         default: 'false'
     },
@@ -152,7 +169,7 @@ const apiData: RowsData = [
     },
     {
         name: 'monacoEditorProps',
-        desc: '复写编辑器属性',
+        desc: '复写编辑器属性(参考react-monaco-editor)',
         type: 'Record<string, any>'
     },
     {
@@ -194,6 +211,11 @@ const apiData: RowsData = [
         desc: '改变语言',
         type: '(val: string) => void'
     },
+    {
+        name: 'onMounted',
+        desc: '编辑器加载完成（只调用一次）',
+        type: '(snackClass: CodeEditorSnackClassProps) => void'
+    },
 ];
 export const apiCodeEditorData: RowsData = [
     {
@@ -230,7 +252,12 @@ export const apiCodeEditorData: RowsData = [
             '        endLineNumber: number,\n' +
             '        endColumn: number\n' +
             '    }) => void'
-    }
+    },
+    {
+        name: 'updateSnackModules',
+        desc: '改变snack模块props',
+        type: '(key: string, val: any) => void'
+    },
 ]
 
 export const apiSuggestionsPorpsData:RowsData = [
