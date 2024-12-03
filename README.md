@@ -1,4 +1,11 @@
-## 🎉 para-ui/core@4.0.44 发布
+## 🎉 para-ui/core@4.0.43 发布
+
+🔧【Bugfix】
+- 【分页-Pagination】重构复杂模式下，超出换行显示内容，逐个减少
+- 【表格-Table】增加resizePaginationLine参数，重新计算分页换行不换行
+- 【分栏收缩容器-CollapseLayout】onClickBtn增加duration动画时间参数，新增onDragEnd拖拽结束事件
+
+## 🎉 para-ui/core@4.0.45 发布
 
 🎁【Feature】
 - 【代码编辑器-CodeEditor】新增组件-代码编辑器

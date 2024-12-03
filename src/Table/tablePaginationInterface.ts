@@ -40,4 +40,6 @@ export interface TablePaginationProps {
     checkNumber?: number;
     /** 当前页面总数 */
     currentPageTotal?: number;
+    /** 重新计算分页换行不换行 */
+    resizePaginationLine?: string | number;
 }
