@@ -17,8 +17,6 @@
   &.#{$prefixCls}-pagination-over {
     overflow: hidden;
     height: 32px;
-    opacity: 0;
-    transition: all .3s;
   }
 
   &.#{$prefixCls}-pagination-no-left-arrow {
