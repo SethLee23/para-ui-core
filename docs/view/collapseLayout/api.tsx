@@ -69,6 +69,16 @@ const apiData: RowsData = [
         name: 'onClickBtn',
         desc: '点击回调 bol 显示/展开',
         type: '(bol?: boolean) => void'
+    },
+    {
+        name: 'onClickBtn',
+        desc: '点击回调 bol 显示/展开',
+        type: '(bol?: boolean, duration?: number) => void'
+    },
+    {
+        name: 'onDragEnd',
+        desc: '拖拽结束事件',
+        type: '() => void'
     }
 ];
 export default apiData;

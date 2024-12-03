@@ -17,6 +17,7 @@ const ParaPagination: FunctionComponent = () => {
     const changeRowsPerPage = (num: number | undefined) => {
         console.log(num)
     }
+
     return (
         <div className={'paraui-pagination-demo'}>
             <Title name={'分页'}>代码演示</Title>

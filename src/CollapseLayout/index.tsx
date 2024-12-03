@@ -64,7 +64,9 @@ export interface CollapseLayoutProps {
      * */
     minDragLength?: number;
     /** 点击回调 bol 显示/展开 */
-    onClickBtn?: (bol?: boolean) => void;
+    onClickBtn?: (bol?: boolean, duration?: number) => void;
+    /** 拖拽结束事件 */
+    onDragEnd?: () => void;
 }
 
 interface ConstDataProps {
@@ -100,7 +102,8 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
         unit = 'px',
         style,
         className = '',
-        onClickBtn
+        onClickBtn,
+        onDragEnd
     } = props;
     const constData = useRef<ConstDataProps>({
         zoomLength: zoomLength || 0,
@@ -248,7 +251,7 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
     /** 点击切换按钮 */
     const clickBtn = () => {
         setShowBox(!showBox);
-        onClickBtn && onClickBtn(!showBox);
+        onClickBtn && onClickBtn(!showBox, duration);
     };
 
     /** 鼠标按下事件 */
@@ -330,6 +333,7 @@ const CollapseLayout: FC<CollapseLayoutProps> = (props: CollapseLayoutProps) => 
     const onmouseup = () => {
         const comRefDom: HTMLDivElement | null = comRef.current!;
         comRefDom.classList.remove(`${$prefixCls}-collapse-layout-move`);
+        onDragEnd && onDragEnd();
         window.removeEventListener('mousemove', onmousemove);
         window.removeEventListener('mouseup', onmouseup);
     };

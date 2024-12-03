@@ -161,7 +161,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         onError,
         refreshInside = props.url ? true : false,
         checkCount = props.check ? true : false,
-        onDragRow
+        onDragRow,
+        resizePaginationLine
     } = props;
     const intl = useFormatMessage('Table', localeJson);
     const dayNum: number = props.expirationTime ? (props.expirationTime === 0 ? 100000000 : props.expirationTime) : 7; // 过期天数
@@ -1396,6 +1397,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     selectAll={setAllCheck}
                     checkNumber={Object.keys(checkJson).length}
                     currentPageTotal={rowData.length}
+                    resizePaginationLine={resizePaginationLine}
                 />
             )
         );
@@ -1415,7 +1417,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         rowData,
         checkJson,
         disabledJson,
-        totalDataJson
+        totalDataJson,
+        resizePaginationLine
     ]);
 
     // 表格内容滚动

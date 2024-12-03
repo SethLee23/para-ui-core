@@ -147,6 +147,11 @@ const apiData: RowsData = [
         default: 'true'
     },
     {
+        name: 'resizePaginationLine',
+        desc: '重新计算分页换行不换行',
+        type: 'string | number'
+    },
+    {
         name: 'tableCell',
         desc: '渲染表格一行数据 (跟表格头部head里面的render参数互斥)',
         type: '(row: any, params: any) => ReactNode'

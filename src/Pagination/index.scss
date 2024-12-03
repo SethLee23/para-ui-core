@@ -17,8 +17,6 @@
   &.#{$prefixCls}-pagination-over {
     overflow: hidden;
     height: 32px;
-    opacity: 0;
-    transition: all .3s;
   }
 
   &.#{$prefixCls}-pagination-no-left-arrow {
@@ -35,7 +33,8 @@
 
   // 总数
   .total-num {
-
+    height: 32px;
+    line-height: 32px;
   }
 
   & > .pagination-space {
