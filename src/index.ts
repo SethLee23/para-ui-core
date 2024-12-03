@@ -40,6 +40,9 @@ export * from './Checkbox';
 export { default as CheckboxGroup } from './CheckboxGroup';
 export * from './CheckboxGroup';
 
+export { default as CodeEditor } from './CodeEditor';
+export * from './CodeEditor';
+
 export { default as Collapse } from './Collapse';
 export * from './Collapse';
 
