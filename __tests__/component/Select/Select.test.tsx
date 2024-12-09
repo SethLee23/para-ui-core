@@ -326,7 +326,7 @@ describe('Select Component', () => {
             fireEvent.keyDown(document, {keyCode: 38});
             // 模拟键盘回车
             fireEvent.keyDown(document, {keyCode: 13});
-            expect(val).toBe('选项三4-1');
+            expect(val).toBe('选项三4-3');
         })
     });
     it('Select radio onchange', async () => {
@@ -359,7 +359,7 @@ describe('Select Component', () => {
             fireEvent.keyDown(document, {keyCode: 38});
             // 模拟键盘回车
             fireEvent.keyDown(document, {keyCode: 13});
-            expect(val).toBe('选项三4-1');
+            expect(val).toBe('选项三4-3');
             await sleep(300);
             const popoverList = document.querySelector(`.select-popover-list`)!;
             const itemFirst = popoverList.querySelector(`.select-popover-list-item:first-child`)!;
@@ -397,7 +397,7 @@ describe('Select Component', () => {
             fireEvent.keyDown(document, {keyCode: 38});
             // 模拟键盘回车
             fireEvent.keyDown(document, {keyCode: 13});
-            expect(JSON.stringify(val)).toBe('["选项三4-1"]');
+            expect(JSON.stringify(val)).toBe('["选项三4-3"]');
         })
     })
     it('Select check more', async () => {

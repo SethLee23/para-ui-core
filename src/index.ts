@@ -1,3 +1,6 @@
+export { default as AlignBox } from './AlignBox';
+export * from './AlignBox';
+
 export { default as Anchor } from './Anchor';
 export * from './Anchor';
 

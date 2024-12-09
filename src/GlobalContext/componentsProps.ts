@@ -11,6 +11,8 @@ import { QueryingProps } from '../Querying';
 import { SelectorProps } from '../Selector/interface';
 import { ComboSelectProps } from '../ComboSelect/interface';
 import { InputLangProps } from '../InputLang';
+import {TagGroupProps} from "../Tag/TagGroup";
+import {TagPropsWithChild} from "../Tag";
 
 interface ComponentsProps {
     Select?: Partial<SelectProps>;
@@ -21,6 +23,8 @@ interface ComponentsProps {
     Selector?: Partial<SelectorProps>;
     ComboSelect?: Partial<ComboSelectProps>;
     InputLang?: Partial<InputLangProps>;
+    TagGroup?: Partial<TagGroupProps>;
+    Tag?: Partial<TagPropsWithChild>;
 
     [name: string]: any;
 }
