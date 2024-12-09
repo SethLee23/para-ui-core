@@ -8,6 +8,7 @@ import Tag, { TagProps } from './index';
 import clsx from 'clsx';
 import Plus from '@para-ui/icons/Plus';
 import { $prefixCls } from '../GlobalContext/constant';
+import useGlobalProps from "../Hooks/useGlobalProps";
 import './index.scss';
 
 //tag item
@@ -68,6 +69,10 @@ export interface TagGroupProps {
      * 组数据源
      */
     data?: TagItem[] | Item[];
+    /** 下边距 默认8px */
+    marginBottom?: string;
+    /** 右边距 默认8px */
+    marginRight?: string;
     /**
      * onchange
      * @param tagData
@@ -87,8 +92,10 @@ const TagGroup: FunctionComponent<TagGroupProps> = props => {
         increasedTag,
         inputClassName,
         inputWidth,
+        marginBottom= '8px' ,
+        marginRight= '8px',
         onChange
-    } = props;
+    } =  useGlobalProps<TagGroupProps>(props, 'TagGroup');
     const [inData, setInData] = useState<TagItem[]>([]); //数据源
     const [inputValue, setInputValue] = useState<string>(defaultInputValue ?? ''); //input value
     const [inputVisible, setInputVisible] = useState<boolean>(false); //input visible
@@ -168,6 +175,8 @@ const TagGroup: FunctionComponent<TagGroupProps> = props => {
             return (
                 <Tag
                     key={idx}
+                    marginBottom={marginBottom}
+                    marginRight={marginRight}
                     {...item}
                     size={size}
                     visible
@@ -223,6 +232,7 @@ const TagGroup: FunctionComponent<TagGroupProps> = props => {
                 size={size}
                 icon={icon}
                 onClick={showInput}
+                marginBottom={marginBottom}
             >
                 {text}
             </Tag>

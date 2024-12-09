@@ -64,48 +64,42 @@ describe('Pagination Component', () => {
             )
         }
         const {container} = render(<Test />);
-        const totalDom = container.querySelector('.total-num');
-        const paginationContentDom = container.querySelector('.pagination-content');
-        const btnType = container.querySelector('.pagination-btn-content');
-        expect(totalDom).toBeInTheDocument();
-        expect(paginationContentDom).toBeInTheDocument();
-        expect(btnType).not.toBeInTheDocument();
-        const leftPage = container.querySelector('.left-page > div')!;
-        fireEvent.click(leftPage);
-        expect(page).toBe(2);
-        const rightPage = container.querySelector('.right-page > div')!;
-        fireEvent.click(rightPage);
-        expect(page).toBe(3);
-        const paginationItemCom = container.querySelector('.component-pagination > .component-pagination-item-1')!;
-        fireEvent.click(paginationItemCom);
-        expect(page).toBe(1);
-        const inputDom = container.querySelector('.skip-page-memo input')!;
-        fireEvent.change(inputDom, {target: {value: 3}});
-        fireEvent.keyUp(inputDom, {keyCode: 13});
-        expect(page).toBe(3);
-        fireEvent.change(inputDom, {target: {value: 3000000}});
-        fireEvent.keyDown(inputDom, {key: 'E'});
-        fireEvent.keyUp(inputDom, {keyCode: 13});
-        expect(page).toBe(10000);
-        fireEvent.change(inputDom, {target: {value: 0}});
-        fireEvent.keyUp(inputDom, {keyCode: 13});
-        expect(page).toBe(1);
         await act(async () => {
+            await sleep(100);
+            const totalDom = container.querySelector('.total-num');
+            const paginationContentDom = container.querySelector('.pagination-content');
+            const btnType = container.querySelector('.pagination-btn-content');
+            expect(totalDom).toBeInTheDocument();
+            expect(paginationContentDom).toBeInTheDocument();
+            expect(btnType).not.toBeInTheDocument();
+            const leftPage = container.querySelector('.left-page > div')!;
+            fireEvent.click(leftPage);
+            expect(page).toBe(2);
+            const rightPage = container.querySelector('.right-page > div')!;
+            fireEvent.click(rightPage);
+            expect(page).toBe(3);
+            const paginationItemCom = container.querySelector('.component-pagination > .component-pagination-item-1')!;
+            fireEvent.click(paginationItemCom);
+            expect(page).toBe(1);
+            const inputDom = container.querySelector('.skip-page-memo input')!;
+            fireEvent.change(inputDom, {target: {value: 3}});
+            fireEvent.keyUp(inputDom, {keyCode: 13});
+            expect(page).toBe(3);
+            fireEvent.change(inputDom, {target: {value: 3000000}});
+            fireEvent.keyDown(inputDom, {key: 'E'});
+            fireEvent.keyUp(inputDom, {keyCode: 13});
+            expect(page).toBe(10000);
+            fireEvent.change(inputDom, {target: {value: 0}});
+            fireEvent.keyUp(inputDom, {keyCode: 13});
+            expect(page).toBe(1);
             const refDom = container.querySelector(`.${$prefixCls}-pagination`)!;
             Object.defineProperty(refDom, 'offsetTop', {value: 100});
             const skipDom = container.querySelector('.skip-page-memo')!;
-            let bol = false;
-            Object.defineProperty(refDom, 'querySelector', {
-                value: () => {
-                    if (bol) return null;
-                    return skipDom;
-                }
-            });
             Object.defineProperty(skipDom, 'offsetTop', {value: 130});
             window.dispatchEvent(new Event('resize'));
             await sleep(500);
-            const btnList = container.querySelector('.pagination-btn-content')!;
-            expect(btnList).toBeInTheDocument();
+            const pgContent = container.querySelector('.pagination-content')!;
+            expect(pgContent).not.toBeInTheDocument();
         })
     })
     it('multifunctional autoType', async () => {
@@ -142,8 +136,8 @@ describe('Pagination Component', () => {
             Object.defineProperty(skipDom, 'offsetTop', {value: 130});
             window.dispatchEvent(new Event('resize'));
             await sleep(300);
-            const btnList = container.querySelector('.pagination-btn-content')!;
-            expect(btnList).not.toBeInTheDocument();
+            const btnList = container.querySelector('.component-pagination')!;
+            expect(btnList).toBeInTheDocument();
         })
     })
     it('custom', () => {

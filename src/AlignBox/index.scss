@@ -1,0 +1,14 @@
+@import "../Styles/theme";
+
+.#{$prefixCls}-align-box {
+  &.#{$prefixCls}-align-box-vertical {
+    * {
+      vertical-align: middle;
+    }
+  }
+
+  &.#{$prefixCls}-align-box-flex {
+    display: flex;
+    align-items: center;
+  }
+}

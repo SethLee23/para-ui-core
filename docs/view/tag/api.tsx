@@ -90,7 +90,17 @@ const apiData: RowsData = [
         name: 'tipMaxWidth',
         desc: `autoTips 最大宽度`,
         type: 'number | string'
-    }
+    },
+    {
+        name: 'marginBottom',
+        desc: `下边距`,
+        type: 'string'
+    },
+    {
+        name: 'marginRight',
+        desc: `右边距`,
+        type: 'string'
+    },
 ];
 export const tagGroupApiData: RowsData = [
     {
@@ -150,7 +160,19 @@ export const tagGroupApiData: RowsData = [
         name: 'onChange',
         desc: '标签变化时回调',
         type: '(tagData: TagItem[], value: string[]) => void;',
-    }
+    },
+    {
+        name: 'marginBottom',
+        desc: `下边距`,
+        type: 'string',
+        default: '8px'
+    },
+    {
+        name: 'marginRight',
+        desc: `右边距`,
+        type: 'string',
+        default: '8px'
+    },
 ];
 
 export default apiData;
