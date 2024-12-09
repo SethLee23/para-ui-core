@@ -5,7 +5,7 @@
 
 🔧【Bugfix】
 - 【标签-Tag】新增marginBottom,marginRight参数，tag默认没有，tagGroup默认8px
-- 【帮组-Help】帮组组件设置line-height为0，让容器与图标一样高度
+- 【帮助-Help】帮助组件设置line-height为0，让容器与图标一样高度
 
 ## 🎉 para-ui/core@4.0.45 发布
 
