@@ -446,7 +446,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
 
     // 计算表格虚拟滚动
     useEffect(() => {
-        handleDirtualizedIndex()
+        handleVirtualizedIndex()
     }, [virtual, rowData, expandable])
 
     // 表格更新计算是否有滚动条
@@ -1486,12 +1486,12 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
 
     // 改变屏幕大小
     const changeResize = () => {
-        handleDirtualizedIndex();
+        handleVirtualizedIndex();
         tableBoxScroll({target: containerRef.current});
     };
 
     // 计算虚拟列表滚动索引
-    const handleDirtualizedIndex = () => {
+    const handleVirtualizedIndex = () => {
         // 可视窗口显示条数
         const visibleWinNum: number = getVisibleWinNum();
         // 索引差量 上下10条
@@ -1543,7 +1543,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 className="table-contain"
                 cRef={containerRef}
                 onScroll={(e: any) => {
-                    handleDirtualizedIndex();
+                    handleVirtualizedIndex();
                     tableBoxScroll(e)
                 }}
             >
