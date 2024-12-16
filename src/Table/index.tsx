@@ -36,8 +36,9 @@ import {$prefixCls} from '../GlobalContext/constant';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import {DragResultProps} from './thElement';
-import './index.scss';
 import {SortBoxListItemProps} from "../SortBox";
+import ScrollBar from "../ScrollBar";
+import './index.scss';
 
 // 常量配置
 interface TableConstDataProps {
@@ -162,7 +163,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         refreshInside = props.url ? true : false,
         checkCount = props.check ? true : false,
         onDragRow,
-        resizePaginationLine
+        resizePaginationLine,
+        virtual = false
     } = props;
     const intl = useFormatMessage('Table', localeJson);
     const dayNum: number = props.expirationTime ? (props.expirationTime === 0 ? 100000000 : props.expirationTime) : 7; // 过期天数
@@ -190,8 +192,13 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const [tableMinWidth, setTableMinWidth] = useState<number>(0); // 表格最小width
     const [posFixed, setPosFixed] = useState<PosFixedProps>({}); // 固定位置
     const [headDataConfig, setHeadDataConfig] = useState<HeadDataConfigProps>({}); // 表头配置
+    const [virtualCom, setVirtualCom] = useState<boolean>(false);
+    const [virtualIndex, setVirtualIndex] = useState<[number, number]>([0, 0]);
+    const [scrollTop, setScrollTop] = useState<number>(0);
+    const [scrollBarHeight, setScrollBarHeight] = useState<number>(0);
     const containerRef: any = useRef(); // 表格内容高度
     const tableRef: any = useRef(); // 表格
+    const tableEleRef: any = useRef(); // 表格元素
     const constData = useRef<TableConstDataProps>({
         page: props.page !== undefined ? props.page : 1,
         headDataConfig: {}
@@ -246,13 +253,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             handSize(size);
         } else {
             if (containerRef && containerRef.current) {
-                let height: number = containerRef.current.clientHeight - 48;
-                if (props.loadMore) height -= lineHeight;
-                let num: number = Math.floor(height / lineHeight);
-                /*// 取余大于0.5，加一条
-                const numRemainder = height % lineHeight / lineHeight;
-                if (numRemainder > 0.5) num += 1;*/
-                const columnsNUmber: number = num < 1 ? size : num;
+                const columnsNUmber: number = getVisibleWinNum();
                 if (sizeArr.indexOf(columnsNUmber) === -1) {
                     sizeArr.unshift(columnsNUmber);
                     // 数组排序
@@ -443,10 +444,27 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         }
     }, [checkJson, rowData, disabledJson]);
 
+    // 计算表格虚拟滚动
+    useEffect(() => {
+        handleDirtualizedIndex()
+    }, [virtual, rowData, expandable])
+
     // 表格更新计算是否有滚动条
     useEffect(() => {
         tableBoxScroll({target: containerRef.current});
     });
+
+    // 可视化窗口显示条数 / 第一次显示条数
+    const getVisibleWinNum = () => {
+        let height: number = containerRef.current.clientHeight - 48;
+        if (props.loadMore) height -= lineHeight;
+        let num: number = Math.floor(height / lineHeight);
+        /*// 取余大于0.5，加一条
+        const numRemainder = height % lineHeight / lineHeight;
+        if (numRemainder > 0.5) num += 1;*/
+        const columnsNUmber: number = num < 1 ? size : num;
+        return columnsNUmber;
+    }
 
     /** 设置size */
     const handSize = (num: number) => {
@@ -1321,6 +1339,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 lineHeight={lineHeight}
                 dragRow={dragRow}
                 onDragRow={onDragRowCom}
+                virtualIndex={virtualIndex}
+                virtual={virtualCom}
             />
         );
     }, [
@@ -1369,7 +1389,10 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         tipMaxWidth,
         lineHeight,
         dragRow,
-        onDragRow
+        onDragRow,
+        virtualIndex,
+        virtual,
+        virtualCom
     ]);
 
     // 表格分页memo
@@ -1456,14 +1479,58 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         if (expandable) str += ` ${$prefixCls}-table-expandable`;
         if (rowData.length === 0) str += ` ${$prefixCls}-table-no-data`;
         if (loadState) str += ` ${$prefixCls}-table-load`;
+        if (virtualCom) str += ` ${$prefixCls}-virtual`;
         if (className) str += ` ${className}`;
         return str;
     };
 
     // 改变屏幕大小
     const changeResize = () => {
+        handleDirtualizedIndex();
         tableBoxScroll({target: containerRef.current});
     };
+
+    // 计算虚拟列表滚动索引
+    const handleDirtualizedIndex = () => {
+        // 可视窗口显示条数
+        const visibleWinNum: number = getVisibleWinNum();
+        // 索引差量 上下10条
+        const indexDiff: number = 10;
+        // 每页显示条数 > 可视窗口显示条数 + 2倍索引差量 + 开启条数 开启虚拟滚动
+        if (virtual && !expandable && Number(sizeCom) > visibleWinNum + 2 * indexDiff) {
+            setVirtualCom(true);
+            // 最大滚动距离 超出说明到底部，定制向下滚动
+            const maxScroll: number = tableEleRef.current.clientHeight - containerRef.current.clientHeight;
+            if (containerRef.current.scrollTop >= maxScroll) { // 滚动到底部
+                containerRef.current.scrollTop = maxScroll;
+                setScrollTop(maxScroll);
+            }
+            setScrollTop(containerRef.current.scrollTop);
+            const scrollDom = containerRef.current;
+            // 上索引
+            const topIndex: number = Math.floor(scrollDom.scrollTop / lineHeight);
+            // 下索引
+            const bottomIndex: number = topIndex + visibleWinNum + indexDiff;
+            setVirtualIndex([topIndex, bottomIndex]);
+        } else {
+            setVirtualIndex([0, 0]);
+            setVirtualCom(false); // 不显示虚拟滚动条
+        }
+    }
+
+    const handleVirtualScroll = () => {
+        if (!virtualCom) return null;
+        return (
+            <ScrollBar
+                style={{position: 'absolute', top: 0, right: 0, zIndex: 100}}
+                scrollTotalLength={tableEleRef.current.clientHeight - containerRef.current.clientHeight}
+                scrollLength={scrollTop}
+                onScroll={(scrollH: number) => {
+                    containerRef.current.scrollTop = scrollH;
+                }}
+            />
+        )
+    }
 
     return (
         <div
@@ -1475,9 +1542,13 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             <TableContainer
                 className="table-contain"
                 cRef={containerRef}
-                onScroll={tableBoxScroll}
+                onScroll={(e: any) => {
+                    handleDirtualizedIndex();
+                    tableBoxScroll(e)
+                }}
             >
                 <TableElement
+                    cRef={tableEleRef}
                     fixedColumn={fixedColumn}
                     style={{minWidth: `${tableMinWidth}px`}}
                 >
@@ -1487,6 +1558,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     {TableBodyMemo}
                 </TableElement>
             </TableContainer>
+            {handleVirtualScroll()}
             {/* loading */}
             {loadState && <Loading />}
             {/* 表格分页 */}

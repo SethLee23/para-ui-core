@@ -68,7 +68,9 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         tipMaxWidth,
         lineHeight,
         dragRow,
-        onDragRow
+        onDragRow,
+        virtualIndex,
+        virtual
     } = props;
     const [expandableColSpan, setExpandableColSpan] = useState<number>(0); // 嵌套表格合并列数
     const [expandableRow, setExpandableRow] = useState<ExpandableRow>({}); // 当前哪行展开表格嵌套
@@ -618,13 +620,18 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
     }, [expandableColSpan, loadMore, loadMoreRender, onClickMore, showMoreBtn, changePage, loadMoreUrl, lineHeight]);
 
     const TableBodySubjectContentMemo = useMemo(() => {
+        let rowDataCom = rowData;
+        if (virtual) {
+            rowDataCom = rowDataCom.slice(virtualIndex[0], virtualIndex[1]);
+        }
         return (
             <>
-                {rowData.map((row: Anyjson, index: number) => {
+                {rowDataCom.map((row: Anyjson, idx: number) => {
                     let str: string = 'table-body-row';
                     if (rowClassMapping && rowClassMapping[row[rowKey]]) {
                         str += ` ${rowClassMapping[row[rowKey]]}`;
                     }
+                    const index = idx + virtualIndex[0];
                     return (
                         <Fragment key={index}>
                             <TableRow
@@ -683,7 +690,9 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         lineHeight,
         dragRow,
         onDragRow,
-        dragBol
+        dragBol,
+        virtualIndex,
+        virtual
     ]);
 
     // 内容memo
@@ -694,6 +703,8 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                 {TableBodySubjectContentMemo}
                 {/* 加载更多 */}
                 {MoreMemo}
+                {/* 虚拟滚动占位 */}
+                {virtual && <TableRow className={'virtual-scroll-height'}></TableRow>}
             </Fragment>
         );
     }, [
@@ -728,7 +739,9 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         lineHeight,
         dragRow,
         onDragRow,
-        dragBol
+        dragBol,
+        virtualIndex,
+        virtual
     ]);
 
     // 处理内容
@@ -759,6 +772,16 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         onDragRow && onDragRow(evt);
     }
 
+    const handleStyle = () => {
+        const obj: React.CSSProperties = {};
+        if (virtual) {
+            obj.height = rowData.length * lineHeight! + 'px';
+            obj.position = 'relative';
+            obj.top = virtualIndex[0] * lineHeight! + 'px'
+        }
+        return obj;
+    }
+
     return <TableBodyElement
         className={handClass()}
         drag={dragRow}
@@ -766,6 +789,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
         list={handleRowData()}
         onDrag={onDragRowCom}
         onChoose={onChoose}
+        style={handleStyle()}
     >{handContent()}</TableBodyElement>;
 };
 

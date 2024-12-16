@@ -1,0 +1,100 @@
+@import "../Styles/theme";
+
+.#{$prefixCls}-scroll-bar {
+  overflow: hidden;
+  position: relative;
+
+  & > .slider {
+    position: relative;
+  }
+
+  // 横向
+  &.#{$prefixCls}-scroll-bar-horizontal {
+    width: 100%;
+
+    & > .slider {
+      height: 100%;
+    }
+  }
+
+  // 竖向
+  &.#{$prefixCls}-scroll-bar-vertical {
+    height: 100%;
+
+    & > .slider {
+      width: 100%;
+    }
+  }
+
+  // 小 中
+  &.#{$prefixCls}-scroll-bar-small, &.#{$prefixCls}-scroll-bar-medium {
+    & > .slider {
+      border-radius: 4px;
+    }
+
+    // 横向
+    &.#{$prefixCls}-scroll-bar-horizontal {
+      height: 4px;
+    }
+
+    // 竖向
+    &.#{$prefixCls}-scroll-bar-vertical {
+      width: 4px;
+    }
+  }
+
+  // 大
+  &.#{$prefixCls}-scroll-bar-large {
+    & > .slider {
+      border-radius: 8px;
+    }
+
+    // 横向
+    &.#{$prefixCls}-scroll-bar-horizontal {
+      height: 8px;
+    }
+
+    // 竖向
+    &.#{$prefixCls}-scroll-bar-vertical {
+      width: 8px;
+    }
+  }
+
+  // 浅色
+  &.#{$prefixCls}-scroll-bar-light {
+    background-color: $NA2;
+
+    & > .slider {
+      background-color: $NT3;
+
+      &:hover {
+        background-color: $NA1;
+      }
+    }
+
+    &.#{$prefixCls}-scroll-bar-move {
+      & > .slider {
+        background-color: $NA1;
+      }
+    }
+  }
+
+  // 深色
+  &.#{$prefixCls}-scroll-bar-deep {
+    background-color: $NT2;
+
+    & > .slider {
+      background-color: $NA1;
+
+      &:hover {
+        background-color: $NT3;
+      }
+    }
+
+    &.#{$prefixCls}-scroll-bar-move {
+      & > .slider {
+        background-color: $NT3;
+      }
+    }
+  }
+}

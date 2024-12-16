@@ -1,3 +1,8 @@
+## 🎉 para-ui/core@4.0.47 发布
+
+🔧【Bugfix】
+- 【表格-Table】表格新增虚拟滚动
+
 ## 🎉 para-ui/core@4.0.46 发布
 
 🎁【Feature】

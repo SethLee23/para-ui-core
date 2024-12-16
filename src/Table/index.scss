@@ -10,6 +10,31 @@
   font-weight: $normal;
   position: relative;
 
+  // 虚拟滚动
+  &.#{$prefixCls}-virtual {
+    & > .table-contain {
+      margin-right: 8px;
+
+      &::-webkit-scrollbar {
+        width: 0;
+      }
+    }
+
+    // 分页
+    &.#{$prefixCls}-table-pagination {
+      .#{$prefixCls}-scroll-bar {
+        height: calc(100% - 36px);
+      }
+    }
+
+    // 有横向滚动条
+    &.table-scroll-left, &.table-scroll-right, &.table-scroll-middle {
+      .#{$prefixCls}-scroll-bar {
+        padding-bottom: 8px;
+      }
+    }
+  }
+
   // 拖动列
   &.#{$prefixCls}-table-draggable {
     * {
