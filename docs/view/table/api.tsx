@@ -63,6 +63,12 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'virtual',
+        desc: '虚拟滚动',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
         name: 'refresh',
         desc: '刷新表格',
         type: 'any'

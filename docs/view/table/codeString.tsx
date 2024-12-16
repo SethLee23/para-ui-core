@@ -1218,3 +1218,76 @@ return(
     </>
 );
 `
+
+export const virtualTable = `
+import Table from '@para-ui/core/Table';
+import {HeadDataProps} from '@para-ui/core/Table/interface';
+
+const headData: HeadDataProps[] = [
+    {
+        name: 'key',
+        label: 'key',
+        align: 'left',
+        selected: true,
+        sort: false,
+        width: 50
+    },
+    {
+        name: 'name',
+        label: '姓名',
+        selected: true
+    },
+    {
+        name: 'age',
+        label: '年龄',
+        selected: true,
+        filter: true,
+        enums: [
+            {
+                displayName: '18',
+                value: 18
+            },
+            {
+                displayName: '20',
+                value: 20
+            }
+        ]
+    },
+    {
+        name: 'sex',
+        label: '性别',
+        selected: true,
+        filter: true,
+        filterRadioL: true,
+        enums: [
+            {
+                displayName: '男',
+                value: 1
+            },
+            {
+                displayName: '女',
+                value: 0
+            }
+        ]
+    },
+    {
+        name: 'address',
+        label: '地址地址地址地址地址地址地址地址地址地址地址地址',
+        selected: true
+    }
+];
+
+return(
+    <>
+        <div style={{width: '100%', height: '600px'}}>
+            <Table
+                ctx={'demo'}
+                url={'/list'}
+                headData={headData}
+                virtual={true}
+                sizeArr={[50, 100, 1000, 10000]}
+            />
+        </div>
+    </>
+)
+`

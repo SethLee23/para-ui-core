@@ -246,6 +246,8 @@ export interface TableProps extends TableHeadBodyPublicProps {
     dragColumn?: boolean;
     /** 拖动行 */
     dragRow?: boolean;
+    /** 虚拟滚动 嵌套表格不适用 */
+    virtual?: boolean;
     /** 是否过滤 */
     filter?: boolean;
     /** 排序 多个/单个 */

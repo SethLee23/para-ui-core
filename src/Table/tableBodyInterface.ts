@@ -77,4 +77,8 @@ export interface TableBodyProps extends TableHeadBodyPublicProps {
     dragRow?: boolean;
     /** 拖动行事件 */
     onDragRow?: (evt: any) => void;
+    /** 虚拟滚动 */
+    virtual?: boolean;
+    /** 虚拟滚动下标 */
+    virtualIndex: [number, number];
 }
