@@ -3,7 +3,7 @@
  * @date 2023/10/23 14:19
  * @description 消息角标
  */
-import React, {FunctionComponent, ReactNode} from 'react';
+import React, {FunctionComponent, ReactNode, useRef} from 'react';
 import {$prefixCls} from '../GlobalContext/constant';
 import clsx from 'clsx';
 
@@ -24,6 +24,17 @@ export interface BadgeProps {
     color?: string;
     /** 偏移量 */
     offset?: [number, number];
+    /** 定位方向 默认 top-right */
+    placement?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
+}
+
+interface ConstDataProps {
+    offsetPos: {
+        [name: string]: {
+            offsetX: string;
+            offsetY: string;
+        }
+    }
 }
 
 export const Badge: FunctionComponent<BadgeProps> = (props: BadgeProps) => {
@@ -34,8 +45,29 @@ export const Badge: FunctionComponent<BadgeProps> = (props: BadgeProps) => {
         sign,
         backgroundColor,
         color,
-        offset
+        offset,
+        placement = 'top-right'
     } = props;
+    const constData = useRef<ConstDataProps>({
+        offsetPos: {
+            'top-left': {
+                offsetX: 'left',
+                offsetY: 'top',
+            },
+            'top-right': {
+                offsetX: 'right',
+                offsetY: 'top',
+            },
+            'bottom-left': {
+                offsetX: 'left',
+                offsetY: 'bottom',
+            },
+            'bottom-right': {
+                offsetX: 'right',
+                offsetY: 'bottom',
+            }
+        }
+    })
 
     // 判断数据类型
     const handleType = (): string => {
@@ -53,10 +85,12 @@ export const Badge: FunctionComponent<BadgeProps> = (props: BadgeProps) => {
     // 标记内容
     const handleSign = () => {
         if (type === null) return null;
-        const styleSign: React.CSSProperties = {backgroundColor, color}
+        const styleSign: any = {backgroundColor, color}
         if (offset) {
-            styleSign.right = -offset[0] + 'px';
-            styleSign.marginTop = offset[1] + 'px';
+            const offsetX = constData.current.offsetPos[placement].offsetX;
+            const offsetY = constData.current.offsetPos[placement].offsetY;
+            styleSign[offsetX] = -offset[0] + 'px';
+            styleSign[offsetY] = offset[1] + 'px';
         }
         return (
             <span
@@ -77,7 +111,7 @@ export const Badge: FunctionComponent<BadgeProps> = (props: BadgeProps) => {
 
     return (
         <span
-            className={clsx(`${$prefixCls}-badge`, `${$prefixCls}-badge-${type}`, className)}
+            className={clsx(`${$prefixCls}-badge ${$prefixCls}-badge-${type} ${$prefixCls}-badge-${placement}`, className)}
             style={style}
         >
             {children}
