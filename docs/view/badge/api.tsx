@@ -38,9 +38,15 @@ const apiData: RowsData = [
         type: 'string'
     },
     {
+        name: 'placement',
+        desc: '定位方向',
+        type: 'top-left | top-right | bottom-left | bottom-right',
+        default: 'top-right'
+    },
+    {
         name: 'offset',
         desc: '偏移量',
         type: '[number,number]'
-    },
+    }
 ];
 export default apiData;

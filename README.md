@@ -1,3 +1,8 @@
+## 🎉 para-ui/core@4.0.48 发布
+
+🔧【Bugfix】
+- 【消息角标-Badge】消息角标新增placement，支持4个角落定位
+
 ## 🎉 para-ui/core@4.0.47 发布
 
 🔧【Bugfix】
