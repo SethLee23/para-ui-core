@@ -1,3 +1,8 @@
+## 🎉 para-ui/core@4.0.49 发布
+
+🎁【Feature】
+- 【Dragger-拖拽】支持height
+
 ## 🎉 para-ui/core@4.0.48 发布
 
 🔧【Bugfix】
