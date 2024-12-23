@@ -17,7 +17,7 @@ import {
     SetLocalStorageProps,
     TableProps
 } from './interface';
-import {ArrayToObject, Cancel, DeepClone, GetBrowserClass} from '@paraview/lib';
+import {ArrayToObject, Cancel, DeepClone, GetBrowserClass, UUID} from '@paraview/lib';
 import {
     getLocalStorageSelectHead,
     getStringInNumber,
@@ -39,12 +39,14 @@ import {DragResultProps} from './thElement';
 import {SortBoxListItemProps} from "../SortBox";
 import ScrollBar from "../ScrollBar";
 import './index.scss';
+import useResizeObserver from "../Utils/Hooks/useResizeObserver";
 
 // 常量配置
 interface TableConstDataProps {
     /** 页码 */
     page?: number;
     size?: number;
+    sizeCom?: number | null;
     search?: Anyjson | string;
     url?: string;
     orderTypeArr?: OrderType[];
@@ -83,6 +85,10 @@ interface TableConstDataProps {
      * 不返回或者返回false，走外部逻辑
      * */
     onError?: (err: any) => Promise<boolean | void> | (boolean | void);
+    /** 虚拟滚动 嵌套表格不适用 */
+    virtual?: boolean;
+    /** 是否嵌套 */
+    expandable?: Function;
 }
 
 const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
@@ -163,7 +169,6 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         refreshInside = props.url ? true : false,
         checkCount = props.check ? true : false,
         onDragRow,
-        resizePaginationLine,
         virtual = false
     } = props;
     const intl = useFormatMessage('Table', localeJson);
@@ -195,7 +200,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const [virtualCom, setVirtualCom] = useState<boolean>(false);
     const [virtualIndex, setVirtualIndex] = useState<[number, number]>([0, 0]);
     const [scrollTop, setScrollTop] = useState<number>(0);
-    const [scrollBarHeight, setScrollBarHeight] = useState<number>(0);
+    const [resizePaginationLine, setResizePaginationLine] = useState<string>();
     const containerRef: any = useRef(); // 表格内容高度
     const tableRef: any = useRef(); // 表格
     const tableEleRef: any = useRef(); // 表格元素
@@ -203,6 +208,11 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         page: props.page !== undefined ? props.page : 1,
         headDataConfig: {}
     }); // 存储常量
+
+    useResizeObserver({
+        dom: tableRef.current,
+        cb: () => changeResize()
+    });
 
     constData.current.loadMoreUrl = loadMore && url; // 用来判断加载更多请求是否放在表格里面
     constData.current.search = search;
@@ -214,15 +224,16 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     constData.current.searchKeyName = searchKeyName;
     constData.current.filterSearchCallback = filterSearchCallback;
     constData.current.onError = onError;
+    constData.current.sizeCom = sizeCom;
+    constData.current.virtual = virtual;
+    constData.current.expandable = expandable;
 
     useEffect(() => {
-        window.addEventListener('resize', changeResize);
         return () => {
             constData.current.isDestroy = true;
             clearTimeout(constData.current.reqTimer);
             clearTimeout(constData.current.loadingTimer);
             Cancel(reqId);
-            window.removeEventListener('resize', changeResize);
         };
     }, []);
 
@@ -456,6 +467,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
 
     // 可视化窗口显示条数 / 第一次显示条数
     const getVisibleWinNum = () => {
+        if (!containerRef.current) return size;
         let height: number = containerRef.current.clientHeight - 48;
         if (props.loadMore) height -= lineHeight;
         let num: number = Math.floor(height / lineHeight);
@@ -1444,7 +1456,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         resizePaginationLine
     ]);
 
-    // 表格内容滚动
+    // 表格内容左右滚动
     const tableBoxScroll = (e: any) => {
         const dom: any = tableRef.current;
         const scrollDom: any = e.target;
@@ -1464,30 +1476,11 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         dom.classList.add('table-scroll-middle');
     };
 
-    // 处理class
-    const handClass = (): string => {
-        let str: string = `${$prefixCls}-table`;
-        if (showColumns === 'inside') str += ` ${$prefixCls}-table-columns-inside`;
-        if (pagination) str += ` ${$prefixCls}-table-pagination`;
-        if (loadMore) str += ` ${$prefixCls}-table-load-more`;
-        if (fixedTable) str += ` ${$prefixCls}-table-fixed-table`;
-        if (fixedColumn) str += ` ${$prefixCls}-table-fixed-cloumn`;
-        if (dragColumn) str += ` ${$prefixCls}-table-drag-column`;
-        if (dragRow) str += ` ${$prefixCls}-table-drag-row`;
-        if (check) str += ` ${$prefixCls}-table-check`;
-        if (radio) str += ` ${$prefixCls}-table-radio`;
-        if (expandable) str += ` ${$prefixCls}-table-expandable`;
-        if (rowData.length === 0) str += ` ${$prefixCls}-table-no-data`;
-        if (loadState) str += ` ${$prefixCls}-table-load`;
-        if (virtualCom) str += ` ${$prefixCls}-virtual`;
-        if (className) str += ` ${className}`;
-        return str;
-    };
-
     // 改变屏幕大小
     const changeResize = () => {
         handleVirtualizedIndex();
         tableBoxScroll({target: containerRef.current});
+        setResizePaginationLine(UUID());
     };
 
     // 计算虚拟列表滚动索引
@@ -1497,7 +1490,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         // 索引差量 上下10条
         const indexDiff: number = 10;
         // 每页显示条数 > 可视窗口显示条数 + 2倍索引差量 + 开启条数 开启虚拟滚动
-        if (virtual && !expandable && Number(sizeCom) > visibleWinNum + 2 * indexDiff) {
+        if (constData.current.virtual && !constData.current.expandable && Number(constData.current.sizeCom) > visibleWinNum + 2 * indexDiff) {
             setVirtualCom(true);
             // 最大滚动距离 超出说明到底部，定制向下滚动
             const maxScroll: number = tableEleRef.current.clientHeight - containerRef.current.clientHeight;
@@ -1518,6 +1511,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         }
     }
 
+    // 渲染虚拟滚动条
     const handleVirtualScroll = () => {
         if (!virtualCom) return null;
         return (
@@ -1531,6 +1525,26 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
             />
         )
     }
+
+    // 处理class
+    const handClass = (): string => {
+        let str: string = `${$prefixCls}-table`;
+        if (showColumns === 'inside') str += ` ${$prefixCls}-table-columns-inside`;
+        if (pagination) str += ` ${$prefixCls}-table-pagination`;
+        if (loadMore) str += ` ${$prefixCls}-table-load-more`;
+        if (fixedTable) str += ` ${$prefixCls}-table-fixed-table`;
+        if (fixedColumn) str += ` ${$prefixCls}-table-fixed-cloumn`;
+        if (dragColumn) str += ` ${$prefixCls}-table-drag-column`;
+        if (dragRow) str += ` ${$prefixCls}-table-drag-row`;
+        if (check) str += ` ${$prefixCls}-table-check`;
+        if (radio) str += ` ${$prefixCls}-table-radio`;
+        if (expandable) str += ` ${$prefixCls}-table-expandable`;
+        if (rowData.length === 0) str += ` ${$prefixCls}-table-no-data`;
+        if (loadState) str += ` ${$prefixCls}-table-load`;
+        if (virtualCom) str += ` ${$prefixCls}-virtual`;
+        if (className) str += ` ${className}`;
+        return str;
+    };
 
     return (
         <div
