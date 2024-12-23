@@ -56,6 +56,7 @@
 
             .upload-drag-icon {
                 line-height: 0;
+                margin-bottom: 16px;
 
                 svg {
                     font-size: 48px;
@@ -68,7 +69,7 @@
             }
 
             .upload-drag-text {
-                margin: 16px 0 10px 0;
+                margin: 0 0 10px 0;
                 color: $NT1;
                 padding: 0 20px;
 

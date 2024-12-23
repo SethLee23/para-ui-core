@@ -185,6 +185,8 @@ export interface UploadProps<T = any> {
     removeErrorTip?: boolean
     /** 默认文件 */
     defaultFile?: UploadFile<T>;
+    /** 上传高度 */
+    height?: number | string;
 }
 
 interface IActions {

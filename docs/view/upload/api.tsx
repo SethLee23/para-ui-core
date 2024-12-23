@@ -17,6 +17,11 @@ const apiData: RowsData = [
         type: 'React.CSSProperties'
     },
     {
+        name: 'height',
+        desc: 'Dragger组件高度',
+        type: 'number | string'
+    },
+    {
         name: 'accept',
         desc: '接受上传的文件类型',
         type: 'string'

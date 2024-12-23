@@ -271,6 +271,3 @@ export * from './Upload';
 export { default as Utils } from './Utils';
 export * from './Utils';
 
-export { default as locale } from './locale';
-export * from './locale';
-
