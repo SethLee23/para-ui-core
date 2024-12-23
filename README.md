@@ -1,12 +1,12 @@
+## 🎉 para-ui/core@4.0.50 发布
+
+🔧【Bugfix】
+- 【表格-Table】表格修改尺寸变化方法，计算分页超出模式
+
 ## 🎉 para-ui/core@4.0.49 发布
 
 🎁【Feature】
 - 【Dragger-拖拽】支持height
-
-## 🎉 para-ui/core@4.0.49 发布
-
-🔧【Bugfix】
-- 【表格-Table】表格修改尺寸变化方法，计算分页超出模式
 
 ## 🎉 para-ui/core@4.0.48 发布
 
