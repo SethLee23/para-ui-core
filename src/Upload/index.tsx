@@ -264,9 +264,6 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         const text: ReactNode = intl({ id: 'clickUploadFile' });
         const hint: ReactNode = intl({ id: 'dragFileUpload' });
         let { areaIcon = icon, areaText = text, areaDesc = hint } = dragArea ?? {};
-        console.log('areaIcon', areaIcon);
-        console.log('areaText', areaText);
-        console.log('areaDesc', areaDesc);
 
         if (showLoading) {
             areaIcon = <LoadingIcon className={'upload-drag-loading'} />;
