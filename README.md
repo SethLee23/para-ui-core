@@ -1,3 +1,8 @@
+## 🎉 para-ui/core@4.0.51 发布
+
+🔧【Bugfix】
+- 【Dragger-拖拽】移除console
+
 ## 🎉 para-ui/core@4.0.50 发布
 
 🔧【Bugfix】
