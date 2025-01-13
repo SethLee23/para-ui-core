@@ -480,6 +480,14 @@ export const router = async (): Promise<Array<RouterConfig>> => {
             author: '周瑞豪',
             newCom: true
         },
+        {
+            label: 'AlignBox 对齐容器',
+            type: 'router',
+            path: '/dataDisplay/AlignBox',
+            component: lazy(() => import('../view/alignBox')),
+            author: '林海东',
+            newCom: true
+        },
         // 反馈
         { label: '反馈', type: 'level', path: '/feedback' },
         {

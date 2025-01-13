@@ -33,6 +33,12 @@ export default {
     "placeholder": "请选择",
     "disableTilte": "禁用"
   },
+  "CodeEditor": {
+    "format": "格式化",
+    "pleaseEnter": "请输入",
+    "codeSnippet": "代码片段",
+    "help": "帮助"
+  },
   "ComboSelect": {
     "searchPlaceholder": "请输入",
     "cancel": "取消",
@@ -314,7 +320,9 @@ export default {
     "refresh": "刷新",
     "selectNum": "已选{num}项",
     "selectAll": "全选",
-    "dragSort": "拖动排序"
+    "dragSort": "拖动排序",
+    "noHomePageEmpty": "当前页面无数据",
+    "returnPrevPage": "返回上一页"
   },
   "Tabs": {
     "confirmDelete": "确定删除吗？"

@@ -25,7 +25,7 @@ return (
                 marginLeft: '20px'
             }}></div>
         </Badge>
-          <Badge offset={[0, 10]}>
+        <Badge offset={[0, 10]}>
             <div style={{
                 width: '32px',
                 height: '32px',
@@ -105,6 +105,46 @@ return (
                 background: 'rgba(46,101,230,0.1)',
                 borderRadius: '4px',
                 marginLeft: '20px'
+            }}></div>
+        </Badge>
+        <br/>
+        <br/>
+        <Badge sign={999} placement={'top-left'}>
+            <div style={{
+                width: '32px',
+                height: '32px',
+                background: 'rgba(46,101,230,0.1)',
+                borderRadius: '4px'
+            }}></div>
+        </Badge>
+        <br/>
+        <br/>
+        <Badge sign={999} placement={'top-right'}>
+            <div style={{
+                width: '32px',
+                height: '32px',
+                background: 'rgba(46,101,230,0.1)',
+                borderRadius: '4px',
+            }}></div>
+        </Badge>
+        <br/>
+        <br/>
+        <Badge sign={999} placement={'bottom-left'}>
+            <div style={{
+                width: '32px',
+                height: '32px',
+                background: 'rgba(46,101,230,0.1)',
+                borderRadius: '4px',
+            }}></div>
+        </Badge>
+        <br/>
+        <br/>
+        <Badge sign={999} placement={'bottom-right'}>
+            <div style={{
+                width: '32px',
+                height: '32px',
+                background: 'rgba(46,101,230,0.1)',
+                borderRadius: '4px'
             }}></div>
         </Badge>
     </>

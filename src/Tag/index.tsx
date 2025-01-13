@@ -11,6 +11,7 @@ import TagGroup, { TagGroupProps } from './TagGroup';
 import { $prefixCls } from '../GlobalContext/constant';
 import AutoTips from '../AutoTips';
 import tinycolor from 'tinycolor2';
+import useGlobalProps from "../Hooks/useGlobalProps";
 import './index.scss';
 
 //预设颜色类型
@@ -54,6 +55,10 @@ export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
     editInputWidth?: number;
     /** 提示最大宽度 */
     tipMaxWidth?: number | string;
+    /** 下边距 */
+    marginBottom?: string;
+    /** 右边距 */
+    marginRight?: string;
 }
 
 //with children
@@ -84,8 +89,10 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
         visible: visibleTag,
         editInputWidth,
         tipMaxWidth,
+        marginBottom,
+        marginRight,
         ...restProps
-    } = props;
+    } = useGlobalProps<TagPropsWithChild>(props, 'TagGroup');
 
     const [visible, setVisible] = useState<boolean>(true); //显示tag
     const [inputVisible, setInputVisible] = useState<boolean>(false); //显示输入框
@@ -127,6 +134,8 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
         backgroundColor: color && !isPresetColor() ? tinycolor(color).setAlpha(0.1).toRgbString() : undefined,
         borderColor: color && !isPresetColor() && type === 'outline' ? color : undefined,
         maxWidth,
+        marginBottom,
+        marginRight,
         ...style
     };
 
@@ -270,7 +279,9 @@ const InternalTag: FC<TagPropsWithChild> = (props: TagPropsWithChild) => {
             <input
                 style={{
                     width: editInputWidth || inputWidth,
-                    minWidth: inputWidth
+                    minWidth: inputWidth,
+                    marginBottom,
+                    marginRight
                 }}
                 type="text"
                 autoFocus

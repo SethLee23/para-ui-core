@@ -50,6 +50,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         onPreview,
         removeErrorTip,
         defaultFile,
+        height,
         ...restProps
     } = props;
 
@@ -263,6 +264,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
         const text: ReactNode = intl({ id: 'clickUploadFile' });
         const hint: ReactNode = intl({ id: 'dragFileUpload' });
         let { areaIcon = icon, areaText = text, areaDesc = hint } = dragArea ?? {};
+
         if (showLoading) {
             areaIcon = <LoadingIcon className={'upload-drag-loading'} />;
             areaText = (
@@ -277,21 +279,21 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
             children
         ) : (
             <>
-                <p className="upload-drag-icon">{areaIcon}</p>
-                <p className={'upload-drag-text'}>{areaText}</p>
-                {!showLoading && <p className="upload-drag-hint">{areaDesc}</p>}
+                {areaIcon && <p className="upload-drag-icon">{areaIcon}</p>}
+                {areaText && <p className={'upload-drag-text'}>{areaText}</p>}
+                {!showLoading && areaDesc && <p className="upload-drag-hint">{areaDesc}</p>}
             </>
         )}</>)
 
         if (restProps.disabled && disabledTooltip && disabledTooltip?.title)
         return (
             <Tooltip followCursor {...(disabledTooltip || {})} disabled>
-                 <div className={'upload-drag-container'}>{dragNode}</div>
+                 <div style={{height}} className={'upload-drag-container'}>{dragNode}</div>
             </Tooltip>
         );
 
         return (
-            <div className={'upload-drag-container'}>
+            <div style={{height}} className={'upload-drag-container'}>
                 {dragNode}
             </div>
         );

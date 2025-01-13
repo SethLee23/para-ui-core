@@ -1,4 +1,56 @@
-## 🎉 para-ui/core@4.0.41 发布
+## 🎉 para-ui/core@4.0.51 发布
+
+🔧【Bugfix】
+- 【Dragger-拖拽】移除console
+
+## 🎉 para-ui/core@4.0.50 发布
+
+🔧【Bugfix】
+- 【表格-Table】表格修改尺寸变化方法，计算分页超出模式
+
+## 🎉 para-ui/core@4.0.49 发布
+
+🎁【Feature】
+- 【Dragger-拖拽】支持height
+
+## 🎉 para-ui/core@4.0.48 发布
+
+🔧【Bugfix】
+- 【消息角标-Badge】消息角标新增placement，支持4个角落定位
+
+## 🎉 para-ui/core@4.0.47 发布
+
+🔧【Bugfix】
+- 【表格-Table】表格新增虚拟滚动
+
+## 🎉 para-ui/core@4.0.46 发布
+
+🎁【Feature】
+- 【对齐容器-Align】新增组件-对齐容器
+
+🔧【Bugfix】
+- 【标签-Tag】新增marginBottom,marginRight参数，tag默认没有，tagGroup默认8px
+- 【帮助-Help】帮助组件设置line-height为0，让容器与图标一样高度
+
+## 🎉 para-ui/core@4.0.45 发布
+
+🔧【Bugfix】
+- 【分页-Pagination】重构复杂模式下，超出换行显示内容，逐个减少
+- 【表格-Table】增加resizePaginationLine参数，重新计算分页换行不换行
+- 【分栏收缩容器-CollapseLayout】onClickBtn增加duration动画时间参数，新增onDragEnd拖拽结束事件
+
+## 🎉 para-ui/core@4.0.44 发布
+
+🎁【Feature】
+- 【代码编辑器-CodeEditor】新增组件-代码编辑器
+
+## 🎉 para-ui/core@4.0.43 发布
+
+🔧【Bugfix】
+- 【分页-Pagination】增加pageMaxLimit参数
+- 【表格-Table】增加非首页空状态展示
+
+## 🎉 para-ui/core@4.0.42 发布
 
 🔧【Bugfix】
 - 【对话框-Modal】修复同时存在size和contentHeight时，size失效问题

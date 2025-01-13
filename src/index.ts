@@ -1,3 +1,6 @@
+export { default as AlignBox } from './AlignBox';
+export * from './AlignBox';
+
 export { default as Anchor } from './Anchor';
 export * from './Anchor';
 
@@ -39,6 +42,9 @@ export * from './Checkbox';
 
 export { default as CheckboxGroup } from './CheckboxGroup';
 export * from './CheckboxGroup';
+
+export { default as CodeEditor } from './CodeEditor';
+export * from './CodeEditor';
 
 export { default as Collapse } from './Collapse';
 export * from './Collapse';
@@ -267,7 +273,4 @@ export * from './Upload';
 
 export { default as Utils } from './Utils';
 export * from './Utils';
-
-export { default as locale } from './locale';
-export * from './locale';
 

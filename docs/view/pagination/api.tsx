@@ -40,6 +40,11 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'resizeLine',
+        desc: '重新计算换行不换行 只有type=complex生效',
+        type: 'string | number'
+    },
+    {
         name: 'total',
         desc: '总数',
         type: 'number',
@@ -62,6 +67,12 @@ const apiData: RowsData = [
         desc: '当前页数',
         type: 'number',
         default: '1'
+    },
+    {
+        name: 'pageMaxLimit',
+        desc: '当前页数最大限制',
+        type: 'boolean',
+        default: 'true'
     },
     {
         name: 'skipFunc',

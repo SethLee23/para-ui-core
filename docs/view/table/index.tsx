@@ -28,6 +28,7 @@ import DragTable from './demo/dragTable';
 import LocalFilterSeachTable from './demo/localFilterSeachTable';
 import DefaultFilterSortTable from './demo/defaultFilterSortTable';
 import DragSortTable from './demo/dragSortTable';
+import Virtual from './demo/virtual';
 import './index.scss';
 
 const ParaTable: FunctionComponent = () => {
@@ -567,6 +568,8 @@ const ParaTable: FunctionComponent = () => {
             <DefaultFilterSortTable />
             {/* 拖拽行 */}
             <DragSortTable />
+            {/* 虚拟表格 */}
+            <Virtual />
             <APITable data={apiHeadData} subTitle={'HeadDataProps'} />
             <APITable data={apiData} subTitle={'TableProps'} showApi={false} />
         </div>

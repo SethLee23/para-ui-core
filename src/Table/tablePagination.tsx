@@ -29,7 +29,8 @@ export const TableHead: FunctionComponent<TablePaginationProps> = (props: TableP
         selectAll,
         selectStatus,
         checkNumber = 0,
-        currentPageTotal = 0
+        currentPageTotal = 0,
+        resizePaginationLine
     } = props;
     const intl = useFormatMessage('Table', localeJson);
     const [indeterminate, setIndeterminate] = useState<boolean>(false); // 半选中
@@ -107,6 +108,7 @@ export const TableHead: FunctionComponent<TablePaginationProps> = (props: TableP
             {handlePaginationRight()}
             <Pagination
                 className={'table-pagination-com'}
+                pageMaxLimit={false}
                 type={paginationType}
                 autoType={autoPagination}
                 flippingArrow={flippingArrow}
@@ -117,6 +119,7 @@ export const TableHead: FunctionComponent<TablePaginationProps> = (props: TableP
                 changePage={changePageCom}
                 changeRowsPerPage={changeRowsPerPageCom}
                 getPopupContainer={() => document.body}
+                resizeLine={resizePaginationLine}
             />
             {refreshInside && (
                 <Button.IconButton
