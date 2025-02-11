@@ -1,3 +1,10 @@
+## 🎉 para-ui/core@4.0.52 发布
+
+🔧【Bugfix】
+- 【组合选择器-ComboSelect】修复搜索框自动获取焦点的问题
+- 【高亮提示-Prompt】按钮可隐藏
+- 【空状态-Empty】修改文字样式
+
 ## 🎉 para-ui/core@4.0.51 发布
 
 🔧【Bugfix】

@@ -114,7 +114,6 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
     const hasPopup = useRef<boolean>(false); //显示弹框标识
     const popUpNodeRef = useRef<HTMLDivElement>(); //popup dom
     const emptyParamsRef = useRef<any>({}); //空参数常量
-    const searchInputRef = useRef<any>(); //search input
     const mergedReplaceF = getReplaceField(mode, replaceFields, TableProps, TreeProps); //替换字段
     const { key: fieldKey = '', title: fieldTitle = '' } = mergedReplaceF;
     const { outputKey = 'key', outputTitle = 'label' } = outputFields || {};
@@ -383,7 +382,6 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
                     rightIcon={<SearchIcon />}
                     btnType="inside"
                     value={inputValue}
-                    ref={searchInputRef}
                     onChange={handleInputChange}
                     placeholder={searchPlaceholder ?? intl({ id: 'searchPlaceholder' })}
                     onClickBtn={() => {
@@ -525,7 +523,10 @@ export const ComboSelect: FunctionComponent<ComboSelectProps> = props => {
 
         if (open) {
             setTimeout(() => {
-                searchInputRef.current?.focus();
+                // searchInputRef.current?.focus();
+                if (!popUpNodeRef.current) return;
+                const searchInputDom: any = popUpNodeRef.current.querySelector('.comboselect-search-input input');
+                if (searchInputDom) searchInputDom.focus();
             }, 200);
         }
         if (!disablePopup && open) {

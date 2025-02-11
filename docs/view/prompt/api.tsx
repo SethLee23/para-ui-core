@@ -68,5 +68,11 @@ const apiData: RowsData = [
         desc: '是否显示边框',
         type: 'boolean'
     },
+    {
+        name: 'hideIcon',
+        desc: '是否隐藏图标',
+        type: 'boolean',
+        default: 'false'
+    }
 ];
 export default apiData;
