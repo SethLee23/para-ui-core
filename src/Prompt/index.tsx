@@ -40,6 +40,8 @@ export interface PromptProps {
     onClose?: Function;
     /** 是否显示边框 */
     outline?: boolean;
+    /** 是否隐藏图标 */
+    hideIcon?: boolean;
 }
 
 export const Prompt = (props: PromptProps) => {
@@ -55,7 +57,8 @@ export const Prompt = (props: PromptProps) => {
         customContent,
         closeIcon,
         onClose,
-        outline
+        outline,
+        hideIcon
     } = props;
 
     const [isShow, setIsShow] = useState(true);
@@ -96,11 +99,12 @@ export const Prompt = (props: PromptProps) => {
             className={clsx(`${$prefixCls}-prompt`, className, `prompt-type-${type}`, {
                 'prompt-outline': outline,
                 'prompt-status-feedback': status === 'feedback',
-                'prompt-status-feedback-close': closeIcon
+                'prompt-status-feedback-close': closeIcon,
+                'prompt-hide-icon': hideIcon
             })}
             style={style}
         >
-            <div className="prompt-icon">{icon || iconMap[type]}</div>
+            {!hideIcon && <div className="prompt-icon">{icon || iconMap[type]}</div>}
             {closeIcon && (
                 <div
                     className={'prompt-btn-close'}
