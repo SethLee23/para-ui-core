@@ -23,7 +23,7 @@
     // 分页
     &.#{$prefixCls}-table-pagination {
       .#{$prefixCls}-scroll-bar {
-        height: calc(100% - 36px);
+        height: calc(100% - 40px);
       }
     }
 
@@ -127,7 +127,7 @@
   // 有分页
   &.#{$prefixCls}-table-pagination {
     & > .table-contain {
-      height: calc(100% - 36px);
+      height: calc(100% - 40px);
     }
 
     // 加载更多
