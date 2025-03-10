@@ -1,3 +1,8 @@
+## 🎉 para-ui/core@4.0.54 发布
+
+🎁【Feature】
+- 【FieldForm-表单】新增表单组件
+
 ## 🎉 para-ui/core@4.0.53 发布
 
 🔧【Bugfix】
