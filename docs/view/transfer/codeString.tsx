@@ -18,6 +18,7 @@ for (let i = 0; i < 18; i++) {
 return(
     <>
         <Transfer
+            disabled
             data={mockData}
             value={val}
             onChange={(val) => {

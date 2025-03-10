@@ -150,7 +150,7 @@ export interface IMultiValueProps {
     /**
      * 表单value集合
      */
-    valueList: IValueList[];
+    valueList?: IValueList[];
     /**
      * 表单错误集合
      */

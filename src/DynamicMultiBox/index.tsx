@@ -28,7 +28,7 @@ interface ConstDataProps {
 const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValueProps) => {
     const {
         rowKey = 'id',
-        valueList,
+        valueList = [],
         config = [],
         errors = [],
         isSort = false,
@@ -515,19 +515,19 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
                 {/* 表头 */}
                 {renderTitle}
                 {/* 内容 */}
-                {
-                    isSort ? (
-                        <ReactSortable
-                            id={rowKey}
-                            list={valueList as any}
-                            handle={'.sort-handler'}
-                            animation={150}
-                            setList={onDragSort}
-                        >
-                            {renderContent}
-                        </ReactSortable>
-                    ) : renderContent
-                }
+                {isSort && Array.isArray(valueList) && valueList.length > 0 ? (
+                    <ReactSortable
+                        id={rowKey}
+                        list={valueList as any}
+                        handle={'.sort-handler'}
+                        animation={150}
+                        setList={onDragSort}
+                    >
+                        {renderContent}
+                    </ReactSortable>
+                ) : (
+                    renderContent
+                )}
             </div>
             {handleAddBtnTooltip()}
         </div>

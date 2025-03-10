@@ -223,7 +223,7 @@ const ParaCascader: FunctionComponent = () => {
           "带标题的级联选择器，对应的层级标题按照数组顺序会加载到对应层级的菜单里，如果对应层级的菜单没有标题，则传null，例如['省',null,'区']"
         }
       >
-        <Cascader options={addDisressOptions} optionsTitle={["省", "市", "区"]} />
+        <Cascader  options={addDisressOptions} optionsTitle={["省", "市", "区"]} />
       </CodeBox>
 
       <CodeBox

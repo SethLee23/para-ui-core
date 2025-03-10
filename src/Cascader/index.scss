@@ -1,5 +1,6 @@
 @import "../Styles/theme";
 
+// 错误样式
 .#{$prefixCls}-cascader-select-content {
   height: 32px;
   line-height: 0;
@@ -11,6 +12,11 @@
   cursor: pointer;
   font-size: 14px;
   background-color: $NA4;
+
+  &.#{$prefixCls}-cascader-error {
+    border-color: $NG1;
+  }
+
   &:hover {
     border-color: $NPT8;
 

@@ -23,6 +23,12 @@ const apiData: RowsData = [
         default: 'key'
     },
     {
+        name: 'disabled',
+        desc: '禁用态',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
         name: 'data',
         desc: '数据源',
         type: 'Array<ItemDataProps>',

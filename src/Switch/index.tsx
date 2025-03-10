@@ -107,6 +107,10 @@ export interface SwitchProps {
      * 辅助文本
      */
     supText?: ReactNode;
+    /**
+     * 是否显示错误
+     */
+    error?: boolean;
 }
 
 //Switch 开关
@@ -127,6 +131,7 @@ export const Switch: FunctionComponent<SwitchProps> = (props: SwitchProps) => {
         labelPlacement = 'top',
         descPlacement = 'start',
         supText,
+        error,
         ...restProps
     } = props;
 

@@ -68,6 +68,12 @@ const apiData: RowsData = [
         default: "false"
     },
     {
+        name: 'disabled',
+        desc: '禁用编辑器，设置为只读',
+        type: 'boolean',
+        default: "false"
+    },
+    {
         name: 'required',
         desc: '是否必填',
         type: 'boolean',

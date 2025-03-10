@@ -3,7 +3,7 @@
  * @date 2022/09/06 11:26
  * @description 基于wangEditor的富文本编辑器
  */
-import React, { useState, useEffect, forwardRef, useImperativeHandle, ReactNode, useMemo } from 'react';
+import React, { useState, useEffect, forwardRef, useImperativeHandle, ReactNode, useMemo, useCallback, useRef } from 'react';
 import Label, { LabelTooltipProps } from '../Label';
 import { Editor, Toolbar } from '@wangeditor/editor-for-react';
 import { IDomEditor, IEditorConfig, IToolbarConfig, i18nChangeLanguage } from '@wangeditor/editor';
@@ -121,6 +121,8 @@ export interface TextEditorProps extends HelperTextDetailProps {
     onFocus?: (editor: IDomEditor) => void;
     /** 编辑器销毁钩子 */
     onDestroyed?: (editor: IDomEditor) => void;
+    /** 是否禁用 */
+    disabled?: boolean;
 }
 
 export interface TextEditorRef {
@@ -171,8 +173,10 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
         },
         uploadVideo = {
             timeout: 15 * 1000
-        }
+        },
+        disabled
     } = props;
+    const valueRef = useRef<string>('');
 
     // editor 实例
     const [editor, setEditor] = useState<IDomEditor | null>(null);
@@ -208,6 +212,8 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     /** 改变事件 */
     const onChangeCom = (editor: IDomEditor) => {
         if (props.value === undefined) setValueCom(editor.getHtml());
+        if (valueRef.current === editor.getHtml()) return;
+        valueRef.current = editor.getHtml();
         onChange && onChange(editor.getHtml(), editor.getText());
     };
 
@@ -259,7 +265,17 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
         if (value !== undefined) {
             setValueCom(value);
         }
+        valueRef.current = value || '';
     }, [value]);
+
+    useEffect(() => {
+        if (disabled) {
+            editor?.disable();
+        } else {
+            editor?.enable();
+        }
+    }, [disabled])
+    
 
     // 获取html格式的内容
     const getContent = () => {
@@ -318,6 +334,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
     const handClass = (): string => {
         let str: string = `${$prefixCls}-text-editor`;
         if (className) str += ` ${className}`;
+        if (error) str += ` is-error`;
         return str;
     };
 
@@ -330,7 +347,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
             }
             return str;
         };
-        return (
+        return label ? (
             <Label
                 label={label}
                 required={required}
@@ -338,8 +355,17 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
                 {...labelTooltip}
                 className={handLabelClass()}
             />
-        );
+        ) : null;
     }, [label, labelSign, required, labelTooltip]);
+
+    const unmounted = useRef(false);
+    const onCreated = useCallback((editor: any) => {
+        if (unmounted.current) return;
+        setEditor(editor);
+    }, []);
+    useEffect(() => () => {
+        unmounted.current = true;
+    },[]);
 
     return (
         <div
@@ -361,7 +387,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>((props, ref) => {
                     <Editor
                         defaultConfig={editorConfig}
                         value={valueCom}
-                        onCreated={setEditor}
+                        onCreated={onCreated}
                         onChange={onChangeCom}
                         mode="default"
                         style={editorStyle}

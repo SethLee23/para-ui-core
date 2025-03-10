@@ -97,6 +97,9 @@ export * from './DynamicMultiBox';
 export { default as Empty } from './Empty';
 export * from './Empty';
 
+export { default as FieldForm } from './FieldForm';
+export * from './FieldForm';
+
 export { default as Form } from './Form';
 export * from './Form';
 

@@ -1,3 +1,8 @@
+## 🎉 para-ui/core@4.0.54 发布
+
+🎁【Feature】
+- 【FieldForm-表单】新增表单组件
+
 ## 🎉 para-ui/core@4.0.53 发布
 
 🔧【Bugfix】
@@ -137,9 +142,14 @@
         【自动按钮-AutoButton】新增自动按钮组件
         【消息角标-Badge】新增偏移量offset参数，sign传null为不显示角标
 
+    
 ## 版本: 4.0.30
     para-ui/core@4.0.30 发布
         【范围输入框-RangeInput】新增组件范围输入框
+        【穿梭框-Transfer】修复传入data数据不变时，穿梭框数据更新异常问题；支持禁用态
+        【文档-codeBox】添加所有组件和icon默认依赖
+        【开关-switch】过滤error
+        【级联选择器】支持错误态
 
 ## 版本: 4.0.29
         【展示内容容器-ContentBox】新增展示内容容器-ContentBox
