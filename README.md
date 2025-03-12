@@ -1,7 +1,9 @@
 ## 🎉 para-ui/core@4.0.55 发布
 
 🎁【Feature】
-- 【AutoButton-超出自适应表单】修改超出自适应按钮支持PopConfirm
+- 【AutoButton-超出自适应按钮】修改超出自适应按钮支持PopConfirm
+- 【Button-按钮】参数支持disabledTooltip
+- 【SplitButton-分体式按钮】option支持气泡确认框
 
 ## 🎉 para-ui/core@4.0.54 发布
 

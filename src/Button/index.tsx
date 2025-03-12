@@ -43,6 +43,8 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<any> {
     href?: string;
     /** target */
     target?: string;
+    /** 禁用提示 */
+    disabledTooltip?: TooltipProps;
 
     [name: string]: any;
 }
@@ -72,6 +74,8 @@ export interface IconButtonProps extends React.ButtonHTMLAttributes<any> {
     href?: string;
     /** target */
     target?: string;
+    /** 禁用提示 */
+    disabledTooltip?: TooltipProps;
 
     [name: string]: any;
 }
@@ -92,6 +96,7 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
         danger = false,
         href,
         target,
+        disabledTooltip,
         ...restProps
     } = props;
 
@@ -166,19 +171,32 @@ const InternalButton: FunctionComponent<ButtonProps> = (props: ButtonProps) => {
         setHasLoading(!!loading);
     }, [loading]);
 
-    return !!toolTipTitle ? (
-        <Tooltip
-            arrow={false}
-            placement={'bottomLeft'}
-            {...TooltipProps}
-            disabled={disabled}
-            title={toolTipTitle}
-        >
-            {disabled ? <span className={`${$prefixCls}-button--disabled`}>{renderButton()}</span> : renderButton()}
-        </Tooltip>
-    ) : (
-        renderButton()
-    );
+    if (disabled && disabledTooltip) {
+        return (
+            <Tooltip
+                disabled={true}
+                {...disabledTooltip}
+            >
+                <span className={`${$prefixCls}-button--disabled`}>{renderButton()}</span>
+            </Tooltip>
+        );
+    }
+
+    if (!!toolTipTitle) {
+        return (
+            <Tooltip
+                arrow={false}
+                placement={'bottomLeft'}
+                {...TooltipProps}
+                disabled={disabled}
+                title={toolTipTitle}
+            >
+                {disabled ? <span className={`${$prefixCls}-button--disabled`}>{renderButton()}</span> : renderButton()}
+            </Tooltip>
+        );
+    }
+
+    return renderButton();
 };
 
 //icon button
@@ -195,6 +213,7 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
         danger = false,
         href,
         target,
+        disabledTooltip,
         ...restProps
     } = props;
 
@@ -259,24 +278,37 @@ const IconButton: FunctionComponent<IconButtonProps> = (props: IconButtonProps) 
         setHasLoading(!!loading);
     }, [loading]);
 
-    return !!toolTipTitle ? (
-        <Tooltip
-            key={+hasLoading}
-            arrow={false}
-            placement={'bottomLeft'}
-            {...TooltipProps}
-            disabled={disabled}
-            title={toolTipTitle}
-        >
-            {disabled ? (
+    if (disabled && disabledTooltip) {
+        return (
+            <Tooltip
+                disabled={true}
+                {...disabledTooltip}
+            >
                 <span className={`${$prefixCls}-button--disabled`}>{renderIconButton()}</span>
-            ) : (
-                renderIconButton()
-            )}
-        </Tooltip>
-    ) : (
-        renderIconButton()
-    );
+            </Tooltip>
+        );
+    }
+
+    if (!!toolTipTitle) {
+        return (
+            <Tooltip
+                key={+hasLoading}
+                arrow={false}
+                placement={'bottomLeft'}
+                {...TooltipProps}
+                disabled={disabled}
+                title={toolTipTitle}
+            >
+                {disabled ? (
+                    <span className={`${$prefixCls}-button--disabled`}>{renderIconButton()}</span>
+                ) : (
+                    renderIconButton()
+                )}
+            </Tooltip>
+        );
+    }
+
+    return renderIconButton();
 };
 
 type mergedButtonType = typeof InternalButton & {
