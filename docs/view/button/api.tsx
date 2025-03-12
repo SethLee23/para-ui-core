@@ -60,6 +60,11 @@ const apiData: RowsData = [
         name: 'TooltipProps',
         desc: '文字提示属性,参考tooltip',
         type: `TooltipProps`
+    },
+    {
+        name: 'disabledTooltip',
+        desc: '禁用提示',
+        type: `TooltipProps`
     }
 ];
 

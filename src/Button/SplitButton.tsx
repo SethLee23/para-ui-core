@@ -13,6 +13,7 @@ import localeJson from './lang';
 import { $prefixCls } from '../GlobalContext/constant';
 import AutoTips, { AutoTipsProps } from '../AutoTips';
 import Tooltip, { TooltipProps } from '../Tooltip';
+import PopConfirm, { PopConfirmProps } from '../PopConfirm';
 
 import './index.scss';
 
@@ -34,6 +35,8 @@ interface Option {
      * 禁用提示
      */
     disabledTooltip?: TooltipProps;
+    /** 气泡确认框参数 */
+    popConfirmProps?: PopConfirmProps;
 
     [name: string]: any;
 }
@@ -129,6 +132,14 @@ export default function SplitButton(props: SplitButtonProps) {
         onClick?.(opt, event);
     };
 
+    /** 处理PopConfirm内容 */
+    const handlePopConfirm = (option: Option, children: React.ReactNode) => {
+        if (option.popConfirmProps && !option.disabled) {
+            return <PopConfirm {...option.popConfirmProps}>{children}</PopConfirm>;
+        }
+        return children;
+    };
+
     //渲染按钮列表
     const renderButtonList = () => {
         // 渲染item
@@ -147,6 +158,7 @@ export default function SplitButton(props: SplitButtonProps) {
             }
             return com;
         };
+
         //分组列表
         const generateLiGroup = (opt: GroupOption, index: number) => {
             return (
@@ -156,7 +168,8 @@ export default function SplitButton(props: SplitButtonProps) {
                 >
                     {opt.map((gItem: Option, gIndex: number) => {
                         const idx: string = `${index}-${gIndex}`;
-                        return (
+                        return handlePopConfirm(
+                            gItem,
                             <div
                                 key={idx}
                                 className={clsx(
@@ -183,7 +196,8 @@ export default function SplitButton(props: SplitButtonProps) {
                             //分组
                             return generateLiGroup(opt, index);
                         }
-                        return (
+                        return handlePopConfirm(
+                            opt,
                             <li
                                 key={index}
                                 className={clsx(
