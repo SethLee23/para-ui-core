@@ -4,7 +4,7 @@
 * @description 超出自动按钮
 */
 export const basicAutoButton = `
-import AutoButton, {AutoButtonProps} from '@para-ui/core/AutoButton';
+import AutoButton, {AutoButtonItemProps} from '@para-ui/core/AutoButton';
 import Plus from "@para-ui/icons/Plus";
 
 const list: AutoButtonItemProps[] = [
@@ -54,7 +54,7 @@ return (
 `;
 
 export const bathAutoButton = `
-import AutoButton, {AutoButtonProps} from '@para-ui/core/AutoButton';
+import AutoButton, {AutoButtonItemProps} from '@para-ui/core/AutoButton';
 import Plus from "@para-ui/icons/Plus";
 
 const list: AutoButtonItemProps[] = [
