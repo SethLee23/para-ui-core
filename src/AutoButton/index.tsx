@@ -6,6 +6,7 @@
 import React, {FunctionComponent, useEffect, useState, Fragment, ReactNode, useRef} from 'react';
 import Button, {ButtonProps, IconButtonProps} from '../Button';
 import AutoTips from '../AutoTips';
+import PopConfirm, {PopConfirmProps} from '../PopConfirm';
 import {SplitButtonProps} from "../Button/SplitButton";
 import MoreVert from "@para-ui/icons/MoreVert";
 import {$prefixCls} from '../GlobalContext/constant';
@@ -21,7 +22,9 @@ type TypeAutoButtonItemProps = ButtonProps | IconButtonProps | SplitButtonProps;
 
 interface AutoButtonItemOtherProps {
     /** 不传就是正常的按钮 */
-    buttonType?: 'icon' | 'split'
+    buttonType?: 'icon' | 'split';
+    /** 气泡确认框参数 */
+    popConfirmProps?: PopConfirmProps
 }
 
 export type AutoButtonItemProps = TypeAutoButtonItemProps & AutoButtonItemOtherProps;
@@ -155,11 +158,13 @@ export const AutoButton: FunctionComponent<AutoButtonProps> = (props: AutoButton
     const handleMoreOverlay = () => {
         return (
             <div className={'auto-button-dropdown-content'} style={{maxWidth: moreMaxWidth}}>
-                {list && list.map((item: any, index: number) => {
+                {list && list.map((item: AutoButtonItemProps, index: number) => {
                     if (morePos !== null && morePos > index) return null;
                     if (item.buttonType !== 'split') {
                         return (
-                            <Fragment key={index}>{renderMoreItem(item, 'children')}</Fragment>
+                            <Fragment key={index}>
+                                {handlePopConfirm(item, renderMoreItem(item, 'children'))}
+                            </Fragment>
                         );
                     }
                     return (
@@ -167,8 +172,9 @@ export const AutoButton: FunctionComponent<AutoButtonProps> = (props: AutoButton
                             {
                                 item.options?.map((itemChild: any, inx: number) => {
                                     return (
-                                        <Fragment
-                                            key={index + '-' + inx}>{renderMoreItem(itemChild, 'label', item)}</Fragment>
+                                        <Fragment key={index + '-' + inx}>
+                                            {handlePopConfirm(itemChild, renderMoreItem(itemChild, 'label', item))}
+                                        </Fragment>
                                     )
                                 })
                             }
@@ -208,6 +214,18 @@ export const AutoButton: FunctionComponent<AutoButtonProps> = (props: AutoButton
         )
     }
 
+    /** 处理PopConfirm内容 */
+    const handlePopConfirm = (item: AutoButtonItemProps, children: ReactNode) => {
+        if (item.popConfirmProps) {
+            return (
+                <PopConfirm
+                    {...item.popConfirmProps}
+                >{children}</PopConfirm>
+            )
+        }
+        return children;
+    }
+
     return (
         <div
             className={clsx(
@@ -236,13 +254,11 @@ export const AutoButton: FunctionComponent<AutoButtonProps> = (props: AutoButton
                     if (buttonType === 'split') {
                         Dom = Button.SplitButton
                     }
-                    return (
-                        <Dom
-                            key={index}
-                            {...otherItemProps}
-                            style={styleItem}
-                        />
-                    )
+                    return handlePopConfirm(item, <Dom
+                        key={index}
+                        {...otherItemProps}
+                        style={styleItem}
+                    />)
                 })
             }
             {/* 更多按钮 */}

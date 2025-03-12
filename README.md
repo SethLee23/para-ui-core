@@ -1,3 +1,8 @@
+## 🎉 para-ui/core@4.0.55 发布
+
+🎁【Feature】
+- 【AutoButton-超出自适应表单】修改超出自适应按钮支持PopConfirm
+
 ## 🎉 para-ui/core@4.0.54 发布
 
 🎁【Feature】
