@@ -74,6 +74,8 @@ export interface SplitButtonProps {
     placement?: Placement;
     /** button props */
     buttonProps?: ButtonProps;
+    /** 前置图标 */
+    startIcon?: React.ReactNode;
     /**
      * click callback
      * @param option
@@ -110,7 +112,8 @@ export default function SplitButton(props: SplitButtonProps) {
         variant,
         hideStartIcon,
         optionMaxWidth = '500px',
-        optionTipsPlacement = 'top-start'
+        optionTipsPlacement = 'top-start',
+        startIcon = <DownIcon />
     } = props;
 
     const intl = useFormatMessage('Button', localeJson);
@@ -246,7 +249,7 @@ export default function SplitButton(props: SplitButtonProps) {
             <Button
                 variant={variant || 'outlined'}
                 size={'large'}
-                startIcon={hideStartIcon ? null : <DownIcon />}
+                startIcon={hideStartIcon ? null : startIcon}
                 disabled={disabled}
                 {...buttonProps}
             >

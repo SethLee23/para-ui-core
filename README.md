@@ -1,3 +1,8 @@
+## 🎉 para-ui/core@4.0.56 发布
+
+🎁【Feature】
+- 【SplitButton-分体式按钮】支持自定义前置按钮
+
 ## 🎉 para-ui/core@4.0.55 发布
 
 🎁【Feature】

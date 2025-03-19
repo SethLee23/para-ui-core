@@ -129,6 +129,11 @@ export const splitApiData: RowsData = [
         default: 'outlined'
     },
     {
+        name: 'startIcon',
+        desc: '前置图标',
+        type: 'ReactNode'
+    },
+    {
         name: 'hideStartIcon',
         desc: '隐藏前置图标',
         type: 'boolean',
