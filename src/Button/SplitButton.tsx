@@ -138,7 +138,14 @@ export default function SplitButton(props: SplitButtonProps) {
     /** 处理PopConfirm内容 */
     const handlePopConfirm = (option: Option, children: React.ReactNode) => {
         if (option.popConfirmProps && !option.disabled) {
-            return <PopConfirm {...option.popConfirmProps}>{children}</PopConfirm>;
+            return (
+                <PopConfirm
+                    key={option?.idx}
+                    {...option.popConfirmProps}
+                >
+                    {children}
+                </PopConfirm>
+            );
         }
         return children;
     };
@@ -171,6 +178,7 @@ export default function SplitButton(props: SplitButtonProps) {
                 >
                     {opt.map((gItem: Option, gIndex: number) => {
                         const idx: string = `${index}-${gIndex}`;
+                        gItem.idx = idx;
                         return handlePopConfirm(
                             gItem,
                             <div
@@ -199,6 +207,7 @@ export default function SplitButton(props: SplitButtonProps) {
                             //分组
                             return generateLiGroup(opt, index);
                         }
+                        opt.idx = index;
                         return handlePopConfirm(
                             opt,
                             <li
