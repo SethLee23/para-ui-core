@@ -66,6 +66,7 @@ export interface FormItemProps<Values = any> extends FormItemLabelProps, FormIte
     hideError?: boolean; // 隐藏 error
     disabled?: boolean; // 禁用
     size?: 'small' | 'medium' | 'large'; // 尺寸
+    noSpacing?: boolean; // 是否不显示边距
 }
 export interface ItemHolderProps extends FormItemProps {
     errors: ReactNode[]; // 错误信息

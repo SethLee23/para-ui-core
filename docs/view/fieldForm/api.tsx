@@ -214,12 +214,18 @@ export const FormItemAPI = [
         desc: '帮助信息',
         type: 'ReactNode'
     },
-    // {
-    //     name: 'hidden',
-    //     desc: '是否隐藏字段（依然会收集和校验字段）',
-    //     type: 'boolean',
-    //     default: 'false'
-    // },
+    {
+        name: 'hideError',
+        desc: '是否隐藏帮助信息',
+        type: 'boolean',
+        default: 'false'
+    },
+    {
+        name: 'noSpacing',
+        desc: 'item之间是否有间距',
+        type: 'boolean',
+        default: 'true'
+    },
     {
         name: 'layout',
         desc: '表单项布局',
