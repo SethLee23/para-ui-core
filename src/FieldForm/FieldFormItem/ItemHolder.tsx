@@ -38,6 +38,8 @@ function ItemHolder(props: ItemHolderProps) {
         onSubItemMetaChange,
         layout,
         hideLabel,
+        hideError,
+        noSpacing,
         label,
         labelProps,
         labelAlign,
@@ -107,6 +109,8 @@ function ItemHolder(props: ItemHolderProps) {
                     helperText={helperText}
                     marginBottom={marginBottom}
                     onErrorVisibleChanged={onErrorVisibleChanged}
+                    hideError={hideError}
+                    noSpacing={noSpacing}
                 >
                     <NoStyleItemContext.Provider value={onSubItemMetaChange}>{children}</NoStyleItemContext.Provider>
                 </FormItemInput>

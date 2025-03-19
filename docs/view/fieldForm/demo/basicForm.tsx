@@ -19,6 +19,8 @@ return (
             label="Username"
             name="username"
             rules={[{ required: true, message: 'Please input your username!' }]}
+            hideError={true}
+            noSpacing={true}
         >
             <TextField />
         </FieldForm.Item>
