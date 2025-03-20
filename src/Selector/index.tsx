@@ -21,8 +21,8 @@ import useGlobalProps from '../Hooks/useGlobalProps';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import {$prefixCls} from '../GlobalContext/constant';
 import localeJson from '../Selector/lang';
-import './index.scss';
 import HelperText from "../HelperText";
+import './index.scss';
 
 export const handFieldConfig = (fieldConfig?: SelectorFieldConfigProps, rowKey?: string) => {
     const json: SelectorFieldConfigProps = {
@@ -111,7 +111,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         reqId: Math.random().toString(),
         /** 请求数据 */
         reqParams: {
-            size: 10,
+            size: size,
             pagination: false,
             isLazy: false
         },
@@ -128,13 +128,14 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         /** 搜索配置 */
         searchConfig: {
             page: 1,
-            size: 10,
+            size: size,
             reqId: Math.random().toString(),
             /** 当前页数据源 本地数据为当前页所有的数据,请求数据为当前展示的数据 */
             currentSourceData: []
         }
     }); // 常量
 
+    constData.current.searchConfig.size = size;
     constData.current.reqParams.size = size;
     constData.current.reqParams.pagination = pagination;
     constData.current.reqParams.isLazy = isLazy;

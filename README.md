@@ -2,6 +2,8 @@
 
 🎁【Feature】
 - 【SplitButton-分体式按钮】支持自定义前置按钮
+- 【FieldForm-表单】新增是否隐藏帮助信息、item之间是否有间距参数；修复组件size参数覆盖问题
+- 【AutoButton-自动按钮】调整外部尺寸发生变化，重新计算
 
 ## 🎉 para-ui/core@4.0.55 发布
 
