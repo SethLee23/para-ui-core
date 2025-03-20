@@ -271,13 +271,12 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
     const getChildNode = ({ control, fieldId, isRequired, mergedName }: Record<string, any>) => {
         if (!isValidElement(mergedChildren)) return null;
 
-        const { size: mergedChildrenSize } = mergedChildren?.props || {};
         let childProps = {
             ...mergedChildren.props,
             ...control,
             disabled: disabled ?? formDisabled,
             error: !!(mergedValidateStatus === 'error' || mergedValidateStatus === 'warning'),
-            size: (mergedChildrenSize ?? size) ?? formSize
+            size: (mergedChildren.props?.size ?? size) ?? formSize
         };
 
         if (!childProps.fieldId) {
