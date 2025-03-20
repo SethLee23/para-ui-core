@@ -19,6 +19,8 @@ return (
             label="Username"
             name="username"
             rules={[{ required: true, message: 'Please input your username!' }]}
+            hideError={true}
+            noSpacing={true}
         >
             <TextField />
         </FieldForm.Item>
@@ -402,14 +404,11 @@ return (
                 name="Selector"
             >
                 <Selector
-                    fieldConfig={{
-                        img: 'img',
-                        subTitle: 'subTitle',
-                        tag: 'tag'
-                    }}
-                    selectMode={'check'}
-                    data={data}
-                    showbreadcrumbsHead={false}
+                    ctx={"demo"}
+                    url={"/selector/lazy/pagination/list"}
+                    isLazy={true}
+                    pagination={true}
+                    size={100}
                 />
             </FieldForm.Item>
             <FieldForm.Item

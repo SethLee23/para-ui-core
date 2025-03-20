@@ -15,6 +15,7 @@ import Tooltip from '../Tooltip';
 import clsx from "clsx";
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 import localeJson from "./lang";
+import useResizeObserver from "../Utils/Hooks/useResizeObserver";
 
 import './index.scss';
 
@@ -72,18 +73,18 @@ export const AutoButton: FunctionComponent<AutoButtonProps> = (props: AutoButton
     const intl = useFormatMessage('AutoButton', localeJson);
     const [morePos, setMorePos] = useState<number | null>(null); // 超出在原始位置
     //const [openMoreCom, setOpenMoreCom] = useState<boolean>(false); // 显示更多
-    const comRef = useRef<HTMLDivElement>(null);
+    const comRef: any = useRef<HTMLDivElement>(null);
     const constData = useRef<ConstDataProps>({
         timer: null
     })
 
+    useResizeObserver({
+        dom: comRef.current,
+        cb: () => changeSize()
+    });
+
     useEffect(() => {
         changeSize();
-        window.addEventListener('resize', changeSize);
-        return () => {
-            window.removeEventListener('resize', changeSize);
-            clearTimeout(constData.current.timer);
-        };
     }, [list]);
 
     const changeSize = () => {
@@ -240,6 +241,7 @@ export const AutoButton: FunctionComponent<AutoButtonProps> = (props: AutoButton
                     if (morePos !== null && morePos <= index) return null;
                     const {
                         buttonType,
+                        popConfirmProps,
                         ...otherItemProps
                     } = item;
                     let Dom: any = Button;
@@ -254,11 +256,11 @@ export const AutoButton: FunctionComponent<AutoButtonProps> = (props: AutoButton
                     if (buttonType === 'split') {
                         Dom = Button.SplitButton
                     }
-                    return handlePopConfirm(item, <Dom
-                        key={index}
-                        {...otherItemProps}
-                        style={styleItem}
-                    />)
+                    return (
+                        <Fragment key={index}>
+                            {handlePopConfirm(item, <Dom{...otherItemProps} style={styleItem} />)}
+                        </Fragment>
+                    )
                 })
             }
             {/* 更多按钮 */}

@@ -13,6 +13,9 @@ export * from './AutoBox';
 export { default as AutoButton } from './AutoButton';
 export * from './AutoButton';
 
+export { default as AutoTag } from './AutoTag';
+export * from './AutoTag';
+
 export { default as AutoTips } from './AutoTips';
 export * from './AutoTips';
 
@@ -199,6 +202,9 @@ export * from './RangeInput';
 export { default as Result } from './Result';
 export * from './Result';
 
+export { default as ScrollBar } from './ScrollBar';
+export * from './ScrollBar';
+
 export { default as Search } from './Search';
 export * from './Search';
 
@@ -273,4 +279,7 @@ export * from './Upload';
 
 export { default as Utils } from './Utils';
 export * from './Utils';
+
+export { default as locale } from './locale';
+export * from './locale';
 

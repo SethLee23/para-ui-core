@@ -15,6 +15,8 @@ interface FormItemInputMiscProps {
     warnings: ReactNode[]; // 警告信息
     marginBottom?: number | null;
     onErrorVisibleChanged?: (visible: boolean) => void;
+    hideError?: boolean;
+    noSpacing?: boolean;
 }
 
 export interface FormItemInputProps {
@@ -24,28 +26,39 @@ export interface FormItemInputProps {
 }
 
 const FormItemInput: FC<FormItemInputProps & FormItemInputMiscProps> = props => {
-    const { fieldId, children, errors, warnings, status, helperText, marginBottom, onErrorVisibleChanged } = props;
+    const {
+        fieldId,
+        children,
+        errors,
+        warnings,
+        status,
+        helperText,
+        marginBottom,
+        onErrorVisibleChanged,
+        hideError,
+        noSpacing = false
+    } = props;
     const { prefixCls } = useContext(FormContext); // 获取 Form context
 
     return (
         <div
             className={classNames(`${prefixCls}-content`, {
                 [`${prefixCls}-content__${fieldId}`]: fieldId,
-                ['has-helper-text']: !!(
-                    errors.length ||
-                    warnings.length ||
-                    (helperText && (status === 'error' || status === 'warning'))
-                )
+                ['has-spacing']: !noSpacing,
+                ['has-helper-text']:
+                    !hideError &&
+                    !!(errors.length || warnings.length || (helperText && (status === 'error' || status === 'warning')))
             })}
         >
             <div className={`${prefixCls}-control-input`}>
                 <div className={`${prefixCls}-control-input-content`}>{children}</div>
             </div>
             <div className={`${prefixCls}-helper-text`}>
-                {marginBottom !== null ||
-                errors.length ||
-                warnings.length ||
-                (helperText && (status === 'error' || status === 'warning')) ? (
+                {!hideError &&
+                (marginBottom !== null ||
+                    errors.length ||
+                    warnings.length ||
+                    (helperText && (status === 'error' || status === 'warning'))) ? (
                     <>
                         <ErrorList
                             errors={errors}

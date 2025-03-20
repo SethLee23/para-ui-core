@@ -66,6 +66,7 @@ export interface FormItemProps<Values = any> extends FormItemLabelProps, FormIte
     hideError?: boolean; // 隐藏 error
     disabled?: boolean; // 禁用
     size?: 'small' | 'medium' | 'large'; // 尺寸
+    noSpacing?: boolean; // 是否不显示边距
 }
 export interface ItemHolderProps extends FormItemProps {
     errors: ReactNode[]; // 错误信息
@@ -270,12 +271,13 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): ReactElem
     const getChildNode = ({ control, fieldId, isRequired, mergedName }: Record<string, any>) => {
         if (!isValidElement(mergedChildren)) return null;
 
-        const childProps = {
+        const { size: mergedChildrenSize } = mergedChildren?.props || {};
+        let childProps = {
             ...mergedChildren.props,
             ...control,
             disabled: disabled ?? formDisabled,
             error: !!(mergedValidateStatus === 'error' || mergedValidateStatus === 'warning'),
-            size: size ?? formSize
+            size: (mergedChildrenSize ?? size) ?? formSize
         };
 
         if (!childProps.fieldId) {
