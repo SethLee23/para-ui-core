@@ -74,6 +74,8 @@ export interface CycleSelectorProps extends HelperTextDetailProps {
     disabledDate?: (date: Dayjs) => boolean;
     /** 禁用时间 */
     disabledTime?: DisabledTime<Dayjs>;
+    /** 禁用自定义选项*/
+    disabledCustom?: boolean;
     /** 显示弹窗
      * 不传：组件里面控制
      * */
@@ -122,7 +124,8 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         tipRender,
         showPopover,
         cRef,
-        onChange
+        onChange,
+        disabledCustom = false
     } = props;
     const {language, locale} = React.useContext(GlobalContext);
     const intl = useFormatMessage('CycleSelector', localeJson);
@@ -201,7 +204,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
         setValueCom(valC);
         constData.current.valueCom = valC;
         handleSelectData();
-    }, [value, language])
+    }, [value, language, disabledCustom])
 
     useEffect(() => {
         if (showPopover !== undefined) {
@@ -256,7 +259,7 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
             week,
             date
         } = constData.current.timeDetail
-        const selectList: ListItemProps[] = [
+        let selectList: ListItemProps[] = [
             {
                 label: intl('noRepetition'),
                 value: 0
@@ -282,6 +285,10 @@ const CycleSelector: FunctionComponent<CycleSelectorProps> = (props: CycleSelect
                 value: 5
             }
         ];
+        if (disabledCustom) {
+            selectList = selectList.filter(item => item.value !== 5);
+        }
+
         setList(selectList);
         setMonthCycleTypeList([
             {
