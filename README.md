@@ -1,3 +1,8 @@
+## 🎉 para-ui/core@4.0.57 发布
+
+🎁【Feature】
+- 【周期选择器-CycleSelector】新增禁用自定义重复选项disabledCustom参数
+
 ## 🎉 para-ui/core@4.0.56 发布
 
 🎁【Feature】
