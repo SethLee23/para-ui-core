@@ -124,7 +124,9 @@ export const AutoButton: FunctionComponent<AutoButtonProps> = (props: AutoButton
     /** 更多每一项内容 */
     const renderMoreContentItem = (item: any, label: string, parentItem?: any) => {
         return (
-            <div
+            <Button
+                variant={"text"}
+                disabled={item.disabled}
                 className={clsx('item-btn', {
                     'item-btn-disabled': item.disabled
                 })}
@@ -136,7 +138,7 @@ export const AutoButton: FunctionComponent<AutoButtonProps> = (props: AutoButton
                 <AutoTips placement={"top-start"}>
                     {item[label]}
                 </AutoTips>
-            </div>
+            </Button>
         )
     }
 

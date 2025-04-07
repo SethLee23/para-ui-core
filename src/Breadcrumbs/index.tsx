@@ -11,6 +11,7 @@ import Return from '@para-ui/icons/Return';
 import { $prefixCls } from '../GlobalContext/constant';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
+import useResizeObserver from "../Utils/Hooks/useResizeObserver";
 import './index.scss';
 
 export interface listOptions {
@@ -87,6 +88,8 @@ interface ConstDataProps {
     hideArr: boolean[];
     /** 隐藏下标 */
     hidePos: number;
+    /** 初始化数据 */
+    list: listOptions[];
 }
 
 export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: BreadcrumbsProps) => {
@@ -117,23 +120,22 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
         timer: null,
         showMore: false,
         hideArr: [],
-        hidePos: 0
+        hidePos: 0,
+        list
     });
     constData.current.isBack = isBack;
     constData.current.showMore = showMore;
     constData.current.isShrink = isShrink;
     constData.current.minNum = minNum;
+    constData.current.list = list;
+
+    useResizeObserver({
+        dom: boxRef.current,
+        cb: () => changeSize()
+    });
 
     useEffect(() => {
-        window.addEventListener('resize', winResize);
-        return () => {
-            clearTimeout(constData.current.timer);
-            window.removeEventListener('resize', winResize);
-        };
-    }, []);
-
-    useEffect(() => {
-        const arr: boolean[] = new Array(props.list.length).fill(false);
+        const arr: boolean[] = new Array(constData.current.list.length).fill(false);
         constData.current.hideArr = arr;
         setHideArr(arr);
         changeSize();
@@ -141,21 +143,16 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
 
     /** 点击面包屑 */
     const clickItem = (item: listOptions, index: number) => () => {
-        if (props.list.length - 1 === index || item.disabled) return;
+        if (constData.current.list.length - 1 === index || item.disabled) return;
         onClickItem && onClickItem(item);
     };
 
     /** 点击返回, 又返回执行返回事件,否则默认返回上级 */
     const clickBack = () => {
         if (onBack) return onBack();
-        if (props.list.length < 2) return;
-        const item: listOptions = props.list[props.list.length - 2];
-        clickItem(item, props.list.length - 2)();
-    };
-
-    /** 改变屏幕 */
-    const winResize = () => {
-        changeSize();
+        if (constData.current.list.length < 2) return;
+        const item: listOptions = constData.current.list[constData.current.list.length - 2];
+        clickItem(item, constData.current.list.length - 2)();
     };
 
     /** 去除遮罩 */
@@ -171,14 +168,14 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
         if (!bol) {
             constData.current.hidePos = 0;
             constData.current.showMore = false;
-            const arr: boolean[] = new Array(props.list.length).fill(false);
+            const arr: boolean[] = new Array(constData.current.list.length).fill(false);
             constData.current.hideArr = arr;
             setHideArr(arr);
             setShowMore(false);
         }
-        if (props.list.length <= constData.current.minNum + 1) return hideMask();
+        if (constData.current.list.length <= constData.current.minNum + 1) return hideMask();
         // 面包屑数组长度必须大于最少显示数
-        if (constData.current.hidePos === props.list.length - constData.current.minNum - 1) return hideMask();
+        if (constData.current.hidePos === constData.current.list.length - constData.current.minNum - 1) return hideMask();
         // 隐藏到最小显示数,停止
         boxRef.current.classList.add(`${$prefixCls}-breadcrumbs-calculation`);
         constData.current.timer = setTimeout(() => {

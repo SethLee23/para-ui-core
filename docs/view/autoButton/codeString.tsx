@@ -82,6 +82,7 @@ const list: AutoButtonItemProps[] = [
         variant: 'outlined',
         startIcon: <Plus />,
         children: '按钮名称',
+        disabled: true,
         popConfirmProps: {
             title: '这是标题',
             content: '这是内容文案，这是内容文案这是内容文案这是内容文案？',

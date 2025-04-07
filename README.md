@@ -1,3 +1,11 @@
+## 🎉 para-ui/core@4.0.58 发布
+
+🎁【Feature】
+- 【面包屑-Breadcrumbs】修改页面自适应计算方式
+- 【自动按钮-AutoButton】修复下拉禁用按钮点击还出现popConfirm
+- 【选择器-Selector】修复面包屑超出换行
+- 【穿梭框-Transfer】修复下方按钮禁用判断条件，总数量显示
+
 ## 🎉 para-ui/core@4.0.57 发布
 
 🎁【Feature】

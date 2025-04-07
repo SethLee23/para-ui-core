@@ -340,6 +340,7 @@ const SelectorMainContent: FunctionComponent<SelectorMainProps> = (props: Select
         return (
             <div className="nav-box">
                 <Breadcrumbs
+                    minNum={1}
                     list={breadcrumbsList}
                     separator={breadcrumbsSeparator}
                     onClickItem={onClickBreadcrums}
