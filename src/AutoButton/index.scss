@@ -13,11 +13,17 @@
     padding: 4px 0;
 
     .item-btn {
+      width: 100%;
       height: 30px;
       line-height: 30px;
       color: $NT1;
       cursor: pointer;
       background-color: $NA4;
+      text-align: right;
+
+      & > .button-label {
+        justify-content: flex-start;
+      }
 
       & > .#{$prefixCls}-auto-tips {
         padding: 0 10px;

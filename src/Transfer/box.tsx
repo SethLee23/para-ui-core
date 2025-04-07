@@ -1,10 +1,10 @@
-import React, { useState, useEffect, useRef, LegacyRef, ReactNode, CSSProperties } from 'react';
+import React, {useState, useEffect, useRef, LegacyRef, ReactNode, CSSProperties} from 'react';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
-import { Search } from '../Search';
+import {Search} from '../Search';
 import SearchIcon from '@para-ui/icons/Search';
 import clsx from 'clsx';
-import { useClick } from './useClick';
+import {useClick} from './useClick';
 import AutoTips from '../AutoTips';
 import Button from '../Button';
 import Drag from '@para-ui/icons/Drag';
@@ -80,11 +80,13 @@ export const Box = (props: IBox) => {
     const intl = useFormatMessage('Transfer', localeJson);
     const [checkCount, setCheckCount] = useState<number[]>([]);
     const [disabledCount, setDisabledCount] = useState(0);
+    const [hideCount, setHideCount] = useState(0);
     const ref = useRef();
 
     useEffect(() => {
         const arr: number[] = [];
         let count = 0;
+        let hideCount = 0;
         data.forEach((item, index) => {
             if (item.checked && !item.hide) {
                 arr.push(index);
@@ -92,8 +94,12 @@ export const Box = (props: IBox) => {
             if (item.disabled || item.hide) {
                 count++;
             }
+            if (item.hide) {
+                hideCount++;
+            }
         });
         setDisabledCount(count);
+        setHideCount(hideCount);
         setCheckCount(arr);
     }, [data]);
 
@@ -102,8 +108,8 @@ export const Box = (props: IBox) => {
             new Sortable(ref.current as unknown as HTMLElement, {
                 animation: 180,
                 ghostClass: 'blue-background-class',
-                dragClass:'drag-item',
-                easing:'step-start',
+                dragClass: 'drag-item',
+                easing: 'step-start',
                 onEnd: evt => {
                     onEndSort?.(evt.oldIndex, evt.newIndex);
                 }
@@ -142,7 +148,7 @@ export const Box = (props: IBox) => {
             <div className="box-header">{title}</div>
             <Search
                 btnType="inside"
-                placeholder={intl({ id: 'searchPlaceholder' })} // 请输入搜索内容
+                placeholder={intl({id: 'searchPlaceholder'})} // 请输入搜索内容
                 showBtn={false}
                 rightIcon={<SearchIcon />}
                 rightIconExist={true}
@@ -156,7 +162,7 @@ export const Box = (props: IBox) => {
                     const val = (event.target as HTMLInputElement)?.value || '';
                     onSearch(val, direction);
                 }}
-                allowClear={false}
+                allowClear={true}
             />
             <div
                 className="context"
@@ -185,7 +191,7 @@ export const Box = (props: IBox) => {
                             {rightIcon ? <div className="right-icon">{rightIcon(item)}</div> : null}
                             {direction === 'right' ? (
                                 <div className="handle">
-                                    {rightIcon ? <span className='handle-line'></span> : null}
+                                    {rightIcon ? <span className="handle-line"></span> : null}
                                     <Drag size="medium" />
                                 </div>
                             ) : null}
@@ -199,14 +205,15 @@ export const Box = (props: IBox) => {
                         <Button
                             variant="text"
                             className={`${
-                                checkCount.length === data.length - disabledCount && data.length > 0 ? 'btn-on' : ''
+                                data.length - disabledCount === 0 ? 'btn-off' : ''
                             }`}
+                            disabled={data.length - disabledCount === 0}
                             onClick={() => {
                                 queryAll(checkCount.length !== data.length - disabledCount, direction);
                             }}
                         >
                             {/*全选*/}
-                            {intl({ id: 'allCheck' })}
+                            {intl({id: 'allCheck'})}
                         </Button>
                         <Button
                             variant="text"
@@ -221,12 +228,12 @@ export const Box = (props: IBox) => {
                             }}
                         >
                             {/*反选*/}
-                            {intl({ id: 'inVertCheck' })}
+                            {intl({id: 'inVertCheck'})}
                         </Button>
                     </div>
 
                     <div className="count">
-                        {checkCount.length}/{data.length}
+                        {checkCount.length}/{data.length - hideCount}
                     </div>
                 </div>
             )}
