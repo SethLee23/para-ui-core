@@ -1,3 +1,9 @@
+## 🎉 para-ui/core@4.0.59 发布
+
+🎁【Feature】
+- 【面包屑-Breadcrumbs】浮层报错
+- 【自动按钮-AutoButton】修复下拉样式
+
 ## 🎉 para-ui/core@4.0.58 发布
 
 🎁【Feature】
