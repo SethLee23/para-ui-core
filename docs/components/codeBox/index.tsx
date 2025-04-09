@@ -103,7 +103,7 @@ const CodeBox: FC<CodeBoxProps> = props => {
         try {
             if (ref.current && code) {
                 const el = ref.current;
-                const sandbox = withSandbox({...BOX_COMMON_DEPENDENCY, ...(components||{}), ...COMMON_COMP, React, ReactDOM});
+                const sandbox = withSandbox({...BOX_COMMON_DEPENDENCY, ...COMMON_COMP, ...(components||{}), React, ReactDOM});
                 const Template = () => {
                     return `
                 <>{

@@ -3,6 +3,7 @@
 🎁【Feature】
 - 【面包屑-Breadcrumbs】浮层报错
 - 【自动按钮-AutoButton】修复下拉样式
+- 【全局提示-Message】修复英文换行
 
 ## 🎉 para-ui/core@4.0.58 发布
 
