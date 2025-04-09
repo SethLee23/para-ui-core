@@ -3,12 +3,12 @@
  * @date 2021/8/3 10:59
  * @description 面包屑
  */
-import React, { FunctionComponent, useState, useEffect, useRef, ReactNode, Fragment } from 'react';
+import React, {FunctionComponent, useState, useEffect, useRef, ReactNode, Fragment} from 'react';
 import Popover from '../Popover';
 import AutoTips from '../AutoTips';
 import More from '@para-ui/icons/More';
 import Return from '@para-ui/icons/Return';
-import { $prefixCls } from '../GlobalContext/constant';
+import {$prefixCls} from '../GlobalContext/constant';
 import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import useResizeObserver from "../Utils/Hooks/useResizeObserver";
@@ -135,6 +135,12 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
     });
 
     useEffect(() => {
+        return () => {
+            clearTimeout(constData.current.timer);
+        }
+    }, [])
+
+    useEffect(() => {
         const arr: boolean[] = new Array(constData.current.list.length).fill(false);
         constData.current.hideArr = arr;
         setHideArr(arr);
@@ -157,7 +163,7 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
 
     /** 去除遮罩 */
     const hideMask = () => {
-        boxRef.current.classList.remove(`${$prefixCls}-breadcrumbs-calculation`);
+        boxRef.current?.classList?.remove(`${$prefixCls}-breadcrumbs-calculation`);
     };
 
     const changeSize = (bol?: boolean) => {
@@ -259,7 +265,7 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
                         <Fragment key={index}>
                             <li
                                 className={str}
-                                style={{ maxWidth: item.maxWidth || maxWidth }}
+                                style={{maxWidth: item.maxWidth || maxWidth}}
                                 onClick={clickItem(item, index)}
                             >
                                 <AutoTips>
@@ -303,7 +309,7 @@ export const Breadcrumbs: FunctionComponent<BreadcrumbsProps> = (props: Breadcru
                         ) : (
                             <>
                                 <Return />
-                                <span>{intl({ id: 'back' })}</span>
+                                <span>{intl({id: 'back'})}</span>
                             </>
                         )}
                     </div>

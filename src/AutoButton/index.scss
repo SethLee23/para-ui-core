@@ -20,6 +20,9 @@
       cursor: pointer;
       background-color: $NA4;
       text-align: right;
+      margin: 0;
+      padding: 0 10px;
+      border-radius: 0;
 
       & > .button-label {
         justify-content: flex-start;

@@ -13,9 +13,6 @@ export * from './AutoBox';
 export { default as AutoButton } from './AutoButton';
 export * from './AutoButton';
 
-export { default as AutoTag } from './AutoTag';
-export * from './AutoTag';
-
 export { default as AutoTips } from './AutoTips';
 export * from './AutoTips';
 

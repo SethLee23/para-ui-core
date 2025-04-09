@@ -127,6 +127,7 @@ export const AutoButton: FunctionComponent<AutoButtonProps> = (props: AutoButton
             <Button
                 variant={"text"}
                 disabled={item.disabled}
+                loading={item.loading}
                 className={clsx('item-btn', {
                     'item-btn-disabled': item.disabled
                 })}
