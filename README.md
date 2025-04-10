@@ -1,3 +1,8 @@
+## 🎉 para-ui/core@4.0.60 发布
+
+🎁【Feature】
+- 【下拉选择器-SelectorPicker】去除下拉选择器边框
+
 ## 🎉 para-ui/core@4.0.59 发布
 
 🎁【Feature】

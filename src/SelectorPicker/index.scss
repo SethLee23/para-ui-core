@@ -463,6 +463,10 @@
 
   .#{$prefixCls}-selector {
     border: 0;
+
+    .selector-content {
+      border: 0;
+    }
   }
 
   .selector-picker-dropdown-content {
