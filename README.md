@@ -1,3 +1,9 @@
+## 🎉 para-ui/core@4.0.61 发布
+
+🎁【Feature】
+- 【超出省略-AutoTips】多行超出，监听事件替换useResizeObserver
+- 【数字输入框-InputNumber】增加前后缀参数addonAfter,addonBefore
+
 ## 🎉 para-ui/core@4.0.60 发布
 
 🎁【Feature】

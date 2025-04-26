@@ -80,6 +80,13 @@ const ParaInputNumber: FunctionComponent = () => {
                     onChange={change}
                     labelTooltip={{tooltip: '帮助提示'}}
                 />
+                <InputNumber
+                    label={'数字输入框(前后缀)'}
+                    placeholder={'请输入'}
+                    onChange={change}
+                    addonAfter={'秒'}
+                    addonBefore={'数字'}
+                />
             </CodeBox>
             <CodeBox
                 code={sizeInputNumber}

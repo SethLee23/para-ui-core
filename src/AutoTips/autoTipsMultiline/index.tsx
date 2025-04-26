@@ -7,6 +7,7 @@ import React, { FunctionComponent, useRef, useState, useMemo, useEffect } from '
 import { AutoTipsProps } from '../index';
 import { $prefixCls } from '../../GlobalContext/constant';
 import Tooltip from '../../Tooltip';
+import useResizeObserver from "../../Utils/Hooks/useResizeObserver";
 import './index.scss';
 
 export interface AutoTipsMultilineProps extends Omit<AutoTipsProps, 'children'> {
@@ -52,12 +53,10 @@ const AutoTipsMultiline: FunctionComponent<AutoTipsMultilineProps> = (props: Aut
 
     const [tTips, setTTips] = useState<React.ReactNode>('');
 
-    useEffect(() => {
-        window.addEventListener('resize', calcLine);
-        return () => {
-            window.removeEventListener('resize', calcLine);
-        };
-    }, []);
+    useResizeObserver({
+        dom: boxRef.current!,
+        cb: () => calcLine()
+    });
 
     useEffect(() => {
         calcLine();

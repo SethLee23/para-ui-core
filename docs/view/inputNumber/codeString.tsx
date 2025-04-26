@@ -55,10 +55,18 @@ return (
             onChange={change}
             labelTooltip={{tooltip: '帮助提示'}}
         />
+       <InputNumber
+            label={'数字输入框(前后缀)'}
+            placeholder={'请输入'}
+            onChange={change}
+            addonAfter={'秒'}
+            addonBefore={'数字'}
+       />
   </>
 );
 `
 export const sizeInputNumber = `import InputNumber from "@para-ui/core/InputNumber";
+const [val, setVal] = useState<number>(15);
 
 const change = (val: any) => {
   console.log(val);
