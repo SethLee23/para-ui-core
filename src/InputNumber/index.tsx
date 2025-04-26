@@ -72,6 +72,10 @@ export interface InputNumberProps extends HelperTextDetailProps {
     defaultValue?: number | null;
     /** 默认值 受控 */
     value?: number | null;
+    /** 前缀 */
+    addonBefore?: ReactNode;
+    /** 后缀 */
+    addonAfter?: ReactNode;
     /** 改变事件 number / null */
     onChange?: (value: any) => void;
     /** 回车事件 */
@@ -88,7 +92,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
     const {
         className,
         style,
-        step,
+        step = 1,
         min,
         max,
         size = 'large',
@@ -118,6 +122,8 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         onEnter,
         onBlur,
         onFocus,
+        addonBefore,
+        addonAfter,
         ...otherProps
     } = props;
     const [focus, setFocus] = useState<boolean>(false); // 是否获取焦点
@@ -140,18 +146,6 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         return value;
     };
 
-    const add = (e: any) => {
-        if (disabled || disabledAdd || readOnly) {
-            e.stopPropagation();
-        }
-    };
-
-    const reduce = (e: any) => {
-        if (disabled || disabledReduce || readOnly) {
-            e.stopPropagation();
-        }
-    };
-
     const clickPlaceholder = () => {
         if (disabled || readOnly) return;
         const dom: any = inputRef && inputRef.current;
@@ -169,6 +163,30 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         setFocus(false);
         onBlur && onBlur(event);
     };
+
+    /*
+    * 进度计算
+    * */
+    const preciseOperation = (operation: any, ...args: any) => {
+        const precision = Math.pow(10, 12); // 12位精度
+        const scaled = args.map((n: number) => Math.round(n * precision));
+        const result = scaled.reduce(operation) / precision;
+        return parseFloat(result.toFixed(12));
+    }
+
+    /* 点击加减按钮 */
+    const onClickBtn = (type: 'add' | 'reduce') => () => {
+        if (type === 'add' && (disabled || disabledAdd || readOnly)) return;
+        if (type === 'reduce' && (disabled || disabledReduce || readOnly)) return;
+        const val = valueCom === undefined ? 0 : Number(valueCom);
+        let valH: number;
+        if (type === 'add') {
+            valH = preciseOperation((a: number, b: number) => a + b, val, step)
+        } else {
+            valH = preciseOperation((a: number, b: number) => a - b, val, step)
+        }
+        onChangeCom(valH);
+    }
 
     /** 改变事件 */
     const onChangeCom = (val: any) => {
@@ -225,70 +243,50 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         );
     };
 
-    // 后
-    const addonAfterDom = (bol?: boolean) => {
-        if (btnMode === 'none') return undefined;
-        if (bol)
+    /*
+    * 后缀
+    * */
+    const addonAfterDom = () => {
+        if (addonAfter) {
             return (
-                <Tooltip
-                    disabled={true}
-                    placement={'bottom-end'}
-                    {...disabledTooltipReduce}
-                >
-                    <span className="tb-btn-bottom" onMouseDown={reduce}><Down /></span>
-                </Tooltip>
-
-            );
-        return <div className="input-number-content-after"></div>;
-        /*if (disabled || readOnly) return undefined;
-        // 上下
-        if (btnMode === 'tb') {
-            if (bol) return (
-                <span className="tb-btn-bottom" onMouseDown={reduce}><Down /></span>
-            )
-            return (
-                <div className="input-number-content-after"></div>
+                <div className="input-number-content-after">{addonAfter}</div>
             )
         }
-        // 左右
-        if (btnMode === 'lr') {
-            if (bol) return <span className="reduce-btn" onMouseDown={reduce}><Minus /></span>
-            return (
-                <div className="input-number-content-after"></div>
-            );
-        }
-        return undefined;*/
     };
 
-    // 前
-    const addonBeforeDom = (bol?: boolean) => {
-        if (btnMode === 'none') return undefined;
-        if (bol)
+    /*
+   * 前缀
+   * */
+    const addonBeforeDom = () => {
+        if (addonBefore) {
             return (
+                <div className="input-number-content-before">{addonBefore}</div>
+            )
+        }
+    };
+
+    /* 处理加减按钮 */
+    const handleInputNumberBtn = () => {
+        if (btnMode === 'none') return null;
+        return (
+            <div className={'input-number-btn'}>
                 <Tooltip
                     disabled={true}
                     placement={'top-end'}
                     {...disabledTooltipAdd}
                 >
-                    <span className="tb-btn-top" onMouseDown={add}><ExpandLess /></span>
+                    <span className="tb-btn-top" onClick={onClickBtn('add')}><ExpandLess/></span>
                 </Tooltip>
-            );
-        return undefined;
-        /*if (disabled || readOnly) return undefined;
-        // 上下
-        if (btnMode === 'tb') {
-            if (bol) return <span className="tb-btn-top" onMouseDown={add}><ExpandLess /></span>
-            return undefined;
-        }
-        // 左右
-        if (btnMode === 'lr') {
-            if (bol) return <span className="add-btn" onMouseDown={add}><Plus /></span>;
-            return (
-                <div className="input-number-content-before"></div>
-            );
-        }
-        return undefined;*/
-    };
+                <Tooltip
+                    disabled={true}
+                    placement={'bottom-end'}
+                    {...disabledTooltipReduce}
+                >
+                    <span className="tb-btn-bottom" onClick={onClickBtn('reduce')}><Down/></span>
+                </Tooltip>
+            </div>
+        )
+    }
 
     /** 内容渲染 */
     const contentRender = () => {
@@ -309,8 +307,8 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                         formatter={formatter as any}
                         parser={parser as any}
                         prefixCls={$rcPrefixCls}
-                        upHandler={addonBeforeDom(true)}
-                        downHandler={addonAfterDom(true)}
+                        //upHandler={addonBeforeDom(true)}
+                        //downHandler={addonAfterDom(true)}
                         onChange={onChangeCom}
                         onFocus={onFocusCom}
                         onBlur={onBlurCom}
@@ -320,6 +318,7 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
                     {handPlaceholderLabel()}
                 </div>
                 {addonAfterDom()}
+                {handleInputNumberBtn()}
             </div>
         );
     };
@@ -352,6 +351,8 @@ export const InputNumber: FunctionComponent<InputNumberProps> = (props: InputNum
         if (disabledAdd) str += ` ${$prefixCls}-input-number-disabled-add`;
         if (disabledReduce) str += ` ${$prefixCls}-input-number-disabled-reduce`;
         if (error) str += ` ${$prefixCls}-input-number-error`;
+        if (addonAfter) str += ` ${$prefixCls}-input-number-after`;
+        if (addonBefore) str += ` ${$prefixCls}-input-number-before`;
         return str;
     };
 

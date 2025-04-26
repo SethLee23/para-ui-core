@@ -155,6 +155,16 @@ const apiData: RowsData = [
         default: 'false'
     },
     {
+        name: 'addonBefore',
+        desc: '前缀',
+        type: 'ReactNode'
+    },
+    {
+        name: 'addonAfter',
+        desc: '后缀',
+        type: 'ReactNode'
+    },
+    {
         name: 'onChange',
         desc: '改变输入框',
         type: '(value: number | null) => void'
