@@ -1,3 +1,9 @@
+## 🎉 para-ui/core@4.0.62 发布
+
+🎁【Feature】
+- 【国际化输入框-InputLang】增加长度限制参数
+- 【卡片-Card】修复外容器改变宽度，不重新计算
+
 ## 🎉 para-ui/core@4.0.61 发布
 
 🎁【Feature】

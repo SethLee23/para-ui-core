@@ -10,6 +10,9 @@ interface Props {
     dom: Element
     /** 回调 */
     cb: () => void
+    /* 不传都监听 */
+    resizeType?: 'width' | 'height';
+    timer?: number;
 }
 
 interface ConstDataProps {
@@ -41,12 +44,27 @@ const useResizeObserver = (props: Props) => {
         if (width === constData.current.width && height === constData.current.height) {
             return;
         }
+        let bol: boolean = true;
+        if (props.resizeType) {
+            if (props.resizeType === 'width' && width === constData.current.width) {
+                bol = false;
+            }
+            if (props.resizeType === 'height' && height === constData.current.height) {
+                bol = false;
+            }
+        }
+        if (!bol) return;
         constData.current.width = width;
         constData.current.height = height;
+        if(props.timer === 0) {
+            props.cb();
+            return;
+        }
         clearTimeout(constData.current.resizeLimit);
+        const timer = props.timer !== undefined ? props.timer : 100;
         constData.current.resizeLimit = setTimeout(() => {
             props.cb()
-        }, 100)
+        }, timer)
     }
 
     // 监听表格容器宽高发生变化

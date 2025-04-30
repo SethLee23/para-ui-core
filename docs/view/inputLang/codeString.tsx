@@ -32,6 +32,7 @@ return (
         labelTooltip={{tooltip: '帮助提示'}}
         placeholder={'请输入翻译内容'}
         placeholderKey={'请输入语种'}
+        limitLength={10}
     />
   </>
 );
