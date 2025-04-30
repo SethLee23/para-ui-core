@@ -91,6 +91,11 @@ const apiData: RowsData = [
         type: 'string'
     },
     {
+        name: 'limitLength',
+        desc: '长度限制',
+        type: 'number',
+    },
+    {
         name: 'defaultValue',
         desc: '默认值 不受控',
         type: '{[name: string]: string}'

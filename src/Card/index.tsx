@@ -8,6 +8,7 @@ import {$prefixCls} from '../GlobalContext/constant';
 import clsx from "clsx";
 import useFormatMessage from "../GlobalContext/useFormatMessage";
 import localeJson from "./lang";
+import useResizeObserver from "../Utils/Hooks/useResizeObserver";
 
 import './index.scss';
 
@@ -64,6 +65,8 @@ interface ConstDataProps {
     lineNumCom?: number;
     itemWidth?: any;
     loadingMore?: any;
+    /** 加载更多事件 */
+    onMore?: () => Promise<void> | void;
     pos?: {
         clientHeight?: number;
         scrollTop?: number;
@@ -91,21 +94,23 @@ export const Card: FunctionComponent<CardProps> = (props: CardProps) => {
     } = props;
     const intl = useFormatMessage('Card', localeJson);
     const [lineNumCom, setLineNumCom] = useState<number>();
-    //const [itemWidth, setItemWidth] = useState<string>('');
     const [loadingMore, setLoadingMore] = useState<boolean>(false);
     const constData = useRef<ConstDataProps>({});
     const refBox = useRef<HTMLDivElement>(null);
+    constData.current.onMore = onMore
+
+    useResizeObserver({
+        dom: refBox.current!,
+        cb: () => resize(),
+        timer: 0
+    });
 
     useEffect(() => {
-        window.removeEventListener('resize', resize);
-        refBox.current?.removeEventListener('scroll', scroll);
-        window.addEventListener('resize', resize);
         refBox.current?.addEventListener('scroll', scroll);
         return () => {
-            window.removeEventListener('resize', resize);
             refBox.current?.removeEventListener('scroll', scroll);
         }
-    }, [showMore, onMore])
+    }, [])
 
     useEffect(() => {
         resize();
@@ -115,13 +120,11 @@ export const Card: FunctionComponent<CardProps> = (props: CardProps) => {
         if (!refBox.current) return;
         const refBoxRect = refBox.current.getBoundingClientRect();
         const card: HTMLDivElement = refBox.current.querySelector('.card-list')!;
-        const cardRect = card.getBoundingClientRect();
         const cardItem: HTMLDivElement = refBox.current.querySelector('.card-list > .card-item')!;
         const cardItemRect = cardItem.getBoundingClientRect();
         const cardItemMarginRight = parseFloat(cardItem.style.marginRight);
-        const scrollWidth = refBoxRect.width - cardRect.width; // 滚动条宽度
-        const boxWidt = scrollWidth !== 0 ? refBoxRect.width - scrollWidth - 4 : refBoxRect.width;
-        let n = Math.floor((boxWidt + cardItemMarginRight) / (cardItemRect.width + cardItemMarginRight));
+        const scrollBol = refBox.current.scrollHeight > refBox.current.clientHeight;
+        let n = Math.floor((card.clientWidth + cardItemMarginRight) / (cardItemRect.width + cardItemMarginRight));
         if (props.width === undefined && props.lineNum) {
             if (typeof lineNum === "number") {
                 n = lineNum;
@@ -139,14 +142,12 @@ export const Card: FunctionComponent<CardProps> = (props: CardProps) => {
                     }
                 }
             }
-            //constData.current.itemWidth = (refBoxRect.width + cardItemMarginRight) / n - cardItemMarginRight;
             let rightTotal = (n - 1) * cardItemMarginRight;
-            if (scrollWidth) { // 出现滚动条，加4
+            if (scrollBol) { // 出现滚动条，加4
                 rightTotal = rightTotal + 4;
             }
             const right = rightTotal / n + 'px';
             constData.current.itemWidth = `calc(${1 / n * 100}% - ${right})`;
-            //setItemWidth(constData.current.itemWidth);
             const cardArr = refBox.current.querySelectorAll('.card-list > .card-item')!;
             cardArr.forEach((item: any) => {
                 item.style.width = constData.current.itemWidth
@@ -159,7 +160,7 @@ export const Card: FunctionComponent<CardProps> = (props: CardProps) => {
     }
 
     const scroll = () => {
-        if (!showMore || !refBox.current || !props.onMore || constData.current.loadingMore) return;
+        if (!showMore || !refBox.current || !constData.current.onMore || constData.current.loadingMore) return;
         if (refBox.current.scrollHeight - (refBox.current.clientHeight + refBox.current.scrollTop) < 1) {
             if (constData.current.pos?.clientHeight === refBox.current.clientHeight
                 && constData.current.pos?.scrollTop === refBox.current.scrollTop
@@ -182,7 +183,7 @@ export const Card: FunctionComponent<CardProps> = (props: CardProps) => {
         if (constData.current.loadingMore) return;
         constData.current.loadingMore = true;
         setLoadingMore(true);
-        await props.onMore!();
+        await constData.current.onMore!();
         setLoadingMore(false);
         constData.current.loadingMore = false;
     }
@@ -216,11 +217,23 @@ export const Card: FunctionComponent<CardProps> = (props: CardProps) => {
         if (lineNum === undefined) {
             styleCard.width = width;
         }
-        /*if (props.width === undefined && lineNum) {
-            styleCard.width = constData.current.itemWidth;
-        }*/
-        if (constData.current.lineNumCom && ((index + 1) % constData.current.lineNumCom) === 0) {
-            styleCard.marginRight = 0;
+        if (props.width) {
+            if (refBox.current) {
+                const card: HTMLDivElement = refBox.current!.querySelector('.card-list')!;
+                const cardWidth = card.clientWidth;
+                const cardItemMarginRight = parseFloat(marginRight);
+                const widthItem = parseFloat(props.width);
+                const widthTotal = constData.current.lineNumCom! * (widthItem + cardItemMarginRight) - cardItemMarginRight;
+                if (cardWidth - widthTotal <= widthItem) {
+                    if (constData.current.lineNumCom && ((index + 1) % constData.current.lineNumCom) === 0) {
+                        styleCard.marginRight = 0;
+                    }
+                }
+            }
+        } else {
+            if (constData.current.lineNumCom && ((index + 1) % constData.current.lineNumCom) === 0) {
+                styleCard.marginRight = 0;
+            }
         }
         return {...styleCard, ...item.style};
     }

@@ -4,7 +4,7 @@
  * @description 国际化输入框
  */
 import React, {FunctionComponent, useState, useEffect, ReactNode, useMemo, useRef} from 'react';
-import TextField from '../TextField';
+import TextField, {TextFieldProps} from '../TextField';
 import HelperText, {HelperTextDetailProps} from '../HelperText';
 import MultiBox from '../MultiBox';
 import AutoTips from '../AutoTips';
@@ -14,8 +14,8 @@ import Internet from '@para-ui/icons/Internet';
 import {ArrayToObject, GetLanguage} from '@paraview/lib';
 import {$prefixCls} from '../GlobalContext/constant';
 import {TooltipProps} from '../Tooltip';
-import './index.scss';
 import useGlobalProps from "../Hooks/useGlobalProps";
+import './index.scss';
 
 interface valueProps {
     [name: string]: string;
@@ -52,6 +52,8 @@ export interface InputLangProps extends HelperTextDetailProps {
     defaultValue?: string | valueProps;
     /** 值 */
     value?: string | valueProps;
+    /** 长度限制 */
+    limitLength?: number;
     /** 改变值 */
     onChange?: (val: string | valueProps) => void;
     /** 语言列表 */
@@ -110,6 +112,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
         value,
         onChange,
         langList = ['zh', 'en'],
+        limitLength,
         disabled = false,
         disabledTooltip,
         defaultLang,
@@ -363,6 +366,12 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
         return arr;
     };
 
+    const valueOtherProps = (index: number, val: string) => {
+        const obj: TextFieldProps = {};
+        if (limitLength) obj.limitLength = limitLength;
+        return obj;
+    }
+
     /** 弹窗列表内容 */
     const langListPopoverContent = () => {
         return (
@@ -376,6 +385,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                     fetchSuggestionsKey={fetchSuggestionsKey}
                     placeholderKey={placeholderKey}
                     placeholderValue={placeholderValue || placeholder}
+                    valueOtherProps={valueOtherProps}
                 />
             </div>
         );
@@ -425,6 +435,7 @@ export const InputLang: FunctionComponent<InputLangProps> = (props: InputLangPro
                     rightIcon={RightIcon}
                     addonBefore={AddonBeforeMemo()}
                     hideErrorDom={true}
+                    limitLength={limitLength}
                     onClickIcon={clickRight}
                     onChange={changeValue}
                 />

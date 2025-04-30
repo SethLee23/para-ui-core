@@ -174,27 +174,31 @@ const lineNum = [
 
 const onMore = async () => {
     await Delay(2000);
-    const listD = [...list, ...[
-        {
-            render: <div style={{padding: '10px'}}>卡片卡片卡片</div>
-        },
-        {
-            render: <div style={{padding: '10px'}}>卡片卡片卡片卡片卡片</div>
-        },
-        {
-            render: <div style={{padding: '10px'}}>卡片卡片卡片卡片卡片卡片卡片卡片卡片</div>
-        },
-        {
-            render: <div style={{padding: '10px'}}>卡片</div>
-        },
-        {
-            render: <div style={{padding: '10px'}}>卡片卡片卡片卡片</div>
-        },
-        {
-            render: <div style={{padding: '10px'}}>卡片卡片卡片卡片卡片卡片卡片</div>
-        }
-    ]]
-    setList(listD);
+    setList((pre)=>{
+        return [
+            ...pre,
+            ...[
+                {
+                    render: <div style={{padding: '10px'}}>卡片卡片卡片</div>
+                },
+                {
+                    render: <div style={{padding: '10px'}}>卡片卡片卡片卡片卡片</div>
+                },
+                {
+                    render: <div style={{padding: '10px'}}>卡片卡片卡片卡片卡片卡片卡片卡片卡片</div>
+                },
+                {
+                    render: <div style={{padding: '10px'}}>卡片</div>
+                },
+                {
+                    render: <div style={{padding: '10px'}}>卡片卡片卡片卡片</div>
+                },
+                {
+                    render: <div style={{padding: '10px'}}>卡片卡片卡片卡片卡片卡片卡片</div>
+                }
+            ]
+        ]
+    });
 };
 
 return (
