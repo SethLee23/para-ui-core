@@ -121,7 +121,17 @@ const apiData: RowsData = [
         desc: '筛选器弹出框样式',
         type: 'string'
     },
-
+    {
+        name: 'operationButtons',
+        desc: '自定义操作按钮配置',
+        type: 'IOperationButton[]'
+    },
+    {
+        name: 'keepLastItem',
+        desc: '保留最后一项不允许删除',
+        type: 'boolean',
+        default: 'true'
+    },
 ];
 export const apiDataProps: RowsData = [
     {
@@ -175,4 +185,57 @@ export const apiDataProps: RowsData = [
         type: 'TextFieldProps | SelectProps | SwitchProps | InputNumberProps | InputLangProps | ComboSelectProps | DatePickerProps'
     }
 ]
+
+export const apiDataOperationButtons: RowsData = [
+    {
+        name: 'key',
+        desc: '按钮唯一标识',
+        type: 'string',
+        required: true
+    },
+    {
+        name: 'icon',
+        desc: '按钮图标',
+        type: 'ReactNode',
+        required: true
+    },
+    {
+        name: 'text',
+        desc: '按钮文本',
+        type: 'string'
+    },
+    {
+        name: 'disabled',
+        desc: '按钮是否禁用',
+        type: 'boolean | ((rowIndex: number, item: IValueList, valueList: IValueList[]) => boolean)'
+    },
+    {
+        name: 'onClick',
+        desc: '按钮点击事件',
+        type: '(rowIndex: number, item: IValueList, valueList: IValueList[]) => void',
+        required: true
+    },
+    {
+        name: 'render',
+        desc: '自定义渲染按钮',
+        type: '(rowIndex: number, item: IValueList, valueList: IValueList[]) => ReactNode'
+    },
+    {
+        name: 'className',
+        desc: '按钮样式类名',
+        type: 'string'
+    },
+    {
+        name: 'tooltip',
+        desc: '按钮提示信息',
+        type: 'TooltipProps'
+    },
+    {
+        name: 'order',
+        desc: '按钮排序，0: 删除按钮之前，1: 删除按钮与排序按钮之间，2: 排序按钮之后，3或其他: 最后位置',
+        type: 'number',
+        default: '3'
+    }
+];
+
 export default apiData;

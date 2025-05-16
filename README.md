@@ -1,4 +1,7 @@
-## 🎉 para-ui/core@4.0.62 发布
+## 🎉 para-ui/core@4.0.63 发布
+
+🎁【Feature】
+- 【动态多值框-DynamicMultiBox】新增自定义操作按钮支持
 
 🎁【Feature】
 - 【国际化输入框-InputLang】增加长度限制参数

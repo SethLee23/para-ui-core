@@ -62,6 +62,33 @@ export type IConfig = {
     | DatePickerProps
     );
 
+/** 操作按钮配置项 */
+export interface IOperationButton {
+    /** 按钮标识 */
+    key: string;
+    /** 按钮图标 */
+    icon?: ReactNode;
+    /** 按钮文本 */
+    text?: string;
+    /** 是否禁用 */
+    disabled?: boolean | ((rowIndex: number, item: IValueList, valueList: IValueList[]) => boolean);
+    /** 点击事件 */
+    onClick: (rowIndex: number, item: IValueList, valueList: IValueList[]) => void;
+    /** 自定义渲染 */
+    render?: (rowIndex: number, item: IValueList, valueList: IValueList[]) => ReactNode;
+    /** 样式 */
+    className?: string;
+    /** 提示 */
+    tooltip?: TooltipProps;
+    /** 排序位置: 
+     * 0 - 插入到删除按钮之前
+     * 1 - 插入到删除按钮之后，排序按钮之前（如果有排序按钮）
+     * 2 - 插入到排序按钮之后（如果有排序按钮），否则删除按钮之后
+     * 3+ - 默认放在最后
+     */
+    order?: number;
+}
+
 /** value集合*/
 export interface IValueList {
     /** 每行value值集合， name映射configItem中的name*/
@@ -203,4 +230,8 @@ export interface IMultiValueProps {
      * 是否保持最后一条
      * */
     keepLastItem?: boolean;
+    /**
+     * 自定义操作按钮，支持每行配置多个操作按钮
+     */
+    operationButtons?: IOperationButton[];
 }
