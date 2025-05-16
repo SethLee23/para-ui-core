@@ -414,10 +414,10 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
     const getOperatorColumnClass = (showDeleteIcon: boolean, isAllHideDelBol: boolean, rowIndex: number, item: IValueList, isHeader: boolean = false) => {
         // 是否只有一行且是第一行
         const isSingleRow = valueList.length === 1 && rowIndex === 0;
+        let buttonCount = 0;
         
         if (isHeader || !isSingleRow) {
             // 头部或多行情况下，按照最大可能按钮数量计算
-            let buttonCount = 0;
             
             // 只要启用了删除功能（无论是否当前行可见），都计入按钮数量
             if (keepLastItem ? valueList.length > 1 : true) {
@@ -430,27 +430,9 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
             }
             
             // 计算自定义操作按钮数量 - 始终计算所有可能的按钮
-            if (operationButtons && operationButtons.length > 0) {
-                buttonCount += operationButtons.length;
-            }
-            
-            // 根据按钮数量返回对应的类名
-            switch (buttonCount) {
-                case 0:
-                case 1:
-                    return 'operator-column-40';
-                case 2:
-                    return 'operator-column-80';
-                case 3:
-                    return 'operator-column-120';
-                case 4:
-                    return 'operator-column-160';
-                default:
-                    return 'operator-column-200';
-            }
+            buttonCount += operationButtons?.length || 0;
         } else {
             // 只有一行时，计算实际可见的按钮数量
-            let buttonCount = 0;
             
             // 删除按钮是否可见
             if (showDeleteIcon && !deleteDisable.includes(item?.[rowKey] || '' as string)) {
@@ -463,27 +445,29 @@ const DynamicMultiBox: FunctionComponent<IMultiValueProps> = (props: IMultiValue
             }
             
             // 计算实际可见的自定义操作按钮数量
-            if (operationButtons && operationButtons.length > 0) {
-                operationButtons.forEach(button => {
-                    // 非禁用的按钮才计数（禁用的仍然显示，所以也计数）
-                    buttonCount++;
-                });
-            }
-            
-            // 根据按钮数量返回对应的类名
-            switch (buttonCount) {
-                case 0:
-                case 1:
-                    return 'operator-column-40';
-                case 2:
-                    return 'operator-column-80';
-                case 3:
-                    return 'operator-column-120';
-                case 4:
-                    return 'operator-column-160';
-                default:
-                    return 'operator-column-200';
-            }
+            buttonCount += operationButtons?.length || 0;
+        }
+        
+        // 根据按钮数量返回对应的类名
+        return getColumnClassByCount(buttonCount);
+    };
+    
+    /**
+     * 根据按钮数量获取对应的CSS类名
+     */
+    const getColumnClassByCount = (count: number): string => {
+        switch (count) {
+            case 0:
+            case 1:
+                return 'operator-column-40';
+            case 2:
+                return 'operator-column-80';
+            case 3:
+                return 'operator-column-120';
+            case 4:
+                return 'operator-column-160';
+            default:
+                return 'operator-column-200';
         }
     };
 
