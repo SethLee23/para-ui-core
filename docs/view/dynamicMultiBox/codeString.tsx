@@ -294,3 +294,106 @@ import {IConfig, IErrors, IValueList} from "@para-ui/core/DynamicMultiBox/interf
     //     }
     //   }
 `;
+
+export const basicDynamicMultiBoxWithButtons = `
+import DynamicMultiBox from '@para-ui/core/DynamicMultiBox';
+import {IConfig, IErrors, IValueList} from "@para-ui/core/DynamicMultiBox/interface";
+import Edit from '@para-ui/icons/Edit';
+import ViewF from '@para-ui/icons/ViewF';
+import DownloadFile from '@para-ui/icons/DownloadFile';
+
+const selectList = [
+    {label: '编码', value: 'code'},
+    {label: '备注', value: 'remark'},
+    {label: '中文', value: 'chinese'},
+    {label: '英文', value: 'english'},
+    {label: '名字', value: 'username'},
+    {label: '年龄', value: 'age'},
+    {label: '电话', value: 'phone'},
+    {label: '邮箱', value: 'email'}
+];
+
+const [valueArr, setValueArr] = useState<IValueList[]>([
+    { id: '1', iamProperty: 'code', tableProperty: 'code' },
+    { id: '2', iamProperty: 'remark', tableProperty: 'remark' },
+    { id: '3', iamProperty: 'chinese', tableProperty: 'chinese' },
+    { id: '4', iamProperty: 'english', tableProperty: 'english' }
+]);
+
+const [config, setConfig] = useState<IConfig[]>([
+    {
+        name: 'iamProperty', 
+        inputType: 'Select', 
+        isFixed: true, 
+        label: 'IAM系统内属性', 
+        list: selectList
+    },
+    {
+        name: 'tableProperty', 
+        inputType: 'Select', 
+        isFixed: true, 
+        label: '上传表格属性', 
+        list: selectList
+    }
+]);
+
+const onChange = (valueList: IValueList[]) => {
+    setValueArr(valueList);
+};
+
+const onAdd = (valueList: IValueList[]) => {
+    setValueArr(valueList);
+};
+
+const onDelete = (valueList: IValueList[]) => {
+    setValueArr(valueList);
+};
+
+return (
+    <DynamicMultiBox
+        config={config}
+        valueList={valueArr}
+        onChange={onChange}
+        onAdd={onAdd}
+        onDelete={onDelete}
+        isSort={true}
+        deleteDisable={['1']}
+        operationButtons={[
+            {
+                key: 'edit',
+                icon: <Edit />,
+                onClick: (rowIndex, item, valueList) => {
+                    // 处理编辑点击
+                    console.log('编辑第' + (rowIndex + 1) + '行');
+                },
+                tooltip: {
+                    title: '编辑'
+                },
+                order: 0 // 放在删除按钮之前
+            },
+            {
+                key: 'view',
+                icon: <ViewF />,
+                onClick: (rowIndex, item, valueList) => {
+                    // 处理查看点击
+                    console.log('查看第' + (rowIndex + 1) + '行');
+                },
+                order: 1 // 放在删除按钮和排序按钮之间
+            },
+            {
+                key: 'download',
+                icon: <DownloadFile />,
+                onClick: (rowIndex, item, valueList) => {
+                    // 处理下载点击
+                    console.log('下载第' + (rowIndex + 1) + '行');
+                },
+                disabled: (rowIndex) => rowIndex === 0, // 第一行禁用下载按钮
+                tooltip: {
+                    title: '下载'
+                },
+                order: 2 // 放在排序按钮之后
+            }
+        ]}
+    />
+);
+`;
