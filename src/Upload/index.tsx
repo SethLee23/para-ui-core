@@ -232,6 +232,7 @@ const InternalUpload: FunctionComponent<UploadProps> = (props: UploadProps) => {
                 onPreview={onPreview}
                 showPreviewIcon={showPreviewIcon}
                 previewIcon={previewIcon}
+                disabled={props.disabled}
             />
         );
 

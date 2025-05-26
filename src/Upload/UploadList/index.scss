@@ -198,7 +198,7 @@
         transform: translate(-50%, -50%);
         opacity: 0;
         line-height: 0;
-        cursor: pointer;
+        // cursor: pointer;
         transition: .3s;
 
         svg {
@@ -209,6 +209,13 @@
               background-color: $NA6;
               border-radius: 2px;
           }
+        }
+
+        
+      }
+      .upload-list-actions-delete-disabled {
+        svg {
+          color: $NT3;
         }
       }
 

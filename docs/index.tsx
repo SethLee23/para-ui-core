@@ -15,7 +15,7 @@ import Debugger from '@paraview/lib/debugger'; /* @dynamic end */
 
 
 /* @dynamic version */
-window.ParaWeb = {name:'@para-ui/core',version: '4.0.60', env: 'dev', buildTime: '2025/4/26 14:01:53'}
+window.ParaWeb = {name:'@para-ui/core',version: '4.0.63', env: 'dev', buildTime: '2025/5/26 16:22:42'}
 /* @dynamic end */
 
 const init = async (debug: Array<string> = []) => {
