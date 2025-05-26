@@ -1,3 +1,8 @@
+## 🎉 para-ui/core@4.0.64 发布
+
+🔧【Bugfix】
+- 【上传-Upload】修复上传时可以操作删除操作
+
 ## 🎉 para-ui/core@4.0.63 发布
 
 🎁【Feature】

@@ -226,4 +226,6 @@ export interface UploadListProps<T = any> {
     operateBtnProps?: (file: UploadFile, actions: IActions) => OperateBtnListProps;
      /**点击文件链接或预览图标时的回调, 返回值为false时，阻止组件默认的预览*/
      onPreview?: (file: UploadFile<T>, event?: React.MouseEvent) => Promise<Boolean | void>;
+     /**是否禁用*/
+     disabled?: boolean;
 }

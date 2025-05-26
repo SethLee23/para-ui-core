@@ -3,8 +3,6 @@ import clsx from 'clsx';
 import DeleteIcon from '@para-ui/icons/Delete';
 import DocumentIcon from "@para-ui/icons/Document";
 import PhotoIcon from '@para-ui/icons/Photo';
-import Microsoft from '@para-ui/icons/Microsoft';
-import BlacklistAudit from '@para-ui/icons/BlacklistAudit';
 import Delete from '@para-ui/icons/Delete';
 import PreviewOpen from "@para-ui/icons/PreviewOpen";
 import WarningCircleIcon from '@para-ui/icons/WarningCircle';
@@ -15,6 +13,7 @@ import Image from '../../Image';
 import OperateBtn, { OperateBtnListProps } from '../../OperateBtn';
 import { $prefixCls } from '../../GlobalContext/constant';
 import { isImageUrl } from '../util';
+import Button from '../../Button';
 import './index.scss';
 
 const FileIcon = (props: {className: string}) => {
@@ -64,7 +63,8 @@ export const UploadList: FunctionComponent<UploadListProps> = (props: UploadList
         readonly,
         operateBtnProps,
         actionRender,
-        onPreview
+        onPreview,
+        disabled
     } = props;
 
     const [uploadList, setUploadList] = useState<UploadFile[]>([]);
@@ -113,7 +113,7 @@ export const UploadList: FunctionComponent<UploadListProps> = (props: UploadList
         const list: OperateBtnListProps[] = [];
 
         if (isImageUrl(file) && !isError(file) && showPreviewIcon) list.push({ icon: previewIcon || <PreviewOpen />, key: 'view' });
-        if (showRemoveIcon && !readonly && !file.isDefault) list.push({ icon: removeIcon || <Delete />, key: 'delete' });
+        if (showRemoveIcon && !readonly && !file.isDefault) list.push({ icon: removeIcon || <Delete />, key: 'delete', disabled, className: disabled ? 'upload-list-actions-delete-disabled' : '' });
 
         if(!list.length) return null;
 
@@ -150,9 +150,9 @@ export const UploadList: FunctionComponent<UploadListProps> = (props: UploadList
             !readonly && !file.isDefault && (
                 <div className={'upload-list-actions'}>
                     {showRemoveIcon && (
-                        <span onClick={(evt: React.MouseEvent) => handleRemove(file, evt)}>
+                        <Button.IconButton variant="text" onClick={(evt: React.MouseEvent) => handleRemove(file, evt)} disabled={disabled} >
                             {removeIcon || <DeleteIcon />}
-                        </span>
+                        </Button.IconButton>
                     )}
                 </div>
             )

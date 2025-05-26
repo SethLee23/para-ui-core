@@ -302,6 +302,7 @@ const ImageUpload: FunctionComponent<ImageUploadProps> = (props: ImageUploadProp
                 onPreview={onPreview}
                 actionRender={actionRender}
                 operateBtnProps={operateBtnProps}
+                disabled={props.disabled}
             />
         );
 
