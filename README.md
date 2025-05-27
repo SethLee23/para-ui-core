@@ -1,3 +1,8 @@
+## 🎉 para-ui/core@4.0.65 发布
+
+🔧【Bugfix】
+- 【上传-Upload】修复图标对齐
+
 ## 🎉 para-ui/core@4.0.64 发布
 
 🔧【Bugfix】

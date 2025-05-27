@@ -90,6 +90,8 @@
       .upload-list-actions {
         margin-left: auto;
         margin-right: 10px;
+        display: flex;
+        align-items: center;
 
         & > span {
           display: flex;

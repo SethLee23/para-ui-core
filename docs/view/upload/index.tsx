@@ -312,7 +312,7 @@ const ParaUpload: FunctionComponent = () => {
             <CodeBox code={uploadResult}
                      components={{Upload,Button,Message,ImageUpload,Dragger, EditOutline, BlacklistAudit, Delete}}
                      title={'上传结果'}
-                     description={`①  成功:  显示对应图标、文件名、删除按钮②  失败:  显示赌赢图标、文件名 ( 红色高亮 )  +  后台返回错误提示, hover后显示 `}>
+                     description={`①  成功:  显示对应图标、文件名、删除按钮②  失败:  显示对应图标、文件名 ( 红色高亮 )  +  后台返回错误提示, hover后显示 `}>
                 <>
                     <h3>Upload</h3>
                     <br/>
