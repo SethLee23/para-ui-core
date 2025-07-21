@@ -97,7 +97,7 @@ function ItemHolder(props: ItemHolderProps) {
                     labelWrap={labelWrap}
                     labelAlign={labelAlign}
                     colon={colon}
-                    labelProps={{ ...labelProps, required }}
+                    labelProps={{ required, ...labelProps }}
                     hideLabel={hideLabel}
                     layout={formItemLayout}
                 />

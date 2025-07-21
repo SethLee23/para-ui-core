@@ -1,3 +1,8 @@
+## 🎉 para-ui/core@4.0.66 发布
+
+🔧【Bugfix】
+- 【表单-FieldForm】修复labelProps的required属性无效问题
+
 ## 🎉 para-ui/core@4.0.65 发布
 
 🔧【Bugfix】
