@@ -235,6 +235,8 @@ export interface SelectorMainProps {
     groupType?: SelectorListTypeItem[];
     /** 分组作用域 默认search */
     groupRange?: 'search' | 'list' | 'searchList';
+    /** 内容头部，搜索框和数据区之间的插槽 */
+    mainHeader?: ReactNode;
     /** 面包屑 */
     breadcrumbs?: boolean;
     /** 面包屑中间符号 */
@@ -383,6 +385,8 @@ export interface SelectorProps extends HelperTextDetailProps {
     groupType?: SelectorListTypeItem[];
     /** 分组作用域 默认search */
     groupRange?: 'search' | 'list' | 'searchList';
+    /** 内容头部，搜索框和数据区之间的插槽 */
+    mainHeader?: ReactNode;
     /** 面包屑 */
     breadcrumbs?: boolean;
     /** 面包屑中间符号 */

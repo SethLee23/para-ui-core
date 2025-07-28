@@ -79,6 +79,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
         error = false,
         hideErrorDom= true,
         helperText = '',
+        mainHeader
     } = useGlobalProps<SelectorProps>(props, 'Selector');
     const intl = useFormatMessage('Selector', localeJson);
     const fieldConfigHand: SelectorFieldConfigProps = handFieldConfig(props.fieldConfig, rowKey); // 字段配置,对应数据字段
@@ -932,6 +933,7 @@ const Selector: FunctionComponent<SelectorProps> = (props: SelectorProps) => {
                     breadcrumbsSeparator={breadcrumbsSeparator}
                     breadcrumbsList={handBreadcrumbsList()}
                     emptyProps={emptyProps}
+                    mainHeader={mainHeader}
                     onLevel={onLevelCom}
                     onSelect={onSelectCom}
                     onLoad={onLoadCom}
