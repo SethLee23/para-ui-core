@@ -1,3 +1,8 @@
+## 🎉 para-ui/core@4.0.67 发布
+
+🎁【Feature】
+- 【选择器-Selector】新增内容区头部插槽自定义渲染
+
 ## 🎉 para-ui/core@4.0.66 发布
 
 🔧【Bugfix】

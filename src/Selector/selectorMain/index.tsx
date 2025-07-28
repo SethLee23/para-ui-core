@@ -433,6 +433,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         searchLoading,
         searchList,
         loading,
+        mainHeader,
         breadcrumbs,
         breadcrumbsSeparator = '-',
         breadcrumbsList = [],
@@ -631,6 +632,7 @@ const SelectorMain: FunctionComponent<SelectorMainProps> = (props: SelectorMainP
         >
             {/* 搜索 */}
             {handSearchDom()}
+            {mainHeader && <div className="selector-main-header">{mainHeader}</div>}
             <div className="selector-main-box">
                 {/* 正常渲染列表 */}
                 {handListDom()}
