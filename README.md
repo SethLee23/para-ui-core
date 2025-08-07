@@ -1,3 +1,8 @@
+## 🎉 para-ui/core@4.0.68 发布
+
+🔧【Bugfix】
+- 【树形控件-Tree】修复半选框在禁用态下样式异常的问题
+
 ## 🎉 para-ui/core@4.0.67 发布
 
 🎁【Feature】
