@@ -213,9 +213,15 @@
       content: ' ';
     }
 
-    &.#{$checkbox-prefix-cls}-disabled .#{$checkbox-inner-prefix-cls}::after {
-      background-color: rgba(0, 0, 0, 0.25);
-      border-color: rgba(0, 0, 0, 0.25);
+    &.#{$checkbox-prefix-cls}-disabled .#{$checkbox-inner-prefix-cls} {
+      background-color: $NA1;
+      border: none !important;
+
+      &::after {
+        border-color: #fff !important;
+        border-collapse: separate;
+        animation-name: none;
+      }
     }
   }
 
