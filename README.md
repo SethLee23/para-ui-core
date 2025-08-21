@@ -1,4 +1,4 @@
-## 🎉 para-ui/core@4.0.68 发布
+## 🎉 para-ui/core@4.0.69 发布
 
 🔧【Bugfix】
 - 【选择器-Selector】禁用不控制下级按钮
