@@ -55,7 +55,7 @@ const SelectorNode: FunctionComponent<SelectorNodeProps> = (props: SelectorNodeP
     /** 点击下级 */
     const onLevelBtn = (e: React.MouseEvent<HTMLSpanElement>) => {
         e.stopPropagation();
-        if (disabled || disabledChild) return;
+        if (disabledChild) return;
         onLevel && onLevel();
     };
 

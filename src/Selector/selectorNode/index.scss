@@ -250,10 +250,7 @@
 
     // 分支 / 叶子 公用
     & > .selector-node-right {
-      & > .lower-child {
-        cursor: not-allowed;
-        color: $NT3;
-      }
+
     }
   }
 
