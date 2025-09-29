@@ -4,6 +4,7 @@
  * @description api
  */
 import {RowsData} from '../../components/apiTable';
+import { HeadDataProps } from '../../../src/Table/interface';
 
 const apiData: RowsData = [
     {
@@ -387,6 +388,11 @@ const apiData: RowsData = [
         name: 'onDragRow',
         desc: '拖动行事件排序事件',
         type: '(list: any[], evt: any) => Promise<boolean | void> | (boolean | void)'
+    },
+    {
+        name: 'columnsInfoEvent',
+        desc: '表格列信息事件',
+        type: '(columnsInfo: HeadDataProps[]) => void'
     },
 ];
 

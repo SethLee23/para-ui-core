@@ -320,6 +320,10 @@ export interface TableProps extends TableHeadBodyPublicProps {
      * 返回true,组件内部不设置
      * */
     onDragRow?: (list: any[], evt: any) => Promise<boolean | void> | (boolean | void);
+    /**
+     * 表格列信息事件
+     * */
+    columnsInfoEvent?: (columnsInfo: HeadDataProps[]) => void;
 
     [key: string]: any;
 }

@@ -169,7 +169,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         refreshInside = props.url ? true : false,
         checkCount = props.check ? true : false,
         onDragRow,
-        virtual = false
+        virtual = false,
+        columnsInfoEvent
     } = props;
     const intl = useFormatMessage('Table', localeJson);
     const dayNum: number = props.expirationTime ? (props.expirationTime === 0 ? 100000000 : props.expirationTime) : 7; // 过期天数
@@ -676,6 +677,11 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         }
     };
 
+    const columnsInfoEventCom = (arr: HeadDataProps[]) => {
+        if (!columnsInfoEvent) return;
+        columnsInfoEvent(arr);
+    }
+
     /**
      * 初始化设置表头
      * @param arr {(HeadDataProps | HeadDataReqProps)[]} 表头数据
@@ -707,6 +713,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         handSerial(headShowArr); // 处理序号
         handHeadDataCom(headShowArr); // 处理显示列宽度
         setHeadDataCom(headShowArr); // 表格当前显示列 集合本地数据
+        columnsInfoEventCom(headShowArr);
         setShowHeadList(headArr); // 显示列下拉值 所有头部的配置
         setHeadDataConfig({...constData.current.headDataConfig});
         constData.current.headDataJson = json;
@@ -1141,6 +1148,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
     const changeSelectHead = (arr: HeadDataProps[], item: any, isRest?: boolean) => {
         handHeadDataCom(arr);
         setHeadDataCom(arr);
+        columnsInfoEventCom(arr);
         const obj: SetLocalStorageProps = {
             setFixed: true,
             headArr: arr

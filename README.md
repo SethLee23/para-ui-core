@@ -1,3 +1,8 @@
+## 🎉 para-ui/core@4.0.70 发布
+
+🔧【Feature】
+- 【表格-Table】新增表格列信息事件
+
 ## 🎉 para-ui/core@4.0.69 发布
 
 🔧【Bugfix】
