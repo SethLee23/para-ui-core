@@ -38,7 +38,7 @@ export interface FilterEnumsProps {
 }
 
 /** 渲染数据参数 */
-export interface HeadDataProps {
+export interface HeadDataProps<T = any> {
     /** 样式class */
     className?: string;
     /** 数据属性 */
@@ -50,9 +50,9 @@ export interface HeadDataProps {
     /** 是否排序 */
     sort?: boolean;
     /** 渲染函数 (跟表格tableCell参数互斥) */
-    render?: (row: any, head?: any, val?: any, index?: number, rowIndex?: number) => ReactNode;
+    render?: (row: T, head?: any, val?: any, index?: number, rowIndex?: number) => ReactNode;
     /** 渲染操作列按钮 */
-    operateBtnRender?: (row: any, rowIndex: number) => OperateBtnProps;
+    operateBtnRender?: (row: T, rowIndex: number) => OperateBtnProps;
     /** 对齐方式 */
     align?: any;
     /** 是否过滤 */
@@ -171,7 +171,7 @@ export interface TableHeadBodyPublicProps {
 }
 
 /** 表格参数 */
-export interface TableProps extends TableHeadBodyPublicProps {
+export interface TableProps<T = any> extends TableHeadBodyPublicProps {
     /** 样式class */
     className?: string;
     /** style */
@@ -215,23 +215,23 @@ export interface TableProps extends TableHeadBodyPublicProps {
     /** 自适应分页,根据外容器大小,改变分页模式 */
     autoPagination?: boolean;
     /** 渲染表格一行数据 (跟表格头部head里面的render参数互斥) */
-    tableCell?: (row: any, params: any) => ReactNode;
+    tableCell?: (row: T, params: any) => ReactNode;
     /** 请求回调参数 requestCallback(data, cb) cb(data) 需要回调数据回来 */
     requestCallback?: (data: any, cb: (data: any) => void) => void;
     /** 默认复选框选中值 */
-    checkDefaultValue?: any[];
+    checkDefaultValue?: T[];
     /** 显示已选条数 */
     checkCount?: boolean;
     /** 设置复选框选中值 */
-    setCheck?: (arr: any, data: any) => void;
+    setCheck?: (arr: T[], data: T) => void;
     /** 默认单选选中值 */
     radioDefaultValue?: string | number;
     /** 设置单选框选中值 */
-    setRadio?: (val: any, data: any) => void;
+    setRadio?: (val: string | number, data: T) => void;
     /** 多选记住分页数据 */
     checkRememberPage?: boolean;
     /** 选择框禁用 */
-    disabledArr?: Array<string | number>;
+    disabledArr?: Array<keyof T>;
     /** 选择框禁用时的状态 true 选中, false不选中, null 不显示 */
     disabledArrStatus?: {
         [name: string]: true | false | null;
@@ -281,19 +281,19 @@ export interface TableProps extends TableHeadBodyPublicProps {
     /** 处理请求参数 */
     paramsCallback?: (data: any, cb: (handObj: ReqProps) => void) => void;
     /** 用来格式化内容 */
-    formatter?: (row: any, item: any, val: any, index: number, rowIndex: number) => ReactNode;
+    formatter?: (row: T, item: any, val: any, index: number, rowIndex: number) => ReactNode;
     /** 行class mapping */
     rowClassMapping?: {
         [name: string]: string;
     };
     /** 展开事件 */
-    onExpand?: (row: any, status: ExpandableStatus) => void;
+    onExpand?: (row: T, status: ExpandableStatus) => void;
     /** 点击加载更多 */
     onClickMore?: () => void;
     /** 点击行 */
-    onClickRow?: (row: any, e: any) => void;
+    onClickRow?: (row: T, e: any) => void;
     /** 勾选列事件 a当前显示列 b当前点击项数据 */
-    onClickColumns?: (a: any[], b?: any) => void;
+    onClickColumns?: (a: HeadDataProps[], b?: any) => void;
     /**
      * 本地搜索过滤事件回调 true符合条件,false过滤数据
      * item当前行数据
@@ -301,7 +301,7 @@ export interface TableProps extends TableHeadBodyPublicProps {
      *  search: 查询条件
      *  filter: 过滤条件
      */
-    filterSearchCallback?: (item: any, condition: { search?: any; filter?: any }) => boolean;
+    filterSearchCallback?: (item: T, condition: { search?: any; filter?: any }) => boolean;
     /** 下拉框弹窗内容 */
     getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
     /** 排序（注：只试用与本地数据）
@@ -319,7 +319,7 @@ export interface TableProps extends TableHeadBodyPublicProps {
      * evt: 拖拽信息，可拿到拖拽前后的数据对比
      * 返回true,组件内部不设置
      * */
-    onDragRow?: (list: any[], evt: any) => Promise<boolean | void> | (boolean | void);
+    onDragRow?: (list: T[], evt: any) => Promise<boolean | void> | (boolean | void);
     /**
      * 表格列信息事件
      * */
