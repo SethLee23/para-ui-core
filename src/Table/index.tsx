@@ -412,7 +412,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         if (disabledArr) {
             const json: Anyjson = {};
             for (let i = 0, l = disabledArr.length; i < l; i++) {
-                const item = disabledArr[i];
+                const item = disabledArr[i] as string;
                 json[item] = true;
             }
             setDisabledJson(json);
