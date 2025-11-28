@@ -155,6 +155,9 @@ export default function generateRangePicker<DateType>(generateConfig: GenerateCo
                     //关闭时隔离dom污染
                     isolationPopupPollution(open, uuidRef);
                 }
+                if(!open) {
+                    innerRef.current?.blur()
+                }
             };
 
             const renderPicker = () => {
