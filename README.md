@@ -1,3 +1,9 @@
+## 🎉 para-ui/core@4.0.72 发布
+
+🔧【Bugfix】
+
+-   【时间选择器-RangePicker】修复选中后再次展开错位，hover 后恢复原位置
+
 ## 🎉 para-ui/core@4.0.71 发布
 
 🔧【Feature】
