@@ -182,14 +182,14 @@ export const UploadList: FunctionComponent<UploadListProps> = (props: UploadList
                     {file.name}
                 </a>
             ) : (
-                <div
+                <span
                     key="view"
                     className={listItemNameClass}
                     onClick={e => onPreview?.(file, e)}
                     title={file.name}
                 >
                     {file.name}
-                </div>
+                </span>
             );
 
         const listItem = (
