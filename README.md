@@ -1,3 +1,9 @@
+## 🎉 para-ui/core@4.0.74 发布
+
+🔧【Feature】
+
+-   【动态多值框-DynamicMultiBox】调整新增的国际化文案
+
 ## 🎉 para-ui/core@4.0.73 发布
 
 🔧【Bugfix】
