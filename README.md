@@ -1,3 +1,9 @@
+## 🎉 para-ui/core@4.0.73 发布
+
+🔧【Bugfix】
+
+-   【上传-Upload】上传文件名称较长时无截断省略号问题修复
+
 ## 🎉 para-ui/core@4.0.72 发布
 
 🔧【Bugfix】
