@@ -1,3 +1,9 @@
+## 🎉 para-ui/core@4.0.75 发布
+
+🔧【Bugfix】
+
+-   【树形控件-Tree】更改handleTreeNodeMEnter事件中判断 className 的逻辑，避免因 className 类型变化导致的错误
+
 ## 🎉 para-ui/core@4.0.74 发布
 
 🔧【Feature】
