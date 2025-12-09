@@ -181,7 +181,7 @@ const Tree: FunctionComponent<TreeProps> = React.forwardRef<RcTree, TreeProps>((
     //tree node mouse enter
     const handleTreeNodeMEnter = (evt: React.MouseEvent<HTMLDivElement>) => {
         const spanClass = `${$prefixCls}-tree-title-wrapper`
-        if((evt.target as HTMLElement)?.className.indexOf(spanClass) > -1) {
+        if((evt.target as HTMLElement)?.classList?.contains?.(spanClass)) {
             evt.stopPropagation();
         }
         clearNodesState();
