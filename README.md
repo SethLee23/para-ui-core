@@ -1,3 +1,9 @@
+## 🎉 para-ui/core@4.0.76 发布
+
+🔧【Bugfix】
+
+-   【表格-Table】新增onRefreshCallback事件，修复表格空状态恢复默认width不正确问题
+
 ## 🎉 para-ui/core@4.0.75 发布
 
 🔧【Bugfix】

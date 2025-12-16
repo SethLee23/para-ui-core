@@ -170,7 +170,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         checkCount = props.check ? true : false,
         onDragRow,
         virtual = false,
-        columnsInfoEvent
+        columnsInfoEvent,
+        onRefreshCallback
     } = props;
     const intl = useFormatMessage('Table', localeJson);
     const dayNum: number = props.expirationTime ? (props.expirationTime === 0 ? 100000000 : props.expirationTime) : 7; // 过期天数
@@ -1346,6 +1347,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                 onExpand={onExpand}
                 defaultExpandAllRows={defaultExpandAllRows}
                 onRefresh={() => {
+                    onRefreshCallback?.('empty');
                     setRefreshCom(Math.random());
                     clearCheckValue();
                 }}
@@ -1412,7 +1414,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         onDragRow,
         virtualIndex,
         virtual,
-        virtualCom
+        virtualCom,
+        onRefreshCallback
     ]);
 
     // 表格分页memo
@@ -1433,6 +1436,7 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
                     refreshInside={refreshInside}
                     checkCount={checkCount}
                     onRefresh={() => {
+                        onRefreshCallback?.('refresh');
                         setRefreshCom(Math.random());
                         clearCheckValue();
                     }}
@@ -1461,7 +1465,8 @@ const Table: FunctionComponent<TableProps> = (propsInit: TableProps) => {
         checkJson,
         disabledJson,
         totalDataJson,
-        resizePaginationLine
+        resizePaginationLine,
+        onRefreshCallback
     ]);
 
     // 表格内容左右滚动

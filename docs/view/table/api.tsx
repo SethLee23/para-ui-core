@@ -4,7 +4,6 @@
  * @description api
  */
 import {RowsData} from '../../components/apiTable';
-import { HeadDataProps } from '../../../src/Table/interface';
 
 const apiData: RowsData = [
     {
@@ -393,6 +392,11 @@ const apiData: RowsData = [
         name: 'columnsInfoEvent',
         desc: '表格列信息事件',
         type: '(columnsInfo: HeadDataProps[]) => void'
+    },
+    {
+        name: 'onRefreshCallback',
+        desc: '内部刷新事件回调',
+        type: '(type: \'empty\' | \'refresh\') => void'
     },
 ];
 
