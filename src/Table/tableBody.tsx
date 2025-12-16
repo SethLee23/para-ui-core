@@ -240,6 +240,7 @@ export const TableBody: FunctionComponent<TableBodyProps> = (props: TableBodyPro
                 <TableCell
                     align="center"
                     colSpan={expandableColSpan}
+                    key={expandableColSpan}
                 >
                     {/*暂无数据*/}
                     <Empty

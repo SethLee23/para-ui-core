@@ -324,6 +324,10 @@ export interface TableProps<T = any> extends TableHeadBodyPublicProps {
      * 表格列信息事件
      * */
     columnsInfoEvent?: (columnsInfo: HeadDataProps[]) => void;
+    /**
+     * 内部刷新事件回调
+     * */
+    onRefreshCallback?: (type: 'empty' | 'refresh') => void;
 
     [key: string]: any;
 }
