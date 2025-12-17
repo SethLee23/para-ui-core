@@ -3,6 +3,7 @@
 🔧【Bugfix】
 
 -   【表格-Table】新增onRefreshCallback事件，修复表格空状态恢复默认width不正确问题
+-   【下拉框-Select】修复清空按钮被遮挡
 
 ## 🎉 para-ui/core@4.0.75 发布
 
