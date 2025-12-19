@@ -1,3 +1,10 @@
+## 🎉 para-ui/core@4.0.77 发布
+
+🔧【Bugfix】
+
+-   【下拉选择器-SelectorPicker】增加overlayClassName参数
+-   【菜单-Menu】修复菜单在safari滚动卡顿问题
+
 ## 🎉 para-ui/core@4.0.76 发布
 
 🔧【Bugfix】

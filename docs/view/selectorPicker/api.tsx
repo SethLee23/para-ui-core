@@ -117,6 +117,11 @@ const apiData: RowsData = [
         desc: '选更多className',
         type: `string`
     },
+    {
+        name: 'overlayClassName',
+        desc: '下拉框className',
+        type: `string`
+    },
 ];
 
 export default apiData;
