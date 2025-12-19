@@ -20,7 +20,7 @@ import useFormatMessage from '../GlobalContext/useFormatMessage';
 import localeJson from './lang';
 import Tooltip, { TooltipProps } from '../Tooltip';
 import './index.scss';
-import clxs from "clsx";
+import clxs from 'clsx';
 
 //下拉选择器属性
 export interface SelectorPickerProps extends HelperTextDetailProps {
@@ -73,6 +73,8 @@ export interface SelectorPickerProps extends HelperTextDetailProps {
     getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
     /** 更多className */
     morePopoverClassName?: string;
+    /** 下拉框className */
+    overlayClassName?: string;
 
     [name: string]: any;
 }
@@ -112,7 +114,8 @@ const SelectorPicker: React.FC<SelectorPickerProps> = props => {
         onClear,
         tagRender,
         morePopoverClassName,
-        getPopupContainer
+        getPopupContainer,
+        overlayClassName
     } = props;
     const fieldConfigHand: SelectorFieldConfigProps = handFieldConfig(
         props.selectorProps?.fieldConfig,
@@ -455,7 +458,7 @@ const SelectorPicker: React.FC<SelectorPickerProps> = props => {
                 placement={'bottomLeft'}
                 trigger={['click']}
                 onVisibleChange={onVisibleChange}
-                overlayClassName={clxs(`${$prefixCls}-selector-picker-dropdown`, {[`${$prefixCls}-selector-picker-dropdown-search`]: selectorProps?.search})}
+                overlayClassName={clxs(`${$prefixCls}-selector-picker-dropdown`, overlayClassName, { [`${$prefixCls}-selector-picker-dropdown-search`]: selectorProps?.search })}
                 getPopupContainer={getPopupContainer}
             >
                 {disabledTooltip ? (

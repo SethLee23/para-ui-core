@@ -3,14 +3,14 @@
  * @date 2021/8/10 17:54
  * @description 竖向菜单
  */
-import React, {FunctionComponent, useState, useEffect, useMemo, useRef, ReactNode, Fragment} from 'react';
-import {createPortal} from 'react-dom';
+import React, { FunctionComponent, useState, useEffect, useMemo, useRef, ReactNode, Fragment } from 'react';
+import { createPortal } from 'react-dom';
 import CollapseBox from '../CollapseBox';
 import Down from '@para-ui/icons/Down';
 import * as iconList from '@para-ui/icons';
-import {MenuListProps, MenuChildrenProps, MenuItemPopoverProps} from './interface';
-import {DeepClone, UUID} from '@paraview/lib';
-import {$prefixCls} from '../GlobalContext/constant';
+import { MenuListProps, MenuChildrenProps, MenuItemPopoverProps } from './interface';
+import { DeepClone, UUID } from '@paraview/lib';
+import { $prefixCls } from '../GlobalContext/constant';
 import AutoTips from '../AutoTips';
 
 /**
@@ -97,7 +97,7 @@ const VerticalMenuListItem: FunctionComponent<MenuChildrenProps> = (props: MenuC
         e.stopPropagation();
         e.preventDefault();
         onClickJump?.(props);
-    }
+    };
 
     /**
      * 处理箭头
@@ -372,7 +372,7 @@ const MenuItemPopper: FunctionComponent<MenuItemPopoverProps> = (props: MenuItem
         e.stopPropagation();
         e.preventDefault();
         onClickJump?.(item);
-    }
+    };
 
     /**
      * 处理箭头
@@ -643,7 +643,7 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
     const [selectMenuCom, setSelectMenuCom] = useState<string>(''); // 当前选中菜单id
     //const [jsonMenu, setJsonMenu] = useState<any>({}); // 菜单map
     const [idMenuLast, setIdMenuLast] = useState<any>({}); // 最后一级菜单所有层级id
-    const [flipDisable, setFlipDisable] = useState<FlipDisable>({prev: false, next: false});
+    const [flipDisable, setFlipDisable] = useState<FlipDisable>({ prev: false, next: false });
     const [timerJson] = useState<any>({});
     const listRef: any = React.useRef();
 
@@ -662,7 +662,7 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
         const arr: MenuChildrenProps[] = [];
         for (let i = 0, l = listArr.length; i < l; i++) {
             const item: MenuChildrenProps = listArr[i];
-            arr.push({...item});
+            arr.push({ ...item });
         }
         handList(arr);
     }, [list]);
@@ -680,9 +680,9 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
     const isShowArrow = () => {
         clearTimeout(timerJson.arrowTimer);
         timerJson.arrowTimer = setTimeout(() => {
-            const {min, max} = getLimit();
+            const { min, max } = getLimit();
             const y: number = getTransformY(listRef.current.style.transform);
-            setFlipDisable({prev: y !== min, next: y > max});
+            setFlipDisable({ prev: y !== min, next: y > max });
         }, 300);
     };
 
@@ -691,7 +691,8 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
      * @param e 元素
      */
     const handleScroll = (e: any) => {
-        const {deltaY} = e;
+        listRef.current.style.transition = 'none';
+        const { deltaY } = e;
         let y: number = getTransformY(listRef.current.style.transform);
         y -= deltaY;
         setTransform(y);
@@ -720,11 +721,12 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
      * @param y {number} 滚动距离
      */
     const setTransform = (y: number) => {
-        const {min, max} = getLimit();
+        const { min, max } = getLimit();
         if (y > min) y = min;
         if (y < max) y = max;
-        setFlipDisable({prev: y !== min, next: y > max});
+        setFlipDisable({ prev: y !== min, next: y > max });
         listRef.current.style.transform = `translate3d(0, ${y}px, 0)`;
+        listRef.current.style.transition = 'all .3s';
     };
 
     /**
@@ -738,7 +740,7 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
         if (parentHeight > listRef.current.getBoundingClientRect().height) {
             max = 0;
         }
-        return {min, max};
+        return { min, max };
     };
 
     /**
@@ -842,7 +844,7 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
      * @return {ReactNode}
      */
     const handShrink = (item: MenuChildrenProps) => {
-        const {icon, label} = item;
+        const { icon, label } = item;
         if (icon) {
             const iconCom = (iconList as any)[icon as any];
             if (iconCom) return iconCom();
@@ -873,7 +875,7 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
      * */
     const clickShrinkMenu = (item: MenuChildrenProps) => (e: any) => {
         if (!item.children || item.children.length === 0) {
-            const handItem = {...item};
+            const handItem = { ...item };
             delete handItem._paraui_menu_id;
             onClickMenu && onClickMenu(handItem);
         }
@@ -889,7 +891,7 @@ export const VerticalMenuList: FunctionComponent<MenuListProps> = (props: MenuLi
             return isShowArrow();
         }
         closeShrink();
-        const handItem = {...item};
+        const handItem = { ...item };
         delete handItem._paraui_menu_id;
         onClickMenu && onClickMenu(handItem);
     };
