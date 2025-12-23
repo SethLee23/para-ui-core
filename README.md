@@ -1,3 +1,9 @@
+## 🎉 para-ui/core@4.0.78 发布
+
+🔧【Bugfix】
+
+-   【表格-Table】修复在大屏幕下,table的slider计算错误的问题;Empty国际化文案调整为clear
+
 ## 🎉 para-ui/core@4.0.77 发布
 
 🔧【Bugfix】

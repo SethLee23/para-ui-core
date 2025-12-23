@@ -120,8 +120,10 @@ const ScrollBar: FunctionComponent<Props> = (props: Props) => {
         const boxRefEleRect: any = boxRefEle.getBoundingClientRect();
         const lengthName: any = constData.current.typeMap[type].length;
         const visualWindowLengthCom = boxRefEleRect[lengthName] as number;
-        // 可视窗口长度 / 总长 * 可视窗口长度
-        let sliderLength = visualWindowLengthCom / scrollTotalLength * visualWindowLengthCom;
+        // 内容总长度 = 可滚动距离 + 可视窗口长度
+        const contentTotalLength = scrollTotalLength + visualWindowLengthCom;
+        // 滑块长度 = 可视窗口长度 / 内容总长度 * 可视窗口长度
+        let sliderLength = visualWindowLengthCom / contentTotalLength * visualWindowLengthCom;
         if (sliderLength < 16) sliderLength = 16;
         sliderRefEle.style[lengthName] = sliderLength / visualWindowLengthCom * 100 + '%';
         constData.current.moveMaxLength = visualWindowLengthCom - sliderLength;
